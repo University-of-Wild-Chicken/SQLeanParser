@@ -28,10 +28,11 @@ private def failure : Error → Failure
   | .syntax => invalid "postgresql.42601" "Malformed dictionary options"
   | .scope => unsupported "textsearch.scope" "This template, file, or object reference requires additional catalog rules"
 
-private def resolveIn (s : State) (entries : List α) (key : α → Id) (r : ConstraintRef) :
+private def resolveIn (s : State) (entries : List α) (key : α → Id) (r : ConstraintRef)
+    (diagnose : Error → Failure := failure) :
     Except Failure {e // e ∈ entries ∧ resolve s (entries.map key) r = .ok (key e)} := do
   match h : resolve s (entries.map key) r with
-  | .error err => throw (failure err)
+  | .error err => throw (diagnose err)
   | .ok id =>
     match hb : entries.find? (fun e => decide (key e = id)) with
     | some e =>
@@ -48,7 +49,10 @@ private def step (s : State) : (cmd : TextSearchEdit) → Except Failure {after 
       | .error e => throw (failure e)
     else throw (failure .denied)
   | .configuration r cmd => do
+    -- Missing schemas count as missing configurations during target
+    -- lookup only. Later dictionary references use ordinary resolution.
     let ⟨c,member,found⟩ ← resolveIn s s.configurations Configuration.id r
+      (fun | .namespace => failure .missing | err => failure err)
     if owned : c.owned = true then
       match h : changeMapping s c cmd with
       | .ok _ => return ⟨_,.configuration found member owned h⟩

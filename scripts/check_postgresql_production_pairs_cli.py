@@ -133,6 +133,28 @@ def assess(row, native, edges, result):
     return stage, static, canonical
 
 
+def prerequisite_kind(row, result, verdict):
+    """A deferred production needs a concrete prerequisite or live cursor state."""
+    require(verdict not in ("mixed", "inconclusive"), (row, verdict))
+    if verdict != "unsupported":
+        return None
+    if row["mode"] == "default":
+        require(len(result["statements"]) == 1, row)
+        report = result["statements"][0]["static"]
+    else:
+        report = result["static"]
+    facts = report.get("staticContract")
+    require(isinstance(facts, dict) and (report.get("diagnostic") or report).get("code"), (row, report))
+    kind = facts.get("kind")
+    require(isinstance(kind, str) and kind.strip() and facts.get("status", verdict) == verdict, (row, facts))
+    if kind == "cursor-transition":
+        require(facts.get("requiresLiveSession") is True and facts.get("conditions"), (row, facts))
+    else:
+        needs = facts.get("obligations")
+        require(isinstance(needs, list) and needs and all(needs), (row, facts))
+    return kind
+
+
 def run(bins, binary, jobs):
     rules, _, domain = denominator()
     rows = probes()
@@ -155,6 +177,7 @@ def run(bins, binary, jobs):
     outcomes = hashlib.sha256()
     initial = {"default": Counter(), "type-name": Counter()}
     initial_outcomes = hashlib.sha256()
+    prerequisites = {m: Counter() for m in ROOTS}
 
     def inspect(pair):
         row, edges = pair
@@ -166,20 +189,23 @@ def run(bins, binary, jobs):
             other = typed(binary, row["mode"], row["sql"], *extra)
             stage, fresh, sql = assess(row, native[row["id"]], edges, other)
             require((stage, sql) == (explicit[0], explicit[2]), ("catalog changed rendering", row))
-        return row, edges, explicit, fresh
+        kind = prerequisite_kind(row, result, explicit[1]) if explicit[2] is not None else None
+        return row, edges, explicit, fresh, kind
 
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(jobs) as pool:
         schema = Path(tmp) / "empty.json"
         schema.write_text(json.dumps(EMPTY))
         fresh_types = Path(tmp) / "types.json"
         fresh_types.write_text(json.dumps(dict(EMPTY, rawModeInitialTypes=True)))
-        for row, edges, (stage, verdict, rendered), fresh in pool.map(inspect, derivations(rows, rules, domain)):
+        for row, edges, (stage, verdict, rendered), fresh, kind in pool.map(inspect, derivations(rows, rules, domain)):
             mode = row["mode"]
             by_mode[mode][stage] += 1
             if edges is not None:
                 actual.update(edges)
                 intended.update(edges.intersection(row["targets"]))
             if rendered is not None:
+                if kind is not None:
+                    prerequisites[mode][kind] += 1
                 positives.update(edges)
                 static[mode][verdict] += 1
                 if mode in initial:
@@ -192,9 +218,15 @@ def run(bins, binary, jobs):
     # expression and assignment probes.
     require(initial["default"] == {"valid": 949, "invalid": 5255, "emptyScript": 3}
             and initial["type-name"] == {"valid": 106, "invalid": 356}, initial)
+    # Standalone catalog assumptions are reported on the conditional
+    # answers. Keep the two populations independent of the initial profile.
+    require(static["default"] == {"valid": 1811, "invalid": 4393, "emptyScript": 3}
+            and static["type-name"] == {"valid": 106, "invalid": 356}, static)
     require(static["plpgsql-expr"] == {"valid": 143, "invalid": 9633}, static["plpgsql-expr"])
     for depth, count in [(1, 6), (2, 1), (3, 1)]:
         require(static[f"plpgsql-assign{depth}"] == {"invalid": count}, static)
+    for mode, kinds in prerequisites.items():
+        require(sum(kinds.values()) == static[mode]["unsupported"], (mode, kinds, static[mode]))
     require(actual <= targets, "unexpected source edge")
     require((len(actual), len(positives), len(intended)) == (20892, 19531, 20889),
             "observed parent-child incidence changed")
@@ -210,6 +242,7 @@ def run(bins, binary, jobs):
                 outcomesSha256=outcomes.hexdigest(), inputs=len(rows), contextualInputs=len(additional), targetEdges=len(targets),
                 observedInTargetContext=len(intended), observedEdges=len(actual),
                 nativeAcceptedEdges=len(positives), nativeAcceptedCanonical=len(canonical),
+                prerequisiteKinds=prerequisites,
                 initialStatic=initial, initialOutcomesSha256=initial_outcomes.hexdigest(),
                 initialContext={"default": "implicit", "type-name": dict(EMPTY, rawModeInitialTypes=True)},
                 byMode=by_mode, staticContext=EMPTY, acceptedStatic=static, rejectedSqlstates=Counter(

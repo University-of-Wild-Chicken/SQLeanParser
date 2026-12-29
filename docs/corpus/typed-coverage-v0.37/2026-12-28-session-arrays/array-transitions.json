@@ -1,0 +1,200 @@
+{
+  "binarySha256": "1774aa23ff5143a374d96a178dffdfbad82dae61e6e878868b00e0f2cd5f40f8",
+  "driverSha256": "f5e1790111066d43664277e10fb3133d8128b1f777bcb5c3368bf3c5a76cee92",
+  "overlap": [
+    "SELECT current_database(), $1::name[] <@ $2 AS v"
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "profiles": {
+    "explicit": {
+      "distinct": {
+        "changes": {
+          "cast_type": {
+            "invalid": 270,
+            "valid": 24
+          },
+          "function_signature": {
+            "invalid": 1891,
+            "valid": 161
+          },
+          "parameter_binding": {
+            "invalid": 4272,
+            "valid": 853
+          },
+          "type_catalog_missing": {
+            "invalid": 47,
+            "valid": 26
+          }
+        },
+        "counts": {
+          "descriptor": 1414,
+          "generic": 136,
+          "sqlstate": 7448
+        },
+        "nativeSha256": "2df2d1a8343a87f58eaf88cbf8efccb0dbecaa9e14d3c7f8d313a8240faf4608",
+        "occurrences": 8998,
+        "pairsSha256": "d401e80359c0b57e9faaa84e1d265c066a10a098bcab9bfe2dc0dde2c7242c29",
+        "priorDeferred": 2419,
+        "priorSha256": "6ddd304b0f079d605d8378f5dd0e24657fe8fb755f94765a7884d2810dc16644",
+        "reportsSha256": "2eaa8bfc705f10ac1cfe57f2080250dbe1d8c0ad48a705067c82e2e3c8fca4c3",
+        "retained": 1454
+      },
+      "nested": {
+        "changes": {
+          "cast_type": {
+            "invalid": 270,
+            "valid": 6
+          },
+          "function_signature": {
+            "invalid": 1891,
+            "valid": 161
+          },
+          "parameter_binding": {
+            "invalid": 3532,
+            "valid": 375
+          },
+          "type_catalog_missing": {
+            "invalid": 42,
+            "valid": 24
+          }
+        },
+        "counts": {
+          "descriptor": 796,
+          "generic": 100,
+          "sqlstate": 6595
+        },
+        "nativeSha256": "70fa8ab55944039577f2d247528ea754b11908fca1a64847e4c0aeb970c7c4b8",
+        "occurrences": 7491,
+        "pairsSha256": "d437a1c2c81cab5a884aa148e63ac223d450073f719fbaac69acb9c7e7a8440e",
+        "priorDeferred": 2394,
+        "priorSha256": "a63af6a0b03b2b6d9872af76c9293a0facfd6891439e1e61577b3a0d5ab52e5f",
+        "reportsSha256": "cb3810df621ed520fe69c07cef19d3b4fd87181bac29b81e897692dc05701164",
+        "retained": 1190
+      },
+      "operators": {
+        "changes": {
+          "cast_type": {
+            "invalid": 0,
+            "valid": 18
+          },
+          "parameter_binding": {
+            "invalid": 740,
+            "valid": 479
+          },
+          "type_catalog_missing": {
+            "invalid": 5,
+            "valid": 2
+          }
+        },
+        "counts": {
+          "descriptor": 619,
+          "generic": 36,
+          "sqlstate": 853
+        },
+        "nativeSha256": "34aa17b9eba97583ec0b7641ebcb911d2cae6ee5d6f9b5bae21aa7be5e4ef066",
+        "occurrences": 1508,
+        "pairsSha256": "12d656e9aa1ef96b30b5874d0548148496836136647b040f3214096587f09a12",
+        "priorDeferred": 25,
+        "priorSha256": "ea11a14a544f57e0c970fbaa57ee39ca8b9bd0c093b7c9a06304c4c603bfb05e",
+        "reportsSha256": "374d67435c1d0d88e8a0b354c94f615c3faedc0240d467426ddf5a93816567af",
+        "retained": 264
+      }
+    },
+    "fresh": {
+      "distinct": {
+        "changes": {
+          "cast_type": {
+            "invalid": 270,
+            "valid": 24
+          },
+          "function_signature": {
+            "invalid": 1891,
+            "valid": 161
+          },
+          "parameter_binding": {
+            "invalid": 4272,
+            "valid": 853
+          },
+          "type_catalog_missing": {
+            "invalid": 47,
+            "valid": 26
+          }
+        },
+        "counts": {
+          "descriptor": 1414,
+          "generic": 136,
+          "sqlstate": 7448
+        },
+        "nativeSha256": "2df2d1a8343a87f58eaf88cbf8efccb0dbecaa9e14d3c7f8d313a8240faf4608",
+        "occurrences": 8998,
+        "pairsSha256": "d401e80359c0b57e9faaa84e1d265c066a10a098bcab9bfe2dc0dde2c7242c29",
+        "priorDeferred": 2419,
+        "priorSha256": "711310168fd65de320bc53e5a416c00ce1058cd7bca50650de1d9cde66fe8260",
+        "reportsSha256": "82d875090ce76749d0819bb08c1c2aeb132226ccbca6f022db3a2b8287f235c5",
+        "retained": 1454
+      },
+      "nested": {
+        "changes": {
+          "cast_type": {
+            "invalid": 270,
+            "valid": 6
+          },
+          "function_signature": {
+            "invalid": 1891,
+            "valid": 161
+          },
+          "parameter_binding": {
+            "invalid": 3532,
+            "valid": 375
+          },
+          "type_catalog_missing": {
+            "invalid": 42,
+            "valid": 24
+          }
+        },
+        "counts": {
+          "descriptor": 796,
+          "generic": 100,
+          "sqlstate": 6595
+        },
+        "nativeSha256": "70fa8ab55944039577f2d247528ea754b11908fca1a64847e4c0aeb970c7c4b8",
+        "occurrences": 7491,
+        "pairsSha256": "d437a1c2c81cab5a884aa148e63ac223d450073f719fbaac69acb9c7e7a8440e",
+        "priorDeferred": 2394,
+        "priorSha256": "4fa2fef53904320baaff82eea4807ea3c873bafc82bb8ab159a886b67a3d0b15",
+        "reportsSha256": "bb0d0a7fb42f1bc7fb457527bf87437bde1981738605df1f3138b516708d09d4",
+        "retained": 1190
+      },
+      "operators": {
+        "changes": {
+          "cast_type": {
+            "invalid": 0,
+            "valid": 18
+          },
+          "parameter_binding": {
+            "invalid": 740,
+            "valid": 479
+          },
+          "type_catalog_missing": {
+            "invalid": 5,
+            "valid": 2
+          }
+        },
+        "counts": {
+          "descriptor": 619,
+          "generic": 36,
+          "sqlstate": 853
+        },
+        "nativeSha256": "34aa17b9eba97583ec0b7641ebcb911d2cae6ee5d6f9b5bae21aa7be5e4ef066",
+        "occurrences": 1508,
+        "pairsSha256": "12d656e9aa1ef96b30b5874d0548148496836136647b040f3214096587f09a12",
+        "priorDeferred": 25,
+        "priorSha256": "ea11a14a544f57e0c970fbaa57ee39ca8b9bd0c093b7c9a06304c4c603bfb05e",
+        "reportsSha256": "374d67435c1d0d88e8a0b354c94f615c3faedc0240d467426ddf5a93816567af",
+        "retained": 264
+      }
+    }
+  },
+  "serverVersion": 160015
+}

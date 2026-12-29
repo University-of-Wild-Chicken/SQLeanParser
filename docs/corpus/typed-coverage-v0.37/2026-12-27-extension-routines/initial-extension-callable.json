@@ -1,0 +1,300 @@
+{
+  "binarySha256": "1d870010fb98e8feeadb8641dc24c25dd52e6697b6d4c85e15dc83f0fbdeb8f1",
+  "controls": 5,
+  "driverSha256": "099ab83a03693999ff1de6cd915a6b57eaee394396036b9bb74dd2e506cc3da5",
+  "inputs": 21,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "d574c5e07c5f753e4110adc1d6ca1617a856c7ece7d253ebf4abc32e607d67f3",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 106,
+      "ordinal": 19,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "43526b29c0b4707a0d2827d01045583e3a1908789d31bb8cf5eb5fa0dc53953e",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "131376930ee9bc77db5439b98e9449c315330eb673b617af63192556d2a2e441",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 118,
+      "ordinal": 21,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "d2478c2394ccdbfb7d2b991fc01d182c38aec0412fce59add5fb6cc2a5d2dffb",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "d1da0a7a78d55dabcb41c3e5ed02f3ce150ba825425fc2d0bdc7cb1d3e23e45c",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 130,
+      "ordinal": 23,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "ac94e417d938bd9a44b3545157ebdbbcbf706ee22493a62870ef4490065323d0",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "c2775175f41a7994c9f8ed21015f3c93972110cb38917b2fd61466a48a937464",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 142,
+      "ordinal": 25,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "f4448d20781d12ca21daaccee2a1c3d4eab46cbe08bff784c4db925fe35c609d",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "17c16d2950bcebf735e6aec9c07550108541aa202a1877a99b6e35b275ede613",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 154,
+      "ordinal": 27,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "b8b4f510de4920f341fd91029a6ebabbfa53ba2ee23552d06475a06159403866",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "c7c1fd09b6cd03f36c56a85f179866b5bf5557ee6f805a6d06a6cd327768e4e4",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 166,
+      "ordinal": 29,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "2de45c46298d89d83100b1274d8fd36bb4cf067a411378d746cfbf28a7c2c162",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "cacd039115780b125ee6922454667360e6a119a8decfe9fff755a9dbf1d2ff19",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 178,
+      "ordinal": 31,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "445c2ac3a980244c195eb10f6f7fd4fff328ad3573186c7f7cdfb1a273880ad9",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "ce4a931954b475f665f8b58e87172026536a5adad9d37f92526b2105c2678348",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 190,
+      "ordinal": 33,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "df265c95beea22b466ab56269a4edbf195d12b7b74aaa768a37a9d072011038b",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "549f300c682ed35fe2858ce8ac95932fb5c5d673a0fb08765b4c4495adddccfc",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 202,
+      "ordinal": 35,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "105d12499e4043b08eb927487a891d6265f1c549c2204906df653be9c0138915",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "c86c84d53331214a232ac60b18b5ea8363b7366a6a8f971191a94f7ba1556b43",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 242,
+      "ordinal": 36,
+      "source": "citext--1.4.sql",
+      "sqlSha256": "d832fdb649bf96caa80e41bbcf208d237e59a2dd02bc4144bdcb141a33531b09",
+      "sqlstate": "42704",
+      "stage": "interpret_function_parameter_list"
+    },
+    {
+      "canonicalSha256": "4c008cc7090045d3bb92f27a04f0dbc07d2968f93f962745edfc1aea9cf89e53",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 250,
+      "ordinal": 37,
+      "source": "citext--1.4.sql",
+      "sqlSha256": "6689ecbaa6619793e5c9787d3028735a697266e77848ea5574639cbbee01d888",
+      "sqlstate": "42704",
+      "stage": "interpret_function_parameter_list"
+    },
+    {
+      "canonicalSha256": "8648ab2be894cafa93274de4cc66154dcddeb390c54f9a4fcb88d50645f90744",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 159,
+      "ordinal": 30,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "ca10312d0ad52603e7dcd914a312560b88c06f015e80ba14cec10ad37325b2a8",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "6077cd4f186416402cca8aea5a96eb3bba3419a4e0a5c3b4097a5a11e307c4ab",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 190,
+      "ordinal": 31,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "f7a71923b67e601c36e4d101f4ee4a0d13d835185688f4d4638492a845170730",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "8b8320fc1ed874a76a92ca45b3e48cedc886752682450d7ffb3155de842bcdd1",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 199,
+      "ordinal": 32,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "026eead92d125664902e40f1da89b1f7b92867f9614822bf3f1a55c945ec830f",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "0776863dc8838f14061047c864a1f62d2a617e43e3e784714eed7850d370551c",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 209,
+      "ordinal": 33,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "f3ef082c1f5bdd34cedac00148cd40e2eca4c6dd68681c6606848b02cd2bd152",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "c4de3bf14bb8b46c847e79e6a87add1c411ab82a9a66f62099d658719dac2b21",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 218,
+      "ordinal": 34,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "bbc232b1c94e5bc1211dcb911010d5a6e70d0d4e3d0b5fcd13bcded31c38e8f8",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "6c85a366663c68c4459172cc9a3994d35c0e73d3662d86fc17a33528dbfddd4e",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 305,
+      "ordinal": 50,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "877f4ee05b312a6636183632488bad13691c9e3c890ed3c2ddc15bc4b507744d",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "4ebc7c749be9a5607064773072e7da45d0933488f26b21fa23c9f4441ed5c391",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 334,
+      "ordinal": 55,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "cc154ac2cb2de2d02055b49e70df0839670e487ae7c720b9417b47992083fae5",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "0aa7dd31bfe7a9a769709ca5f5ef9b489c71c4347bab864cd7b71d12ccfcba38",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 352,
+      "ordinal": 58,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "e5ac4b9fd88f962436bd8df5ee5293df0ab5f53f2b52b28480e1bd254f4a0271",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "f61b61840f2db3f8517782aa6a108c744ed6d1e66729ae5f0314242a389a1119",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 33,
+      "ordinal": 6,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "9f088d5d8a543cf18928a78f7ca6ed093aa33032c89fd2c6dd53e2f3d7bbbea9",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "33089b47f15a7a6b2e83ae0cdfa963f00f7f5c7f9d48a88439793448576fded3",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 80,
+      "ordinal": 13,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "acf0a0b5dc038919e3be08b4ed5cdc7dcd8df3917e8d79ea3fdb4d13258c8973",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "1cffc43c6a38364df542b9979b66adf7242d7323e98570037199aed281224402",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 1,
+      "ordinal": 1,
+      "source": "control",
+      "sqlSha256": "17af8345d9362b2970dc9aa91a1fbea3dc063b78203abe0c26e6075a44c025f8",
+      "sqlstate": "42883",
+      "stage": "LookupFuncName"
+    },
+    {
+      "canonicalSha256": "90fad4058409409d56697462d9d086c47f519c23ee4cf4f9bd307778cda76472",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 2,
+      "ordinal": 2,
+      "source": "control",
+      "sqlSha256": "cdb4eed0509165dad016aca24037e7c4106242373f7e1c29cb95305bfe934296",
+      "sqlstate": "42704",
+      "stage": "typenameType"
+    },
+    {
+      "canonicalSha256": "3e6c628e63c8070984f96cbd5d32e88d88a14db0a8f94ca8e2470c23c8ad7545",
+      "compact": "unsupported",
+      "default": "unsupported",
+      "line": 3,
+      "ordinal": 3,
+      "source": "control",
+      "sqlSha256": "1d673b3ab9c82606f41fa07b4cce28965e3a1634af9091c45d5585f08fedeb7d",
+      "sqlstate": "00000",
+      "stage": "CREATE OPERATOR"
+    },
+    {
+      "canonicalSha256": "7693babb7cf38c4102b1ed4438eb11926f9244a64044fd209d3b1a0292321d6f",
+      "compact": "invalid",
+      "default": "invalid",
+      "line": 4,
+      "ordinal": 4,
+      "source": "control",
+      "sqlSha256": "fcca69df2b5fe324db6b4ca72af7277c0bd8f9f78a4d1a6d3b401399523937f9",
+      "sqlstate": "42704",
+      "stage": "interpret_function_parameter_list"
+    },
+    {
+      "canonicalSha256": "658adb7551f140b8937cc6bbf69e434f77b027123e2f301b9cde57cfb6a58cc5",
+      "compact": "unsupported",
+      "default": "unsupported",
+      "line": 5,
+      "ordinal": 5,
+      "source": "control",
+      "sqlSha256": "f666fd1dcbca9404d69f0511673567f285a608b9ab0ef92d20b52e3184121c31",
+      "sqlstate": "00000",
+      "stage": "CREATE AGGREGATE"
+    }
+  ],
+  "serverVersion": 160015,
+  "sqlstates": {
+    "42704": 2,
+    "42883": 19
+  }
+}

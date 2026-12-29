@@ -240,7 +240,7 @@ mutual
         none
       | _ => none
 
-  private def queryError (fuel : Nat) (parents : Levels)
+  def queryError (fuel : Nat) (parents : Levels)
       (q : Advanced.Query) : Option {issue // QueryError parents q issue} :=
     match fuel with
     | 0 => none

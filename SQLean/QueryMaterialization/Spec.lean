@@ -45,6 +45,16 @@ def createStorage (s : State) (x : Site) (c : QueryInto) (id : Id) (bound : Adva
   let definition := if c.materialized then some bound else none
   return (MaterializationContract.createStore s id d.aliases definition out rows c.withData,placement)
 
+/-- An occupied IF NOT EXISTS destination can bypass physical checks.
+Plain EXPLAIN does not create storage. -/
+inductive Obstruction where | onCommit | heapFlag deriving Repr, BEq
+
+def obstruction (d : IntoDestination) : Option Obstruction :=
+  if d.guarded then none
+  else if d.persistence != .temporary && d.onCommit.isSome then some .onCommit
+  else if unrecognizedFlag d then some .heapFlag
+  else none
+
 inductive Transition (s : State) (x : Site) (c : QueryInto) (id : Id) (bound : Advanced.Query)
     (out : List OutputColumn) (source : Option MaterializationContract.Store) :
     Mode → Option State → Option Placement → Prop where
@@ -99,5 +109,29 @@ theorem unlogged_no_certificate {c : QueryInto} (view : c.materialized = true)
 theorem doubleInto_no_certificate (h : c.innerInto.isSome = true) : ¬ Nonempty (Certificate p st site c mode) := by
   rintro ⟨cert⟩
   simp [cert.singleTarget] at h
+
+theorem obstructed_transition {c : QueryInto} (failure : obstruction c.destination = some issue) (execute : mode ≠ Mode.plan)
+    (step : Transition s x c targetId bound out source mode after physical) : False := by
+  cases step with
+  | skipped _ guarded => simp [obstruction,guarded] at failure
+  | plan => exact execute rfl
+  | created _ _ _ stored _ =>
+    unfold createStorage at stored
+    cases place : destinationPlacement s x c.destination targetId with
+    | error issue =>
+      simp only [place,Bind.bind,Except.bind,throw,throwThe,MonadExceptOf.throw] at stored
+      split at stored <;> first | contradiction | split at stored <;> contradiction
+    | ok p =>
+      obtain ⟨commit,flag⟩ := placement_obligations place
+      have permitted : (c.destination.persistence != .temporary && c.destination.onCommit.isSome) = false := by
+        cases hp : c.destination.persistence <;> cases ho : c.destination.onCommit <;>
+          first | rfl | rw [hp,ho] at commit; contradiction
+      simp only [obstruction,permitted,flag] at failure
+      split at failure <;> contradiction
+
+theorem obstructed_destination {c : QueryInto} (failure : obstruction c.destination = some issue) (execute : mode ≠ Mode.plan) :
+    ¬ Nonempty (Certificate p st site c mode) := by
+  rintro ⟨cert⟩
+  exact obstructed_transition failure execute cert.transition
 
 end SQLean.QueryMaterialization

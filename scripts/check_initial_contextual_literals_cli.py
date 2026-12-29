@@ -3,7 +3,7 @@
 
 These probes compare both fresh-catalog assurance tiers with PostgreSQL
 16.15 Parse and Describe. No tested SELECT is executed. Explicit empty
-catalogs retain their independent unresolved names or input diagnostics.
+catalogs record the original diagnostic alongside the conditional result.
 """
 import argparse
 from collections import Counter
@@ -18,6 +18,7 @@ from check_initial_database_transitions_cli import local_cluster
 from check_initial_expressions_cli import typed
 from check_initial_routine_options_cli import assurance
 from check_ordering_constants_cli import load_cases as ordering, SIGNED_PROFILE
+from check_initial_standalone_calls_cli import compare as compare_call
 from check_postgresql_grammar_cli import require
 
 DATABASE = "collation_database"
@@ -126,10 +127,10 @@ GUARDS = [
     ('SELECT (1 COLLATE "C")', '42804', 'invalid', 'collation_type'),
     ('SELECT missing_name, (\'true\' COLLATE "C") AND true', '42703', 'invalid', 'column_binding'),
     ("SELECT missing_name ORDER BY +'1'", '42703', 'invalid', 'column_binding'),
-    ('SELECT \'x\' COLLATE pg_temp."C"', '3F000', 'unsupported', 'collation_environment'),
-    ("SELECT + '1e308'", '00000', 'unsupported', 'unknown_string_context'),
+    ('SELECT \'x\' COLLATE pg_temp."C"', '3F000', 'invalid', 'postgresql.3F000'),
+    ("SELECT + '1e308'", '00000', 'valid', None),
     ("SELECT -'1' FROM absent", '42P01', 'invalid', 'relation_binding'),
-    ("SELECT + '1' WHERE missing", '42703', 'unsupported', 'unknown_string_context'),
+    ("SELECT + '1' WHERE missing", '42703', 'invalid', 'postgresql.42703'),
 ]
 
 
@@ -189,6 +190,21 @@ def check(sql, result, native, tier):
             and result["outputCollations"] == TEXT.get(sql, [None] * len(columns)), (sql, result))
 
 
+def float_boundaries():
+    # The two decimal pairs straddle the midpoints to infinity and zero.
+    # float8in accepts nonzero subnormals even when a real GUC would fail.
+    for value, expected in (("1.7976931348623157e308", "00000"),
+                            ("1.7976931348623158e308", "00000"),
+                            ("1.7976931348623159e308", "22003"),
+                            ("2.4703282292062327e-324", "22003"),
+                            ("2.4703282292062328e-324", "00000"),
+                            ("-5e-324", "00000"), ("0e-324", "00000")):
+        yield f"SELECT + '{value}' AS x", expected
+    # Target analysis precedes WHERE. An output alias is invisible there.
+    yield "SELECT +'1e309' WHERE missing", "22003"
+    yield "SELECT +'2' AS missing WHERE missing", "42703"
+
+
 def verify(conn, binary, schema):
     inventory(conn)
     cache, counts = {}, Counter()
@@ -234,14 +250,31 @@ def verify(conn, binary, schema):
                 # Unknown Boolean input is resolved. Qualified collations
                 # still require the caller's schema or database identity.
                 code = "collation_database" if "postgres.pg_catalog" in sql else "collation_environment"
-            require(verdict(explicit) == ("unsupported", code) and "scalarRule" not in explicit,
-                    (text, explicit))
+            compare_call(explicit, native)
+            proof = explicit["standaloneCalls"]
+            require(proof["priorDiagnostic"]["code"] == code and proof["rule"] == "contextual-literals"
+                    and "scalarRule" not in explicit, (text, explicit))
         counts[expected] += 1
-    for sql, expected, status, code in GUARDS:
-        original, canonical, _ = forms(sql, expected)
-        require(verdict(original) == (status, code) and "scalarRule" not in original, (sql, original))
+    boundaries = [(sql, state, "valid" if state == "00000" else "invalid",
+                   None if state == "00000" else "postgresql." + state)
+                  for sql, state in float_boundaries()]
+    extended = {GUARDS[i][0] for i in (7, 8, 10)} | {row[0] for row in boundaries}
+    for sql, expected, status, code in GUARDS + boundaries:
+        original, canonical, native = forms(sql, expected)
+        extension = sql in extended
+        require(verdict(original) == (status, code) and ("scalarRule" in original) == extension, (sql, original))
         for text in (sql, canonical):
             require(direct(binary, "contract", text) == original, (text, original))
+            if extension:
+                check(sql, original, native, "contract")
+                check(sql, direct(binary, "checked", text), native, "checked")
+                for tier in ("contract", "checked"):
+                    supplied = assurance(binary, text, tier, schema)
+                    require(supplied["status"] == (status if tier == "contract" else
+                            "checked" if status == "valid" else "rejected") and
+                            supplied["externalConditions"] and "standaloneCalls" in supplied and
+                            supplied.get("outputColumns") == original.get("outputColumns") and
+                            supplied.get("diagnostic", {}).get("code") == code, (text, supplied))
     return counts
 
 
@@ -254,7 +287,8 @@ def main():
         schema = Path(tmp) / "empty.json"
         schema.write_text('{"tables":[]}')
         counts = verify(conn, args.binary, schema)
-    print(f"Contextual literal Parse/Describe: {dict(counts)}, both spellings, {len(GUARDS)} guards")
+    print(f"Contextual literal Parse/Describe: {dict(counts)}, both spellings, {len(GUARDS)} guards, "
+          f"{len(list(float_boundaries()))} additional numeric boundaries")
 
 
 if __name__ == "__main__":

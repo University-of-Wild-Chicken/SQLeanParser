@@ -1,0 +1,116 @@
+{
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "abbee819ebc52b22b1348feddeaf263086df965abf96b05438140ab622715485",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 566,
+        "unsupported": 2467,
+        "ofUnsupportedWithContract": 2467,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 566,
+        "unsupported": 2467,
+        "ofUnsupportedWithContract": 2467,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "eb68703a0fdc8cb6e9f46652e1cf27c6c97a50f8e55038e2b685f0fda5eb3a91",
+    "tablesSha256": "eb68703a0fdc8cb6e9f46652e1cf27c6c97a50f8e55038e2b685f0fda5eb3a91"
+  },
+  "after": {
+    "parserSha256": "0426e27793da1070fec88f39965dfac3bf02d1bb63542537417833752888b41c",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 566,
+        "unsupported": 2467,
+        "ofUnsupportedWithContract": 2467,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 566,
+        "unsupported": 2467,
+        "ofUnsupportedWithContract": 2467,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "eb68703a0fdc8cb6e9f46652e1cf27c6c97a50f8e55038e2b685f0fda5eb3a91",
+    "tablesSha256": "eb68703a0fdc8cb6e9f46652e1cf27c6c97a50f8e55038e2b685f0fda5eb3a91"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "binarySha256": "e003057fe43028b32aa376ba7bd0569878b3de3ccb3bb13dd000c093184667f2",
+  "differentRenderedAst": [
+    "ebb67914dab8a1c2ff141f593b5088191e7105d5b33eac0c692ed9f9380c59ec",
+    "abcb532b6a1fb805f5bb12df8e5b4216a3eee173b330cfa89d16ed40d7715a91",
+    "b8a8995411286a6ce0a6ce97ccce3b3652a0c109de910c6231551974531c698c"
+  ],
+  "distinctFullyResolved": 568,
+  "distinctPending": 248,
+  "distinctPriorPending": 816,
+  "distinctResolved": 568,
+  "excluded": 18,
+  "indexSha256": "8a50e372b33a9e53b98a9be449b4eefe1d08e99664a8bc7f85dcba100911d6a4",
+  "inputsSha256": "c771cb6bb7ff691806ea164c7f1114b8c802a09e2618c04cc09e0ab681a7b171",
+  "priorBinarySha256": "ade618e7cf3d2a2baddfe13dfe0240fca7b2691852738d3aad1954a840504ddc",
+  "profiles": {
+    "explicit": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1524,
+          "unsupported": 245,
+          "valid": 1032
+        },
+        "pending": {
+          "alter_system.catalog": 2,
+          "call_environment": 7,
+          "callable_definition.coverage": 2,
+          "comment.catalog": 4,
+          "conversion.catalog": 11,
+          "domain.catalog": 1,
+          "event_trigger.catalog": 9,
+          "explain.creation_namespace": 14,
+          "extension.catalog": 2,
+          "foreign_table.catalog": 9,
+          "guc_catalog": 1,
+          "handler.catalog": 5,
+          "index_environment": 1,
+          "language_routine.catalog": 30,
+          "maintenance.catalog": 1,
+          "object_drop.catalog": 29,
+          "object_owner.catalog": 18,
+          "operator_object.catalog": 5,
+          "opfamily.catalog": 37,
+          "plpgsql.creation_catalog": 12,
+          "plpgsql_constraint": 2,
+          "query_materialization.coverage": 7,
+          "role.catalog": 4,
+          "routine_drop.catalog": 7,
+          "select_into.catalog": 4,
+          "sequence.catalog": 1,
+          "statistics.catalog": 6,
+          "truncate_namespace": 9,
+          "type_definition.catalog": 2,
+          "type_modifier_catalog": 3
+        },
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 7,
+          "unsupported": 11,
+          "valid": 9
+        },
+        "outer": {
+          "invalid": 1161,
+          "unsupported": 802,
+          "valid": 838
+        },
+        "pending": {
+          "aggregate": 14,
+          "aggregate_item": 1,
+          "aggregate_order_binding": 1,
+          "aggregate_signature": 6,
+          "alter_system.catalog": 2,
+          "array_element_operator": 6,
+          "backend_arguments": 2,
+          "backend_void_call": 4,
+          "call_environment": 7,
+          "callable_definition.coverage": 2,
+          "cast_type": 11,
+          "collation_database": 13,
+          "collation_environment": 16,
+          "comment.catalog": 4,
+          "composite_field": 3,
+          "conversion.catalog": 11,
+          "distinct_composite": 2,
+          "distinct_on": 2,
+          "domain.catalog": 1,
+          "event_trigger.catalog": 9,
+          "explain.creation_namespace": 14,
+          "extension.catalog": 2,
+          "foreign_table.catalog": 9,
+          "function_signature": 91,
+          "generate_series_overload": 2,
+          "geometric_input": 3,
+          "group_by": 2,
+          "group_key": 4,
+          "group_key_binding": 1,
+          "group_key_comparison": 1,
+          "guc_catalog": 5,
+          "handler.catalog": 5,
+          "having": 1,
+          "index_environment": 1,
+          "interval_precision": 4,
+          "jsonb_subscript": 13,
+          "language_routine.catalog": 30,
+          "lateral_source": 4,
+          "literal_input": 16,
+          "maintenance.catalog": 1,
+          "materialization.catalog": 107,
+          "named_function_signature": 17,
+          "object_drop.catalog": 29,
+          "object_owner.catalog": 18,
+          "operator_object.catalog": 5,
+          "operator_signature": 3,
+          "opfamily.catalog": 37,
+          "pg_scalar_operands": 40,
+          "plpgsql.creation_catalog": 12,
+          "plpgsql_constraint": 2,
+          "query_materialization.coverage": 7,
+          "record_comparison": 2,
+          "replication.catalog": 25,
+          "role.catalog": 4,
+          "routine_drop.catalog": 7,
+          "row_sublink": 1,
+          "select_into.catalog": 4,
+          "sequence.catalog": 1,
+          "set_returning_select": 2,
+          "sort_operator": 2,
+          "statistics.catalog": 6,
+          "subquery": 2,
+          "subquery_correlation": 4,
+          "subscript_dimensions": 2,
+          "system_catalog_snapshot": 21,
+          "system_view_snapshot": 3,
+          "table_function_descriptor": 10,
+          "table_function_outer_scope": 1,
+          "truncate_namespace": 9,
+          "type_catalog_missing": 17,
+          "type_definition.catalog": 2,
+          "type_modifier_catalog": 13,
+          "ungrouped_column": 1,
+          "unknown_string_context": 57,
+          "unnest_signature": 1,
+          "window.declarations": 2
+        },
+        "pendingBodies": {
+          "function_signature": 3,
+          "plpgsql_into_field": 1,
+          "routine_plpgsql_arguments": 1,
+          "routine_plpgsql_fallthrough": 4,
+          "routine_polymorphic_invocation": 1,
+          "routine_signature": 1
+        }
+      },
+      "priorReportsSha256": "d7bd77e6aef2606a7b4cf70aaff7fd501580ea989b116e5050f3d1f04f955cef",
+      "reportsSha256": "976cacff2866c247e91c2231f8517e5482ee0d2a91b3ef363fd210e778e2b432",
+      "resolved": {
+        "body": {
+          "invalid": 9,
+          "valid": 2
+        },
+        "outer": {
+          "invalid": 363,
+          "valid": 194
+        }
+      }
+    },
+    "fresh": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1629,
+          "unsupported": 18,
+          "valid": 1154
+        },
+        "pending": {
+          "callable_definition.coverage": 2,
+          "language_routine.catalog": 6,
+          "operator_object.catalog": 3,
+          "opfamily.catalog": 4,
+          "role.catalog": 3
+        },
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 13,
+          "unsupported": 3,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1627,
+          "unsupported": 28,
+          "valid": 1146
+        },
+        "pending": {
+          "callable_definition.coverage": 2,
+          "collation_environment": 1,
+          "guc_catalog": 4,
+          "language_routine.catalog": 6,
+          "operator_object.catalog": 3,
+          "opfamily.catalog": 4,
+          "replication.catalog": 3,
+          "role.catalog": 3,
+          "unknown_string_context": 2
+        },
+        "pendingBodies": {
+          "function_signature": 3
+        }
+      },
+      "priorReportsSha256": "838d331aa652b44855eabd6bfcc0dc5b9bbfc6b46d085cd1912f181238378603",
+      "reportsSha256": "9d3d51d9a5e430402f209b49813b005e5fed8fe022ce6458d90137522f7aa943",
+      "resolved": {
+        "body": {
+          "invalid": 3
+        },
+        "outer": {
+          "invalid": 2,
+          "valid": 8
+        }
+      }
+    }
+  },
+  "syntaxSha256": "126a24066f4c81a14158d6bd15f406891d997d9d9b2cb003558330a3ec9f4544",
+  "typed": 2801,
+  "typedSqlSha256": "915f157d5fe7e6e3b0a23d3532cbdf0268f4d87ccfd15adca746bc037f3162a5"
+}

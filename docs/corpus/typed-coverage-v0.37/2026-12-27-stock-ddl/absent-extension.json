@@ -1,0 +1,47 @@
+{
+  "extensionState": {
+    "actor": "sqlean_test",
+    "closedObjects": [
+      "witness_1"
+    ],
+    "closedPackages": [
+      "witness_1"
+    ],
+    "creationSchema": "public",
+    "database": "postgres",
+    "databaseCreate": true,
+    "installed": [
+      {
+        "comment": "PL/pgSQL procedural language",
+        "config": [],
+        "name": "plpgsql",
+        "owner": "sqlean_test",
+        "relocatable": false,
+        "requires": [],
+        "schema": "pg_catalog",
+        "version": "1.0"
+      }
+    ],
+    "objects": [],
+    "ownedRoles": [],
+    "packages": [],
+    "schemas": [
+      "information_schema",
+      "pg_catalog",
+      "pg_toast",
+      "public"
+    ],
+    "searchPath": [
+      "pg_catalog",
+      "public"
+    ],
+    "superuser": true,
+    "usableSchemas": [
+      "pg_toast",
+      "pg_catalog",
+      "public",
+      "information_schema"
+    ]
+  },
+  "tables": []
+}

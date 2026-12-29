@@ -1,0 +1,178 @@
+{
+  "afterParserSha256": "f3a8809cf9ce3ff5fce48adb83e1c54dcc597dc862078dcfbd644efbf055cedd",
+  "beforeParserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e",
+  "checks": {
+    "extension_addresses": {
+      "additionalControls": 8,
+      "after": {
+        "invalid": 863,
+        "unsupported": 0,
+        "valid": 135
+      },
+      "baselineObservations": [
+        "Extension addresses 998 {'00000': 135, '0A000': 18, '3F000': 36, '42501': 382, '42703': 18, '42704': 351, '42809': 38, '42P01': 20} guards 100 548f04d3ad183a2d3ab529c3a683ce8d6c3b20a8a5864ca0cfbffbdb9bf5369f"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 998,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Extension addresses 998 {'00000': 135, '0A000': 18, '3F000': 36, '42501': 382, '42703': 18, '42704': 351, '42809': 38, '42P01': 20} guards 100 548f04d3ad183a2d3ab529c3a683ce8d6c3b20a8a5864ca0cfbffbdb9bf5369f"
+      ],
+      "membershipGuards": 100,
+      "native": {
+        "00000": 135,
+        "0A000": 18,
+        "3F000": 36,
+        "42501": 382,
+        "42703": 18,
+        "42704": 351,
+        "42809": 38,
+        "42P01": 20
+      },
+      "resolved": 998,
+      "script": "scripts/check_extension_addresses_cli.py",
+      "scriptSha256": "ab4122f94b2ab8f12d61204860af1ab385dfd50a5d8647dba441d81414bce979"
+    },
+    "identity_actions": {
+      "additionalControls": 132,
+      "after": {
+        "invalid": 117,
+        "unsupported": 0,
+        "valid": 183
+      },
+      "baselineObservations": [
+        "Identity actions 300 {'00000': 183, '22023': 90, '42501': 27} guards 132 cached 45 a65f1e700119e0572d951dbd4c67bc8e5c0aec5b8ebc55b79935546f03cd5019"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 300,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Identity actions 300 {'00000': 183, '22023': 90, '42501': 27} guards 132 cached 45 a65f1e700119e0572d951dbd4c67bc8e5c0aec5b8ebc55b79935546f03cd5019"
+      ],
+      "native": {
+        "00000": 183,
+        "22023": 90,
+        "42501": 27
+      },
+      "resolved": 300,
+      "script": "scripts/check_identity_actions_cli.py",
+      "scriptSha256": "53c04340f692e8f22dfd2bb228aa0507b8a220bfb14d5a505c4b44bc66f111bb",
+      "separateFullSessionResets": {
+        "afterIncorrect": 0,
+        "cases": 45,
+        "priorIncorrectPermission": 7,
+        "priorIncorrectRole": 22
+      }
+    },
+    "plpgsql_aggregate_calls": {
+      "additionalControls": 27,
+      "after": {
+        "invalid": 214,
+        "unsupported": 0,
+        "valid": 466
+      },
+      "baselineObservations": [
+        "Ordered PL/pgSQL aggregate calls 680 {'00000': 466, '22003': 194, '22012': 20} 4c9be895124069a3747fc43654e42b445c9f8ad00d3ce933ab3b535cc4d1813d"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 680,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Ordered PL/pgSQL aggregate calls 680 {'00000': 466, '22003': 194, '22012': 20} 4c9be895124069a3747fc43654e42b445c9f8ad00d3ce933ab3b535cc4d1813d"
+      ],
+      "groups": 340,
+      "native": {
+        "00000": 466,
+        "22003": 194,
+        "22012": 20
+      },
+      "resolved": 680,
+      "script": "scripts/check_plpgsql_aggregate_calls_cli.py",
+      "scriptSha256": "3a6e6379c872368bf513dd7d19b0b484f5b477dc77ce17fa243c0c11ac016ef3"
+    },
+    "polymorphic_aggregates": {
+      "additionalControls": 15,
+      "after": {
+        "invalid": 1748,
+        "unsupported": 0,
+        "valid": 1123
+      },
+      "baselineObservations": [
+        "Aggregate callers 2871 {'sql': {'00000': 880, '42703': 320, '42803': 480, '42804': 80, '42883': 160, '42P01': 240, '42P10': 80}, 'plpgsql': {'00000': 187, '22003': 2, '42703': 68, '42803': 102, '42804': 17, '42883': 38, '42P01': 51, '42P10': 17}, 'record': {'00000': 56, '42701': 12, '42702': 12, '42703': 12, '42803': 13, '42804': 12, '42883': 12, '42P13': 20}} 2479efbc8402d9430c0b0a3e846f82a8de9d8865730ecc66e95d0a26e6abe7dc"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 2871,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 187,
+          "22003": 2,
+          "42703": 68,
+          "42803": 102,
+          "42804": 17,
+          "42883": 38,
+          "42P01": 51,
+          "42P10": 17
+        },
+        "record": {
+          "00000": 56,
+          "42701": 12,
+          "42702": 12,
+          "42703": 12,
+          "42803": 13,
+          "42804": 12,
+          "42883": 12,
+          "42P13": 20
+        },
+        "sql": {
+          "00000": 880,
+          "42703": 320,
+          "42803": 480,
+          "42804": 80,
+          "42883": 160,
+          "42P01": 240,
+          "42P10": 80
+        }
+      },
+      "candidateObservations": [
+        "Aggregate callers 2871 {'sql': {'00000': 880, '42703': 320, '42803': 480, '42804': 80, '42883': 160, '42P01': 240, '42P10': 80}, 'plpgsql': {'00000': 187, '22003': 2, '42703': 68, '42803': 102, '42804': 17, '42883': 38, '42P01': 51, '42P10': 17}, 'record': {'00000': 56, '42701': 12, '42702': 12, '42703': 12, '42803': 13, '42804': 12, '42883': 12, '42P13': 20}} 2479efbc8402d9430c0b0a3e846f82a8de9d8865730ecc66e95d0a26e6abe7dc"
+      ],
+      "native": {
+        "00000": 1123,
+        "22003": 2,
+        "42701": 12,
+        "42702": 12,
+        "42703": 400,
+        "42803": 595,
+        "42804": 109,
+        "42883": 210,
+        "42P01": 291,
+        "42P10": 97,
+        "42P13": 20
+      },
+      "resolved": 2871,
+      "script": "scripts/check_polymorphic_aggregates_cli.py",
+      "scriptSha256": "13e200b2bff6e3aaebdf171d0c8d3c4306a3b4630c158af72afeb54698c36b58"
+    }
+  },
+  "countedChecks": [
+    "identity_actions",
+    "extension_addresses",
+    "polymorphic_aggregates",
+    "plpgsql_aggregate_calls"
+  ],
+  "netReduction": 4849,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 4849,
+  "scope": "Identity actions use tables alone or schemaState. Extension checks assume supplied extensionState. Aggregate calls assume installation and supplied bindings. Additional controls and the separate full-session reset check are excluded.",
+  "unit": "One invocation or statement per test context in each comparison. Source and canonical spellings count together."
+}

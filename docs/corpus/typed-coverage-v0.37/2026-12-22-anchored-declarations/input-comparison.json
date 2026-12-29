@@ -1,0 +1,54 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 31,
+  "transitions": [
+   [
+    "alter_object.state",
+    "invalid",
+    13
+   ],
+   [
+    "alter_object.state",
+    "valid",
+    7
+   ],
+   [
+    "foreign_table.catalog",
+    "invalid",
+    11
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 31,
+  "transitions": [
+   [
+    "alter_object.state",
+    "invalid",
+    13
+   ],
+   [
+    "alter_object.state",
+    "valid",
+    7
+   ],
+   [
+    "foreign_table.catalog",
+    "invalid",
+    11
+   ]
+  ],
+  "diagnostics": []
+ }
+}

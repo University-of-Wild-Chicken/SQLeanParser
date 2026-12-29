@@ -1,0 +1,457 @@
+{
+  "assuranceChecks": 144,
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "catalogSha256": "31b2db0a3615b7b0846b51cb94231251cf8018505cca22ef1f915ffb3f8c823e",
+  "customInventoryChecks": 18,
+  "forms": 36,
+  "isolationStatements": 10,
+  "native": {
+    "00000": 32,
+    "42883": 4
+  },
+  "observations": [
+    {
+      "columns": [
+        [
+          "nonzero",
+          16
+        ]
+      ],
+      "sqlSha256": "516523e6461ce655a9a8d3373ec4276b30e31215c0119d5a3b3c5bd7c487cd00",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "nonzero",
+          16
+        ]
+      ],
+      "sqlSha256": "298cb7f00bf6f6c9deedbb72bbc503481b2177e3bb4557c8dc00ea953d322081",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "count",
+          20
+        ]
+      ],
+      "sqlSha256": "e56c0ea83b6602f4ef30eb83d1a6a1a61318ae7fe32e597a67504ee99df4daaf",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "count",
+          20
+        ]
+      ],
+      "sqlSha256": "45eac2dacdccd1f0119ddb896ddfd7ea0ba8481b241cb146c99b5c5ff1d7d089",
+      "state": "00000"
+    },
+    {
+      "missingFunction": "f",
+      "sqlSha256": "767dd72e57c6d61568701a0b481133c783772fd216e046c5c19b2fca1bbb6390",
+      "state": "42883"
+    },
+    {
+      "missingFunction": "f",
+      "sqlSha256": "15c23903a3828328961b9121e1e3b46c1fe430a1fd995f1b6c7e116574fa57cf",
+      "state": "42883"
+    },
+    {
+      "registration": {
+        "inputs": [
+          23,
+          23
+        ],
+        "name": "lock_share",
+        "parallel": "s",
+        "result": 23,
+        "schema": "public",
+        "source": "select pg_advisory_xact_lock_shared($1); select 1;"
+      },
+      "sqlSha256": "8081e3dacd3cf3e5f29ebff060d870db75813452929c2a019a3c2b6a4ca039ad",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [
+          23,
+          23
+        ],
+        "name": "lock_share",
+        "parallel": "s",
+        "result": 23,
+        "schema": "public",
+        "source": "SELECT \"pg_advisory_xact_lock_shared\"($1); SELECT 1"
+      },
+      "sqlSha256": "a2df6753691de6fd460973f2a8a2811fb4d324936d0971734a3f209f18c10eb9",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [
+          23,
+          23
+        ],
+        "name": "lock_excl",
+        "parallel": "s",
+        "result": 23,
+        "schema": "public",
+        "source": "select pg_advisory_xact_lock($1); select 1;"
+      },
+      "sqlSha256": "52e47c15166caa3e9afe427617b624732c0eea88d4f4f321b9286bd303b6936a",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [
+          23,
+          23
+        ],
+        "name": "lock_excl",
+        "parallel": "s",
+        "result": 23,
+        "schema": "public",
+        "source": "SELECT \"pg_advisory_xact_lock\"($1); SELECT 1"
+      },
+      "sqlSha256": "0bf6813b3fe35db9c19f17521290fc0ca2939d628482113f50ddf7bc4cd450cb",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [],
+        "name": "ctoast_large_val",
+        "parallel": "u",
+        "result": 25,
+        "schema": "public",
+        "source": "select array_agg(md5(g::text))::text from generate_series(1, 256) g"
+      },
+      "sqlSha256": "528c0b89849cfeca41b4489efac66948336dd7355ebf389dd9625ac1aacae987",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [],
+        "name": "ctoast_large_val",
+        "parallel": "u",
+        "result": 25,
+        "schema": "public",
+        "source": "SELECT CAST(\"array_agg\"(\"md5\"(CAST(\"g\" AS TEXT))) AS TEXT) FROM \"generate_series\"(1, 256) AS \"g\""
+      },
+      "sqlSha256": "31067be52de5bb82bafaef919ca41e06929b75bd151c50d88f058c19a3f852ca",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock",
+          2278
+        ],
+        [
+          "sess",
+          23
+        ],
+        [
+          "lock",
+          23
+        ]
+      ],
+      "sqlSha256": "1dc21936738a5c5094f22ba837f92ad6e5ec1e195927f01a355923236649ac71",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock",
+          2278
+        ],
+        [
+          "sess",
+          23
+        ],
+        [
+          "lock",
+          23
+        ]
+      ],
+      "sqlSha256": "03da342f3cded216d32de1b428d1873de8120a87c69e3ad3a8abe90784c0c981",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "tablename",
+          2205
+        ]
+      ],
+      "sqlSha256": "41db0a6916864004921f8f2d4dc6faec04739cb9eb794c52a8e7818090e80516",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "tablename",
+          2205
+        ]
+      ],
+      "sqlSha256": "b98b0ed394bfdd93ea2c3b2977e9609cf80878d4a9f3b253da9b68df70d0e9d8",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock",
+          2278
+        ]
+      ],
+      "sqlSha256": "5b431119fae2f8fa7530c0558ba70ee0ee47bb5529feb4fece1210c2f45e4136",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock",
+          2278
+        ]
+      ],
+      "sqlSha256": "1c46864ae97206e850bfee75c6f1e9edcd6c462d548a39c47406093bfd57bf9e",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock",
+          2278
+        ],
+        [
+          "pg_advisory_lock",
+          2278
+        ],
+        [
+          "pg_advisory_lock",
+          2278
+        ]
+      ],
+      "sqlSha256": "3e5afc6d95362281998343762da4fc1803a607fdb2df91acdf3d746e02bc94fc",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock",
+          2278
+        ],
+        [
+          "pg_advisory_lock",
+          2278
+        ],
+        [
+          "pg_advisory_lock",
+          2278
+        ]
+      ],
+      "sqlSha256": "942b25dbbc8f00bb444477b434fdb80dcb1d8dbb2772c1bddd1e552833d335d9",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock_shared",
+          2278
+        ],
+        [
+          "i",
+          23
+        ],
+        [
+          "j",
+          23
+        ]
+      ],
+      "sqlSha256": "d8208d3aa2f63dbc4fee0be1bb095f2d19ec54f274fcb8938f915600d8337518",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock_shared",
+          2278
+        ],
+        [
+          "i",
+          23
+        ],
+        [
+          "j",
+          23
+        ]
+      ],
+      "sqlSha256": "3a2cc29dd9d612220611f8153251c46acbda5df06f4999b4cf32795c391d2a29",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock_shared",
+          2278
+        ]
+      ],
+      "sqlSha256": "09efc2b4eae53dcd2ca6c5d2fe533165ec23f4d2671ce4ac6bb1cb8572d3d33a",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_lock_shared",
+          2278
+        ]
+      ],
+      "sqlSha256": "2528b66d60aa24fc525b8026ebf080f3e3057d81e3cc0786828c6959bac7cd5a",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "t",
+          2205
+        ]
+      ],
+      "sqlSha256": "6eb00da4d2f7c22722797d7058cdf54c0d5e52c336c1b05269dbedc6630028a8",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "t",
+          2205
+        ]
+      ],
+      "sqlSha256": "a87880d4b580fe3d4bed668b426092786e9631353cc3599316a41ef3c32acc89",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [
+          23,
+          23
+        ],
+        "name": "guard_key",
+        "parallel": "s",
+        "result": 23,
+        "schema": "public",
+        "source": "SELECT pg_advisory_xact_lock_shared($2,$1); SELECT 9"
+      },
+      "sqlSha256": "6c85e6b038adc767838f4ae1f58060ade9e8283e87dbbf982d6c2484a538db00",
+      "state": "00000"
+    },
+    {
+      "registration": {
+        "inputs": [
+          23,
+          23
+        ],
+        "name": "guard_key",
+        "parallel": "s",
+        "result": 23,
+        "schema": "public",
+        "source": "SELECT \"pg_advisory_xact_lock_shared\"($2, $1); SELECT 9"
+      },
+      "sqlSha256": "4913c28f37dd83e629fdf8b483b2a8c22c20484362aa3ecc58f83690347bb280",
+      "state": "00000"
+    },
+    {
+      "missingFunction": "absent_key",
+      "sqlSha256": "5c68f8169ba10b669086244965161e420fc60cfe9e8c08a05defc93e69521c98",
+      "state": "42883"
+    },
+    {
+      "missingFunction": "absent_key",
+      "sqlSha256": "b2e2f4898451a47e99914fd9d461e30833bc9377e558126a3a4b38f65e662cb5",
+      "state": "42883"
+    },
+    {
+      "columns": [
+        [
+          "count",
+          20
+        ]
+      ],
+      "sqlSha256": "0b91071239050bfaf999c5b9cf682668e47fe1beb3e60c55fee88375b3745455",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "count",
+          20
+        ]
+      ],
+      "sqlSha256": "782045eac55725845aefaa48d1f608d4ab49ad118bbbc337c7627bb709a943b6",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pending",
+          16
+        ]
+      ],
+      "sqlSha256": "989855533a01e925fcad17b24297c25fa2acf5859f990d2cfde6f8034c91486d",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pending",
+          16
+        ]
+      ],
+      "sqlSha256": "545f1d0d7b528ab5167c7d2623586482ae352094d06acdb89f76a0d80411376e",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_xact_lock",
+          2278
+        ],
+        [
+          "k",
+          23
+        ]
+      ],
+      "sqlSha256": "9a8f35f71729aaa908bdafb4841914c00c4e62589672b121793c612f68f373c1",
+      "state": "00000"
+    },
+    {
+      "columns": [
+        [
+          "pg_advisory_xact_lock",
+          2278
+        ],
+        [
+          "k",
+          23
+        ]
+      ],
+      "sqlSha256": "55435167a0500fbeb1b98c3b3b53fba9431b4d77e631fd0659f50d0b9380a0e9",
+      "state": "00000"
+    }
+  ],
+  "postgresql": "16.15",
+  "reviewedSha256": "99a1521ab8bfdda60fa7a2b3b3cd92fcba822396de8b024eda3033527c1f28cd",
+  "typed": {
+    "default": {
+      "invalid": 4,
+      "valid": 32
+    },
+    "explicit": {
+      "invalid": 4,
+      "valid": 32
+    }
+  },
+  "variations": 8
+}

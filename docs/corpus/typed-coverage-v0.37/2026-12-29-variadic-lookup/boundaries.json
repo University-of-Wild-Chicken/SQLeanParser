@@ -1,0 +1,424 @@
+{
+  "binarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "controls": [
+    {
+      "canonical": "SELECT \"abs\"('1') AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "label": "unknown-string",
+      "postgresql": {
+        "collation": null,
+        "declaredInputOids": [
+          701
+        ],
+        "name": "abs",
+        "outputOid": 701,
+        "schema": "pg_catalog",
+        "sqlstate": "00000",
+        "stockOid": 1395,
+        "typmod": -1
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs('1') AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.abs(integer) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    },
+    {
+      "canonical": "SELECT \"pg_get_viewdef\"(NULL, 1) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "label": "wider-stock",
+      "postgresql": {
+        "collation": "default",
+        "declaredInputOids": [
+          26,
+          23
+        ],
+        "name": "pg_get_viewdef",
+        "outputOid": 25,
+        "schema": "pg_catalog",
+        "sqlstate": "00000",
+        "stockOid": 3159,
+        "typmod": -1
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT pg_get_viewdef(NULL, 1) AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.pg_get_viewdef(boolean) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    },
+    {
+      "canonical": "SELECT \"power\"(CAST(1 AS SMALLINT), NULL) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "label": "known-conversion",
+      "postgresql": {
+        "collation": null,
+        "declaredInputOids": [
+          701,
+          701
+        ],
+        "name": "power",
+        "outputOid": 701,
+        "schema": "pg_catalog",
+        "sqlstate": "00000",
+        "stockOid": 1368,
+        "typmod": -1
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT power(1::smallint, NULL) AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.power(boolean, boolean) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    },
+    {
+      "canonical": "SELECT (\"abs\"(1) + \"abs\"(2)) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "label": "multiple-calls",
+      "postgresql": {
+        "sqlstate": "42883"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(1) + abs(2) AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.abs(integer) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    },
+    {
+      "canonical": "SELECT \"abs\"(NULL) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "double precision"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutine": {
+          "inputs": [
+            "double precision"
+          ],
+          "kind": "function",
+          "name": "abs",
+          "result": "double precision",
+          "schema": "pg_catalog",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "stockOid": 1395,
+          "variadicNotation": false
+        }
+      },
+      "label": "validated-argument",
+      "postgresql": {
+        "collation": null,
+        "declaredInputOids": [
+          701
+        ],
+        "name": "abs",
+        "outputOid": 701,
+        "schema": "pg_catalog",
+        "sqlstate": "00000",
+        "stockOid": 1395,
+        "typmod": -1
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(NULL) AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.abs(integer) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    },
+    {
+      "canonical": "SELECT \"gcd\"(NULL, VARIADIC NULL) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42725",
+          "message": "More than one visible routine matches the effective argument types"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleAmbiguity": {
+          "candidateInputs": [
+            [
+              "bigint",
+              "bigint"
+            ],
+            [
+              "integer",
+              "integer"
+            ],
+            [
+              "numeric",
+              "numeric"
+            ]
+          ],
+          "candidates": 3,
+          "inputs": [
+            "unknown",
+            "unknown"
+          ],
+          "name": "gcd",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "variadicNotation": true
+        }
+      },
+      "label": "marked-tie",
+      "postgresql": {
+        "sqlstate": "42725"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT gcd(NULL, VARIADIC NULL) AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.gcd(VARIADIC text[]) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    },
+    {
+      "canonical": "SELECT \"gcd\"(NULL, NULL) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutine": {
+          "inputs": [
+            "text[]"
+          ],
+          "kind": "function",
+          "name": "gcd",
+          "result": "boolean",
+          "schema": "public",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "stockOid": null,
+          "variadic": {
+            "element": "text",
+            "expanded": 2
+          },
+          "variadicNotation": false
+        }
+      },
+      "label": "unknowns-expanded",
+      "postgresql": {
+        "collation": null,
+        "declaredInputOids": [
+          1009
+        ],
+        "name": "gcd",
+        "outputOid": 16,
+        "schema": "public",
+        "sqlstate": "00000",
+        "stockOid": null,
+        "typmod": -1
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT gcd(NULL, NULL) AS v",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.gcd(VARIADIC text[]) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+          ],
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ]
+        },
+        "tables": []
+      }
+    }
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "35febbfaabb278575fd8136558c949e50591ada5233af0b9064880d783e9b5e1",
+  "serverVersion": 160015
+}

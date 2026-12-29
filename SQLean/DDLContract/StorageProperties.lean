@@ -21,6 +21,15 @@ structure AttributeSetting where
   identity : Option Name := none
   deriving BEq, Repr, Inhabited
 
+/-- Creation-time sequence settings. The restart point can differ from
+START. No observation of a later nextval is implied. -/
+structure SequenceSettings where
+  first : Int
+  cache : Int
+  cycle : Bool
+  persistence : Name
+  deriving BEq, Repr, Inhabited
+
 structure OwnedSequence where
   name : Name
   column : Name
@@ -30,6 +39,7 @@ structure OwnedSequence where
   increment : Int
   min : Int
   max : Int
+  settings? : Option SequenceSettings := none
   deriving BEq, Repr, Inhabited
 
 structure ConstraintIndex where
@@ -360,7 +370,67 @@ def sequenceFor (s : TableNamespace.State) (target : ObjectName) (col : Column) 
   guard ((opts.map SequenceContract.optionKey).Nodup && opts.all (fun | .start _ | .increment _ => true | _ => false))
   let p := SequenceContract.parameters none (.asType kind :: opts)
   guard p.legal
-  return ⟨n,col.name,dependency,kind.sql,p.start,p.increment,p.min,p.max⟩
+  return ⟨n,col.name,dependency,kind.sql,p.start,p.increment,p.min,p.max,none⟩
+
+/-- Identity supplies the sequence type and the internal dependency itself.
+Explicit owners other than NONE would require a separate relation lookup. -/
+def identityParameter? : IdentityOption → Option SequenceOption
+  | .start n => some (.start n)
+  | .increment n => some (.increment n)
+  | .cycle b => some (.cycle b)
+  | .minimum n => some (.minimum n)
+  | .maximum n => some (.maximum n)
+  | .restart n => some (.restart n)
+  | .cache n => some (.cache n)
+  | .logged b => some (.logged b)
+  | .sequenceName ns => some (.sequenceName ns)
+  | .ownedBy ["none"] => some (.owned none)
+  | _ => none
+
+def identityParameters (kind : SequenceType) (opts : List SequenceOption) :=
+  SequenceContract.parameters none (.asType kind :: opts)
+
+private def identityName (target : ObjectName) (col : Column) (opts : List SequenceOption) : Option Name :=
+  match opts.findSome? (fun | .sequenceName ns => some ns | _ => none) with
+  | none => some (target.2 ++ "_" ++ col.name ++ "_seq")
+  | some [n] => some n
+  | some [ns,n] => if ns == target.1 then some n else none
+  | _ => none
+
+def identitySequence (s : TableNamespace.State) (target : ObjectName) (col : Column)
+    (kind : SequenceType) (table : TablePersistence) (written : List IdentityOption) :
+    Option OwnedSequence := do
+  let opts ← written.mapM identityParameter?
+  guard (opts.map SequenceContract.optionKey).Nodup
+  let name ← identityName target col opts
+  guard (exactName name && !s.relations.contains (target.1,name) && name != target.2)
+  let flag := opts.findSome? (fun | .logged b => some b | _ => none)
+  guard (table != .temporary || flag.isNone)
+  let persistence := if table == .temporary then "t" else
+    if flag.getD (table == .permanent) then "p" else "u"
+  let p := identityParameters kind opts
+  guard p.legal
+  let settings := if p.last != p.start || p.cache != 1 || p.cycle || flag.isSome then
+      some (SequenceSettings.mk p.last p.cache p.cycle persistence)
+    else none
+  return ⟨name,col.name,"i",kind.sql,p.start,p.increment,p.min,p.max,settings⟩
+
+theorem identitySequence_parameters
+    (ok : identitySequence s target col kind table written = some seq) :
+    ∃ opts, written.mapM identityParameter? = some opts ∧
+      (opts.map SequenceContract.optionKey).Nodup ∧
+      (identityParameters kind opts).legal = true ∧
+      seq.column = col.name ∧ seq.dependency = "i" ∧
+      seq.start = (identityParameters kind opts).start ∧
+      seq.increment = (identityParameters kind opts).increment ∧
+      seq.min = (identityParameters kind opts).min ∧
+      seq.max = (identityParameters kind opts).max := by
+  simp only [identitySequence, bind, guard, pure, Option.bind_eq_some_iff] at ok
+  rcases ok with ⟨opts,h,_,keys,_,_,_,_,_,_,_,valid,eq⟩
+  cases eq
+  split at keys <;> try contradiction
+  split at valid <;> try contradiction
+  exact ⟨opts,h,by assumption,by assumption,rfl,rfl,rfl,rfl,rfl,rfl⟩
 
 /-- A finite catalog of fixed, non-pseudo base and range types used without type modifiers. -/
 def plainNominals := ["char","oid","tid","macaddr","inet","cidr","int4range","pg_lsn","box","circle",

@@ -181,7 +181,27 @@ def check(binary, local_bin, empty):
     for (sql, canonical), (state, _, effect) in zip(pairs, observed, strict=True):
         for text in (sql, canonical):
             typed_result, stable = typed(binary, text)
-            require(canonical == stable and typed(binary, text, empty)[0]["status"] == "unsupported", text)
+            require(canonical == stable, text)
+            compact = typed(binary, text, empty)[0]
+            if sql == "DROP INDEX CONCURRENTLY IF EXISTS pg_type_oid_index CASCADE":
+                require(compact["status"] == "invalid" and compact["diagnostic"]["code"] == "object_drop.impossible"
+                        and compact["staticContract"]["kind"] == "object-drop-prerequisites", (text, compact))
+            elif sql.startswith(("COMMENT ON TYPE information_schema.", "COMMENT ON DOMAIN information_schema.",
+                                 "ALTER LANGUAGE plpgsql OWNER TO no_such_role", "ALTER EXTENSION plpgsql ADD ")):
+                from check_stock_addresses_cli import restore
+                restore(compact, state)
+                if state == "00000":
+                    member = compact["addressLookup"]
+                    change = effect["addMember"]
+                    require(member["kind"] == "membership" and member["extensionOid"] == change["extensionOid"]
+                            and all(member[k] == v for k, v in change["target"].items())
+                            and not compact["catalogUnchanged"], (text, compact, effect))
+            elif sql.startswith("DROP TYPE pg_catalog."):
+                from check_object_visibility_cli import restore
+                restore(compact, state)
+            else:
+                from check_initial_standalone_objects_cli import restore as prior_object
+                prior_object(compact, state, fresh=typed_result)
             for tier in ("contract", "checked"):
                 result = assurance(binary, text, tier)
                 if tier == "contract":

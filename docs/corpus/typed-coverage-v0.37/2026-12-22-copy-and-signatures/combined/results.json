@@ -1,0 +1,2831 @@
+{
+  "scope": "16 mutations and two read controls by six wrappers. No static verdict is scored.",
+  "serverVersionNum": 160015,
+  "nativeSetup": [
+    "CREATE ROLE probe_runner NOLOGIN",
+    "CREATE SCHEMA typed_probe AUTHORIZATION probe_runner",
+    "SET LOCAL ROLE probe_runner",
+    "SET LOCAL search_path = typed_probe, pg_catalog",
+    "CREATE TYPE cell AS (x int)",
+    "CREATE TABLE dst(id int PRIMARY KEY, c cell, a cell[])",
+    "INSERT INTO dst(id) VALUES (1)",
+    "CREATE TABLE observed(x int NOT NULL, y int NOT NULL)"
+  ],
+  "nativeMode": "Rollback per spelling. Require (2,3), unchanged controls and exact mutation fields.",
+  "binarySha256": {
+    "prior": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc",
+    "first": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+  },
+  "probeSha256": "2da5a9bb9960430e5a9f202b99b209e453a9a2b9cb8dc803ffe44e1fd06b3186",
+  "nativeCounts": {
+    "00000": 108
+  },
+  "typedCounts": {
+    "prior": {
+      "typed": 70,
+      "typed-unavailable": 38
+    },
+    "first": {
+      "typed": 70,
+      "typed-unavailable": 38
+    }
+  },
+  "canonicalNativeRoundTrips": {
+    "prior": 58,
+    "first": 58
+  },
+  "canonicalNativeMatches": {
+    "prior": 70,
+    "first": 70
+  },
+  "quotedSourceOnly": {
+    "prior": 12,
+    "first": 12
+  },
+  "cases": [
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "update",
+        "bodyTag": "update",
+        "astSha256": "39be2873ab7460493adb2cac53746755140022a169e478f99cb2c34504350a1a",
+        "canonicalAstSha256": "39be2873ab7460493adb2cac53746755140022a169e478f99cb2c34504350a1a",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "update",
+        "bodyTag": "update",
+        "astSha256": "39be2873ab7460493adb2cac53746755140022a169e478f99cb2c34504350a1a",
+        "canonicalAstSha256": "39be2873ab7460493adb2cac53746755140022a169e478f99cb2c34504350a1a",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "routine",
+        "bodyTag": "update",
+        "astSha256": "e21d96bcac3c91d039bfca454b15bb1ab3b90c79f9afb757e75fc028b2439fa1",
+        "canonicalAstSha256": "e21d96bcac3c91d039bfca454b15bb1ab3b90c79f9afb757e75fc028b2439fa1",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "routine",
+        "bodyTag": "update",
+        "astSha256": "e21d96bcac3c91d039bfca454b15bb1ab3b90c79f9afb757e75fc028b2439fa1",
+        "canonicalAstSha256": "e21d96bcac3c91d039bfca454b15bb1ab3b90c79f9afb757e75fc028b2439fa1",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "routine",
+        "bodyTag": "update",
+        "astSha256": "21ad24026abaae0ffd3ad1da1c7589b3a00e97eeb029b28151a5131e158a0eaa",
+        "canonicalAstSha256": "21ad24026abaae0ffd3ad1da1c7589b3a00e97eeb029b28151a5131e158a0eaa",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "routine",
+        "bodyTag": "update",
+        "astSha256": "21ad24026abaae0ffd3ad1da1c7589b3a00e97eeb029b28151a5131e158a0eaa",
+        "canonicalAstSha256": "21ad24026abaae0ffd3ad1da1c7589b3a00e97eeb029b28151a5131e158a0eaa",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 188 }\n  { position := { offset := 186, line := 1, column := 187 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 188 }\n  { position := { offset := 186, line := 1, column := 187 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "mutation",
+        "astSha256": "8aeac3d6aae3d8fc6ea606c6276f471c7e0196fbfa944f9c92a68055cab1d43b",
+        "canonicalAstSha256": "8aeac3d6aae3d8fc6ea606c6276f471c7e0196fbfa944f9c92a68055cab1d43b",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "mutation",
+        "astSha256": "8aeac3d6aae3d8fc6ea606c6276f471c7e0196fbfa944f9c92a68055cab1d43b",
+        "canonicalAstSha256": "8aeac3d6aae3d8fc6ea606c6276f471c7e0196fbfa944f9c92a68055cab1d43b",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "mutation",
+        "astSha256": "2e4449c2da18bffd10ee6f474c869209384cf91345115864216ef534bdab0313",
+        "canonicalAstSha256": "2e4449c2da18bffd10ee6f474c869209384cf91345115864216ef534bdab0313",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "mutation",
+        "astSha256": "2e4449c2da18bffd10ee6f474c869209384cf91345115864216ef534bdab0313",
+        "canonicalAstSha256": "2e4449c2da18bffd10ee6f474c869209384cf91345115864216ef534bdab0313",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "select",
+      "wrapper": "direct",
+      "sql": "SELECT 2,3",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "SELECT 2, 3;",
+        "astTag": "query",
+        "bodyTag": "query",
+        "astSha256": "25282e56b45ec5970eb99df221035f0ea69eb9563e53e98221ef6887bee68181",
+        "canonicalAstSha256": "25282e56b45ec5970eb99df221035f0ea69eb9563e53e98221ef6887bee68181",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "SELECT 2, 3;",
+        "astTag": "query",
+        "bodyTag": "query",
+        "astSha256": "25282e56b45ec5970eb99df221035f0ea69eb9563e53e98221ef6887bee68181",
+        "canonicalAstSha256": "25282e56b45ec5970eb99df221035f0ea69eb9563e53e98221ef6887bee68181",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "select",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC SELECT 2,3; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC SELECT 2, 3; END;",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "354048f650f80c90277d5de37e00ea8ceca24150b6574de636714f97e8167fa3",
+        "canonicalAstSha256": "354048f650f80c90277d5de37e00ea8ceca24150b6574de636714f97e8167fa3",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC SELECT 2, 3; END;",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "354048f650f80c90277d5de37e00ea8ceca24150b6574de636714f97e8167fa3",
+        "canonicalAstSha256": "354048f650f80c90277d5de37e00ea8ceca24150b6574de636714f97e8167fa3",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "select",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ SELECT 2,3 $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'SELECT 2, 3';",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "826bbd271304890cd977cfe56d5cab084ca74ccb9886d4fdb10bf76ddef7d0c5",
+        "canonicalAstSha256": "826bbd271304890cd977cfe56d5cab084ca74ccb9886d4fdb10bf76ddef7d0c5",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'SELECT 2, 3';",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "826bbd271304890cd977cfe56d5cab084ca74ccb9886d4fdb10bf76ddef7d0c5",
+        "canonicalAstSha256": "826bbd271304890cd977cfe56d5cab084ca74ccb9886d4fdb10bf76ddef7d0c5",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "select",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY SELECT 2,3; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY SELECT 2, 3; END';",
+        "astTag": "routine",
+        "bodyTag": "returnRows",
+        "astSha256": "c5cd3ad7ddeebd689023a1d0e02e043291e042c2382f0a66f27e11ba497b23bf",
+        "canonicalAstSha256": "c5cd3ad7ddeebd689023a1d0e02e043291e042c2382f0a66f27e11ba497b23bf",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY SELECT 2, 3; END';",
+        "astTag": "routine",
+        "bodyTag": "returnRows",
+        "astSha256": "c5cd3ad7ddeebd689023a1d0e02e043291e042c2382f0a66f27e11ba497b23bf",
+        "canonicalAstSha256": "c5cd3ad7ddeebd689023a1d0e02e043291e042c2382f0a66f27e11ba497b23bf",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "select",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN SELECT 2,3 INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN SELECT 2, 3 INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "selectInto",
+        "astSha256": "cf3a00b1c2bf4234da07f232670f5bec2848674a15050436c5b7bb2bba40d0d3",
+        "canonicalAstSha256": "cf3a00b1c2bf4234da07f232670f5bec2848674a15050436c5b7bb2bba40d0d3",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN SELECT 2, 3 INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "selectInto",
+        "astSha256": "cf3a00b1c2bf4234da07f232670f5bec2848674a15050436c5b7bb2bba40d0d3",
+        "canonicalAstSha256": "cf3a00b1c2bf4234da07f232670f5bec2848674a15050436c5b7bb2bba40d0d3",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "select",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN SELECT 2,3 INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN SELECT 2, 3 INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "selectInto",
+        "astSha256": "124869de0d283540f89dcdd50250081cf100917bac4982dad46a823fd0266809",
+        "canonicalAstSha256": "124869de0d283540f89dcdd50250081cf100917bac4982dad46a823fd0266809",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN SELECT 2, 3 INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "selectInto",
+        "astSha256": "124869de0d283540f89dcdd50250081cf100917bac4982dad46a823fd0266809",
+        "canonicalAstSha256": "124869de0d283540f89dcdd50250081cf100917bac4982dad46a823fd0266809",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "readCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (SELECT 2,3) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "query",
+        "bodyTag": "query",
+        "astSha256": "a438bd1f902b95c1eec62856c50af7f058a414f5bf83ab48fe311fefc885ccfe",
+        "canonicalAstSha256": "a438bd1f902b95c1eec62856c50af7f058a414f5bf83ab48fe311fefc885ccfe",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "query",
+        "bodyTag": "query",
+        "astSha256": "a438bd1f902b95c1eec62856c50af7f058a414f5bf83ab48fe311fefc885ccfe",
+        "canonicalAstSha256": "a438bd1f902b95c1eec62856c50af7f058a414f5bf83ab48fe311fefc885ccfe",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "readCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (SELECT 2,3) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "17d36e13b5f2a9296daa08c870ee2b78869940dc201bd40c82af1f9226428bbf",
+        "canonicalAstSha256": "17d36e13b5f2a9296daa08c870ee2b78869940dc201bd40c82af1f9226428bbf",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "17d36e13b5f2a9296daa08c870ee2b78869940dc201bd40c82af1f9226428bbf",
+        "canonicalAstSha256": "17d36e13b5f2a9296daa08c870ee2b78869940dc201bd40c82af1f9226428bbf",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "readCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (SELECT 2,3) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "e54e134bb71c325a6c00d4d07f244ce9b8a38c31516abd639d6030a35e306b5a",
+        "canonicalAstSha256": "e54e134bb71c325a6c00d4d07f244ce9b8a38c31516abd639d6030a35e306b5a",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "routine",
+        "bodyTag": "query",
+        "astSha256": "e54e134bb71c325a6c00d4d07f244ce9b8a38c31516abd639d6030a35e306b5a",
+        "canonicalAstSha256": "e54e134bb71c325a6c00d4d07f244ce9b8a38c31516abd639d6030a35e306b5a",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "readCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (SELECT 2,3) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\"; END';",
+        "astTag": "routine",
+        "bodyTag": "returnRows",
+        "astSha256": "3e024d884ef40375b9be5e571301752060a63113f0a7c308beae40fe011cf2d8",
+        "canonicalAstSha256": "3e024d884ef40375b9be5e571301752060a63113f0a7c308beae40fe011cf2d8",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\"; END';",
+        "astTag": "routine",
+        "bodyTag": "returnRows",
+        "astSha256": "3e024d884ef40375b9be5e571301752060a63113f0a7c308beae40fe011cf2d8",
+        "canonicalAstSha256": "3e024d884ef40375b9be5e571301752060a63113f0a7c308beae40fe011cf2d8",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "readCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (SELECT 2,3) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "intoRows",
+        "astSha256": "8ba8d7272f37c62b144362be8680b91dcc1da91f2958f2b27afc83ae687569ee",
+        "canonicalAstSha256": "8ba8d7272f37c62b144362be8680b91dcc1da91f2958f2b27afc83ae687569ee",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "intoRows",
+        "astSha256": "8ba8d7272f37c62b144362be8680b91dcc1da91f2958f2b27afc83ae687569ee",
+        "canonicalAstSha256": "8ba8d7272f37c62b144362be8680b91dcc1da91f2958f2b27afc83ae687569ee",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "select",
+      "assignment": null,
+      "flow": "readCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (SELECT 2,3) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "intoRows",
+        "astSha256": "98cda660805b9d31d76704427906e5784da82ba7e52432109d64607fc9b643ee",
+        "canonicalAstSha256": "98cda660805b9d31d76704427906e5784da82ba7e52432109d64607fc9b643ee",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN WITH \"changed\"(\"u\", \"v\") AS (SELECT 2, 3) SELECT \"u\", \"v\" FROM \"changed\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "intoRows",
+        "astSha256": "98cda660805b9d31d76704427906e5784da82ba7e52432109d64607fc9b643ee",
+        "canonicalAstSha256": "98cda660805b9d31d76704427906e5784da82ba7e52432109d64607fc9b643ee",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "withStatement",
+        "bodyTag": "withStatement",
+        "astSha256": "4cf0c5ae974ff757a54c74a04b5ebe6009036973402b30fda78c4a0b5fcfc2a4",
+        "canonicalAstSha256": "4cf0c5ae974ff757a54c74a04b5ebe6009036973402b30fda78c4a0b5fcfc2a4",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "withStatement",
+        "bodyTag": "withStatement",
+        "astSha256": "4cf0c5ae974ff757a54c74a04b5ebe6009036973402b30fda78c4a0b5fcfc2a4",
+        "canonicalAstSha256": "4cf0c5ae974ff757a54c74a04b5ebe6009036973402b30fda78c4a0b5fcfc2a4",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "566ee05b2f9e97a115d395b63664683b1c61d5eb268dc2f7d2a1881bd4f87a33",
+        "canonicalAstSha256": "566ee05b2f9e97a115d395b63664683b1c61d5eb268dc2f7d2a1881bd4f87a33",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "566ee05b2f9e97a115d395b63664683b1c61d5eb268dc2f7d2a1881bd4f87a33",
+        "canonicalAstSha256": "566ee05b2f9e97a115d395b63664683b1c61d5eb268dc2f7d2a1881bd4f87a33",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "cdd679390a14718a31cc2a462efc514f1ab0216a17f14cdd684dbf4431793c24",
+        "canonicalAstSha256": "cdd679390a14718a31cc2a462efc514f1ab0216a17f14cdd684dbf4431793c24",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "cdd679390a14718a31cc2a462efc514f1ab0216a17f14cdd684dbf4431793c24",
+        "canonicalAstSha256": "cdd679390a14718a31cc2a462efc514f1ab0216a17f14cdd684dbf4431793c24",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 235 }\n  { position := { offset := 233, line := 1, column := 234 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 235 }\n  { position := { offset := 233, line := 1, column := 234 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 253 }\n  { position := { offset := 251, line := 1, column := 252 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 253 }\n  { position := { offset := 251, line := 1, column := 252 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 228 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 228 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "7309443e60d317f1fff64c7d20813c28a7fefa892b31e424bb08cd7dc77b5157",
+        "canonicalAstSha256": "7309443e60d317f1fff64c7d20813c28a7fefa892b31e424bb08cd7dc77b5157",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "7309443e60d317f1fff64c7d20813c28a7fefa892b31e424bb08cd7dc77b5157",
+        "canonicalAstSha256": "7309443e60d317f1fff64c7d20813c28a7fefa892b31e424bb08cd7dc77b5157",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "7d48ef3f2fa519c359442e342722c04929328d449f02aedf7c02f8cf7d2f4ccc",
+        "canonicalAstSha256": "7d48ef3f2fa519c359442e342722c04929328d449f02aedf7c02f8cf7d2f4ccc",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "7d48ef3f2fa519c359442e342722c04929328d449f02aedf7c02f8cf7d2f4ccc",
+        "canonicalAstSha256": "7d48ef3f2fa519c359442e342722c04929328d449f02aedf7c02f8cf7d2f4ccc",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "7764c2c71a69a9d7e1c7343c4471118692571f2a2c1ce831a22486e8d7681f60",
+        "canonicalAstSha256": "cec939f0cadd91248bb56b6cd78c48c38cbdd84b16a35375bbf3a97afb0639f2",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "7764c2c71a69a9d7e1c7343c4471118692571f2a2c1ce831a22486e8d7681f60",
+        "canonicalAstSha256": "cec939f0cadd91248bb56b6cd78c48c38cbdd84b16a35375bbf3a97afb0639f2",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 168 }\n  { position := { offset := 166, line := 1, column := 167 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 168 }\n  { position := { offset := 166, line := 1, column := 167 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "writeTree",
+        "astSha256": "5fb40c1b4ab0d58ddb0e0ed5fabc36cacd7117fbd3989a4742ff9ca9d43d40c8",
+        "canonicalAstSha256": "5fb40c1b4ab0d58ddb0e0ed5fabc36cacd7117fbd3989a4742ff9ca9d43d40c8",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "writeTree",
+        "astSha256": "5fb40c1b4ab0d58ddb0e0ed5fabc36cacd7117fbd3989a4742ff9ca9d43d40c8",
+        "canonicalAstSha256": "5fb40c1b4ab0d58ddb0e0ed5fabc36cacd7117fbd3989a4742ff9ca9d43d40c8",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "writeTree",
+        "astSha256": "721f29a1f49d952bfcb323f1fc4d6837b9bb27dc3833ad2e88aca60ebc93b3ab",
+        "canonicalAstSha256": "721f29a1f49d952bfcb323f1fc4d6837b9bb27dc3833ad2e88aca60ebc93b3ab",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "writeTree",
+        "astSha256": "721f29a1f49d952bfcb323f1fc4d6837b9bb27dc3833ad2e88aca60ebc93b3ab",
+        "canonicalAstSha256": "721f29a1f49d952bfcb323f1fc4d6837b9bb27dc3833ad2e88aca60ebc93b3ab",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "e1757c5e27ecdafc9f0b4c09c047a578bc8232686b271d5c508178cb5bdb97fa",
+        "canonicalAstSha256": "e1757c5e27ecdafc9f0b4c09c047a578bc8232686b271d5c508178cb5bdb97fa",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "e1757c5e27ecdafc9f0b4c09c047a578bc8232686b271d5c508178cb5bdb97fa",
+        "canonicalAstSha256": "e1757c5e27ecdafc9f0b4c09c047a578bc8232686b271d5c508178cb5bdb97fa",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "e7439014894de15390e682195b0390993d4c96cdc5ce36a7de2e0528e3c43656",
+        "canonicalAstSha256": "e7439014894de15390e682195b0390993d4c96cdc5ce36a7de2e0528e3c43656",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "e7439014894de15390e682195b0390993d4c96cdc5ce36a7de2e0528e3c43656",
+        "canonicalAstSha256": "e7439014894de15390e682195b0390993d4c96cdc5ce36a7de2e0528e3c43656",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "f5f9eff336693d4874ec50c20b180880d6539682eac258cc69ab3c5c8e0a2659",
+        "canonicalAstSha256": "98e885c21a432d2b755ff2691613711db8bdc5d223b1b14599be66dbe3d376c7",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "f5f9eff336693d4874ec50c20b180880d6539682eac258cc69ab3c5c8e0a2659",
+        "canonicalAstSha256": "98e885c21a432d2b755ff2691613711db8bdc5d223b1b14599be66dbe3d376c7",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 215 }\n  { position := { offset := 213, line := 1, column := 214 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 215 }\n  { position := { offset := 213, line := 1, column := 214 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 233 }\n  { position := { offset := 231, line := 1, column := 232 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 233 }\n  { position := { offset := 231, line := 1, column := 232 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 208 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 208 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "3eef2939db95bef3b62e6ef1b313c4ab9d2d72d820d20cc28f207b324b7bfdf4",
+        "canonicalAstSha256": "3eef2939db95bef3b62e6ef1b313c4ab9d2d72d820d20cc28f207b324b7bfdf4",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "3eef2939db95bef3b62e6ef1b313c4ab9d2d72d820d20cc28f207b324b7bfdf4",
+        "canonicalAstSha256": "3eef2939db95bef3b62e6ef1b313c4ab9d2d72d820d20cc28f207b324b7bfdf4",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "31353e06bf17025fdc24b8ed0830457b98aede5a8e545f6bb9e63ede55360e1a",
+        "canonicalAstSha256": "31353e06bf17025fdc24b8ed0830457b98aede5a8e545f6bb9e63ede55360e1a",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "31353e06bf17025fdc24b8ed0830457b98aede5a8e545f6bb9e63ede55360e1a",
+        "canonicalAstSha256": "31353e06bf17025fdc24b8ed0830457b98aede5a8e545f6bb9e63ede55360e1a",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "568743d1b368a3cdcb269f4106fd3b78ca138221997d8e25e173bb8610783361",
+        "canonicalAstSha256": "273b41124771867868594f75e8ef429f97c9d10e286779facf1ff383ce20a3aa",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "568743d1b368a3cdcb269f4106fd3b78ca138221997d8e25e173bb8610783361",
+        "canonicalAstSha256": "273b41124771867868594f75e8ef429f97c9d10e286779facf1ff383ce20a3aa",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 176 }\n  { position := { offset := 174, line := 1, column := 175 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 176 }\n  { position := { offset := 174, line := 1, column := 175 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "writeTree",
+        "astSha256": "7547869dfd4ed01f9444c4cd97dbec675c7eb891e4bb97309623a79fb234ff21",
+        "canonicalAstSha256": "7547869dfd4ed01f9444c4cd97dbec675c7eb891e4bb97309623a79fb234ff21",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "writeTree",
+        "astSha256": "7547869dfd4ed01f9444c4cd97dbec675c7eb891e4bb97309623a79fb234ff21",
+        "canonicalAstSha256": "7547869dfd4ed01f9444c4cd97dbec675c7eb891e4bb97309623a79fb234ff21",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "writeTree",
+        "astSha256": "1776e99be1ec5a8095e54081404fc5010a8bfc92b1e2a8b056152451662e5838",
+        "canonicalAstSha256": "1776e99be1ec5a8095e54081404fc5010a8bfc92b1e2a8b056152451662e5838",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "writeTree",
+        "astSha256": "1776e99be1ec5a8095e54081404fc5010a8bfc92b1e2a8b056152451662e5838",
+        "canonicalAstSha256": "1776e99be1ec5a8095e54081404fc5010a8bfc92b1e2a8b056152451662e5838",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "4ccd9aee49583dcf327e8165a510586d06a69ee4378341fefff05398e10d77c1",
+        "canonicalAstSha256": "4ccd9aee49583dcf327e8165a510586d06a69ee4378341fefff05398e10d77c1",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "4ccd9aee49583dcf327e8165a510586d06a69ee4378341fefff05398e10d77c1",
+        "canonicalAstSha256": "4ccd9aee49583dcf327e8165a510586d06a69ee4378341fefff05398e10d77c1",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "4dc6a63f07b02fe26becb915fc06ae4b588cc5c4e8c02c4bf4d9e0dde7282830",
+        "canonicalAstSha256": "4dc6a63f07b02fe26becb915fc06ae4b588cc5c4e8c02c4bf4d9e0dde7282830",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "4dc6a63f07b02fe26becb915fc06ae4b588cc5c4e8c02c4bf4d9e0dde7282830",
+        "canonicalAstSha256": "4dc6a63f07b02fe26becb915fc06ae4b588cc5c4e8c02c4bf4d9e0dde7282830",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c636a232666630e4bb43f21b641c7776a95c106c451af28d9a432eea63814125",
+        "canonicalAstSha256": "af228d41ce1a2354409e66c9e2de35b87598e71b9f1970775e4bcb1f60e2e475",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c636a232666630e4bb43f21b641c7776a95c106c451af28d9a432eea63814125",
+        "canonicalAstSha256": "af228d41ce1a2354409e66c9e2de35b87598e71b9f1970775e4bcb1f60e2e475",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 223 }\n  { position := { offset := 221, line := 1, column := 222 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 223 }\n  { position := { offset := 221, line := 1, column := 222 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 241 }\n  { position := { offset := 239, line := 1, column := 240 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 241 }\n  { position := { offset := 239, line := 1, column := 240 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 216 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 216 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "f867ba2d169c31d14e7645a9b1b44d5f7ca05d26ca52da46e3c2e691033d38e9",
+        "canonicalAstSha256": "f867ba2d169c31d14e7645a9b1b44d5f7ca05d26ca52da46e3c2e691033d38e9",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "f867ba2d169c31d14e7645a9b1b44d5f7ca05d26ca52da46e3c2e691033d38e9",
+        "canonicalAstSha256": "f867ba2d169c31d14e7645a9b1b44d5f7ca05d26ca52da46e3c2e691033d38e9",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "20cc06688feb8569c3924e38c854105d84ef723422695f0f31a960daec468acd",
+        "canonicalAstSha256": "20cc06688feb8569c3924e38c854105d84ef723422695f0f31a960daec468acd",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "20cc06688feb8569c3924e38c854105d84ef723422695f0f31a960daec468acd",
+        "canonicalAstSha256": "20cc06688feb8569c3924e38c854105d84ef723422695f0f31a960daec468acd",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c02cb1a9b1d6940daf1683c3c324def28263e618d17dcfb0d78bb7eb6a743263",
+        "canonicalAstSha256": "46cb101cf7026825015fdfa9bed25528bb13985947c015eb0cb9b1bfdabffae1",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c02cb1a9b1d6940daf1683c3c324def28263e618d17dcfb0d78bb7eb6a743263",
+        "canonicalAstSha256": "46cb101cf7026825015fdfa9bed25528bb13985947c015eb0cb9b1bfdabffae1",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 180 }\n  { position := { offset := 178, line := 1, column := 179 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 180 }\n  { position := { offset := 178, line := 1, column := 179 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "writeTree",
+        "astSha256": "da8d655df551405514c173e6c2e620431f369c5877694ba25e1acb7df0216de2",
+        "canonicalAstSha256": "da8d655df551405514c173e6c2e620431f369c5877694ba25e1acb7df0216de2",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "writeTree",
+        "astSha256": "da8d655df551405514c173e6c2e620431f369c5877694ba25e1acb7df0216de2",
+        "canonicalAstSha256": "da8d655df551405514c173e6c2e620431f369c5877694ba25e1acb7df0216de2",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "writeTree",
+        "astSha256": "62306cac829abd09f48a2aaed4333f21cef2a6bbbba87c0395326dcd391bc383",
+        "canonicalAstSha256": "62306cac829abd09f48a2aaed4333f21cef2a6bbbba87c0395326dcd391bc383",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "writeTree",
+        "astSha256": "62306cac829abd09f48a2aaed4333f21cef2a6bbbba87c0395326dcd391bc383",
+        "canonicalAstSha256": "62306cac829abd09f48a2aaed4333f21cef2a6bbbba87c0395326dcd391bc383",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "962d01705af93ff63e38667308a6b621f825a83ff20d127ecaf43fc3b637e93d",
+        "canonicalAstSha256": "962d01705af93ff63e38667308a6b621f825a83ff20d127ecaf43fc3b637e93d",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "962d01705af93ff63e38667308a6b621f825a83ff20d127ecaf43fc3b637e93d",
+        "canonicalAstSha256": "962d01705af93ff63e38667308a6b621f825a83ff20d127ecaf43fc3b637e93d",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c859798ea5870b8746dc14f8c071469263f7ff56a1ab3ff52a267d4d0c07d958",
+        "canonicalAstSha256": "c859798ea5870b8746dc14f8c071469263f7ff56a1ab3ff52a267d4d0c07d958",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c859798ea5870b8746dc14f8c071469263f7ff56a1ab3ff52a267d4d0c07d958",
+        "canonicalAstSha256": "c859798ea5870b8746dc14f8c071469263f7ff56a1ab3ff52a267d4d0c07d958",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "4b97ac395994c68116f857aca52dd392e1810fdc827b3128ade75630bb9a398c",
+        "canonicalAstSha256": "6af3c1b10f6e00846ed37b1c602f31de36a66f087cecc80591b2148162b71a61",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "4b97ac395994c68116f857aca52dd392e1810fdc827b3128ade75630bb9a398c",
+        "canonicalAstSha256": "6af3c1b10f6e00846ed37b1c602f31de36a66f087cecc80591b2148162b71a61",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 227 }\n  { position := { offset := 225, line := 1, column := 226 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 227 }\n  { position := { offset := 225, line := 1, column := 226 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 245 }\n  { position := { offset := 243, line := 1, column := 244 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 245 }\n  { position := { offset := 243, line := 1, column := 244 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 220 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 220 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "insert",
+        "bodyTag": "insert",
+        "astSha256": "14aeb9abaa9fe676adb8c22d8cf4f5ef80c166189c525ad59c55b60332380174",
+        "canonicalAstSha256": "14aeb9abaa9fe676adb8c22d8cf4f5ef80c166189c525ad59c55b60332380174",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "insert",
+        "bodyTag": "insert",
+        "astSha256": "14aeb9abaa9fe676adb8c22d8cf4f5ef80c166189c525ad59c55b60332380174",
+        "canonicalAstSha256": "14aeb9abaa9fe676adb8c22d8cf4f5ef80c166189c525ad59c55b60332380174",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "routine",
+        "bodyTag": "insert",
+        "astSha256": "e3ecfceb63aad914ca2b2935d303fac7622a2bf950784d99d92c665c584ea17b",
+        "canonicalAstSha256": "e3ecfceb63aad914ca2b2935d303fac7622a2bf950784d99d92c665c584ea17b",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "routine",
+        "bodyTag": "insert",
+        "astSha256": "e3ecfceb63aad914ca2b2935d303fac7622a2bf950784d99d92c665c584ea17b",
+        "canonicalAstSha256": "e3ecfceb63aad914ca2b2935d303fac7622a2bf950784d99d92c665c584ea17b",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "routine",
+        "bodyTag": "insert",
+        "astSha256": "11bc556cec207d8f152a649be1f8364865a5258f222a33bd25d4f1b66afac77f",
+        "canonicalAstSha256": "11bc556cec207d8f152a649be1f8364865a5258f222a33bd25d4f1b66afac77f",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "routine",
+        "bodyTag": "insert",
+        "astSha256": "11bc556cec207d8f152a649be1f8364865a5258f222a33bd25d4f1b66afac77f",
+        "canonicalAstSha256": "11bc556cec207d8f152a649be1f8364865a5258f222a33bd25d4f1b66afac77f",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 234 }\n  { position := { offset := 232, line := 1, column := 233 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 234 }\n  { position := { offset := 232, line := 1, column := 233 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "mutation",
+        "astSha256": "0b694fd12160895965a88767e64f5a5cfecbc86443d5913630c5500c24757295",
+        "canonicalAstSha256": "0b694fd12160895965a88767e64f5a5cfecbc86443d5913630c5500c24757295",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; RETURN NEXT; END';",
+        "astTag": "routine",
+        "bodyTag": "mutation",
+        "astSha256": "0b694fd12160895965a88767e64f5a5cfecbc86443d5913630c5500c24757295",
+        "canonicalAstSha256": "0b694fd12160895965a88767e64f5a5cfecbc86443d5913630c5500c24757295",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "mutation",
+        "astSha256": "035a297447b97f46602c312c52ddb5f85371831bd4b0e9059e906b94f1ececb0",
+        "canonicalAstSha256": "035a297447b97f46602c312c52ddb5f85371831bd4b0e9059e906b94f1ececb0",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"vx\" INTEGER; \"vy\" INTEGER; BEGIN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\" INTO STRICT \"vx\", \"vy\"; INSERT INTO \"observed\" VALUES (\"vx\", \"vy\"); END; END';",
+        "astTag": "doBlock",
+        "bodyTag": "mutation",
+        "astSha256": "035a297447b97f46602c312c52ddb5f85371831bd4b0e9059e906b94f1ececb0",
+        "canonicalAstSha256": "035a297447b97f46602c312c52ddb5f85371831bd4b0e9059e906b94f1ececb0",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "withStatement",
+        "bodyTag": "withStatement",
+        "astSha256": "200946632841310e8ee18d81cb3cb4b180b769fe79c5a63ff56846c78b1b7fa5",
+        "canonicalAstSha256": "200946632841310e8ee18d81cb3cb4b180b769fe79c5a63ff56846c78b1b7fa5",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "withStatement",
+        "bodyTag": "withStatement",
+        "astSha256": "200946632841310e8ee18d81cb3cb4b180b769fe79c5a63ff56846c78b1b7fa5",
+        "canonicalAstSha256": "200946632841310e8ee18d81cb3cb4b180b769fe79c5a63ff56846c78b1b7fa5",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "4fde2ef160b8bc5e68d7c7409cb2f908910557b3a479700bbf2947b6ff490aba",
+        "canonicalAstSha256": "4fde2ef160b8bc5e68d7c7409cb2f908910557b3a479700bbf2947b6ff490aba",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql BEGIN ATOMIC WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "4fde2ef160b8bc5e68d7c7409cb2f908910557b3a479700bbf2947b6ff490aba",
+        "canonicalAstSha256": "4fde2ef160b8bc5e68d7c7409cb2f908910557b3a479700bbf2947b6ff490aba",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "a5204cb01c6867361ae71eafec22a956917d121777e888c3172a5a0e6b1ffc76",
+        "canonicalAstSha256": "a5204cb01c6867361ae71eafec22a956917d121777e888c3172a5a0e6b1ffc76",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE sql AS 'WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "routine",
+        "bodyTag": "withStatement",
+        "astSha256": "a5204cb01c6867361ae71eafec22a956917d121777e888c3172a5a0e6b1ffc76",
+        "canonicalAstSha256": "a5204cb01c6867361ae71eafec22a956917d121777e888c3172a5a0e6b1ffc76",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 281 }\n  { position := { offset := 279, line := 1, column := 280 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 281 }\n  { position := { offset := 279, line := 1, column := 280 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 299 }\n  { position := { offset := 297, line := 1, column := 298 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 299 }\n  { position := { offset := 297, line := 1, column := 298 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 274 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 274 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "f4dfdb590b726eafdc43535c4353f227e470d5352c69a16fcc5d0bf6b0b7beac",
+        "canonicalAstSha256": "f4dfdb590b726eafdc43535c4353f227e470d5352c69a16fcc5d0bf6b0b7beac",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "f4dfdb590b726eafdc43535c4353f227e470d5352c69a16fcc5d0bf6b0b7beac",
+        "canonicalAstSha256": "f4dfdb590b726eafdc43535c4353f227e470d5352c69a16fcc5d0bf6b0b7beac",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "1614c98b18c1803fd67b3414cbabcc13e489ad5e7691447254f148d921c5e4bc",
+        "canonicalAstSha256": "1614c98b18c1803fd67b3414cbabcc13e489ad5e7691447254f148d921c5e4bc",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "1614c98b18c1803fd67b3414cbabcc13e489ad5e7691447254f148d921c5e4bc",
+        "canonicalAstSha256": "1614c98b18c1803fd67b3414cbabcc13e489ad5e7691447254f148d921c5e4bc",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "64b7ca6d14aea7509fd520676fc330c3b81228e74f4a1e0195a81821a12a698f",
+        "canonicalAstSha256": "782a79e5220ab975a9f7d13c8d6f92a5b9550ff6f40182c86358809cb87c66be",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "64b7ca6d14aea7509fd520676fc330c3b81228e74f4a1e0195a81821a12a698f",
+        "canonicalAstSha256": "782a79e5220ab975a9f7d13c8d6f92a5b9550ff6f40182c86358809cb87c66be",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 214 }\n  { position := { offset := 212, line := 1, column := 213 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 214 }\n  { position := { offset := 212, line := 1, column := 213 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 232 }\n  { position := { offset := 230, line := 1, column := 231 }, message := \"in PL/pgSQL routine body: 1:70: expected =\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 232 }\n  { position := { offset := 230, line := 1, column := 231 }, message := \"in PL/pgSQL routine body: 1:70: expected =\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 207 }\n  { position := { offset := 101, line := 1, column := 102 }, message := \"in PL/pgSQL body: expected =\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 207 }\n  { position := { offset := 101, line := 1, column := 102 }, message := \"in PL/pgSQL body: expected =\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "b969e01509872fed131f6fd9ff6b8e225be5422203ae93b4c8661136924e7abb",
+        "canonicalAstSha256": "b969e01509872fed131f6fd9ff6b8e225be5422203ae93b4c8661136924e7abb",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "b969e01509872fed131f6fd9ff6b8e225be5422203ae93b4c8661136924e7abb",
+        "canonicalAstSha256": "b969e01509872fed131f6fd9ff6b8e225be5422203ae93b4c8661136924e7abb",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "7b498cd95c8307239c62885860e6c32f3bdc7bfc5ca2b3702195bcdb01ce4b05",
+        "canonicalAstSha256": "7b498cd95c8307239c62885860e6c32f3bdc7bfc5ca2b3702195bcdb01ce4b05",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "7b498cd95c8307239c62885860e6c32f3bdc7bfc5ca2b3702195bcdb01ce4b05",
+        "canonicalAstSha256": "7b498cd95c8307239c62885860e6c32f3bdc7bfc5ca2b3702195bcdb01ce4b05",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "aa72a7018bf39f2cccf47039a3cfbef45c3928de675f7078c734e1d779f57e90",
+        "canonicalAstSha256": "4568e4f640a83a41cd438279404cd40a37b48add84a305f2a270ddeb40b7ab6b",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "aa72a7018bf39f2cccf47039a3cfbef45c3928de675f7078c734e1d779f57e90",
+        "canonicalAstSha256": "4568e4f640a83a41cd438279404cd40a37b48add84a305f2a270ddeb40b7ab6b",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 261 }\n  { position := { offset := 259, line := 1, column := 260 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 261 }\n  { position := { offset := 259, line := 1, column := 260 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 279 }\n  { position := { offset := 277, line := 1, column := 278 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 279 }\n  { position := { offset := 277, line := 1, column := 278 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 254 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 254 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "a3d66fb0cb8085c76296a80b9c264cb2a8c6e4b3fd3f5b89b2e93e3fa51c0c7e",
+        "canonicalAstSha256": "a3d66fb0cb8085c76296a80b9c264cb2a8c6e4b3fd3f5b89b2e93e3fa51c0c7e",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "a3d66fb0cb8085c76296a80b9c264cb2a8c6e4b3fd3f5b89b2e93e3fa51c0c7e",
+        "canonicalAstSha256": "a3d66fb0cb8085c76296a80b9c264cb2a8c6e4b3fd3f5b89b2e93e3fa51c0c7e",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "b1be990e772f1027426bfaa795a7a4ff9457aeb4f50ac3159487c585cb68e716",
+        "canonicalAstSha256": "b1be990e772f1027426bfaa795a7a4ff9457aeb4f50ac3159487c585cb68e716",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "b1be990e772f1027426bfaa795a7a4ff9457aeb4f50ac3159487c585cb68e716",
+        "canonicalAstSha256": "b1be990e772f1027426bfaa795a7a4ff9457aeb4f50ac3159487c585cb68e716",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "70b19906b0e20cb59e602245b81ab7b5ebdf29a9a514b5e56e7e2cd589cd0ca6",
+        "canonicalAstSha256": "a09fcb1d99d720280838420b11707cc06cef2bdb1d671c62bc332eebeb2512d5",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "70b19906b0e20cb59e602245b81ab7b5ebdf29a9a514b5e56e7e2cd589cd0ca6",
+        "canonicalAstSha256": "a09fcb1d99d720280838420b11707cc06cef2bdb1d671c62bc332eebeb2512d5",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 222 }\n  { position := { offset := 220, line := 1, column := 221 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 222 }\n  { position := { offset := 220, line := 1, column := 221 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 240 }\n  { position := { offset := 238, line := 1, column := 239 },\n    message := \"in PL/pgSQL routine body: 1:70: expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 240 }\n  { position := { offset := 238, line := 1, column := 239 },\n    message := \"in PL/pgSQL routine body: 1:70: expected identifier\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 215 }\n  { position := { offset := 101, line := 1, column := 102 }, message := \"in PL/pgSQL body: expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 215 }\n  { position := { offset := 101, line := 1, column := 102 }, message := \"in PL/pgSQL body: expected identifier\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "93458a876a237a04daf2f347df5b40d6ce27b38f2f7712523686173a9b90f2f3",
+        "canonicalAstSha256": "93458a876a237a04daf2f347df5b40d6ce27b38f2f7712523686173a9b90f2f3",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "93458a876a237a04daf2f347df5b40d6ce27b38f2f7712523686173a9b90f2f3",
+        "canonicalAstSha256": "93458a876a237a04daf2f347df5b40d6ce27b38f2f7712523686173a9b90f2f3",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c93982eddaa4f6e686caf2a72cf973a96368abb31d3cd77df67d6087e4fee19f",
+        "canonicalAstSha256": "c93982eddaa4f6e686caf2a72cf973a96368abb31d3cd77df67d6087e4fee19f",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "c93982eddaa4f6e686caf2a72cf973a96368abb31d3cd77df67d6087e4fee19f",
+        "canonicalAstSha256": "c93982eddaa4f6e686caf2a72cf973a96368abb31d3cd77df67d6087e4fee19f",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "14bb0f4ed5166de86efdd0fb87f73327d500a908702dcff669372a5633257599",
+        "canonicalAstSha256": "bb334c8015b6d3e19be35b90a036a403937fe63de94955a23c1181628b83ad2c",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "14bb0f4ed5166de86efdd0fb87f73327d500a908702dcff669372a5633257599",
+        "canonicalAstSha256": "bb334c8015b6d3e19be35b90a036a403937fe63de94955a23c1181628b83ad2c",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 269 }\n  { position := { offset := 267, line := 1, column := 268 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 269 }\n  { position := { offset := 267, line := 1, column := 268 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 287 }\n  { position := { offset := 285, line := 1, column := 286 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 287 }\n  { position := { offset := 285, line := 1, column := 286 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 262 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 262 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "1d307483d497f49eda7942f77f723560df3bea052547db4ddf1a3fbe301bae2b",
+        "canonicalAstSha256": "1d307483d497f49eda7942f77f723560df3bea052547db4ddf1a3fbe301bae2b",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "1d307483d497f49eda7942f77f723560df3bea052547db4ddf1a3fbe301bae2b",
+        "canonicalAstSha256": "1d307483d497f49eda7942f77f723560df3bea052547db4ddf1a3fbe301bae2b",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "2262959bfc598686131ecdcacd192b9db86e0e84f5704d17e983bd6fc979497e",
+        "canonicalAstSha256": "2262959bfc598686131ecdcacd192b9db86e0e84f5704d17e983bd6fc979497e",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "2262959bfc598686131ecdcacd192b9db86e0e84f5704d17e983bd6fc979497e",
+        "canonicalAstSha256": "2262959bfc598686131ecdcacd192b9db86e0e84f5704d17e983bd6fc979497e",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "79135e6673760550c5519871b753acff5194b326b348d452cd360396c451ce47",
+        "canonicalAstSha256": "6078491142cd5343e08d9c2c0ac43d9a486d067b0b6878a90f2f0ce3f440573f",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "79135e6673760550c5519871b753acff5194b326b348d452cd360396c451ce47",
+        "canonicalAstSha256": "6078491142cd5343e08d9c2c0ac43d9a486d067b0b6878a90f2f0ce3f440573f",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 226 }\n  { position := { offset := 224, line := 1, column := 225 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 226 }\n  { position := { offset := 224, line := 1, column := 225 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 244 }\n  { position := { offset := 242, line := 1, column := 243 },\n    message := \"in PL/pgSQL routine body: 1:70: expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 244 }\n  { position := { offset := 242, line := 1, column := 243 },\n    message := \"in PL/pgSQL routine body: 1:70: expected identifier\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "returning",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 219 }\n  { position := { offset := 101, line := 1, column := 102 }, message := \"in PL/pgSQL body: expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 219 }\n  { position := { offset := 101, line := 1, column := 102 }, message := \"in PL/pgSQL body: expected identifier\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "direct",
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "51ccc93e0e4776d4ea3a4ce338cdb7b8eae8d10a17f80fa2d96c0083b2388bf0",
+        "canonicalAstSha256": "51ccc93e0e4776d4ea3a4ce338cdb7b8eae8d10a17f80fa2d96c0083b2388bf0",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\";",
+        "astTag": "mutationTree",
+        "bodyTag": "mutationTree",
+        "astSha256": "51ccc93e0e4776d4ea3a4ce338cdb7b8eae8d10a17f80fa2d96c0083b2388bf0",
+        "canonicalAstSha256": "51ccc93e0e4776d4ea3a4ce338cdb7b8eae8d10a17f80fa2d96c0083b2388bf0",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "atomic",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL BEGIN ATOMIC WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "da841e36231d6aea0f460533fde1625a75d2cc7897ee7d59c7a52927a7828384",
+        "canonicalAstSha256": "da841e36231d6aea0f460533fde1625a75d2cc7897ee7d59c7a52927a7828384",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" BEGIN ATOMIC WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"; END;",
+        "astTag": "atomicRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "da841e36231d6aea0f460533fde1625a75d2cc7897ee7d59c7a52927a7828384",
+        "canonicalAstSha256": "da841e36231d6aea0f460533fde1625a75d2cc7897ee7d59c7a52927a7828384",
+        "roundTrip": true,
+        "quotedSourceOnly": false,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "quoted",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE SQL AS $$ WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "ea4f2fcad6921ce7258bdb05b53a9573f3d9238e79acad4676bd612cf6dba511",
+        "canonicalAstSha256": "55bf9a1e28b297618d7cab35c556492f7e80cf05a1f1360d1c1ad4dd908efc21",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "CREATE FUNCTION \"mutation_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE \"sql\" AS 'WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") SELECT \"u\", \"v\" FROM \"changed\"';",
+        "astTag": "quotedRoutine",
+        "bodyTag": "mutationTree",
+        "astSha256": "ea4f2fcad6921ce7258bdb05b53a9573f3d9238e79acad4676bd612cf6dba511",
+        "canonicalAstSha256": "55bf9a1e28b297618d7cab35c556492f7e80cf05a1f1360d1c1ad4dd908efc21",
+        "roundTrip": false,
+        "quotedSourceOnly": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "returnQuery",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 273 }\n  { position := { offset := 271, line := 1, column := 272 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 273 }\n  { position := { offset := 271, line := 1, column := 272 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "functionInto",
+      "sql": "CREATE FUNCTION mutation_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; RETURN NEXT; END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 291 }\n  { position := { offset := 289, line := 1, column := 290 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 291 }\n  { position := { offset := 289, line := 1, column := 290 },\n    message := \"in PL/pgSQL routine body: 1:30: expected select\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "flow": "writeCte",
+      "wrapper": "doInto",
+      "sql": "DO $$ DECLARE vx integer; vy integer; BEGIN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) SELECT u,v FROM changed INTO STRICT vx,vy; INSERT INTO observed VALUES(vx,vy); END $$",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 266 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 266 }\n  { position := { offset := 61, line := 1, column := 62 }, message := \"in PL/pgSQL body: expected select\" }"
+      }
+    }
+  ]
+}

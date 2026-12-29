@@ -132,7 +132,7 @@ private def arrays (n : Name) (args : List ScalarInput) : Option (List ScalarTyp
   let same := fun (x : ScalarInput) => x.base.all (·.unmodified == elem)
   match n, rest with
   | "array_dims", [] => return ([array], .text)
-  | "cardinality", [] => return ([array], .int32)
+  | "cardinality", [] | "array_ndims", [] => return ([array], .int32)
   | "array_to_json", [] => return ([array], .json)
   | "array_to_json", [_] => return ([array,.bool], .json)
   | "array_sample", [_] | "trim_array", [_] => return ([array,.int32], array)

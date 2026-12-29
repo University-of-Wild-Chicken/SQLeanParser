@@ -397,7 +397,11 @@ class ArrayPredicatesCliTests(unittest.TestCase):
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 18)
         self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 9)
         self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 7)
-        self.assertEqual(sum(call.args[1] == "rejected" for call in reports.call_args_list), 3)
+        self.assertEqual([call.args for call in reports.call_args_list if call.args[2] == "checked"], [
+            (["--assurance", "checked", f"SELECT ARRAY[1] {op} ARRAY[1]"],
+             "checked", "checked", (("?column?", "bool", False),))
+            for op in ("@>", "<@", "&&")
+        ])
         self.assertEqual(len(invoke.call_args_list), 4)
         scalar_calls = [call for call in reports.call_args_list
                         if call.args[0][-1].endswith("(SELECT ARRAY[1])")]

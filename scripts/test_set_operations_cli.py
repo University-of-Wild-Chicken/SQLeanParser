@@ -249,7 +249,7 @@ class SetOperationsCliTests(unittest.TestCase):
     def test_analysis_observations_reject_failed_unknown_literal_coercions(self):
         rows = checker.boundary_cases()
         self.assertEqual(len(rows), 90)
-        self.assertEqual(Counter(r["status"] for r in rows), {"invalid": 78, "unsupported": 6, "valid": 6})
+        self.assertEqual(Counter(r["status"] for r in rows), {"invalid": 78, "unsupported": 3, "valid": 9})
         conversion = [r for r in rows if r["id"].endswith("unknown-string-conversion")]
         self.assertEqual(len(conversion), 3)
         self.assertTrue(all(r["status"] == "invalid" and r["prepare_state"] == "22P02" for r in conversion))
@@ -268,6 +268,11 @@ class SetOperationsCliTests(unittest.TestCase):
         self.assertEqual(len(scalar_calls), 3)
         self.assertTrue(all(call.args[1:] == ("valid", "contract", (("?column?", "int32", True),))
                             for call in scalar_calls))
+        lateral_calls = [call for call in report.call_args_list if "FROM LATERAL" in call.args[0][-1]]
+        self.assertEqual(len(lateral_calls), 3)
+        for call in lateral_calls:
+            self.assertEqual(call.args[1:], ("valid", "contract", (("x", "int32", False),)))
+            self.assertEqual(call.kwargs["profile"], "sqlean-pg16-supplied-scopes-v0.1")
 
     def test_sqlite_exclusions_require_exact_exit_status_and_diagnostic(self):
         for shape, factor in (("array-widening", "union"), ("branch-local-cte", "union"),

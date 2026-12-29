@@ -71,3 +71,35 @@ remain execution conditions.
 The parser retains ONLY and descendant markers, aliases, field targets, scalar subscripts, array slices, multi-column assignments, positioned writes, INSERT overriding clauses and inferred conflict keys. MERGE retains its matched and unmatched branches and their conditions in order. Its raw AST includes branches that PostgreSQL rejects later during analysis.
 
 The mutation checker resolves destinations and sources, checks assignment paths and RETURNING descriptors, and can produce a proof that no valid successor exists for a specific SQLSTATE. External cursor state, composite metadata, type coercions and conflict arbiter evidence determine which cases the checker can decide. The native test compares all 400 pinned INSERT, UPDATE, DELETE and MERGE inputs and their accepted renderings to PostgreSQL. [Rules](../SQLean/MutationTreeContract/Spec.lean) · [Native mutation tests](../scripts/check_mutation_targets_cli.py)
+
+## Composite targets in INSERT and MERGE
+
+A nonmatched MERGE insertion can assign to a named attribute of an array element.
+
+```sql
+MERGE INTO demo USING src ON false
+WHEN NOT MATCHED THEN INSERT (a[1].x) VALUES (src.n);
+```
+
+The `insertFields` action stores the same ordered column paths as a direct INSERT. A field, a run of subscripts and a star are distinct steps. The renderer quotes each field separately. Whole-column and array-only lists keep the existing `insert` and `insertTargets` shapes. An overriding clause and the original value order survive each round trip.
+
+The `sqlean-pg16-composite-insert-v0.1` contract accepts a table row type or a named row in the shared `plpgsqlCompositeTypes` inventory. For example, this schema supplies the declarations for the statement above.
+
+```json
+{
+  "tables": [
+    {"name":"demo","columns":[{"name":"a","type":"public.cell[]","nullable":true}]},
+    {"name":"src","columns":[{"name":"n","type":"int","nullable":true}]}
+  ],
+  "plpgsqlCompositeTypes": [
+    {"name":"cell","schema":"public","exposeUnqualified":true,
+     "columns":[{"name":"x","type":"int","nullable":true}]}
+  ]
+}
+```
+
+The [path rules](../SQLean/MergeFieldContract/Spec.lean) start from the declared target column. Several consecutive indices select an element. A slice keeps the array type. Named fields require their exact descriptor. Whole-column assignments conflict with any second write to that column, while multiple partial writes are allowed. Partial writes cannot use DEFAULT. A certificate records the ordered scalar destinations, checked subscript expressions, value conversions and parameter order. The result has zero columns. `assignmentColumns` describes the destination types in target-list order.
+
+The [checker](../SQLean/MergeFieldContract/Checker.lean) covers one nonmatched field insertion using a scalar table or named VALUES source, and direct single-row VALUES insertions without conflict handling or RETURNING. The ON expression sees both relations. The nonmatched condition, indices and values see only the source. Direct INSERT expressions see neither relation. References to composite values in ON, nested query scopes, other MERGE arm combinations and unknown row descriptors can still require further context or rules. The judgment assumes ordinary writable tables, no generated or identity columns, and complete row metadata. It excludes data-dependent effects and privileges.
+
+The [PostgreSQL 16.15 gate](../scripts/check_merge_field_targets_cli.py) replays [12 recorded inputs](corpus/typed-coverage-v0.37/2026-12-22-anchored-declarations/merge-fields/results.json) against a private cluster and reads each inserted value. All 12 are typed. Four field assignments have successful derivations under the supplied row metadata. The eight whole-column and array-only cases retain their earlier `environment_type` result with this mixed catalog. A further 48 comparisons include 21 accepted and 27 rejected assignments. Both spellings have the same native outcomes and the same static reports. The gate also checks preservation of 169 production-generated MERGE inputs and 143 source inputs, including 12 raw rejections. [Lean examples](../Tests/MergeFieldTargets.lean)

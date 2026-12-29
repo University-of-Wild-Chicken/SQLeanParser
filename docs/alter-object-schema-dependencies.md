@@ -22,3 +22,23 @@ The `schemaMoveState` schema document supplies closed object names and visible o
 The supported extension transition moves a closed set of generic namespace objects in the extension's original schema. Extensions containing relations or types, interleaved dependent-extension relocation controls, and moves between pinned namespaces can require additional rules. The result assumes the supplied catalog and extension control files are stable during the statement. PostgreSQL object-access hooks and concurrent DDL are external.
 
 The PostgreSQL 16 test reads target and collateral rows by their pre-statement OIDs after each successful original and canonical command. It compares invalid cases against the server's SQLSTATE and checks the original 50-statement cohort and the production-generated witnesses. [Namespace contract](../SQLean/SchemaMoveContract/Spec.lean) · [PostgreSQL comparisons](../scripts/check_schema_moves_cli.py)
+
+## Table-only schema moves
+
+An explicit table list can settle [absent relation targets](alterobject-prerequisites.md)
+for moves and extension dependencies. A table list leaves nonrelation
+identities and destination privileges open. The
+`schema-move-prerequisites` report identifies the source catalog, path
+and destination, with routine arity or access method where applicable.
+The [destination theorem](../SQLean/SchemaMoveContract/Spec.lean)
+requires a closed namespace lookup, matching destination OID and an
+actor with superuser or CREATE authority for every certified plan.
+The report also links the source resolution and the projected namespace
+and dependency rows to that plan.
+
+The [registration replay](../scripts/check_utility_registration_pairs_cli.py)
+checks 24 generated pairs in 108 registered comparisons. Each pair has
+both a success and a failure on PostgreSQL 16.15. Successful cases
+include qualified moves to the existing namespace and relocations into
+a different namespace. The gate compares the physical namespace and
+dependency rows after each successful spelling.

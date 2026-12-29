@@ -323,8 +323,9 @@ def analyze (body : Advanced.QueryBody) : Option {out // Derivation body out} :=
     | .pgScalar .collationFor [.decimal s] =>
       if ok : finiteDecimal s then
         have lex := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp ok).1).1
-        return ⟨.projected [collationColumn alias],by
-          rw [h,arg]; exact Derivation.collationFor ok (.decimal lex)⟩
+        if fits : LiteralInput.numericFits s = true then
+          return ⟨.projected [collationColumn alias],by
+            rw [h,arg]; exact Derivation.collationFor ok (.decimal lex fits)⟩
       none
     | .pgScalar (.jsonAggregate _) _ => grouped body
     | _ => none

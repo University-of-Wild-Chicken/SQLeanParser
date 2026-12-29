@@ -2,8 +2,9 @@ import copy
 import hashlib
 import unittest
 
-from summarize_postgresql_typed_coverage import (check_decisions, check_plpgsql_sources, compare_catalog_rows,
-                                                concrete_calls, inline_digest, pending_initial_bodies, plpgsql_execution)
+from summarize_postgresql_typed_coverage import (check_backend_polling, check_decisions, check_plpgsql_sources,
+                                                compare_catalog_rows, concrete_calls, inline_digest,
+                                                pending_initial_bodies, plpgsql_execution)
 
 
 class InvocationSummaryTests(unittest.TestCase):
@@ -150,6 +151,25 @@ class PLProgramEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "canonical DO body"):
             check_plpgsql_sources(self.programs, self.source)
 
+    def test_polling_binds_both_spellings_and_counter(self):
+        template = "where pid = :'oldpid'"
+        proof = dict(stage="inline-entry", pid=42, counter="c", initial=0, maxClears=2147483647,
+                     overflowSqlstate="22003", refresh="pg_stat_clear_snapshot")
+        body = dict(status="valid", externalConditions=["finite observation bound"], backendPolling=proof)
+        row = dict(psqlInputs=dict(oldpid="42"), serverSql="where pid = '42'",
+                   canonicalSql='WHERE ("pid" = 42)', emptyCatalogContract=body)
+        check_backend_polling(template, row)
+        for update in (dict(psqlInputs={}), dict(serverSql="where pid = '24'"),
+                       dict(canonicalSql='WHERE ("pid" = 24)'),
+                       dict(emptyCatalogContract=dict(body, externalConditions=[])),
+                       dict(emptyCatalogContract=dict(body, backendPolling=None))):
+            with self.subTest(update=update), self.assertRaises(AssertionError):
+                check_backend_polling(template, dict(row, **update))
+        for update in (dict(pid=24), dict(initial=False), dict(maxClears=10), dict(refresh="other")):
+            with self.subTest(update=update), self.assertRaises(AssertionError):
+                changed = dict(body, backendPolling=dict(proof, **update))
+                check_backend_polling(template, dict(row, emptyCatalogContract=changed))
+
     def test_multiple_do_commands_are_not_one_body(self):
         for sql in ("DO $$one$$; DO $$two$$;", "DO 'one' 'two';"):
             with self.subTest(sql=sql), self.assertRaises(AssertionError):
@@ -243,6 +263,35 @@ class BodyProgressTests(unittest.TestCase):
         rows[0]["columns"][0][1] = "text"
         with self.assertRaises(AssertionError):
             preserve_static_cases(rows)
+
+    def test_family_evidence_is_bound_to_each_prior_registration(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from summarize_postgresql_typed_coverage import preserve_static_cases
+
+        entries = [dict(stage="sql-creation", source="f.sql", line=line,
+                        deferredBody={"code": "routine_polymorphic_invocation"},
+                        sourceProcSha256="abc", canonicalProcSha256="def") for line in (1, 7)]
+        row = dict(sqlSha256="sql", initialCreation=entries)
+        context = {"count": 4, "admitted": 3, "refused": 1}
+        contexts = {("sql", "f.sql", 7): context}
+        updated = [entries[0], dict(entries[1], familyContext=context)]
+        with TemporaryDirectory() as directory:
+            ref = Path(directory) / "prior.json"
+            ref.write_text(json.dumps({"rows": [row]}))
+            prior = dict(reference=ref, reference_sha=hashlib.sha256(ref.read_bytes()).hexdigest(),
+                         family_contexts=contexts)
+            self.assertEqual(preserve_static_cases([dict(row, initialCreation=updated)], **prior), 1)
+            for wrong in (entries, updated[::-1], updated[1:], updated + updated,
+                          [dict(entries[0], familyContext=context), entries[1]]):
+                with self.assertRaises(AssertionError):
+                    preserve_static_cases([dict(row, initialCreation=wrong)], **prior)
+            for change in (dict(familyContext={}), dict(deferredBody={}), dict(canonicalProcSha256="x"),
+                           dict(sourceProcSha256="x"), dict(unexpected=True)):
+                wrong = [updated[0], dict(updated[1], **change)]
+                with self.subTest(change=change), self.assertRaises(AssertionError):
+                    preserve_static_cases([dict(row, initialCreation=wrong)], **prior)
 
     def test_invocation_receipts_and_canonical_sql_are_preserved(self):
         import json

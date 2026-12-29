@@ -274,6 +274,14 @@ def checkLiteralInputs (inputs : LiteralInput.Outcome) :
   | .outside => .error (unsupported "literal_input"
       "The selected contextual type requires additional input rules")
 
+/-- Missing collations can fail before conversion. Only report the input
+error directly when every wrapper names a built-in collation. -/
+private def builtinCollationsOnly : Advanced.Expr → Bool
+  | .collate child path =>
+    ([["C"],["POSIX"],["default"],["pg_catalog","C"],["pg_catalog","POSIX"],["pg_catalog","default"]].contains path) &&
+      builtinCollationsOnly child
+  | _ => true
+
 mutual
   def checkExprCore (subqueries : SubqueryJudgment) (env : CTEEnv)
       (checkSubquery : SubqueryChecker subqueries env) (fuel : Nat) (params : ParameterEnv) (scope : Scope) (expr : Advanced.Expr) :
@@ -309,9 +317,15 @@ mutual
       | .contextValue value => .ok ⟨some (contextValueType value), [], .contextValue⟩
       | .decimal lexeme =>
           if lexical : decimalLexeme lexeme = true then
-            .ok ⟨some ⟨.numeric [], false⟩, [], .decimal lexical⟩
+            if fits : LiteralInput.numericFits lexeme = true then
+              .ok ⟨some ⟨.numeric [], false⟩, [], .decimal lexical fits⟩
+            else .error (invalid "postgresql.22003" "Decimal literal exceeds PostgreSQL numeric storage limits")
           else .error (invalid "decimal_literal" "Malformed decimal/exponent lexeme in the AST")
       | .parameter parameter => do
+          -- A missing positive binding can still be inferred by PREPARE.
+          -- No list of SQL parameter types can supply the zero slot.
+          if let .numbered 0 := parameter then
+            throw (invalid "postgresql.42P02" "There is no parameter $0")
           match found : params.filter (fun binding => binding.index == parameterIndex parameter) with
           | [binding] =>
               have member : binding ∈ params.filter (fun b => b.index == parameterIndex parameter) := by
@@ -625,6 +639,13 @@ mutual
                     else .error (invalid "postgresql.42846" "The expression cannot be cast to this record type")
                   else .error (invalid "cast_signature" "PostgreSQL has no explicit cast between these concrete scalar types")
                 else match shape : a with
+                  | .collate child _ =>
+                    match collatedCastInput child target with
+                    | .refused code =>
+                      if builtinCollationsOnly a then
+                        .error (invalid ("postgresql." ++ code) "PostgreSQL rejects this literal during input conversion")
+                      else .error (unsupported "literal_input" "Resolve the collation before converting this literal")
+                    | _ => .error (unsupported "literal_input" "The collated literal requires additional input rules")
                   | .array elements =>
                     let args ← checkArrayCore subqueries env checkSubquery fuel params scope base elements
                     .ok ⟨some ⟨base, false⟩, args.uses,
@@ -696,6 +717,8 @@ mutual
               else if let some state := (builtinName name).bind (fun fn =>
                   populateRecordError? fn (scalarInputs args argsTyped.types) (args.map functionStringLiteral)) then
                 invalid ("postgresql." ++ state) "Invalid JSON record argument or literal input"
+              else if let some (code,message) := stockCallFailure? name (scalarInputs args argsTyped.types) then
+                invalid ("postgresql." ++ code) message
               else if builtinName name == some "width_bucket" &&
                   (argsTyped.types matches [some ⟨.text,_⟩,some ⟨.array .int32,_⟩]) then
                 invalid "postgresql.42883" "Text and integer thresholds have no common compatible element type"

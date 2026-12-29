@@ -1,0 +1,1095 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 2,
+    "valid": 9
+  },
+  "generated": [],
+  "nativeSha256": "fedc9391e6f98653eb62775ba447623efc838ebd7b7e26555e4e7f6013adaf08",
+  "pairSha256": "b10549c383f3f3b68fb18aa091d7cbca1f8b73c9af06cb21315506f0d9b876b3",
+  "parserSha256": "6563ebb87596140fa131bdfeed4d8ebcf76f10c97f997f981412f44982c92a13",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ''EXPLAIN ANALYZE SELECT * INTO TABLE easi FROM int8_tbl''; EXECUTE ''EXPLAIN ANALYZE CREATE TABLE easi2 AS SELECT * FROM int8_tbl WITH NO DATA''; END';",
+      "index": 8634,
+      "native": {
+        "state": "42P01"
+      },
+      "sql": "DO $$\nBEGIN\n\tEXECUTE 'EXPLAIN ANALYZE SELECT * INTO TABLE easi FROM int8_tbl';\n\tEXECUTE 'EXPLAIN ANALYZE CREATE TABLE easi2 AS SELECT * FROM int8_tbl WITH NO DATA';\nEND$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The first generated EXPLAIN source is absent"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "No views, system objects or temporary relations supply the missing source. Processing stops at the first failed command."
+        ],
+        "inlineCompilation": {
+          "source": "\nBEGIN\n\tEXECUTE 'EXPLAIN ANALYZE SELECT * INTO TABLE easi FROM int8_tbl';\n\tEXECUTE 'EXPLAIN ANALYZE CREATE TABLE easi2 AS SELECT * FROM int8_tbl WITH NO DATA';\nEND",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "completed": 0,
+          "failedAt": 1,
+          "missingRelation": "int8_tbl",
+          "requirements": {
+            "commands": [
+              {
+                "command": "select-into",
+                "source": "int8_tbl",
+                "target": "easi",
+                "withData": true
+              },
+              {
+                "command": "create-table-as",
+                "source": "int8_tbl",
+                "target": "easi2",
+                "withData": false
+              }
+            ],
+            "conditions": [
+              "The supplied public heap tables, integer rows, relation and type inventory and physical defaults describe this superuser session. The inventory covers source lookup through pg_catalog and public, destination names and implicit array names.",
+              "Rows are compared as bags. No concurrent changes, rewrite rules, DDL hooks, inherited tables, row security, read-only context or additional dependencies affect execution."
+            ],
+            "kind": "explained-population",
+            "obligations": [
+              "Supply the closed source and destination inventories, materialized rows, and physical site.",
+              "Each ANALYZE child must type-check and produce the same storage effect as the checked physical placement."
+            ],
+            "stage": "inline-execution"
+          },
+          "sqlstate": "42P01"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE \"format\"(''ALTER DATABASE %I OWNER TO regress_priv_group2'', CURRENT_CATALOG); END';",
+      "index": 8661,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "DO $$BEGIN EXECUTE format(\n\t'ALTER DATABASE %I OWNER TO regress_priv_group2', current_catalog); END$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The requested database owner is absent"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The effective role inventory is the bootstrap inventory. The named recipient is absent."
+        ],
+        "inlineCompilation": {
+          "source": "BEGIN EXECUTE format(\n\t'ALTER DATABASE %I OWNER TO regress_priv_group2', current_catalog); END",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "missingRole": "regress_priv_group2",
+          "requirements": {
+            "conditions": [
+              "The database, owner and role inventories are complete. PostgreSQL format and current_catalog resolve through pg_catalog with quote_all_identifiers off.",
+              "The transaction permits DDL. No concurrent change or utility hook interferes with ownership checks."
+            ],
+            "kind": "current-database-owner",
+            "obligations": [
+              "Supply schemaState and roleCatalog with databaseInfo for current_catalog.",
+              "The target role must be absent or already own the current database."
+            ],
+            "stage": "inline-execution",
+            "targetRole": "regress_priv_group2"
+          },
+          "sql": "ALTER DATABASE postgres OWNER TO regress_priv_group2",
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((''ALTER SERVER loopback\n            OPTIONS (SET dbname '''''' || \"current_database\"()) || '''''')''); END';",
+      "index": 8662,
+      "native": {
+        "servers": [
+          {
+            "name": "loopback",
+            "options": [
+              [
+                "dbname",
+                "postgres"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "wrapper": "postgres_fdw"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "DO $d$\n    BEGIN\n        EXECUTE $$ALTER SERVER loopback\n            OPTIONS (SET dbname '$$||current_database()||$$')$$;\n    END;\n$d$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The session, validator-free wrappers and preexisting local servers are exactly as displayed. DDL is permitted. Only local catalogs are accessed."
+        ],
+        "inlineCompilation": {
+          "source": "\n    BEGIN\n        EXECUTE $$ALTER SERVER loopback\n            OPTIONS (SET dbname '$$||current_database()||$$')$$;\n    END;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "environment": {
+            "foreignState": {
+              "actor": "sqlean_test",
+              "mappings": [],
+              "roles": [
+                "sqlean_test"
+              ],
+              "servers": [
+                {
+                  "kind": null,
+                  "name": "loopback",
+                  "options": [
+                    [
+                      "dbname",
+                      "template1"
+                    ]
+                  ],
+                  "owner": "sqlean_test",
+                  "usage": true,
+                  "version": null,
+                  "wrapper": "postgres_fdw"
+                }
+              ],
+              "sessionUser": "sqlean_test",
+              "superuser": true,
+              "wrappers": [
+                {
+                  "handler": null,
+                  "name": "postgres_fdw",
+                  "options": [],
+                  "owner": "sqlean_test",
+                  "usage": true,
+                  "validator": null
+                }
+              ]
+            },
+            "plpgsqlServerSession": {
+              "database": "postgres",
+              "port": 5432
+            },
+            "tables": []
+          },
+          "outputForeignState": {
+            "actor": "sqlean_test",
+            "mappings": [],
+            "roles": [
+              "sqlean_test"
+            ],
+            "servers": [
+              {
+                "kind": null,
+                "name": "loopback",
+                "options": [
+                  [
+                    "dbname",
+                    "postgres"
+                  ]
+                ],
+                "owner": "sqlean_test",
+                "usage": true,
+                "version": null,
+                "wrapper": "postgres_fdw"
+              }
+            ],
+            "sessionUser": "sqlean_test",
+            "superuser": true,
+            "wrappers": [
+              {
+                "handler": null,
+                "name": "postgres_fdw",
+                "options": [],
+                "owner": "sqlean_test",
+                "usage": true,
+                "validator": null
+              }
+            ]
+          },
+          "requirements": {
+            "conditions": [
+              "The supplied session matches current_database() and current_setting('port') when read. UTF8, stock pg_catalog lookup, concatenation and PL/pgSQL are in force.",
+              "The complete local wrapper and server inventory has no validators. USAGE is effective and ownership checks use the supplied actor or superuser flag without inherited owner powers.",
+              "DDL is permitted in this transaction. No event trigger, extension context, concurrent change or hook interferes with the generated commands."
+            ],
+            "kind": "server-commands",
+            "obligations": [
+              "Supply the foreign catalog and the actor's effective privileges.",
+              "Supply the database name and any port read by the attempted commands. Each generated statement must reparse as the projected server DDL."
+            ],
+            "stage": "inline-execution",
+            "targets": [
+              "loopback"
+            ]
+          },
+          "serverCommands": {
+            "attempted": 1,
+            "completed": 1,
+            "failedAt": null,
+            "sql": [
+              "ALTER SERVER loopback\n            OPTIONS (SET dbname 'postgres')"
+            ],
+            "stage": "inline-execution"
+          },
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((((''CREATE SERVER fdtest FOREIGN DATA WRAPPER dblink_fdw\n            OPTIONS (dbname '''''' || \"current_database\"()) || '''''',\n                     port '''''') || \"current_setting\"(''port'')) || ''''''\n            )''); END';",
+      "index": 8663,
+      "native": {
+        "servers": [
+          {
+            "name": "fdtest",
+            "options": [
+              [
+                "dbname",
+                "postgres"
+              ],
+              [
+                "port",
+                "5432"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "wrapper": "dblink_fdw"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "DO $d$\n    BEGIN\n        EXECUTE $$CREATE SERVER fdtest FOREIGN DATA WRAPPER dblink_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n    END;\n$d$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The session, validator-free wrappers and preexisting local servers are exactly as displayed. DDL is permitted. Only local catalogs are accessed."
+        ],
+        "inlineCompilation": {
+          "source": "\n    BEGIN\n        EXECUTE $$CREATE SERVER fdtest FOREIGN DATA WRAPPER dblink_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n    END;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "environment": {
+            "foreignState": {
+              "actor": "sqlean_test",
+              "mappings": [],
+              "roles": [
+                "sqlean_test"
+              ],
+              "servers": [],
+              "sessionUser": "sqlean_test",
+              "superuser": true,
+              "wrappers": [
+                {
+                  "handler": null,
+                  "name": "dblink_fdw",
+                  "options": [],
+                  "owner": "sqlean_test",
+                  "usage": true,
+                  "validator": null
+                }
+              ]
+            },
+            "plpgsqlServerSession": {
+              "database": "postgres",
+              "port": 5432
+            },
+            "tables": []
+          },
+          "outputForeignState": {
+            "actor": "sqlean_test",
+            "mappings": [],
+            "roles": [
+              "sqlean_test"
+            ],
+            "servers": [
+              {
+                "kind": null,
+                "name": "fdtest",
+                "options": [
+                  [
+                    "dbname",
+                    "postgres"
+                  ],
+                  [
+                    "port",
+                    "5432"
+                  ]
+                ],
+                "owner": "sqlean_test",
+                "usage": true,
+                "version": null,
+                "wrapper": "dblink_fdw"
+              }
+            ],
+            "sessionUser": "sqlean_test",
+            "superuser": true,
+            "wrappers": [
+              {
+                "handler": null,
+                "name": "dblink_fdw",
+                "options": [],
+                "owner": "sqlean_test",
+                "usage": true,
+                "validator": null
+              }
+            ]
+          },
+          "requirements": {
+            "conditions": [
+              "The supplied session matches current_database() and current_setting('port') when read. UTF8, stock pg_catalog lookup, concatenation and PL/pgSQL are in force.",
+              "The complete local wrapper and server inventory has no validators. USAGE is effective and ownership checks use the supplied actor or superuser flag without inherited owner powers.",
+              "DDL is permitted in this transaction. No event trigger, extension context, concurrent change or hook interferes with the generated commands."
+            ],
+            "kind": "server-commands",
+            "obligations": [
+              "Supply the foreign catalog and the actor's effective privileges.",
+              "Supply the database name and any port read by the attempted commands. Each generated statement must reparse as the projected server DDL."
+            ],
+            "stage": "inline-execution",
+            "targets": [
+              "fdtest"
+            ]
+          },
+          "serverCommands": {
+            "attempted": 1,
+            "completed": 1,
+            "failedAt": null,
+            "sql": [
+              "CREATE SERVER fdtest FOREIGN DATA WRAPPER dblink_fdw\n            OPTIONS (dbname 'postgres',\n                     port '5432'\n            )"
+            ],
+            "stage": "inline-execution"
+          },
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((((''CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '''''' || \"current_database\"()) || '''''',\n                     port '''''') || \"current_setting\"(''port'')) || ''''''\n            )''); EXECUTE ((((''CREATE SERVER loopback2 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '''''' || \"current_database\"()) || '''''',\n                     port '''''') || \"current_setting\"(''port'')) || ''''''\n            )''); EXECUTE ((((''CREATE SERVER loopback3 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '''''' || \"current_database\"()) || '''''',\n                     port '''''') || \"current_setting\"(''port'')) || ''''''\n            )''); END';",
+      "index": 8664,
+      "native": {
+        "servers": [
+          {
+            "name": "loopback",
+            "options": [
+              [
+                "dbname",
+                "postgres"
+              ],
+              [
+                "port",
+                "5432"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "wrapper": "postgres_fdw"
+          },
+          {
+            "name": "loopback2",
+            "options": [
+              [
+                "dbname",
+                "postgres"
+              ],
+              [
+                "port",
+                "5432"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "wrapper": "postgres_fdw"
+          },
+          {
+            "name": "loopback3",
+            "options": [
+              [
+                "dbname",
+                "postgres"
+              ],
+              [
+                "port",
+                "5432"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "wrapper": "postgres_fdw"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "DO $d$\n    BEGIN\n        EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n        EXECUTE $$CREATE SERVER loopback2 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n        EXECUTE $$CREATE SERVER loopback3 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n    END;\n$d$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The session, validator-free wrappers and preexisting local servers are exactly as displayed. DDL is permitted. Only local catalogs are accessed."
+        ],
+        "inlineCompilation": {
+          "source": "\n    BEGIN\n        EXECUTE $$CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n        EXECUTE $$CREATE SERVER loopback2 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n        EXECUTE $$CREATE SERVER loopback3 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n    END;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "environment": {
+            "foreignState": {
+              "actor": "sqlean_test",
+              "mappings": [],
+              "roles": [
+                "sqlean_test"
+              ],
+              "servers": [],
+              "sessionUser": "sqlean_test",
+              "superuser": true,
+              "wrappers": [
+                {
+                  "handler": null,
+                  "name": "postgres_fdw",
+                  "options": [],
+                  "owner": "sqlean_test",
+                  "usage": true,
+                  "validator": null
+                }
+              ]
+            },
+            "plpgsqlServerSession": {
+              "database": "postgres",
+              "port": 5432
+            },
+            "tables": []
+          },
+          "outputForeignState": {
+            "actor": "sqlean_test",
+            "mappings": [],
+            "roles": [
+              "sqlean_test"
+            ],
+            "servers": [
+              {
+                "kind": null,
+                "name": "loopback",
+                "options": [
+                  [
+                    "dbname",
+                    "postgres"
+                  ],
+                  [
+                    "port",
+                    "5432"
+                  ]
+                ],
+                "owner": "sqlean_test",
+                "usage": true,
+                "version": null,
+                "wrapper": "postgres_fdw"
+              },
+              {
+                "kind": null,
+                "name": "loopback2",
+                "options": [
+                  [
+                    "dbname",
+                    "postgres"
+                  ],
+                  [
+                    "port",
+                    "5432"
+                  ]
+                ],
+                "owner": "sqlean_test",
+                "usage": true,
+                "version": null,
+                "wrapper": "postgres_fdw"
+              },
+              {
+                "kind": null,
+                "name": "loopback3",
+                "options": [
+                  [
+                    "dbname",
+                    "postgres"
+                  ],
+                  [
+                    "port",
+                    "5432"
+                  ]
+                ],
+                "owner": "sqlean_test",
+                "usage": true,
+                "version": null,
+                "wrapper": "postgres_fdw"
+              }
+            ],
+            "sessionUser": "sqlean_test",
+            "superuser": true,
+            "wrappers": [
+              {
+                "handler": null,
+                "name": "postgres_fdw",
+                "options": [],
+                "owner": "sqlean_test",
+                "usage": true,
+                "validator": null
+              }
+            ]
+          },
+          "requirements": {
+            "conditions": [
+              "The supplied session matches current_database() and current_setting('port') when read. UTF8, stock pg_catalog lookup, concatenation and PL/pgSQL are in force.",
+              "The complete local wrapper and server inventory has no validators. USAGE is effective and ownership checks use the supplied actor or superuser flag without inherited owner powers.",
+              "DDL is permitted in this transaction. No event trigger, extension context, concurrent change or hook interferes with the generated commands."
+            ],
+            "kind": "server-commands",
+            "obligations": [
+              "Supply the foreign catalog and the actor's effective privileges.",
+              "Supply the database name and any port read by the attempted commands. Each generated statement must reparse as the projected server DDL."
+            ],
+            "stage": "inline-execution",
+            "targets": [
+              "loopback",
+              "loopback2",
+              "loopback3"
+            ]
+          },
+          "serverCommands": {
+            "attempted": 3,
+            "completed": 3,
+            "failedAt": null,
+            "sql": [
+              "CREATE SERVER loopback FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname 'postgres',\n                     port '5432'\n            )",
+              "CREATE SERVER loopback2 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname 'postgres',\n                     port '5432'\n            )",
+              "CREATE SERVER loopback3 FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname 'postgres',\n                     port '5432'\n            )"
+            ],
+            "stage": "inline-execution"
+          },
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((((''CREATE SERVER loopback_nopw FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '''''' || \"current_database\"()) || '''''',\n                     port '''''') || \"current_setting\"(''port'')) || ''''''\n            )''); END';",
+      "index": 8665,
+      "native": {
+        "servers": [
+          {
+            "name": "loopback_nopw",
+            "options": [
+              [
+                "dbname",
+                "postgres"
+              ],
+              [
+                "port",
+                "5432"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "wrapper": "postgres_fdw"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "DO $d$\n    BEGIN\n        EXECUTE $$CREATE SERVER loopback_nopw FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n    END;\n$d$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The session, validator-free wrappers and preexisting local servers are exactly as displayed. DDL is permitted. Only local catalogs are accessed."
+        ],
+        "inlineCompilation": {
+          "source": "\n    BEGIN\n        EXECUTE $$CREATE SERVER loopback_nopw FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname '$$||current_database()||$$',\n                     port '$$||current_setting('port')||$$'\n            )$$;\n    END;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "environment": {
+            "foreignState": {
+              "actor": "sqlean_test",
+              "mappings": [],
+              "roles": [
+                "sqlean_test"
+              ],
+              "servers": [],
+              "sessionUser": "sqlean_test",
+              "superuser": true,
+              "wrappers": [
+                {
+                  "handler": null,
+                  "name": "postgres_fdw",
+                  "options": [],
+                  "owner": "sqlean_test",
+                  "usage": true,
+                  "validator": null
+                }
+              ]
+            },
+            "plpgsqlServerSession": {
+              "database": "postgres",
+              "port": 5432
+            },
+            "tables": []
+          },
+          "outputForeignState": {
+            "actor": "sqlean_test",
+            "mappings": [],
+            "roles": [
+              "sqlean_test"
+            ],
+            "servers": [
+              {
+                "kind": null,
+                "name": "loopback_nopw",
+                "options": [
+                  [
+                    "dbname",
+                    "postgres"
+                  ],
+                  [
+                    "port",
+                    "5432"
+                  ]
+                ],
+                "owner": "sqlean_test",
+                "usage": true,
+                "version": null,
+                "wrapper": "postgres_fdw"
+              }
+            ],
+            "sessionUser": "sqlean_test",
+            "superuser": true,
+            "wrappers": [
+              {
+                "handler": null,
+                "name": "postgres_fdw",
+                "options": [],
+                "owner": "sqlean_test",
+                "usage": true,
+                "validator": null
+              }
+            ]
+          },
+          "requirements": {
+            "conditions": [
+              "The supplied session matches current_database() and current_setting('port') when read. UTF8, stock pg_catalog lookup, concatenation and PL/pgSQL are in force.",
+              "The complete local wrapper and server inventory has no validators. USAGE is effective and ownership checks use the supplied actor or superuser flag without inherited owner powers.",
+              "DDL is permitted in this transaction. No event trigger, extension context, concurrent change or hook interferes with the generated commands."
+            ],
+            "kind": "server-commands",
+            "obligations": [
+              "Supply the foreign catalog and the actor's effective privileges.",
+              "Supply the database name and any port read by the attempted commands. Each generated statement must reparse as the projected server DDL."
+            ],
+            "stage": "inline-execution",
+            "targets": [
+              "loopback_nopw"
+            ]
+          },
+          "serverCommands": {
+            "attempted": 1,
+            "completed": 1,
+            "failedAt": null,
+            "sql": [
+              "CREATE SERVER loopback_nopw FOREIGN DATA WRAPPER postgres_fdw\n            OPTIONS (dbname 'postgres',\n                     port '5432'\n            )"
+            ],
+            "stage": "inline-execution"
+          },
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((''CREATE COLLATION test0 (locale = '' || \"quote_literal\"((SELECT \"datcollate\" FROM \"pg_database\" WHERE (\"datname\" = \"current_database\"())))) || '');''); END';",
+      "index": 29134,
+      "native": {
+        "collation": {
+          "collate": "C",
+          "ctype": "C",
+          "deterministic": true,
+          "encoding": "UTF8",
+          "icu": null,
+          "name": "test0",
+          "owner": "sqlean_test",
+          "provider": "c",
+          "schema": "public"
+        },
+        "state": "00000"
+      },
+      "sql": "do $$\nBEGIN\n  EXECUTE 'CREATE COLLATION test0 (locale = ' ||\n          quote_literal((SELECT datcollate FROM pg_database WHERE datname = current_database())) || ');';\nEND\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The current database uses libc C/C. The public collation name is free. Both libc and ICU accept C. The assigned OID and provider version are outside the observation."
+        ],
+        "inlineCompilation": {
+          "source": "\nBEGIN\n  EXECUTE 'CREATE COLLATION test0 (locale = ' ||\n          quote_literal((SELECT datcollate FROM pg_database WHERE datname = current_database())) || ');';\nEND\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "collation": {
+            "collate": "C",
+            "ctype": "C",
+            "deterministic": true,
+            "encoding": "UTF8",
+            "icu": null,
+            "name": "test0",
+            "owner": "sqlean_test",
+            "provider": "c",
+            "schema": "public"
+          },
+          "database": {
+            "collate": "C",
+            "ctype": "C",
+            "database": "postgres",
+            "encoding": "UTF8",
+            "icu": null,
+            "provider": "c"
+          },
+          "requirements": {
+            "conditions": [
+              "The unique pg_database row describes current_database() in UTF8. The public namespace is active with implicit pg_catalog lookup, stock quote_literal, and no shadowing relations.",
+              "Use the supplied visible collation inventory, provider observations, privileges and fresh OID. There is no concurrent DDL, extension context, read-only transaction or interfering event trigger."
+            ],
+            "kind": "database-locale",
+            "mode": "libc",
+            "obligations": [
+              "Supply the matching database row, provider availability and complete target-name inventory.",
+              "Supply a fresh collation OID for successful creation. Locale strings must use the unescaped ASCII subset."
+            ],
+            "stage": "inline-execution",
+            "target": "test0"
+          },
+          "sql": "CREATE COLLATION test0 (locale = 'C');",
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((''CREATE COLLATION test0 (provider = icu, locale = '' || \"quote_literal\"((SELECT (CASE WHEN (\"datlocprovider\" = ''i'') THEN \"daticulocale\" ELSE \"datcollate\" END) FROM \"pg_database\" WHERE (\"datname\" = \"current_database\"())))) || '');''); END';",
+      "index": 29135,
+      "native": {
+        "collation": {
+          "collate": null,
+          "ctype": null,
+          "deterministic": true,
+          "encoding": null,
+          "icu": "C",
+          "name": "test0",
+          "owner": "sqlean_test",
+          "provider": "i",
+          "schema": "public"
+        },
+        "state": "00000"
+      },
+      "sql": "do $$\nBEGIN\n  EXECUTE 'CREATE COLLATION test0 (provider = icu, locale = ' ||\n          quote_literal((SELECT CASE WHEN datlocprovider='i' THEN daticulocale ELSE datcollate END FROM pg_database WHERE datname = current_database())) || ');';\nEND\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The current database uses libc C/C. The public collation name is free. Both libc and ICU accept C. The assigned OID and provider version are outside the observation."
+        ],
+        "inlineCompilation": {
+          "source": "\nBEGIN\n  EXECUTE 'CREATE COLLATION test0 (provider = icu, locale = ' ||\n          quote_literal((SELECT CASE WHEN datlocprovider='i' THEN daticulocale ELSE datcollate END FROM pg_database WHERE datname = current_database())) || ');';\nEND\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "collation": {
+            "collate": null,
+            "ctype": null,
+            "deterministic": true,
+            "encoding": null,
+            "icu": "C",
+            "name": "test0",
+            "owner": "sqlean_test",
+            "provider": "i",
+            "schema": "public"
+          },
+          "database": {
+            "collate": "C",
+            "ctype": "C",
+            "database": "postgres",
+            "encoding": "UTF8",
+            "icu": null,
+            "provider": "c"
+          },
+          "requirements": {
+            "conditions": [
+              "The unique pg_database row describes current_database() in UTF8. The public namespace is active with implicit pg_catalog lookup, stock quote_literal, and no shadowing relations.",
+              "Use the supplied visible collation inventory, provider observations, privileges and fresh OID. There is no concurrent DDL, extension context, read-only transaction or interfering event trigger."
+            ],
+            "kind": "database-locale",
+            "mode": "icu",
+            "obligations": [
+              "Supply the matching database row, provider availability and complete target-name inventory.",
+              "Supply a fresh collation OID for successful creation. Locale strings must use the unescaped ASCII subset."
+            ],
+            "stage": "inline-execution",
+            "target": "test0"
+          },
+          "sql": "CREATE COLLATION test0 (provider = icu, locale = 'C');",
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((((''CREATE COLLATION test1 (lc_collate = '' || \"quote_literal\"((SELECT \"datcollate\" FROM \"pg_database\" WHERE (\"datname\" = \"current_database\"())))) || '', lc_ctype = '') || \"quote_literal\"((SELECT \"datctype\" FROM \"pg_database\" WHERE (\"datname\" = \"current_database\"())))) || '');''); END';",
+      "index": 29136,
+      "native": {
+        "collation": {
+          "collate": "C",
+          "ctype": "C",
+          "deterministic": true,
+          "encoding": "UTF8",
+          "icu": null,
+          "name": "test1",
+          "owner": "sqlean_test",
+          "provider": "c",
+          "schema": "public"
+        },
+        "state": "00000"
+      },
+      "sql": "do $$\nBEGIN\n  EXECUTE 'CREATE COLLATION test1 (lc_collate = ' ||\n          quote_literal((SELECT datcollate FROM pg_database WHERE datname = current_database())) ||\n          ', lc_ctype = ' ||\n          quote_literal((SELECT datctype FROM pg_database WHERE datname = current_database())) || ');';\nEND\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The current database uses libc C/C. The public collation name is free. Both libc and ICU accept C. The assigned OID and provider version are outside the observation."
+        ],
+        "inlineCompilation": {
+          "source": "\nBEGIN\n  EXECUTE 'CREATE COLLATION test1 (lc_collate = ' ||\n          quote_literal((SELECT datcollate FROM pg_database WHERE datname = current_database())) ||\n          ', lc_ctype = ' ||\n          quote_literal((SELECT datctype FROM pg_database WHERE datname = current_database())) || ');';\nEND\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "collation": {
+            "collate": "C",
+            "ctype": "C",
+            "deterministic": true,
+            "encoding": "UTF8",
+            "icu": null,
+            "name": "test1",
+            "owner": "sqlean_test",
+            "provider": "c",
+            "schema": "public"
+          },
+          "database": {
+            "collate": "C",
+            "ctype": "C",
+            "database": "postgres",
+            "encoding": "UTF8",
+            "icu": null,
+            "provider": "c"
+          },
+          "requirements": {
+            "conditions": [
+              "The unique pg_database row describes current_database() in UTF8. The public namespace is active with implicit pg_catalog lookup, stock quote_literal, and no shadowing relations.",
+              "Use the supplied visible collation inventory, provider observations, privileges and fresh OID. There is no concurrent DDL, extension context, read-only transaction or interfering event trigger."
+            ],
+            "kind": "database-locale",
+            "mode": "lc_collate+lc_ctype",
+            "obligations": [
+              "Supply the matching database row, provider availability and complete target-name inventory.",
+              "Supply a fresh collation OID for successful creation. Locale strings must use the unescaped ASCII subset."
+            ],
+            "stage": "inline-execution",
+            "target": "test1"
+          },
+          "sql": "CREATE COLLATION test1 (lc_collate = 'C', lc_ctype = 'C');",
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE ((''CREATE COLLATION test1 (provider = icu, locale = '' || \"quote_literal\"((SELECT (CASE WHEN (\"datlocprovider\" = ''i'') THEN \"daticulocale\" ELSE \"datcollate\" END) FROM \"pg_database\" WHERE (\"datname\" = \"current_database\"())))) || '');''); END';",
+      "index": 29137,
+      "native": {
+        "collation": {
+          "collate": null,
+          "ctype": null,
+          "deterministic": true,
+          "encoding": null,
+          "icu": "C",
+          "name": "test1",
+          "owner": "sqlean_test",
+          "provider": "i",
+          "schema": "public"
+        },
+        "state": "00000"
+      },
+      "sql": "do $$\nBEGIN\n  EXECUTE 'CREATE COLLATION test1 (provider = icu, locale = ' ||\n          quote_literal((SELECT CASE WHEN datlocprovider='i' THEN daticulocale ELSE datcollate END FROM pg_database WHERE datname = current_database())) || ');';\nEND\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "The current database uses libc C/C. The public collation name is free. Both libc and ICU accept C. The assigned OID and provider version are outside the observation."
+        ],
+        "inlineCompilation": {
+          "source": "\nBEGIN\n  EXECUTE 'CREATE COLLATION test1 (provider = icu, locale = ' ||\n          quote_literal((SELECT CASE WHEN datlocprovider='i' THEN daticulocale ELSE datcollate END FROM pg_database WHERE datname = current_database())) || ');';\nEND\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "collation": {
+            "collate": null,
+            "ctype": null,
+            "deterministic": true,
+            "encoding": null,
+            "icu": "C",
+            "name": "test1",
+            "owner": "sqlean_test",
+            "provider": "i",
+            "schema": "public"
+          },
+          "database": {
+            "collate": "C",
+            "ctype": "C",
+            "database": "postgres",
+            "encoding": "UTF8",
+            "icu": null,
+            "provider": "c"
+          },
+          "requirements": {
+            "conditions": [
+              "The unique pg_database row describes current_database() in UTF8. The public namespace is active with implicit pg_catalog lookup, stock quote_literal, and no shadowing relations.",
+              "Use the supplied visible collation inventory, provider observations, privileges and fresh OID. There is no concurrent DDL, extension context, read-only transaction or interfering event trigger."
+            ],
+            "kind": "database-locale",
+            "mode": "icu",
+            "obligations": [
+              "Supply the matching database row, provider availability and complete target-name inventory.",
+              "Supply a fresh collation OID for successful creation. Locale strings must use the unescaped ASCII subset."
+            ],
+            "stage": "inline-execution",
+            "target": "test1"
+          },
+          "sql": "CREATE COLLATION test1 (provider = icu, locale = 'C');",
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN EXECUTE \"format\"(''\n    CREATE TEMP TABLE temptest (col text CHECK (col < %L)) ON COMMIT DROP\n  '', (SELECT \"string_agg\"(((CAST(\"g\".\"i\" AS TEXT) || '':'') || CAST(\"random\"() AS TEXT)), ''|'') FROM \"generate_series\"(1, 100) AS \"g\"(\"i\"))); END';",
+      "index": 29143,
+      "native": {
+        "state": "00000",
+        "temporary": {
+          "column": "col",
+          "count": 100,
+          "dropAtCommit": true,
+          "table": "temptest"
+        }
+      },
+      "sql": "do $$\nbegin\n  execute format($cmd$\n    CREATE TEMP TABLE temptest (col text CHECK (col < %L)) ON COMMIT DROP\n  $cmd$,\n    (SELECT string_agg(g.i::text || ':' || random()::text, '|')\n     FROM generate_series(1, 100) g(i)));\nend$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public, no shadowing, event triggers or concurrent DDL.",
+          "Empty temporary namespace and CREATE TEMP privilege. Unshadowed generate_series, random, string_agg, format and text comparison. The non-null aggregate is quoted as one text literal in the indicated CHECK. Its value and order are arbitrary."
+        ],
+        "inlineCompilation": {
+          "source": "\nbegin\n  execute format($cmd$\n    CREATE TEMP TABLE temptest (col text CHECK (col < %L)) ON COMMIT DROP\n  $cmd$,\n    (SELECT string_agg(g.i::text || ':' || random()::text, '|')\n     FROM generate_series(1, 100) g(i)));\nend",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineTransition": {
+          "requirements": {
+            "conditions": [
+              "PostgreSQL 16.15, stock integer operations and functions, default conflict handling and a writable session with TEMP privilege. The effective path has only the session's temporary schema, pg_catalog and public.",
+              "The supplied inventory closes all temporary names and dependencies. Public has no relations. Objects are ordinary owned tables and simple views with the stated source, no extra type conflicts, active scans, event triggers or intervening DDL. Series rows and notices are bags.",
+              "The supplied text equals this execution's non-null string_agg in the observed order with the actual random() outputs. Builtin format, generated series and text comparison are unshadowed. On a successful commit PostgreSQL drops the temporary table."
+            ],
+            "count": 100,
+            "kind": "temporary-check",
+            "obligations": [
+              "Supply the temporary namespace and the aggregate text for the generated CHECK expression."
+            ],
+            "stage": "inline-execution",
+            "table": "temptest"
+          },
+          "sqlstate": null,
+          "temporary": {
+            "column": "col",
+            "count": 100,
+            "dropAtCommit": true,
+            "table": "temptest"
+          }
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "d58d914057e35dc9aa2d3ce941b55d9694339dead83eb569d01a91b594bf833c"
+}

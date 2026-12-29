@@ -1,0 +1,1209 @@
+{
+  "binarySha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+  "counts": {
+    "explicit": {
+      "definition": 27,
+      "gin": 3,
+      "guarded-drop": 2,
+      "lookup": 7,
+      "restriction": 3
+    },
+    "fresh": {
+      "gin": 4,
+      "restriction": 3
+    }
+  },
+  "driverSha256": "7aee8c2c545e0d147ab7a0bc34eab54a5515e08eab995cc4016df4066972c276",
+  "nativeSha256": "0d2f90ac4cd25af98aa7bcd636b58cf28eb925185ca91bb49f3ee37159078512",
+  "pairsSha256": "89820e801d11cabd5ff685f816c3812a777c954372042750197d5611a08f5cc0",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": [
+    "ad7c95459c4437f0937c6bba3ffe7c1aee490a50a36cd75b7f2e9e692321984e",
+    "6683b90e708fff910c10f55ddb5f7217172af3d18f2b1eab646557c51522db68"
+  ],
+  "records": [
+    {
+      "canonicalSha256": "9d89aa48dcc361b645772938339c3d0083b60d6ab8496cbdb3b57b05727a37e6",
+      "effect": {
+        "after": 101,
+        "before": 3817,
+        "implementation": 2747,
+        "join": 3818,
+        "oid": 2750,
+        "operandOids": [
+          2277,
+          2277
+        ],
+        "operator": "&&"
+      },
+      "explicit": {
+        "rule": "restriction",
+        "staticSha256": "591ff582b5400459c2db9dc54ccd2a0f7311debdf09be7d5a3adf8a0cb89b67f"
+      },
+      "fresh": {
+        "rule": "restriction",
+        "staticSha256": "591ff582b5400459c2db9dc54ccd2a0f7311debdf09be7d5a3adf8a0cb89b67f"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "85ed137a476f77bb872ea2ca29670f77ae045f91e4d4d6f73285e909536eb412",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "eef090cab66f701c265e618cc3065274f50ef76d46534c83439f064bc8d3dfc9",
+      "effect": {
+        "after": 101,
+        "before": 101,
+        "implementation": 65,
+        "join": 105,
+        "oid": 96,
+        "operandOids": [
+          23,
+          23
+        ],
+        "operator": "="
+      },
+      "explicit": {
+        "rule": "restriction",
+        "staticSha256": "66e464f6b60ad7256c1195355d08c76d00ab8189a9ab1b6a4b47f9dbee32394b"
+      },
+      "fresh": {
+        "rule": "restriction",
+        "staticSha256": "66e464f6b60ad7256c1195355d08c76d00ab8189a9ab1b6a4b47f9dbee32394b"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "a39e67f8850c05ccdbfc9e7db27be4228f5523e888ac6e5c164444e383fa5a27",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9cb5d751d9be5adf8dfe865b7c9e4affc72a70307a1fb414ac61d8705605a2f3",
+      "effect": {
+        "after": 101,
+        "before": 101,
+        "implementation": 67,
+        "join": 105,
+        "oid": 98,
+        "operandOids": [
+          25,
+          25
+        ],
+        "operator": "="
+      },
+      "explicit": {
+        "rule": "restriction",
+        "staticSha256": "3855c7d5a58ee1e68ad80a2a87fadb8b8d3d5ce9f75531b1d6ff318ea5461ee7"
+      },
+      "fresh": {
+        "rule": "restriction",
+        "staticSha256": "3855c7d5a58ee1e68ad80a2a87fadb8b8d3d5ce9f75531b1d6ff318ea5461ee7"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "38bf4c0ef90fc2cbe9db1750df51a7f95b048e5502d292787156bf9f182c43e0",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "34cca9890d9d493f4d7361491c373fb061a2dc7d5d0be29cbc416fcb3acbd874",
+      "effect": null,
+      "explicit": {
+        "rule": "gin",
+        "staticSha256": "9c96d6a7d783cef69fb91352366ef139dc35729fde824b9a06a78312cf44686f"
+      },
+      "fresh": {
+        "rule": "gin",
+        "staticSha256": "b40563d73978108e2c52731a34c727d58856b70a624dcba8359f79d9516f608b"
+      },
+      "nativeRoutine": "dropOperators",
+      "sqlSha256": "183f2af09d8f0601499529286bced48f6842da6cae63b139c4a972a818b08822",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "aa98c46aa2a91df467d9fa304f51f13e846f7c45f6608a7fdb2b4083f7738a9e",
+      "effect": null,
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "31740e5e62383ed49fa3f25bd0011253baa4b97deb05d56dba855e81b86a2a36"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "ef1c5c9920158b5760c993037eaa412751123b3e22cda88cb22747cf961c92b1"
+      },
+      "nativeRoutine": "LookupFuncWithArgs",
+      "sqlSha256": "23b65f7651cf5c84c7f158a5c0d0674443292a660c705ba134aaf6e40c79972a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "62064acf6faf9802b4e8bcd5c1ed4a2d2b7b11ace0c78136e139d37cb7b60957",
+      "effect": null,
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "221a32a1f60831f447195b3867e073798fe4d47aa54ad243449615746ed2bc4a"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "70b35bd321d7bbe77f835d701f803a1f3f7ceedd4cea81ba939a252de812e9cf"
+      },
+      "nativeRoutine": "LookupTypeNameOid",
+      "sqlSha256": "ca65f6c270b95d9449fb49df1f51605547ec0fea5f4c4733d0d14cac741d4d87",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "56e6601507f075e9f5a8dfdda5d2cd3aa939b3fb1f3b41918d3485f0c6ab7c99",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "5e7a5ae87af81ffa0635453dbebbb1dab146e58469a9344c8add7c5d1980683d"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "a4836614c128a1cdc55ab5bd00e63e50562ac5fee059a42b835a6280c69864bd"
+      },
+      "nativeRoutine": "storeOperators",
+      "sqlSha256": "9ae7f672eea7669631af63795e96c143d6f708c3a7c4b8734e8e49fce338d4fa",
+      "sqlstate": "42710"
+    },
+    {
+      "canonicalSha256": "78d10592c0be411060716ead1d3c19f1970b7a42417260715575edd0f6fb0238",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "5e7a5ae87af81ffa0635453dbebbb1dab146e58469a9344c8add7c5d1980683d"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "a4836614c128a1cdc55ab5bd00e63e50562ac5fee059a42b835a6280c69864bd"
+      },
+      "nativeRoutine": "storeOperators",
+      "sqlSha256": "68e22a03196d30e521a6b78c20bdfa8a210596e66e1edf00a7d1e52730bc470f",
+      "sqlstate": "42710"
+    },
+    {
+      "canonicalSha256": "b6d45eade79fa501f6a40513b6e589827fd1f3e83f45bbb98e6ad1e435ea163a",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "62ffffe9f439d303869abfe4c825d1f1e61c596c6459d4bde81df43c10e718e7"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "09d6899e1f01cddc10f9273990655fd8a2fee571197a84e1dcf3a823d673ddf1",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "c84cea4d93ed3b637bc243586cab0630f01019b055024bd00f7fa00f1a5c4e63",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "1a75a6277c0d49a8da9cf885f1f1c558497269d5490f8f44a9233e6cabeb98cb"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "a4836614c128a1cdc55ab5bd00e63e50562ac5fee059a42b835a6280c69864bd"
+      },
+      "nativeRoutine": "storeOperators",
+      "sqlSha256": "d8dea138803ec97edc9d04e68fc69a72bb1370a44af5e274f2bf80530c71048a",
+      "sqlstate": "42710"
+    },
+    {
+      "canonicalSha256": "8f6f27cdcc9b80dd334c492e11c3a5546630b7a82bca09db92eebcf0d811c1d1",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "de78d36f16d7ae1f1dc1c400cca8db831be4b044eaed6074df62921ad1be3385"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "0c7a50dbf285706adca820a61e6aa2737fbe8e14a8b14290e6b3beba0c7ed4d7",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "9a09bb47f59f38aa68305958d4564f088d5abbd756c4e266c049906de28e17fe",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "2bead6279b980c2bdaa4b404bb53a37ec95b97617139dc750cf6027ba6bbeb2d"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "54707da8e321eed01fffdd71f00faad7c351c15348d8217c63f203cb4603bf3b",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "7698fb9fe6c11e9cc2feca8d707a5c4074b1874ca7d7ff5152f9816249e71977",
+      "effect": null,
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "c07cbcedf6abc04fa9532e64b78769b54d793369e8af108fd47eadbaa5b2b805"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "652122a42e2a4be055c3f1a57d08b0e874d183eaaeb322fb4468ea840de36ea5"
+      },
+      "nativeRoutine": "get_namespace_oid",
+      "sqlSha256": "ec6f6a30cc4e7126b313d0ad59200981685c8429dd850abcbe22d467ebae5b51",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "0a59a38d70fa36664773b2ddee57b5c8760948355f7c458bb6de4ff2dfd9243b",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": [
+          {
+            "boundClass": null,
+            "dependents": false,
+            "family": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 842,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": true,
+              "left": 20,
+              "number": 1,
+              "right": 20
+            },
+            "sortFamily": null
+          }
+        ]
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "36e9769445e533248ba48f187ef7c1977129f2f8590a699e1010bc1700861306"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "63a05bbe371c5e80fd29a0ad3bf02633908c6a8de62cd17d1de4c9b8f726a2a0"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "b4115093a256bfdb66a2cc526759da3a92db0013ebd148f12007fedc3e3711c6",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0113298b7403bbf0855e5cbc0cfe4cfc3a3573bb1493c96bb946ca0d9b57df4e",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": [
+          {
+            "boundClass": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "dependents": false,
+            "family": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 518,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": false,
+              "left": 23,
+              "number": 1,
+              "right": 23
+            },
+            "sortFamily": null
+          }
+        ]
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "246616050573d16e3ea23c586f364ae0afaf47effa311f9dffbf6cf422623d93"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "627b798284441a78f3f604070c8aef655647ed9d2995bdcc86cabeff9cb3919b"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "3f7f86b75149b3f6366ff5612fc09ef83a85a221723055a5770a8229eba6fe9b",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "6b247efaf71d397e83f492c51226451f2c00ccf0c743c9ad60572f9488bb7b8e",
+      "effect": null,
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "179871ad6526ae5ac875deb2da23708f90eb197c0cdb4417b9c8af3614327ae6"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "ef1c5c9920158b5760c993037eaa412751123b3e22cda88cb22747cf961c92b1"
+      },
+      "nativeRoutine": "LookupFuncWithArgs",
+      "sqlSha256": "8793b2ad4094de7813af3146ef88a60c2fd49de7febd3bccb55704f2eb6fee18",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "80a6e6cffbac7129229f55b5d83488fc0c26180c0b78de7300bd3f42f1b44865",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "btree",
+              "name": "integer_ops",
+              "schema": "pg_catalog"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "btree",
+              "name": "c",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "7a702a76c11f2fedff073b3e5a7aaa39b358840c8d95c90551c1134afa4217f0"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "61b0795fbe92fd7404e8671683e22dbb5f89330fde9c1c1d47ee7fb8ba6c2909"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "4f7bd050e93118c64b0695d15ebce0fa153f1f3ffcfdd743b0fb3798c65e4290",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "77b7e1690dfc4560b4e459c388653898dce26605a591bc065144364b5a672a49",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "hash",
+              "name": "fresh",
+              "schema": "public"
+            },
+            "input": 1007,
+            "isDefault": false,
+            "key": {
+              "method": "hash",
+              "name": "fresh",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "hash",
+              "name": "fresh",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "264e8d01f45b350918cc9952d467a394abf519f680a0cb47a27b1e86a2c8773d"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "bdea8d5acb4581f5980c1dc06849056d40d871ed33dadd4e4fb075f554bcb2a5"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "08cc6e404ec6cc8b0774b1ec71e4c2f657524d2eb98c7c9e5b609c3bcfc5c657",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3c6526869a7e0209e5b6a933c7c9a497a382ccfa1b0e09bee948c42f055a7426",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "b777082b164fdb5372aeda0da83474c47ef5fdebd137fb279c16dbe2602391e2"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "50efc25a8c48818e700c3a2c01fd736d32eed38aaabd5faedd5b1ea86cce7b79"
+      },
+      "nativeRoutine": "assignProcTypes",
+      "sqlSha256": "2ee8606c3bfeaf8fbfb950c044f3f7d15e05f8bc4445e580d9e1acaee44ca7c9",
+      "sqlstate": "42P17"
+    },
+    {
+      "canonicalSha256": "8591ff50b96e7c990c82e328794d3cd05acecec611d91405a1441a0fb003dca7",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "0915b4fbb1f97fc6dd29a216443626e35fe71072c460811e743763fa65c50371"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "50efc25a8c48818e700c3a2c01fd736d32eed38aaabd5faedd5b1ea86cce7b79"
+      },
+      "nativeRoutine": "assignOperTypes",
+      "sqlSha256": "6e4d3fc5a78b399fd4ba673ceb376edbb8e5f82718c998069120c896e2645317",
+      "sqlstate": "42P17"
+    },
+    {
+      "canonicalSha256": "c2a7cff017e3be1677eba3a1f458b511c01938c5660c0b7952fbe617694ef6dc",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "b777082b164fdb5372aeda0da83474c47ef5fdebd137fb279c16dbe2602391e2"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "50efc25a8c48818e700c3a2c01fd736d32eed38aaabd5faedd5b1ea86cce7b79"
+      },
+      "nativeRoutine": "assignOperTypes",
+      "sqlSha256": "7d22a12d2310337fd3a0728994d8ef2031a5e9a6cb352d6f152d74383aa69428",
+      "sqlstate": "42P17"
+    },
+    {
+      "canonicalSha256": "431bda73e4ebac29abbf60a073269d3664ece922ff827f98d9fbe2bd99fa8c2f",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "f5e5561b26584e2a4a5d16ad8cf8e80c7ea99790c190e90c9b3a516c94642ba9"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "efa84791c2348cefc6b93ef0d2dc8174cc2b24b327b08333a2c4466631223446"
+      },
+      "nativeRoutine": "OpFamilyCacheLookup",
+      "sqlSha256": "2b2e77e410f666b44be888ecd9a16133b095ff49001210915be4f4be4efa6c57",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "2fa0c74db17ba4455f2619688a105b2b4d4b4b130afd5fc078c4e27aceaea90f",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "btree",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "input": 1007,
+            "isDefault": false,
+            "key": {
+              "method": "btree",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "btree",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "981c8399ef03791613749c5dfa12ae7589c1e48bd200e7d997be7467631345ad"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "0537782fe793d9c22ead8214fb015f3cc38769f1a14f24c1ec2d06d3fc72b88d"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "32e539657cd4660755a338e4ff0436510845471bfcdeb3630975ee333ea72ca3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9e267c2b18ef3f55e699603ab34fa89507084e02b2086cf300193e779c8d94f1",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "input": 1082,
+            "isDefault": false,
+            "key": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": [
+          {
+            "boundClass": null,
+            "dependents": false,
+            "family": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 1095,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": false,
+              "left": 1082,
+              "number": 1,
+              "right": 1082
+            },
+            "sortFamily": null
+          }
+        ]
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "881b004e6640a5c8564d6f443199ea4ba1600be4449c7f259867989bf6cfdae0"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "f86394d65d3ee4501c0c9aa4ec6dcdedfdea4b550ca6f1a5913e3c79507a3e4e"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "c58bc6a36818c98013682e63ffdd0489403e5cc8ae31718023668b71ddb38010",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "8eadb3a49347dca791d1e1e883e7e2000a60fad808941836d12b5aa059047425",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "8b7b322e22d8d092e44306df6e82e1d54d7cbeb7486bcf82a603f2308f7fff63"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "fa1076095ff4eaa36f8895b294212518aff1d8e4129a026185229ce07f60d96d"
+      },
+      "nativeRoutine": "LookupOperName",
+      "sqlSha256": "f4cdd116032e66e989804712f135b1cd46de13069e48c765b1f9b2f1cf6d0d14",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "548de756c6ce62fd86b6799a1b484ef3f35507990574e5cb923d8a74735a8696",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": [
+          {
+            "boundClass": null,
+            "dependents": false,
+            "family": {
+              "method": "gist",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 551,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": false,
+              "left": 23,
+              "number": 2,
+              "right": 23
+            },
+            "sortFamily": {
+              "method": "btree",
+              "name": "integer_ops",
+              "schema": "pg_catalog"
+            }
+          }
+        ]
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "19f0a9477396c8636565009d42d2fedf04f2bed97eefcf1e7412eaa4b742d073"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "c5cc62e27dddf7632b6b881f0b86ed300dbb20bfffe7a76c4d8001624764c19d"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "0c4f6d3653606344b687880b36c462067dc615f89cdc3ec8d0634581cc436acd",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "6889699aea713ace752eb32c9b6b0a0566245b7eac06192f60895157ea8c8a13",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": [
+          {
+            "boundClass": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "dependents": false,
+            "family": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 96,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": false,
+              "left": 23,
+              "number": 1,
+              "right": 23
+            },
+            "sortFamily": null
+          },
+          {
+            "boundClass": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "dependents": false,
+            "family": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 450,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": true,
+              "left": 23,
+              "number": 1,
+              "right": 23
+            },
+            "sortFamily": null
+          }
+        ]
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "18f2bd94597b9553a771cb7da7cabe6a3b40476f6251d8f07b82762963e80707"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "7320041f634d2d2083b69633dbff0a6c266ad27f23ad07efb5d243ab41b3a880"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "4fd46505368e7eba16c08d8c67128bb97a8a25b7f31c6c932274991c1b988d6c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "864189ac1e77f842e586a0e09cc9a90ceda9f1429f0e124c6f9b0445c9850da1",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "hash",
+              "name": "integer_ops",
+              "schema": "pg_catalog"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "hash",
+              "name": "keyset",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "727eff4a36790dc2f52a235059670a6dba2fbd42170e4d5c1ac51a8ece9f9395"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "ed41160e44c27804e1d0181b9878d231575cea853d7b0daeb2e598f48aaf08da"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "d7d40b75f0e2e32072b7093b2be7fd9784d1493a51080213709f58d68413cc58",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3ab1b4b2a4656702f20e834df2b71f40be53550e8525b9dc6598e192555bac8d",
+      "effect": null,
+      "explicit": {
+        "rule": "gin",
+        "staticSha256": "2f0b8842199e861bd3d5ade35e1dbcde2ad132323ae1b337bbd3f64d8eadeaf4"
+      },
+      "fresh": {
+        "rule": "gin",
+        "staticSha256": "a980c1ec492c23ce15250057dbcc75e2fb1678b6a4bb992eb92ad9694800bbc6"
+      },
+      "nativeRoutine": "OpFamilyCacheLookup",
+      "sqlSha256": "c39f72c3e5f454250b8512c6b0443b830a73d4c2e6a567d60b25095f33a0a32b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "de574eb4e249ef672e1b899f589a17cc52322c3607ccb3c1f9281dcf343f5fc4",
+      "effect": {
+        "classes": [
+          {
+            "family": {
+              "method": "gin",
+              "name": "t",
+              "schema": "public"
+            },
+            "input": 23,
+            "isDefault": false,
+            "key": {
+              "method": "gin",
+              "name": "t",
+              "schema": "public"
+            },
+            "owner": "sqlean_test",
+            "storage": 0
+          }
+        ],
+        "families": [
+          {
+            "key": {
+              "method": "gin",
+              "name": "t",
+              "schema": "public"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": [
+          {
+            "boundClass": null,
+            "dependents": false,
+            "family": {
+              "method": "gin",
+              "name": "t",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 97,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": false,
+              "left": 23,
+              "number": 1,
+              "right": 23
+            },
+            "sortFamily": null
+          },
+          {
+            "boundClass": null,
+            "dependents": false,
+            "family": {
+              "method": "gin",
+              "name": "t",
+              "schema": "public"
+            },
+            "hardFamily": false,
+            "object": 1397,
+            "protectedMember": false,
+            "slot": {
+              "isFunction": true,
+              "left": 23,
+              "number": 1,
+              "right": 23
+            },
+            "sortFamily": null
+          }
+        ]
+      },
+      "explicit": {
+        "rule": "gin",
+        "staticSha256": "4822b77deea09859140dcd6cabfe67fd35e7d166367d78ac5251ae6be1824677"
+      },
+      "fresh": {
+        "rule": "gin",
+        "staticSha256": "537d8d889b4350a824aaeea2b5a67d4d3111c04b1a6f3383f00b42fc1a90b905"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "022e0e5625658ab83b3460355f28263085ea9297809d5ed340ccbb971f17c650",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ca5e09dc62ed7504c5288c942acdfd6fe1fa659a327a444c2c4b2aef7b930c48",
+      "effect": null,
+      "explicit": {
+        "rule": null,
+        "staticSha256": "61e247afd3308f5243797b7a9c08a8424ca4b360e9a774226e399965ce7cafdf"
+      },
+      "fresh": {
+        "rule": "gin",
+        "staticSha256": "fcc22c86a2626616c185997cec14a5af9552cc423176fbede498d19e6c97e53f"
+      },
+      "nativeRoutine": "addFamilyMember",
+      "sqlSha256": "831a5c747a62a4073d5634cff112bbfb44dabc9c02764a96e6a46ed55135315d",
+      "sqlstate": "42P17"
+    },
+    {
+      "canonicalSha256": "67f7e2d5b29c581f19de4fdd8d173a431c6bd9ebe4daf915478c0114560a047c",
+      "effect": null,
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "4ebecbb109fdb7a7ac98b4244e576ca1c8f84fe3d74335c0c8f3501ef600ae2d"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "70b35bd321d7bbe77f835d701f803a1f3f7ceedd4cea81ba939a252de812e9cf"
+      },
+      "nativeRoutine": "OpFamilyCacheLookup",
+      "sqlSha256": "4bd988e748817f237bce338d3691ffd71a1550a22f2f7b58610cc95f1f82041b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "fd94fb7c0fdddcf563578c66369b5b57bbf7eb7eb1d653a5402263c04e1d53cf",
+      "effect": {
+        "classes": [],
+        "families": [
+          {
+            "key": {
+              "method": "brin",
+              "name": "f",
+              "schema": "pg_temp"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "3034c8d5d5c200eb518199f3fd06d583fd5077ff46aba0577e8dac5f83ef2b07"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "71a855e616f5f8188e9176472ec4da583457d8258192ecc9b2d36128db244d28"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "314e4cf69e40d358623726dfcffd8c1b835a4938ae032eaaabd39d79a2095bde",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "804ec852c19f0914fbc2b9bc893d030e0e76344e9e87bbcd739dded8819e3b83",
+      "effect": {
+        "classes": [],
+        "families": [
+          {
+            "key": {
+              "method": "hash",
+              "name": "f",
+              "schema": "pg_temp"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "99411605b326de6dbbe8f415c80aa1283faf62528ce41a30cb9b4f91e4b939b2"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "703f38b5c60f56a89ac0c29f8570c08ead108d2e97da16cff6c8e0f5ead75f57"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "89f7e4874dda9ba2ea122249359a7b8b193ef4176d7fb4ebb7a0b8a4fa8bcd67",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "fc4e9b3d2a45ed27d234942832ae7013ee28823fb272f5046255bfd1c3e80ec8",
+      "effect": {
+        "classes": [],
+        "families": [
+          {
+            "key": {
+              "method": "btree",
+              "name": "transient",
+              "schema": "pg_temp"
+            },
+            "owner": "sqlean_test"
+          }
+        ],
+        "members": []
+      },
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "90d6fb83e6fa75268ecc66723e962d178ef4b5f17a04e928864527f613629050"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "0a0e88bb9fa1e56f1dacce84fa49763d67668da6e484e3935860ed200b00d0ff"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "71b61ff5e246a87215fd3b8dc3d93df5c75544d16b54f2a16495eeb5aa5ac479",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "bc8f2dd538002a80bda8a0649ed053f990348441f49822c205b89130f8053043",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "2378df75ffc16d99c760fbbfe8fde5dee788b4634b08407ffd3425ae6d2a9596"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "1c91c85bb892127142cc8fbae021bf2a789f8ab60baa57ea5c2837c21cd17547",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "392c3213ba7aca49f2811c0e2b01aeb63e2ce798c6d7b25b978e46c8cfe51f23",
+      "effect": {
+        "skipped": true
+      },
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "27753227d047b251ec1cffa97bc2f44f3c9039ed2715f8aaee9f2cc9d2dde16d"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "aed33ff6e76a81d9a9673f1c371e8c1948fbe516f670a08ab22a5334e34fa561"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "288b57e08a3941aef9aa26e079225d0427bff2aa8dec53c82114b44160f0fca8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "c596357d37bbab514b344074b2ebde2f9f8729d4ab935ee28809145ff0b6883f",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "8ae59d4088fd4e64b284c99db255e16995c79b96ad5f522830aaf63d3ca75ddd"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "dd79e8c80fee2f3db808e2b5c58dba74860378f8ba9c405703f1d74b1af4dcb0",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "c208b656da2a9184d2b02062554dd11d4e71387b943d5546d389ba2718d1e9f4",
+      "effect": {
+        "skipped": true
+      },
+      "explicit": {
+        "rule": "lookup",
+        "staticSha256": "e08bce848ebc96c4d4a00633fe617b4384bd6abf3bd3b4e5649624300ee6f2aa"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "701c1aa0436e1dca5d19f6bba787e546f72ecd2d4cb485a2525100bc5e4043b6"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "9fd9aa36ff83812d9ad921c0df5e472d90cf1c49a0590e3eddcc58ce6ab0d3ce",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "45f724ed29e54fbe5f6b390777fe3dd0f886ecfe61b7d7f1517935e8945d10eb",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "12abb8ed017aede5ea527c0d0e91d3f7569a2a8aa72c1b286786cc2c05918491"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "7c9f3c45f018f7616af3672a5e16e64866dd8dd8a3df67dad0c645d4792c8221",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "6e40a61cd57875a437476ae1be580e6e1be648defbe126d0801636161335ba4e",
+      "effect": null,
+      "explicit": {
+        "rule": "definition",
+        "staticSha256": "9fe4cd478fd70710b8202cdee53816ebffeef56592ab43c661d187ae45367cc0"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "3e753f45a3917ed55253b5cba90f49e6c0fb3948009c4d860e5e58b9c718dec0"
+      },
+      "nativeRoutine": "findDependentObjects",
+      "sqlSha256": "3eed30c221567c0e8be08656f7130e944eb3d68ad8708ffb430437ea72b2790a",
+      "sqlstate": "2BP01"
+    },
+    {
+      "canonicalSha256": "2dcf42fe144897b71f011990747d7022895ba6d1438797bcdf233203e8064854",
+      "effect": {
+        "skipped": true
+      },
+      "explicit": {
+        "rule": "guarded-drop",
+        "staticSha256": "e013346347d5cd5303ff8fed4e442f47cc4df1ef1b1f84a4d7f06c113922beec"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "302b177e70ca49c50141608c87030adff3b97fc6aa1fa0b6a851e98dd5f63718"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "673f9b6b2f07c21e2e8a599c9fd096df75ed1bd127aba02f45ff7af93b2026dd",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "8443297188a2a42c27b3e7600b12c97f2d7274e0070161bd87443cdc2fb0759f",
+      "effect": {
+        "skipped": true
+      },
+      "explicit": {
+        "rule": "guarded-drop",
+        "staticSha256": "68fa922a67762c411b97db15614dc5e7ef6153fd4fe89d00502efa509f0245f2"
+      },
+      "fresh": {
+        "rule": null,
+        "staticSha256": "302b177e70ca49c50141608c87030adff3b97fc6aa1fa0b6a851e98dd5f63718"
+      },
+      "nativeRoutine": null,
+      "sqlSha256": "f26c8bb2a22b05e18d732042ef09505318beb5b5a94275e3a90e193f7fa241b4",
+      "sqlstate": "00000"
+    }
+  ],
+  "serverVersion": 160015,
+  "treesSha256": "8106812d106fa6a774fd22689c76592a4fec623777d956d352aeb68e6df41496"
+}

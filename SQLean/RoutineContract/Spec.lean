@@ -562,7 +562,10 @@ end
 
 private def readDeclaration : PLDeclaration → Bool
   | .typeRef _ _ _ _ init _ => init.all readExpr
-  | .specified _ _ _ _ _ init => init.all (fun | .inl e => readExpr e | .inr q => readQuery q)
+  | .specified _ _ _ _ _ init | .rowSpecified _ _ _ _ _ _ init =>
+    init.all (fun | .inl e => readExpr e | .inr q => readQuery q)
+  | .anchoredCursor _ _ (.statement (.query q)) _ => readQuery q
+  | .anchoredCursor .. => false
   | .scalar d => d.initializer.all readExpr
   | .cursor _ _ q _ => readQuery q
   | _ => true
@@ -583,6 +586,10 @@ private def readProgram : PLProgram → Bool
   | .rethrow n | .skip n | .returnVoid n | .returnNextOutputs n | .diagnosticFields _ _ n | .diagnostics _ _ n => readProgram n
   | .returnSource q n => readQuery q && readProgram n
   | .assign _ e n | .assignField _ _ e n | .returnValue e n | .returnNext e n | .perform e n => readExpr e && readProgram n
+  | .assignPath t e n =>
+    t.steps.all (fun | .field _ => true | .star => false
+                     | .subscripts xs => (PLpgSQL.boundExpressions xs).all readExpr) &&
+      readExpr e && readProgram n
   | .assignSubscript _ _ indices e n => (PLpgSQL.boundExpressions indices).all readExpr && readExpr e && readProgram n
   | .assertion e msg n | .returnQuery e msg n => readExpr e && msg.all readExpr && readProgram n
   | .returnRows q n | .performRows q n | .intoRows q _ _ n => readQuery q && readProgram n

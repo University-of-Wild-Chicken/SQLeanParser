@@ -15,6 +15,8 @@ from check_assurance_cli import EXE
 from check_initial_catalog_select_cli import PROFILE as CATALOG, direct
 from check_initial_database_transitions_cli import local_cluster
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import assurance, check_direct_json, compare as compare_call
+from check_postgresql_bootstrap_cli import fingerprint
 from check_postgresql_grammar_cli import ROOT, require
 from check_postgresql_raw_actions_cli import digest
 from check_vendored_postgresql_cli import source_spans
@@ -22,6 +24,8 @@ from check_vendored_postgresql_cli import source_spans
 SOURCE = ROOT / "fixtures/extended_types/sources/postgres/src/test/regress/sql/jsonb.sql"
 CHECKSUM = "136298080a23e5046eb99813168180377b5b6fa6bc036f47af8e5d7b08618061"
 PROFILE = "sqlean-pg16-initial-scalar-boundaries-v0.1"
+DELETE_BEFORE = "504689c33c0872f3d600419a53a8aadfef71843af30e6e5bb4a74754e2d254b8"
+DELETE_AFTER = "b802b0ea7f5c6d9fa6966ebd7e8aad29a9d93a99bccf3493efdb6f3346d4ec4d"
 
 # Native result, fresh rule, diagnostic with a supplied empty schema,
 # and starting line numbers in the unmodified PostgreSQL regression file.
@@ -193,9 +197,21 @@ def compare(sql, rule, doc, native, checked=False):
                 (sql, doc, native))
 
 
-def verify(conn, binary, schema):
+def binding_failure(binary, text, path, doc, code, message):
+    expected = dict(assurance="declarative", status="invalid", evidence="none", profile="sqlean-basic-select-v0.37",
+                    diagnostic=dict(code=code, message=message))
+    require(doc == assurance(binary, text, "contract", path) == expected
+            and assurance(binary, text, "checked", path) == dict(expected, status="rejected", assurance="executable"),
+            (text, doc, expected))
+
+
+def verify(conn, binary, schema, before_delete_binary=None):
     inventory(conn)
     cache, totals = {}, Counter()
+    direct_calls = 0
+    stats_lookups = 0
+    deletes, prior_deletes = {}, {}
+
     def pair(sql, expected):
         original, canonical = typed(binary, sql)
         rendered, again = typed(binary, canonical)
@@ -208,32 +224,76 @@ def verify(conn, binary, schema):
 
     for sql, expected, rule, code in cases():
         original, canonical, native = pair(sql, expected)
+        deletion = sql.lower().startswith(("select jsonb_delete(", "select pg_catalog.jsonb_delete("))
+        if deletion and before_delete_binary:
+            prior, first = typed(before_delete_binary, sql)
+            supplied, second = typed(before_delete_binary, sql, schema)
+            require(first == second == canonical, (sql, first, second))
+            compare(sql, rule, prior, native)
+            compare_call(supplied, native)
+            proof = supplied["standaloneCalls"]
+            require(proof["priorDiagnostic"]["code"] == code and proof["rule"] == rule, (sql, supplied))
+            prior_deletes[sql] = [prior, supplied]
         for text in (sql, canonical):
+            if deletion or rule == "jsonb-arguments":
+                explicit, rendered = typed(binary, text, schema)
+                require(code == "function_signature" and explicit == original and rendered == canonical,
+                        (sql, explicit, original))
+                for path in (None, schema):
+                    check_direct_json(original, native, assurance(binary, text, "contract", path),
+                                      assurance(binary, text, "checked", path),
+                                      deletion=deletion, supplied=path is not None)
+                if deletion:
+                    deletes[sql] = [original, explicit]
+                else:
+                    direct_calls += 1
+                continue
             require(direct(binary, "contract", text) == original, ("public report", text))
             compare(sql, rule, original, native)
             compare(sql, rule, direct(binary, "checked", text), native, True)
             explicit, _ = typed(binary, text, schema)
-            status = "invalid" if rule == "catalog" else "unsupported"
-            require(verdict(explicit) == (status, code) and "scalarRule" not in explicit, (sql, explicit))
+            require("scalarRule" not in explicit, (sql, explicit))
+            if rule == "catalog":
+                require(verdict(explicit) == ("invalid", code), (sql, explicit))
+                if "pg_stats" in sql:
+                    # The fresh descriptor above uses the stock catalog.
+                    # The supplied relation inventory is explicitly empty.
+                    binding_failure(binary, text, schema, explicit, "relation_binding",
+                                    "Relation 'pg_stats' must resolve to exactly one catalog entry")
+                    stats_lookups += 1
+            else:
+                compare_call(explicit, native)
+                proof = explicit["standaloneCalls"]
+                require(proof["priorDiagnostic"]["code"] == code and proof["rule"] == rule, (sql, explicit))
         totals[expected] += 1
+    require(direct_calls == 18, ("JSONB direct spellings", direct_calls))
+    require(len(deletes) == 11 and fingerprint(deletes) == DELETE_AFTER, ("JSONB delete reports", fingerprint(deletes)))
+    if before_delete_binary:
+        require(fingerprint(prior_deletes) == DELETE_BEFORE, ("prior deletion reports", fingerprint(prior_deletes)))
+    require(stats_lookups == 6, ("JSONB pg_stats spellings", stats_lookups))
 
     for sql, expected, status, code in GUARDS:
         original, canonical, _ = pair(sql, expected)
         require(verdict(original) == (status, code), (sql, original))
         for text in (sql, canonical):
             require(direct(binary, "contract", text) == original, ("public guard", text))
+            if code == "column_binding":
+                require(expected == "42703", (sql, expected))
+                for path in (None, schema):
+                    binding_failure(binary, text, path, original, code, "Column 'j' has no visible binding")
     return totals
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
+    parser.add_argument("--before-delete-binary", type=Path, help="also replay the eleven earlier jsonb_delete reports")
     parser.add_argument("--local-bin", type=Path, required=True)
     args = parser.parse_args()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin.resolve()) as conn:
         schema = Path(tmp) / "empty.json"
         schema.write_text('{"tables":[]}')
-        totals = verify(conn, args.binary, schema)
+        totals = verify(conn, args.binary, schema, args.before_delete_binary)
     print(f"JSONB Parse/Describe: {dict(totals)}, both spellings, {len(GUARDS)} guards")
 
 

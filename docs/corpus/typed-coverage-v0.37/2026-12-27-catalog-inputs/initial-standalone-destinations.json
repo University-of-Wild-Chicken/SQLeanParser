@@ -1,0 +1,2377 @@
+{
+  "astSha256": "d43c1122bde6003bbbbd468ffc4903508ac22a760c76c36a05e882dfc8bfb894",
+  "binarySha256": "e003057fe43028b32aa376ba7bd0569878b3de3ccb3bb13dd000c093184667f2",
+  "counts": {
+    "destination-descriptor": 22,
+    "rejection": 75,
+    "source-descriptor": 1,
+    "symbolic-population": 9
+  },
+  "driverSha256": "fc3e612a7a727ea7cf5a1020f5dfbb4b0abdd2dde7368b4458977dbf1cb332d1",
+  "freshSha256": "0289009fcb5f38be7a6bfabc423333a1cfde45674b7eb2f1c2c21b0572649164",
+  "nativeSha256": "b6e89d608f6470f45dfb0a59c6a73ad78e0be54fbf809c6594301f81bed03804",
+  "pairsSha256": "8a8451ba3da85d48af6c65a4df1c23da38a7fa3383949ed6ff97b0799cb75219",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "910ec96f6d253e033ce93d6ba1ae6cefd027e96850a6dba0d4023f3be636a685",
+  "records": [
+    {
+      "canonicalSha256": "f1fa48b4b691773f2128cb8cab35dab9498a626fa95b7d1afe9a94a407b51db9",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42846"
+      },
+      "native": {
+        "sqlstate": "42846"
+      },
+      "observed": "rollback",
+      "sqlSha256": "3c73410874e8f6b8393fe6130f9121e421792d725545f84e350da9b8a333ef3b",
+      "staticSha256": "a8f7f3d52e48a418193ef6c43820872f4d26fb8cc45e55647df3fe9a29a5e075",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "68087bcfceed0fe65697f88118e84ecda127fb1b9d9dfdf2a6e1fac145d9d226",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "regtype",
+              "sqlType": "regtype"
+            }
+          ],
+          "name": "abc",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "7161d76c52d5752138686ebca7604bb0092e30947bfe03dba8b73fd995b5dc7d",
+      "staticSha256": "2e36957965cd7d80322a899ce09b1682a4d656ff2ffb756e6422126d54baff88",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8c4615e2956926da32b2b73379d025d48b3de33e894a506fb18f2f917564fc78",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42703"
+      },
+      "native": {
+        "sqlstate": "42703"
+      },
+      "observed": "rollback",
+      "sqlSha256": "258a1d733efa3ef28b8e7a84f496db53d0ee9795c768cd46b8569853acf84a90",
+      "staticSha256": "75d3bdaaee7919827949a44d5cac86ba51137b6c2fec14326b262593d48fb083",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "119a1da6a9cccd09b62c8164f854fef31a3ff35d47f96e76a2ffff73ee9693a1",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "cidr",
+              "sqlType": "cidr"
+            }
+          ],
+          "name": "addr",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "9541810d3bcf89daf126747a399e96ac7222c54611b3690d32f6f7219a69243e",
+      "staticSha256": "4d60f4edc126c57a0319a5f82b9467ebd55999a91c59e072420a32c7907d395c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8e95ec79948de724c3541a19fdccafffa072b5cc7d24b37b81e8f9a98ace529b",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42P01"
+      },
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "observed": "rollback",
+      "sqlSha256": "490c35a3a1ecafa4efa12ed9a80e145ea205f7242be05addeee936ce47801e90",
+      "staticSha256": "0d82a025198348cd6a08a1cc53297b129fe2500ba1eb6d9e315a070c53d911dd",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "e1ec99a831c1980fa51f404098a7c3731c50b51b6adf895c3169c90b8b6b8f1a",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "29b94a11a85d8ff330533098016e4d6b542a42722161bb66e9b01d6e8a23dc3a",
+      "staticSha256": "2f70e832d1e2d954ce2297be21df7825e7ab9dc6c5d506f83f57ca224116ed4d",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "6c4408231385a9402d625ec6f491cf28a0fb5f78b194c2365e6436e7d3d96288",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "9e9dcd752bfb273b40bcd99ba032cd44c6b0b6e7826ef7c4081607b4de7a87a2",
+      "staticSha256": "14f963429b4af046e7e04d8e14bc4a4de277ac306c37e6d7f29b3b4fbba51113",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "e0c9dbc8421d5fa72a320fd32a47f6480ba6fb2d51f0322e94b219ef40a04e04",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "0b48f9a7b270fa5ae1cbd191c86fc7fb28f00ece883f9abcc044ebb9ab3d10b0",
+      "staticSha256": "e4cba5b8d18a37cbb91c3c9a6fb61324adf7889d5be755610a8f51d9153b4aaf",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "20dc2a63d2af23895359dc7c5a50e90aad79ffeb8a8bffa3228d927049820e7c",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "23514"
+      },
+      "native": {
+        "sqlstate": "23514"
+      },
+      "observed": "rollback",
+      "sqlSha256": "cacd9c88eae89337825a331bb3ea4fcee02e0fb409a8de015513a710dd3ead09",
+      "staticSha256": "52ac0d0e5d7b76bb5a7e308ba677174bbd4069fa71f533d9cf04fa8bbfcdbbfe",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "8f316769a3bf97630fa470474dd3f4612eb0c67e2849b26fe92976e4e91da771",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "123ee08f78ab3c104dc6677dce0a4c2cd1f4527e07426256ddc8cb55330d2bf4",
+      "staticSha256": "6fa9bb364a40fd6c523085e26b11c36ba5e6ed6762fb1ec6a5fce446211cbd89",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "fdc964825d7f4d3cef765205bc4b0847f3b4e95a906148c7555f4bb3f920d0ee",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "43ca437b725da8889ee89f483516f78bcbc11f695f33e503669970c1aa7d3691",
+      "staticSha256": "b94138508834e0eb5d0003d2ec042375d587507dc74842db5e2e6dd47b3c7761",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "dd59407edab2b3255b93297152b1283c5e07229151354b4eceead3698f858299",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "0de280ef1a36d364e60e1a8fac3ead5dbb3c0eeeb3a686194c9746746cdd91c0",
+      "staticSha256": "bfefbd157bb79ce1f16e60aeceb7550b7272cdbab292c5ad2e4e55e57b6f4d84",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "d95f069cb74f1f6264902250603777565690c428d8dc536a9082bb6ae1e07540",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "43bed28a93798d68efa70643c14b2e495d2f8b3f40ed2f80e989fb7a41c86849",
+      "staticSha256": "12d4182be688f83295eadc54c51ac56801a83685b7f17fe71160a070154dedbc",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "9d779ce303c10756e4c172a910df5285efd9cec08a6aa8ae3539b17530318e9c",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "76bf8419e86a656ee38cd4fef0ea04ecb5d508074b75438014f933d2cc2c357b",
+      "staticSha256": "34ec16a0a417f2800f47a3e39ef9462e46eedd3878bd9753cbecab8748578fc0",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "3a2b456df9b11669d7fba5bd8ac8b7b78890520af315eab4269aded5d11c871f",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22000"
+      },
+      "native": {
+        "sqlstate": "22000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "1f5ff5f34a4078761e24806717c54865bb653edb61efbf0c9acdf61082e58256",
+      "staticSha256": "65b47e11a9915ad7d9ca0bbe6801aefe8725fee4b8cfe68b6617e0e08c8c9cca",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "9b27f51c54757367841cb80a10d8c24c368d6295f381cddbd8aae034b6dbf4c0",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22000"
+      },
+      "native": {
+        "sqlstate": "22000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "4b419936dc693c885a051bd5cd8aa7e3c2e41901cfeb37a731a890b1a0bc17a5",
+      "staticSha256": "65b47e11a9915ad7d9ca0bbe6801aefe8725fee4b8cfe68b6617e0e08c8c9cca",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "2e8861b0100de9cce423afa08382ae3bab8b17abaa51e4b26f00c712c5fc1547",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22000"
+      },
+      "native": {
+        "sqlstate": "22000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "07c8608322e798a481270cf7ae710fd1e4bfc13f20b4569b844a9e089fb9850e",
+      "staticSha256": "65b47e11a9915ad7d9ca0bbe6801aefe8725fee4b8cfe68b6617e0e08c8c9cca",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "7f3d5088d1185e86fe36e651c120a6416e1318aa1f328a82d0a06b4091afb2b2",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "2201B"
+      },
+      "native": {
+        "sqlstate": "2201B"
+      },
+      "observed": "rollback",
+      "sqlSha256": "b70c44fd5c143f332a314605be798f592c400ed0348f397b7e85a62ba2685ec4",
+      "staticSha256": "dab21bccb873d397c51d19c7671c8ef2fe48be3fa06db6f4451d16e250ced020",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "5fb4348d47ba1519194d11f49d2ed9b9cb5dbad4901ed800471e99b7a8498511",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "9740269f7d4652eedbcb60978f32be29f723427cf326c31cc4d9bc5d04182144",
+      "staticSha256": "e425e1d917f085bd80a1f753d8b1738922510d1f20b9fbdcdf328d1ecb10bcf6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "2cb0bd5d1dcdda4f0d6efdc201edad9923c2bf302f1f78662b8c0cc96a9c9e0f",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "2165718750e9f1ec15d92ae6bbc1edcef21c735f8a6013219ebb12fb7628bba7",
+      "staticSha256": "e425e1d917f085bd80a1f753d8b1738922510d1f20b9fbdcdf328d1ecb10bcf6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "954bec91a2e75041cab303c3c907eef60b6598e5507e4ea14291e3e6926753c3",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "0138c838d51d18d04de1ef25e226fb335182a870994c589bfb3a0b94f618fa57",
+      "staticSha256": "e425e1d917f085bd80a1f753d8b1738922510d1f20b9fbdcdf328d1ecb10bcf6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "120573e849d1d78667a40276614471a7dd34c214be4deb58861e238a4d435d4f",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "acb0428d048b239ffee16cb4756d4cf8add61bc40e822110d57263d57bacd807",
+      "staticSha256": "e425e1d917f085bd80a1f753d8b1738922510d1f20b9fbdcdf328d1ecb10bcf6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "1843c2caafa85f538f4305cbae6b67f150f58949df1c50e22999b112e7550879",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42704"
+      },
+      "native": {
+        "sqlstate": "42704"
+      },
+      "observed": "rollback",
+      "sqlSha256": "67a1d70083ce66fdd977647b7d701339f18d3a6b00802ac2e503e92efd9668f4",
+      "staticSha256": "538e7e6622ba39b2bb5f622aaa4901a2a39b4596edecc2907bbdc2c89d3647be",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "d163691f9788d2cabea979147759a3c24d71ef8fa3158c58ebd5ad961c29374b",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22003"
+      },
+      "native": {
+        "sqlstate": "22003"
+      },
+      "observed": "rollback",
+      "sqlSha256": "6a34ce0cae5ea69ff054aa8159ad4ec0b4143848838611e7665120d110985fbc",
+      "staticSha256": "88a85e3d4e364f334532deaeae3083e94d706c1962145ec33ce1bdc18de87b8e",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "c2a07b4bee3a86553307f25db62603a718d272d7e9708fed2c649c34485e50c8",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22003"
+      },
+      "native": {
+        "sqlstate": "22003"
+      },
+      "observed": "rollback",
+      "sqlSha256": "7778f5b66e1f65dd72dcc078e1babbf78e5f071e598ef688122afcb37be0220b",
+      "staticSha256": "88a85e3d4e364f334532deaeae3083e94d706c1962145ec33ce1bdc18de87b8e",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "3c980bf29bd7bfa45c4cc2b86ef76436fd5b27a7dab2245e1a84508b5caaf2cd",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42P01"
+      },
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "observed": "rollback",
+      "sqlSha256": "6f400144ffe254a1c3e592d0c12781322580b986883a2b6c914f393eb46a2a1c",
+      "staticSha256": "26586b2483febbaa3a24de7cc68deae423792eb63cd264a4c1a150cb84b67038",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "98d662aefb4b33685f0dda8e33ba38f54638bc3f1d42848fcd94acf6f95d7c18",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "2201W"
+      },
+      "native": {
+        "sqlstate": "2201W"
+      },
+      "observed": "rollback",
+      "sqlSha256": "0bff8a2fe22ba79f17132592b771bc9842c474c3d4890c47691c6473655ba7c8",
+      "staticSha256": "a8a5492ff3ef1be33fa215132b1227469821da64b0d0aa4c3066bf7ecdcf5ec0",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "9e2f50f99564ece7bd738772f232dd7637230df78d4ecef213cb2dc5c2029ddd",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "0A000"
+      },
+      "native": {
+        "sqlstate": "0A000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "2751c294643f59f1203e0eda22f770817ebd41e0560297d8572f532f2b6421de",
+      "staticSha256": "ed80bc21db23f0cb4f307bd8682dfba64e06435095f8101d3a4b82cca7c8b5e9",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "2e555f92d90620e5294b15de8b5f7820e28bb44aeb2ff0b18fd35b75a19f6417",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42712"
+      },
+      "native": {
+        "sqlstate": "42712"
+      },
+      "observed": "rollback",
+      "sqlSha256": "2970149a70f6a5dc63fea4f728b28ee8d31bc3eb753343a56e5cd9c3512cb703",
+      "staticSha256": "250c3d41aa358863d10fcb70ca27ea2ea092c734260b5ab77c2509d84c470400",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "a772083b4ea18f1e79818391d761bba6229d546f4d743bee66e9287503148fd9",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42P10"
+      },
+      "native": {
+        "sqlstate": "42P10"
+      },
+      "observed": "rollback",
+      "sqlSha256": "39086460dfa90f217d64213a88162f579c29efe32c5b9e8a497a390201e87bb3",
+      "staticSha256": "cab53b95b274700836f3bc779d3c83192261aed854e0a2d3e744d72ac1aaeea6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "71011e46529707305e03157361e3615d60cabe86be9440786855a2784e38cb1a",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42704"
+      },
+      "native": {
+        "sqlstate": "42704"
+      },
+      "observed": "rollback",
+      "sqlSha256": "ab4050c4df70b7549ef8ae284addea11a522a77709571293bc3c5a8b3df17246",
+      "staticSha256": "d79c409dbe020e173a8ed7cbd277b3030cb8a20aff4d0a090fb08846250603f7",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "5fa2b578081c0edd3b2cc2fc912cbae92ec7fe03ae77be14501afd6328452b50",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "96737347802a8b22f721adaa88f1db9125dcfc252f604d2a7150f5ab0a422be8",
+      "staticSha256": "bb1a1df538128ba0886ff3edea1610be9ae86e71a68a7af7e216e3aa32e41d07",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "47b9d7cddb959403d13dba3c8702d3361d349deb1f7213d4e5181f34d0aa0c0b",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "x",
+              "sqlType": "int4"
+            },
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "y",
+              "sqlType": "int4"
+            }
+          ],
+          "name": "cross_series",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "25c500c8fb7ebf30bab5a7e8972c279a8f9dc5ea3a2fec3f79eb5d932b308487",
+      "staticSha256": "1f2a31f14f3470d071701eb1bae750932698a8dc32b48fc59ec7c04413f472ec",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "886605a27c189e820b1c93c2b6304fb5a38a89595932add8be124ecc30f284ee",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 2,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_demo",
+            "columns": [
+              {
+                "collation": "default",
+                "name": "c",
+                "nullable": true,
+                "sqlType": "text"
+              }
+            ],
+            "kind": "r",
+            "name": "demo",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "repeatText": {
+                "copies": 257,
+                "unit": "-999"
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "repeatText": {
+                "copies": 257,
+                "unit": "-1000"
+              }
+            }
+          ],
+          "series": {
+            "first": -999,
+            "step": -1,
+            "stop": -1000
+          },
+          "targets": [
+            {
+              "repeatText": {
+                "copies": 257
+              }
+            }
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "903e0fb23b0de02eea9a91c7807decd5fa2a1644fa9b85186b53ec3c0c7113ce",
+      "staticSha256": "b1a31b1bb7e87ea002415400a46423aeee06bb6f00d713d7845916a539ebe588",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5862228a61e56841f4088ae0e0d37402b02040f85f2f5bef1bf8a3787a83dc8a",
+      "evidence": {
+        "rule": "source",
+        "scope": "source-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "describedSource": {
+          "attributes": null,
+          "columns": [
+            [
+              "lsn",
+              "pg_lsn"
+            ],
+            [
+              "xid",
+              "xid"
+            ],
+            [
+              "data",
+              "text"
+            ]
+          ],
+          "name": "described_slot",
+          "temporary": false
+        }
+      },
+      "observed": "source",
+      "sqlSha256": "b682dd03634ffe37c28637c07de065033dc9b721a7e47364b8fb5258cbdfcd2a",
+      "staticSha256": "5f102bfce69976618fa2d43623d1d868031a980700fea2f02c8b53fac9f3610f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bbd9f85cf713ad16954a9610cc1131ca6619dfab1b0ca6ecc18799dc302667b8",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22008"
+      },
+      "native": {
+        "sqlstate": "22008"
+      },
+      "observed": "rollback",
+      "sqlSha256": "ab0a5e09e7ff8d5343eecd22bccb7d91d05681e6d8233bb36a8deabb30733801",
+      "staticSha256": "2e36ebf590599f80d7cd1332a066c89b101544d564c8985c678956cac0f0ab33",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "660a4f9c719b1ced8b1e1854a6106527598e559ac79817dd7d3c658fac21638b",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "9d5e596d77f578faa1c08a63a87eafbe4cd1750b8807873cc03dde945edba2c9",
+      "staticSha256": "f0a8cbba0aa1d8ed3bb6d5c4d1afa1ffba4289e94c28d999b16a9eb2c121e762",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "1640088a6b7c4d1efdb4c1f8a634303c94ff063cc1454b4a338397a71c772b08",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "450221abaa48f3d7f490ea3c362e98753ef15173c8dcb961adbdb0a1a2e4c61e",
+      "staticSha256": "6dbbb3ae6ee8a875eb54a2d8b7860d8ac6c3bfe708d7e19a0c12d832f5ad2596",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "3a1369122d3e80b33247627673d0e0fd3d672b9689b12fbc6d78cd8111e1f2fb",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 0,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_empty",
+            "columns": [
+              {
+                "collation": null,
+                "name": "random",
+                "nullable": true,
+                "sqlType": "float8"
+              }
+            ],
+            "kind": "r",
+            "name": "empty",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": null,
+          "lastRow": null,
+          "series": {
+            "first": 1,
+            "step": 2,
+            "stop": -1
+          },
+          "targets": [
+            "random"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "04d5d9cdd36082eee3c277ba4a22da95ce226b4910b329c3a5f8acc9cd9759ff",
+      "staticSha256": "f0477589893fa36fa5ef14f7d1c15b33d54f0437ec4ecede3cb67d4b6c9e629f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7afc0f333420a601bbc042e19c62c29e4eebe774ed6eedd3ecc256f43bd8d1a0",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22012"
+      },
+      "native": {
+        "sqlstate": "22012"
+      },
+      "observed": "rollback",
+      "sqlSha256": "02ddec3459904102fb7f66c38846a98b5e646f28b66aefc158ec9e448e1a7745",
+      "staticSha256": "720c9ba9661412665ebeccc4dd0dc0faf8d882fb650f8aac42374069b4c0b1ae",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "4cc4bd944cc7a8ed3d004b921470909ab09ccdf591811d941ea5e07e07ab907c",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42P10"
+      },
+      "native": {
+        "sqlstate": "42P10"
+      },
+      "observed": "rollback",
+      "sqlSha256": "ce3142fabcad9a3bd38f2cbb1016eadfc92df5fb1aaa20f527ed975a99dbcbef",
+      "staticSha256": "17ffe294aef8d5d9394a10391fc0a3a5b3ea539961feadddd0e7edaae6ed37ab",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "cc4adb2ea40bb0aee7c3b8b1e99f13351c407d981df8e19b996737e08bf30688",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "random",
+              "sqlType": "float8"
+            }
+          ],
+          "name": "filtered",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "758a4e30bf7f4ead5aaf6c6807addb65d4db87d2565f1b644ae7fdebb5a87ced",
+      "staticSha256": "29d13a84b65cd0abbe6b3409533359dee9fbb0be33bccbf35aea76bf606e9581",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ff2d7470ac08c5a652705a9861aa1d235c6a7a0c39f62fad348e884538ab3bcf",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": "default",
+              "modifier": 14,
+              "name": "bpchar",
+              "sqlType": "bpchar"
+            }
+          ],
+          "name": "fixed",
+          "schema": "public",
+          "withData": false
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "5c978a674bc31786a039f0388f31918c0b6458e71484a1b2fee12f1de7ddece6",
+      "staticSha256": "3a27f7883792f95f753e4c18fcafe0c0b43a8a66661c68826ace5ba6ead1508d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "afbc1d99f639ccb56e895575f3e228489c7634474b0b32ce0c2209ecafeaacd0",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "random",
+              "sqlType": "float8"
+            }
+          ],
+          "name": "guard",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "04f135df5c3574b67117f5fbd450766ed6b3be0a2e957b0d1ca70533967d9571",
+      "staticSha256": "65888e62794b6233367fa4acfebdc5488f7dd85664b057a69d6a8f04f52c6548",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0b79e1c36ffc3c900f224291085d8e4caec5a01baa4bdb3c537184acd6262e70",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22023"
+      },
+      "native": {
+        "sqlstate": "22023"
+      },
+      "observed": "rollback",
+      "sqlSha256": "8745a4a274137ba0e04feb83da7d959a05ebe91135610906034e27a28018c127",
+      "staticSha256": "f0d0bbb41fc9c0778f0c92134dcfd27810b6e52a0434447af08044c45cdb3f5d",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "ecbb79d63d5a075f6948ba0b52b9b3470275ebd348baafa29840c7e5e7509db7",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42P01"
+      },
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "observed": "rollback",
+      "sqlSha256": "de217a82c13b19e81c3b68dab352441292a09bed29d3c0d11fa978fecf4d8fe8",
+      "staticSha256": "5d64a8eb2e00d3cafc5c33a766b5fee0c4e9247ff2d530d42be7fcc4bf5fa588",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "633a3848bfeab938199402cff35d97adcf03d8b21f2dd568ca3e7841b9694312",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "0A000"
+      },
+      "native": {
+        "sqlstate": "0A000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "64218f0bfec3566b3350220157f6d9d9fc723b46906ea93ba9b4107840810b77",
+      "staticSha256": "042404319b6b6a66af0066056cb940d65ac0351fbcaf3b6285b1e3d8d6df7f5e",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "f7336b201c325fec417b65254ff2d9e2aa0c9dc282e8b73c237f9d2445d7c6fe",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "3F000"
+      },
+      "native": {
+        "sqlstate": "3F000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "0ec73a8ce29dd300e8ca6bf8cf5ef73836d6c7162de375614b5a160023787c6e",
+      "staticSha256": "6353bb6322d182ff5803f41086ed72b7244bb17d2bdb99013aac41f3267075ce",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "4d257f70a1855c720e7cb51f216bcd0688b3ff341f515675cebbdcb4c2c23c98",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "2201W"
+      },
+      "native": {
+        "sqlstate": "2201W"
+      },
+      "observed": "rollback",
+      "sqlSha256": "37c64a81638c9af71a923c6bb31cc1d29c88e55bb7c12da19777a90e17664a05",
+      "staticSha256": "50de0b83c46320748c9010dc203d68fe05f48c207b25f751a7d2e99a4dcba3a7",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "3ed9824571a9e4d9e69f058af41acebb5df10a23ae4704a885565a48607181c7",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "cidr",
+              "sqlType": "cidr"
+            }
+          ],
+          "name": "no_claim",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "1a2f1c77d5620cdc70e13c14a491cc7cf94f2723b3e514cfa0b43b620b3cedf6",
+      "staticSha256": "d0994948f241f104da2ec5357eb6682e26b53857406cc5727e93997aedc54fc2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1f6c5d7fdfdd2adc005141b378fad463c61f73629a2456c062fffc0830c0cae1",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "pg_snapshot",
+              "sqlType": "pg_snapshot"
+            }
+          ],
+          "name": "no_claim",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "628305f93635a3517bfdc5a4dcb9e6f55472972daec0c7091204fd974ac5aeb0",
+      "staticSha256": "eda12cfac783a027f9ff5b76e2ba161ce09284e600f9b55b903200103650d5c1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f800265b0ecedaccb4e67c0d5527acb87a0e37904b37540909b3110b4f60fadf",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22008"
+      },
+      "native": {
+        "sqlstate": "22008"
+      },
+      "observed": "rollback",
+      "sqlSha256": "e2b4c9ad0bb7038a2f77dd616d9a9ba02d21ad9cd54203099096d783e2a6f647",
+      "staticSha256": "a73f7536726b6bc8cdcc77a3bd52ddd0684664c0a5700b95422354c5c9b1c6ee",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "0aa33b184451bffabecf4003493cc421112bd73f64a7a1ab31d33dfe350424e9",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "3F000"
+      },
+      "native": {
+        "sqlstate": "3F000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "6dbdc8662509dcb3bd67f298e97e5bc6c5019e1ee0e86cabf56a95c3f52a03e5",
+      "staticSha256": "05183e167b3ff45ef5b99e795561b0d4209d6bf52f7315ae19731cac9c813730",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "4880faf732c2712de9cf6851ddfc11779eb67f063bc9d4b46e6fde46bb9ae9b3",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "regtype",
+              "sqlType": "regtype"
+            }
+          ],
+          "name": "no_claim",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "1cc02a16932ccae352fdedd7c4b66c163bff0165325d91faac51f5ce32dfabd3",
+      "staticSha256": "ae639ada616e84f8dedbd121b1018102b9b88d4d0e9c5b998a0e016c0279425a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2435fd9f6977205d8af8aad9903b51adaf007afadd13b530f819033ca45c2e32",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": "default",
+              "modifier": 6,
+              "name": "bpchar",
+              "sqlType": "bpchar"
+            }
+          ],
+          "name": "no_claim",
+          "schema": "public",
+          "withData": false
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "d33871d9a9cc918c4ac691cbcffe68ef74984d50422b367d6297efa048f324c4",
+      "staticSha256": "b1fa70e3cf65a3de4dd1f3be0dcbc7730255cb6484d48406fff44acdc6a02557",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8fbc35b5f9de123880649ebf0ff14267680c8b269f4936394f8fd372c064d59a",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22012"
+      },
+      "native": {
+        "sqlstate": "22012"
+      },
+      "observed": "rollback",
+      "sqlSha256": "20edaf6563168c18def4a3bbc9996aaeb652f739b63c861477862b003b0106c9",
+      "staticSha256": "1169e77b35df18e6032b4f8ad3fd939bf1c138f6de833dd40fd2996270671f40",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "d045b6b5cfd40f180427eeba13f76f8e0677843e5030d5468f594efe58dbc3e1",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22003"
+      },
+      "native": {
+        "sqlstate": "22003"
+      },
+      "observed": "rollback",
+      "sqlSha256": "fcc8f8340d2f51838961c620343b347a01de02634daa9d0ef9379156bb48be37",
+      "staticSha256": "4a2116d41d226fdb74ff3b2b7b4d0a55e1281aebcc0916c0f0a5937add69c7fd",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "d8718e5d66b6392c11f34b671f79e0ae51f52d6dee2e6adc4aed1193c2f660d6",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22023"
+      },
+      "native": {
+        "sqlstate": "22023"
+      },
+      "observed": "rollback",
+      "sqlSha256": "039e40ef1296f9dc0d28067aadbc37b8446d08b1aea3ea127a4e4f339deed8f3",
+      "staticSha256": "9dd3a66386d1b6315a06f826a64e32a418e9f3261f553112cb04783075b949d1",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "6fa158a8e8784046b159426cdda136bfa649b3ae36e24215746476ffee7f7aed",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "random",
+              "sqlType": "float8"
+            }
+          ],
+          "name": "no_generate",
+          "schema": "public",
+          "withData": false
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "e48d6a40bb5ff9b06df6f16d7d03798e6ee8f7f3e29ecf5e21b1275cb0f59942",
+      "staticSha256": "81253aa550e7a12ec4cd6a1ca731de7d2b3ffaefd06dbb7208ab6e0ac1135e2f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e6bcf58d6983f9d1db4c77bdc1eeca9ad29155959701c7dfff8e39e08ac33ee2",
+      "evidence": {
+        "rule": "namespace",
+        "scope": "rejection",
+        "sqlstate": "3F000"
+      },
+      "native": {
+        "sqlstate": "3F000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "b6b7aaff2d8cf764c3e22591adc5ef349a66d3ef0cea84232ffb44d45b782690",
+      "staticSha256": "cf812e408c304ae765002b94206f19d21d09a2e9c9e7d2077e2d6545d9941fc7",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "21e4c07b31694307d4c1468124238d40ecccd7f855052c16be6bdd6592bc7814",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42P01"
+      },
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "observed": "rollback",
+      "sqlSha256": "9c54b7e1cef238fcc08e561d00e9326a3b0804b8ea742e6b3af517ab562c74d5",
+      "staticSha256": "7f0bca0b797d59f8b34339961d2092ce5c4b4160ff63f41695d570e24d3c8ed6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "368aa749e0107560e409591d390eb9e8c66140eccd6162502faa4838bf031a31",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42703"
+      },
+      "native": {
+        "sqlstate": "42703"
+      },
+      "observed": "rollback",
+      "sqlSha256": "1e3df8214b162c9bbf4ce98e1c5394a95375d0ed6b147266a79422625bd6b327",
+      "staticSha256": "f555412837b4f9abb41951f755e028a2e5ee165a9478d8a8981e3fb364f0464b",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "1b45fcc814a05147340e8f856ee995517704e1bc184178b27083417e997bd7bd",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "i",
+              "sqlType": "int4"
+            },
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "n",
+              "sqlType": "int8"
+            }
+          ],
+          "name": "ord",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "a75ad6a0c59107b106a0a976f6be4124c5e68b7b64213c8f8c2679eba6ce929c",
+      "staticSha256": "0e083a1d06006d633f2cc4c3a592e1bd3f3801c535fe4fb4be736694f7e6e97e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b9ed474a761cc075bb3ce032b4fac4ee62ac6a9c1c3f9dad297246d6aaea695b",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "4b58e7101569fa203e0947f983e0ee749eb0982e2b6184d7a5e8ba1824a7a905",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "c3978f00462dd5400823181018036bf68595968aa58a7f3bd3c0dae92cc5c8fd",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22000"
+      },
+      "native": {
+        "sqlstate": "22000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "b9601ee8fd821a699bbbfafbcf4a47630c0543aab54380cb151e5413de6689cd",
+      "staticSha256": "addcfb4f6b2c776288a1b5cbfc17901001bdb260a9ec189fecabc9ee4b3f542b",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "6f2b7cdf42ed8034caa21af07261a67ffb177a1132b1348138f7e7010b17fdb5",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "f416cb1b114eee7c0a85ea5ddc20ff59f4a5974056a9c79a3a9ac9250047e08d",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "6eb67cebfa5b0a557a62c8d89b711b399cb9d39ae62466961b1500c9f6bd323e",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "47915b61072e74216784baf177fe5e5f9ba9b212376e2ba0a25d7b7cbda31b1e",
+      "staticSha256": "7121c9d2440156b99fd45ba6250dc2d848cab53e3aac43995aec5b25af3b055a",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "9020a347469a48a9b536b3530e3be1ea7e8b41ac2b55e65c276c0fa97e365a52",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "8e553afe1433df62a0e8145195da07f47e8c1015b7ccbebaae004c94b09fd40c",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "faab2c0a64a8a1ddb5a95a85a00f7937e311769c5cf4f5c0d4e6086aaac1b051",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22003"
+      },
+      "native": {
+        "sqlstate": "22003"
+      },
+      "observed": "rollback",
+      "sqlSha256": "7637cf22f2eb1d0faca3f9fd686917cc01186ba848a5974c18cbdb271c3edb65",
+      "staticSha256": "74cee67871ae3315e766aa9db66fc37e290ab4da6891c70b17a64fc9a6edab52",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "902c4741b041129b892e1ebfec7a2e78cee4ff09fe18ebc34aad30d915a8f992",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "2fc5ef71333dab3c6d6b3c8f56e3c8a3f54eff932697327827ec3c6d79da848b",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "b3abb9ddf44c62e9386194f0846ee43a48fc5d05b459d8d1992ef4adc858f47c",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "930489d0849a47875e6573740e53bb0f340890f49d06aeff0e7f08cc6fab0392",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "fce86230543f911257971f70a2c027904ffb1df66a5f91a1cac08b88a71ba63e",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": "C",
+              "modifier": -1,
+              "name": "yes_or_no",
+              "sqlType": "yes_or_no"
+            }
+          ],
+          "name": "outside_ct",
+          "schema": "public",
+          "withData": false
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "3123311857ad8b5b6d77b8f159989f2782eb6cbe853e53f09ae1a07ef7cc4d6e",
+      "staticSha256": "c7027ce27a562152105761d6b8cc7c592f0a117646ad651a248ca3be1ee34612",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5df92ad70cf3e8074442b4deb89bc13e28f684f1fab39125114ecf340f5f874d",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22000"
+      },
+      "native": {
+        "sqlstate": "22000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "451d065e63e5241548b54c3783ea7e0de55d9449dc822d9f7bcbaab71650f241",
+      "staticSha256": "addcfb4f6b2c776288a1b5cbfc17901001bdb260a9ec189fecabc9ee4b3f542b",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "6b3a1d04e422b558c3d4005834146d52c9111968acde1495ad870b2b8d60a96e",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "60e13d7ea09e580dd38e45cfda037620c3f3c0efcbd1034f022d5f71108cd9a5",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "1d76545e5076e00fa0808cd437cc883ce5292c1992c8a252c27f6a6a6609d020",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "b3ccdae1bddd95d6c2444d3d1d47d8fe9d83f21dd1421107022f725e7a614a65",
+      "staticSha256": "0aa907fac9ebe6a1222507d77ca427041bb12c48869ab0d9eecd76c8d2813e25",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "e7667383a57c12c5f91150598194b88e07020997bd8ee691201b0a7024c66fb6",
+      "evidence": {
+        "rule": "regrole",
+        "scope": "rejection",
+        "sqlstate": "42704"
+      },
+      "native": {
+        "sqlstate": "42704"
+      },
+      "observed": "rollback",
+      "sqlSha256": "545596c2d71f22b26b6e184d32fbea7cb7a51f3bda8c91edfaef18122d49226c",
+      "staticSha256": "72ddfd80f73913645d30b1f4736208ff1187914dae6488b8a9d1845e5257f8ea",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "af1679e59bb9da435659add8c1938ce62a14a09cbe3845c813ea5641f8d46c0d",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42704"
+      },
+      "native": {
+        "sqlstate": "42704"
+      },
+      "observed": "rollback",
+      "sqlSha256": "1970488240293f6d66e94caa92b0011fd6cdb610e057d780f664022029a072a7",
+      "staticSha256": "816019c795bbb21f1ea980edf4f789e08829cc98e3f704ea353848ce44a31b94",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "c88a8532ea8a8413045c7ca757bb35ee37637e644244bec9c645ad2ba6285265",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "23514"
+      },
+      "native": {
+        "sqlstate": "23514"
+      },
+      "observed": "rollback",
+      "sqlSha256": "496f377b6e60b88257c9eb4b862d2decfd9167996f3e782a499b6152064e5bc8",
+      "staticSha256": "9e26d082b9945b470108e5136c001ad045752f831fbbbabb1abaad753844e9f5",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "e5ecf2404ab3411c91da86cb88811f1deea2ef6c4e84a58a64163e4345bb37e1",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "42704"
+      },
+      "native": {
+        "sqlstate": "42704"
+      },
+      "observed": "rollback",
+      "sqlSha256": "5717fa104b0f4326a1f933a75f9c31e3649519b3a211276fb91c2bbba942aeec",
+      "staticSha256": "f5eb25242df8ae1022a07bf0a4f47d3a9a6a9f5caf1f2ae7db55fe92e2920fd5",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "891670b56b0bb32d1291ed6667515eda994fcf3bfdba57b95743a30d671646f1",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 2147483648,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_wide",
+            "columns": [
+              {
+                "collation": null,
+                "name": "n",
+                "nullable": true,
+                "sqlType": "int4"
+              }
+            ],
+            "kind": "r",
+            "name": "wide",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "integer": {
+                "value": 2147483647
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "integer": {
+                "value": -2147483647
+              }
+            }
+          ],
+          "series": {
+            "first": 2147483647,
+            "step": -2,
+            "stop": -2147483647
+          },
+          "targets": [
+            "index"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "1c45eb22fbd0238c62741234c50e2afc522a7736c73f0cdcf58c4defb956af6d",
+      "staticSha256": "f604694760169f50acae3275d2691f6085e83f53be47df75abd08c93800896ea",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5cb2ab5acb2e26b6873cfffbb4020527b1ddd17a27e56ca46a1613fff50c0407",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "generate_series",
+              "sqlType": "int4"
+            },
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "ordinality",
+              "sqlType": "int8"
+            }
+          ],
+          "name": "q",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "8a210bacc649077da74a42e16f59919b2ffe0e01388bee1b859db2047ad08275",
+      "staticSha256": "7e97ee066c043c40f002c92e5e6618f3e25022f5767c13f53c28584e589e27be",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5fef0c740488aff297e1cd78208bb8c89b48410ef1da26ba928ed0a69df6c1ff",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "i",
+              "sqlType": "int4"
+            },
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "j",
+              "sqlType": "int4"
+            }
+          ],
+          "name": "q",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "4012e66ad115da798a114e60b11ca7f15a60c68ce06e74d90529754edc79812b",
+      "staticSha256": "2146885283c280b73ed3f02a58c2cd0a4d90d0d73e0c81a0e890783efe49f022",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5a23d417eebc9ba7096322cec8faa645a13c5977219ee9cfd53e611f215be794",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "generate_series",
+              "sqlType": "int4"
+            },
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "g",
+              "sqlType": "int4"
+            }
+          ],
+          "name": "q",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "e58d2ff07387d32a9d96b332e9400e2d5aeca7cc5d914bde90132f0cbd411343",
+      "staticSha256": "fbe1a5fd2b15ba05bd5d519256bdf021e555a08353017e821e7804c5563395bd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bd7c27fe0426ff4fb13f1c47465aecf1f282de2e36c3119e4121a0ffe747a2c5",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 4294967295,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_q",
+            "columns": [
+              {
+                "collation": null,
+                "name": "i",
+                "nullable": true,
+                "sqlType": "int4"
+              }
+            ],
+            "kind": "r",
+            "name": "q",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "integer": {
+                "value": -2147483647
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "integer": {
+                "value": 2147483647
+              }
+            }
+          ],
+          "series": {
+            "first": -2147483647,
+            "step": 1,
+            "stop": 2147483647
+          },
+          "targets": [
+            "index"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "ec6555ccd5483b09d3b17cbc8fa103eeaf2d8ca927ae21469213e2522beb9220",
+      "staticSha256": "0c6ac6a4aff5ea47eab99948ec6b90404e9156595b7c725f03d313abba5fa770",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "48f94c4ba101d70fadcde57fde8fe764aeb0c33722e467bb21fa17ff1bb3ce68",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 65536,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_q",
+            "columns": [
+              {
+                "collation": null,
+                "name": "i",
+                "nullable": true,
+                "sqlType": "int4"
+              }
+            ],
+            "kind": "r",
+            "name": "q",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "integer": {
+                "value": 1
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "integer": {
+                "value": 65536
+              }
+            }
+          ],
+          "series": {
+            "first": 1,
+            "step": 1,
+            "stop": 65536
+          },
+          "targets": [
+            "index"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "06245d4484053eeab7e985eb934dda503ae8dd1c9fd871808c5ffc98dd3c13d0",
+      "staticSha256": "2f5c794cdd83a405ab8d8bd07a8259b99f70a9fb5e7cedbc274ed141a80b2cc7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "85445645dd22ce7009f08a15ad0237abb18ea2e30f2e09c65de458f43e7b2fd1",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "i",
+              "sqlType": "int8"
+            }
+          ],
+          "name": "q",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "57da38248b7fdae4d4d0cab516cf5886599479a6a891f08c739357363ca05884",
+      "staticSha256": "045b40302da6a20d6db62e12f32f7feff4a2baf63e72a2e1a511e438fbd97317",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "65b7365ffff23cf988acd7253292b3a78614804d4333026d25f9aa4ecc185e2f",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "ef895d57994c9b4975d94cd0e04f2810845402af4de41f34396dbcc4e23e8710",
+      "staticSha256": "8727849f565db82b523d9b56c10fd8606c613611a6ee7fa0c62d84ba3d9340e0",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "f6562ca36710e4ed1ab3de5b0ee0f29c39e485764ba8fe597155d1459b8e107d",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 3,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_q",
+            "columns": [
+              {
+                "collation": null,
+                "name": "random",
+                "nullable": true,
+                "sqlType": "float8"
+              }
+            ],
+            "kind": "r",
+            "name": "q",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "draw": {
+                "column": 0,
+                "row": 0
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "draw": {
+                "column": 0,
+                "row": 2
+              }
+            }
+          ],
+          "series": {
+            "first": 1,
+            "step": 1,
+            "stop": 3
+          },
+          "targets": [
+            "random"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "f26cab0fdc588a5b2a5c5bfa7c6e85b94a59b2ce004f28bea56ab737740d7d48",
+      "staticSha256": "9b0cf86f9e1a6b925c7f84d19b0084d5ad6d60ffafa42d3a4fe365bdf0aeb360",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "126fc5275cb47eb2fe7c7e9f1c2fab54b1d6af3246556cd3063d5a5f56ac2804",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 1024,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_q",
+            "columns": [
+              {
+                "collation": "default",
+                "name": "repeat",
+                "nullable": true,
+                "sqlType": "text"
+              }
+            ],
+            "kind": "r",
+            "name": "q",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "repeatText": {
+                "copies": 256,
+                "unit": "1"
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "repeatText": {
+                "copies": 256,
+                "unit": "1024"
+              }
+            }
+          ],
+          "series": {
+            "first": 1,
+            "step": 1,
+            "stop": 1024
+          },
+          "targets": [
+            {
+              "repeatText": {
+                "copies": 256
+              }
+            }
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "10cfd4cfcef9191f4f2549021e0ca0674a3654dc931bd06aa39114f37f816620",
+      "staticSha256": "0a315d93d320afa0825443b40dfb19c907bc9dc13402b40b2d8292ef22012c7e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3351fcfce676e4875a4498e0dc3e1f82557e9dc7f1205c7efa38ac12d585b4a2",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42712"
+      },
+      "native": {
+        "sqlstate": "42712"
+      },
+      "observed": "rollback",
+      "sqlSha256": "32926960cc4fff20b880b29b921f466ea495678319ade7477fcf1f8364343517",
+      "staticSha256": "d73bc874be593d5768637a32e3807fcf690a9cd8951c806fa5a6f7f98e6d9bf0",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "fae4d96d7f4139c17e9c0c5d08e3aeea0d1ab1c87b6337aaf4f225399c6465d2",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "rejection",
+        "sqlstate": "22003"
+      },
+      "native": {
+        "sqlstate": "22003"
+      },
+      "observed": "rollback",
+      "sqlSha256": "c6b874cdb064bf1cb4105c64af4ad4e60a817efca26b068e505b9e76798b589b",
+      "staticSha256": "78d3dcfc71bfc0b8abb043d11a08a807cf19ed16441bbda03f3cb91f28ad5a20",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "ea9624338813a0b3e60c93ba9e2bd4bd28c5ed13fa1829254c2bf67de8fa9a0f",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "22P02"
+      },
+      "native": {
+        "sqlstate": "22P02"
+      },
+      "observed": "rollback",
+      "sqlSha256": "0cba4dbf041fae22de11921352f1f521f0f38ad61617df9a6c4b90cd4f98a2fb",
+      "staticSha256": "cf3dfe3c66a354017caa4074717939c00091361f2ea0025dba9dd78107414ebc",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "e61651c83627a5810f1c119e16e4fd305c15c5dc3858bcaf679ed88942bead92",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "pg_snapshot",
+              "sqlType": "pg_snapshot"
+            }
+          ],
+          "name": "snaps",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "c69f59d3d0c31718479ddf96d8190d00c280692ada4fdd10b0f5c3c38354757a",
+      "staticSha256": "e963a94afa80939f2e6443f0541dc4d60becf3bfdfe2d679d8459ea7b7db1f48",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "16ee029f0cb104cccad3b2f26aa5fd748a71e37596d7c66c95e7cd634ff1d2fe",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "random",
+              "sqlType": "float8"
+            }
+          ],
+          "name": "temp",
+          "schema": "public",
+          "withData": false
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "1430bdd0ece42c5dcdcf1d6d57cc029686ef28d9747335d9d63d1f86350aebe9",
+      "staticSha256": "2e9bcde060ae525e62857d90c5c11af9773ed75f0b1979cee54e8cd3ea1eb8e1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "50ad84852a139acc99e36ded4e395210646dfe6c33b5db3580a23ad7181a5e8c",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 3,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_test",
+            "columns": [
+              {
+                "collation": null,
+                "name": "sample_a",
+                "nullable": true,
+                "sqlType": "float8"
+              },
+              {
+                "collation": null,
+                "name": "sample_b",
+                "nullable": true,
+                "sqlType": "float8"
+              }
+            ],
+            "kind": "r",
+            "name": "test",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "draw": {
+                "column": 0,
+                "row": 0
+              }
+            },
+            {
+              "draw": {
+                "column": 1,
+                "row": 0
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "draw": {
+                "column": 0,
+                "row": 2
+              }
+            },
+            {
+              "draw": {
+                "column": 1,
+                "row": 2
+              }
+            }
+          ],
+          "series": {
+            "first": 3,
+            "step": -1,
+            "stop": 1
+          },
+          "targets": [
+            "random",
+            "random"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "2f9b039d272e6c0a9bb268b706b2bdd6b679fe0fca0dc31057f69e7f692cb68c",
+      "staticSha256": "ab13f8b79cdad8258860acd4122a8d91503ea547608fc28e578ecb3621ba4184",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "343787eea00c4519dbdce1f4b4baaadf708e497ee01f9a85b6b9fe5dc1c995dd",
+      "evidence": {
+        "rule": "analysis",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "destinationDescriptor": {
+          "fields": [
+            {
+              "collation": "default",
+              "modifier": -1,
+              "name": "p",
+              "sqlType": "text"
+            }
+          ],
+          "name": "trial",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "describe",
+      "sqlSha256": "f3f002a7263802c8b8473570d548dcfd3a90c855c2c575f995eae983e3a80630",
+      "staticSha256": "fc072f1f40585a7513fc3b123c889f80a59f5cab0fc0222e25376d4b11e1aa91",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "72ce9b92397e5842396a41c8016e98b3cd7af12debe34b6b900d0d6f8504f3d3",
+      "evidence": {
+        "rule": "series",
+        "scope": "symbolic-population",
+        "sqlstate": null
+      },
+      "native": {
+        "symbolicPopulation": {
+          "cardinality": 14286,
+          "destination": {
+            "accessMethod": "heap",
+            "arrayType": "_wide",
+            "columns": [
+              {
+                "collation": null,
+                "name": "a",
+                "nullable": true,
+                "sqlType": "int4"
+              },
+              {
+                "collation": "default",
+                "name": "b",
+                "nullable": true,
+                "sqlType": "text"
+              },
+              {
+                "collation": null,
+                "name": "c",
+                "nullable": true,
+                "sqlType": "float8"
+              }
+            ],
+            "kind": "r",
+            "name": "wide",
+            "owner": "sqlean_test",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "firstRow": [
+            {
+              "integer": {
+                "value": 1
+              }
+            },
+            {
+              "repeatText": {
+                "copies": 1000,
+                "unit": "1"
+              }
+            },
+            {
+              "draw": {
+                "column": 2,
+                "row": 0
+              }
+            }
+          ],
+          "lastRow": [
+            {
+              "integer": {
+                "value": 99996
+              }
+            },
+            {
+              "repeatText": {
+                "copies": 1000,
+                "unit": "99996"
+              }
+            },
+            {
+              "draw": {
+                "column": 2,
+                "row": 14285
+              }
+            }
+          ],
+          "series": {
+            "first": 1,
+            "step": 7,
+            "stop": 100000
+          },
+          "targets": [
+            "index",
+            {
+              "repeatText": {
+                "copies": 1000
+              }
+            },
+            "random"
+          ]
+        }
+      },
+      "observed": "symbolic",
+      "sqlSha256": "2d55c42dfc54de5003fee84fcb202b6c40af681d2a9260ebaa1825b42a5d61c1",
+      "staticSha256": "c1f546deb5c30b112d6e38ed7de1638960698f91fc702178dbdf19dc564cc476",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "49ed8aade2ddf8db146312f92602cd7e3b9909cb284c1651329fdf0fb2c1b61b",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42P01"
+      },
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "observed": "sibling",
+      "sqlSha256": "a6631e3382041716a4cfcde623f259e1ec0adf30f979bab27d82924b313d0220",
+      "staticSha256": "3d9e2db8d69cd81b5c86b3b2ca42f0c9f12237a4cd0ac1b594d110edd0c9d0f5",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "8f404771f8ff322aa5c8f2fc93b077942c83542863b1e4969866fc4c34da83bc",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "2201W"
+      },
+      "native": {
+        "sqlstate": "2201W"
+      },
+      "observed": "sibling",
+      "sqlSha256": "153861b0f125f96eb80856978e997d3b1411c08ed3c9d1679882735bee8e9060",
+      "staticSha256": "89ed5088eab6a7ec71925b9717c22baf387ed027912a2d9ebf1a6f477c972df1",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "5b4bec21091136d51a72b8ff99555d56495e169681f5d391cc3fc6bf592f54ef",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "0A000"
+      },
+      "native": {
+        "sqlstate": "0A000"
+      },
+      "observed": "sibling",
+      "sqlSha256": "81e4e7a716c69bb76c819ed9456cab316412107f33c35e72eef2fcf737beb027",
+      "staticSha256": "db7085de406ac9ee44577584c080ded0aafbbd97b3edc3f4039cb0898d4f7b60",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "38e547aba7689d5d5b3d547e5568da05c1c7c8183b4801ed0ec550497fd60f3a",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42712"
+      },
+      "native": {
+        "sqlstate": "42712"
+      },
+      "observed": "sibling",
+      "sqlSha256": "b656f326dac8cc296482ed7b5ab29f5a4a9e32e3162e684c48086d7edb4d3648",
+      "staticSha256": "393999264babbe5b481922cc3c95cc07bb75a9df437d740dcf6ccdeab451a750",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "5d627f3fddc4db5e3d3625afe5bdd66d4907e040b916beda52a858398d5eacff",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42P10"
+      },
+      "native": {
+        "sqlstate": "42P10"
+      },
+      "observed": "sibling",
+      "sqlSha256": "55c90088cab85c0410206c8970d127ead2f35607067ac9c6c70cef86579cb0a2",
+      "staticSha256": "fabadac5f15fac407fb3befff356ac57395dcdce21a348d2f1bab16c26cc824c",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "013d11a266cd9ef9feb898e994aaf1bf263376e39f605ecf0c2acf394ded6264",
+      "evidence": {
+        "rule": "namespace",
+        "scope": "rejection",
+        "sqlstate": "3F000"
+      },
+      "native": {
+        "sqlstate": "3F000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "696d5cad29d968bc08c0b47f2ec26ddfaac6794b0021194c620d0ae5f4837204",
+      "staticSha256": "7f4984656436bbf65decf4c77ed38b2fc1bd2bbff81db3aae9aebc8c8325934d",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "706f81f23f4677a685ac157f47ee6bdb5c2c6a08f28ebbae3e4df3cb5c524f5a",
+      "evidence": {
+        "rule": "namespace",
+        "scope": "rejection",
+        "sqlstate": "3F000"
+      },
+      "native": {
+        "sqlstate": "3F000"
+      },
+      "observed": "rollback",
+      "sqlSha256": "9c51af824bb310ce2ddf3c739fe8cd75f1c3ea01cd8057f71c27b11b191b8a26",
+      "staticSha256": "2267bae6b1b6d5f67a4ebb383b78b28816bb105b1d6239518a93862f1be855e4",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "0880bf5586ff9a7e19de53b71bdda156843f89f9867fd54057ae7c690e17425d",
+      "evidence": {
+        "rule": "transfer",
+        "scope": "rejection",
+        "sqlstate": "42701"
+      },
+      "native": {
+        "sqlstate": "42701"
+      },
+      "observed": "rollback",
+      "sqlSha256": "1463f80cbeae3fc1876f0b1af224be2882e77376b7db95422add2ea843411577",
+      "staticSha256": "c7bdb9abbaa5b0751c9f918dd15b1af038b966a8273cfa9dc61423cb3241477e",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "bb2fdeab10fbc98f66be2ee33309408ee36b336b905d33f25c2c8ab2d33486ab",
+      "evidence": {
+        "rule": "explain",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "explainedDestination": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "random",
+              "sqlType": "float8"
+            }
+          ],
+          "name": "demo",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "93c245d1b5ceec3e2868335394add0749a269675fb9959d9ae0afaa98dd929e5",
+      "staticSha256": "6ffae255c861732ea645db66ee54bada2fb6678cfb5a4002fbff048be0985afd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "83f6b817386c51a78817847c6acd9a623b4c100a22c3000ece2484f043f745f7",
+      "evidence": {
+        "rule": "explain",
+        "scope": "destination-descriptor",
+        "sqlstate": null
+      },
+      "native": {
+        "explainedDestination": {
+          "fields": [
+            {
+              "collation": null,
+              "modifier": -1,
+              "name": "random",
+              "sqlType": "float8"
+            }
+          ],
+          "name": "no_claim",
+          "schema": "public",
+          "withData": true
+        }
+      },
+      "observed": "rollback",
+      "sqlSha256": "cf7abe37f3dc64c3c95ca055a622c13976a2cf8bffbffe8c81599d812bd4f46f",
+      "staticSha256": "1127af8e5bc12a5d7566e4db981b9622b225aa07d2386b1ec74055d4fd557d48",
+      "status": "valid"
+    }
+  ],
+  "routes": {
+    "describe": 1,
+    "rollback": 91,
+    "sibling": 5,
+    "source": 1,
+    "symbolic": 9
+  },
+  "serverVersion": 160015
+}

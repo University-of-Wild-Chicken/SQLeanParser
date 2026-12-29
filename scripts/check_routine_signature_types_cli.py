@@ -13,6 +13,8 @@ from tempfile import TemporaryDirectory
 
 from check_assurance_cli import invoke
 from check_create_schema_cli import canonical, native
+from check_initial_routine_options_cli import fingerprint
+from check_initial_sql_definitions_cli import STOCK_CONDITIONS_SHA
 from check_postgresql_cli import ROOT, connection
 from check_routine_defaults_cli import check
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -269,13 +271,23 @@ def body_cases(pg, schema):
         states[code] += 1
     assert states == {"42883": 13, "42P13": 2, "42704": 2, "42P01": 2,
                       "3F000": 1, "22023": 4, "0A000": 1, "00000": 5}, states
-    # An explicit catalog leaves functions and configuration inventories open.
+    # A tables-only catalog uses stock function, relation and setting lookups.
     schema.write_text('{"tables":[]}')
-    for sql in ("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT absent()'",
-                "CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN nextval('absent')",
-                "CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT 1' SET role=absent"):
+    for sql, code, rule, prior in [
+        ("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT absent()'",
+         "42883", "projection", "function_signature"),
+        ("CREATE FUNCTION f() RETURNS int LANGUAGE sql RETURN nextval('absent')",
+         "42P01", "regclass-input", "function_signature"),
+        ("CREATE FUNCTION f() RETURNS int LANGUAGE sql AS 'SELECT 1' SET role=absent",
+         "22023", "setting", "routine_property"),
+    ]:
         for form in (sql, canonical(sql)):
-            check(form, "unsupported", schema)
+            native(pg, "BEGIN;" + form.rstrip(";") + ";ROLLBACK", code)
+            doc = check(form, "invalid", schema)
+            lookup = doc["bodyLookup"]
+            assert doc["diagnostic"]["code"] == "postgresql." + code and doc["externalConditions"], doc
+            assert doc["stage"] == lookup["stage"] == "sql-creation" and lookup["rule"] == rule, doc
+            assert lookup["priorDiagnostic"]["code"] == prior, doc
     # The PostgreSQL argument limit is checked before resolving the callee.
     for size, code in ((100, "42883"), (101, "54023")):
         args = ",".join(["a"] * size)
@@ -323,6 +335,23 @@ def previous_signatures():
     return source_cases(rows)
 
 
+def stock_composite_input(sql, schema):
+    """Only the empty snapshot licenses projection to the stock row descriptors."""
+    fresh = check(sql, "valid")
+    richer = schema.with_name("custom-session.json")
+    richer.write_text('{"tables":[],"rawModeVariables":["x"]}')
+    abstract = check(sql, "unsupported", richer)
+    assert abstract["diagnostic"]["code"] == "routine_signature"
+    assert "snapshotObligation" not in abstract and "compositeInputs" not in abstract
+    projected = check(sql, "valid", schema)
+    conditions = fresh["externalConditions"]
+    extra = projected["externalConditions"][len(conditions):]
+    assert fingerprint(extra) == STOCK_CONDITIONS_SHA, (sql, extra)
+    assert projected == dict(fresh, snapshotObligation=abstract["diagnostic"],
+                             externalConditions=conditions + extra), (sql, projected)
+    return fresh
+
+
 def initial_lookup(pg, cases, schema):
     states = Counter()
     for row, source in cases:
@@ -339,19 +368,39 @@ def initial_lookup(pg, cases, schema):
         states[code] += 1
     assert states == {"42704": 64, "3F000": 3, "42P01": 4, "42P13": 2}, states
     schema.write_text('{"tables":[]}')
-    # An explicit schema leaves type and namespace lookup open.
+    # A fresh database has neither the proposed domain nor its array.
+    # The same signatures work once the domain exists.
+    richer = schema.with_name("custom-session.json")
+    richer.write_text('{"tables":[],"rawModeVariables":["x"]}')
     for sql in ("CREATE FUNCTION f(x int) RETURNS public.absent LANGUAGE SQL AS 'SELECT x'",
-                "CREATE FUNCTION f(x absent[]) RETURNS int LANGUAGE SQL AS 'SELECT 1'",
-                "CREATE FUNCTION absent.f(x absent.user_type) RETURNS int LANGUAGE SQL AS 'SELECT 1'"):
+                "CREATE FUNCTION f(x absent[]) RETURNS int LANGUAGE SQL AS 'SELECT 1'"):
         for form in (sql, canonical(sql)):
-            check(form, "unsupported", schema)
+            doc = check(form, "invalid", schema)
+            assert doc["diagnostic"]["code"] == "postgresql.42704" and doc["externalConditions"]
+            assert doc["priorDiagnostic"]["code"] == "routine_signature"
+            check(form, "unsupported", richer)
+            native(pg, "BEGIN;" + form.rstrip(";") + ";ROLLBACK", "42704")
+            native(pg, "BEGIN; CREATE DOMAIN public.absent AS int;" + form.rstrip(";") + ";ROLLBACK")
+    # Creating the application namespace and the proposed integer domain
+    # discharges this signature, while a fresh cluster still lacks the schema.
+    from check_sql_signature_actions_cli import inspect as inspect_signature
+    sql = "CREATE FUNCTION absent.f(x absent.user_type) RETURNS int LANGUAGE SQL AS 'SELECT 1'"
+    for form in (sql, canonical(sql)):
+        doc = check(form, "valid", schema)
+        action = inspect_signature(None, doc)
+        assert action["schema"] == "absent" and action["types"] == [
+            dict(schema="absent", name="user_type", layout=dict(kind="domain", baseOid=23, constraints=[]))]
+        claim = doc["signatureAssurance"]["staticContract"]
+        assert claim["freshRegistration"]["sqlstate"] == "3F000"
+        native(pg, "BEGIN;" + form.rstrip(";") + ";ROLLBACK", "3F000")
+        native(pg, "BEGIN; CREATE SCHEMA absent; CREATE DOMAIN absent.user_type AS integer; "
+               "SET LOCAL search_path=public, absent;" + form.rstrip(";") + ";ROLLBACK")
     # Stock system and information_schema row types cannot be called missing.
     for kind in ("pg_database", "pg_catalog.pg_language", "information_schema.tables"):
         sql = f"CREATE FUNCTION f(x {kind}) RETURNS int LANGUAGE SQL AS 'SELECT 1'"
         for form in (sql, canonical(sql)):
-            doc = check(form, "valid")
+            doc = stock_composite_input(form, schema)
             assert doc["compositeInputs"][0]["name"] == kind.split(".")[-1]
-            check(form, "unsupported", schema)
             native(pg, "BEGIN;" + form.rstrip(";") + "; ROLLBACK")
     print(f"Matched 73 initial SQL signature decisions on each spelling, {dict(states)}")
 
@@ -449,6 +498,7 @@ def stock_rows(pg):
 
 def composite_inputs(pg, schema):
     """Composite SQL arguments bind by identity, input position and live attribute."""
+    schema.write_text('{"tables":[]}')
     stock = [
         ("CREATE FUNCTION f(x pg_database) RETURNS int LANGUAGE sql AS 'SELECT x.encoding'",
          "f(d) = d.encoding FROM pg_database d WHERE datname=current_database()", "pg_database"),
@@ -459,11 +509,10 @@ def composite_inputs(pg, schema):
     ]
     for source, call, kind in stock:
         for sql in (source, canonical(source)):
-            doc = check(sql, "valid")
+            doc = stock_composite_input(sql, schema)
             row, = doc["compositeInputs"]
             assert row["name"] == kind and row["schema"] == "pg_catalog" and row["position"] == 1
             assert native(pg, "BEGIN;" + sql.rstrip(";") + ";SELECT " + call + ";ROLLBACK") == "t"
-            check(sql, "unsupported", schema)
     pair = dict(name="input_pair", schema="public", exposeUnqualified=True,
                 columns=[dict(name="i", type="int"), dict(name="s", type="text")])
     table = dict(name="input_table", schema="public", exposeUnqualified=True,

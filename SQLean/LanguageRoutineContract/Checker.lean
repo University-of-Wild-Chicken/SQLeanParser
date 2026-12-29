@@ -54,6 +54,21 @@ private def bindBody (s : State) (l : Language) (symbol : String) (file : Option
   let ⟨v⟩ ← need (l.validator = 0) (.outside "installed language validator")
   return ⟨.noValidator ext v⟩
 
+/-- A lone malformed option can fail inside compute_function_attributes
+before the missing language or return type is reported. A support name
+requires the matching internal-argument signature and role checks. -/
+def loneOption (s : State) (r : RoutineDeclaration) : Except Error Unit := do
+  if r.result == .procedure || r.hasInlineBody then return ()
+  match r.clauses with
+  | [.property (.parallelSafety n)] =>
+    unless ["safe","restricted","unsafe"].contains n do throw (.sql "42601")
+  | [.property (.support fn)] =>
+    if fn.database.isNone && fn.schema.isNone && ConversionContract.nameOk fn.name &&
+        s.closedRoutines.contains fn.name && !s.existing.any (·.name == fn.name) then
+      throw (.sql "42883")
+    throw (.outside "support function resolution before language")
+  | _ => return ()
+
 def checkWithValidator (state : Option State) (r : RoutineDeclaration) (params : ParameterEnv) (fuel : Nat)
     (sqlBody : String → Prop) (verify : (text : String) → Except Failure (Option (PLift (sqlBody text)))) :
     Except Failure (Registered state r sqlBody) := do
@@ -73,6 +88,7 @@ def checkWithValidator (state : Option State) (r : RoutineDeclaration) (params :
     let ⟨_⟩ ← need (ns ∈ s.schemas) (.sql "3F000")
     let ⟨create⟩ ← need (ns ∈ s.createSchemas) (.sql "42501")
     let ⟨_,opts⟩ ← observed (declarationOptions r)
+    let _ ← observed (loneOption s r)
     let some n := effectiveLanguage r | throw (failure (.sql "42P13"))
     let ⟨l,found⟩ ← observed (findLanguage s n)
     let ⟨named⟩ ← need (effectiveLanguage r = some l.name) (.outside "language identity")

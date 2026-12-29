@@ -1,0 +1,164 @@
+{
+  "afterParserSha256": "cf0047455af24326d3eb750a374f108237443e0ac6edf98386d23c41bde07a8a",
+  "beforeParserSha256": "383521c8cda68e730dfb048ba490ec9a96bc9c616ab2c78d603f64a57617d07b",
+  "checks": {
+    "plpgsql_sequence_cache": {
+      "after": {
+        "invalid": 273,
+        "unsupported": 0,
+        "valid": 159
+      },
+      "baselineObservations": [
+        "PL/pgSQL sequence cache 432 {'00000': 159, '22004': 144, '2200H': 24, '42804': 105} 20 guards ffd3daff149d48f050c5d20c01651c688ba1b6b382dc774f5f03260c24b0cde4 b8234de2c57126a900aca47f178ff06111aed1a0cc0d0979ed272156430c3c85"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 432,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL sequence cache 432 {'00000': 159, '22004': 144, '2200H': 24, '42804': 105} 20 guards ffd3daff149d48f050c5d20c01651c688ba1b6b382dc774f5f03260c24b0cde4 b8234de2c57126a900aca47f178ff06111aed1a0cc0d0979ed272156430c3c85"
+      ],
+      "resolved": 432,
+      "script": "scripts/check_plpgsql_sequence_cache_cli.py",
+      "scriptSha256": "5cefa6a7d059405bddb0d4f5c3539c14c8583add3c9d78974fe96b7bb5358259",
+      "sourceLine": 237,
+      "sqlstates": {
+        "00000": 159,
+        "22004": 144,
+        "2200H": 24,
+        "42804": 105
+      },
+      "unsupportedControls": 20
+    },
+    "polymorphic_aggregate_calls": {
+      "after": {
+        "invalid": 37,
+        "unsupported": 0,
+        "valid": 74
+      },
+      "baselineObservations": [
+        "Polymorphic aggregate calls {'created': 24, 'final': 1, 'state': 18, 'transition': 18} queries 24 sites 26 declarations [(216, 3), (223, 5), (230, 3), (233, 6), (237, 1), (241, 8)] guards 18 b5303b8dde3fd2f546b94c106e11c9dd5020b77577629667f811c068fd8fa238 1b97c6ac5505de5b69f5d0cfaa87c2afb09cab24b7aa5ad0165f8d2739fd3834"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 111,
+        "valid": 0
+      },
+      "bodyCalls": 26,
+      "callsByLine": {
+        "216": 3,
+        "223": 5,
+        "230": 3,
+        "233": 6,
+        "237": 1,
+        "241": 8
+      },
+      "candidateObservations": [
+        "Polymorphic aggregate calls {'created': 24, 'final': 1, 'state': 18, 'transition': 18} queries 24 sites 26 declarations [(216, 3), (223, 5), (230, 3), (233, 6), (237, 1), (241, 8)] guards 18 b5303b8dde3fd2f546b94c106e11c9dd5020b77577629667f811c068fd8fa238 1b97c6ac5505de5b69f5d0cfaa87c2afb09cab24b7aa5ad0165f8d2739fd3834"
+      ],
+      "controls": 18,
+      "priorCheckedQueryRejections": 24,
+      "queries": 24,
+      "registrationPhases": {
+        "created": 24,
+        "final": 1,
+        "state": 18,
+        "transition": 18
+      },
+      "registrations": 61,
+      "resolved": 111,
+      "script": "scripts/check_polymorphic_aggregate_calls_cli.py",
+      "scriptSha256": "4e3ab426b0996f1c725b074a5cae47f550675386652f5c849f1b73054c836d2e"
+    },
+    "role_catalog_identities": {
+      "additionalControlStates": {
+        "00000": 15,
+        "42501": 3,
+        "42704": 18,
+        "42710": 3
+      },
+      "after": {
+        "invalid": 687,
+        "unsupported": 0,
+        "valid": 573
+      },
+      "baselineObservations": [
+        "Role catalog identities (1260, {'42704': 686, '00000': 573, '0LP01': 1}, 150, 56, 'f485a79b3a523c4a9661ffdfdd9c38253dadc69cca70cd15f5f463091eea309c') (39, {'42704': 18, '00000': 15, '42710': 3, '42501': 3}, 'be79b595253b84f09f17d295bdc98967a621135d0bb4821dee0abd91ad90e2b8')"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1260,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Role catalog identities (1260, {'42704': 686, '00000': 573, '0LP01': 1}, 150, 56, 'f485a79b3a523c4a9661ffdfdd9c38253dadc69cca70cd15f5f463091eea309c') (39, {'42704': 18, '00000': 15, '42710': 3, '42501': 3}, 'be79b595253b84f09f17d295bdc98967a621135d0bb4821dee0abd91ad90e2b8')"
+      ],
+      "controls": 56,
+      "generatedCommands": 430,
+      "installedCases": 389,
+      "resolved": 1260,
+      "roleChanges": 150,
+      "script": "scripts/check_role_catalog_identities_cli.py",
+      "scriptSha256": "b53da2d494537f708040109e0425c7b606db14363fd1a6e5e31d46e834360e92",
+      "sqlstates": {
+        "00000": 573,
+        "0LP01": 1,
+        "42704": 686
+      },
+      "upstreamCommands": 441
+    },
+    "running_transaction_modes": {
+      "after": {
+        "invalid": 2212,
+        "unsupported": 0,
+        "valid": 1110
+      },
+      "baselineObservations": [
+        "Running transaction modes 302 3322 {'00000': 1110, '22023': 180, '0A000': 120, '25001': 1610, '25P02': 302} {0: 1277, 1: 309, 2: 24} a3b1474918cbe1760bb46c61e9347266b7a08b08172fa6f9fbd3e75d9693594a"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 3322,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Running transaction modes 302 3322 {'00000': 1110, '22023': 180, '0A000': 120, '25001': 1610, '25P02': 302} {0: 1277, 1: 309, 2: 24} a3b1474918cbe1760bb46c61e9347266b7a08b08172fa6f9fbd3e75d9693594a"
+      ],
+      "firstProhibitedMode": {
+        "0": 1277,
+        "1": 309,
+        "2": 24
+      },
+      "generatedCommands": 5,
+      "handoffCommands": 10,
+      "malformedControls": 4,
+      "resolved": 3322,
+      "script": "scripts/check_running_transaction_modes_cli.py",
+      "scriptSha256": "5a830218479602d4fd066b7177c60ae0260970d07dcbb21b84c7c3d09121a49f",
+      "sqlstates": {
+        "00000": 1110,
+        "0A000": 120,
+        "22023": 180,
+        "25001": 1610,
+        "25P02": 302
+      },
+      "statements": 302,
+      "transactionStates": 11,
+      "unsupportedControls": 7,
+      "upstreamCommands": 6
+    }
+  },
+  "countedChecks": [
+    "running_transaction_modes",
+    "role_catalog_identities",
+    "polymorphic_aggregate_calls",
+    "plpgsql_sequence_cache"
+  ],
+  "netReduction": 5125,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 5125,
+  "scope": "Running modes use a transaction state. Role DDL uses complete role names with actor identity and authority. Aggregate checks use installed SQL routines and a table definition for calls. PL/pgSQL invocations supply arguments, receiver and physical and backend sequence state.",
+  "unit": "One declarative judgment for each statement or invocation in its supplied context. Original and canonical spellings count together."
+}

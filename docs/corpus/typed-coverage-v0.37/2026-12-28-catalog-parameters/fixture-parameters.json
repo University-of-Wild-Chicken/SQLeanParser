@@ -1,0 +1,195 @@
+{
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8a8a5cdbcd380c96498a50305ced61648531d22129bdb8c0488294d0213491ef",
+  "records": [
+    {
+      "after": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The PostgreSQL 16.15 catalog descriptors and built-in signatures match the stock UTF8 cluster. The bootstrap user can read the referenced catalog objects. Values, privileges during execution and runtime function behavior remain external.",
+          "PostgreSQL 16.15 extended Parse and Describe over a closed SELECT with unshadowed pg_catalog session functions, stock casts and operators.",
+          "Numbered parameters are positional. Parse infers types outside the supplied prefix. Bind values, session settings, permissions and execution outcomes remain external."
+        ],
+        "inferredParameterTypes": [
+          "boolean"
+        ],
+        "outputCollations": [
+          "C"
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "name[]"
+          }
+        ],
+        "priorDiagnostic": {
+          "code": "parameter_binding",
+          "message": "Parameter must resolve to exactly one declared binding"
+        },
+        "profile": "sqlean-pg16-session-parameters-v0.1",
+        "sessionParameters": {
+          "fields": [
+            {
+              "name": "v",
+              "typeOid": 1003
+            }
+          ],
+          "parameterOids": [
+            16
+          ],
+          "suppliedOids": []
+        },
+        "sqlOutputTypes": [
+          "name[]"
+        ],
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "astSha256": "bc533f0cd02c37be6278dc6572bafd66dde9df09b6ea9de0908e93f27c0ccc5f",
+      "before": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "parameter_binding",
+          "message": "Parameter must resolve to exactly one declared binding"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "invalid"
+      },
+      "canonical": "SELECT \"current_schemas\"($1) AS \"v\";",
+      "case": "t5687",
+      "native": {
+        "columns": [
+          [
+            "v",
+            1003
+          ]
+        ],
+        "parameterOids": [
+          16
+        ],
+        "state": "00000"
+      },
+      "source": "SELECT current_schemas($1) AS v;",
+      "sqlSha256": "23b602fb6a79699e3e5239b40a8911fd855b5b71a3e118e1a49def4779c513f0"
+    },
+    {
+      "after": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "parameter_binding",
+          "message": "Parameter must resolve to exactly one declared binding"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "invalid"
+      },
+      "astSha256": "24a1780033d32134912b331f040aa9a97c0a4a082c5b17454800e6eaf1f0f3af",
+      "before": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "parameter_binding",
+          "message": "Parameter must resolve to exactly one declared binding"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "invalid"
+      },
+      "canonical": "SELECT (\"current_schemas\"($1) @> ARRAY[CAST('pg_catalog' AS NAME)]) AS \"v\";",
+      "case": "t5689",
+      "native": {
+        "columns": [
+          [
+            "v",
+            16
+          ]
+        ],
+        "parameterOids": [
+          16
+        ],
+        "state": "00000"
+      },
+      "source": "SELECT current_schemas($1) @> ARRAY['pg_catalog'::NAME] AS v;",
+      "sqlSha256": "9130d9902c065e59cf7c833febffe84e9ad04a145bcc100f6781eb7a84f44705"
+    },
+    {
+      "after": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The PostgreSQL 16.15 catalog descriptors and built-in signatures match the stock UTF8 cluster. The bootstrap user can read the referenced catalog objects. Values, privileges during execution and runtime function behavior remain external.",
+          "PostgreSQL 16.15 extended Parse and Describe over a closed SELECT with unshadowed pg_catalog session functions, stock casts and operators.",
+          "Numbered parameters are positional. Parse infers types outside the supplied prefix. Bind values, session settings, permissions and execution outcomes remain external."
+        ],
+        "inferredParameterTypes": [
+          "boolean"
+        ],
+        "outputCollations": [
+          "C"
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "name[]"
+          }
+        ],
+        "priorDiagnostic": {
+          "code": "parameter_binding",
+          "message": "Parameter must resolve to exactly one declared binding"
+        },
+        "profile": "sqlean-pg16-session-parameters-v0.1",
+        "sessionParameters": {
+          "fields": [
+            {
+              "name": "v",
+              "typeOid": 1003
+            }
+          ],
+          "parameterOids": [
+            16
+          ],
+          "suppliedOids": []
+        },
+        "sqlOutputTypes": [
+          "name[]"
+        ],
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "astSha256": "3aec1259a7541eb612c757674ad2c374cf2862a02216bfc97aa334ef469033a6",
+      "before": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "parameter_binding",
+          "message": "Parameter must resolve to exactly one declared binding"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "invalid"
+      },
+      "canonical": "SELECT \"current_schemas\"(CAST($1 AS BOOLEAN)) AS \"v\";",
+      "case": "t5690",
+      "native": {
+        "columns": [
+          [
+            "v",
+            1003
+          ]
+        ],
+        "parameterOids": [
+          16
+        ],
+        "state": "00000"
+      },
+      "source": "SELECT current_schemas(CAST($1 AS BOOLEAN)) AS v;",
+      "sqlSha256": "718175df30132fb5e26466625cb8a99d9bece63181cae25d7803e275d051724a"
+    }
+  ],
+  "serverVersion": 160015
+}

@@ -14,6 +14,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from audit_application_contracts import observe
+import check_materialization_transitions_cli as transitions
 from check_assurance_cli import EXE
 from check_initial_expressions_cli import typed
 from check_initial_relation_audit_cli import check_tiers, public, state
@@ -184,10 +185,39 @@ def controls(binary, conn, explicit):
             details(query, answer, result)
         if (source, answer) in raw:
             scoped, _ = typed(binary, source, explicit)
-            require(scoped["status"] == "unsupported", ("explicit schema did not opt out", source, scoped))
+            if isinstance(answer, int):
+                action = scoped["materializationAction"]
+                require(action["rowCount"] == answer and not action["registration"]["columns"], (source, action))
+                prior = transitions.confirm(scoped, "00000")
+                require(prior["status"] == "unsupported", (source, prior))
+            elif source.startswith("COPY") and answer in ("text", "binary"):
+                require(scoped["status"] == "valid" and scoped["copyColumns"] == [] and
+                        scoped["copyOptions"]["format"] == answer, (source, scoped))
+            elif source.startswith("COPY") and answer == "0A000":
+                require(scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "copy.impossible"
+                        and scoped["staticContract"]["resolution"] == "subject", (source, scoped))
+            elif answer == "42601":
+                require(scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "postgresql.42601"
+                        and scoped["externalConditions"] and typed(binary, canonical, explicit)[0] == scoped,
+                        (source, scoped))
+                if source == "DECLARE witness_1 CURSOR FOR SELECT GROUP BY DEFAULT;":
+                    require(not scoped["cursorDeclaration"]["opened"] and "sourceLookup" not in scoped, scoped)
+                else:
+                    proof = scoped["sourceLookup"]
+                    require(proof["stage"] == "analysis" and proof["sqlstate"] == answer and
+                            proof["detail"] == result["diagnostic"]["message"], (source, proof))
+            else:
+                require(source == "EXPLAIN SELECT INTO witness_1;" and scoped["status"] == "valid" and
+                        scoped["catalogUnchanged"] and scoped["outputColumns"] == result["outputColumns"] and
+                        scoped["destinationCreation"]["state"] is None, (source, scoped))
     for sql, code in RESOLVED:
         result, canonical = typed(binary, sql)
         require(result == typed(binary, canonical)[0], (sql, canonical))
+        if sql.startswith("CREATE TABLE zero_grid AS "):
+            from check_initial_standalone_destinations_cli import confirm
+            supplied, printed = typed(binary, sql, explicit)
+            require(printed == canonical and typed(binary, canonical, explicit)[0] == supplied, sql)
+            confirm(supplied, result)
         if code == "00000":
             store, = result["outputMaterializationState"]["stores"]
             require(result["status"] == "valid" and not result["catalogUnchanged"] and

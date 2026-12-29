@@ -41,8 +41,14 @@ EXISTS and drop behavior when their dependencies are clear.
 ## Composite and base types
 
 `CREATE TYPE ... AS (...)` creates a standalone composite and its array
-type. The profile checks built-in Boolean, integer, text and varchar
-attributes, including concrete varchar typmods and default collation identity.
+type. An explicit empty table list gives a [conditional creation
+effect](composite-creation.md) for stock layouts. An explicit inventory
+can establish the concrete transition. The attribute checker covers
+Boolean and integer types, text and varchar, numeric typmods, selected
+floating-point, timestamp, JSON, geometric, network, monetary and text
+search types, and one-dimensional arrays of supported unmodified
+scalars. It records default collation identity and checks usage of both
+the array and its element.
 Isolated composites admit single ADD, DROP and ALTER ATTRIBUTE commands,
 including explicit RESTRICT or CASCADE. A dropped attribute retains a
 physical slot. The 1,600-attribute capacity check counts those slots. Names

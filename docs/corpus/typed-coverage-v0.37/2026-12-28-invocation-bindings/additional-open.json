@@ -1,0 +1,92 @@
+{
+  "binarySha256": "973744e61ffb383b1c96f7544c5bb7d7be189d328f29e1981b6bf8f959e6e82e",
+  "counts": {
+    "query": 5
+  },
+  "driverSha256": "277669e222d91359551f97b2a127e163a50363dd8e1d9068beceb31498130412",
+  "records": [
+    {
+      "astSha256": "87df445c2d26ec2a921f722a90893898354c2f606a32b041ca1a96dcb35f26c4",
+      "canonical": "SELECT ((((((((((((CURRENT_USER = 'sqlean_test') AND (\"current_database\"() = 'postgres')) AND (\"current_setting\"('server_version_num') = '160015')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (\"current_setting\"('plpgsql.extra_errors') = 'none')) AND (\"current_setting\"('work_mem') = '4MB')) AND (NOT EXISTS (SELECT  FROM \"pg_event_trigger\"))) AND (NOT EXISTS (SELECT  FROM \"pg_extension\" WHERE (\"extname\" <> 'plpgsql')))) AND (NOT EXISTS (SELECT  FROM \"pg_collation\" WHERE (\"collnamespace\" IN (CAST('information_schema' AS \"regnamespace\"), CAST('public' AS \"regnamespace\")))))) AND ((SELECT COUNT(*) FROM \"pg_database\") = 3)) AND ((SELECT COUNT(*) FROM \"pg_database\" WHERE ((((((\"datname\" IN ('postgres', 'template0', 'template1')) AND (\"pg_encoding_to_char\"(\"encoding\") = 'UTF8')) AND (\"datcollate\" = 'C')) AND (\"datctype\" = 'C')) AND (\"datlocprovider\" = 'c')) AND (\"dattablespace\" = (SELECT \"oid\" FROM \"pg_tablespace\" WHERE (\"spcname\" = 'pg_default'))))) = 3));",
+      "drivers": [
+        "check_stock_locale_analysis_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT current_user='sqlean_test' AND current_database()='postgres'\n          AND current_setting('server_version_num')='160015'\n          AND current_schemas(true)=ARRAY['pg_catalog','public']::name[] AND pg_my_temp_schema()=0\n          AND current_setting('plpgsql.extra_errors')='none' AND current_setting('work_mem')='4MB'\n          AND NOT EXISTS(SELECT FROM pg_event_trigger)\n          AND NOT EXISTS(SELECT FROM pg_extension WHERE extname<>'plpgsql')\n          AND NOT EXISTS(SELECT FROM pg_collation WHERE collnamespace IN\n            ('information_schema'::regnamespace,'public'::regnamespace))\n          AND (SELECT count(*) FROM pg_database)=3\n          AND (SELECT count(*) FROM pg_database WHERE datname IN ('postgres','template0','template1')\n            AND pg_encoding_to_char(encoding)='UTF8' AND datcollate='C' AND datctype='C'\n            AND datlocprovider='c' AND dattablespace=(SELECT oid FROM pg_tablespace WHERE spcname='pg_default'))=3",
+      "sqlSha256": "3c5c3c5cc491bd962f2ee9e4d2ad975b2cddf83aef0c0453e32ddd2b163c019b",
+      "statementSha256": "3c5c3c5cc491bd962f2ee9e4d2ad975b2cddf83aef0c0453e32ddd2b163c019b"
+    },
+    {
+      "astSha256": "3bfa66c6b68e1527136d6a71f6bd61f737c9ffd84048e7171b3b8a408a3a1a54",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE);",
+      "drivers": [
+        "check_stock_callable_analysis_cli",
+        "check_stock_publisher_analysis_cli",
+        "check_stock_table_analysis_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true)",
+      "sqlSha256": "6d909a4c92605589b9eb8cc994fe8b69bfb04dfc11de88c1c6eb88b501d2d08a",
+      "statementSha256": "6d909a4c92605589b9eb8cc994fe8b69bfb04dfc11de88c1c6eb88b501d2d08a"
+    },
+    {
+      "astSha256": "a97a9cb6fff8b1a6764c82bd1c95b53023b57529cb8d79f7fbc2f708f92c2ffc",
+      "canonical": "SELECT ((((((((\"current_database\"() = 'postgres') AND (CURRENT_USER = 'sqlean_test')) AND (\"current_setting\"('server_version_num') = '160015')) AND (\"current_setting\"('server_encoding') = 'UTF8')) AND (\"current_setting\"('check_function_bodies') = 'on')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (NOT EXISTS (SELECT  FROM \"pg_type\" WHERE (\"typnamespace\" = CAST('public' AS \"regnamespace\")))));",
+      "drivers": [
+        "check_nominal_invocation_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT current_database()='postgres' AND current_user='sqlean_test'\n             AND current_setting('server_version_num')='160015'\n             AND current_setting('server_encoding')='UTF8' AND current_setting('check_function_bodies')='on'\n             AND current_schemas(true)=ARRAY['pg_catalog','public']::name[] AND pg_my_temp_schema()=0\n             AND NOT EXISTS(SELECT FROM pg_type WHERE typnamespace='public'::regnamespace)",
+      "sqlSha256": "d569d0204361be3743abac67b041fa7e66b381a54c20c4057938287e5c6376a8",
+      "statementSha256": "d569d0204361be3743abac67b041fa7e66b381a54c20c4057938287e5c6376a8"
+    },
+    {
+      "astSha256": "d45e200fb472b4d7715616900356773b123fccf4f07fe3ad805ca1b1c067baa6",
+      "canonical": "SELECT ((((((((\"current_database\"() = 'postgres') AND (CURRENT_USER = 'sqlean_test')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (\"current_setting\"('allow_system_table_mods') = 'off')) AND (NOT EXISTS (SELECT  FROM \"pg_event_trigger\"))) AND (NOT EXISTS (SELECT  FROM \"pg_extension\" WHERE (\"extname\" <> 'plpgsql')))) AND (NOT EXISTS (SELECT  FROM \"pg_class\" WHERE (\"relnamespace\" = CAST('public' AS \"regnamespace\")))));",
+      "drivers": [
+        "check_stock_relation_analysis_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT current_database()='postgres' AND current_user='sqlean_test'\n        AND current_schemas(true)=ARRAY['pg_catalog','public']::name[] AND pg_my_temp_schema()=0\n        AND current_setting('allow_system_table_mods')='off' AND NOT EXISTS(SELECT FROM pg_event_trigger)\n        AND NOT EXISTS(SELECT FROM pg_extension WHERE extname<>'plpgsql')\n        AND NOT EXISTS(SELECT FROM pg_class WHERE relnamespace='public'::regnamespace)",
+      "sqlSha256": "e3d28e0b0bff83dbb9d22b39765829204f1523d5c1087e97327ee9d761db71b8",
+      "statementSha256": "e3d28e0b0bff83dbb9d22b39765829204f1523d5c1087e97327ee9d761db71b8"
+    },
+    {
+      "astSha256": "1aa27543832f4e1b62368b06b65af570f7d6e85bb3c0f0cc81629137ddee4f50",
+      "canonical": "SELECT ((((((((((\"current_setting\"('server_version_num') = '160015') AND (CURRENT_USER = 'sqlean_test')) AND (\"current_database\"() = 'postgres')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (NOT EXISTS (SELECT  FROM \"pg_class\" WHERE (\"relnamespace\" = CAST('public' AS \"regnamespace\"))))) AND \"pg_has_role\"('pg_write_server_files', 'USAGE')) AND \"pg_has_role\"('pg_execute_server_program', 'USAGE')) AND \"has_table_privilege\"('pg_catalog.pg_class', 'SELECT')) AND (SELECT ((\"relkind\" = 'r') AND (NOT \"relrowsecurity\")) FROM \"pg_class\" WHERE (\"oid\" = CAST('pg_class' AS \"regclass\"))));",
+      "drivers": [
+        "check_stock_channel_analysis_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT current_setting('server_version_num')='160015' AND current_user='sqlean_test'\n          AND current_database()='postgres' AND current_schemas(true)=ARRAY['pg_catalog','public']::name[]\n          AND pg_my_temp_schema()=0 AND NOT EXISTS(SELECT FROM pg_class WHERE relnamespace='public'::regnamespace)\n          AND pg_has_role('pg_write_server_files','USAGE') AND pg_has_role('pg_execute_server_program','USAGE')\n          AND has_table_privilege('pg_catalog.pg_class','SELECT')\n          AND (SELECT relkind='r' AND NOT relrowsecurity FROM pg_class WHERE oid='pg_class'::regclass)",
+      "sqlSha256": "ffad9b4eeab2a2bb75f872b78e0e9459846dd27ef6e8ff7ea02ba4dff7c2c902",
+      "statementSha256": "ffad9b4eeab2a2bb75f872b78e0e9459846dd27ef6e8ff7ea02ba4dff7c2c902"
+    }
+  ],
+  "replaySha256": "83f3bca67b6ea4c3f27157ac88e35dc26f8f694c8779f29733bf8b457cacc179"
+}

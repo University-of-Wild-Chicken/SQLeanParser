@@ -171,6 +171,9 @@ class LeanTrustSourceTests(unittest.TestCase):
             "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.PgScalarSignatures", "SQLean.SelectContract.ExactBuiltinCatalog", "SQLean.SelectContract.StockOperators",
             "SQLean.SelectContract.Recursion",
             "SQLean.SelectContract.ExpressionSpec", "SQLean.SelectContract.LiteralInput", "SQLean.SelectContract.JsonPathInput", "SQLean.SelectContract.Collation",
+            "SQLean.SelectContract.NumericInput", "SQLean.SelectContract.DateTimeFields",
+            "SQLean.SelectContract.TemporalBound", "SQLean.SelectContract.TimeFraction", "SQLean.SelectContract.FloatInput",
+            "SQLean.SelectContract.RangeLiteral", "SQLean.SelectContract.TsQueryInput",
             "SQLean.SelectContract.CollationApplications", "SQLean.SelectContract.CollationRules",
             "SQLean.SelectContract.Values",
             "SQLean.CollationSyntax", "SQLean.CatalogSyntax",
@@ -193,6 +196,96 @@ class LeanTrustSourceTests(unittest.TestCase):
         for spec, helper in (("WithContract.NominalSpec", "WithContract.Nominal"),
                              ("CatalogStatementContract.WriteSpec", "CatalogStatementContract.Writes"),
                              ("PgCatalogContract.Spec", "PgCatalogContract.Checker"),
+                             ("PgCatalogContract.StockFields", "InitialCatalog.SystemRelations"),
+                             ("StoredTarget.Spec", "StoredTarget.Checker"),
+                             ("StoredTarget.Spec", "IndexContract.Lookup"),
+                             ("DDLContract.ParentRequirement", "DDLContract.CreationLookup"),
+                             ("DDLContract.ForeignKeyRequirement", "DDLContract.CreationLookup"),
+                             ("DDLContract.IsolatedCreateSpec", "DDLContract.IsolatedCreate"),
+                             ("DDLContract.IsolatedCreateSpec", "DDLContract.TableStorage"),
+                             ("DDLContract.IsolatedRegistrationSpec", "DDLContract.IsolatedRegistration"),
+                             ("DDLContract.IsolatedRegistrationSpec", "DDLContract.TableStorage"),
+                             ("DDLContract.IsolatedRegistrationSpec", "DDLContract.IsolatedCreate"),
+                             ("SchemaCreation.Spec", "SchemaCreation.Checker"),
+                             ("SchemaCreation.Spec", "SchemaContract.Checker"),
+                             ("SchemaCreation.Spec", "IndexContract.Lookup"),
+                             ("DDLContract.StandalonePlacementSpec", "DDLContract.StandalonePlacement"),
+                             ("DDLContract.StandalonePlacementSpec", "DDLContract.IsolatedRegistration"),
+                             ("DDLContract.StandalonePlacementSpec", "DDLContract.TableStorage"),
+                             ("ClosedAlter.Spec", "RelationAlterContract.Checker"),
+                             ("NominalContract.RequiredTypes", "NominalContract.CastLookup"),
+                             ("NominalContract.RequiredTypes", "NominalContract.Checker"),
+                             ("NominalContract.RequiredTypes", "InitialCatalog.Types"),
+                             ("CallContract.Removal", "CallContract.RemovalJson"),
+                             ("CallContract.Removal", "CallContract.Checker"),
+                             ("RoleContract.Creation", "RoleContract.CreationJson"),
+                             ("RoleContract.Removal", "RoleContract.RemovalJson"),
+                             ("RoleContract.Removal", "RoleContract.Checker"),
+                             ("RoleContract.Creation", "RoleContract.Checker"),
+                             ("ClosedAlter.Spec", "ClosedAlter.Checker"),
+                             ("PrivilegeTarget.Spec", "PrivilegeTarget.Checker"),
+                             ("PrivilegeTarget.Spec", "ClosedAlter.Checker"),
+                             ("PrivilegeTarget.Spec", "PrivilegeContract.Checker"),
+                             ("RulePolicyTarget.Spec", "RulePolicyTarget.Checker"),
+                             ("RulePolicyTarget.Spec", "ClosedAlter.Checker"),
+                             ("RulePolicyTarget.Spec", "RuleContract.Checker"),
+                             ("RulePolicyTarget.Spec", "RowPolicyContract.Checker"),
+                             ("PLQualifiedRows.Spec", "PLQualifiedRows.Checker"),
+                             ("PLScopedDestinations.Spec", "PLScopedDestinations.Checker"),
+                             ("PLScopedDestinations.Spec", "RoutineContract.Checker"),
+                             ("CursorContract.Scan", "CursorContract.ScanJson"),
+                             ("ObjectDropContract.Effect", "ObjectDropContract.EffectJson"),
+                             ("ObjectDropContract.Effect", "ObjectDropContract.Checker"),
+                             ("ObjectDropContract.Nominal", "ObjectDropContract.NominalJson"),
+                             ("ObjectDropContract.Nominal", "NominalContract.Checker"),
+                             ("PLQualifiedRows.Spec", "PLLoopRows.Checker"),
+                             ("PLQualifiedRows.Spec", "PLMutationRows.Checker"),
+                             ("PLQualifiedRows.Spec", "PLpgSQL.Checker"),
+                             ("PLLoopRows.Spec", "PLLoopRows.Checker"),
+                             ("PLLoopRows.Spec", "PLMutationRows.Checker"),
+                             ("PLLoopRows.Spec", "PLpgSQL.Checker"),
+                             ("PLMutationRows.Spec", "PLMutationRows.Checker"),
+                             ("PLMutationRows.Spec", "CopyContract.FieldChecker"),
+                             ("PLMutationRows.Spec", "MutationTreeContract.Checker"),
+                             ("CopyContract.Spec", "CopyContract.TargetLookup"),
+                             ("MaintenanceContract.IndexSpec", "MaintenanceContract.TargetLookup"),
+                             ("SelectContract.StockCalls", "SelectContract.StockCallLookup"),
+                             ("SelectContract.StockCalls", "SelectContract.ExpressionChecker"),
+                             ("SelectContract.StockCalls", "TextSearchContract.Checker"),
+                             ("SelectContract.StockCalls", "InitialCatalog.Xml"),
+                             ("SelectContract.Obligations", "SelectContract.ObligationLookup"),
+                             ("SelectContract.Obligations", "SelectContract.JointLookup"),
+                             ("SelectContract.Obligations", "SuppliedAnalysis"),
+                             ("SelectContract.Obligations", "InitialCatalog.Functions"),
+                             ("SelectContract.Requirements", "SelectContract.RequirementLookup"),
+                             ("SelectContract.Requirements", "SelectContract.Checker"),
+                             ("SelectContract.Requirements", "NominalContract.CastLookup"),
+                             ("SelectContract.Requirements", "InitialCatalog.Functions"),
+                             ("SelectContract.RequiredCalls", "SelectContract.RequiredCallLookup"),
+                             ("SelectContract.RequiredCalls", "SelectContract.StockCallLookup"),
+                             ("SelectContract.RequiredCalls", "SelectContract.Checker"),
+                             ("SelectContract.RequiredCalls", "InitialCatalog.Functions"),
+                             ("SelectContract.ScopedInputs", "SelectContract.ScopedLookup"),
+                             ("SelectContract.ScopedInputs", "SelectContract.DependencyLookup"),
+                             ("SelectContract.ScopedInputs", "InitialCatalog.Functions"),
+                             ("SelectContract.Dependencies", "SelectContract.DependencyLookup"),
+                             ("SelectContract.Dependencies", "CopyContract.TargetLookup"),
+                             ("SelectContract.Dependencies", "NominalContract.Checker"),
+                             ("CursorContract.Dependencies", "CursorContract.DependencyLookup"),
+                             ("CursorContract.Dependencies", "CopyContract.TargetLookup"),
+                             ("CursorContract.Dependencies", "CursorContract.Checker"),
+                             ("SequenceContract.TargetSpec", "SequenceContract.TargetLookup"),
+                             ("SequenceContract.TargetSpec", "ClosedAlter.Checker"),
+                             ("SequenceContract.TargetSpec", "SequenceContract.Checker"),
+                             ("ClosedObjectTarget.Spec", "ClosedObjectTarget.Checker"),
+                             ("ClosedObjectTarget.Spec", "ClosedAlter.Checker"),
+                             ("ClosedObjectTarget.Spec", "RenameContract.Checker"),
+                             ("ClosedObjectTarget.Spec", "CommentContract.Checker"),
+                             ("ClosedObjectTarget.Spec", "SecurityLabelContract.Checker"),
+                             ("ClosedObjectTarget.Spec", "CatalogObjectContract.Checker"),
+                             ("ClosedDrop.Spec", "ClosedDrop.Checker"),
+                             ("ClosedDrop.Spec", "ObjectDropContract.Checker"),
+                             ("ClosedDrop.Spec", "ClosedAlter.Checker"),
                              ("BackendEffectContract.Spec", "BackendEffectContract.Checker")):
             with self.subTest(spec=spec), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
@@ -213,6 +306,73 @@ class LeanTrustSourceTests(unittest.TestCase):
                 "import SQLean.SelectContract.ScalarSignatures SQLean.AdvancedQueryValidation "
                 "-- SQLean.Ignored\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "SelectContract.Spec.*AdvancedQueryValidation"):
+                check_specification_independence(root)
+
+    def test_encoding_reader_and_table_cannot_import_other_modules(self) -> None:
+        for module in ("ClientEncoding", "PostgresEncoding"):
+            with self.subTest(module=module), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "SQLean/SelectContract").mkdir(parents=True)
+                (root / "SQLean/SelectContract/Spec.lean").touch()
+                (root / f"SQLean/{module}.lean").write_text(
+                    "import SQLean.AdvancedParser\n", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, module + ".*AdvancedParser"):
+                    check_specification_independence(root)
+
+    def test_numeric_bounds_and_readers_have_closed_imports(self) -> None:
+        for module, dependency in (("NumericSetting", "AdvancedParser"),
+                                   ("RoutinePropertyContract.Estimate", "AdvancedParser"),
+                                   ("RoutinePropertyContract.Estimate", "SessionGucContract.Spec"),
+                                   ("RoutinePropertyContract.Estimate", "RoutinePropertyContract.Spec"),
+                                   ("TimeZoneOffset", "AdvancedParser"),
+                                   ("TimeZoneOffset", "SessionGucContract.Spec"),
+                                   ("TimeZoneOffset", "RoleContract.Numbers"),
+                                   ("RoleContract.Numbers", "TimeZoneOffset"),
+                                   ("RoleContract.Numbers", "SessionGucContract.Spec"),
+                                   ("RoleContract.Numbers", "RoleContract.Checker")):
+            with self.subTest(module=module, dependency=dependency), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "SQLean/SelectContract").mkdir(parents=True)
+                (root / "SQLean/SelectContract/Spec.lean").touch()
+                path = (root / "SQLean").joinpath(*module.split(".")).with_suffix(".lean")
+                path.parent.mkdir(exist_ok=True)
+                path.write_text(f"import SQLean.{dependency}\n", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, module + ".*" + dependency):
+                    check_specification_independence(root)
+
+    def test_declaration_shape_cannot_inherit_table_storage_dependencies(self) -> None:
+        for dependency in ("DDLContract.HeapSettings", "DDLContract.Checker", "AdvancedParser"):
+            with self.subTest(dependency=dependency), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "SQLean/SelectContract").mkdir(parents=True)
+                (root / "SQLean/SelectContract/Spec.lean").touch()
+                ddl = root / "SQLean/DDLContract"
+                ddl.mkdir()
+                (ddl / "DeclarationShape.lean").write_text(
+                    f"import SQLean.DDLContract.SchemaCreateSpec SQLean.{dependency}\n", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "DeclarationShape.*" + dependency):
+                    check_specification_independence(root)
+
+    def test_privilege_signatures_do_not_import_the_resolution_checker(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "SQLean/SelectContract").mkdir(parents=True)
+            (root / "SQLean/SelectContract/Spec.lean").touch()
+            mod = root / "SQLean/PrivilegeCall"
+            mod.mkdir()
+            (mod / "Spec.lean").write_text("import SQLean.PrivilegeCall.Checker\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "PrivilegeCall.Spec.*PrivilegeCall.Checker"):
+                check_specification_independence(root)
+
+    def test_replication_declaration_is_independent_of_the_lexer(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "SQLean/SelectContract").mkdir(parents=True)
+            (root / "SQLean/SelectContract/Spec.lean").touch()
+            mod = root / "SQLean/ReplicationContract"
+            mod.mkdir()
+            (mod / "Declaration.lean").write_text("import SQLean.PostgresGrammar.Lexer\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "ReplicationContract.Declaration.*Lexer"):
                 check_specification_independence(root)
 
     def test_select_boundary_is_closed_to_unreviewed_helpers(self) -> None:

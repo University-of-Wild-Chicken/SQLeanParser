@@ -1,0 +1,276 @@
+{
+  "binarySha256": "95f331b7423e3e3a9a9d8b04f494d91eb940ac807283ff8701adca818e40309b",
+  "baseline": true,
+  "serverVersion": 160015,
+  "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+  "line": 56,
+  "sourceFileSha256": "aa61a7bc730695243a147e8ffc510733430ff863cf2a658c95b6c12d48916681",
+  "clientSha256": "caefd5be7c632e6d1d4b2a2ce3df2d497d4bf01103c910c144a7bf61150066eb",
+  "sqlSha256": "73b3c357413d12afbb6ca511c5202eda27c197ff05614f5fc81fe7f4ed951b1d",
+  "normalizedSha256": {
+    "source": "863a74bcfaf73c5a87351bac54cb752841b3be0695786d6a4854692d99ca04a6",
+    "canonical": "36f9c2138c5e6e8fa55d97a314b37e808fce674c94d50769ee9879423b74e804"
+  },
+  "pairs": [
+    {
+      "pid": 1854849,
+      "initial": 0,
+      "refresh": true,
+      "cli": {
+        "fresh": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "tables": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "extinct": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "cached": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "limit": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "empty": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "unterminated": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "multiple": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "trailing": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "boolean": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "scalar": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "oversize": {
+          "status": "unsupported",
+          "backendPolling": null
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 1
+          },
+          "sqlSha256": "0bcb4c89bdaf86d9e5f3fd01ba3e8e6cc9cae1bfda07a74205f6bd1f55c6ed40",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 1
+          },
+          "sqlSha256": "09c2e89a4e5f316f98e7bf074b695a582940490729eea2c39e9482bbab814782",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        }
+      }
+    },
+    {
+      "pid": 1862256,
+      "initial": 2147483646,
+      "refresh": true,
+      "cli": {
+        "fresh": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "tables": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "extinct": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "cached": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "secondOverflow": {
+          "status": "unsupported",
+          "backendPolling": null
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 2147483647
+          },
+          "sqlSha256": "56becb2197e45f5dd5b013ddb3830583a34eba7367ae26c31f8ad6e31cea5057",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483646
+          },
+          "secondOverflow": {
+            "sqlstate": "22003",
+            "logged": null
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 2147483647
+          },
+          "sqlSha256": "61a017ec7721edd3585a9673cca242523bd8e1f451ea59c6ed1accd6d6c2b8a0",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483646
+          },
+          "secondOverflow": {
+            "sqlstate": "22003",
+            "logged": null
+          }
+        }
+      }
+    },
+    {
+      "pid": 1865445,
+      "initial": 2147483647,
+      "refresh": true,
+      "cli": {
+        "fresh": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "tables": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "extinct": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "cached": {
+          "status": "unsupported",
+          "backendPolling": null
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": "22003",
+            "logged": null
+          },
+          "sqlSha256": "8c244507c54690a98505e360e296688031f586c81e8bf24f102b2dad46dfa3e4",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483647
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": "22003",
+            "logged": null
+          },
+          "sqlSha256": "3f6938a96df85b070c8f90493f245f4c346d9b11cf1b3494308a4263f61dce81",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483647
+          }
+        }
+      }
+    },
+    {
+      "pid": 1868122,
+      "initial": 0,
+      "refresh": false,
+      "cli": {
+        "fresh": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "tables": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "extinct": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "cached": {
+          "status": "unsupported",
+          "backendPolling": null
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": "57014",
+            "logged": null
+          },
+          "sqlSha256": "20dde42a17935f3315c4cb9d53ed8c6cade9e571648da7873f57e44ad3bb0571",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": "57014",
+            "logged": null
+          },
+          "sqlSha256": "c8ee9d88d7153030f1563e582a17db2a02f0a477af8df10b632c90d009c930c8",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        }
+      }
+    }
+  ],
+  "live": [
+    {
+      "form": "source",
+      "pid": 1871755,
+      "sqlSha256": "60b414319813a475fddeaf2525ad9121baec39e565ecf383b3f531f73a602d77",
+      "active": {
+        "sqlstate": null,
+        "logged": 102
+      },
+      "extinct": {
+        "sqlstate": null,
+        "logged": 0
+      }
+    },
+    {
+      "form": "canonical",
+      "pid": 1871940,
+      "sqlSha256": "62fef91eb7ed26a9b680c28cbe1438989ec10d6d9ff1759cefb99c4a6adc5656",
+      "active": {
+        "sqlstate": null,
+        "logged": 250
+      },
+      "extinct": {
+        "sqlstate": null,
+        "logged": 0
+      }
+    }
+  ]
+}

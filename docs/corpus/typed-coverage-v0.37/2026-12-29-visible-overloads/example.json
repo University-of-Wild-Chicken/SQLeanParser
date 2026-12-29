@@ -1,0 +1,9 @@
+{
+  "tables": [],
+  "routineRegistry": {
+    "searchPath": ["public", "pg_catalog"],
+    "definitions": [
+      "CREATE FUNCTION public.current_database() RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+    ]
+  }
+}

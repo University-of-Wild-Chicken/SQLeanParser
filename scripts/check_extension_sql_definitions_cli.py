@@ -148,6 +148,12 @@ def cli(binary, tmp, i, sql, item):
     require(checked["status"] == "rejected" and checked["diagnostic"] == actual["diagnostic"],(i,checked))
     path = tmp/"bindings.json"
     path.write_text('{"tables":[]}')
+    compact = assurance(binary,sql,"contract",path)
+    require(compact["status"] == "invalid" and compact["diagnostic"] == actual["diagnostic"]
+            and compact["requiredSqlBindings"] == links
+            and compact["priorDiagnostic"]["code"] in ("routine_signature","function_signature","cast_type"),
+            (i,compact))
+    path.write_text('{"tables":[],"rawModeVariables":["custom"]}')
     old = assurance(binary,sql,"contract",path)
     require(old["status"] == "unsupported" and "requiredSqlBindings" not in old, (i,old))
     path.write_text(json.dumps({"tables":[], "sqlBodyBindings":links}))

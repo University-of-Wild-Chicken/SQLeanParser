@@ -1,6 +1,6 @@
 # LOCK TABLE and SET CONSTRAINTS
 
-The `sqlean-pg16-transaction-control-v0.1` contract returns an empty tuple
+With a full registry, `sqlean-pg16-transaction-control-v0.1` returns an empty tuple
 descriptor and the successor transaction state. The syntax supports all
 eight table lock modes, multiple targets, explicit database/schema names,
 ONLY with optional parentheses, the descendants marker, and NOWAIT.
@@ -9,6 +9,10 @@ IMMEDIATE. PostgreSQL's 40 LOCK and seven SET CONSTRAINTS corpus sources
 round-trip through the typed parser. [Specification](../SQLean/TransactionControl/Spec.lean)
 
 Both CLI assurance tiers read the session snapshot from `--schema`.
+A partial input can determine a [first failure or an ALL timing change](transaction-prerequisites.md).
+The [conditional lock request](lock-actions.md) records the table privileges
+and conflicting modes required to determine the result. Both symbolic effects
+retain the ordered targets and omit the concrete successor state.
 The public Lean entry point takes `StatementContract.Context.transactionControl`.
 For example, the following input permits `LOCK events IN ROW EXCLUSIVE MODE`
 and `SET CONSTRAINTS positive IMMEDIATE`.

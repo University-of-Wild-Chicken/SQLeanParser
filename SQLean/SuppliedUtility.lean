@@ -3,7 +3,7 @@ import SQLean.InitialCatalog.ObjectAlterations
 import SQLean.RoutineContract.Spec
 import SQLean.SelectContract.Checker
 import SQLean.SchemaJson
-import SQLean.SequenceContract.Spec
+import SQLean.SequenceContract.Checker
 
 /-!
 PostgreSQL 16.15 option checks with an explicit table catalog. A relation
@@ -20,11 +20,14 @@ def profileName := "sqlean-pg16-utility-options-v0.1"
 
 inductive Problem where
   | maintenance | encoding | interval | intervalOverflow | template | configuration
+  | sequenceLiteral | standaloneLogging | standaloneName
   | duplicate | sequenceBounds | overflow | sequenceType | foreignLike | aggregate | missingResult
   deriving DecidableEq
 
 def Problem.state : Problem → String
-  | .maintenance | .configuration | .duplicate => "42601"
+  | .maintenance | .configuration | .duplicate | .standaloneName => "42601"
+  | .standaloneLogging => "XX000"
+  | .sequenceLiteral => "22P02"
   | .encoding | .sequenceBounds | .sequenceType => "22023"
   | .overflow => "22003"
   | .interval => "22007"
@@ -40,6 +43,9 @@ def Problem.message : Problem → String
   | .intervalOverflow => "Time zone interval field is out of range"
   | .template => "A text search dictionary requires a template"
   | .configuration => "Unknown text search configuration parameter"
+  | .sequenceLiteral => "The sequence option requires a bigint literal"
+  | .standaloneLogging => "LOGGED and UNLOGGED are not standalone sequence options"
+  | .standaloneName => "SEQUENCE NAME requires a column identity declaration"
   | .duplicate => "Conflicting or redundant sequence options"
   | .sequenceType => "The sequence requires smallint, integer or bigint"
   | .sequenceBounds => "Invalid sequence parameter combination"
@@ -83,23 +89,36 @@ private def badConfiguration (d : SearchDefinition) :=
   d.kind == .configuration && ordinaryName d.name &&
     d.options.head?.any (fun o => idOK o.name && !["parser","copy"].contains o.name.toLower)
 
+private def optionProblem : SequenceContract.OptionIssue → Problem
+  | .duplicate => .duplicate
+  | .standaloneName => .standaloneName
+  | .standaloneLogging => .standaloneLogging
+  | .literal => .sequenceLiteral
+  | .overflow => .overflow
+  | .bounds => .sequenceBounds
+
 /-- Without IF NOT EXISTS, init_params runs before relation creation
-and before resolving an explicit target namespace. Restrict numeric
-overflow to a singleton, so mixed errors do not require a precedence rule.
-OWNED BY and user type lookups stay with the full sequence contract. -/
-private def sequence? (c : SequenceDDL) : Option Problem := do
-  guard (c.create && !c.conditional && c.target.schema.all idOK && idOK c.target.name &&
-    c.persistence == .permanent)
-  let opts := c.options
-  if opts matches [.asNamed ["text"]] | [.asNamed ["pg_catalog","text"]] then
-    return .sequenceType
-  guard (opts.all (fun o => SequenceContract.regularOption o && !(o matches .owned _)))
-  unless opts.all SequenceContract.numberInRange do
-    guard (opts.length == 1)
-    return .overflow
-  unless (opts.map SequenceContract.optionKey).Nodup do return .duplicate
-  guard (!(SequenceContract.parameters none opts).legal)
-  return .sequenceBounds
+and before resolving an explicit target namespace. Unresolved type names
+and OWNED BY alone do not determine a diagnostic. -/
+private def creationProblem? (c : SequenceDDL) : Option Problem := do
+  guard (c.target.schema.all idOK && idOK c.target.name)
+  if let some e := SequenceContract.scanIssue [] c.options then return optionProblem e
+  if let some typ := c.options.find? (fun o => o matches .asNamed _ | .asInterval _) then
+    match typ with
+    | .asInterval none => return .sequenceType
+    | .asNamed [n] | .asNamed ["pg_catalog",n] =>
+      guard (SequenceContract.nonIntegerBuiltin n)
+      return .sequenceType
+    | _ => none
+  return optionProblem (← SequenceContract.parameterIssue none c.options)
+
+private def sequence? : SequenceDDL → Option Problem
+  | c@⟨true,false,_,opts,_⟩ =>
+    if opts.any SequenceContract.hasAlias then none
+    else if opts.all SequenceContract.regularOption = true ∧ (opts.map SequenceContract.optionKey).Nodup ∧
+        (SequenceContract.parameters none opts).legal = true then none
+    else creationProblem? c
+  | _ => none
 
 private def forbiddenLike (t : ForeignTableDefinition) : Bool :=
   !t.guarded && ordinaryName t.target.path && t.target.indirection.isEmpty &&
@@ -133,6 +152,21 @@ inductive Command : Advanced.Statement → Outcome → Prop where
       Command (.foreignTable (.define t)) (.reject .foreignLike)
   | aggregate (bad : noStateType path args opts = true) :
       Command (.callableDefinition (.aggregate false path args opts)) (.reject .aggregate)
+
+/-- A catalog-independent option error rules out every successful sequence
+transition, even with a different owner, counter snapshot or ACL template. -/
+theorem Command.sequence_excludes
+    (why : Command (.sequenceDDL cmd) (.reject problem))
+    (cert : SequenceContract.Certificate tables schemas roles types seqs cmd grants) : False := by
+  cases why with
+  | sequence bad =>
+    rcases cmd with ⟨create,cond,ref,opts,kind⟩
+    cases create <;> cases cond <;> try contradiction
+    by_cases alias : opts.any SequenceContract.hasAlias = true
+    · simp [sequence?,alias] at bad
+    have necessary := SequenceContract.TransitionWith.unconditional cert.valid
+    simp only [SequenceContract.boundOptions, ite_eq_right alias] at necessary
+    simp [sequence?,alias,necessary.1,necessary.2.1,necessary.2.2] at bad
 
 private def command? : (s : Advanced.Statement) → Option {out // Command s out}
   | .guc .showAll => some ⟨.show [⟨"name",⟨.text,false⟩,some .databaseDefault⟩,
@@ -197,7 +231,9 @@ private def plan? : Advanced.Statement → Option Plan
 
 private def tablesOnly (schema : String) : Bool :=
   match Json.parse schema >>= Json.getObj? with
-  | .ok fields => fields.size == 1 && (fields.get? "tables").isSome
+  | .ok fields =>
+    (fields.get? "tables").isSome &&
+    fields.toList.all (fun (k,v) => k == "tables" || (k == "rawModeVariables" && v == Json.arr #[]))
   | _ => false
 
 structure Certificate (schema : String) (s : Advanced.Statement) where
@@ -244,7 +280,7 @@ def check? (schema : String) (s : Advanced.Statement) : Option (Certificate sche
     none
 
 def conditions (site : Site) :=
-  ["PostgreSQL 16.15 with stock UTF8 encodings, interval input and option handling, and no intervening hooks or event triggers. The session is in a usable read-write transaction and has the required privileges and a writable public creation namespace. Stock pg_catalog precedes public in the search path.",
+  ["PostgreSQL 16.15 with stock UTF8 encodings, interval input and option handling, and no intervening hooks or event triggers. The session is in a usable read-write transaction and has the required privileges and a writable public creation namespace. Stock pg_catalog precedes public in the search path. Type names denote fully defined types.",
    "The table snapshot does not imply that other objects are absent. SHOW describes result columns under PostgreSQL 16.15 stock names and visibility privileges. Setting values and the complete registry remain external."] ++
   if site == .standalone then [] else
     ["SQL body analysis assumes a valid creation context, the built-in SQL validator enabled, and ordinary execution of the body after successful registration. The body judgment does not establish registration."]

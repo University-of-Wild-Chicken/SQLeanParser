@@ -160,7 +160,7 @@ def initial(conn):
     return state
 
 
-def inventory(conn, before, text):
+def inventory(conn, before, text, *, expected_connection=None):
     """Read the catalog inside the rollback transaction, including the local origin."""
     publications = conn.execute("""
         SELECT json_build_object('name',p.pubname,'owner',pg_get_userbyid(p.pubowner),
@@ -185,8 +185,13 @@ def inventory(conn, before, text):
         FROM pg_subscription s JOIN pg_replication_origin o ON o.roname='pg_'||s.oid::text
         WHERE s.subdbid=(SELECT oid FROM pg_database WHERE datname=current_database())""").fetchall()
     for sub, in subscriptions:
-        require(not sub["enabled"] and not sub["syncing"] and
-                (disconnected(text) or local_mode(text) == "synthetic"), "active subscription")
+        # The separate subscription-options driver pins disabled endpoint
+        # pairs before execution. Check the stored bytes here as well.
+        if expected_connection is not None:
+            require(sub["connection"] == expected_connection, "changed connection text")
+        else:
+            require(disconnected(text) or local_mode(text) == "synthetic", "unexpected subscription form")
+        require(not sub["enabled"] and not sub["syncing"], "active subscription")
         if not re.search(r"(?i)\b(origin|streaming|two_phase|disable_on_error|password_required|run_as_owner)\b", text):
             require(sub.pop("localOptions") == {"origin": "any", "streaming": "off", "twoPhase": "disabled",
                                                 "disableOnError": False, "runAsOwner": False},
@@ -364,6 +369,7 @@ def typed(binary, text, schema=None, node="replicationDDL"):
 
 
 def controls(conn, binary, path):
+    from check_replication_transitions_cli import check_decision
     # The system-object rule relies on row-type-bearing pg_catalog classes.
     require(conn.execute("""SELECT NOT EXISTS (SELECT FROM pg_class c JOIN pg_type t
         ON c.relname=t.typname AND c.relnamespace=t.typnamespace
@@ -382,21 +388,25 @@ def controls(conn, binary, path):
         if expected == "00000" and node == "CreateSubscriptionStmt":
             path.write_text(json.dumps({"tables": [], "replicationState": original["outputReplicationState"]}))
             existing, _ = typed(binary, "ALTER SUBSCRIPTION demo REFRESH PUBLICATION", path)
-            require(existing["status"] == "unsupported" and existing["diagnostic"]["code"] == "replication.scope",
+            require(existing["status"] == "invalid" and existing["diagnostic"]["code"] == "postgresql.55000",
                     "explicit subscription was ignored")
     path.write_text('{"tables":[]}')
-    for text in ("CREATE PUBLICATION demo", "ALTER PUBLICATION demo ADD TABLE missing",
-                 "DROP SUBSCRIPTION IF EXISTS demo"):
+    missing, _ = typed(binary, "ALTER PUBLICATION demo ADD TABLE missing", path)
+    require(missing["status"] == "invalid" and missing["diagnostic"]["code"] == "replication.missing_relation"
+            and missing["staticContract"]["missingRelation"] == ["missing"]
+            and "outputReplicationState" not in missing, "missing publication table was not checked")
+    for text, state in (("CREATE PUBLICATION demo", "00000"),
+                        ("ALTER PUBLICATION demo ADD TABLES IN SCHEMA public", "42710"),
+                        ("DROP SUBSCRIPTION IF EXISTS demo", "00000")):
         explicit, _ = typed(binary, text, path)
-        require(explicit["status"] == "unsupported" and explicit["diagnostic"]["code"] == "replication.catalog",
-                "explicit schema acquired an implicit replication catalog")
+        check_decision(explicit, state)
     for port in ("-1", "-2", "65536", "99999", "0", "-0", "00065536"):
         text = f"CREATE SUBSCRIPTION demo CONNECTION 'port={port}' PUBLICATION remote"
         original, canonical = typed(binary, text)
         require(original["profile"] == "sqlean-pg16-standalone-inputs-v0.1" and
                 original["status"] == "invalid" and original["diagnostic"]["code"] == "postgresql.08006" and
-                typed(binary, canonical)[0] == original and typed(binary, text, path)[0]["status"] == "unsupported",
-                (text, original))
+                typed(binary, canonical)[0] == original, (text, original))
+        check_decision(typed(binary, text, path)[0], "08006")
     # These path and option variations exercise only Lean. Never dispatch them to PostgreSQL.
     for sql in ("CREATE TABLESPACE t1 LOCATION '/no/dev_data-12'",
                 "CREATE TABLESPACE t2 LOCATION '/no/place/subdirectory'"):
@@ -404,8 +414,13 @@ def controls(conn, binary, path):
         require(original["profile"] == "sqlean-pg16-standalone-inputs-v0.1" and
                 original["status"] == "invalid" and original["diagnostic"]["code"] == "postgresql.58P01"
                 and any("/no" in c for c in original["externalConditions"])
-                and typed(binary, canonical, node="tablespaceDDL")[0] == original
-                and typed(binary, sql, path, "tablespaceDDL")[0]["status"] == "unsupported", (sql, original))
+                and typed(binary, canonical, node="tablespaceDDL")[0] == original, (sql, original))
+        compact, _ = typed(binary, sql, path, "tablespaceDDL")
+        require(compact["status"] == "invalid" and compact["diagnostic"]["code"] == "postgresql.58P01"
+                and compact["clusterLookup"] == {"effect": None, "sqlstate": "58P01"}
+                and compact["staticContract"]["kind"] == "tablespace-prerequisites"
+                and compact["externalConditions"]
+                and typed(binary, canonical, path, "tablespaceDDL")[0] == compact, (sql, compact))
     for sql in ("CREATE TABLESPACE t1 LOCATION '/something_else/missing'",
                 "CREATE TABLESPACE t1 LOCATION '/no/../different'",
                 "CREATE TABLESPACE t1 OWNER missing LOCATION '/no/test'",
@@ -421,7 +436,23 @@ def controls(conn, binary, path):
                  "CREATE SUBSCRIPTION demo CONNECTION 'password=synthetic_only' PUBLICATION remote WITH (connect=false)",
                  "CREATE SUBSCRIPTION demo CONNECTION '' PUBLICATION remote WITH (connect=true,connect=true)",
                  "CREATE PUBLICATION demo FOR TABLE pg_class_oid_index (oid)"):
-        boundary, _ = typed(binary, text)
+        boundary, form = typed(binary, text)
+        if text.endswith("WITH (connect=false)"):
+            fact = boundary["publisherAnalysis"]
+            require(boundary == typed(binary, form)[0] and boundary["status"] == "valid"
+                    and boundary["priorDiagnostic"]["code"] == "replication.catalog"
+                    and boundary["catalogUnchanged"] is False and boundary["externalConditions"]
+                    and fact["rule"] == "detached-subscription" and fact["connectionKeys"] == ["password"]
+                    and not fact["effect"]["enabled"] and "synthetic_only" not in json.dumps(boundary),
+                    "unverified disconnected password option")
+            continue
+        if "password=synthetic_only" in text:
+            # The default startup request has only a local admission proof.
+            # Both spellings remain entirely outside the execution probes.
+            from check_stock_publisher_entry_cli import previous as prior_request
+            require(boundary == typed(binary, form)[0] and
+                    prior_request(boundary, False)["status"] == "unsupported", "publisher boundary drift")
+            continue
         require(boundary["status"] == DECISIONS.get(text, "unsupported"), "unexpected replication decision")
 
 

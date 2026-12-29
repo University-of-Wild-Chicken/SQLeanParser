@@ -74,10 +74,6 @@ decreasing_by all_goals (simp_all <;> omega)
     OrdinaryUnary op (translateExpr expr) ↔ OrdinaryUnary op expr := by
   cases op <;> simp only [OrdinaryUnary, raw_integer_value_translated]
 
-@[simp] theorem ordinary_cast_translated (expr : Advanced.Expr) (target : DataType) :
-    OrdinaryCast (translateExpr expr) target ↔ OrdinaryCast expr target := by
-  cases expr <;> simp only [OrdinaryCast, translateExpr, translateExpr_case]
-
 @[simp] theorem ordinary_array_element_translated (expr : Advanced.Expr) :
     OrdinaryArrayElement (translateExpr expr) ↔ OrdinaryArrayElement expr := by
   cases expr <;> simp only [OrdinaryArrayElement, translateExpr, translateExpr_case]
@@ -96,6 +92,11 @@ decreasing_by all_goals (simp_all <;> omega)
   exact function_string_literal_translated _
 termination_by sizeOf e
 decreasing_by all_goals (simp_all <;> omega)
+
+@[simp] theorem ordinary_cast_translated (expr : Advanced.Expr) (target : DataType) :
+    OrdinaryCast (translateExpr expr) target ↔ OrdinaryCast expr target := by
+  cases expr <;> simp only [OrdinaryCast, translateExpr, translateExpr_case, collatedCastInput,
+    function_string_literal_translated]
 
 @[simp] theorem function_string_literals_translated (es : List Advanced.Expr) :
     (es.map translateExpr).map functionStringLiteral = es.map functionStringLiteral := by
@@ -176,7 +177,7 @@ mutual
     | int range => simpa only [translateExpr, List.map_nil] using ExprValid.int range
     | bigInt large range => simpa only [translateExpr, List.map_nil] using ExprValid.bigInt large range
     | numericInt large => simpa only [translateExpr, List.map_nil] using ExprValid.numericInt large
-    | decimal lexical => simpa only [translateExpr, List.map_nil] using ExprValid.decimal lexical
+    | decimal lexical fits => simpa only [translateExpr, List.map_nil] using ExprValid.decimal lexical fits
     | minInt32 => simpa only [translateExpr, List.map_nil] using ExprValid.minInt32
     | minInt64 => simpa only [translateExpr, List.map_nil] using ExprValid.minInt64
     | foldedInteger folded =>

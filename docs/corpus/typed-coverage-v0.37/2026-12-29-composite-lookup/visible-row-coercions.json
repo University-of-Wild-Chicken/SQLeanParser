@@ -1,0 +1,558 @@
+{
+  "assuranceChecks": 192,
+  "assuranceContexts": 48,
+  "binarySha256": "8be8ba8f1f4232982c765a9e75edfa855ba3fbd0569271c339ff99bf508e7c02",
+  "checkedOnlyCorrections": 4,
+  "contexts": 1892,
+  "correctedInvalid": 12,
+  "deferred": 0,
+  "driverSha256": "c157df100eee3d47c8c4e496270552312fa750194cf63b034c2241524ea3a5fa",
+  "inventorySha256": "ffdd56248401884d18759f355182183e8468025ccafefed6b646efce5f3ab1df",
+  "nativeChecks": 3784,
+  "nativeSha256": "8f52bd83e2d731a409e0d501fe2bc6c88f0116997e6841f90abcecf6b6083f3c",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "priorDeferred": 0,
+  "priorInvalid": 1880,
+  "priorReportsSha256": "0cf0d146f84d24dcd8499f51e8deb6a9f510606e48f799853e686ade46bcd07a",
+  "profiles": {
+    "implicit-shadow": {
+      "examples": {
+        "alias": {
+          "attribute": 0,
+          "calls": [],
+          "collation": null,
+          "name": "v",
+          "sql": "SELECT m.record AS v FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 2249
+        },
+        "cast": {
+          "attribute": 0,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "lower": {
+          "attribute": 0,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "record": {
+          "attribute": 0,
+          "calls": [],
+          "collation": null,
+          "name": "record",
+          "sql": "SELECT m.\"record\" FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 2249
+        }
+      },
+      "reportsSha256": "b20e923a182acf9ed69d8102d6d70a42d03298f32b1dc86280eb840c9cdc94aa",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "record",
+          "schema": "public"
+        }
+      ]
+    },
+    "implicit-table": {
+      "examples": {
+        "alias": {
+          "sql": "SELECT m.record AS v FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "cast": {
+          "sql": "SELECT m.record::text FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "lower": {
+          "sql": "SELECT lower(m.record::text) FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "record": {
+          "sql": "SELECT m.\"record\" FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "renamed": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record FROM measurements AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedCast": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM measurements AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedLower": {
+          "attribute": 2,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM measurements AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        }
+      },
+      "reportsSha256": "e4f892d6aafc4ced9e0effd0aa08c71c65894f605ee9e56ab6e83c4709d78624",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      ]
+    },
+    "implicit-values": {
+      "examples": {
+        "alias": {
+          "attribute": 0,
+          "calls": [],
+          "collation": null,
+          "name": "v",
+          "sql": "SELECT m.record AS v FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 2249
+        },
+        "cast": {
+          "attribute": 0,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "lower": {
+          "attribute": 0,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "record": {
+          "attribute": 0,
+          "calls": [],
+          "collation": null,
+          "name": "record",
+          "sql": "SELECT m.\"record\" FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 2249
+        },
+        "renamed": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record FROM (VALUES (1, 'a')) AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedCast": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM (VALUES (1, 'a')) AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedLower": {
+          "attribute": 2,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM (VALUES (1, 'a')) AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        }
+      },
+      "reportsSha256": "4b1e7a3a678410f4b76862eee9187f0d39e795002d33d82e6c50caf2297da973",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "tables": []
+    },
+    "publicFirst-shadow": {
+      "examples": {
+        "alias": {
+          "sql": "SELECT m.record AS v FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "cast": {
+          "sql": "SELECT m.record::text FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "lower": {
+          "sql": "SELECT lower(m.record::text) FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "record": {
+          "sql": "SELECT m.\"record\" FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "42703"
+        }
+      },
+      "reportsSha256": "996d8ca4a30951eff186a7aa1abfcb413badfd33adce3540d5ae7ff64fd4799d",
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ],
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "record",
+          "schema": "public"
+        }
+      ]
+    },
+    "publicFirst-table": {
+      "examples": {
+        "alias": {
+          "sql": "SELECT m.record AS v FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "cast": {
+          "sql": "SELECT m.record::text FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "lower": {
+          "sql": "SELECT lower(m.record::text) FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "record": {
+          "sql": "SELECT m.\"record\" FROM measurements AS m(i,label)",
+          "sqlstate": "42703"
+        },
+        "renamed": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record FROM measurements AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedCast": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM measurements AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedLower": {
+          "attribute": 2,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM measurements AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        }
+      },
+      "reportsSha256": "e4f892d6aafc4ced9e0effd0aa08c71c65894f605ee9e56ab6e83c4709d78624",
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ],
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      ]
+    },
+    "publicFirst-values": {
+      "examples": {
+        "alias": {
+          "attribute": 0,
+          "calls": [],
+          "collation": null,
+          "name": "v",
+          "sql": "SELECT m.record AS v FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 2249
+        },
+        "cast": {
+          "attribute": 0,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "lower": {
+          "attribute": 0,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "record": {
+          "attribute": 0,
+          "calls": [],
+          "collation": null,
+          "name": "record",
+          "sql": "SELECT m.\"record\" FROM (VALUES (1, 'a')) AS m(i,label)",
+          "sqlstate": "00000",
+          "typeOid": 2249
+        },
+        "renamed": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record FROM (VALUES (1, 'a')) AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedCast": {
+          "attribute": 2,
+          "calls": [],
+          "collation": "default",
+          "name": "record",
+          "sql": "SELECT m.record::text FROM (VALUES (1, 'a')) AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        },
+        "renamedLower": {
+          "attribute": 2,
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "collation": "default",
+          "name": "lower",
+          "sql": "SELECT lower(m.record::text) FROM (VALUES (1, 'a')) AS m(i,record)",
+          "sqlstate": "00000",
+          "typeOid": 25
+        }
+      },
+      "reportsSha256": "4b1e7a3a678410f4b76862eee9187f0d39e795002d33d82e6c50caf2297da973",
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ],
+      "tables": []
+    }
+  },
+  "programs": 942,
+  "reportsSha256": "b3712251d518c0f927f075b1775d29af778a23c2b448e292587f034da232ff50",
+  "retainedInvalid": 1868,
+  "retainedValid": 12,
+  "serverVersion": 160015,
+  "sourcesSha256": "d723a12ffdb06d234e8abb28fc65548cde586d81ac37ccd9be0c73a2a6e31daf",
+  "syntaxSha256": {
+    "shadow": "b9fbf64770c500e1f3f4c2853144f53b5efb25f4d9e35456d0a639ac7c68f99a",
+    "table": "8b38f4a646dbfbb8e65a786d8a30656d6d6528e66af610bbf30c912c4bd1829a",
+    "values": "547c9862d93e8209d846b91e59c9b28030685bad4f0d5ad98fbb426d6ae522fa"
+  },
+  "table": {
+    "columns": [
+      {
+        "name": "i",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "label",
+        "nullable": true,
+        "type": "text"
+      }
+    ],
+    "exposeUnqualified": true,
+    "name": "measurements",
+    "schema": "public"
+  },
+  "typeNames": 465,
+  "typedChecks": 3784
+}

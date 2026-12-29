@@ -36,7 +36,7 @@ PRIVILEGES = {
 # The remaining families use polymorphic inputs, or select between several
 # overloads of identical arity. These are the complete pg_proc candidate sets.
 OTHER = {
-    "array_dims": [("2277", 25)], "cardinality": [("2277", 23)],
+    "array_dims": [("2277", 25)], "cardinality": [("2277", 23)], "array_ndims": [("2277", 23)],
     "array_to_json": [("2277", 114), ("2277 16", 114)],
     "array_sample": [("2277 23", 2277)], "trim_array": [("2277 23", 2277)],
     "array_position": [("5078 5077", 23), ("5078 5077 23", 23)],
@@ -119,6 +119,7 @@ POSITIVE = [
     "SELECT width_bucket(1::numeric, 0, 10, 3)",
     "SELECT width_bucket(1::float8, 0, 10, 3)",
     "SELECT array_dims(ARRAY[1,2])",
+    "SELECT array_ndims(ARRAY[[1,2],[3,4]])",
     "SELECT cardinality(ARRAY[1,2])",
     "SELECT trim_array(ARRAY[1,2], 1)",
     "SELECT array_cat(ARRAY[1,2], ARRAY[3,4])",
@@ -204,11 +205,35 @@ def controls(conn, binary, path):
             require(fresh == explicit and fresh["profile"] == "sqlean-basic-select-v0.37"
                     and fresh["outputColumns"] == [{"name": "parse_ident", "type": "text[]", "nullable": True}],
                     (spelling, fresh, explicit))
-    for sql in ["SELECT pg_catalog.lo_create(42)", "SELECT missing_function(1 + 2)", "SELECT 'absent_fn'::regproc"]:
+    # The supplied profile can use a unique stock signature. Only describe
+    # the call, since executing lo_create would allocate a large object.
+    sql = "SELECT pg_catalog.lo_create(42)"
+    fresh, canonical = typed(binary, sql)
+    require(fresh["profile"] == PROFILE and fresh["status"] == "valid", (sql, fresh))
+    signature = conn.execute(
+        "SELECT oid, proargtypes::text, prorettype, proretset FROM pg_catalog.pg_proc "
+        "WHERE proname = 'lo_create' AND pronamespace = 'pg_catalog'::regnamespace"
+    ).fetchall()
+    require(signature == [(715, "26", 26, False)], signature)
+    for spelling in [sql, canonical]:
+        explicit, again = typed(binary, spelling, path)
+        native = observe(conn, spelling, cache)
+        require(again == canonical and explicit["status"] == "valid"
+                and explicit["profile"] == "sqlean-pg16-supplied-analysis-v0.1"
+                and explicit["procedureOid"] == 715 and explicit["returnsSet"] is False
+                and explicit["externalConditions"] and explicit["outputColumns"] == fresh["outputColumns"]
+                == [{"name": "lo_create", "type": "oid", "nullable": True}], (spelling, explicit))
+        require(native["status"] == "described" and native["parameters"] == [], (spelling, native))
+        (label, typ), = native["columns"]
+        require(label == "lo_create" and same_type("oid", typ), (spelling, native))
+    for sql in ["SELECT missing_function(1 + 2)", "SELECT 'absent_fn'::regproc"]:
         fresh, _ = typed(binary, sql)
         explicit, _ = typed(binary, sql, path)
         require(fresh["profile"] == PROFILE and explicit["profile"] != PROFILE
-                and explicit["status"] == "unsupported", (sql, fresh, explicit))
+                and explicit["status"] == "invalid" and explicit["externalConditions"]
+                and explicit["diagnostic"]["code"] == fresh["diagnostic"]["code"] == "postgresql.42883"
+                and explicit["expressionResolution"]["sqlstate"] == "42883"
+                and observe(conn, sql, cache).get("sqlstate") == "42883", (sql, fresh, explicit))
     for sql in ["SELECT parse_ident('a') WHERE 1", "SELECT array_remove(ARRAY[1,2], 'oops')",
                 "SELECT json_strip_nulls('invalid')", "SELECT has_parameter_privilege(123,'set')",
                 "SELECT xpath('/', '<unclosed>')", "SELECT width_bucket('x'::text,ARRAY[1,2])",

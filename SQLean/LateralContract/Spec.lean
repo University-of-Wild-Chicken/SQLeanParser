@@ -2,11 +2,13 @@ import SQLean.AggregateContract.Spec
 import SQLean.SetReturningContract.Spec
 import SQLean.ExplainContract.Spec
 
-/-! Typed, source-free catalog fragment for LATERAL and correlated SELECT.
+/-! Typed lexical scopes for LATERAL and correlated SELECT.
 A FROM item receives two different environments. The preceding sources of
 this SELECT are on one lexical level. Enclosing SELECTs have separate levels.
 A derived source without LATERAL cannot see its siblings, but may still refer
 to enclosing levels. Function arguments receive implicit LATERAL visibility.
+Named relations require ordinary source derivations in the same catalog
+at every nesting depth. The original closed judgment uses an empty list.
 
 The query rule is stratified by nesting depth. Each expression checker can
 ask only for a child derivation at the preceding depth. No typing rule uses
@@ -176,34 +178,36 @@ inductive Join (prior : Judgment) (parents : Levels) (a b : SelectContract.Scope
       (predicate : PredicateValidCore (children prior (onLevels a b parents)) .basicV37 [] []
         (overlay (onLevels a b parents)) (some e) []) : Join prior parents a b kind (.on e)
 
-inductive Source (prior : Judgment) (parents : Levels) :
+inductive SourceIn (catalog : Catalog) (prior : Judgment) (parents : Levels) :
     SelectContract.Scope → Option Advanced.From → SelectContract.Scope → Prop where
-  | empty : Source prior parents preceding none .empty
+  | empty : SourceIn catalog prior parents preceding none .empty
+  | table (binding : SourceValid .basicV37 catalog [] [] (some (.table n a names ns)) scope []) :
+      SourceIn catalog prior parents preceding (some (.table n a names ns)) scope
   | derived (child : prior (derivedLevels lateral preceding parents) q output pending)
       (name : normalized alias = true) (columns : ColumnAliasesValid names output)
       (identifiers : names.all normalized = true) :
-      Source prior parents preceding (some (.derived q alias names lateral))
+      SourceIn catalog prior parents preceding (some (.derived q alias names lateral))
         (SelectContract.Scope.ofOutput alias (renameOutput names output))
   | anonymous (child : prior (derivedLevels lateral preceding parents) q output pending) :
-      Source prior parents preceding (some (.derivedAnonymous q lateral)) (SelectContract.Scope.ofAnonymousOutput output)
+      SourceIn catalog prior parents preceding (some (.derivedAnonymous q lateral)) (SelectContract.Scope.ofAnonymousOutput output)
   | series (stock : builtinName path = some "generate_series")
       (safe : args.all (scalar (preceding :: parents) false 256) = true)
       (typed : ExprListValid [] (overlay (preceding :: parents)) args types [])
       (collations : ExprCollationListValid .basicV37 [] (overlay (preceding :: parents)) args types states)
       (overload : seriesElement? types = some base)
       (shape : seriesScope? base alias names ord = some scope) :
-      Source prior parents preceding (some (.rangeFunction (.call path args) alias names lateral ord)) scope
+      SourceIn catalog prior parents preceding (some (.rangeFunction (.call path args) alias names lateral ord)) scope
   | unnest (stock : builtinName path = some "unnest")
       (safe : args.all (scalar (preceding :: parents) false 256) = true)
       (calls : TableCallsValid .basicV37 [] (overlay (preceding :: parents)) [.call path args] inputs [])
       (shape : functionTableScope .basicV37 (plainFunctionTable alias names lateral ord) inputs = .ok scope) :
-      Source prior parents preceding (some (.rangeFunction (.call path args) alias names lateral ord)) scope
-  | join (left : Source prior parents preceding (some l) a)
+      SourceIn catalog prior parents preceding (some (.rangeFunction (.call path args) alias names lateral ord)) scope
+  | join (left : SourceIn catalog prior parents preceding (some l) a)
       (visible : rightSafe kind preceding a parents = true)
-      (right : Source prior parents (rightScope kind preceding a) (some r) b)
+      (right : SourceIn catalog prior parents (rightScope kind preceding a) (some r) b)
       (names : JoinAliasesDistinct a b)
       (bound : Join prior parents a b kind qual) :
-      Source prior parents preceding (some (.join kind l r qual)) (joinScope kind a b)
+      SourceIn catalog prior parents preceding (some (.join kind l r qual)) (joinScope kind a b)
 
 /-- A closed series target can occur inside a derived table or set
 operand. Untyped string or NULL siblings need pending inputs instead of
@@ -253,17 +257,17 @@ where
       | .set _ _ a b => closedSeries a || closedSeries b
       | _ => false
 
-inductive Step (prior : Judgment) :
+inductive StepIn (catalog : Catalog) (prior : Judgment) :
     Levels → Advanced.Query → List OutputColumn → List PendingColumn → Prop where
   | series (closed : closedSeries q = true)
       (typed : SetReturningContract.Valid .basicV37 [] [] [] q output []) :
-      Step prior parents q output (knownColumns output)
+      StepIn catalog prior parents q output (knownColumns output)
   | listing (typed : ExprListValid [] .empty args types [])
       (collations : ExprCollationListValid .basicV37 [] .empty args types states)
       (resolved : listingColumn path args types alias = some column) :
-      Step prior parents ⟨.select ⟨[.expression (.call path args) alias],none,none,[],none,false,[]⟩,
+      StepIn catalog prior parents ⟨.select ⟨[.expression (.call path args) alias],none,none,[],none,false,[]⟩,
         [],false,[],none,none,[],false⟩ [column] (knownColumns [column])
-  | select (source : Source prior parents .empty src scope)
+  | select (source : SourceIn catalog prior parents .empty src scope)
       (targets : Targets prior scope parents items groups output pending)
       (safe : predicate.all (scalar (scope :: parents) true 256) = true)
       (condition : PredicateValidCore (children prior (scope :: parents)) .basicV37 [] []
@@ -274,21 +278,38 @@ inductive Step (prior : Judgment) :
       (orderCollations : OrdersCollationValidCore (children prior (scope :: parents)) .basicV37 [] []
         (overlay (scope :: parents)) pending orders)
       (count : Count scope parents limit) (skip : Count scope parents offset) :
-      Step prior parents ⟨.select ⟨items,src,predicate,groups,none,false,[]⟩,[],false,orders,limit,offset,[],first⟩ output pending
+      StepIn catalog prior parents ⟨.select ⟨items,src,predicate,groups,none,false,[]⟩,[],false,orders,limit,offset,[],first⟩ output pending
   | values (shape : valuesShape rows = true)
       (typed : Rows prior parents rows cells)
       (columns : ValuesColumnsValid 0 (valuesTranspose cells) output) :
-      Step prior parents ⟨.values rows,[],false,[],none,none,[],false⟩ output (knownColumns output)
+      StepIn catalog prior parents ⟨.values rows,[],false,[],none,none,[],false⟩ output (knownColumns output)
   | set (left : prior parents a lhs l) (right : prior parents b rhs r)
       (columns : SetColumnsValid op all l r output) :
-      Step prior parents ⟨.set op all a b,[],false,[],none,none,[],false⟩ output (knownColumns output)
+      StepIn catalog prior parents ⟨.set op all a b,[],false,[],none,none,[],false⟩ output (knownColumns output)
 
-def Derivation : Nat → Judgment
+/-- A visible table must actually bind in the supplied catalog. A preceding
+range or a correlated outer scope cannot turn into a base-table lookup. -/
+theorem namedSource_iff :
+    SourceIn catalog prior parents preceding (some (.table n a names ns)) scope ↔
+    SourceValid .basicV37 catalog [] [] (some (.table n a names ns)) scope [] := by
+  constructor
+  · intro h
+    cases h with | table binding => exact binding
+  · exact .table
+
+def DerivationIn (catalog : Catalog) : Nat → Judgment
   | 0 => fun _ _ _ _ => False
   | depth+1 => fun levels q out pending =>
-    out.length ≤ 1664 ∧ Step (Derivation depth) levels q out pending
+    out.length ≤ 1664 ∧ StepIn catalog (DerivationIn catalog depth) levels q out pending
+
+abbrev Source := SourceIn []
+abbrev Step := StepIn []
+abbrev Derivation := DerivationIn []
+
+def ValidIn (catalog : Catalog) (q : Advanced.Query) (output : List OutputColumn) : Prop :=
+  ∃ depth pending, DerivationIn catalog depth [] q output pending
 
 def Valid (q : Advanced.Query) (output : List OutputColumn) : Prop :=
-  ∃ depth pending, Derivation depth [] q output pending
+  ValidIn [] q output
 
 end SQLean.LateralContract

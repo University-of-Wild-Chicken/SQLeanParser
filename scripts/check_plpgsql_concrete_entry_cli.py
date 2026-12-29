@@ -8,7 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_postgresql_cli import connection, sql_literal
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -41,6 +41,14 @@ PINS = {
 }
 
 
+ANONYMOUS = {
+    PINS["plpgsql", 1545]: dict(stage="function-invocation", scope="all-int4", context="anonymous",
+        selector="greater-than", set=False, reachableOids=[[23, 1700, 25], [23, 23, 23]]),
+    PINS["select_parallel", 353]: dict(stage="function-invocation", scope="all-int4", context="anonymous",
+        selector="first-equal", set=False, reachableOids=[[23]*k for k in (5, 1, 2, 3, 4)]),
+}
+
+
 def programs():
     sources = {}
     for upstream, path, _ in vendored_sources():
@@ -70,6 +78,7 @@ def registry(sql):
 
 
 def verify(path, sql, inputs, state, meta, expected):
+    from check_plpgsql_creation_actions_cli import check_registration
     schema = {"tables": [], **meta}
     if inputs is not None:
         schema["routineInvocationArguments"] = inputs
@@ -78,17 +87,32 @@ def verify(path, sql, inputs, state, meta, expected):
     for level, yes, no in [("contract", "valid", "invalid"), ("checked", "checked", "rejected")]:
         run = invoke(["--assurance", level, *args], stdin=sql)
         doc = json.loads(run.stdout)
-        want = "unsupported" if state == "outside" else no if state else yes
-        assert (run.returncode, doc["status"]) == (EXIT_CODES[want], want), (sql, schema, want, doc)
+        want = "unsupported" if state == "outside" else no if state and state != "anonymous" else yes
+        assert run.returncode == EXIT_CODES[doc["status"]], (sql, doc)
+        if "bodyContext" in doc:
+            from plpgsql_body_context import stock_obligation
+            assert schema == {"tables": []} and stock_obligation(sql, doc, "call")["status"] == want
+        else:
+            assert doc["status"] == want, (sql, schema, want, doc)
         assert doc["stage"] == "plpgsql-body"
         creation = doc.pop("creationAssurance")
-        assert creation["status"] == "unsupported" and creation["stage"] == "plpgsql-creation"
-        if state == "outside":
+        check_registration(EXE, schema, sql, creation)
+        if state == "anonymous":
+            assert doc["recordAlternatives"] == expected and doc["externalConditions"], doc
+            assert "concreteInvocation" not in doc and "staticContract" not in doc
+        elif state == "outside":
             assert "concreteInvocation" not in doc
+            if expected:
+                plan = doc["staticContract"]
+                assert plan["invocation"] == "unresolved" and plan["stage"] == "function-invocation"
+                assert plan["conditions"] and plan["obligations"] and "registration" not in plan
+                assert all(plan[k] == v for k, v in expected.items()), plan
+                if level == "checked":
+                    assert plan == body["staticContract"]
         else:
             if state:
                 assert doc["diagnostic"]["code"] == "postgresql." + state, doc
-            assert doc["externalConditions"]
+            assert doc["externalConditions"] and "staticContract" not in doc
             assert doc["concreteInvocation"] == {"stage": "function-invocation",
                                                  "selfRegistry": "routineRegistry" in meta, **expected}, doc
         if level == "contract":
@@ -303,7 +327,8 @@ def float8(pg, path, sql):
 
 def guards(path, src):
     for sql in src.values():
-        verify(path, sql, None, "outside", {}, None)
+        proof = ANONYMOUS.get(hashlib.sha256(sql.encode()).hexdigest())
+        verify(path, sql, None, "anonymous" if proof else "outside", {}, proof)
     for q, argv, extras in (
         (3708, [2147483648], {}), (3708, ["20200101"], {}), (3708, [1234], {}),
         (3708, [20200101], {"routineInvocationNulls": [True]}),
@@ -318,6 +343,21 @@ def guards(path, src):
         verify(path, src[q], argv, "outside", extras, None)
 
 
+def open_inputs(path, src):
+    threshold = {"kind": "record-return", "selector": "greater-than", "limit": 10,
+                 "then": [23, 23, 23], "fallback": [23, 1700, 25]}
+    plans = {
+        1526: dict(threshold, set=True),
+        1545: ANONYMOUS[PINS["plpgsql", 1545]],
+        353: ANONYMOUS[PINS["select_parallel", 353]],
+        3708: {"kind": "date-input", "compactDigits": [6, 8], "nullResult": None},
+        1657: {"kind": "composite-comparison", "operator": "<"},
+    }
+    for line, plan in plans.items():
+        for text in (src[line], canonical(src[line])):
+            verify(path, text, None, "anonymous" if line in (1545, 353) else "outside", {}, plan)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-bin", required=True)
@@ -326,6 +366,7 @@ def main():
     with connection(args) as pg, TemporaryDirectory() as tmp:
         assert native(pg, "SHOW server_version_num") == "160015"
         path = Path(tmp) / "calls.json"
+        open_inputs(path, sources)
         dates(pg, path, sources[3708])
         records(pg, path, sources)
         recursions(pg, path, sources)

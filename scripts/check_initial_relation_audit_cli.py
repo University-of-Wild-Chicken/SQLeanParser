@@ -120,7 +120,7 @@ def state(observation):
 def earlier_selects(rows):
     """Other previously decided SELECTs outside the December 11 progress replay.
 
-    Reconstruct the old contracts using only the eight audited replacements.
+    Reconstruct the eight audited replacements and one refined diagnostic.
     The digest binds the unchanged answers as well as the previous failures.
     """
     raw = EARLIER.read_bytes()
@@ -141,6 +141,11 @@ def earlier_selects(rows):
             check_decision(contract, native, key)
             require(contract["status"] != "unsupported", ("lost corrected SELECT", key))
         prior = review[key]["prior"] if key in review else contract
+        if row["sql"] == "select length(42);":
+            require(row["canonical"] == 'SELECT "length"(42);' and key not in review and
+                    contract == dict(status="invalid", profile="sqlean-basic-select-v0.37",
+                                     code="postgresql.42883"), ("length diagnostic drift", key))
+            prior = dict(contract, code="function_signature")
         selected[key] = (row, prior)
     pairs = "".join(key + sha(r["canonical"]) for key, (r, _) in selected.items())
     require(len(selected) == 2532 and len(review) == 8 and review.keys() <= selected.keys()

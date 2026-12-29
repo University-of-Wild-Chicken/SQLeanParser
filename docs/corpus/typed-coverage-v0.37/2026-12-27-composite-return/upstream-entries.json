@@ -1,0 +1,678 @@
+[
+  {
+    "canonicalSha256": "ec52909961bf6908b682b04b47fb90283a64db3bbdec1022ef7f7e5be5939e5f",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "tt14t",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "table-scan",
+      "relationRead": "tt14t",
+      "returnsSet": true,
+      "routine": "tt14f",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 576,
+    "source": "src/test/regress/sql/create_view.sql",
+    "sqlSha256": "6c44c45ed1eaadc517f0ca1ee96468ef9a40e9c1fda9ceab916ebc79bf6607c8"
+  },
+  {
+    "canonicalSha256": "2a325d5fc3a79ed40e4534fe7237f9dc950ae6fb1fda2ea01c8cdd3e4ba95ada",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "found_test_tbl",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "table-scan",
+      "relationRead": "found_test_tbl",
+      "returnsSet": true,
+      "routine": "test_table_func_rec",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 1490,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "42c1ca402b0f148d20980787691551c70982d785f3596637f5d676f2a65767d5"
+  },
+  {
+    "canonicalSha256": "c517797a86c755397f3c9a8aa36a05d00e32102cbd4193a1435ae1eea56c8d8d",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "found_test_tbl",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "table-scan",
+      "relationRead": "found_test_tbl",
+      "returnsSet": true,
+      "routine": "test_table_func_row",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 1502,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "1a618d15cd5dd4c2ebd2c496bce49dae67b5cda480751bb6b368ed8011964937"
+  },
+  {
+    "canonicalSha256": "2783174102ecb68354f569eba5c4bd5b891f4727540d1a7a6302f5671869591c",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "t",
+                "type": "text"
+              },
+              {
+                "name": "i",
+                "type": "integer"
+              },
+              {
+                "name": "b",
+                "type": "boolean"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "record_type",
+            "schema": "public"
+          }
+        ],
+        "plpgsqlRowSource": {
+          "calls": [],
+          "candidates": [],
+          "function": "fipshash"
+        },
+        "routineInvocationArguments": [
+          0
+        ],
+        "tables": []
+      },
+      "operation": "series-map",
+      "relationRead": null,
+      "returnsSet": true,
+      "routine": "ret_query2",
+      "sqlstate": "42883"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 2876,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "48062a3f8372e1d4045fb11f2b11ef3c8f95ad03f7b96b426308ca814c6ad393"
+  },
+  {
+    "canonicalSha256": "aacd4348e298914b9202718b848fbd271c87f8bf3dc464f39abb6dbdcb9c6888",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "tabwithcols",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "table-scan",
+      "relationRead": "tabwithcols",
+      "returnsSet": true,
+      "routine": "returnqueryf",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3054,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "dcbd742b897fb404cd2e3f191874f599a2e101c8667781898894342367fb11d1"
+  },
+  {
+    "canonicalSha256": "bf1012d920e9133f9a34e297f5522f16b7d0ff51c68c83fdb0e079458dac6430",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "row-construction",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "rows": [
+        [
+          1,
+          "hello"
+        ]
+      ],
+      "sqlstate": "00000"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3086,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "c23cfbfae9dee3996b1a962e3c69cd51c1f22f59949ea2765e806c43fddb9898"
+  },
+  {
+    "canonicalSha256": "caff34208584633088c40a225058f72d4faac21abf5aef813040b362f019671e",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "row-construction",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "rows": [
+        [
+          1,
+          "hello"
+        ]
+      ],
+      "sqlstate": "00000"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3098,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "9ed365fad06cc6520b281b998035dd96f18995ee48b6d3a14af50710508df406"
+  },
+  {
+    "canonicalSha256": "001062da0c8550bb4a99ede786df4f26d1d7fd214be4f572b819f6941199de6c",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "row-construction",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "rows": [
+        [
+          1,
+          "hello"
+        ]
+      ],
+      "sqlstate": "00000"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3110,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "2f47a12b37b951e150a1e238f4d539772c76520269eea4402d068a2d2c006912"
+  },
+  {
+    "canonicalSha256": "8620aeb175bad2f422d8db52743f6a7e0cf7d221dac1676d3aa04f929920f3e4",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "row-construction",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "sqlstate": "42804"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3119,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "f84058cceb79c5e2eddeb055c1282ce6bb4602e6bf10d1a90bd5b068dd8bc916"
+  },
+  {
+    "canonicalSha256": "7aea13ef65bdb56a438a391ca22c68511a7580f96e67db361ba5c0cb6c9534f7",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "row-construction",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "rows": [
+        [
+          1,
+          "hello"
+        ]
+      ],
+      "sqlstate": "00000"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3128,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "bd6a776eef19fd93b4f8ff2f5413634729c76b00467adf2bda88c2dd5e18e44c"
+  },
+  {
+    "canonicalSha256": "c0f0e3b2065f6fc21afcf19e970a9e0dc784757674ab64e8aabc177dc2865234",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "row-construction",
+      "relationRead": null,
+      "returnsSet": true,
+      "routine": "compos",
+      "rows": [
+        [
+          1,
+          "hello"
+        ],
+        [
+          1,
+          "hello"
+        ],
+        [
+          1,
+          "hello"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          2,
+          "goodbye"
+        ]
+      ],
+      "sqlstate": "00000"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3162,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "7495c4f04f70eb57f8debba5af1ef6bab53b0152d751b325861dda15ceb1a9a3"
+  },
+  {
+    "canonicalSha256": "5e61444272531c670bf164cd47066625c578827c75d153d913dc69176e6ae1bd",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "scalar-mismatch",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "sqlstate": "42804"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3178,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "cd2a89546c795c1e7112f1403e86f4158ac2bd6686b1d759fa8a5e2ad5d59f79"
+  },
+  {
+    "canonicalSha256": "722efc80581ba56bae5e016412a6459960d6e8deda960f85c3641ab2d5d474c4",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "compostype",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "scalar-mismatch",
+      "relationRead": null,
+      "returnsSet": false,
+      "routine": "compos",
+      "sqlstate": "42804"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3187,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "96a35ddb092521d8350af8e577e31646a833a93b9a8ac95611e9b12dd9cc7c4c"
+  },
+  {
+    "canonicalSha256": "8dd67655c9225c498c4d98f52c58460699b4f5a2639efd3cf66a9268b403a452",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "q1",
+                "type": "bigint"
+              },
+              {
+                "name": "q2",
+                "type": "bigint"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "int8_tbl",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "variable-conflict",
+      "relationRead": "int8_tbl",
+      "returnsSet": true,
+      "routine": "conflict_test",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3881,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "e04eb957dffa8dc2280accd8016209d91389d0534217a33831397d8d0de14b56"
+  },
+  {
+    "canonicalSha256": "6ca5c717c9a0b3a33d07ee6e7687d068408d207b5c8a057004a0c0d2e25b9a90",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "q1",
+                "type": "bigint"
+              },
+              {
+                "name": "q2",
+                "type": "bigint"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "int8_tbl",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "variable-conflict",
+      "relationRead": "int8_tbl",
+      "returnsSet": true,
+      "routine": "conflict_test",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3893,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "5607b1a048370030e2941ce11c71e741f44dbc9abccffb65024249c8dd586784"
+  },
+  {
+    "canonicalSha256": "b9330a1dafa6813bb981b8c2e9a0262383cbd280f156fb439bd9c1b0c683a203",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "q1",
+                "type": "bigint"
+              },
+              {
+                "name": "q2",
+                "type": "bigint"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "int8_tbl",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "operation": "variable-conflict",
+      "relationRead": "int8_tbl",
+      "returnsSet": true,
+      "routine": "conflict_test",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 3906,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "3567086df28a8416bf52407f9d4942580bf9b12be8b0dbb17cad91bdd6b3d8c9"
+  },
+  {
+    "canonicalSha256": "b3346cb2f2eccc9d3f5e56991fcf33714a02f64f8f5f81ea0b0159bdc8ee05b9",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "rngfuncid",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "rngfunc",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [
+          0
+        ],
+        "tables": []
+      },
+      "operation": "select-into",
+      "relationRead": "rngfunc",
+      "returnsSet": false,
+      "routine": "getrngfunc9",
+      "sqlstate": "42809"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 185,
+    "source": "src/test/regress/sql/rangefuncs.sql",
+    "sqlSha256": "d324a1c7c874390bd552529cd588693b120702a4a8611795730b47b4191057fb"
+  },
+  {
+    "canonicalSha256": "133c4b7681b6e84fe24411daa18d2892842fea2f2e3bcf3b76fc9122ad6d4b80",
+    "compositeReturn": {
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "bigint"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "rngfunc_rescan_t",
+            "schema": "public"
+          }
+        ],
+        "plpgsqlRowSource": {
+          "lookup": "absent",
+          "sequence": "rngfunc_rescan_seq2"
+        },
+        "routineInvocationArguments": [
+          1,
+          1
+        ],
+        "tables": []
+      },
+      "operation": "sequence",
+      "relationRead": null,
+      "returnsSet": true,
+      "routine": "rngfunc_mat",
+      "sqlstate": "42P01"
+    },
+    "initialCreationSqlstate": "42704",
+    "line": 237,
+    "source": "src/test/regress/sql/rangefuncs.sql",
+    "sqlSha256": "12436001378b047e6f83b7990a6ed79d03baa82181ddc0bd83797bac227a192a"
+  }
+]

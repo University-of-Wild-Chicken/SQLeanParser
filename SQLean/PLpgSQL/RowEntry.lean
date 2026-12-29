@@ -216,6 +216,20 @@ private def use? (r : Routine) : Option (Use r) := do
     return .mismatch block body p
   | _ => none
 
+/-- Body evaluation under a supplied descriptor is independent of whether
+this declaration can be registered in the fresh database. -/
+structure Plan (r : Routine) where
+  header : Header r
+  use : Use r
+
+def plan? (r : Routine) : Option (Plan r) := do
+  let h ← match shape : r.result with
+    | .scalar ⟨.named none name,[]⟩ => header? r name false shape
+    | .setOf ⟨.named none name,[]⟩ => header? r name true shape
+    | _ => none
+  let usage ← use? r
+  return ⟨h,usage⟩
+
 abbrev Refusal (source : String) (r : Routine) := InitialCatalog.SignatureObligation.Rejected source r
 
 structure Certificate (source : String) (r : Routine) where
@@ -231,11 +245,7 @@ structure Certificate (source : String) (r : Routine) where
 
 def certify? (source : String) (r : Routine) : Option (Certificate source r) := do
   let refusal ← InitialCatalog.SignatureObligation.refusal? source r
-  let h ← match shape : r.result with
-    | .scalar ⟨.named none name,[]⟩ => header? r name false shape
-    | .setOf ⟨.named none name,[]⟩ => header? r name true shape
-    | _ => none
-  let usage ← use? r
+  let ⟨h,usage⟩ ← plan? r
   match known : r.arguments.all (fun a => a.mode == .input &&
       (LanguageRoutineContract.typeOid refusal.initial a.type).isOk),
       missing : LanguageRoutineContract.typeOid refusal.initial ⟨.named none h.target,[]⟩,
@@ -289,9 +299,7 @@ private def details {r} (use : Use r) : String × List (String × Json) :=
   | .stream _ => ("stream",[])
   | .mismatch .. => ("scalar-mismatch",[])
 
-def report? (source : String) (stmt : Advanced.Statement) : Option Json := do
-  let .routine r := stmt | none
-  let cert ← certify? source r
+def Certificate.report? {source : String} {r : Routine} (cert : Certificate source r) : Option Json := do
   let (rule,fields) := details cert.use
   if let .pair .. := cert.use then
     for d in layouts do
@@ -315,5 +323,9 @@ def report? (source : String) (stmt : Advanced.Statement) : Option Json := do
     ("obligations",toJson ["registered-declaration","unique-visible-row-descriptor",
       "concrete-field-types","body-and-call-bindings"])]
   return Json.mkObj (common ++ fields)
+
+def report? (source : String) (stmt : Advanced.Statement) : Option Json := do
+  let .routine r := stmt | none
+  (← certify? source r).report?
 
 end SQLean.PLpgSQL.RowEntry

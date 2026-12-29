@@ -86,8 +86,12 @@ def check(binary, path, text, prefix, rows):
     outer, _ = typed(binary, text)
     body = outer["bodyAssurance"]
     contract = body["staticContract"]
-    require(outer["status"] == "valid" and body["status"] == "unsupported"
-            and body["diagnostic"]["code"] == "function_signature" and contract["kind"] == "dynamic"
+    invocation = body["invocationAssurance"]
+    require(outer["status"] == body["status"] == "valid"
+            and body["routineEntry"]["rule"] == "dynamic-view-inspection"
+            and body["priorDiagnostic"]["code"] == "function_signature"
+            and invocation["status"] == "unsupported" and invocation["staticContract"] == contract
+            and invocation["diagnostic"]["code"] == "plpgsql_dynamic_sql" and contract["kind"] == "dynamic"
             and contract["stage"] == "temporary-view-description" and contract["conditions"]
             and contract["obligations"] and contract["preparedName"] == prefix, body)
     for (sql, search), expected in zip(INPUTS, rows, strict=True):

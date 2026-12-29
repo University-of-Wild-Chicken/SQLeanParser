@@ -1,0 +1,87 @@
+{
+  "assuranceChecks": 32,
+  "binarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "castEdges": 43,
+  "castsSha256": "0cc6baa27f065173a83eb1e36980cab62181b5696adbf01c8d8a375dec7fe438",
+  "contexts": 3800,
+  "distinctSql": 1889,
+  "driverSha256": "e6b36aa87bfa6a844a9517043b8ba1184f6dd1a4ab4df6661f037c36fa2d92b4",
+  "eligibleArities": 721,
+  "eligibleNames": 665,
+  "groups": {
+    "distinct": 32,
+    "known": 1232,
+    "literal": 4,
+    "missing": 18,
+    "mixed": 614
+  },
+  "inventorySha256": "77a8229701eba2f0da167d156129a1a63728b26fe817cc1a65aceb609f4ae6c0",
+  "marked": 70,
+  "names": 666,
+  "nativeChecks": 7600,
+  "nativeSha256": "38638d646249fe33a729c91dfb05ce64e2de89b173316a37a5bde60262dffa4c",
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "population": 31928,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "priorReportsSha256": "09b86002f8f957ed1035bd2df94408c217740e1efac04b61c724baad9a3299e7",
+  "profiles": {
+    "implicit": {
+      "assuranceChecks": 16,
+      "nativeStates": {
+        "00000": 1856,
+        "42725": 22,
+        "42883": 22
+      },
+      "nativeWinners": {
+        "pg_catalog": 1844,
+        "public": 12
+      },
+      "priorReportsSha256": "3f31fd65e769ff87ec70521d11db2bd99712fb13910d414c1bc9365ed4f7a380",
+      "reportsSha256": "ce4c591c590f1010bd2639288953c65722ff95e08bfa7f86267795a2e777feed",
+      "transitions": {
+        "resolved/00000": 1854,
+        "resolved/42725": 20,
+        "resolved/42883": 22,
+        "retained/00000": 2,
+        "retained/42725": 2
+      }
+    },
+    "publicFirst": {
+      "assuranceChecks": 16,
+      "nativeStates": {
+        "00000": 1856,
+        "42725": 22,
+        "42883": 22
+      },
+      "nativeWinners": {
+        "pg_catalog": 6,
+        "public": 1850
+      },
+      "priorReportsSha256": "819de1683307887b7e9faa4cccfae6aaadabf4556efb10659ceb76b92cf95490",
+      "reportsSha256": "67da55d988d114311939ca91dde88787ec098911b9578410726b3612718f51c8",
+      "transitions": {
+        "resolved/00000": 1854,
+        "resolved/42725": 20,
+        "resolved/42883": 22,
+        "retained/00000": 2,
+        "retained/42725": 2
+      }
+    }
+  },
+  "programs": 1900,
+  "serverVersion": 160015,
+  "sourcesSha256": "e9c77a1e236f58eb90f06f0a3a88c58e32de1c8d63d001cf488718c1ab39e64d",
+  "syntaxSha256": "b7646dae6a83a83041102aaf5ccb8e5cf36ac3e4276a895a0e9494b08b82a088",
+  "typedChecks": 7600,
+  "typesSha256": "aba147df24ab7ace566267b48121cb5c826e21a9b5498064e2d4159e1fb61f03",
+  "vectorsSha256": "67756ff68da4e43f7c97b17b558b6d32ac62824dbfa1cda06a8afc4dfb1e2b8a"
+}

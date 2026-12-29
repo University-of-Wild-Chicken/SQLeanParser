@@ -1,0 +1,2178 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "current": {
+    "decisionsInOneOrMore": {
+      "invalid": 4209,
+      "valid": 432
+    },
+    "deferredInAll": 4493,
+    "deferredInAllByNodeAndOriginalDiagnostic": {
+      "AlterCollationStmt": {
+        "collation_version.state": 2
+      },
+      "AlterDatabaseSetStmt": {
+        "database.inventory": 2
+      },
+      "AlterDatabaseStmt": {
+        "database.inventory": 3
+      },
+      "AlterDefaultPrivilegesStmt": {
+        "default_privileges.catalog": 26
+      },
+      "AlterDomainStmt": {
+        "domain.catalog": 7,
+        "type_definition.catalog": 26
+      },
+      "AlterEnumStmt": {
+        "type_catalog_missing": 48
+      },
+      "AlterEventTrigStmt": {
+        "event_trigger.catalog": 4
+      },
+      "AlterExtensionContentsStmt": {
+        "extension.catalog": 10,
+        "object_address.catalog": 37
+      },
+      "AlterExtensionStmt": {
+        "extension.catalog": 11
+      },
+      "AlterFdwStmt": {
+        "foreign.catalog": 21
+      },
+      "AlterForeignServerStmt": {
+        "foreign.catalog": 61
+      },
+      "AlterFunctionStmt": {
+        "routine_property.state": 22
+      },
+      "AlterObjectDependsStmt": {
+        "alter_object.state": 2
+      },
+      "AlterObjectSchemaStmt": {
+        "alter_object.state": 10,
+        "schema_move.catalog": 34
+      },
+      "AlterOpFamilyStmt": {
+        "opfamily.catalog": 40
+      },
+      "AlterOperatorStmt": {
+        "operator_object.catalog": 13
+      },
+      "AlterOwnerStmt": {
+        "database.inventory": 2,
+        "object_owner.catalog": 82,
+        "tablespace.catalog": 1
+      },
+      "AlterPublicationStmt": {
+        "replication.catalog": 27
+      },
+      "AlterRoleSetStmt": {
+        "role.catalog": 30
+      },
+      "AlterRoleStmt": {
+        "role.catalog": 73
+      },
+      "AlterStatsStmt": {
+        "statistics.catalog": 3
+      },
+      "AlterSubscriptionStmt": {
+        "replication.catalog": 29
+      },
+      "AlterSystemStmt": {
+        "alter_system.catalog": 33
+      },
+      "AlterTSConfigurationStmt": {
+        "textsearch.catalog": 17
+      },
+      "AlterTSDictionaryStmt": {
+        "textsearch.catalog": 14
+      },
+      "AlterTableMoveAllStmt": {
+        "relation_alter.catalog": 3
+      },
+      "AlterTableSpaceOptionsStmt": {
+        "tablespace.catalog": 2
+      },
+      "AlterTableStmt": {
+        "ddl_shape": 3,
+        "relation_alter.catalog": 1,
+        "relation_settings.catalog": 1,
+        "structured_type.coverage": 2,
+        "type_definition.catalog": 31
+      },
+      "AlterTypeStmt": {
+        "base_type.coverage": 3,
+        "type_definition.catalog": 2
+      },
+      "AlterUserMappingStmt": {
+        "foreign.catalog": 32
+      },
+      "CallStmt": {
+        "call_environment": 3
+      },
+      "ClusterStmt": {
+        "index_maintenance.state": 3
+      },
+      "CommentStmt": {
+        "comment.catalog": 6,
+        "object_address.catalog": 44
+      },
+      "CompositeTypeStmt": {
+        "structured_type.coverage": 1,
+        "type_definition.catalog": 76
+      },
+      "ConstraintsSetStmt": {
+        "transaction_control_environment": 6
+      },
+      "CreateAmStmt": {
+        "handler.catalog": 7
+      },
+      "CreateCastStmt": {
+        "conversion.catalog": 23
+      },
+      "CreateConversionStmt": {
+        "handler.catalog": 7
+      },
+      "CreateDomainStmt": {
+        "domain.catalog": 48,
+        "type_definition.catalog": 61
+      },
+      "CreateEnumStmt": {
+        "type_catalog_missing": 24
+      },
+      "CreateEventTrigStmt": {
+        "event_trigger.catalog": 19
+      },
+      "CreateExtensionStmt": {
+        "extension.catalog": 80
+      },
+      "CreateFdwStmt": {
+        "foreign.catalog": 21
+      },
+      "CreateForeignServerStmt": {
+        "foreign.catalog": 44
+      },
+      "CreateForeignTableStmt": {
+        "foreign_table.catalog": 86
+      },
+      "CreateFunctionStmt": {
+        "function_signature": 2,
+        "language_routine.catalog": 86,
+        "maintenance.catalog": 1,
+        "routine.default_operand": 2,
+        "routine_property": 4,
+        "routine_signature": 3,
+        "routine_utility_execution": 4
+      },
+      "CreateOpClassStmt": {
+        "opfamily.catalog": 17
+      },
+      "CreateOpFamilyStmt": {
+        "opfamily.catalog": 19
+      },
+      "CreatePLangStmt": {
+        "handler.catalog": 2
+      },
+      "CreatePublicationStmt": {
+        "replication.catalog": 37
+      },
+      "CreateRangeStmt": {
+        "structured_type.coverage": 21
+      },
+      "CreateRoleStmt": {
+        "role.catalog": 36
+      },
+      "CreateSchemaStmt": {
+        "schema.environment": 28
+      },
+      "CreateSeqStmt": {
+        "sequence.catalog": 59
+      },
+      "CreateStmt": {
+        "ddl_shape": 281,
+        "environment_type": 61
+      },
+      "CreateSubscriptionStmt": {
+        "replication.catalog": 15
+      },
+      "CreateTableAsStmt": {
+        "execute_into.coverage": 8,
+        "materialization.catalog": 79,
+        "query_materialization.coverage": 24
+      },
+      "CreateTableSpaceStmt": {
+        "tablespace.catalog": 6
+      },
+      "CreateTransformStmt": {
+        "conversion.catalog": 9
+      },
+      "CreateUserMappingStmt": {
+        "foreign.catalog": 49
+      },
+      "CreatedbStmt": {
+        "database.inventory": 4
+      },
+      "DeclareCursorStmt": {
+        "cursor_environment": 13
+      },
+      "DefineStmt": {
+        "base_type.coverage": 29,
+        "callable_definition.coverage": 188,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42
+      },
+      "DeleteStmt": {
+        "with_recursive_dependency": 1
+      },
+      "DoStmt": {
+        "cast_type": 2,
+        "function_signature": 1,
+        "named_function_signature": 1,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8
+      },
+      "DropOwnedStmt": {
+        "ownership.state": 26
+      },
+      "DropRoleStmt": {
+        "role.catalog": 12
+      },
+      "DropStmt": {
+        "call_environment": 44,
+        "conversion.catalog": 16,
+        "object_drop.catalog": 265,
+        "operator_object.catalog": 42,
+        "opfamily.catalog": 31,
+        "routine_drop.catalog": 32
+      },
+      "DropSubscriptionStmt": {
+        "replication.catalog": 6
+      },
+      "DropTableSpaceStmt": {
+        "tablespace.catalog": 5
+      },
+      "DropUserMappingStmt": {
+        "foreign.catalog": 37
+      },
+      "DropdbStmt": {
+        "database.inventory": 8
+      },
+      "ExplainStmt": {
+        "aggregate": 1,
+        "aggregate_query": 4,
+        "aggregate_representation": 3,
+        "cast_type": 2,
+        "execute_into.coverage": 5,
+        "function_signature": 12,
+        "lateral_source": 9,
+        "materialization.catalog": 12,
+        "relation_source": 1,
+        "set_returning_select": 6,
+        "table_function_descriptor": 11,
+        "window_query": 40
+      },
+      "GrantRoleStmt": {
+        "role.catalog": 86
+      },
+      "GrantStmt": {
+        "acl.state": 95,
+        "extended_privilege.catalog": 125
+      },
+      "ImportForeignSchemaStmt": {
+        "foreign_table.catalog": 14
+      },
+      "IndexStmt": {
+        "index_environment": 1
+      },
+      "InsertStmt": {
+        "function_signature": 2
+      },
+      "LoadStmt": {
+        "load.session": 6
+      },
+      "LockStmt": {
+        "transaction_control_environment": 40
+      },
+      "PrepareStmt": {
+        "cast_type": 1,
+        "function_signature": 2,
+        "group_by": 1,
+        "prepare_type": 4,
+        "table_function_descriptor": 6
+      },
+      "ReassignOwnedStmt": {
+        "ownership.state": 8
+      },
+      "ReindexStmt": {
+        "index_maintenance.state": 32
+      },
+      "RenameStmt": {
+        "database.inventory": 2,
+        "rename.catalog": 83,
+        "role.catalog": 5,
+        "tablespace.catalog": 1
+      },
+      "RuleStmt": {
+        "rule.catalog": 2
+      },
+      "SecLabelStmt": {
+        "security_label.catalog": 23
+      },
+      "SelectStmt": {
+        "aggregate": 3,
+        "aggregate_query": 2,
+        "cast_type": 26,
+        "collation_environment": 40,
+        "composite_field": 1,
+        "function_signature": 28,
+        "geometric_input": 3,
+        "lateral_source": 2,
+        "literal_input": 152,
+        "pg_scalar_operands": 42,
+        "recursive_body_with": 1,
+        "set_returning_select": 1,
+        "subquery": 1,
+        "system_catalog_snapshot": 123,
+        "system_view_snapshot": 13,
+        "table_function_call": 2,
+        "table_function_descriptor": 8,
+        "type_catalog_missing": 10,
+        "unknown_string_context": 2,
+        "xmltable_input": 4
+      },
+      "TransactionStmt": {
+        "two_phase.inventory": 17
+      },
+      "VacuumStmt": {
+        "maintenance.catalog": 16
+      },
+      "VariableSetStmt": {
+        "guc_catalog": 243,
+        "guc_name": 9
+      },
+      "VariableShowStmt": {
+        "guc_catalog": 5
+      },
+      "ViewStmt": {
+        "aggregate": 3,
+        "cast_type": 2,
+        "collation_environment": 1,
+        "composite_field": 3,
+        "function_signature": 3,
+        "pg_scalar_operands": 9,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 2,
+        "table_function_descriptor": 24
+      }
+    },
+    "deferredInAllSha256": "f911ff3790c6911ca5aca992461e92cec96d96261e8f55eb4c1f3e857fd8412f",
+    "differentDecisions": [],
+    "inputs": 9134,
+    "inputsSha256": "fe49b526b50e877ec4c079abae9964b8f582256a9e4b6c05b69650833c5acef6",
+    "patternOrder": [
+      "routines",
+      "types",
+      "both",
+      "namespacesAndRoutines"
+    ],
+    "patterns": {
+      "invalid invalid invalid unsupported": 159,
+      "invalid unsupported invalid invalid": 43,
+      "invalid unsupported invalid unsupported": 2394,
+      "invalid unsupported unsupported unsupported": 59,
+      "unsupported invalid invalid unsupported": 1360,
+      "unsupported invalid unsupported invalid": 38,
+      "unsupported invalid unsupported unsupported": 64,
+      "unsupported unsupported invalid unsupported": 59,
+      "unsupported unsupported unsupported invalid": 33,
+      "unsupported unsupported unsupported unsupported": 4493,
+      "unsupported unsupported unsupported valid": 426,
+      "unsupported valid valid unsupported": 2,
+      "valid unsupported unsupported unsupported": 3,
+      "valid unsupported valid valid": 1
+    }
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "previous": {
+    "decisionsInOneOrMore": {
+      "invalid": 4084,
+      "valid": 430
+    },
+    "deferredInAll": 4620,
+    "deferredInAllByNodeAndOriginalDiagnostic": {
+      "AlterCollationStmt": {
+        "collation_version.state": 2
+      },
+      "AlterDatabaseSetStmt": {
+        "database.inventory": 2
+      },
+      "AlterDatabaseStmt": {
+        "database.inventory": 3
+      },
+      "AlterDefaultPrivilegesStmt": {
+        "default_privileges.catalog": 26
+      },
+      "AlterDomainStmt": {
+        "domain.catalog": 7,
+        "type_definition.catalog": 26
+      },
+      "AlterEnumStmt": {
+        "type_catalog_missing": 48
+      },
+      "AlterEventTrigStmt": {
+        "event_trigger.catalog": 4
+      },
+      "AlterExtensionContentsStmt": {
+        "extension.catalog": 10,
+        "object_address.catalog": 37
+      },
+      "AlterExtensionStmt": {
+        "extension.catalog": 11
+      },
+      "AlterFdwStmt": {
+        "foreign.catalog": 21
+      },
+      "AlterForeignServerStmt": {
+        "foreign.catalog": 61
+      },
+      "AlterFunctionStmt": {
+        "routine_property.state": 22
+      },
+      "AlterObjectDependsStmt": {
+        "alter_object.state": 2
+      },
+      "AlterObjectSchemaStmt": {
+        "alter_object.state": 10,
+        "schema_move.catalog": 34
+      },
+      "AlterOpFamilyStmt": {
+        "opfamily.catalog": 40
+      },
+      "AlterOperatorStmt": {
+        "operator_object.catalog": 13
+      },
+      "AlterOwnerStmt": {
+        "database.inventory": 2,
+        "object_owner.catalog": 82,
+        "tablespace.catalog": 1
+      },
+      "AlterPublicationStmt": {
+        "replication.catalog": 27
+      },
+      "AlterRoleSetStmt": {
+        "role.catalog": 30
+      },
+      "AlterRoleStmt": {
+        "role.catalog": 73
+      },
+      "AlterStatsStmt": {
+        "statistics.catalog": 3
+      },
+      "AlterSubscriptionStmt": {
+        "replication.catalog": 29
+      },
+      "AlterSystemStmt": {
+        "alter_system.catalog": 33
+      },
+      "AlterTSConfigurationStmt": {
+        "textsearch.catalog": 17
+      },
+      "AlterTSDictionaryStmt": {
+        "textsearch.catalog": 14
+      },
+      "AlterTableMoveAllStmt": {
+        "relation_alter.catalog": 3
+      },
+      "AlterTableSpaceOptionsStmt": {
+        "tablespace.catalog": 2
+      },
+      "AlterTableStmt": {
+        "ddl_shape": 3,
+        "relation_alter.catalog": 1,
+        "relation_settings.catalog": 1,
+        "structured_type.coverage": 2,
+        "type_definition.catalog": 31
+      },
+      "AlterTypeStmt": {
+        "base_type.coverage": 3,
+        "type_definition.catalog": 2
+      },
+      "AlterUserMappingStmt": {
+        "foreign.catalog": 32
+      },
+      "CallStmt": {
+        "call_environment": 3
+      },
+      "ClusterStmt": {
+        "index_maintenance.state": 3
+      },
+      "CommentStmt": {
+        "comment.catalog": 6,
+        "object_address.catalog": 44
+      },
+      "CompositeTypeStmt": {
+        "structured_type.coverage": 1,
+        "type_definition.catalog": 76
+      },
+      "ConstraintsSetStmt": {
+        "transaction_control_environment": 6
+      },
+      "CreateAmStmt": {
+        "handler.catalog": 7
+      },
+      "CreateCastStmt": {
+        "conversion.catalog": 23
+      },
+      "CreateConversionStmt": {
+        "handler.catalog": 7
+      },
+      "CreateDomainStmt": {
+        "domain.catalog": 48,
+        "type_definition.catalog": 61
+      },
+      "CreateEnumStmt": {
+        "type_catalog_missing": 24
+      },
+      "CreateEventTrigStmt": {
+        "event_trigger.catalog": 19
+      },
+      "CreateExtensionStmt": {
+        "extension.catalog": 80
+      },
+      "CreateFdwStmt": {
+        "foreign.catalog": 21
+      },
+      "CreateForeignServerStmt": {
+        "foreign.catalog": 44
+      },
+      "CreateForeignTableStmt": {
+        "foreign_table.catalog": 86
+      },
+      "CreateFunctionStmt": {
+        "function_signature": 2,
+        "language_routine.catalog": 86,
+        "maintenance.catalog": 1,
+        "routine.default_operand": 2,
+        "routine_property": 4,
+        "routine_signature": 3,
+        "routine_utility_execution": 4
+      },
+      "CreateOpClassStmt": {
+        "opfamily.catalog": 17
+      },
+      "CreateOpFamilyStmt": {
+        "opfamily.catalog": 19
+      },
+      "CreatePLangStmt": {
+        "handler.catalog": 2
+      },
+      "CreatePublicationStmt": {
+        "replication.catalog": 37
+      },
+      "CreateRangeStmt": {
+        "structured_type.coverage": 21
+      },
+      "CreateRoleStmt": {
+        "role.catalog": 36
+      },
+      "CreateSchemaStmt": {
+        "schema.environment": 28
+      },
+      "CreateSeqStmt": {
+        "sequence.catalog": 59
+      },
+      "CreateStmt": {
+        "ddl_shape": 281,
+        "environment_type": 61
+      },
+      "CreateSubscriptionStmt": {
+        "replication.catalog": 15
+      },
+      "CreateTableAsStmt": {
+        "execute_into.coverage": 8,
+        "materialization.catalog": 79,
+        "query_materialization.coverage": 24
+      },
+      "CreateTableSpaceStmt": {
+        "tablespace.catalog": 6
+      },
+      "CreateTransformStmt": {
+        "conversion.catalog": 9
+      },
+      "CreateUserMappingStmt": {
+        "foreign.catalog": 49
+      },
+      "CreatedbStmt": {
+        "database.inventory": 4
+      },
+      "DeclareCursorStmt": {
+        "cursor_environment": 13
+      },
+      "DefineStmt": {
+        "base_type.coverage": 29,
+        "callable_definition.coverage": 188,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42
+      },
+      "DeleteStmt": {
+        "with_recursive_dependency": 1
+      },
+      "DoStmt": {
+        "cast_type": 2,
+        "function_signature": 1,
+        "named_function_signature": 1,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8
+      },
+      "DropOwnedStmt": {
+        "ownership.state": 26
+      },
+      "DropRoleStmt": {
+        "role.catalog": 12
+      },
+      "DropStmt": {
+        "call_environment": 44,
+        "conversion.catalog": 16,
+        "object_drop.catalog": 392,
+        "operator_object.catalog": 42,
+        "opfamily.catalog": 31,
+        "routine_drop.catalog": 32
+      },
+      "DropSubscriptionStmt": {
+        "replication.catalog": 6
+      },
+      "DropTableSpaceStmt": {
+        "tablespace.catalog": 5
+      },
+      "DropUserMappingStmt": {
+        "foreign.catalog": 37
+      },
+      "DropdbStmt": {
+        "database.inventory": 8
+      },
+      "ExplainStmt": {
+        "aggregate": 1,
+        "aggregate_query": 4,
+        "aggregate_representation": 3,
+        "cast_type": 2,
+        "execute_into.coverage": 5,
+        "function_signature": 12,
+        "lateral_source": 9,
+        "materialization.catalog": 12,
+        "relation_source": 1,
+        "set_returning_select": 6,
+        "table_function_descriptor": 11,
+        "window_query": 40
+      },
+      "GrantRoleStmt": {
+        "role.catalog": 86
+      },
+      "GrantStmt": {
+        "acl.state": 95,
+        "extended_privilege.catalog": 125
+      },
+      "ImportForeignSchemaStmt": {
+        "foreign_table.catalog": 14
+      },
+      "IndexStmt": {
+        "index_environment": 1
+      },
+      "InsertStmt": {
+        "function_signature": 2
+      },
+      "LoadStmt": {
+        "load.session": 6
+      },
+      "LockStmt": {
+        "transaction_control_environment": 40
+      },
+      "PrepareStmt": {
+        "cast_type": 1,
+        "function_signature": 2,
+        "group_by": 1,
+        "prepare_type": 4,
+        "table_function_descriptor": 6
+      },
+      "ReassignOwnedStmt": {
+        "ownership.state": 8
+      },
+      "ReindexStmt": {
+        "index_maintenance.state": 32
+      },
+      "RenameStmt": {
+        "database.inventory": 2,
+        "rename.catalog": 83,
+        "role.catalog": 5,
+        "tablespace.catalog": 1
+      },
+      "RuleStmt": {
+        "rule.catalog": 2
+      },
+      "SecLabelStmt": {
+        "security_label.catalog": 23
+      },
+      "SelectStmt": {
+        "aggregate": 3,
+        "aggregate_query": 2,
+        "cast_type": 26,
+        "collation_environment": 40,
+        "composite_field": 1,
+        "function_signature": 28,
+        "geometric_input": 3,
+        "lateral_source": 2,
+        "literal_input": 152,
+        "pg_scalar_operands": 42,
+        "recursive_body_with": 1,
+        "set_returning_select": 1,
+        "subquery": 1,
+        "system_catalog_snapshot": 123,
+        "system_view_snapshot": 13,
+        "table_function_call": 2,
+        "table_function_descriptor": 8,
+        "type_catalog_missing": 10,
+        "unknown_string_context": 2,
+        "xmltable_input": 4
+      },
+      "TransactionStmt": {
+        "two_phase.inventory": 17
+      },
+      "VacuumStmt": {
+        "maintenance.catalog": 16
+      },
+      "VariableSetStmt": {
+        "guc_catalog": 243,
+        "guc_name": 9
+      },
+      "VariableShowStmt": {
+        "guc_catalog": 5
+      },
+      "ViewStmt": {
+        "aggregate": 3,
+        "cast_type": 2,
+        "collation_environment": 1,
+        "composite_field": 3,
+        "function_signature": 3,
+        "pg_scalar_operands": 9,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 2,
+        "table_function_descriptor": 24
+      }
+    },
+    "deferredInAllSha256": "4a96b7b685e39a9b6eebc435d3a56556122d2a215c570a13c2535e2fbf599d70",
+    "differentDecisions": [],
+    "inputs": 9134,
+    "inputsSha256": "fe49b526b50e877ec4c079abae9964b8f582256a9e4b6c05b69650833c5acef6",
+    "patternOrder": [
+      "routines",
+      "types",
+      "both",
+      "namespacesAndRoutines"
+    ],
+    "patterns": {
+      "invalid invalid invalid unsupported": 159,
+      "invalid unsupported invalid invalid": 43,
+      "invalid unsupported invalid unsupported": 2394,
+      "invalid unsupported unsupported unsupported": 59,
+      "unsupported invalid invalid unsupported": 1235,
+      "unsupported invalid unsupported invalid": 38,
+      "unsupported invalid unsupported unsupported": 64,
+      "unsupported unsupported invalid unsupported": 59,
+      "unsupported unsupported unsupported invalid": 33,
+      "unsupported unsupported unsupported unsupported": 4620,
+      "unsupported unsupported unsupported valid": 426,
+      "valid unsupported unsupported unsupported": 3,
+      "valid unsupported valid valid": 1
+    }
+  },
+  "profiles": {
+    "both": {
+      "changedSha256": "b6b8324e2ba8f2bebae5fde43a99f5a6d0fcb095ba297068b5e4ea6db8b64bf4",
+      "current": {
+        "counts": {
+          "invalid": 4015,
+          "unsupported": 5116,
+          "valid": 3
+        },
+        "decisionsSha256": "151748b82af678952920bc3367e4e3878c00c9d7a11281b493f4cfae0ba7d14f",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 7,
+          "aggregate_query": 6,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_operand": 3,
+          "callable_definition.coverage": 188,
+          "cast_type": 33,
+          "catalog_type": 10,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 4,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl_shape": 285,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "drop_routine_type": 44,
+          "enum_binding": 48,
+          "enum_creation_schema": 23,
+          "enum_namespace": 1,
+          "environment_type": 61,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 60,
+          "geometric_input": 3,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 1,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 265,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 51,
+          "plpgsql.creation_catalog": 494,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "policy.catalog": 1,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 83,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 67,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 7,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 125,
+          "system_view_snapshot": 13,
+          "table_function_call": 2,
+          "table_function_descriptor": 50,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "trigger.catalog": 1,
+          "two_phase.inventory": 17,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window_query": 40,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867"
+      },
+      "prior": {
+        "counts": {
+          "invalid": 3890,
+          "unsupported": 5243,
+          "valid": 1
+        },
+        "decisionsSha256": "31db032420910b84139d1ef9196ddd578b2564fcef372dfa360f23c157ae04de",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 7,
+          "aggregate_query": 6,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_operand": 3,
+          "callable_definition.coverage": 188,
+          "cast_type": 33,
+          "catalog_type": 10,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 4,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl_shape": 285,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "drop_routine_type": 44,
+          "enum_binding": 48,
+          "enum_creation_schema": 23,
+          "enum_namespace": 1,
+          "environment_type": 61,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 60,
+          "geometric_input": 3,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 1,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 392,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 51,
+          "plpgsql.creation_catalog": 494,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "policy.catalog": 1,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 83,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 67,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 7,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 125,
+          "system_view_snapshot": 13,
+          "table_function_call": 2,
+          "table_function_descriptor": 50,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "trigger.catalog": 1,
+          "two_phase.inventory": 17,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window_query": 40,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c"
+      },
+      "remainingCohort": {
+        "counts": {
+          "invalid": 3890,
+          "unsupported": 4855,
+          "valid": 1
+        },
+        "decisionsSha256": "dbace7afbe3f32318c89ceb1695bdee4e58c0ac40e879cdc1bfcb956af531952"
+      },
+      "resolved": {
+        "invalid": 125,
+        "valid": 2
+      },
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        }
+      }
+    },
+    "namespacesAndRoutines": {
+      "changedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current": {
+        "counts": {
+          "invalid": 114,
+          "unsupported": 8593,
+          "valid": 427
+        },
+        "decisionsSha256": "91b178e24574f7e1425c38699954f4d4a3674ef78fa9545b88b249c238c0e901",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 8,
+          "aggregate_item": 1,
+          "aggregate_query": 7,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_operand": 3,
+          "callable_definition.coverage": 188,
+          "cast_type": 998,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 7,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl.column_definition": 234,
+          "ddl.column_type": 106,
+          "ddl.namespace_lookup": 2,
+          "ddl_shape": 3,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "drop_routine_type": 44,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 1213,
+          "geometric_input": 5,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 24,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 392,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 71,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 83,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 67,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 9,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 127,
+          "system_view_snapshot": 13,
+          "table_function_call": 38,
+          "table_function_descriptor": 1241,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "two_phase.inventory": 17,
+          "type_catalog_missing": 521,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window.declarations": 7,
+          "window_query": 41,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867"
+      },
+      "prior": {
+        "counts": {
+          "invalid": 114,
+          "unsupported": 8593,
+          "valid": 427
+        },
+        "decisionsSha256": "91b178e24574f7e1425c38699954f4d4a3674ef78fa9545b88b249c238c0e901",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 8,
+          "aggregate_item": 1,
+          "aggregate_query": 7,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_operand": 3,
+          "callable_definition.coverage": 188,
+          "cast_type": 998,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 7,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl.column_definition": 234,
+          "ddl.column_type": 106,
+          "ddl.namespace_lookup": 2,
+          "ddl_shape": 3,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "drop_routine_type": 44,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 1213,
+          "geometric_input": 5,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 24,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 392,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 71,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 83,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 67,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 9,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 127,
+          "system_view_snapshot": 13,
+          "table_function_call": 38,
+          "table_function_descriptor": 1241,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "two_phase.inventory": 17,
+          "type_catalog_missing": 521,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window.declarations": 7,
+          "window_query": 41,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c"
+      },
+      "remainingCohort": {
+        "counts": {
+          "invalid": 114,
+          "unsupported": 8205,
+          "valid": 427
+        },
+        "decisionsSha256": "2ccc9f532c21a6d0f958e3f68d168db5dd12c677ca7ca1ed611299469acb1244"
+      },
+      "resolved": {},
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tableNamespace": {
+          "createSchemas": [
+            "public",
+            "pg_temp"
+          ],
+          "creationSchema": "public",
+          "namespaces": [
+            "public",
+            "pg_temp"
+          ],
+          "relations": [],
+          "searchPath": [
+            "public"
+          ],
+          "types": []
+        },
+        "tables": []
+      }
+    },
+    "routines": {
+      "changedSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current": {
+        "counts": {
+          "invalid": 2655,
+          "unsupported": 6475,
+          "valid": 4
+        },
+        "decisionsSha256": "4edfa5f85327ee2d83b34795f062e66af32551fe68ad8f6be601326e780c3e0f",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 8,
+          "aggregate_item": 1,
+          "aggregate_query": 6,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_operand": 3,
+          "callable_definition.coverage": 188,
+          "cast_type": 852,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 7,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl_shape": 285,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "drop_routine_type": 44,
+          "environment_type": 61,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 62,
+          "geometric_input": 3,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 1,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 392,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 71,
+          "plpgsql.creation_catalog": 494,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "policy.catalog": 1,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 32,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 67,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 7,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 125,
+          "system_view_snapshot": 13,
+          "table_function_call": 2,
+          "table_function_descriptor": 52,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "trigger.catalog": 1,
+          "two_phase.inventory": 17,
+          "type_catalog_missing": 516,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window.declarations": 1,
+          "window_query": 40,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867"
+      },
+      "prior": {
+        "counts": {
+          "invalid": 2655,
+          "unsupported": 6475,
+          "valid": 4
+        },
+        "decisionsSha256": "4edfa5f85327ee2d83b34795f062e66af32551fe68ad8f6be601326e780c3e0f",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 8,
+          "aggregate_item": 1,
+          "aggregate_query": 6,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_operand": 3,
+          "callable_definition.coverage": 188,
+          "cast_type": 852,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 7,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl_shape": 285,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "drop_routine_type": 44,
+          "environment_type": 61,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 62,
+          "geometric_input": 3,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 1,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 392,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 71,
+          "plpgsql.creation_catalog": 494,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "policy.catalog": 1,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 32,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 67,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 7,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 125,
+          "system_view_snapshot": 13,
+          "table_function_call": 2,
+          "table_function_descriptor": 52,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "trigger.catalog": 1,
+          "two_phase.inventory": 17,
+          "type_catalog_missing": 516,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window.declarations": 1,
+          "window_query": 40,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c"
+      },
+      "remainingCohort": {
+        "counts": {
+          "invalid": 2655,
+          "unsupported": 6087,
+          "valid": 4
+        },
+        "decisionsSha256": "9ee555a6ad96f17268f303685cbfe1a52e3726cb4981b738e64965a2a6a82136"
+      },
+      "resolved": {},
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": []
+      }
+    },
+    "types": {
+      "changedSha256": "b6b8324e2ba8f2bebae5fde43a99f5a6d0fcb095ba297068b5e4ea6db8b64bf4",
+      "current": {
+        "counts": {
+          "invalid": 1621,
+          "unsupported": 7511,
+          "valid": 2
+        },
+        "decisionsSha256": "cd9859cc46e3aa5966c79d6aa65450adde7a9a22796a94bf7f5ea293773e81d5",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 8,
+          "aggregate_item": 1,
+          "aggregate_query": 7,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_environment": 91,
+          "callable_definition.coverage": 188,
+          "cast_type": 52,
+          "catalog_type": 13,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 4,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl_shape": 285,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "enum_binding": 48,
+          "enum_creation_schema": 23,
+          "enum_namespace": 1,
+          "environment_type": 61,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 1204,
+          "geometric_input": 5,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 24,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 265,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 71,
+          "plpgsql.creation_catalog": 456,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "policy.catalog": 1,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 83,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 3,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 9,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 127,
+          "system_view_snapshot": 13,
+          "table_function_call": 38,
+          "table_function_descriptor": 1241,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "trigger.catalog": 1,
+          "two_phase.inventory": 17,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window.declarations": 7,
+          "window_query": 41,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867"
+      },
+      "prior": {
+        "counts": {
+          "invalid": 1496,
+          "unsupported": 7638
+        },
+        "decisionsSha256": "a1f0aee79e25d35e0a91a32cdef5fe6946da05ab1be57eaed70c642c222e82d0",
+        "deferredByReason": {
+          "acl.state": 95,
+          "aggregate": 8,
+          "aggregate_item": 1,
+          "aggregate_query": 7,
+          "aggregate_representation": 3,
+          "alter_object.state": 12,
+          "alter_system.catalog": 33,
+          "base_type.coverage": 32,
+          "call_environment": 91,
+          "callable_definition.coverage": 188,
+          "cast_type": 52,
+          "catalog_type": 13,
+          "collation_environment": 41,
+          "collation_version.state": 2,
+          "comment.catalog": 6,
+          "composite_field": 4,
+          "conversion.catalog": 48,
+          "create_collation.catalog": 40,
+          "create_text_search.catalog": 42,
+          "cursor_environment": 13,
+          "database.inventory": 21,
+          "ddl_shape": 285,
+          "default_privileges.catalog": 26,
+          "domain.catalog": 55,
+          "enum_binding": 48,
+          "enum_creation_schema": 23,
+          "enum_namespace": 1,
+          "environment_type": 61,
+          "event_trigger.catalog": 23,
+          "execute_into.coverage": 13,
+          "extended_privilege.catalog": 125,
+          "extension.catalog": 101,
+          "foreign.catalog": 265,
+          "foreign_table.catalog": 100,
+          "function_signature": 1204,
+          "geometric_input": 5,
+          "group_by": 1,
+          "guc_catalog": 248,
+          "guc_name": 9,
+          "handler.catalog": 16,
+          "index_environment": 1,
+          "index_maintenance.state": 35,
+          "language_routine.catalog": 86,
+          "lateral_source": 11,
+          "literal_input": 152,
+          "load.session": 6,
+          "maintenance.catalog": 17,
+          "materialization.catalog": 91,
+          "named_function_signature": 24,
+          "object_address.catalog": 81,
+          "object_drop.catalog": 392,
+          "object_owner.catalog": 82,
+          "operator_object.catalog": 55,
+          "opfamily.catalog": 107,
+          "ownership.state": 34,
+          "pg_scalar_operands": 71,
+          "plpgsql.creation_catalog": 456,
+          "plpgsql_dynamic_sql": 11,
+          "plpgsql_local_type": 8,
+          "policy.catalog": 1,
+          "prepare_type": 4,
+          "query_materialization.coverage": 24,
+          "recursive_body_with": 1,
+          "relation_alter.catalog": 4,
+          "relation_settings.catalog": 1,
+          "relation_source": 1,
+          "rename.catalog": 83,
+          "replication.catalog": 114,
+          "role.catalog": 242,
+          "routine.default_operand": 2,
+          "routine_drop.catalog": 83,
+          "routine_property": 4,
+          "routine_property.state": 22,
+          "routine_signature": 3,
+          "routine_utility_execution": 4,
+          "rule.catalog": 2,
+          "schema.environment": 28,
+          "schema_move.catalog": 34,
+          "security_label.catalog": 23,
+          "sequence.catalog": 59,
+          "set_returning_select": 9,
+          "statistics.catalog": 3,
+          "structured_type.coverage": 24,
+          "subquery": 1,
+          "subquery_correlation": 1,
+          "system_catalog_snapshot": 127,
+          "system_view_snapshot": 13,
+          "table_function_call": 38,
+          "table_function_descriptor": 1241,
+          "tablespace.catalog": 15,
+          "textsearch.catalog": 31,
+          "transaction_control_environment": 46,
+          "trigger.catalog": 1,
+          "two_phase.inventory": 17,
+          "type_definition.catalog": 196,
+          "unknown_string_context": 2,
+          "window.declarations": 7,
+          "window_query": 41,
+          "with_recursive_dependency": 1,
+          "xmltable_input": 4
+        },
+        "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c"
+      },
+      "remainingCohort": {
+        "counts": {
+          "invalid": 1496,
+          "unsupported": 7250
+        },
+        "decisionsSha256": "f0349c07b547f205cf370c05258948710498d5cef76e00d02e55cabaa060d789"
+      },
+      "resolved": {
+        "invalid": 125,
+        "valid": 2
+      },
+      "schema": {
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        }
+      }
+    }
+  },
+  "remaining": {
+    "decisionsInOneOrMore": {
+      "invalid": 4084,
+      "valid": 430
+    },
+    "deferredInAll": 4232,
+    "deferredInAllByNodeAndOriginalDiagnostic": {
+      "AlterCollationStmt": {
+        "collation_version.state": 2
+      },
+      "AlterDatabaseSetStmt": {
+        "database.inventory": 2
+      },
+      "AlterDatabaseStmt": {
+        "database.inventory": 3
+      },
+      "AlterDefaultPrivilegesStmt": {
+        "default_privileges.catalog": 26
+      },
+      "AlterDomainStmt": {
+        "domain.catalog": 7,
+        "type_definition.catalog": 26
+      },
+      "AlterEnumStmt": {
+        "type_catalog_missing": 48
+      },
+      "AlterEventTrigStmt": {
+        "event_trigger.catalog": 4
+      },
+      "AlterExtensionContentsStmt": {
+        "extension.catalog": 10,
+        "object_address.catalog": 37
+      },
+      "AlterExtensionStmt": {
+        "extension.catalog": 11
+      },
+      "AlterFdwStmt": {
+        "foreign.catalog": 21
+      },
+      "AlterForeignServerStmt": {
+        "foreign.catalog": 61
+      },
+      "AlterFunctionStmt": {
+        "routine_property.state": 22
+      },
+      "AlterObjectDependsStmt": {
+        "alter_object.state": 2
+      },
+      "AlterObjectSchemaStmt": {
+        "alter_object.state": 10,
+        "schema_move.catalog": 34
+      },
+      "AlterOpFamilyStmt": {
+        "opfamily.catalog": 40
+      },
+      "AlterOperatorStmt": {
+        "operator_object.catalog": 13
+      },
+      "AlterOwnerStmt": {
+        "database.inventory": 2,
+        "object_owner.catalog": 82,
+        "tablespace.catalog": 1
+      },
+      "AlterPublicationStmt": {
+        "replication.catalog": 27
+      },
+      "AlterRoleSetStmt": {
+        "role.catalog": 30
+      },
+      "AlterRoleStmt": {
+        "role.catalog": 73
+      },
+      "AlterStatsStmt": {
+        "statistics.catalog": 3
+      },
+      "AlterSubscriptionStmt": {
+        "replication.catalog": 29
+      },
+      "AlterSystemStmt": {
+        "alter_system.catalog": 33
+      },
+      "AlterTSConfigurationStmt": {
+        "textsearch.catalog": 17
+      },
+      "AlterTSDictionaryStmt": {
+        "textsearch.catalog": 14
+      },
+      "AlterTableMoveAllStmt": {
+        "relation_alter.catalog": 3
+      },
+      "AlterTableSpaceOptionsStmt": {
+        "tablespace.catalog": 2
+      },
+      "AlterTableStmt": {
+        "ddl_shape": 3,
+        "relation_alter.catalog": 1,
+        "relation_settings.catalog": 1,
+        "structured_type.coverage": 2,
+        "type_definition.catalog": 31
+      },
+      "AlterTypeStmt": {
+        "base_type.coverage": 3,
+        "type_definition.catalog": 2
+      },
+      "AlterUserMappingStmt": {
+        "foreign.catalog": 32
+      },
+      "CallStmt": {
+        "call_environment": 3
+      },
+      "ClusterStmt": {
+        "index_maintenance.state": 3
+      },
+      "CommentStmt": {
+        "comment.catalog": 6,
+        "object_address.catalog": 44
+      },
+      "CompositeTypeStmt": {
+        "structured_type.coverage": 1,
+        "type_definition.catalog": 76
+      },
+      "ConstraintsSetStmt": {
+        "transaction_control_environment": 6
+      },
+      "CreateAmStmt": {
+        "handler.catalog": 7
+      },
+      "CreateCastStmt": {
+        "conversion.catalog": 23
+      },
+      "CreateConversionStmt": {
+        "handler.catalog": 7
+      },
+      "CreateDomainStmt": {
+        "domain.catalog": 48,
+        "type_definition.catalog": 61
+      },
+      "CreateEnumStmt": {
+        "type_catalog_missing": 24
+      },
+      "CreateEventTrigStmt": {
+        "event_trigger.catalog": 19
+      },
+      "CreateExtensionStmt": {
+        "extension.catalog": 80
+      },
+      "CreateFdwStmt": {
+        "foreign.catalog": 21
+      },
+      "CreateForeignServerStmt": {
+        "foreign.catalog": 44
+      },
+      "CreateForeignTableStmt": {
+        "foreign_table.catalog": 86
+      },
+      "CreateFunctionStmt": {
+        "function_signature": 2,
+        "language_routine.catalog": 86,
+        "maintenance.catalog": 1,
+        "routine.default_operand": 2,
+        "routine_property": 4,
+        "routine_signature": 3,
+        "routine_utility_execution": 4
+      },
+      "CreateOpClassStmt": {
+        "opfamily.catalog": 17
+      },
+      "CreateOpFamilyStmt": {
+        "opfamily.catalog": 19
+      },
+      "CreatePLangStmt": {
+        "handler.catalog": 2
+      },
+      "CreatePublicationStmt": {
+        "replication.catalog": 37
+      },
+      "CreateRangeStmt": {
+        "structured_type.coverage": 21
+      },
+      "CreateRoleStmt": {
+        "role.catalog": 36
+      },
+      "CreateSchemaStmt": {
+        "schema.environment": 28
+      },
+      "CreateSeqStmt": {
+        "sequence.catalog": 59
+      },
+      "CreateStmt": {
+        "ddl_shape": 281,
+        "environment_type": 61
+      },
+      "CreateSubscriptionStmt": {
+        "replication.catalog": 15
+      },
+      "CreateTableAsStmt": {
+        "execute_into.coverage": 8,
+        "materialization.catalog": 79,
+        "query_materialization.coverage": 24
+      },
+      "CreateTableSpaceStmt": {
+        "tablespace.catalog": 6
+      },
+      "CreateTransformStmt": {
+        "conversion.catalog": 9
+      },
+      "CreateUserMappingStmt": {
+        "foreign.catalog": 49
+      },
+      "CreatedbStmt": {
+        "database.inventory": 4
+      },
+      "DeclareCursorStmt": {
+        "cursor_environment": 13
+      },
+      "DefineStmt": {
+        "base_type.coverage": 29,
+        "callable_definition.coverage": 188,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42
+      },
+      "DeleteStmt": {
+        "with_recursive_dependency": 1
+      },
+      "DoStmt": {
+        "cast_type": 2,
+        "function_signature": 1,
+        "named_function_signature": 1,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8
+      },
+      "DropOwnedStmt": {
+        "ownership.state": 26
+      },
+      "DropRoleStmt": {
+        "role.catalog": 12
+      },
+      "DropStmt": {
+        "call_environment": 44,
+        "conversion.catalog": 16,
+        "object_drop.catalog": 4,
+        "operator_object.catalog": 42,
+        "opfamily.catalog": 31,
+        "routine_drop.catalog": 32
+      },
+      "DropSubscriptionStmt": {
+        "replication.catalog": 6
+      },
+      "DropTableSpaceStmt": {
+        "tablespace.catalog": 5
+      },
+      "DropUserMappingStmt": {
+        "foreign.catalog": 37
+      },
+      "DropdbStmt": {
+        "database.inventory": 8
+      },
+      "ExplainStmt": {
+        "aggregate": 1,
+        "aggregate_query": 4,
+        "aggregate_representation": 3,
+        "cast_type": 2,
+        "execute_into.coverage": 5,
+        "function_signature": 12,
+        "lateral_source": 9,
+        "materialization.catalog": 12,
+        "relation_source": 1,
+        "set_returning_select": 6,
+        "table_function_descriptor": 11,
+        "window_query": 40
+      },
+      "GrantRoleStmt": {
+        "role.catalog": 86
+      },
+      "GrantStmt": {
+        "acl.state": 95,
+        "extended_privilege.catalog": 125
+      },
+      "ImportForeignSchemaStmt": {
+        "foreign_table.catalog": 14
+      },
+      "IndexStmt": {
+        "index_environment": 1
+      },
+      "InsertStmt": {
+        "function_signature": 2
+      },
+      "LoadStmt": {
+        "load.session": 6
+      },
+      "LockStmt": {
+        "transaction_control_environment": 40
+      },
+      "PrepareStmt": {
+        "cast_type": 1,
+        "function_signature": 2,
+        "group_by": 1,
+        "prepare_type": 4,
+        "table_function_descriptor": 6
+      },
+      "ReassignOwnedStmt": {
+        "ownership.state": 8
+      },
+      "ReindexStmt": {
+        "index_maintenance.state": 32
+      },
+      "RenameStmt": {
+        "database.inventory": 2,
+        "rename.catalog": 83,
+        "role.catalog": 5,
+        "tablespace.catalog": 1
+      },
+      "RuleStmt": {
+        "rule.catalog": 2
+      },
+      "SecLabelStmt": {
+        "security_label.catalog": 23
+      },
+      "SelectStmt": {
+        "aggregate": 3,
+        "aggregate_query": 2,
+        "cast_type": 26,
+        "collation_environment": 40,
+        "composite_field": 1,
+        "function_signature": 28,
+        "geometric_input": 3,
+        "lateral_source": 2,
+        "literal_input": 152,
+        "pg_scalar_operands": 42,
+        "recursive_body_with": 1,
+        "set_returning_select": 1,
+        "subquery": 1,
+        "system_catalog_snapshot": 123,
+        "system_view_snapshot": 13,
+        "table_function_call": 2,
+        "table_function_descriptor": 8,
+        "type_catalog_missing": 10,
+        "unknown_string_context": 2,
+        "xmltable_input": 4
+      },
+      "TransactionStmt": {
+        "two_phase.inventory": 17
+      },
+      "VacuumStmt": {
+        "maintenance.catalog": 16
+      },
+      "VariableSetStmt": {
+        "guc_catalog": 243,
+        "guc_name": 9
+      },
+      "VariableShowStmt": {
+        "guc_catalog": 5
+      },
+      "ViewStmt": {
+        "aggregate": 3,
+        "cast_type": 2,
+        "collation_environment": 1,
+        "composite_field": 3,
+        "function_signature": 3,
+        "pg_scalar_operands": 9,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 2,
+        "table_function_descriptor": 24
+      }
+    },
+    "deferredInAllSha256": "dcd0f642fbc19e78cc59606f07168776b615c552e51c9101530457ca2157f8c4",
+    "differentDecisions": [],
+    "inputs": 8746,
+    "inputsSha256": "5e616272bd2db699c616cf28af451750370b542d223cfc729897b823b70e0686",
+    "patternOrder": [
+      "routines",
+      "types",
+      "both",
+      "namespacesAndRoutines"
+    ],
+    "patterns": {
+      "invalid invalid invalid unsupported": 159,
+      "invalid unsupported invalid invalid": 43,
+      "invalid unsupported invalid unsupported": 2394,
+      "invalid unsupported unsupported unsupported": 59,
+      "unsupported invalid invalid unsupported": 1235,
+      "unsupported invalid unsupported invalid": 38,
+      "unsupported invalid unsupported unsupported": 64,
+      "unsupported unsupported invalid unsupported": 59,
+      "unsupported unsupported unsupported invalid": 33,
+      "unsupported unsupported unsupported unsupported": 4232,
+      "unsupported unsupported unsupported valid": 426,
+      "valid unsupported unsupported unsupported": 3,
+      "valid unsupported valid valid": 1
+    }
+  }
+}

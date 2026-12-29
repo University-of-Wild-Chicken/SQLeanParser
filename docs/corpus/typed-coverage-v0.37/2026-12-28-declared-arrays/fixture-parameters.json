@@ -1,0 +1,596 @@
+{
+  "binarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "changed": 26,
+  "indexSha256": "48734f5541e1af4814ae7d241db4596a272af08e8d71bc728f393802c84b1beb",
+  "invalid": 4574,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "1774aa23ff5143a374d96a178dffdfbad82dae61e6e878868b00e0f2cd5f40f8",
+  "records": [
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ARRAY[$1, NULL] AS \"v\";",
+      "case": "t5160",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 1009
+        }
+      ],
+      "parameterOids": [
+        25
+      ],
+      "source": "SELECT ARRAY[$1,NULL] AS v;",
+      "sqlSha256": "1306acf665ed6cffaf5d90d03a67a7ea60a5a76db34c5d78c01b3c9047b96515",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ARRAY[$2, $1, $2] AS \"v\";",
+      "case": "t5163",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 1009
+        }
+      ],
+      "parameterOids": [
+        25,
+        25
+      ],
+      "source": "SELECT ARRAY[$2,$1,$2] AS v;",
+      "sqlSha256": "6a9519a60c7e7e5ec71892daa7c175a0e59a26fa32fd27bac1a7a9eed109ab57",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ARRAY[$1, 2] AS \"v\";",
+      "case": "t5164",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 1007
+        }
+      ],
+      "parameterOids": [
+        23
+      ],
+      "source": "SELECT ARRAY[$1,2] AS v;",
+      "sqlSha256": "269231f224d9fd3d653e45ed99af6549a4f025a23dd7d1ceefa22b9b49399d22",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ARRAY[$1, $2] AS \"v\";",
+      "case": "t5165",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 1009
+        }
+      ],
+      "parameterOids": [
+        25,
+        25
+      ],
+      "source": "SELECT ARRAY[$1,$2] AS v;",
+      "sqlSha256": "a2694beb49169cc0e3ba24f7ccbe0f24083b56aae7df2622ae50ef75820a9fa1",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42725"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($2 @> $1) AS \"v\";",
+      "case": "t5191",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT ($2) @> ($1) AS v;",
+      "sqlSha256": "7fbbd80e7cef915ab716a41096e001e69120b91a9b4eb00a88b412a55306778e",
+      "sqlstate": "42725"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT (CAST($1 AS INTEGER[]) @> $1) AS \"v\";",
+      "case": "t5192",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1007
+      ],
+      "source": "SELECT (CAST($1 AS INTEGER[])) @> ($1) AS v;",
+      "sqlSha256": "d2f6f0d59089e79269e3018ca58646569b83ac4fa5c8912f8131ec68fc615988",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 @> ARRAY[1]) AS \"v\";",
+      "case": "t5193",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1007
+      ],
+      "source": "SELECT ($1) @> (ARRAY[1]) AS v;",
+      "sqlSha256": "e65372b63d14eeae55fb4f0abcbdb1660465fdeacebef3291be15d46cab3a95d",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42725"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 <@ $2) AS \"v\";",
+      "case": "t5216",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT ($1) <@ ($2) AS v;",
+      "sqlSha256": "06d2c0642195db6788e4afcf957f7ebaa9c0138c4c4ecd0730eede02e066d5d2",
+      "sqlstate": "42725"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 <@ CAST($1 AS INTEGER[])) AS \"v\";",
+      "case": "t5217",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1007
+      ],
+      "source": "SELECT ($1) <@ (CAST($1 AS INTEGER[])) AS v;",
+      "sqlSha256": "a89d082954c65a70ccb5919625503f555a5d4ee06dcf43c49b1e6549fb97e560",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT (ARRAY[1] <@ $1) AS \"v\";",
+      "case": "t5218",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1007
+      ],
+      "source": "SELECT (ARRAY[1]) <@ ($1) AS v;",
+      "sqlSha256": "9a53462fabd6cdb599df6cb8844051c86859257bd5c0342a8539d5114a725026",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42725"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($2 && $1) AS \"v\";",
+      "case": "t5242",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT ($2) && ($1) AS v;",
+      "sqlSha256": "690ca1666bb7a37bef3b51cdb95c2e427e01d2a2cfd175f5030732123f4866f5",
+      "sqlstate": "42725"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT (CAST($1 AS INTEGER[]) && $1) AS \"v\";",
+      "case": "t5243",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1007
+      ],
+      "source": "SELECT (CAST($1 AS INTEGER[])) && ($1) AS v;",
+      "sqlSha256": "da3b5a78bfe7839ddb8aaec485c124924ad96794d7b92c2a56415c7f428f8fd7",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 && ARRAY[1]) AS \"v\";",
+      "case": "t5244",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1007
+      ],
+      "source": "SELECT ($1) && (ARRAY[1]) AS v;",
+      "sqlSha256": "6f53fc3069435016a917231d83b496d8c344394c5d9c9a986c3d6a8f2a827d8b",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($2 = SOME(ARRAY[$1, $2, $1])) AS \"v\";",
+      "case": "t5316",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        25,
+        25
+      ],
+      "source": "SELECT $2 = SOME(ARRAY[$1,$2,$1]) AS v;",
+      "sqlSha256": "b7dd01527b94af4980cb1de49641ebc605bf4a2afdb76f618f9b3bb1d7b0b82a",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 <> ALL($2)) AS \"v\";",
+      "case": "t5317",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        25,
+        1009
+      ],
+      "source": "SELECT $1 <> ALL($2) AS v;",
+      "sqlSha256": "fed87ae35e658c7108a0963375cb785ece09e6fcc048d712ef4d252490f0acfb",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 < ANY($2)) AS \"v\";",
+      "case": "t5318",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        25,
+        1009
+      ],
+      "source": "SELECT $1 < ANY($2) AS v;",
+      "sqlSha256": "b3d8a6235877e67da6db4b16d085cb1ceb4b7b99b6e6390889b367ab5fe83315",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT (($2 = ANY($1)) AND ($2 < ALL($3))) AS \"v\";",
+      "case": "t5319",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 16
+        }
+      ],
+      "parameterOids": [
+        1009,
+        25,
+        1009
+      ],
+      "source": "SELECT ($2 = ANY($1)) AND ($2 < ALL($3)) AS v;",
+      "sqlSha256": "f932b963f17de8848c19c9ae7ba1479b7d0f20a6f1495d2a5c9da4752caa4dc8",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT $1 AS \"v\" WHERE (CAST(NULL AS INTEGER[]) IS NULL);",
+      "case": "t5455",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 25
+        }
+      ],
+      "parameterOids": [
+        25
+      ],
+      "source": "SELECT $1 AS v WHERE CAST(NULL AS integer[]) IS NULL;",
+      "sqlSha256": "49886c42ee3d3ec1038c7f30e969a3e56b51b4233056b8fd982a8114a702f865",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42P18"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 IS NOT NULL) AS \"v\" WHERE (CAST(NULL AS INTEGER[]) IS NULL);",
+      "case": "t5458",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT $1 IS NOT NULL AS v WHERE CAST(NULL AS integer[]) IS NULL;",
+      "sqlSha256": "22f5dc96ed9da50a110d9c546ce3e6b9f7c7f87d5975fb0d235c934d5ede0fcc",
+      "sqlstate": "42P18"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT $1 AS \"v\" WHERE (CAST(NULL AS BIGINT[]) IS NULL);",
+      "case": "t5460",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 25
+        }
+      ],
+      "parameterOids": [
+        25
+      ],
+      "source": "SELECT $1 AS v WHERE CAST(NULL AS bigint[]) IS NULL;",
+      "sqlSha256": "89e96d8d3606be14dfc71d81d27604eeb2c8f3b0d155a5a54a0632e1e6c30b81",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42P18"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 IS NOT NULL) AS \"v\" WHERE (CAST(NULL AS BIGINT[]) IS NULL);",
+      "case": "t5463",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT $1 IS NOT NULL AS v WHERE CAST(NULL AS bigint[]) IS NULL;",
+      "sqlSha256": "2ddacac693b97f8ceb0252fe86cd8838b377d982ea3a04390b8ed84ad952f967",
+      "sqlstate": "42P18"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT $1 AS \"v\" WHERE (CAST(NULL AS TEXT[]) IS NULL);",
+      "case": "t5475",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 25
+        }
+      ],
+      "parameterOids": [
+        25
+      ],
+      "source": "SELECT $1 AS v WHERE CAST(NULL AS text[]) IS NULL;",
+      "sqlSha256": "627e1c091e69d85f694e4c7ef4f8a3ddf28272676b53fff34802fe487d0148f9",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42P18"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 IS NOT NULL) AS \"v\" WHERE (CAST(NULL AS TEXT[]) IS NULL);",
+      "case": "t5478",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT $1 IS NOT NULL AS v WHERE CAST(NULL AS text[]) IS NULL;",
+      "sqlSha256": "64b47e44aaad66ea11ea6497ab708c86050abba2905e6e5c215d25ef702d2f83",
+      "sqlstate": "42P18"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT $1 AS \"v\" WHERE (CAST(NULL AS BOOLEAN[]) IS NULL);",
+      "case": "t5480",
+      "fields": [
+        {
+          "name": "v",
+          "typeOid": 25
+        }
+      ],
+      "parameterOids": [
+        25
+      ],
+      "source": "SELECT $1 AS v WHERE CAST(NULL AS boolean[]) IS NULL;",
+      "sqlSha256": "4bc3e6d25644723b36fa9d5dcf09ac5b8b32b2be70d3c42ea10d0487e2150e00",
+      "sqlstate": "00000"
+    },
+    {
+      "after": [
+        "invalid",
+        "postgresql.42P18"
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT ($1 IS NOT NULL) AS \"v\" WHERE (CAST(NULL AS BOOLEAN[]) IS NULL);",
+      "case": "t5483",
+      "fields": [],
+      "parameterOids": [],
+      "source": "SELECT $1 IS NOT NULL AS v WHERE CAST(NULL AS boolean[]) IS NULL;",
+      "sqlSha256": "1e9ecbc8b3b696a819eeb3897b9aaca16428076ad1166fd7fc2da8debe4d8ad1",
+      "sqlstate": "42P18"
+    },
+    {
+      "after": [
+        "valid",
+        null
+      ],
+      "before": [
+        "invalid",
+        "parameter_binding"
+      ],
+      "canonical": "SELECT CAST($1 AS TEXT[]);",
+      "case": "t8518",
+      "fields": [
+        {
+          "name": "text",
+          "typeOid": 1009
+        }
+      ],
+      "parameterOids": [
+        1009
+      ],
+      "source": "SELECT $1::TEXT[];",
+      "sqlSha256": "b0e50bbbde4825dd79bf7f80418cf852f48535b79bd9057af7c13968b1705888",
+      "sqlstate": "00000"
+    }
+  ],
+  "reportSha256": "769e6e33c5e67d070bc090ef75b4b98fb695111c6d4c8162f4046157263e3ac6",
+  "typed": 8967,
+  "unchanged": 8941,
+  "valid": 4393
+}

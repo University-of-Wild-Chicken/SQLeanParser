@@ -81,10 +81,14 @@ private def checkJoin (check : Check prior) (parents : Levels) (a b : SelectCont
     throw gap
   | _ => throw gap
 
-def checkFrom (check : Check prior) (parents : Levels) : (fuel : Nat) → (preceding : SelectContract.Scope) →
-    (source : Option Advanced.From) → Except Failure {scope // Source prior parents preceding source scope}
+def checkFromIn (catalog : Catalog) (check : Check prior) (parents : Levels) : (fuel : Nat) → (preceding : SelectContract.Scope) →
+    (source : Option Advanced.From) → Except Failure {scope // SourceIn catalog prior parents preceding source scope}
   | 0, _, _ => throw exhausted
   | _+1, _, none => .ok ⟨.empty,.empty⟩
+  | n+1, _, some (.table name alias names schema) => do
+    let binding ← SelectContract.checkSource (n+1) .basicV37 catalog [] [] (some (.table name alias names schema))
+    if clean : binding.uses = [] then return ⟨_,.table (clean ▸ binding.valid)⟩
+    throw gap
   | _+1, preceding, some (.derived q alias names lateral) => do
     let child ← check (derivedLevels lateral preceding parents) q
     if name : normalized alias = true then
@@ -117,9 +121,9 @@ def checkFrom (check : Check prior) (parents : Levels) : (fuel : Nat) → (prece
             exact .unnest stock safe (clean ▸ calls) shape⟩
     throw gap
   | n+1, preceding, some (.join kind l r qual) => do
-    let a ← checkFrom check parents n preceding (some l)
+    let a ← checkFromIn catalog check parents n preceding (some l)
     if visible : rightSafe kind preceding a.val parents = true then
-      let b ← checkFrom check parents n (rightScope kind preceding a.val) (some r)
+      let b ← checkFromIn catalog check parents n (rightScope kind preceding a.val) (some r)
       if distinct : JoinAliasesDistinct a.val b.val then
         let bound ← checkJoin check parents a.val b.val kind qual
         return ⟨_,.join a.property visible b.property distinct bound.down⟩
@@ -142,7 +146,7 @@ private def checkTargets (check : Check prior) (scope : SelectContract.Scope) (p
         return ⟨_,_,.simple safe (clean ▸ out.valid) (clean ▸ out.inputValid) shape⟩
   throw gap
 
-def step (check : Check prior) : Check (Step prior) := fun parents q => do
+def stepIn (catalog : Catalog) (check : Check prior) : Check (StepIn catalog prior) := fun parents q => do
   if closed : closedSeries q = true then
     let cert ← SetReturningContract.analyze 1024 .basicV37 [] [] [] q
     if clean : cert.uses = [] then return ⟨_,_,.series closed (clean ▸ cert.valid)⟩
@@ -155,13 +159,13 @@ def step (check : Check prior) : Check (Step prior) := fun parents q => do
       if clean : typed.uses = [] then
         if same : cs.types = typed.types then
           match fact : listingColumn path args typed.types alias with
-          | some _ => return ⟨_,_,eq.symm ▸ Step.listing (clean ▸ typed.valid) (same ▸ cs.valid) fact⟩
+          | some _ => return ⟨_,_,eq.symm ▸ StepIn.listing (clean ▸ typed.valid) (same ▸ cs.valid) fact⟩
           | none => throw gap
       throw gap
   | _ => pure ()
   match eq : q with
   | ⟨.select ⟨items,src,filter,groups,none,false,[]⟩,[],false,orders,limit,offset,[],_⟩ =>
-    let scope ← checkFrom check parents 1024 .empty src
+    let scope ← checkFromIn catalog check parents 1024 .empty src
     let levels := scope.val :: parents
     let ⟨output,pending,targets⟩ ← checkTargets check scope.val parents items groups
     if safe : filter.all (scalar (scope.val :: parents) true 256) = true then
@@ -172,35 +176,41 @@ def step (check : Check prior) : Check (Step prior) := fun parents q => do
         let count ← checkCount scope.val parents limit
         let skip ← checkCount scope.val parents offset
         if clean : keys.val = [] then
-          return ⟨output,pending,eq.symm ▸ Step.select scope.property targets safe pred.down sorts
+          return ⟨output,pending,eq.symm ▸ StepIn.select scope.property targets safe pred.down sorts
             (clean ▸ keys.property) sortColl.property count.down skip.down⟩
     throw gap
   | ⟨.values rows,[],false,[],none,none,[],false⟩ =>
     if shape : valuesShape rows = true then
       let cells ← checkRows check parents rows
       let cols ← checkValuesColumns 1024 0 (valuesTranspose cells.val)
-      return ⟨_,_,eq.symm ▸ Step.values shape cells.property cols.property⟩
+      return ⟨_,_,eq.symm ▸ StepIn.values shape cells.property cols.property⟩
     throw gap
   | ⟨.set op all a b,[],false,[],none,none,[],false⟩ =>
     let l ← check parents a
     let r ← check parents b
     let cols ← checkSetColumns 1024 op all l.pending r.pending
-    return ⟨_,_,eq.symm ▸ Step.set l.valid r.valid cols.property⟩
+    return ⟨_,_,eq.symm ▸ StepIn.set l.valid r.valid cols.property⟩
   | _ => throw gap
 
-def derive : (depth : Nat) → Check (Derivation depth)
+def deriveIn (catalog : Catalog) : (depth : Nat) → Check (DerivationIn catalog depth)
   | 0 => fun _ _ => throw exhausted
   | n+1 => fun parents q => do
-    let child ← step (derive n) parents q
+    let child ← stepIn catalog (deriveIn catalog n) parents q
     if bound : child.output.length ≤ 1664 then
       return ⟨child.output,child.pending,bound,child.valid⟩
     throw gap
 
+abbrev checkFrom (check : Check prior) := checkFromIn [] check
+abbrev step (check : Check prior) := stepIn [] check
+abbrev derive := deriveIn []
+
 /-- Uncertified failures of a child, including exhausted nesting depth,
 cannot refute the query. A rejection requires an explicit refutation. -/
-def check (q : Advanced.Query) : Option {out // Valid q out} := do
+def checkIn (catalog : Catalog) (q : Advanced.Query) : Option {out // ValidIn catalog q out} := do
   let .ok _ := RenderContract.inspectQuery q | none
-  let .ok a := derive 128 [] q | none
+  let .ok a := deriveIn catalog 128 [] q | none
   return ⟨a.output,128,a.pending,a.valid⟩
+
+def check (q : Advanced.Query) : Option {out // Valid q out} := checkIn [] q
 
 end SQLean.LateralContract

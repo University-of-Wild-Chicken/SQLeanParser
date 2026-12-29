@@ -7,9 +7,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from plpgsql_body_context import symbolic_body
+from sql_family_context import unbound
 from check_assurance_cli import EXE, EXIT_CODES, ROOT, invoke
 from check_create_schema_cli import canonical, native
 from check_plpgsql_source_bodies import SOURCES
+from check_plpgsql_polymorphic_entry_cli import UNIVERSAL, check_return
 from check_postgresql_cli import connection, sql_identifier
 from check_postgresql_grammar_cli import COMMIT, require
 from check_prepared_materialization_cli import canon
@@ -177,12 +180,20 @@ def comparison(rows):
             "transitions": transitions, "preserved": preserved, "newlyCertified": len(controls)}
 
 
+def cohort_member(row, lang):
+    """Keep all 108 original declarations, independent of new body proofs."""
+    if lang == "sql":
+        return unbound(row).get("diagnostic") == "routine_polymorphic_invocation"
+    body = symbolic_body(row["emptyCatalogContract"])
+    if "polymorphicReturn" in body:
+        require(row["sqlSha256"] in UNIVERSAL, ("unreviewed body proof", row["sqlSha256"]))
+        check_return(row["sqlSha256"], body, compact=True)
+        return True
+    return (body.get("diagnostic") or {}).get("code") == "routine_polymorphic_invocation"
+
+
 def population(report, lang):
-    def reason(row):
-        if lang == "sql":
-            return row.get("diagnostic")
-        return (row["emptyCatalogContract"]["diagnostic"] or {}).get("code")
-    rows = [r for r in report["definitions"] if reason(r) == "routine_polymorphic_invocation"]
+    rows = [r for r in report["definitions"] if cohort_member(r, lang)]
     require((len(rows), digest("".join(r["sqlSha256"] for r in rows).encode())) == COHORT[lang],
             f"{lang} polymorphic population changed")
     return rows

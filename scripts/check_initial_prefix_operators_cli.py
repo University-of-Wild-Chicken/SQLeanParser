@@ -16,6 +16,7 @@ from check_assurance_cli import EXE
 from check_initial_catalog_select_cli import direct
 from check_initial_database_transitions_cli import local_cluster
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import compare as compare_call
 from check_postgresql_grammar_cli import ROOT, require
 from check_postgresql_raw_actions_cli import digest
 
@@ -86,8 +87,17 @@ def verify(conn, binary, schema):
                         and result["evidence"] == "none" and result["externalConditions"]
                         and "outputColumns" not in result, (text, result))
             explicit, _ = typed(binary, text, schema)
-            require(explicit["status"] == "unsupported" and code(explicit) == "pg_scalar_operands"
-                    and "scalarRule" not in explicit, (text, explicit))
+            require("scalarRule" not in explicit, (text, explicit))
+            if sql == "WITH x(v) AS (SELECT ?2 * 3) SELECT * FROM no_table":
+                # The prefix operator fails first in the stock database.
+                # The supplied inventory also rules out the outer range.
+                require(explicit["status"] == "invalid" and code(explicit) == "select.missing_with_relation"
+                        and explicit["staticContract"]["missingRelation"] == ["no_table"], (text, explicit))
+            else:
+                compare_call(explicit, dict(status="prepare_error", sqlstate="42883"))
+                proof = explicit["standaloneCalls"]
+                require(proof["rule"] == "prefix-operator" and
+                        proof["priorDiagnostic"]["code"] == "pg_scalar_operands", (text, explicit))
 
     renderings = {typed(binary, q)[1] for q in EXAMPLES[:4]}
     require(len(renderings) == 1, ("spacing changed operator binding", renderings))

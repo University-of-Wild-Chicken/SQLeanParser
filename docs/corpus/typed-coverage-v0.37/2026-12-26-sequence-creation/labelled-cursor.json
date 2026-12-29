@@ -1,0 +1,765 @@
+{
+  "baseline": false,
+  "cases": [
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "6b37332a577ef8a3c942b92a8ccf99129052069a73f5abd86c846b84aa96864b",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "qualified",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "6b37332a577ef8a3c942b92a8ccf99129052069a73f5abd86c846b84aa96864b",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "quoted",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.\"select\" INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "ff0be4ccbda3f30352ca90016262a95c23406a7da12956992f2caf772bcb20e7",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "unqualified",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "fb903102c8b8b382e7a22499a18b91f11a30b318c029e9f12cb7b8b953fafd7e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"c\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"c\"; FETCH NEXT FROM \"src\".\"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "ordinary",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE c CURSOR FOR VALUES (10); n int; BEGIN OPEN c; FETCH src.c INTO n; CLOSE c; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "a062d7b37f80cf033d8b80cd3552daf9ca4319cb7f58fa05ed0e867c85961f6f",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"src\".\"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "open",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN src.select; FETCH select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "1c9919ef467620e5da5196c2b2cdc5a423e0d795138148394abb1a0d149992f8",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"src\".\"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "close",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH select INTO n; CLOSE src.select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "274c08620f057098e27ce4c8a128d65e4b002f9013a3d3ed722fe116e28807e7",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"fetch\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"fetch\"; FETCH NEXT FROM \"src\".\"fetch\" INTO \"n\"; CLOSE \"fetch\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "fetch",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE fetch CURSOR FOR VALUES (10); n int; BEGIN OPEN fetch; FETCH src.fetch INTO n; CLOSE fetch; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "e3b6888047fd7e62fe4fa6b8d0abcdc48e779a1554cca2894346763571af02fe",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"limit\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"limit\"; FETCH NEXT FROM \"src\".\"limit\" INTO \"n\"; CLOSE \"limit\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "limit",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE limit CURSOR FOR VALUES (10); n int; BEGIN OPEN limit; FETCH src.limit INTO n; CLOSE limit; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "grammar": "grammar-accepted",
+      "name": "from",
+      "native": {
+        "create": "42601"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE \"from\" CURSOR FOR VALUES (10); n int; BEGIN OPEN \"from\"; FETCH src.from INTO n; CLOSE \"from\"; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "ad7f859aa1a1e22fceb485203b00e990dc273b6920538f0ba5217306df511018",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"from\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"from\"; FETCH NEXT FROM \"src\".\"from\" INTO \"n\"; CLOSE \"from\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "quoted-from",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE \"from\" CURSOR FOR VALUES (10); n int; BEGIN OPEN \"from\"; FETCH src.\"from\" INTO n; CLOSE \"from\"; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "invalid",
+        "bodyCode": "postgresql.42601",
+        "creation": "unsupported",
+        "creationCode": "plpgsql.creation_catalog",
+        "renderedCreation": "unsupported"
+      },
+      "astSha256": "6947689b86088bec758d166a5229a9f8ca05d1bbeb59fe3e08c033a257e8a0d7",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"other\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "wrong-label",
+      "native": {
+        "create": "42601"
+      },
+      "rendered": {
+        "create": "42601"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH other.\"select\" INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "9a31fd3d949a42204fd01e9e725dbc5783cd9bbfec15188fb0d1a31c0454e07d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "loop",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.select LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "9a31fd3d949a42204fd01e9e725dbc5783cd9bbfec15188fb0d1a31c0454e07d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "quoted-loop",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.\"select\" LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "4db0098fa5c2a93671b63e5e4172a3b2fa9b99a4f704292b65c74023493ff5b6",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"user\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"user\"; FETCH NEXT FROM \"src\".\"user\" INTO \"n\"; CLOSE \"user\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "user",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE user CURSOR FOR VALUES (10); n int; BEGIN OPEN user; FETCH src.user INTO n; CLOSE user; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "7843547d3d3362a73395b13d3718457c2ec4d3829833a5d3de0b7dba0d09c6c3",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"check\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"check\"; FETCH NEXT FROM \"src\".\"check\" INTO \"n\"; CLOSE \"check\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "check",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE check CURSOR FOR VALUES (10); n int; BEGIN OPEN check; FETCH src.check INTO n; CLOSE check; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "f437b161bf1c53c71e45d8fd44bab13f47e07bda3daf491bc75e7cc4cd2b1899",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"join\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"join\"; FETCH NEXT FROM \"src\".\"join\" INTO \"n\"; CLOSE \"join\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "join",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE join CURSOR FOR VALUES (10); n int; BEGIN OPEN join; FETCH src.join INTO n; CLOSE join; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "a68d3c38312608eecf66e1853975612d6b3a12ba01feff313fa16aa9da271f79",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"next\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"next\"; FETCH NEXT FROM \"src\".\"next\" INTO \"n\"; CLOSE \"next\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "next",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE next CURSOR FOR VALUES (10); n int; BEGIN OPEN next; FETCH src.next INTO n; CLOSE next; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "6b37332a577ef8a3c942b92a8ccf99129052069a73f5abd86c846b84aa96864b",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "case-fold",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH Src.SELECT INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "f16c339fd536dd6f69abccf35cae4eebda55ecab64c5752ba4ebb299dfe9b562",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"src\".\"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"src\".\"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "all-qualified",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN src.select; FETCH src.select INTO n; CLOSE src.select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "unsupported",
+        "bodyCode": "plpgsql_cursor_binding",
+        "creation": "unsupported",
+        "creationCode": "plpgsql.creation_catalog",
+        "renderedCreation": "unsupported"
+      },
+      "astSha256": "c0012fbcce08b2e1a7d87bd4b8ef930e84089aa7037c3125b29c4b8b9dcbf0d8",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"Select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "wrong-case",
+      "native": {
+        "create": "42601"
+      },
+      "rendered": {
+        "create": "42601"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.\"Select\" INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "unsupported",
+        "bodyCode": "plpgsql_qualified_loop",
+        "creation": "unsupported",
+        "creationCode": "plpgsql.creation_catalog",
+        "renderedCreation": "unsupported"
+      },
+      "astSha256": "105014ebcd5ee39122ea593eb77816e5ce13d7f8dacc81a6ad32adbeb4e9db07",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"other\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "wrong-label-loop",
+      "native": {
+        "create": "42601"
+      },
+      "rendered": {
+        "create": "42601"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN other.select LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "unsupported",
+        "bodyCode": "plpgsql_record_scope",
+        "creation": "unsupported",
+        "creationCode": "plpgsql.creation_catalog",
+        "renderedCreation": "unsupported"
+      },
+      "astSha256": "f4a367d34efa0a7b42065d20cbd9c1a721e75f4f5226afffa3e5da5b3ab29faf",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"src\" RECORD; \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "overlap",
+      "native": {
+        "create": "42804"
+      },
+      "rendered": {
+        "create": "42804"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE src record; select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "unsupported",
+        "creationCode": "plpgsql.creation_catalog",
+        "renderedCreation": "unsupported"
+      },
+      "astSha256": "0732373f8c1bc81ea2f090fb3665e519c5d8932d26cb862a6bb3af962603f926",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN DECLARE \"select\" INTEGER := 8; BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; END; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "shadow-loop",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN DECLARE select int := 8; BEGIN FOR r IN src.select LOOP RETURN r.column1; END LOOP; END; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "f9d9050485d52fda9a952a31ec5ac88eccf69e8deb0ab40817227bf786ea1c80",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR(\"x\" INTEGER) FOR VALUES (\"x\"); BEGIN FOR \"r\" IN \"src\".\"select\"(10) LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "positional",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR(x int) FOR VALUES (x); BEGIN FOR r IN src.select(10) LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "73b3f362ebc7809434bede6aad470e7555cab2e822b113776e74c4000d60713d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR(\"x\" INTEGER) FOR VALUES (\"x\"); BEGIN FOR \"r\" IN \"src\".\"select\"(\"x\" := 10) LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "named",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR(x int) FOR VALUES (x); BEGIN FOR r IN src.select(x := 10) LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "invalid",
+        "bodyCode": "plpgsql_cursor_arguments",
+        "creation": "invalid",
+        "creationCode": "postgresql.42601",
+        "renderedCreation": "invalid"
+      },
+      "astSha256": "9c478a42ea96dd033c238213fd97a8e481c8a81e138d8687d63d67131bf81df6",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR(\"x\" INTEGER) FOR VALUES (\"x\"); BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "missing",
+      "native": {
+        "create": "42601"
+      },
+      "rendered": {
+        "create": "42601"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR(x int) FOR VALUES (x); BEGIN FOR r IN src.select LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "invalid",
+        "bodyCode": "plpgsql_cursor_arguments",
+        "creation": "invalid",
+        "creationCode": "postgresql.42601",
+        "renderedCreation": "invalid"
+      },
+      "astSha256": "defc85393c7bf45b1342af937d19f46a6d41e4d47a6559b8161446b8a843d086",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"src\".\"select\"(10) LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "excess",
+      "native": {
+        "create": "42601"
+      },
+      "rendered": {
+        "create": "42601"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.select(10) LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "unsupported",
+        "creationCode": "plpgsql.creation_catalog",
+        "renderedCreation": "unsupported"
+      },
+      "astSha256": "b9ff274629a73d1f9b9d77886e7f288ef4f158ba2e641ea9af3ead808d45d63f",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN DECLARE \"select\" INTEGER := 8; BEGIN OPEN \"src\".\"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"src\".\"select\"; END; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "nested-shadow",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN DECLARE select int := 8; BEGIN OPEN src.select; FETCH src.select INTO n; CLOSE src.select; END; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "assurance": {
+        "body": "valid",
+        "bodyCode": null,
+        "creation": "valid",
+        "creationCode": null,
+        "renderedCreation": "valid"
+      },
+      "astSha256": "67f7e19256f136e669c125002c188b9a3591a115c56cac36ffb857f5c4636d37",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"x.y\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"x.y\"; FETCH NEXT FROM \"src\".\"x.y\" INTO \"n\"; CLOSE \"x.y\"; RETURN \"n\"; END \"src\"; END';",
+      "exactRoundTrip": true,
+      "grammar": "grammar-accepted",
+      "name": "quoted-dot",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE \"x.y\" CURSOR FOR VALUES (10); n int; BEGIN OPEN \"x.y\"; FETCH src.\"x.y\" INTO n; CLOSE \"x.y\"; RETURN n; END src $$;",
+      "typed": "typed"
+    }
+  ],
+  "checkFunctionBodies": true,
+  "counts": {
+    "accepted": {
+      "typed": 22
+    },
+    "body": {
+      "valid": 22
+    },
+    "negativeControls": {
+      "42601": 6,
+      "42804": 1
+    },
+    "registration": {
+      "unsupported": 2,
+      "valid": 20
+    }
+  },
+  "ordinaryRole": "regular",
+  "parserSha256": "266e31d225e722b5a5b5ee56ad2004173cce9542c2c2393bf8264b4fe9e00014",
+  "pin": "96993bda453a8c9187a8cdc5947fb4863a3572eb7947dbd94a4c3f2882f125bd",
+  "postgres": 160015,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "snapshot": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tableNamespace": {
+      "createSchemas": [
+        "public",
+        "pg_temp"
+      ],
+      "creationSchema": "public",
+      "namespaces": [
+        "public",
+        "pg_temp"
+      ],
+      "relations": [],
+      "searchPath": [
+        "public"
+      ],
+      "types": []
+    },
+    "tables": []
+  }
+}

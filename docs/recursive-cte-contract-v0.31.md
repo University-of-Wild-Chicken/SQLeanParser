@@ -101,9 +101,23 @@ An explicitly supplied table catalog leaves user type visibility open.
 The `sqlean-pg16-cycle-type-lookup-v0.1` refutation requires a complete
 `typeCatalog` with an effective search path starting at `pg_catalog` and
 every path entry in `closedNamespaces`. A matching enum, other type or
-relation row type prevents this absence proof. Unrecognized input formats,
-open lookup paths and unresolved recursive dependencies can still yield
-Unsupported.
+relation row type prevents this absence proof.
+
+For a SELECT whose first WITH definition carries CYCLE without RECURSIVE,
+[`QueryClauseExclusions.cycle_excludes`](../SQLean/QueryClauseExclusions.lean)
+proves that the ordinary CTE validity judgment cannot hold. When type
+lookup is open, `cycle.nonrecursive` excludes success without selecting
+the first SQLSTATE. A missing type can yield `42704`, an invalid numeric
+input `22P02`, or an incompatible pair `42804`. A registered numeric
+domain with convertible inputs reaches the nonrecursive CYCLE error
+`42601`. Queries with RECURSIVE and unresolved mark semantics can still
+yield Unsupported.
+
+The [clause checks](../scripts/check_initial_utility_queries_cli.py)
+also exercise GROUP BY DEFAULT and HAVING DEFAULT under both compact
+catalog spellings. For a source-free SELECT of literals or a zero-column
+SELECT, DEFAULT is misplaced. A lone unqualified star without FROM
+fails first. Both outcomes carry `42601`.
 
 [The mark controls](../scripts/check_cycle_marks_cli.py) compare source
 and canonical output names, type identities, modifiers and first errors

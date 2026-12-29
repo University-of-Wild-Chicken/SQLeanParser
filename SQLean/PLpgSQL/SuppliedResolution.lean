@@ -137,6 +137,16 @@ def recordConditions := [
   "After installation the two arguments are non-null anonymous records with the supplied ordered integer fields. Individual fields may be NULL.",
   "The comparison uses the stock PostgreSQL 16.15 record operators and integer ordering. No dropped fields, expression side effects or custom output hooks are involved."]
 
+def comparisonRequirements? (r : Routine) : Option Json := do
+  let op ← recordOp? r
+  let symbol ← match op with
+    | .eq => some "=" | .ne => some "<>" | .lt => some "<" | .le => some "<="
+    | .gt => some ">" | .ge => some ">=" | _ => none
+  return Json.mkObj [("kind","composite-comparison"),("stage","function-invocation"),
+    ("invocation","unresolved"),("operator",toJson symbol),("conditions",toJson recordConditions),
+    ("obligations",toJson ["Supply two field vectors and their ordered plpgsqlRecordArgumentTypes.",
+      "Compare left to right with NULL fields last. Type and arity mismatches matter only if reached."])]
+
 /- A supplied registry on its own need not be exhaustive. Require both
 the installed routine and a closed lookup (including type coercion)
 for this particular unqualified callee. -/
@@ -274,20 +284,37 @@ private def branch? (ctx : Context) (locals : Locals) :
     | _ => none
     return .caught recovery
 
-def absentCall? (schema : String) (r : Routine) : Option (AbsentCall schema r) := do
+/-- All program-side evidence for the first callee, prior to any
+assumption about its presence in a particular caller's registry. -/
+structure OpenCall (r : Routine) where
+  ctx : Context
+  inputs : RoutineContract.plContext? r = some ctx
+  plan : FirstCall
+  entry : first? r ctx = some plan
+  failure : Initial.missingCall (scope r plan) [plan.name] plan.args = some (.lookup (.noRoutine plan.name))
+  branch : Exit ctx plan.locals plan.protectedBy
+
+def openCall? (r : Routine) : Option (OpenCall r) := do
   match inputs : RoutineContract.plContext? r with
   | none => none
   | some ctx =>
     match entry : first? r ctx with
     | none => none
     | some p =>
-      if closed : supplied? schema r = some p.name then
-        match failed : Initial.missingCall (scope r p) [p.name] p.args with
-        | none => none
-        | some _ =>
-          let h := (Initial.missingCall_bound failed).2.2.2
-          return ⟨ctx,inputs,p,entry,closed,failed.trans (congrArg some h),← branch? ctx p.locals p.protectedBy⟩
-      none
+      match failed : Initial.missingCall (scope r p) [p.name] p.args with
+      | none => none
+      | some _ =>
+        let h := (Initial.missingCall_bound failed).2.2.2
+        return ⟨ctx,inputs,p,entry,failed.trans (congrArg some h),← branch? ctx p.locals p.protectedBy⟩
+
+def OpenCall.specialize (w : OpenCall r) (closed : supplied? schema r = some w.plan.name) :
+    AbsentCall schema r :=
+  ⟨w.ctx,w.inputs,w.plan,w.entry,closed,w.failure,w.branch⟩
+
+def absentCall? (schema : String) (r : Routine) : Option (AbsentCall schema r) := do
+  let w ← openCall? r
+  if closed : supplied? schema r = some w.plan.name then return w.specialize closed
+  none
 
 def Exit.action? {ctx locals h} : Exit ctx locals h → Option PLProgram
   | .caught proof => some proof.choice.action
@@ -323,7 +350,7 @@ structure Guarded where
   bound : Nat
   step : Nat
 
-private def guarded? (schema : String) (r : Routine) : Option Guarded := do
+def guardShape? (r : Routine) : Option (Name × Nat × Nat) := do
   let t : DataType := ⟨.named none "float8",[]⟩
   guard (entryHeader r && r.properties.isEmpty &&
     r.arguments == [⟨none,t,.input⟩] && r.result == .scalar t)
@@ -332,6 +359,10 @@ private def guarded? (schema : String) (r : Routine) : Option Guarded := do
       (.returnValue (.call [name] [.binary .sub b (.literal (.int step))]) .done)
       (.returnValue c .done) .done) := r.body | none
   guard (TableNamespace.idOK name && a == arg && b == arg && c == arg && n ≤ 2147483647 && step ≤ 2147483647)
+  return (name,n,step)
+
+private def guarded? (schema : String) (r : Routine) : Option Guarded := do
+  let (name,n,step) ← guardShape? r
   let obj ← (Json.parse schema >>= Json.getObj?).toOption
   let raw ← obj.get? "routineInvocationArguments"
   let [v] := (← raw.getArr?.toOption).toList | none
@@ -383,5 +414,39 @@ def GuardedCall.report {schema r} (c : GuardedCall schema r) : Json :=
 def GuardedCall.conditions {schema r} (c : GuardedCall schema r) : List String :=
   ["One invocation after installation, with SQL NULL or an exactly representable integer-valued float8 argument and stock PostgreSQL 16.15 comparisons and subtraction."] ++
     if c.issue.isSome then absenceConditions else []
+
+theorem OpenCall.caught_iff {schema r} (w : OpenCall r)
+    (closed : supplied? schema r = some w.plan.name) :
+    (w.specialize closed).issue.isNone = true ↔ w.branch.action?.isSome = true := by
+  unfold AbsentCall.issue OpenCall.specialize
+  cases w.branch.action? <;> rfl
+
+def OpenCall.report (w : OpenCall r) := Json.mkObj [
+  ("kind","callee-lookup"),("stage","function-invocation"),("callee",toJson w.plan.name),
+  ("arity",toJson w.plan.args.length),("caughtIfMissing",toJson w.branch.action?.isSome),
+  ("conditions",toJson absenceConditions),
+  ("obligations",toJson ["Supply routineInvocationArguments and a registry containing this routine. Close all visible overloads and coercion types of the first callee with plpgsqlRoutineAbsence."])]
+
+structure OpenGuard (r : Routine) where
+  name : Name
+  bound : Nat
+  step : Nat
+  shape : guardShape? r = some (name,bound,step)
+  other : name ≠ r.name
+  noRoutine : name ∉ InitialCatalog.routineNames
+  noType : name ∉ InitialCatalog.catalogNames
+
+def openGuard? (r : Routine) : Option (OpenGuard r) := do
+  match shape : guardShape? r with
+  | some (name,n,k) =>
+    if valid : name ≠ r.name ∧ name ∉ InitialCatalog.routineNames ∧ name ∉ InitialCatalog.catalogNames then
+      return ⟨name,n,k,shape,valid.1,valid.2.1,valid.2.2⟩
+    none
+  | none => none
+
+def OpenGuard.report (w : OpenGuard r) := Json.mkObj [
+  ("kind","guarded-callee"),("stage","function-invocation"),("callee",toJson w.name),
+  ("above",toJson w.bound),("subtract",toJson w.step),("conditions",toJson absenceConditions),
+  ("obligations",toJson ["Supply a NULL or integer-valued float8 argument. Only the branch above the threshold requires a self registry and complete callee absence."])]
 
 end SQLean.PLpgSQL.SuppliedResolution

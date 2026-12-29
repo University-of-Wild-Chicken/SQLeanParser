@@ -1,0 +1,926 @@
+{
+  "scope": "Three commands by four assignment forms by four wrappers. Only native successes enter typed counts. No static verdict is scored.",
+  "serverVersionNum": 160015,
+  "nativeSetup": [
+    "CREATE TYPE cell AS (x int)",
+    "CREATE TABLE dst(id int PRIMARY KEY, c cell, a cell[])",
+    "INSERT INTO dst(id) VALUES (1)"
+  ],
+  "nativeMode": "Rollback per spelling. Direct and executed PREPARE return (2,3). COPY streams 2, tab, 3, newline. EXPLAIN plans without changing the row.",
+  "binarySha256": {
+    "prior": "ca3aed83e06196f293e06c187910191102c2797a51c5ef6f33c660c3f772b938",
+    "first": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+  },
+  "probeSha256": "56528f982ae6ae552264d30daf7623724551697aa47f4dca391c6d43b885d245",
+  "nativeCounts": {
+    "00000": 48
+  },
+  "typedCounts": {
+    "prior": {
+      "typed": 38,
+      "typed-unavailable": 10
+    },
+    "first": {
+      "typed": 38,
+      "typed-unavailable": 10
+    }
+  },
+  "canonicalNativeRoundTrips": {
+    "prior": 38,
+    "first": 38
+  },
+  "cases": [
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "wholeColumns",
+      "wrapper": "copy",
+      "sql": "COPY (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "COPY (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") TO STDOUT;",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "COPY (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") TO STDOUT;",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "separateFields",
+      "wrapper": "copy",
+      "sql": "COPY (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 72 }\n  { position := { offset := 63, line := 1, column := 64 }, message := \"expected =\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 72 }\n  { position := { offset := 63, line := 1, column := 64 }, message := \"expected =\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupRow",
+      "wrapper": "copy",
+      "sql": "COPY (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 80 }\n  { position := { offset := 71, line := 1, column := 72 }, message := \"expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 80 }\n  { position := { offset := 71, line := 1, column := 72 }, message := \"expected identifier\" }"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "wrapper": "direct",
+      "sql": "UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "update",
+      "assignment": "groupSelect",
+      "wrapper": "copy",
+      "sql": "COPY (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 84 }\n  { position := { offset := 75, line := 1, column := 76 }, message := \"expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 84 }\n  { position := { offset := 75, line := 1, column := 76 }, message := \"expected identifier\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "wholeColumns",
+      "wrapper": "copy",
+      "sql": "COPY (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "COPY (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") TO STDOUT;",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "COPY (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\") TO STDOUT;",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "separateFields",
+      "wrapper": "copy",
+      "sql": "COPY (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 118 }\n  { position := { offset := 109, line := 1, column := 110 }, message := \"expected =\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 118 }\n  { position := { offset := 109, line := 1, column := 110 }, message := \"expected =\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupRow",
+      "wrapper": "copy",
+      "sql": "COPY (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 126 }\n  { position := { offset := 117, line := 1, column := 118 }, message := \"expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 126 }\n  { position := { offset := 117, line := 1, column := 118 }, message := \"expected identifier\" }"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "wrapper": "direct",
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "upsert",
+      "assignment": "groupSelect",
+      "wrapper": "copy",
+      "sql": "COPY (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 130 }\n  { position := { offset := 121, line := 1, column := 122 }, message := \"expected identifier\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 130 }\n  { position := { offset := 121, line := 1, column := 122 }, message := \"expected identifier\" }"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "wholeColumns",
+      "wrapper": "direct",
+      "sql": "WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"v\"(\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"v\"(\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "wholeColumns",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "wholeColumns",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\"(\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\"(\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "wholeColumns",
+      "wrapper": "copy",
+      "sql": "COPY (WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 180 }\n  { position := { offset := 171, line := 1, column := 172 }, message := \"expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 180 }\n  { position := { offset := 171, line := 1, column := 172 }, message := \"expected select\" }"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "separateFields",
+      "wrapper": "direct",
+      "sql": "WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "separateFields",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "separateFields",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "separateFields",
+      "wrapper": "copy",
+      "sql": "COPY (WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 160 }\n  { position := { offset := 151, line := 1, column := 152 }, message := \"expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 160 }\n  { position := { offset := 151, line := 1, column := 152 }, message := \"expected select\" }"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupRow",
+      "wrapper": "direct",
+      "sql": "WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupRow",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupRow",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupRow",
+      "wrapper": "copy",
+      "sql": "COPY (WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 168 }\n  { position := { offset := 159, line := 1, column := 160 }, message := \"expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 168 }\n  { position := { offset := 159, line := 1, column := 160 }, message := \"expected select\" }"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupSelect",
+      "wrapper": "direct",
+      "sql": "WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupSelect",
+      "wrapper": "prepare",
+      "sql": "PREPARE grouped_probe AS WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "PREPARE \"grouped_probe\" AS WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupSelect",
+      "wrapper": "explain",
+      "sql": "EXPLAIN (COSTS OFF) WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x",
+      "native": "00000",
+      "prior": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      },
+      "first": {
+        "status": "typed",
+        "canonical": "EXPLAIN (COSTS OFF) WITH \"v\" (\"i\") AS (VALUES (1)) INSERT INTO \"dst\" (\"id\") SELECT \"i\" FROM \"v\" WHERE TRUE ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\", ((\"a\")[1]).\"x\";",
+        "roundTrip": true,
+        "canonicalNative": "00000"
+      }
+    },
+    {
+      "command": "withUpsert",
+      "assignment": "groupSelect",
+      "wrapper": "copy",
+      "sql": "COPY (WITH v(i) AS (VALUES (1)) INSERT INTO dst(id) SELECT i FROM v WHERE true ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x,(a[1]).x) TO STDOUT",
+      "native": "00000",
+      "prior": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 172 }\n  { position := { offset := 163, line := 1, column := 164 }, message := \"expected select\" }"
+      },
+      "first": {
+        "status": "typed-unavailable",
+        "exit": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 172 }\n  { position := { offset := 163, line := 1, column := 164 }, message := \"expected select\" }"
+      }
+    }
+  ]
+}

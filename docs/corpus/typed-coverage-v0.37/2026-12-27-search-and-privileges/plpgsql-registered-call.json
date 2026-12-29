@@ -1,0 +1,549 @@
+{
+  "baseline": false,
+  "bodyCounts": {
+    "invalid": 8,
+    "valid": 4
+  },
+  "cases": [
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "leaker_2",
+          "handled": true,
+          "site": "field-selection",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "call": "leaker_1(true)",
+      "canonical": "CREATE FUNCTION \"leaker_1\"(\"fail\" \"bool\") RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"v_var\" INTEGER; BEGIN BEGIN \"v_var\" := (\"leaker_2\"(\"fail\")).\"error_code\"; EXCEPTION WHEN OTHERS THEN RETURN 0; END; RETURN 1; END; END';",
+      "index": 3507,
+      "native": {
+        "invoke": "00000",
+        "registration": {
+          "args": [
+            16
+          ],
+          "kind": "f",
+          "name": "leaker_1",
+          "result": 23,
+          "schema": "public",
+          "set": false
+        },
+        "value": "0"
+      },
+      "sql": "CREATE FUNCTION leaker_1(fail BOOL) RETURNS INTEGER AS $$\nDECLARE\n  v_var INTEGER;\nBEGIN\n  BEGIN\n    v_var := (leaker_2(fail)).error_code;\n  EXCEPTION\n    WHEN others THEN RETURN 0;\n  END;\n  RETURN 1;\nEND;\n$$ LANGUAGE plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 0,
+          "callee": "unwanted_grant",
+          "handled": true,
+          "site": "perform",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "call": "unwanted_grant_nofail(7)",
+      "canonical": "CREATE FUNCTION \"unwanted_grant_nofail\"(INTEGER) RETURNS INTEGER IMMUTABLE LANGUAGE plpgsql AS 'BEGIN BEGIN PERFORM \"unwanted_grant\"(); RAISE WARNING ''owned''; RETURN 1; EXCEPTION WHEN OTHERS THEN RETURN 2; END; END';",
+      "index": 3709,
+      "native": {
+        "invoke": "00000",
+        "registration": {
+          "args": [
+            23
+          ],
+          "kind": "f",
+          "name": "unwanted_grant_nofail",
+          "result": 23,
+          "schema": "public",
+          "set": false
+        },
+        "value": "2"
+      },
+      "sql": "CREATE FUNCTION unwanted_grant_nofail(int) RETURNS int\n\tIMMUTABLE LANGUAGE plpgsql AS $$\nBEGIN\n\tPERFORM unwanted_grant();\n\tRAISE WARNING 'owned';\n\tRETURN 1;\nEXCEPTION WHEN OTHERS THEN\n\tRETURN 2;\nEND$$;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'error1'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "error1",
+          "handled": false,
+          "site": "return",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "error2('input')",
+      "canonical": "CREATE FUNCTION \"error2\"(\"p_name_table\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN RETURN \"error1\"(\"p_name_table\"); END';",
+      "index": 26361,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            25
+          ],
+          "kind": "f",
+          "name": "error2",
+          "result": 25,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create function error2(p_name_table text) returns text language plpgsql as $$\nbegin\n  return error1(p_name_table);\nend$$;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'return_refcursor'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "return_refcursor",
+          "handled": false,
+          "site": "perform",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "refcursor_test1('c')",
+      "canonical": "CREATE FUNCTION \"refcursor_test1\"(\"refcursor\") RETURNS \"refcursor\" LANGUAGE plpgsql AS 'BEGIN PERFORM \"return_refcursor\"($1); RETURN $1; END';",
+      "index": 26533,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            1790
+          ],
+          "kind": "f",
+          "name": "refcursor_test1",
+          "result": 1790,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create function refcursor_test1(refcursor) returns refcursor as $$\nbegin\n    perform return_refcursor($1);\n    return $1;\nend\n$$ language plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'sp_id_user'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "sp_id_user",
+          "handled": false,
+          "site": "assignment",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "sp_add_user('alice')",
+      "canonical": "CREATE FUNCTION \"sp_add_user\"(\"a_login\" TEXT) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"my_id_user\" INTEGER; BEGIN \"my_id_user\" := \"sp_id_user\"(\"a_login\"); IF (\"my_id_user\" > 0) THEN RETURN (-1); END IF; INSERT INTO \"users\" (\"login\") VALUES (\"a_login\"); \"my_id_user\" := \"sp_id_user\"(\"a_login\"); IF (\"my_id_user\" = 0) THEN RETURN (-2); END IF; RETURN \"my_id_user\"; END; END';",
+      "index": 26555,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            25
+          ],
+          "kind": "f",
+          "name": "sp_add_user",
+          "result": 23,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create function sp_add_user(a_login text) returns int as $$\ndeclare my_id_user int;\nbegin\n  my_id_user = sp_id_user( a_login );\n  IF  my_id_user > 0 THEN\n    RETURN -1;  -- error code for existing user\n  END IF;\n  INSERT INTO users ( login ) VALUES ( a_login );\n  my_id_user = sp_id_user( a_login );\n  IF  my_id_user = 0 THEN\n    RETURN -2;  -- error code for insertion failure\n  END IF;\n  RETURN my_id_user;\nend$$ language plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 0,
+          "callee": "zero_divide",
+          "handled": true,
+          "site": "perform",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "call": "stacked_diagnostics_test()",
+      "canonical": "CREATE FUNCTION \"stacked_diagnostics_test\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"_sqlstate\" TEXT; \"_message\" TEXT; \"_context\" TEXT; BEGIN PERFORM \"zero_divide\"(); EXCEPTION WHEN OTHERS THEN GET STACKED DIAGNOSTICS \"_sqlstate\" = RETURNED_SQLSTATE, \"_message\" = MESSAGE_TEXT, \"_context\" = PG_EXCEPTION_CONTEXT; RAISE NOTICE ''sqlstate: %, message: %, context: [%]'', \"_sqlstate\", \"_message\", \"replace\"(\"_context\", ''\n'', '' <- ''); END; END';",
+      "index": 26564,
+      "native": {
+        "invoke": "00000",
+        "registration": {
+          "args": [],
+          "kind": "f",
+          "name": "stacked_diagnostics_test",
+          "result": 2278,
+          "schema": "public",
+          "set": false
+        },
+        "value": ""
+      },
+      "sql": "create function stacked_diagnostics_test() returns void as $$\ndeclare _sqlstate text;\n        _message text;\n        _context text;\nbegin\n  perform zero_divide();\nexception when others then\n  get stacked diagnostics\n        _sqlstate = returned_sqlstate,\n        _message = message_text,\n        _context = pg_exception_context;\n  raise notice 'sqlstate: %, message: %, context: [%]',\n    _sqlstate, _message, replace(_context, E'\\n', ' <- ');\nend;\n$$ language plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'return_unnamed_refcursor'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 0,
+          "callee": "return_unnamed_refcursor",
+          "handled": false,
+          "site": "assignment",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "use_refcursor('c')",
+      "canonical": "CREATE FUNCTION \"use_refcursor\"(\"rc\" \"refcursor\") RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"rc\" \"refcursor\"; \"x\" RECORD; BEGIN \"rc\" := \"return_unnamed_refcursor\"(); FETCH NEXT FROM \"rc\" INTO \"x\"; RETURN \"x\".\"a\"; END; END';",
+      "index": 26632,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            1790
+          ],
+          "kind": "f",
+          "name": "use_refcursor",
+          "result": 23,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create function use_refcursor(rc refcursor) returns int as $$\ndeclare\n    rc refcursor;\n    x record;\nbegin\n    rc := return_unnamed_refcursor();\n    fetch next from rc into x;\n    return x.a;\nend\n$$ language plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'explain_analyze_inc_sort_nodes'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "explain_analyze_inc_sort_nodes",
+          "handled": false,
+          "site": "range-function-argument",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "explain_analyze_inc_sort_nodes_verify_invariants('q')",
+      "canonical": "CREATE OR REPLACE FUNCTION \"explain_analyze_inc_sort_nodes_verify_invariants\"(\"query\" TEXT) RETURNS \"bool\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"node\" JSONB; \"group_stats\" JSONB; \"group_key\" TEXT; \"space_key\" TEXT; BEGIN FOR \"node\" IN SELECT * FROM \"jsonb_array_elements\"(\"explain_analyze_inc_sort_nodes\"(\"query\")) AS \"t\" LOOP FOR \"group_key\" IN SELECT \"unnest\"(CAST(ARRAY[''Full-sort Groups'', ''Pre-sorted Groups''] AS TEXT[])) AS \"t\" LOOP \"group_stats\" := (\"node\" -> \"group_key\"); FOR \"space_key\" IN SELECT \"unnest\"(CAST(ARRAY[''Sort Space Memory'', ''Sort Space Disk''] AS TEXT[])) AS \"t\" LOOP IF (CAST(((\"group_stats\" -> \"space_key\") -> ''Peak Sort Space Used'') AS BIGINT) < CAST(((\"group_stats\" -> \"space_key\") -> ''Peak Sort Space Used'') AS BIGINT)) THEN RAISE EXCEPTION ''% has invalid max space < average space'', \"group_key\"; END IF; END LOOP; END LOOP; END LOOP; RETURN TRUE; END; END';",
+      "index": 26938,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            25
+          ],
+          "kind": "f",
+          "name": "explain_analyze_inc_sort_nodes_verify_invariants",
+          "result": 16,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create or replace function explain_analyze_inc_sort_nodes_verify_invariants(query text)\nreturns bool language plpgsql\nas\n$$\ndeclare\n  node jsonb;\n  group_stats jsonb;\n  group_key text;\n  space_key text;\nbegin\n  for node in select * from jsonb_array_elements(explain_analyze_inc_sort_nodes(query)) t loop\n    for group_key in select unnest(array['Full-sort Groups', 'Pre-sorted Groups']::text[]) t loop\n      group_stats := node->group_key;\n      for space_key in select unnest(array['Sort Space Memory', 'Sort Space Disk']::text[]) t loop\n        if (group_stats->space_key->'Peak Sort Space Used')::bigint < (group_stats->space_key->'Peak Sort Space Used')::bigint then\n          raise exception '% has invalid max space < average space', group_key;\n        end if;\n      end loop;\n    end loop;\n  end loop;\n  return true;\nend;\n$$;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'explain_analyze_inc_sort_nodes'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "explain_analyze_inc_sort_nodes",
+          "handled": false,
+          "site": "range-function-argument",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "explain_analyze_inc_sort_nodes_without_memory('q')",
+      "canonical": "CREATE OR REPLACE FUNCTION \"explain_analyze_inc_sort_nodes_without_memory\"(\"query\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"nodes\" JSONB := CAST(''[]'' AS JSONB); \"node\" JSONB; \"group_key\" TEXT; \"space_key\" TEXT; BEGIN FOR \"node\" IN SELECT * FROM \"jsonb_array_elements\"(\"explain_analyze_inc_sort_nodes\"(\"query\")) AS \"t\" LOOP FOR \"group_key\" IN SELECT \"unnest\"(CAST(ARRAY[''Full-sort Groups'', ''Pre-sorted Groups''] AS TEXT[])) AS \"t\" LOOP FOR \"space_key\" IN SELECT \"unnest\"(CAST(ARRAY[''Sort Space Memory'', ''Sort Space Disk''] AS TEXT[])) AS \"t\" LOOP \"node\" := \"jsonb_set\"(\"node\", ARRAY[\"group_key\", \"space_key\", ''Average Sort Space Used''], ''\"NN\"'', FALSE); \"node\" := \"jsonb_set\"(\"node\", ARRAY[\"group_key\", \"space_key\", ''Peak Sort Space Used''], ''\"NN\"'', FALSE); END LOOP; END LOOP; \"nodes\" := (\"nodes\" || \"node\"); END LOOP; RETURN \"nodes\"; END; END';",
+      "index": 26939,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            25
+          ],
+          "kind": "f",
+          "name": "explain_analyze_inc_sort_nodes_without_memory",
+          "result": 3802,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create or replace function explain_analyze_inc_sort_nodes_without_memory(query text)\nreturns jsonb language plpgsql\nas\n$$\ndeclare\n  nodes jsonb := '[]'::jsonb;\n  node jsonb;\n  group_key text;\n  space_key text;\nbegin\n  for node in select * from jsonb_array_elements(explain_analyze_inc_sort_nodes(query)) t loop\n    for group_key in select unnest(array['Full-sort Groups', 'Pre-sorted Groups']::text[]) t loop\n      for space_key in select unnest(array['Sort Space Memory', 'Sort Space Disk']::text[]) t loop\n        node := jsonb_set(node, array[group_key, space_key, 'Average Sort Space Used'], '\"NN\"', false);\n        node := jsonb_set(node, array[group_key, space_key, 'Peak Sort Space Used'], '\"NN\"', false);\n      end loop;\n    end loop;\n    nodes := nodes || node;\n  end loop;\n  return nodes;\nend;\n$$;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'inner_func'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "inner_func",
+          "handled": false,
+          "site": "assignment",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "outer_func(2)",
+      "canonical": "CREATE OR REPLACE FUNCTION \"outer_func\"(INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"myresult\" INTEGER; BEGIN RAISE NOTICE ''calling down into inner_func()''; \"myresult\" := \"inner_func\"($1); RAISE NOTICE ''inner_func() done''; RETURN \"myresult\"; END; END';",
+      "index": 26971,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            23
+          ],
+          "kind": "f",
+          "name": "outer_func",
+          "result": 23,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create or replace function outer_func(int)\nreturns int as $$\ndeclare\n  myresult int;\nbegin\n  raise notice 'calling down into inner_func()';\n  myresult := inner_func($1);\n  raise notice 'inner_func() done';\n  return myresult;\nend;\n$$ language plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'outer_func'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 1,
+          "callee": "outer_func",
+          "handled": false,
+          "site": "assignment",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "call": "outer_outer_func(3)",
+      "canonical": "CREATE OR REPLACE FUNCTION \"outer_outer_func\"(INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"myresult\" INTEGER; BEGIN RAISE NOTICE ''calling down into outer_func()''; \"myresult\" := \"outer_func\"($1); RAISE NOTICE ''outer_func() done''; RETURN \"myresult\"; END; END';",
+      "index": 26972,
+      "native": {
+        "invoke": "42883",
+        "registration": {
+          "args": [
+            23
+          ],
+          "kind": "f",
+          "name": "outer_outer_func",
+          "result": 23,
+          "schema": "public",
+          "set": false
+        }
+      },
+      "sql": "create or replace function outer_outer_func(int)\nreturns int as $$\ndeclare\n  myresult int;\nbegin\n  raise notice 'calling down into outer_func()';\n  myresult := outer_func($1);\n  raise notice 'outer_func() done';\n  return myresult;\nend;\n$$ language plpgsql;"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The application namespace inventory and public routine registry are complete. PostgreSQL 16.15 system catalogs, public type usage, trusted PL/pgSQL and its validator are stock. The current ordinary role has the listed schema privileges and check_function_bodies is on.",
+          "An explicit pg_temp entry represents a fresh private namespace. Its CREATE privilege represents database TEMP permission. No event triggers or concurrent catalog changes intervene.",
+          "First entry after registration with the same complete routine and type inventories, effective public search path and stock PostgreSQL 16.15 system objects. No temporary objects or intervening catalog changes.",
+          "The function is invoked with well-typed arguments and normal resources. No hooks, cancellation, diagnostics failures or caller-dependent side effects intervene."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "registeredCall": {
+          "arguments": 0,
+          "callee": "raise_test",
+          "handled": true,
+          "site": "perform",
+          "sqlstate": "42883"
+        },
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "call": "stacked_diagnostics_test()",
+      "canonical": "CREATE OR REPLACE FUNCTION \"stacked_diagnostics_test\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"_detail\" TEXT; \"_hint\" TEXT; \"_message\" TEXT; BEGIN PERFORM \"raise_test\"(); EXCEPTION WHEN OTHERS THEN GET STACKED DIAGNOSTICS \"_message\" = MESSAGE_TEXT, \"_detail\" = PG_EXCEPTION_DETAIL, \"_hint\" = PG_EXCEPTION_HINT; RAISE NOTICE ''message: %, detail: %, hint: %'', \"_message\", \"_detail\", \"_hint\"; END; END';",
+      "index": 27023,
+      "native": {
+        "invoke": "00000",
+        "registration": {
+          "args": [],
+          "kind": "f",
+          "name": "stacked_diagnostics_test",
+          "result": 2278,
+          "schema": "public",
+          "set": false
+        },
+        "value": ""
+      },
+      "sql": "create or replace function stacked_diagnostics_test() returns void as $$\ndeclare _detail text;\n        _hint text;\n        _message text;\nbegin\n  perform raise_test();\nexception when others then\n  get stacked diagnostics\n        _message = message_text,\n        _detail = pg_exception_detail,\n        _hint = pg_exception_hint;\n  raise notice 'message: %, detail: %, hint: %', _message, _detail, _hint;\nend;\n$$ language plpgsql;"
+    }
+  ],
+  "parserSha256": "cdf49e1ac8ab1905cfc324a38730e87cf855052e06e9a2e208104a1cc7f2fcd2",
+  "pin": "02e8aa73c0140efc6116423b344f9431bfafb1fb4c0932a8f0156dbd759d7059",
+  "postgres": 160015,
+  "snapshot": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tableNamespace": {
+      "createSchemas": [
+        "public",
+        "pg_temp"
+      ],
+      "creationSchema": "public",
+      "namespaces": [
+        "public",
+        "pg_temp"
+      ],
+      "relations": [],
+      "searchPath": [
+        "public"
+      ],
+      "types": []
+    },
+    "tables": []
+  }
+}

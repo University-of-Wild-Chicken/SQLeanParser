@@ -8,7 +8,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_plpgsql_body_corpus import SOURCE, statements
 from check_plpgsql_foreach_rows_cli import DESCRIPTOR
 from check_postgresql_cli import connection
@@ -112,7 +112,7 @@ def probe(pg, sql, literal, code, notices):
 def scenarios(line, info):
     integer = {"tables": [], "routineInvocationTypes": ["integer[]"]}
     composite = {"tables": [], "plpgsqlArrayInvocation": info}
-    yield {"tables": []}, "open", None
+    yield {"tables": []}, ("rejection" if line == 3979 else "open"), None
     if line == 4029:
         yield integer, "record", None
         yield composite, "record", None
@@ -133,6 +133,7 @@ def scenarios(line, info):
 
 
 def check(path, line, sql, schema, mode, expected):
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text(json.dumps(schema))
     extra = ["--schema", str(path)]
     target, width = TARGETS[line]
@@ -142,7 +143,7 @@ def check(path, line, sql, schema, mode, expected):
         assert run.returncode == EXIT_CODES[out["status"]], (sql, out)
         creation = out.pop("creationAssurance")
         assert out["stage"] == "plpgsql-body" and creation["stage"] == "plpgsql-creation"
-        assert creation["status"] == "unsupported"
+        check_registration(EXE, schema, sql, creation)
         if mode == "actual":
             _, code, notices = expected
             value = schema["plpgsqlForeachArray"]
@@ -155,11 +156,20 @@ def check(path, line, sql, schema, mode, expected):
             else:
                 assert out["status"] == ("invalid" if level == "contract" else "rejected")
                 assert out["diagnostic"]["code"] == "postgresql." + code
+        elif mode == "rejection":
+            assert out["status"] == ("invalid" if level == "contract" else "rejected")
+            assert out["diagnostic"]["code"] == "plpgsql_foreach_rejection" and out["externalConditions"]
+            assert "staticContract" not in out and "foreachInvocation" not in out
+            assert out["foreachRejection"] == dict(target=target, slice=width, scope="every-array",
+                stage="function-invocation", iterations=0, notices=[], possibleSqlstates=["22004", "2202E", "42804"])
         else:
-            assert out["status"] == "unsupported" and "foreachInvocation" not in out
+            from plpgsql_body_context import stock_obligation
+            site = "compilation" if line == 4058 else "call"
+            pending = stock_obligation(sql, out, site) if mode == "open" else out
+            assert pending["status"] == "unsupported" and "foreachInvocation" not in out
             reason = {"open": "routine_plpgsql_arguments", "record": "plpgsql_foreach_record",
                       "guard": "plpgsql_foreach_value"}[mode]
-            assert out["diagnostic"]["code"] == reason, (line, schema, out)
+            assert pending["diagnostic"]["code"] == reason, (line, schema, out)
             if mode == "open":
                 proof = out["staticContract"]
                 assert (proof["kind"], proof["target"], proof["slice"]) == ("foreach-array", target, width)
@@ -201,7 +211,7 @@ def main():
     args = parser.parse_args()
     with connection(args) as pg, TemporaryDirectory() as directory:
         total, guards = exercise(pg, Path(directory) / "schema.json")
-    print(f"Checked seven FOREACH functions in both forms, {total} first calls and {guards} open or malformed snapshots.")
+    print(f"Checked seven FOREACH functions in both forms, {total} first calls and {guards} declaration-only or malformed snapshots.")
 
 
 if __name__ == "__main__":

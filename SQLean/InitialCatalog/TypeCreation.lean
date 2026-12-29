@@ -80,7 +80,7 @@ where
   cls (oid : Nat) (stem : Name) (input : Nat) (defaultClass := true) : StructuredTypeContract.Opclass :=
     ⟨oid,"pg_catalog",stem ++ "_ops",input,defaultClass⟩
 
-private def structured (names columns closed : List Name) : StructuredTypeContract.State :=
+def structured (names columns closed : List Name) : StructuredTypeContract.State :=
   let catalog := catalog names
   let catalog := {catalog with
     closedRoutines := "int4eq" :: "lseg_eq" :: catalog.closedRoutines

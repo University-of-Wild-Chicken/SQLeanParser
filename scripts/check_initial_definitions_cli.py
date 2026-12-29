@@ -494,6 +494,9 @@ def typed(binary, sql, schema=None):
 
 def main():
     import psycopg
+    from check_sequence_creation_cli import check_plan as check_sequence_plan
+    from check_schema_relation_targets_cli import HEADER, TARGET, decision
+    from check_schema_creation_effects_cli import effect
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--binary", type=Path, default=EXE)
@@ -510,6 +513,23 @@ def main():
     require(fingerprint(children) == CHILD_HASH, "changed schema registration controls")
     pairs.extend(children)
     approved = {q: node for node, s, c in pairs for q in (s, c)}
+    # The symbolic rule describes both occupancy cases. On the initial
+    # database public exists, so only the guarded command can skip it.
+    schema_headers = {
+        "CREATE SCHEMA s AUTHORIZATION CURRENT_ROLE": ("00000", "s", "CURRENT_ROLE", False),
+        "CREATE SCHEMA IF NOT EXISTS public": ("00000", "public", "IMPLICIT_CURRENT_USER", True),
+        "CREATE SCHEMA public": ("42P06", "public", "IMPLICIT_CURRENT_USER", False),
+    }
+    schema_refusals = {
+        "CREATE SCHEMA s AUTHORIZATION PUBLIC": ("42704", HEADER),
+        "CREATE SCHEMA pg_blocked": ("42939", HEADER),
+        "CREATE SCHEMA demo CREATE TEMP VIEW v AS SELECT 1": ("42P16", TARGET),
+    }
+    sequence_targets = {
+        "CREATE SEQUENCE s AS smallint INCREMENT BY 3 CACHE 5": (None, "s", "permanent"),
+        "CREATE TEMP SEQUENCE s START WITH 8": (None, "s", "temporary"),
+        "CREATE SEQUENCE pg_temp.pg_class": ("pg_temp", "pg_class", "permanent"),
+    }
     with connection(args) as pg, TemporaryDirectory() as tmp:
         explicit = Path(tmp) / "schema.json"
         explicit.write_text('{"tables":[]}')
@@ -521,10 +541,107 @@ def main():
                 for text in (source, canonical):
                     result, _ = typed(args.binary, text)
                     supplied = typed(args.binary, text, explicit)[0]
+                    from check_initial_standalone_ddl_cli import previous as before_ddl
+                    supplied = before_ddl(supplied, result, text)
                     if node == "CreateSeqStmt" and code in {"22003", "22023"}:
                         require(supplied["status"] == "invalid" and
                                 supplied["profile"] == "sqlean-pg16-utility-options-v0.1" and
                                 supplied["diagnostic"]["code"] == "postgresql." + code, (text, supplied))
+                    elif node == "CreateSeqStmt" and source in sequence_targets:
+                        # The explicit table list gives a conditional action.
+                        # The native probe below checks the initial counter,
+                        # including last_value and is_called, against this row.
+                        schema, name, persistence = sequence_targets[source]
+                        command = dict(create=True, conditional=False, persistence=persistence,
+                                       target=dict(schema=schema, name=name))
+                        action = check_sequence_plan(supplied, command)
+                        row = result["outputSequence"]
+                        require(code == "00000" and row["id"]["name"] == name and
+                                action["params"] == row["params"] and action["persistence"] == row["persistence"],
+                                (text, action, row))
+                    elif node in {"CreateEnumStmt", "AlterEnumStmt"}:
+                        from check_enum_actions_cli import inspect
+                        create = node == "CreateEnumStmt"
+                        edit = (dict(create=dict(labels=["z", "a"])) if create else
+                                dict(add=dict(label="a", ifNotExists=False, placement=None)))
+                        inspect(supplied, dict(database=None, schema=None, name="t", edit=edit))
+                        require(code == ("00000" if create else "42704"), (text, code))
+                        if create:
+                            effect = supplied["staticContract"]["effect"]
+                            types = result["outputEnumCatalog"]["typeCatalog"]
+                            require(types["enums"][0]["labels"] == effect["labels"] and
+                                    types["otherTypes"][0]["name"] == effect["arrayName"], (text, types))
+                    elif source == "CREATE TYPE absent.t AS (f int)":
+                        from check_composite_creation_cli import check_plan
+                        require(code == "3F000", (text, code))
+                        check_plan(supplied, ["absent", "t"],
+                                   [dict(name="f", type=dict(name="int4", modifier=-1, collation=None))])
+                    elif node == "CompositeTypeStmt":
+                        from check_type_transitions_cli import stock_report
+                        stock_report(supplied, code)
+                        if code == "00000":
+                            require(supplied["typeTransition"]["composite"] == result["outputComposite"], supplied)
+                    elif source == "ALTER TYPE t ADD ATTRIBUTE f int":
+                        require(supplied["status"] == "valid" and code == "42P01" and supplied["externalConditions"] and
+                                supplied["typeTransition"] == dict(kind="alter", schema="public", name="t", sqlstate=None,
+                                    before=[], after=[dict(name="f", oid=23, modifier=-1, collation=0)]), supplied)
+                    elif node == "CreateSchemaStmt" and source in schema_headers:
+                        state, name, owner, guarded = schema_headers[source]
+                        require(code == state, (source, code))
+                        effect(supplied, name, owner, guarded)
+                    elif node == "CreateSchemaStmt" and source in schema_refusals:
+                        state, reason = schema_refusals[source]
+                        require(code == state, (source, code))
+                        decision(supplied, reason)
+                    elif node == "CreateSchemaStmt":
+                        from check_schema_materialization_cli import check_decision
+                        check_decision(supplied, code)
+                        if code == "00000":
+                            require(supplied["schemaChildren"]["registration"] == result.get("schemaRegistration", []),
+                                    (source, supplied))
+                    elif node == "CreateSeqStmt" and "OWNED BY pg_class" in source:
+                        from check_system_protection_cli import confirm
+                        confirm(supplied, code)
+                    elif node == "CreateSeqStmt" and source in {
+                            "CREATE SEQUENCE s OWNED BY s.i", "CREATE SEQUENCE s OWNED BY public.s.i",
+                            "CREATE SEQUENCE s OWNED BY missing.col"}:
+                        # PostgreSQL can see the new sequence itself (42809). The input
+                        # projection still excludes a pre-existing owning table.
+                        owner = source.split(" OWNED BY ")[1].split(".")
+                        plan = supplied["staticContract"]
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "sequence.missing_owner" and
+                                supplied["refutation"] == "sequence-dependency" and
+                                plan["resolution"] == "closed-relations" and plan["ownedColumn"] == owner and
+                                plan["missingRelation"] == owner[:-1] and "outputSequenceState" not in supplied,
+                                (text, supplied))
+                    elif node == "CreateDomainStmt" and ("CHECK (DEFAULT" in source or
+                            source.endswith((" NOT DEFERRABLE", " INITIALLY IMMEDIATE", "CHECK (NOT absent_column)"))):
+                        # The clause cannot succeed under any supplied domain inventory.
+                        # An earlier collation error can still take precedence at CREATE.
+                        if "SELECT 1" in source:
+                            issue, state = "subquery", "0A000"
+                        elif "CHECK (DEFAULT" in source:
+                            issue, state = "default_marker", "42601"
+                        elif "absent_column" in source:
+                            issue, state = "check_column", "42703"
+                        else:
+                            issue, state = "attributes", "0A000"
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "domain." + issue and
+                                supplied["profile"] == "sqlean-pg16-domain-definitions-v0.1" and
+                                supplied["refutation"] == "all-domain-catalogs" and
+                                supplied["staticContract"]["clauseSqlstate"] == state and
+                                code == ("42804" if "COLLATE" in source else state), (text, supplied))
+                    elif node in {"CreateDomainStmt", "AlterDomainStmt"}:
+                        # The compact ALTER projection seeds an integer domain.
+                        # The independent initial probe below has no such row.
+                        transition = supplied["domainTransition"]
+                        expected_code = None if code == "00000" or node == "AlterDomainStmt" else code
+                        require(transition["sqlstate"] == expected_code and
+                                supplied["status"] == ("invalid" if expected_code else "valid") and
+                                bool(transition["before"]["domains"]) == (node == "AlterDomainStmt") and
+                                bool(transition["after"]["domains"]) == (expected_code is None), (text, supplied))
                     else:
                         require(supplied["status"] == "unsupported", (text, supplied))
                     expected = "valid" if code == "00000" else "invalid"

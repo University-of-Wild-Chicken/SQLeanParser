@@ -1,0 +1,1240 @@
+{
+  "bootstrap": {
+    "actor": "sqlean_test",
+    "counts": {
+      "invalid": 56,
+      "unsupported": 9,
+      "valid": 8
+    },
+    "inventoryCounts": {
+      "aggregates": 0,
+      "classes": 4,
+      "defaults": 82,
+      "families": 2,
+      "functions": 227,
+      "members": 36,
+      "methods": 3,
+      "operators": 201,
+      "types": 51
+    },
+    "inventorySha256": "80095c3838839e0f8863bba02f1de9c62ed711bbcfa71cc2106be9c0307fda94",
+    "native": {
+      "00000": 14,
+      "3F000": 1,
+      "42704": 32,
+      "42883": 26
+    },
+    "records": [
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"foo\"(\"no_such_schema\".\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS foo(no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"foo\"(\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS foo(no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"no_such_schema\".\"foo\"(INTEGER);",
+        "diagnostic": "operator_object.catalog",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS no_such_schema.foo(int);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"test_aggregate_exists\"(*);",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS test_aggregate_exists(*);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"test_aggregate_exists\"(INTEGER);",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS test_aggregate_exists(int);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"myavg\"(NUMERIC);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE myavg (numeric);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"priv_testagg1\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE priv_testagg1(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"priv_testagg1b\"(\"priv_testdomain1\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE priv_testagg1b(priv_testdomain1);",
+        "sqlstate": "42704",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"regtest_agg\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE regtest_agg(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"test_aggregate_exists\"(*);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE test_aggregate_exists(*);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"test_aggregate_exists\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE test_aggregate_exists(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"testns\".\"agg1\"(INTEGER);",
+        "diagnostic": "operator_object.catalog",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE testns.agg1(int);",
+        "sqlstate": "3F000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR !! (NONE, \"priv_testdomain1\");",
+        "diagnostic": "postgresql.42704",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR !! (NONE, priv_testdomain1);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR !== (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR !==(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR ###### (NONE, \"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR ###### (NONE, int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR ###### (\"int4\", \"int8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR ###### (int4, int8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <<< (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <<< (int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <<< (\"record\", \"record\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <<< (record, record);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <<@@ (\"point\", \"polygon\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <<@@ (point, polygon);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <| (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <|(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR =#> (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR =#>(integer, integer);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (BOOLEAN, BOOLEAN);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR === (boolean, boolean);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR ===(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR @#@ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR @#@ (int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR @#@ (\"int8\", \"int8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR @#@ (int8, int8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS # (NONE, \"no_such_schema\".\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS # (NONE, no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS + (\"no_such_schema\".\"no_such_type\", \"no_such_schema\".\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS + (no_such_schema.no_such_type, no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS + (\"no_such_type\", \"no_such_type\");",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS + (no_such_type, no_such_type);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS @#@ (INTEGER, INTEGER);",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS @#@ (int, int);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS \"no_such_schema\".+ (INTEGER, INTEGER);",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS no_such_schema.+ (int, int);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR |> (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR |>(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"least_agg\"(VARIADIC \"items\" \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate least_agg(variadic items anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"newcnt\"(\"float4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate newcnt (float4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"newcnt\"(\"nonesuch\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate newcnt (nonesuch);",
+        "sqlstate": "42704",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"nonesuch\"(\"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate nonesuch (int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR = (\"int4\", \"nonesuch\");",
+        "diagnostic": "postgresql.42704",
+        "original": "operator_object.catalog",
+        "sql": "drop operator = (int4, nonesuch);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR = (\"nonesuch\", \"int4\");",
+        "diagnostic": "postgresql.42704",
+        "original": "operator_object.catalog",
+        "sql": "drop operator = (nonesuch, int4);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (\"int4\", \"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator === (int4, int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (\"int4\", \"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator ===(int4, int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR \"public\".<^ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator public.<^(int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR \"public\".=^ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator public.=^(int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR \"public\".>^ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator public.>^(int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS IF EXISTS \"no_such_schema\".\"widget_ops\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS IF EXISTS no_such_schema.widget_ops USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS IF EXISTS \"test_operator_class\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS IF EXISTS test_operator_class USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS IF EXISTS \"test_operator_class\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS IF EXISTS test_operator_class USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"test_int4_ops\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS test_int4_ops USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"test_operator_class\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS test_operator_class USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"test_operator_class\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS test_operator_class USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY IF EXISTS \"no_such_schema\".\"float_ops\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY IF EXISTS no_such_schema.float_ops USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY IF EXISTS \"test_operator_family\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY IF EXISTS test_operator_family USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY IF EXISTS \"test_operator_family\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY IF EXISTS test_operator_family USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf10\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf10 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf11\" USING \"gist\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf11 USING gist;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf12\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf12 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf13\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf13 USING hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf14\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf14 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf15\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf15 USING hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf16\" USING \"gist\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf16 USING gist;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf17\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf17 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf18\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf18 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf19\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf19 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf4\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf4 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf5\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf5 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf7\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf7 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf8\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf8 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf9\" USING \"gist\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf9 USING gist;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"test_operator_family\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY test_operator_family USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"test_operator_family\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY test_operator_family USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"at_test_sql_partop\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class at_test_sql_partop using btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"custom_opclass\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class custom_opclass using hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"my_op_class\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class my_op_class using btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"part_test_int4_ops2\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class part_test_int4_ops2 using hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"my_op_family\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator family my_op_family using btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      }
+    ],
+    "superuser": true
+  },
+  "deferredDropStatements": {
+    "call_environment": 48,
+    "conversion.catalog": 16,
+    "object_drop.catalog": 4,
+    "operator_object.catalog": 42,
+    "opfamily.catalog": 31,
+    "routine_drop.catalog": 83
+  },
+  "ordinary": {
+    "actor": "operator_user",
+    "counts": {
+      "invalid": 56,
+      "unsupported": 9,
+      "valid": 8
+    },
+    "inventoryCounts": {
+      "aggregates": 0,
+      "classes": 4,
+      "defaults": 82,
+      "families": 2,
+      "functions": 227,
+      "members": 36,
+      "methods": 3,
+      "operators": 201,
+      "types": 51
+    },
+    "inventorySha256": "05db50decdaf7e900e3dacc49d063751d1a6cc74c7fcea27d028fdd5683f61c8",
+    "native": {
+      "00000": 14,
+      "3F000": 1,
+      "42704": 32,
+      "42883": 26
+    },
+    "records": [
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"foo\"(\"no_such_schema\".\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS foo(no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"foo\"(\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS foo(no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"no_such_schema\".\"foo\"(INTEGER);",
+        "diagnostic": "operator_object.catalog",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS no_such_schema.foo(int);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"test_aggregate_exists\"(*);",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS test_aggregate_exists(*);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP AGGREGATE IF EXISTS \"test_aggregate_exists\"(INTEGER);",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE IF EXISTS test_aggregate_exists(int);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"myavg\"(NUMERIC);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE myavg (numeric);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"priv_testagg1\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE priv_testagg1(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"priv_testagg1b\"(\"priv_testdomain1\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE priv_testagg1b(priv_testdomain1);",
+        "sqlstate": "42704",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"regtest_agg\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE regtest_agg(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"test_aggregate_exists\"(*);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE test_aggregate_exists(*);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"test_aggregate_exists\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE test_aggregate_exists(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"testns\".\"agg1\"(INTEGER);",
+        "diagnostic": "operator_object.catalog",
+        "original": "operator_object.catalog",
+        "sql": "DROP AGGREGATE testns.agg1(int);",
+        "sqlstate": "3F000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR !! (NONE, \"priv_testdomain1\");",
+        "diagnostic": "postgresql.42704",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR !! (NONE, priv_testdomain1);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR !== (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR !==(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR ###### (NONE, \"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR ###### (NONE, int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR ###### (\"int4\", \"int8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR ###### (int4, int8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <<< (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <<< (int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <<< (\"record\", \"record\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <<< (record, record);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <<@@ (\"point\", \"polygon\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <<@@ (point, polygon);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR <| (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR <|(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR =#> (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR =#>(integer, integer);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (BOOLEAN, BOOLEAN);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR === (boolean, boolean);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR ===(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR @#@ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR @#@ (int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR @#@ (\"int8\", \"int8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR @#@ (int8, int8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS # (NONE, \"no_such_schema\".\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS # (NONE, no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS + (\"no_such_schema\".\"no_such_type\", \"no_such_schema\".\"no_such_type\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS + (no_such_schema.no_such_type, no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS + (\"no_such_type\", \"no_such_type\");",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS + (no_such_type, no_such_type);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS @#@ (INTEGER, INTEGER);",
+        "diagnostic": null,
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS @#@ (int, int);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR IF EXISTS \"no_such_schema\".+ (INTEGER, INTEGER);",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR IF EXISTS no_such_schema.+ (int, int);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP OPERATOR |> (BIGINT, BIGINT);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "DROP OPERATOR |>(bigint, bigint);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"least_agg\"(VARIADIC \"items\" \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate least_agg(variadic items anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"newcnt\"(\"float4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate newcnt (float4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"newcnt\"(\"nonesuch\");",
+        "diagnostic": "operator_object.feature",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate newcnt (nonesuch);",
+        "sqlstate": "42704",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP AGGREGATE \"nonesuch\"(\"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop aggregate nonesuch (int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR = (\"int4\", \"nonesuch\");",
+        "diagnostic": "postgresql.42704",
+        "original": "operator_object.catalog",
+        "sql": "drop operator = (int4, nonesuch);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR = (\"nonesuch\", \"int4\");",
+        "diagnostic": "postgresql.42704",
+        "original": "operator_object.catalog",
+        "sql": "drop operator = (nonesuch, int4);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (\"int4\", \"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator === (int4, int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR === (\"int4\", \"int4\");",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator ===(int4, int4);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR \"public\".<^ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator public.<^(int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR \"public\".=^ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator public.=^(int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR \"public\".>^ (INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "operator_object.catalog",
+        "sql": "drop operator public.>^(int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS IF EXISTS \"no_such_schema\".\"widget_ops\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS IF EXISTS no_such_schema.widget_ops USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS IF EXISTS \"test_operator_class\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS IF EXISTS test_operator_class USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS IF EXISTS \"test_operator_class\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS IF EXISTS test_operator_class USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"test_int4_ops\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS test_int4_ops USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"test_operator_class\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS test_operator_class USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"test_operator_class\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR CLASS test_operator_class USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY IF EXISTS \"no_such_schema\".\"float_ops\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY IF EXISTS no_such_schema.float_ops USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY IF EXISTS \"test_operator_family\" USING \"btree\";",
+        "diagnostic": null,
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY IF EXISTS test_operator_family USING btree;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY IF EXISTS \"test_operator_family\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY IF EXISTS test_operator_family USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf10\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf10 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf11\" USING \"gist\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf11 USING gist;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf12\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf12 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf13\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf13 USING hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf14\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf14 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf15\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf15 USING hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf16\" USING \"gist\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf16 USING gist;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf17\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf17 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf18\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf18 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf19\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf19 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf4\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf4 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf5\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf5 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf7\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf7 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf8\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf8 USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"alt_opf9\" USING \"gist\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY alt_opf9 USING gist;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"test_operator_family\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY test_operator_family USING btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"test_operator_family\" USING \"no_such_am\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "DROP OPERATOR FAMILY test_operator_family USING no_such_am;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"at_test_sql_partop\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class at_test_sql_partop using btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"custom_opclass\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class custom_opclass using hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"my_op_class\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class my_op_class using btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR CLASS \"part_test_int4_ops2\" USING \"hash\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator class part_test_int4_ops2 using hash;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP OPERATOR FAMILY \"my_op_family\" USING \"btree\";",
+        "diagnostic": "postgresql.42704",
+        "original": "opfamily.catalog",
+        "sql": "drop operator family my_op_family using btree;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      }
+    ],
+    "superuser": false
+  },
+  "pairSha256": "7541dc804ce2a4025fda74da4374e444c6687ab2f59f9b251106b121fde94621",
+  "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867",
+  "postgres": 160015,
+  "recordsSha256": "714f75908b4f936e66597d3ea7207228abdccf79a6bb5e24c816e680281c643b"
+}

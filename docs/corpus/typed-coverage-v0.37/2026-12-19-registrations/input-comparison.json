@@ -1,0 +1,288 @@
+{
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "d9dc52c6363e8a447f23ea1a405f164973847ee35ffcb1edc526f8b2b2df88d7",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 565,
+        "unsupported": 2582,
+        "ofUnsupportedWithContract": 2195,
+        "invalid": 3057
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 565,
+        "unsupported": 2582,
+        "ofUnsupportedWithContract": 2195,
+        "invalid": 3057
+      }
+    },
+    "rawSha256": "a1458ff4b9ca1683014b557d6aa62a7b5aabae5b78474631d747f9c84134c2ce",
+    "tablesSha256": "a1458ff4b9ca1683014b557d6aa62a7b5aabae5b78474631d747f9c84134c2ce"
+  },
+  "after": {
+    "parserSha256": "ab276a6230f4309c23eaac603897aec24e13412fa7d1743dc58ca18c8dc9ebcd",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 565,
+        "unsupported": 2474,
+        "ofUnsupportedWithContract": 2474,
+        "invalid": 3165
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 565,
+        "unsupported": 2474,
+        "ofUnsupportedWithContract": 2474,
+        "invalid": 3165
+      }
+    },
+    "rawSha256": "083d6f73228bd543527efd57d9504dafa070d3246ceabdfba569bdf795f87c89",
+    "tablesSha256": "083d6f73228bd543527efd57d9504dafa070d3246ceabdfba569bdf795f87c89"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 108,
+      "transitions": [
+        [
+          "handler.catalog",
+          "invalid",
+          4
+        ],
+        [
+          "event_trigger.catalog",
+          "invalid",
+          18
+        ],
+        [
+          "language_routine.catalog",
+          "invalid",
+          22
+        ],
+        [
+          "rule.catalog",
+          "invalid",
+          19
+        ],
+        [
+          "type_catalog_missing",
+          "invalid",
+          8
+        ],
+        [
+          "structured_type.coverage",
+          "invalid",
+          7
+        ],
+        [
+          "create_text_search.catalog",
+          "invalid",
+          6
+        ],
+        [
+          "create_collation.catalog",
+          "invalid",
+          4
+        ],
+        [
+          "call_environment",
+          "invalid",
+          1
+        ],
+        [
+          "materialization.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "query_materialization.coverage",
+          "invalid",
+          5
+        ],
+        [
+          "extension.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "foreign_table.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "policy.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "group_by",
+          "invalid",
+          2
+        ],
+        [
+          "having",
+          "invalid",
+          2
+        ],
+        [
+          "cycle_mark",
+          "invalid",
+          2
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 108,
+      "transitions": [
+        [
+          "handler.catalog",
+          "invalid",
+          4
+        ],
+        [
+          "event_trigger.catalog",
+          "invalid",
+          18
+        ],
+        [
+          "language_routine.catalog",
+          "invalid",
+          22
+        ],
+        [
+          "rule.catalog",
+          "invalid",
+          19
+        ],
+        [
+          "type_catalog_missing",
+          "invalid",
+          8
+        ],
+        [
+          "structured_type.coverage",
+          "invalid",
+          7
+        ],
+        [
+          "create_text_search.catalog",
+          "invalid",
+          6
+        ],
+        [
+          "create_collation.catalog",
+          "invalid",
+          4
+        ],
+        [
+          "call_environment",
+          "invalid",
+          1
+        ],
+        [
+          "materialization.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "query_materialization.coverage",
+          "invalid",
+          5
+        ],
+        [
+          "extension.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "foreign_table.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "policy.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "group_by",
+          "invalid",
+          2
+        ],
+        [
+          "having",
+          "invalid",
+          2
+        ],
+        [
+          "cycle_mark",
+          "invalid",
+          2
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

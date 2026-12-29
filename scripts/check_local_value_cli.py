@@ -105,13 +105,21 @@ def functions(binary):
 
 def check_function(binary, text, path, state, rule):
     result = typed(binary, text)["static"] if path is None else explicit(binary, text, path)[0]
-    require(result["status"] == ("valid" if path is None else "unsupported"), result)
+    bare = path is not None and json.loads(path.read_text()) == {"tables": []}
+    require(result["status"] == ("valid" if path is None or bare else "unsupported"), result)
+    if bare:
+        from check_plpgsql_creation_actions_cli import inspect_creation
+        proc = typed(binary, text)["static"]["outputRoutine"]
+        require(inspect_creation(result) == dict(name="f", args=[], schema="public", kind="f",
+                                                 result=proc["result"], set=False), result)
     for body, accepted, refused in [(result["bodyAssurance"], "valid", "invalid"),
                                     (assurance(binary, text, "contract", path), "valid", "invalid"),
                                     (assurance(binary, text, "checked", path), "checked", "rejected")]:
         require(body["stage"] == "plpgsql-body", body)
         if "creationAssurance" in body:
-            require(body["creationAssurance"]["status"] == (accepted if path is None else "unsupported"), body)
+            require(body["creationAssurance"]["status"] == (accepted if path is None or bare else "unsupported"), body)
+            if bare:
+                require(body["creationAssurance"]["staticContract"] == result["staticContract"], body)
         if state == "00000":
             require(body["status"] == accepted and "localValueRule" not in body, body)
         else:

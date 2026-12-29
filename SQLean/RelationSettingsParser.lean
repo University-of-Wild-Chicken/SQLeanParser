@@ -58,6 +58,13 @@ private def setting (eof : Nat) : Parser RelationSetting := do
   let v ← if ← takeKind "DEFAULT" then pure none else some <$> name false eof
   return if storage then .storage n v else .compression n v
 
+/-- The same action grammar is used in lists containing non-setting edits. -/
+def parseSetting (s : String) : Except ParseError RelationSetting :=
+  parseWith s fun ps eof => do
+    let (cmd, rest) ← (setting eof).run ps
+    unless rest.isEmpty do throw ⟨eof, "unexpected input after relation setting"⟩
+    return cmd
+
 def parse (s : String) : Except ParseError AlterRelationSettings :=
   parseWith s fun ps eof => do
     let parser : Parser AlterRelationSettings := do

@@ -1,0 +1,254 @@
+{
+  "scope": "Six targets repeated in direct INSERT and MERGE. No static verdict is scored.",
+  "serverVersionNum": 160015,
+  "postgresqlCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "nativeSetup": [
+    "CREATE TYPE cell AS (x int)",
+    "CREATE TABLE demo (arr int[], c cell, a cell[])",
+    "CREATE TABLE src (n int)",
+    "INSERT INTO src VALUES (3)"
+  ],
+  "nativeMode": "Execute each source and available rendering separately, read the stored value and roll back.",
+  "binarySha256": {
+    "prior": "ca3aed83e06196f293e06c187910191102c2797a51c5ef6f33c660c3f772b938",
+    "first": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+  },
+  "probeSha256": "b4356824d4efcf734a03ab16b9c179913ce87875aad7aa189ad07878cdec0932",
+  "typedCounts": {
+    "prior": {
+      "typed": 10,
+      "typed-unavailable": 2
+    },
+    "first": {
+      "typed": 12
+    }
+  },
+  "cases": [
+    {
+      "sql": "INSERT INTO demo (arr) VALUES (ARRAY[3])",
+      "target": "arr",
+      "family": "InsertStmt",
+      "native": "00000",
+      "projection": "arr[1]",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"arr\") VALUES (ARRAY[3]);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"arr\") VALUES (ARRAY[3]);"
+      }
+    },
+    {
+      "sql": "MERGE INTO demo USING src ON false WHEN NOT MATCHED THEN INSERT (arr) VALUES (ARRAY[3])",
+      "target": "arr",
+      "family": "MergeStmt",
+      "native": "00000",
+      "projection": "arr[1]",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"arr\") VALUES (ARRAY[3]);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"arr\") VALUES (ARRAY[3]);"
+      }
+    },
+    {
+      "sql": "INSERT INTO demo (c) VALUES (ROW(3))",
+      "target": "c",
+      "family": "InsertStmt",
+      "native": "00000",
+      "projection": "(c).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"c\") VALUES (ROW(3));"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"c\") VALUES (ROW(3));"
+      }
+    },
+    {
+      "sql": "MERGE INTO demo USING src ON false WHEN NOT MATCHED THEN INSERT (c) VALUES (ROW(3))",
+      "target": "c",
+      "family": "MergeStmt",
+      "native": "00000",
+      "projection": "(c).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"c\") VALUES (ROW(3));"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"c\") VALUES (ROW(3));"
+      }
+    },
+    {
+      "sql": "INSERT INTO demo (a) VALUES (ARRAY[ROW(3)::cell])",
+      "target": "a",
+      "family": "InsertStmt",
+      "native": "00000",
+      "projection": "(a[1]).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"a\") VALUES (ARRAY[CAST(ROW(3) AS \"cell\")]);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"a\") VALUES (ARRAY[CAST(ROW(3) AS \"cell\")]);"
+      }
+    },
+    {
+      "sql": "MERGE INTO demo USING src ON false WHEN NOT MATCHED THEN INSERT (a) VALUES (ARRAY[ROW(3)::cell])",
+      "target": "a",
+      "family": "MergeStmt",
+      "native": "00000",
+      "projection": "(a[1]).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"a\") VALUES (ARRAY[CAST(ROW(3) AS \"cell\")]);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"a\") VALUES (ARRAY[CAST(ROW(3) AS \"cell\")]);"
+      }
+    },
+    {
+      "sql": "INSERT INTO demo (arr[1]) VALUES (3)",
+      "target": "arr[1]",
+      "family": "InsertStmt",
+      "native": "00000",
+      "projection": "arr[1]",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"arr\"[1]) VALUES (3);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"arr\"[1]) VALUES (3);"
+      }
+    },
+    {
+      "sql": "MERGE INTO demo USING src ON false WHEN NOT MATCHED THEN INSERT (arr[1]) VALUES (3)",
+      "target": "arr[1]",
+      "family": "MergeStmt",
+      "native": "00000",
+      "projection": "arr[1]",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"arr\"[1]) VALUES (3);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"arr\"[1]) VALUES (3);"
+      }
+    },
+    {
+      "sql": "INSERT INTO demo (c.x) VALUES (3)",
+      "target": "c.x",
+      "family": "InsertStmt",
+      "native": "00000",
+      "projection": "(c).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"c\".\"x\") VALUES (3);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"c\".\"x\") VALUES (3);"
+      }
+    },
+    {
+      "sql": "MERGE INTO demo USING src ON false WHEN NOT MATCHED THEN INSERT (c.x) VALUES (3)",
+      "target": "c.x",
+      "family": "MergeStmt",
+      "native": "00000",
+      "projection": "(c).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed-unavailable",
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 80 }\n  { position := { offset := 66, line := 1, column := 67 }, message := \"expected )\" }"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"c\".\"x\") VALUES (3);"
+      }
+    },
+    {
+      "sql": "INSERT INTO demo (a[1].x) VALUES (3)",
+      "target": "a[1].x",
+      "family": "InsertStmt",
+      "native": "00000",
+      "projection": "(a[1]).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"a\"[1].\"x\") VALUES (3);"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "INSERT INTO \"demo\" (\"a\"[1].\"x\") VALUES (3);"
+      }
+    },
+    {
+      "sql": "MERGE INTO demo USING src ON false WHEN NOT MATCHED THEN INSERT (a[1].x) VALUES (3)",
+      "target": "a[1].x",
+      "family": "MergeStmt",
+      "native": "00000",
+      "projection": "(a[1]).x",
+      "observed": 3,
+      "grammar": "grammar-accepted",
+      "prior": {
+        "status": "typed-unavailable",
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 83 }\n  { position := { offset := 69, line := 1, column := 70 }, message := \"expected )\" }"
+      },
+      "first": {
+        "status": "typed",
+        "roundTrip": true,
+        "canonical": "MERGE INTO \"demo\" USING \"src\" ON FALSE WHEN NOT MATCHED THEN INSERT (\"a\"[1].\"x\") VALUES (3);"
+      }
+    }
+  ]
+}

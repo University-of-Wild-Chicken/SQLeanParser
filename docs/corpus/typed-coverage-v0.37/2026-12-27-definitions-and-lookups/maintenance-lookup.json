@@ -1,0 +1,713 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 5,
+    "valid": 3
+  },
+  "generated": [
+    {
+      "index": 16,
+      "native": {
+        "before": null,
+        "kind": "collation",
+        "name": "witness_1",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 43,
+      "native": {
+        "kind": "statistics",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 229,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 230,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 233,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 234,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 241,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 242,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 261,
+      "native": {
+        "kind": "statistics",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 696,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 697,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 698,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 704,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 705,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 706,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 719,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 720,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 721,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 1984,
+      "native": {
+        "kind": "statistics",
+        "notices": [],
+        "state": "3F000"
+      }
+    },
+    {
+      "index": 1985,
+      "native": {
+        "kind": "statistics",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 1986,
+      "native": {
+        "kind": "statistics",
+        "notices": [],
+        "state": "42704"
+      }
+    },
+    {
+      "index": 1987,
+      "native": {
+        "kind": "statistics",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1988,
+      "native": {
+        "kind": "statistics",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1989,
+      "native": {
+        "kind": "statistics",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4770,
+      "native": {
+        "before": null,
+        "kind": "collation",
+        "name": "witness_1",
+        "notices": [],
+        "state": "3F000"
+      }
+    }
+  ],
+  "nativeSha256": "37bfe999a5cfad084d8c9290b09c1971f5e44bd5219220c67d2d193347aa9bc3",
+  "pairSha256": "fb1e56a2639a7c97407f5fd836aa6e366736799802405de6047fb25133594437",
+  "parserSha256": "aad5966d2ea1cd778c87b1e0113b206a3f1a909943c13cff81c84ca9a66cd843",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER COLLATION \"en-x-icu\" REFRESH VERSION;",
+      "index": 50,
+      "native": {
+        "after": [
+          "i",
+          -1,
+          "153.121",
+          "153.121"
+        ],
+        "before": [
+          "i",
+          -1,
+          "153.121",
+          "153.121"
+        ],
+        "kind": "collation",
+        "name": "en-x-icu",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER COLLATION \"en-x-icu\" REFRESH VERSION;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay."
+        ],
+        "maintenanceLookup": {
+          "kind": "collation",
+          "name": "en-x-icu",
+          "priorDiagnostic": {
+            "code": "collation_version.state",
+            "message": "Supply a collation version and provider inventory"
+          },
+          "sqlstate": null,
+          "stored": "153.121"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-collation-version-v0.1",
+        "staticContract": {
+          "conditions": [
+            "Resolve an owned collation for the database encoding with a stable actual provider version.",
+            "An ordinary refresh preserves whether the collation has a version."
+          ],
+          "kind": "collation-version-prerequisites",
+          "obligations": [
+            {
+              "field": "collationVersionState",
+              "type": "CollationVersionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "en-x-icu"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER COLLATION \"en_US\" REFRESH VERSION;",
+      "index": 51,
+      "native": {
+        "after": [
+          "c",
+          6,
+          "2.39",
+          "2.39"
+        ],
+        "before": [
+          "c",
+          6,
+          "2.39",
+          "2.39"
+        ],
+        "kind": "collation",
+        "name": "en_US",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER COLLATION \"en_US\" REFRESH VERSION;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay."
+        ],
+        "maintenanceLookup": {
+          "kind": "collation",
+          "name": "en_US",
+          "priorDiagnostic": {
+            "code": "collation_version.state",
+            "message": "Supply a collation version and provider inventory"
+          },
+          "sqlstate": null,
+          "stored": "2.39"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-collation-version-v0.1",
+        "staticContract": {
+          "conditions": [
+            "Resolve an owned collation for the database encoding with a stable actual provider version.",
+            "An ordinary refresh preserves whether the collation has a version."
+          ],
+          "kind": "collation-version-prerequisites",
+          "obligations": [
+            {
+              "field": "collationVersionState",
+              "type": "CollationVersionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "en_US"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER INDEX ALL IN TABLESPACE \"regress_tblspace_renamed\" SET TABLESPACE \"pg_default\";",
+      "index": 338,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      },
+      "sql": "ALTER INDEX ALL IN TABLESPACE regress_tblspace_renamed SET TABLESPACE pg_default;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target or namespace is unavailable under the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "maintenanceLookup": {
+          "kind": "tablespace",
+          "priorDiagnostic": {
+            "code": "relation_alter.catalog",
+            "message": "Supply the relation, schema and tablespace inventory"
+          },
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-relation-alterations-v0.1",
+        "staticContract": {
+          "actions": [
+            "move-all"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock relation options, access methods and scalar casts, stable lookup and no intervening DDL or hooks.",
+            "Object lookup, privileges and dependencies may fail first. A prerequisite failure does not select the first SQLSTATE."
+          ],
+          "destinationTablespace": "pg_default",
+          "kind": "relation-alter-prerequisites",
+          "nowait": false,
+          "obligations": [
+            {
+              "field": "relationAlterState",
+              "type": "RelationAlterContract.State"
+            }
+          ],
+          "ownerCount": 0,
+          "relationKind": "index",
+          "resolution": "registration",
+          "sourceTablespace": "regress_tblspace_renamed",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER MATERIALIZED VIEW ALL IN TABLESPACE \"regress_tblspace_renamed\" SET TABLESPACE \"pg_default\";",
+      "index": 430,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      },
+      "sql": "ALTER MATERIALIZED VIEW ALL IN TABLESPACE regress_tblspace_renamed SET TABLESPACE pg_default;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target or namespace is unavailable under the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "maintenanceLookup": {
+          "kind": "tablespace",
+          "priorDiagnostic": {
+            "code": "relation_alter.catalog",
+            "message": "Supply the relation, schema and tablespace inventory"
+          },
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-relation-alterations-v0.1",
+        "staticContract": {
+          "actions": [
+            "move-all"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock relation options, access methods and scalar casts, stable lookup and no intervening DDL or hooks.",
+            "Object lookup, privileges and dependencies may fail first. A prerequisite failure does not select the first SQLSTATE."
+          ],
+          "destinationTablespace": "pg_default",
+          "kind": "relation-alter-prerequisites",
+          "nowait": false,
+          "obligations": [
+            {
+              "field": "relationAlterState",
+              "type": "RelationAlterContract.State"
+            }
+          ],
+          "ownerCount": 0,
+          "relationKind": "materialized-view",
+          "resolution": "registration",
+          "sourceTablespace": "regress_tblspace_renamed",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER STATISTICS IF EXISTS \"ab1_a_b_stats\" SET STATISTICS 0;",
+      "index": 872,
+      "native": {
+        "kind": "statistics",
+        "notices": [
+          "00000"
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER STATISTICS IF EXISTS ab1_a_b_stats SET STATISTICS 0;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15 bootstrap owner, stock namespaces, no temporary schema, empty public schema and no extended statistics. IF EXISTS skips a missing object only after the target is checked."
+        ],
+        "maintenanceLookup": {
+          "kind": "statistics",
+          "priorDiagnostic": {
+            "code": "statistics.catalog",
+            "message": "Supply the statistics and ownership catalogs"
+          },
+          "skipped": true,
+          "sqlstate": null
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-extended-statistics-v0.1",
+        "staticContract": {
+          "action": "statistics",
+          "conditions": [
+            "PostgreSQL 16.15 on an unchanged catalog with ordinary standalone relations and standard transformation rules.",
+            "A supplied storedNames inventory closes the listed spellings for relation, type, routine, collation and btree operator class lookup.",
+            "A supplied tableNamespace closes relation names along the listed search path. Relation resolution can fail before expression analysis."
+          ],
+          "kind": "stored-expression",
+          "markerExcludesTyping": false,
+          "obligations": [
+            {
+              "field": "privilegeState",
+              "type": "PrivilegeContract.State"
+            },
+            {
+              "field": "statisticsState",
+              "type": "StatisticsContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER STATISTICS \"ab1_a_b_stats\" SET STATISTICS -1;",
+      "index": 874,
+      "native": {
+        "kind": "statistics",
+        "notices": [],
+        "state": "42704"
+      },
+      "sql": "ALTER STATISTICS ab1_a_b_stats SET STATISTICS -1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target or namespace is unavailable under the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 bootstrap owner, stock namespaces, no temporary schema, empty public schema and no extended statistics. IF EXISTS skips a missing object only after the target is checked."
+        ],
+        "maintenanceLookup": {
+          "kind": "statistics",
+          "priorDiagnostic": {
+            "code": "statistics.catalog",
+            "message": "Supply the statistics and ownership catalogs"
+          },
+          "skipped": false,
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-extended-statistics-v0.1",
+        "staticContract": {
+          "action": "statistics",
+          "conditions": [
+            "PostgreSQL 16.15 on an unchanged catalog with ordinary standalone relations and standard transformation rules.",
+            "A supplied storedNames inventory closes the listed spellings for relation, type, routine, collation and btree operator class lookup.",
+            "A supplied tableNamespace closes relation names along the listed search path. Relation resolution can fail before expression analysis."
+          ],
+          "kind": "stored-expression",
+          "markerExcludesTyping": false,
+          "obligations": [
+            {
+              "field": "privilegeState",
+              "type": "PrivilegeContract.State"
+            },
+            {
+              "field": "statisticsState",
+              "type": "StatisticsContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER STATISTICS \"ab1_a_b_stats\" SET STATISTICS 0;",
+      "index": 875,
+      "native": {
+        "kind": "statistics",
+        "notices": [],
+        "state": "42704"
+      },
+      "sql": "ALTER STATISTICS ab1_a_b_stats SET STATISTICS 0;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target or namespace is unavailable under the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 bootstrap owner, stock namespaces, no temporary schema, empty public schema and no extended statistics. IF EXISTS skips a missing object only after the target is checked."
+        ],
+        "maintenanceLookup": {
+          "kind": "statistics",
+          "priorDiagnostic": {
+            "code": "statistics.catalog",
+            "message": "Supply the statistics and ownership catalogs"
+          },
+          "skipped": false,
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-extended-statistics-v0.1",
+        "staticContract": {
+          "action": "statistics",
+          "conditions": [
+            "PostgreSQL 16.15 on an unchanged catalog with ordinary standalone relations and standard transformation rules.",
+            "A supplied storedNames inventory closes the listed spellings for relation, type, routine, collation and btree operator class lookup.",
+            "A supplied tableNamespace closes relation names along the listed search path. Relation resolution can fail before expression analysis."
+          ],
+          "kind": "stored-expression",
+          "markerExcludesTyping": false,
+          "obligations": [
+            {
+              "field": "privilegeState",
+              "type": "PrivilegeContract.State"
+            },
+            {
+              "field": "statisticsState",
+              "type": "StatisticsContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TABLE ALL IN TABLESPACE \"regress_tblspace_renamed\" SET TABLESPACE \"pg_default\";",
+      "index": 970,
+      "native": {
+        "kind": "tablespace",
+        "notices": [],
+        "state": "42704"
+      },
+      "sql": "ALTER TABLE ALL IN TABLESPACE regress_tblspace_renamed SET TABLESPACE pg_default;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target or namespace is unavailable under the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "maintenanceLookup": {
+          "kind": "tablespace",
+          "priorDiagnostic": {
+            "code": "relation_alter.catalog",
+            "message": "Supply the relation, schema and tablespace inventory"
+          },
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-relation-alterations-v0.1",
+        "staticContract": {
+          "actions": [
+            "move-all"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock relation options, access methods and scalar casts, stable lookup and no intervening DDL or hooks.",
+            "Object lookup, privileges and dependencies may fail first. A prerequisite failure does not select the first SQLSTATE."
+          ],
+          "destinationTablespace": "pg_default",
+          "kind": "relation-alter-prerequisites",
+          "nowait": false,
+          "obligations": [
+            {
+              "field": "relationAlterState",
+              "type": "RelationAlterContract.State"
+            }
+          ],
+          "ownerCount": 0,
+          "relationKind": "table",
+          "resolution": "registration",
+          "sourceTablespace": "regress_tblspace_renamed",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "ba30b54f8f04fd437554f3a50587e8cb97805b2279e656b3b29fb57cfbcd6918"
+}

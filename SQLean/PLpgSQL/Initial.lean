@@ -494,7 +494,7 @@ private def memorySetting (r : Routine) (b : PLProgram) : Option String := do
   let effect := if scope == .localScope then "restored to the caller's value" else "retained in the calling transaction"
   return s!"On normal return work_mem reads {display} and is {effect}. Arithmetic remains subject to run-time input errors."
 
-private def lexicalRoutine (r : Routine) (b : PLProgram) : Option String := do
+def lexicalRoutine (r : Routine) (b : PLProgram) : Option String := do
   guard (r.properties.isEmpty)
   match b with
   | .declared [.scalar d] (.diagnostics false [(dest,.routineOid)]
@@ -1086,7 +1086,7 @@ private def scalarLocal (n : Name) (ty : TypeName) : PLDeclaration :=
 
 /-- A rewrite check can observe a single pg_class tuple on both sides of a
 metadata-only ADD COLUMN. The relation is supplied by the caller. -/
-private def observesRewrite (r : Routine) (b : PLProgram) : Option Entry := do
+def observesRewrite (r : Routine) (b : PLProgram) : Option Entry := do
   let .declared [.scalar d] (.assignQuery dest none q
       (.executeSQL (.runtime (.column none ddl none)) [] .discard
         (.returnValue (.binary .ne (.column none src none) (.scalarQuery second)) .done))) .done := b | none
@@ -1429,7 +1429,7 @@ private def missingArgument (b : PLProgram) : Option SelectContract.Diagnostic :
 
 /-- The strict backend call receives a typed NULL. No signal is sent, no
 handler runs, and the definer and invoker are the same bootstrap user. -/
-private def strictBackend (r : Routine) (b : PLProgram) : Option Entry := do
+def strictBackend (r : Routine) (b : PLProgram) : Option Entry := do
   let [⟨some arg,⟨.int,[]⟩,.input⟩] := r.arguments | none
   guard (!routineNames.contains r.name && simpleNames [arg] &&
     [RoutineResult.scalar ⟨.bool,[]⟩,.scalar ⟨.named none "bool",[]⟩].contains r.result &&
@@ -1514,7 +1514,7 @@ private def utf8Pair (s : String) : Bool := Id.run do
   return s.startsWith "\\x" && 194 ≤ lead && lead ≤ 223 && 128 ≤ trail && trail ≤ 191 &&
     (lead > 194 || trail ≥ 160)
 
-private def xpathText (b : PLProgram) : Option String := do
+def xpathText (b : PLProgram) : Option String := do
   let .handled ds (.branch test skip .done (.assign code (.call ["convert_from"] [.literal (.text bytes),encoding])
     (.assign dest (.call ["xpath"] [.literal (.text "text()"),operand])
       (.branch unequal (.raiseMessage .exception _ terms .done) .done .done)))) hs .done := b | none

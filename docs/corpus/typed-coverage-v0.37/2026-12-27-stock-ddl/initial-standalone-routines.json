@@ -1,0 +1,818 @@
+{
+  "binarySha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+  "counts": {
+    "array-shell": 2,
+    "catalog-shell": 2,
+    "first-utility": 9,
+    "missing-export": 1,
+    "missing-input": 1,
+    "missing-internal": 1,
+    "missing-library": 1,
+    "pl-validator": 12,
+    "registration": 23
+  },
+  "driverSha256": "3556e9185ab6ef9c5e9cc063f59a3d84119f42ccd7ad212a8c2380150afbba88",
+  "pairsSha256": "cb0cbf3ae3af68333e9ec6e184cac610992bbb07e69bbb534ff773279cd7802d",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "premises": {
+    "absentInternal": true,
+    "absentModuleExport": true,
+    "dependencyExports": "assumed by the conditional contract",
+    "fuzzystrmatchSha256": "1e96c76cab7190b77f25d5bdcafe2b410260195246b23667335586ea19c74561",
+    "missingInput": true,
+    "missingModule": true
+  },
+  "records": [
+    {
+      "canonicalSha256": "d319b8329b6571542faed41540da6e70c50b29af2e4d122ddf096cbb40644ad4",
+      "conditionalSqlstate": "3F000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "plpython3u"
+        ],
+        "routine": "read_hstore",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "9c47f9152b91e8311c4e12fe5398193cf4383a866ba833a92569a0e8ca97b4ec",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "840fcf962a692c382090db59811dcca5e38287012e060b5d0e40af88ae42892a",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "routine": "f",
+        "rule": "array-shell",
+        "shell": {
+          "allocation": "fresh-shell",
+          "defined": false,
+          "name": "new_shell",
+          "schema": "public"
+        }
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "1a129f2a770f784df6dc0c06997cbc48155350eb555a64c7b8d997651102d89d",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "bcc99fdab7cab2d3e1431b193904d5d35f8a79f0ce7c545a26e5e2ebf9077870",
+      "conditionalSqlstate": "58P01",
+      "evidence": "passive-link",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "routine": "f",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "d93e7311771e5da719b843122c838a3f03d6822d1c4cafbefd61c89f4d4e3807",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "5a0f3b70bc4ae1eb4cf09060b8089f12f319b2b4c364f0c398efc6b7004dfe17",
+      "conditionalSqlstate": "42883",
+      "evidence": "passive-link",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "routine": "f",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "264d3de85a8a539a6b853258e02d72610ecdce3e1e82bd9574dc0d3cf1f37d68",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "7ef1932e8eca1a426a73d4ceb5c4f122c3fe569e6a0cfc041f896a08ca203f1e",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "routine": "shell_copy",
+        "rule": "array-shell",
+        "shell": {
+          "allocation": "fresh-shell",
+          "defined": false,
+          "name": "other_shell",
+          "schema": "public"
+        }
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "73dfc1591b9133364ee3b739b7e3f5e63d9e439fa251ecf3d1cc1524d916a011",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "6005d1f711067d24ce2d34b8de992228fc02998916db1aebbe2a69c303a42450",
+      "conditionalSqlstate": "42P13",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "routine": "f",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "381defb365ebd671b129b91474f7d3eda9787fc7612d8ebada4fd4f7699a7198",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "1c4ef6860691806c2513b94ea0c869d409fe352ab7c7d3d2a89389e78903cd18",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "abs_copy",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "8b8b3bf8ce8c6f53fbc7dbc26ebcc34afeb48afd1281d0053039a612cd3e8479",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "1b26909698206793fe4669e6b5251e97c576d012be9bd8dad0fcb44a5e950e76",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "int4abs",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "0b994dafdb61fa691109817235f1d32fa7e36ea7dae8f45ef1296ed649675c63",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "6cc32f244c2b56ae2f8da18577890423ee1dff29fea4e2d99b44207ac607ce9c",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "series_copy",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "f94c3dfcae13dfb4dbf4425983bfb5121c16acf555f029ba121298f38c5a4124",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "6084735630aa3f290cbc02c018da5691f38886c7d4fbaf722e1e371b2384af42",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "routine": "soundex",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "2c7ce4bc9206214734acbff8f765d0d988311e879413356f391c5f1c5fc7f26a",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "cfe35ee128e133736e217d2a414ec3ae4898f9e5ddac3b690a1414a99a851f86",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "p_unlock",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "488bd204e6de1655f08cef895771aed954a2b6ea85f588ee6e5fa3832200faf1",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "4a2dee4978284c0717a5ead3a48a7b6e982291629b8054a699cbe52818a06387",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "unlock_fn",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "701907b171fbeb146530f090eb7c1c03b6883bfb5aa2a6568d9e92ec74c0cf7d",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "89bf7fedcaa49aab99835cf87cf5f14d5198b679d2c5ef51c08d7a689b308029",
+      "conditionalSqlstate": "42P13",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "no_result",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "585185ae9a930fb2eb928b6575d8ddaa85d0163977186891bc04a61301173205",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "f1942c91b786b3498dbb751d7acf2e56a82ee3bd82deee950585d1c7fe872ee7",
+      "conditionalSqlstate": "22023",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "bad_cost",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "6210ff073bca8b7d8970677d7526af379f2cc1f1bc9dfd5d2223734a22760a01",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "3322ed32cc42fed0ee8814c2edb7e5bcfae211cf745eeaeec82b6019f3313098",
+      "conditionalSqlstate": "22023",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "bad_rows",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "b4d09f676262815251c7e14b38e5f9eeddddceb82927a58e50c4f808ef95e962",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "4437858917e5f12451675ad82b681e786c7d087c7e11a29016b43349276e5324",
+      "conditionalSqlstate": "42P13",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "bad_proc",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "5d811de712a3f8766c571ef4e48ddd0974869a9cb0174745e7c23c745dfbd742",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "17fe240139049c25b66e33f97f12dfa352a863c7eff1560b0ce9e642ab7828dd",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "duplicate",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "eaddaa43b5655de9220fc01746f5a2c7528dcdaa83c9b17dce8360b75f5ee933",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "594bf6d1c159fe1b9a77cf559ee0718e53c89f1b6f8999231faf45299bb366ed",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "no_rights",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "7a2931496bc52df55f72d69d5135cfac3f8baa3f3bfba85ab4b051380234689d",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "2f8a4e454e95a6b911a42e27e6d16685ce66178538c3b8f5ec91b26dea5daea0",
+      "conditionalSqlstate": "3F000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "lang_no_validator"
+        ],
+        "routine": "denied",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "5421726beee15478b6cbd5b082f300faf5243b83f04ec2dc183eb4f11d4c0f0c",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "8be86c4116d5e82526c53935aa9545000188502c80983b9ba9aeae62d8415a5b",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "sql"
+        ],
+        "routine": "script_body",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "abcb532b6a1fb805f5bb12df8e5b4216a3eee173b330cfa89d16ed40d7715a91",
+      "stage": "sql-creation"
+    },
+    {
+      "canonicalSha256": "efdda5c8f93cb15479f2fc644a9582e249cf57e3bbf0110ff1284384496879e9",
+      "conditionalSqlstate": "42P01",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "sql"
+        ],
+        "routine": "script_body",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "ebb67914dab8a1c2ff141f593b5088191e7105d5b33eac0c692ed9f9380c59ec",
+      "stage": "sql-creation"
+    },
+    {
+      "canonicalSha256": "03209af1d57a3b5af86cb801f4ee1e7868afa5274e50828167b292ff2da62c82",
+      "conditionalSqlstate": "42P13",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "opt_fn",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "ddd5ef22912e16e39671399fabbd7145b0ff3c45fbb84ffe0c0b1c76c4ac15f9",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "3262db254fdfb8ec1275814990f91e68d1895f5b79c4b4ac9246115169311ce0",
+      "conditionalSqlstate": "42601",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "opt_fn",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "57a5e3e4be7516ac9cfaba6a87a950d3992f024b0601873cb228e8131b008001",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "ce57b266cd8a5429fa536320e37df613696ac83346e0b274147c05ae4a2fff0e",
+      "conditionalSqlstate": "42P13",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "routine": "opt_p",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "e55a4e9dfcd06c3f2badf004fe0590d781cd9df93f8bba37e7924df422f39f52",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "24ad8dace2cfa960af0afec8d4a1ffcc46412e1a53082ea997793991d25900b9",
+      "conditionalSqlstate": "42704",
+      "evidence": "registration-surrogate",
+      "facts": {
+        "languages": [
+          "sql"
+        ],
+        "routine": "opt_fn",
+        "rule": "registration"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "1ab9ac768b285e4bb9d238ed9ce7398740ae3b208d9df9bc0a55d8bfea900714",
+      "stage": "sql-creation"
+    },
+    {
+      "canonicalSha256": "0e0c935ab93c70f7a564045fbb97c9d0113400dacd8f9071ce03001a39d27797",
+      "conditionalSqlstate": "42883",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "call_environment",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "call_environment",
+      "sqlSha256": "bd34f1096fbe028aeca79d24c287babf29a74819b05329a72637c4589ededb46",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "92b8fa9335b898bc26dc1f72ea060aee104687982b67987db2be35accd5209c3",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "pick",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "c400f4bff1e5fb3d266c5090e9bb47bb31f4d05b13292e9822b4b0c05ad98c5d",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "f292d5818cf0005c90ba56cc6193a21408ebb1d65bfdb3615bf4ace4e2ffbdd4",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "needs_outer_return",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "a27738314939fc69ba01a342df2bd6eccf095a784ad5c408badb2dfef58b3141",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "1eed661eabc9bbfe5c7997032719387726a1c0e8a1bd5295d9c75c2a80846d9b",
+      "conditionalSqlstate": "42P01",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "plpgsql_constraint",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "plpgsql_constraint",
+      "sqlSha256": "5ec7ee82879e5f1233db008e7cb77df85f9631ab75bcd0cf4cf37ac918176233",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "9cbb08e241af03106fb1cfe58f143aa375e152d1025005748aef9aadee014ee5",
+      "conditionalSqlstate": "42P01",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "index_environment",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "index_environment",
+      "sqlSha256": "92864602722746dc3180350e662fd72a3b9c8aa4ce9b10bc90f55d30ff1887f3",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "efe0082c697588c545d299f0671a368eaa8336e91c31776684ee69221b4f3dba",
+      "conditionalSqlstate": "42P01",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "plpgsql_constraint",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "plpgsql_constraint",
+      "sqlSha256": "8dd89e2991416ca9ffa798b2f9d12026c266b1c59dab67528d4f9a12d8355f9d",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "e6ffa986b6b56feb2d8bf611ebf5c9bf0416a9d6e2505ace28a222df0f8d1a08",
+      "conditionalSqlstate": "00000",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "plpgsql_nested_function",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "plpgsql_nested_function",
+      "sqlSha256": "2b6b078641610cfce3370d5e9c17904abe2fd694e97f615707e4c374762f2c41",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "da15125bca2eb7df5eae48d791c9dd3862404982ea48f286cd2811a0f92070a8",
+      "conditionalSqlstate": "00000",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "plpgsql_nested_function",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "plpgsql_nested_function",
+      "sqlSha256": "0ef480aeff7abb2dec40dcf5d2b4785a14dc78a33921367bc430fc30d00d9647",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "70c148aee18efd327c4a6b4dddf312d472a69445801a2587cce888c7a74b976a",
+      "conditionalSqlstate": "00000",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "extension.catalog",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "extension.catalog",
+      "sqlSha256": "7f18619fd5b165720f386edf01768a7bafcc22954971c5a99d28fd39ea78993c",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "7eaff4b9b3d024e3d4601520ffc72d3f2c0c9ffb344b1d60a7f67f6b36fbc8a9",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "overridden_collation",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "8b4ef01e17847f58e5bf65060398375cb05f9029a40cc34045cc1de2f8c0d154",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "0e461243a9e76b3e0de4b399f6a23cd00dd171cb7d618c07c18c59db55b00d70",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "relation_collation",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "285692620a13e81f23b891622dc16caa435fca9de0fdae1d17761232b7809f81",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "04624b87d8b5df0e3d84949c54e87a569264a44c08e7811c9cc47476013e284c",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "04f6b0c0abcba1ca399f23f51977ca511bed3a19ece4214b9c272a10851bda2b",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "7cb7080062d9b57eaf7011d33e9a4b5d5debd0d7097bf79a3d011a845d28c95d",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "7428c7f1cc54273c8c97587af8106eba5208140002c7a7ed7d274bf02bb91847",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "8e2e766f61fbfe496f91a047af6a0f05b0a9a014a39e15bb9f98f51b7b76a8fc",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "31d2f47fb4383c1fcb00bb7290badfd6b28cdc80fb32ae4dc25f13cab2df97e0",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "0dc5e19a34a6bde0f7330f2599a6416b128e292519156e7b3eb6cfb292cfec43",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "b6233d6d3afba5b4ab42d8fd732a45b7c5ad1d83302e9d7c1b437b66327d21d2",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "bb3b83ba78193e47e7a0a43842b64e90eb8d7b21d1de1c952e45f6d3280ab642",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "6787431922a91a3ba30f7fe55b9c8e37cde931ae5f64b50905175fe27aec01bd",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "a56b5273057d1d97d47ef3126042641d4d1fd02f65872e52219d7239b094529e",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "6e1f81ae45b9ea4e6caed85b2765f9207b064b06cc6d36cff3bd4c6b87730f34",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "2b3db966144dd013592c06c487afad637bef4f021abc1c2c6a747592a45f8b98",
+      "conditionalSqlstate": "42601",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "e0804ad326243625c1913f2fbdb03d19691ddb845239ca4301f285818d32b7a2",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "0a35d4442e795a2db9b1f560a736c29adc48eece54840ac6b5c196e41381098b",
+      "conditionalSqlstate": "00000",
+      "evidence": "registration",
+      "facts": {
+        "languages": [
+          "plpgsql"
+        ],
+        "routine": "f",
+        "rule": "pl-validator"
+      },
+      "priorDiagnostic": "plpgsql.creation_catalog",
+      "sqlSha256": "174c2041fe9ef2c7482c522be8760f5a8e9190952a40e4d82253baafd281c122",
+      "stage": "plpgsql-creation"
+    },
+    {
+      "canonicalSha256": "155d56001e3d6723474016f85026e3134b43614fbb5207dece488e2af050e5db",
+      "conditionalSqlstate": "3F000",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "call_environment",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "call_environment",
+      "sqlSha256": "2d195c57f51d96fdb027d86e5c14280b7270f37495341da918e33eefa825cd3d",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "33691cff76bf84771a1bdbaba403fcd217cb094ab02eee8226ba6c3afb78710d",
+      "conditionalSqlstate": "42883",
+      "evidence": "first-utility",
+      "facts": {
+        "compiled": true,
+        "operation": "call_environment",
+        "rule": "first-utility"
+      },
+      "priorDiagnostic": "call_environment",
+      "sqlSha256": "e2f7b22e8e90761c6f3f4524d11bd6b33fefb8a8939caf5d727b64e172bce099",
+      "stage": "plpgsql-first-use"
+    },
+    {
+      "canonicalSha256": "33a07999c94b53b1ef25c5119a2d769c0f9d66f998d167fed672f1b5cccf90c0",
+      "conditionalSqlstate": "58P01",
+      "evidence": "catalog-and-package",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "library": "$libdir/unlisted_module",
+        "loaderReached": true,
+        "routine": "wrong_path",
+        "rule": "missing-library",
+        "symbol": "dmetaphone"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "251f16def2de0964cbb6dad6904603be37eea87f7b7bea1849a775ca3a8dbf01",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "b76eb0746183a50e628066442d3a228c4700a49bb9060074b04c96afd8037256",
+      "conditionalSqlstate": "42704",
+      "evidence": "catalog-and-package",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "library": "$libdir/unlisted_module",
+        "loaderReached": false,
+        "routine": "wrong_path",
+        "rule": "missing-input",
+        "symbol": "dmetaphone"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "3373932812e46aa9707bf0421dc7b4f7ac791b86e25c2a0740dc9e37dd4da752",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "70b5a5bd877c1d40c6c34a1b870b197ea2a0433fb051874b40624a8d937b7425",
+      "conditionalSqlstate": "42883",
+      "evidence": "catalog-and-package",
+      "facts": {
+        "languages": [
+          "c"
+        ],
+        "library": "$libdir/fuzzystrmatch",
+        "loaderReached": true,
+        "routine": "wrong_symbol",
+        "rule": "missing-export",
+        "symbol": "unlisted_symbol"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "3bec85278f4a4ffdde1f88c71db5ffb34b320cd199f97305252ab8134cc1da70",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "21e452e06fcd564ab79f74ed22b8bf9d72280589cef1ff8df7057c718e6ee9f0",
+      "conditionalSqlstate": "42883",
+      "evidence": "catalog-and-package",
+      "facts": {
+        "languages": [
+          "internal"
+        ],
+        "library": null,
+        "loaderReached": false,
+        "routine": "wrong_symbol",
+        "rule": "missing-internal",
+        "symbol": "unlisted_symbol"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "24ee62ababd34cd62c3c86326b64cfdb9502a022455d349be33517055e81dc23",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "70cb0021f863234b972ec862f13073809c06e12f35ee6724ee9b2f6bfc1a8387",
+      "conditionalSqlstate": "00000",
+      "evidence": "internal-shell-surrogate",
+      "facts": {
+        "library": null,
+        "routine": "alias_items",
+        "rule": "catalog-shell",
+        "shell": {
+          "allocation": "fresh-shell",
+          "defined": false,
+          "name": "new_shell",
+          "schema": "pg_catalog"
+        },
+        "symbol": "booltext"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "2d4eb216cc1d853cacc67a6d2abeda73addf71aa3f78cabf3c896ca393094302",
+      "stage": "language-creation"
+    },
+    {
+      "canonicalSha256": "539328e1d7132fee568536383691550ac4bca4be2941e83a73cfa54ce7555a60",
+      "conditionalSqlstate": "00000",
+      "evidence": "internal-shell-surrogate",
+      "facts": {
+        "library": "$libdir/fuzzystrmatch",
+        "routine": "alias_items",
+        "rule": "catalog-shell",
+        "shell": {
+          "allocation": "fresh-shell",
+          "defined": false,
+          "name": "new_shell",
+          "schema": "pg_catalog"
+        },
+        "symbol": "dmetaphone"
+      },
+      "priorDiagnostic": "language_routine.catalog",
+      "sqlSha256": "d87c776b99b8513b726b9f9e90f4a2dcfc2f809033c299cc9c255c5b5f656e22",
+      "stage": "language-creation"
+    }
+  ],
+  "serverVersion": 160015
+}

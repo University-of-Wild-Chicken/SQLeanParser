@@ -114,8 +114,12 @@ private def initialEntries : List Entry :=
      (some "Enables in-core computation of query identifiers."),
    setting "constraint_exclusion" "user" "enum" "partition" 0 0 "" ["partition", "on", "off"]
      (some "Enables the planner to use constraints to optimize queries."),
+   setting "cpu_tuple_cost" "user" "real" "0.01" 0 0 "" []
+     (some "Sets the planner's estimate of the cost of processing each tuple (row)."),
    setting "createrole_self_grant" "user" "string" "" 0 0 "" []
      (some "Sets whether a CREATEROLE user automatically grants the role to themselves, and with which options."),
+   setting "deadlock_timeout" "superuser" "integer" "1s" 1 2147483647 "ms" []
+     (some "Sets the time to wait on a lock before checking for deadlock."),
    setting "debug_parallel_query" "user" "enum" "off" 0 0 "" ["off", "on", "regress"]
      (some "Forces the planner's use parallel query nodes."),
    setting "default_statistics_target" "user" "integer" "100" 1 10000 "" []
@@ -242,6 +246,8 @@ private def initialEntries : List Entry :=
      (some "Sets handling of conflicts between PL/pgSQL variable names and table column names."),
    setting "quote_all_identifiers" "user" "bool" "off" 0 0 "" []
      (some "When generating SQL fragments, quote all identifiers."),
+   setting "random_page_cost" "user" "real" "4" 0 0 "" []
+     (some "Sets the planner's estimate of the cost of a nonsequentially fetched disk page."),
    setting "restrict_nonsystem_relation_kind" "user" "string" "" 0 0 "" []
      (some "Prohibits access to non-system relations of specified kinds."),
    setting "row_security" "user" "bool" "on" 0 0 "" []
@@ -292,6 +298,10 @@ private def initialEntries : List Entry :=
      (some "Sets the current transaction's read-only status."),
    setting "vacuum_cost_delay" "user" "real" "0" 0 100 "ms" []
      (some "Vacuum cost delay in milliseconds."),
+   setting "vacuum_freeze_min_age" "user" "integer" "50000000" 0 1000000000 "" []
+     (some "Minimum age at which VACUUM should freeze a table row."),
+   setting "vacuum_multixact_freeze_min_age" "user" "integer" "5000000" 0 1000000000 "" []
+     (some "Minimum age at which VACUUM should freeze a MultiXactId in a table row."),
    setting "wal_skip_threshold" "user" "integer" "2MB" 0 2147483647 "kB" []
      (some "Minimum size of new file to fsync instead of writing WAL."),
    setting "work_mem" "user" "integer" "4MB" 64 2147483647 "kB" []

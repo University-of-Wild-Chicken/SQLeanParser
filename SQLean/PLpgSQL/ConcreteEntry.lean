@@ -73,12 +73,15 @@ def compactDate? (n : Int) : Option DateResult := do
   | .refused "22008" => return .failure "22008"
   | _ => none
 
+private def dateBody (r : Routine) (name : Option Name) (b : PLProgram) : Bool :=
+  match b with
+  | .returnValue e .done =>
+    r.result == .scalar ⟨.date,[]⟩ && r.properties.isEmpty && argument name e
+  | _ => false
+
 def date? (r : Routine) (i : Inputs) (b : PLProgram) : Option DateResult := do
-  guard (r.result == .scalar ⟨.date,[]⟩ && r.properties.isEmpty && !i.targetList &&
-    i.expected.isNone && !i.recursive)
   let (name,value) ← intArg r i
-  let .returnValue e .done := b | none
-  guard (argument name e)
+  guard (dateBody r name b && !i.targetList && i.expected.isNone && !i.recursive)
   match value with
   | none => return .value none
   | some n => compactDate? n
@@ -132,12 +135,25 @@ structure RecordReturn where
   many : Bool
   row : Tuple
 
-/-- A chosen branch projects one literal tuple into a fresh RECORD. A
-positional return reads no attributes by name. The existing assignment
-checker handles calls supplying an expected record for this IF form. -/
-def record? (r : Routine) (i : Inputs) (b : PLProgram) : Option RecordReturn := do
-  guard (!i.recursive && (i.targetList || i.expected.isSome))
-  let (name,v) ← intArg r i
+/-- Keep every reachable row descriptor until the actual selector arrives.
+Simple CASE uses the first matching key. IF takes the fallback on NULL. -/
+inductive RowPlan where
+  | cases (rows : List (Nat × Tuple)) (fallback : Tuple)
+  | threshold (many : Bool) (limit : Nat) (positive negative : Tuple)
+
+def RowPlan.select (v : Option Int) : RowPlan → RecordReturn
+  | .cases rows fallback => ⟨false,choose v fallback rows⟩
+  | .threshold many limit yes no => ⟨many,if AssignmentEntry.above v limit then yes else no⟩
+
+theorem select_null_cases (xs : List (Nat × Tuple)) (fallback : Tuple) :
+    RowPlan.select none (.cases xs fallback) = ⟨false,fallback⟩ := by
+  simp [RowPlan.select,choose_null]
+
+theorem select_null_threshold (many : Bool) (k : Nat) (yes no : Tuple) :
+    RowPlan.select none (.threshold many k yes no) = ⟨many,no⟩ := by
+  simp [RowPlan.select,AssignmentEntry.above]
+
+def plan? (r : Routine) (name : Option Name) (b : PLProgram) : Option RowPlan := do
   let many ← match r.result with
     | .setOf ⟨.named none "record",[]⟩ => some true
     | .scalar ⟨.named none "record",[]⟩ => some false
@@ -147,16 +163,37 @@ def record? (r : Routine) (i : Inputs) (b : PLProgram) : Option RecordReturn := 
     guard (!many && argument name e && !arms.isEmpty &&
       (r.properties.isEmpty || r.properties == [.parallelSafety "safe"]))
     let rows ← arms.mapM keyRow?
-    return ⟨false,choose v (← row? fallback) rows⟩
+    return .cases rows (← row? fallback)
   | .declared [.recordVar n] (.branch (.binary .gt e (.literal (.int limit))) yes no next) .done =>
-    guard (i.targetList && r.properties.isEmpty && ordinaryRecord n && name != some n &&
+    guard (r.properties.isEmpty && ordinaryRecord n && name != some n &&
       argument name e && limit ≤ 2147483647 && (next == .done || (many && next == .returnVoid .done)))
     let positive ← selectRow? n many yes
     let negative ← selectRow? n many no
-    return ⟨many,if AssignmentEntry.above v limit then positive else negative⟩
+    return .threshold many limit positive negative
   | _ => none
 where
   ordinaryRecord (n : Name) := identifier n && n != r.name
+
+/-- The separate assignment rules handle FROM callers of IF bodies. -/
+def record? (r : Routine) (i : Inputs) (b : PLProgram) : Option RecordReturn := do
+  guard (!i.recursive && (i.targetList || i.expected.isSome))
+  let (name,v) ← intArg r i
+  let plan ← plan? r name b
+  if let .threshold .. := plan then guard i.targetList
+  return plan.select v
+
+theorem record_specializes {r i b row} (h : record? r i b = some row) :
+    ∃ name v p, intArg r i = some (name,v) ∧ plan? r name b = some p ∧ row = p.select v := by
+  unfold record? at h
+  cases input : intArg r i with
+  | none => simp [input,guard] at h
+  | some pair =>
+    obtain ⟨name,v⟩ := pair
+    cases shape : plan? r name b with
+    | none => simp [input,shape,guard] at h
+    | some plan =>
+      refine ⟨name,v,plan,rfl,shape,?_⟩
+      cases plan <;> simp [input,shape,Option.bind_eq_some_iff,guard] at h <;> grind
 
 def RecordReturn.issue (i : Inputs) (r : RecordReturn) : Option Diagnostic := Id.run do
   if r.many then
@@ -207,12 +244,18 @@ structure Chain where
   tail : Option Int
   depth : Nat
 
-def chain? (r : Routine) (i : Inputs) (b : PLProgram) : Option Chain := do
-  guard (!i.targetList && i.expected.isNone && r.result == .scalar ⟨.text,[]⟩ && r.properties.isEmpty)
-  let [(none,.int (some n)),(none,.int tail)] ← InvocationFlow.bind r.arguments i.actuals | none
+def chainShape? (r : Routine) (b : PLProgram) : Option String := do
+  guard (r.result == .scalar ⟨.text,[]⟩ && r.properties.isEmpty)
   let .declared [.scalar d] (.branch _ _ (.assign _ (.concat (.concat _ (.literal (.text sep))) _) _) _) _ := b | none
   guard (identifier d.name && d.name != r.name && sep.utf8ByteSize ≤ 64 && !sep.contains '\u0000' &&
-    b == countdownBody r.name d.name sep && (n ≤ 0 || i.recursive) && n ≤ 32)
+    b == countdownBody r.name d.name sep)
+  return sep
+
+def chain? (r : Routine) (i : Inputs) (b : PLProgram) : Option Chain := do
+  guard (!i.targetList && i.expected.isNone)
+  let [(none,.int (some n)),(none,.int tail)] ← InvocationFlow.bind r.arguments i.actuals | none
+  let sep ← chainShape? r b
+  guard ((n ≤ 0 || i.recursive) && n ≤ 32)
   return ⟨sep,tail,n.toNat⟩
 
 /-! Ordered JSON descent. A matching object is returned before examining
@@ -319,12 +362,10 @@ private def jsonInput? : Json → Option Json
     return value
   | _ => none
 
-def tree? (r : Routine) (i : Inputs) (b : PLProgram) : Option (Keys × Json) := do
-  guard (!i.targetList && i.expected.isNone && r.properties.isEmpty && r.result == .scalar ⟨.json,[]⟩ &&
+def treeShape? (r : Routine) (b : PLProgram) : Option Keys := do
+  guard (r.properties.isEmpty && r.result == .scalar ⟨.json,[]⟩ &&
     treeFunctions.all InitialCatalog.FunctionInventory.signatures.contains)
   let [⟨some node,⟨.json,[]⟩,.input⟩] := r.arguments | none
-  let [input] := i.actuals | none
-  let value ← jsonInput? input
   let .declared [.scalar result,.scalar child] (.branch
       (.binary .eq (.jsonAccess .fieldText _ (.literal (.text tag))) (.literal (.text target))) _
       (.forQuery _ _ q _ _) _) _ := b | none
@@ -334,6 +375,13 @@ def tree? (r : Routine) (i : Inputs) (b : PLProgram) : Option (Keys × Json) := 
   let k := Keys.mk tag target children
   guard (names.Nodup && names.all identifier && !names.contains r.name && r.name != "json_array_elements" &&
     b == treeBody r.name node result.name child.name k)
+  return k
+
+def tree? (r : Routine) (i : Inputs) (b : PLProgram) : Option (Keys × Json) := do
+  guard (!i.targetList && i.expected.isNone)
+  let [input] := i.actuals | none
+  let value ← jsonInput? input
+  let k ← treeShape? r b
   if let .expand (_ :: _) ← inspect k value then guard i.recursive
   return (k,value)
 
@@ -414,6 +462,35 @@ def Certificate.conditions {source ctx r} (p : Certificate source ctx r) : List 
 private def oid : ScalarType → Nat
   | .int32 => 23 | .numeric _ => 1700 | .text => 25 | _ => 0
 
+private def Tuple.descriptor (t : Tuple) : Json := toJson (t.fields.map (oid ·.1))
+
+def requirements? (r : Routine) (reason : String) : Option Json := do
+  guard (header r)
+  let [⟨name,⟨.int,[]⟩,.input⟩] := r.arguments | none
+  let .plpgsql b := r.body | none
+  let make (kind : String) (requirements : List String) (fields : List (String × Json)) :=
+    Json.mkObj ([("kind",toJson kind),("stage","function-invocation"),("invocation","unresolved"),
+      ("conditions",toJson ["After successful installation with stock PostgreSQL 16.15 PL/pgSQL and casts."]),
+      ("obligations",toJson ("Supply one nullable int4 argument in routineInvocationArguments." :: requirements))] ++ fields)
+  if reason == "plpgsql_assignment_cast" && dateBody r name b then
+    return make "date-input" ["Use ISO, MDY and no user-defined int4 assignment cast to date.",
+      "Non-null inputs use the decimal int4 output spelling. Calendar overflow gives 22008."]
+      [("compactDigits",toJson [6,8]),("nullResult",.null)]
+  guard (["plpgsql_return_record","plpgsql_record_assignment"].contains reason)
+  let plan ← plan? r name b
+  let context := ["Supply routineResultContext target-list or the caller's ordered plpgsqlExpectedRecord.",
+    "Compare the selected row types by position for a FROM caller. A mismatch gives 42804."]
+  match plan with
+  | .cases rows fallback =>
+    return make "record-return" context
+      [("selector","first-equal"),("set",.bool false),("cases",toJson (rows.map fun (k,t) =>
+        Json.mkObj [("key",toJson k),("oids",t.descriptor)])),("fallback",fallback.descriptor)]
+  | .threshold many k yes no =>
+    return make "record-return" (context ++
+      (if many then ["A target-list call cannot materialize SETOF record and fails with 0A000."] else []))
+      [("selector","greater-than"),("set",toJson many),("limit",toJson k),
+       ("then",yes.descriptor),("fallback",no.descriptor)]
+
 def Certificate.report {source ctx r} (p : Certificate source ctx r) : Json :=
   Json.mkObj <| [("stage",toJson "function-invocation"),("selfRegistry",toJson p.input.recursive)] ++
     match p.outcome with
@@ -426,5 +503,44 @@ def Certificate.report {source ctx r} (p : Certificate source ctx r) : Json :=
     | .tree (.hit result) => [("rule","json-descent"),("value",result)]
     | .tree .miss => [("rule","json-descent"),("value",.null)]
     | .tree .malformed => [("rule","json-descent")]
+
+/-- The complete typed recursive arm and base arm are known before a
+caller chooses the input. Runtime resolution is required only when that
+recursive arm is reached. -/
+inductive Recursion (r : Routine) (b : PLProgram) where
+  | chain (args : (r.arguments == List.replicate 2 ⟨none,⟨.int,[]⟩,.input⟩) = true)
+      (shape : chainShape? r b = some sep)
+  | tree (shape : treeShape? r b = some keys)
+
+structure OpenRecursion (r : Routine) where
+  block : PLProgram
+  body : r.body = .plpgsql block
+  signature : header r = true
+  program : Recursion r block
+
+def recursion? (r : Routine) : Option (OpenRecursion r) := do
+  if signature : header r = true then
+    match body : r.body with
+    | .plpgsql b =>
+      match chain : chainShape? r b with
+      | some _ =>
+        if args : (r.arguments == List.replicate 2 ⟨none,⟨.int,[]⟩,.input⟩) = true then
+          return ⟨b,body,signature,.chain args chain⟩
+        none
+      | none =>
+        match tree : treeShape? r b with
+        | some _ => return ⟨b,body,signature,.tree tree⟩
+        | none => none
+    | _ => none
+  else none
+
+def OpenRecursion.report (w : OpenRecursion r) :=
+  let (rule,inputs) := match w.program with
+    | .chain .. => ("countdown","The first argument is a non-null int4 at most 32. The second may be SQL NULL.")
+    | .tree .. => ("json-descent","Supply compact JSON text or SQL NULL. Reached child arrays are traversed in order within the recursion bound.")
+  Json.mkObj [("kind","recursive-invocation"),("stage","function-invocation"),
+    ("rule",toJson rule),("callee",toJson r.name),
+    ("conditions",toJson ["Stock PostgreSQL 16.15 resolution. No shadowing, resource failure or hooks."]),
+    ("obligations",toJson [inputs,"Supply routineInvocationArguments and the visible self registry if the recursive arm is reached."])]
 
 end SQLean.PLpgSQL.ConcreteEntry

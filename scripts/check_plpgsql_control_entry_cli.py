@@ -183,7 +183,7 @@ def boundaries(binary, path):
         (ROW_CALL, TRIGGER, "plpgsql_expression"),
         (ROW_CALL, {**TRIGGER, "routineRegistry": {"searchPath": ["public"], "definitions": [PUBLIC]}},
          "plpgsql_expression"),
-        (definition("BEGIN END"), {}, "routine_plpgsql_fallthrough"),
+        (definition("BEGIN END"), {}, "postgresql.2F005"),
         (bound("OPEN c; FETCH c INTO nn; RETURN nn;", "true"), {}, "plpgsql_query_null"),
         (bound("FOR r IN c LOOP RETURN r.id; END LOOP;", "true"), {}, "routine_plpgsql_fallthrough"),
         (arguments("'1',2"), {}, None),
@@ -191,6 +191,9 @@ def boundaries(binary, path):
         schema(path, meta)
         r = assurance(binary, src, "contract", path)
         expected = "valid" if reason is None else "unsupported"
+        if reason == "postgresql.2F005":
+            expected = "invalid"
+            require(r["triggerFallthrough"]["scope"] == "every-entry" and "triggerInvocationChecked" not in r, r)
         require(r["status"] == expected and "controlRule" not in r, (src, meta, r))
         if reason:
             require(r["diagnostic"]["code"] == reason, (src, meta, r))

@@ -31,7 +31,7 @@ private def providers : List ProviderFact :=
    libc "en_US.utf8" (some "2.39") none,
    libc "foo" none (some "22023"), libc "nonsense" none (some "22023")]
 
-private def state (n : Name) : State :=
+def state (n : Name) : State :=
   let spaces := ["pg_catalog","public"]
   let root : Locale := ⟨"i",true,none,none,none,some "und",none,some "153.121"⟩
   ⟨⟨"postgres","sqlean_test",true,spaces,spaces,["public"],spaces,some "public"⟩,

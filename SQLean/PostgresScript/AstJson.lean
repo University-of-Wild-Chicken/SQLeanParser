@@ -72,6 +72,7 @@ deriving instance ToJson for Advanced.TableOnCommit, Advanced.WrittenPartitionKe
 deriving instance ToJson for Advanced.CreateTable, Advanced.ColumnConstraintKind, Advanced.AlterAction
 deriving instance ToJson for Advanced.DiscardTarget, Advanced.UtilityStatement, Advanced.PLLocalDecl
 deriving instance ToJson for Advanced.PLConflict, Advanced.PLDirective, Advanced.PLCursorMotion
+deriving instance ToJson for Advanced.PLLoopTarget
 deriving instance ToJson for Advanced.PLCursorAction, Advanced.PLSeverity, Advanced.PLRaiseOption
 deriving instance ToJson for Advanced.PLRaiseForm, Advanced.PLDiagnostic, Advanced.PLCondition, Advanced.WithBody
 deriving instance ToJson for Advanced.ConstraintRef, Advanced.IntoPersistence, Advanced.SelectIntoTarget
@@ -136,8 +137,10 @@ deriving instance ToJson for Advanced.WrittenDomain, Advanced.ColumnIdentityEdit
 deriving instance ToJson for Advanced.RelationAlterStep, Advanced.RelationAlterTarget, Advanced.RelationAlteration
 deriving instance ToJson for Advanced.PLRoutineHeader, Advanced.PLTableCommand, Advanced.PLKeyConstraint
 deriving instance ToJson for Advanced.SQLRoutineBody
-deriving instance ToJson for Advanced.PLSQLStatement, Advanced.PLRoutineComment, Advanced.PLPositionedWrite
+deriving instance ToJson for Advanced.PLSQLStatement, Advanced.PLRoutineComment, Advanced.PLPositionedClauses,
+  Advanced.PLPositionedWrite
 deriving instance ToJson for Advanced.PLCommand, Advanced.PLRowSource, Advanced.PLQualifiedCursor
+deriving instance ToJson for Advanced.PLCursorType
 deriving instance ToJson for Advanced.PLDeclaration, Advanced.PLDestination
 
 mutual
@@ -167,6 +170,16 @@ mutual
       Json.mkObj [("constructor",toJson "sqlStatement"), ("command",toJson command), ("next",encodePLProgram next)]
     | .routineComment comment next =>
       Json.mkObj [("constructor",toJson "routineComment"), ("comment",toJson comment), ("next",encodePLProgram next)]
+    | .mutationRows tree dest next =>
+      Json.mkObj [("constructor",toJson "mutationRows"),
+                  ("tree",toJson tree),
+                  ("dest",toJson dest),
+                  ("next",encodePLProgram next)]
+    | .writeTree command into next =>
+      Json.mkObj [("constructor",toJson "writeTree"),
+                  ("command",toJson command),
+                  ("into",toJson into),
+                  ("next",encodePLProgram next)]
     | .positioned write cursor next =>
       Json.mkObj [("constructor",toJson "positioned"),
                   ("write",toJson write),
@@ -174,6 +187,12 @@ mutual
                   ("next",encodePLProgram next)]
     | .fieldInto command strict targets next =>
       Json.mkObj [("constructor",toJson "fieldInto"),
+                  ("command",toJson command),
+                  ("strict",toJson strict),
+                  ("targets",toJson targets),
+                  ("next",encodePLProgram next)]
+    | .qualifiedInto command strict targets next =>
+      Json.mkObj [("constructor",toJson "qualifiedInto"),
                   ("command",toJson command),
                   ("strict",toJson strict),
                   ("targets",toJson targets),
@@ -201,6 +220,11 @@ mutual
       Json.mkObj [("constructor",toJson "rethrow"), ("next",encodePLProgram next)]
     | .diagnosticFields stacked entries next =>
       Json.mkObj [("constructor",toJson "diagnosticFields"),
+                  ("stacked",toJson stacked),
+                  ("entries",toJson entries),
+                  ("next",encodePLProgram next)]
+    | .qualifiedDiagnostics stacked entries next =>
+      Json.mkObj [("constructor",toJson "qualifiedDiagnostics"),
                   ("stacked",toJson stacked),
                   ("entries",toJson entries),
                   ("next",encodePLProgram next)]
@@ -247,6 +271,15 @@ mutual
                   ("body",encodePLProgram body),
                   ("next",encodePLProgram next),
                   ("actuals",toJson actuals)]
+    | .forQualifiedCursor label recordName blockName cursor body next actuals =>
+      Json.mkObj [("constructor",toJson "forQualifiedCursor"),
+                  ("label",toJson label),
+                  ("recordName",toJson recordName),
+                  ("blockName",toJson blockName),
+                  ("cursor",toJson cursor),
+                  ("body",encodePLProgram body),
+                  ("next",encodePLProgram next),
+                  ("actuals",toJson actuals)]
     | .rejectedForQuery label targets source body next =>
       Json.mkObj [("constructor",toJson "rejectedForQuery"),
                   ("label",toJson label),
@@ -269,8 +302,23 @@ mutual
                   ("source",toJson source),
                   ("body",encodePLProgram body),
                   ("next",encodePLProgram next)]
+    | .forQualifiedRows label targets source body next =>
+      Json.mkObj [("constructor",toJson "forQualifiedRows"),
+                  ("label",toJson label),
+                  ("targets",toJson targets),
+                  ("source",toJson source),
+                  ("body",encodePLProgram body),
+                  ("next",encodePLProgram next)]
     | .forEachTargets label targets slice array body next =>
       Json.mkObj [("constructor",toJson "forEachTargets"),
+                  ("label",toJson label),
+                  ("targets",toJson targets),
+                  ("slice",toJson slice),
+                  ("array",toJson array),
+                  ("body",encodePLProgram body),
+                  ("next",encodePLProgram next)]
+    | .forQualifiedEach label targets slice array body next =>
+      Json.mkObj [("constructor",toJson "forQualifiedEach"),
                   ("label",toJson label),
                   ("targets",toJson targets),
                   ("slice",toJson slice),
@@ -382,6 +430,11 @@ mutual
     | .assign name value next =>
       Json.mkObj [("constructor",toJson "assign"),
                   ("name",toJson name),
+                  ("value",toJson value),
+                  ("next",encodePLProgram next)]
+    | .assignPath target value next =>
+      Json.mkObj [("constructor",toJson "assignPath"),
+                  ("target",toJson target),
                   ("value",toJson value),
                   ("next",encodePLProgram next)]
     | .assignSubscript name field indices value next =>

@@ -1,0 +1,35 @@
+{
+  "assuranceChecks": 232,
+  "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+  "driverSha256": "94c9b782d596379b40f733a9798237c89b9beb2ca648cbc1359ab4e480093784",
+  "effectsSha256": "ace57d7984f42e69f87372c315d10fdad3548ab72f4303fb793aa7cbd5973cc7",
+  "nativeSha256": "3c74e518269ff95d5a397c561b43d906c2e4b8861b299b521d3da1211af3578f",
+  "pairs": 49,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "resolved": {
+    "application": {},
+    "explicit": {
+      "invalid": 30,
+      "valid": 14
+    },
+    "fresh": {
+      "invalid": 9,
+      "valid": 5
+    }
+  },
+  "retained": {
+    "application": {
+      "canonical": "3a050fdc592cf9ee10ff0d4444b6547cba1e3a94f64dbf7de88e074c15560c5c",
+      "sql": "0f37862d76a054275bff0b9079229bb5e02661cf884f1093e868696aa0522335"
+    },
+    "explicit": {
+      "canonical": "03ff2a10873962b1ca42d230b9efa1db6514debc8cb8b5c5b67d503780708650",
+      "sql": "9daa96cdecb88a07f0f580dedb4bb689fa27e45d95447ce950050159834408f5"
+    },
+    "fresh": {
+      "canonical": "3a024e0cf5785cca7d1e866ebce1dae0c19ef2421a71f0457b156170099d7726",
+      "sql": "f410d807d208e95e03a35241ec507ac7b47a71a80447df224f019da65a0f1f32"
+    }
+  },
+  "serverVersion": 160015
+}

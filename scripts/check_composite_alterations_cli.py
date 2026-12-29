@@ -15,9 +15,10 @@ from check_postgresql_raw_actions_cli import compile_oracle, oracle, typed
 from check_structured_types_cli import BUILTINS, NAMES, PROFILE, TARGETS, aggregate, snapshot
 
 
-def state_query():
+def state_query(*, arrays=frozenset(), collations=("C","default","test0")):
     extras = {'test_type', 'test_type3'}
-    base = snapshot(NAMES | extras | {'bool'}, BUILTINS | {'bool'}, TARGETS | extras)
+    base = snapshot(NAMES | extras | {'bool'} | arrays, BUILTINS | {'bool'} | arrays,
+                    TARGETS | extras, collations=collations)
     attr = """SELECT jsonb_agg(CASE WHEN attisdropped THEN 'null'::jsonb ELSE jsonb_build_object(
               'name',attname,'oid',atttypid::bigint,'modifier',atttypmod,'collation',attcollation::bigint)
               END ORDER BY attnum) FROM pg_attribute WHERE attrelid=r.oid AND attnum>0"""

@@ -6,8 +6,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from plpgsql_body_context import stock_obligation
+from sql_family_context import invocation
+from check_sql_polymorphic_projection_cli import check_body, family_body
 from check_assurance_cli import EXIT_CODES, invoke
 from check_initial_pl_bodies_cli import POLYMORPHIC, expected_receipt
+from check_plpgsql_polymorphic_entry_cli import UNIVERSAL, check_return
 from check_polymorphic_source_calls import (
     COHORT, COMMIT, EXE, RECORD, SOURCES, TYPES, canon, canonical, connection, contract,
     digest, encoded, invocation_context, population, require, sql_identifier,
@@ -109,6 +113,8 @@ def native_result(conn, sql, proc, types, outputs, mapping):
 
 
 def replay(conn, row, lang, schema):
+    from check_plpgsql_creation_actions_cli import check_registration
+
     proc = row["creationContracts"]["source"]["matchedProcRow"]
     other = row["creationContracts"]["canonical"]["matchedProcRow"]
     require({**proc, "source": other["source"]} == other, "changed routine identity")
@@ -116,8 +122,8 @@ def replay(conn, row, lang, schema):
     require(digest(sql.encode()) == row["sqlSha256"], "changed source")
     rendered = canonical(sql) if lang == "sql" else canon(EXE, sql)
     require(digest(rendered.encode()) == row.get("nativeDefinition", row)["canonicalSha256"], "changed rendering")
-    # An explicit empty snapshot has no witnesses. With no snapshot the
-    # initial catalog supplies specific PL/pgSQL calls, separately replayed.
+    # Check registration separately from the actual invocation types.
+    # With no snapshot the initial catalog supplies specific PL/pgSQL calls.
     schema.write_text('{"tables":[]}')
     for spelling in (sql, rendered):
         for tier in ("contract", "checked"):
@@ -135,14 +141,31 @@ def replay(conn, row, lang, schema):
                         and expected_receipt(key)["condition"] in answer["externalConditions"],
                         ("changed initial PL invocation", key, tier, answer))
             else:
-                require(result.returncode == EXIT_CODES["unsupported"] and answer["status"] == "unsupported"
+                require("familyContext" in answer and result.returncode == EXIT_CODES[answer["status"]], answer)
+                answer = invocation(answer)
+                require(answer["status"] == "unsupported"
                         and answer["diagnostic"]["code"] == "routine_polymorphic_invocation",
                         ("changed initial SQL invocation", row["source"], row["line"], tier, answer))
             result = invoke(["--assurance", tier, "--schema", str(schema)], stdin=spelling)
             answer = json.loads(result.stdout)
-            require(result.returncode == EXIT_CODES["unsupported"] and answer["status"] == "unsupported"
-                    and answer["diagnostic"]["code"] == "routine_polymorphic_invocation",
-                    ("changed empty invocation", row["source"], row["line"], tier, answer))
+            if lang == "sql" and (ops := family_body(row["initialPolymorphicFamily"]["source"])):
+                check_body(answer, tier, ops)
+                require(result.returncode == EXIT_CODES[answer["status"]], answer)
+            elif lang == "plpgsql" and key in UNIVERSAL:
+                proof = check_return(key, answer, tier)
+                check_registration(EXE, schema, spelling, answer["creationAssurance"])
+                require(result.returncode == EXIT_CODES[status] and
+                        proof == row["emptyCatalogContract"]["polymorphicReturn"], (key, answer))
+            elif lang == "plpgsql":
+                pending = stock_obligation(spelling, answer, "call")
+                require(result.returncode == EXIT_CODES[status] and answer["status"] == status and
+                        answer["bodyContext"] == row["emptyCatalogContract"]["bodyContext"] and
+                        pending["diagnostic"]["code"] == "routine_polymorphic_invocation",
+                        ("changed compact PL first use", key, tier, answer))
+            else:
+                require(result.returncode == EXIT_CODES["unsupported"] and answer["status"] == "unsupported"
+                        and answer["diagnostic"]["code"] == "routine_polymorphic_invocation",
+                        ("changed empty invocation", row["source"], row["line"], tier, answer))
     seen = {tuple(TYPES[o] for o in proc["args"])}
     for family, types, mapping in contexts(proc["args"]):
         require(tuple(types) not in seen, "duplicate concrete argument vector")

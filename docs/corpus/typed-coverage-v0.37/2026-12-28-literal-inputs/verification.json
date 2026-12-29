@@ -1,0 +1,434 @@
+{
+  "artifacts": {
+    "README.md": "4f13eec5983fad154c809c62544000b736f493600efc451ed4a6cd882c8d76db",
+    "additional-comparison.json": "312e7d8aacef46b424af17e3683dec7e591b13d081c82acb77ca1f881e4a654d",
+    "additional-literals.json": "9f9e0ba385256e04a540034477bdf0a03fcdfb207ccba464b4804991da15e370",
+    "array-literals.json": "0688b361afbbbf5c3e797f5e9148f3c68eab4e695dd7b3e56fc9d527f426225c",
+    "catalog-comparison.json": "f43fa74df301a2877b518407eb38877866d790d1cd387a186622f6bd9046107c",
+    "declared-literals.json": "0a7362a5e183922565c0e419846456420bee254832a433390514f3d8bf4fb8e4",
+    "initial-statement-contexts.json": "fe8636bbc43d2d8c8e41c51a69842107c98c1bf29e0f4efbe74d844f1aed8250",
+    "invocation-contracts.json": "35c42d772f1b3994cb3e5e35fb730c6a55c1088d12df2a6ea0dc3e7e580204bd",
+    "literal-contexts-changes.tsv": "2569dd929d568f212e93bfd2b99af48db95d13e75971367e3683cace8b308eaf",
+    "literal-contexts.json": "72c394d9b8ccd476a0a56d9d557fe0d16bc9a7c54d0f007670b094d14bc8ad4e",
+    "open-statements.json": "0296ff22f10764536e9649cdbce680b7b83e87373edf8438945e141242baa7dd",
+    "parameter-literals.json": "6485b730388bf31d3e1f91e1bf58407c1bbbd9cd08d4064cfe7b2cb103402631",
+    "prior-verify.json": "9e23f62a785776bf6dca7a6b5c00b01f12575a4d0ea2840bd115e787a3fba3b5",
+    "quoted-search-names.json": "2cd984fdb965b1f46f1ab84ebe86632be176a1e8733a4568d0724244067d9c3c",
+    "range-formats.json": "c51f76c8dcf8d6701c939a7d816bda33d30b7806ef3e0c7ed7db953d1b31673c",
+    "range-literal.json": "f270d4414f27a651223a561a28e981e8268d4e4e2c72b82be995ddd18e55c6d1",
+    "resolved-audit.tsv": "5de7f4941dfbe75ff9f45dfd5cc815fe51f150b9dd6910b945b653536687b68a",
+    "session-literals.json": "89901431755eafc2ca6610ee35c2e263618f4066f7adc932d98c83b505dac1d1",
+    "stock-query-analysis.json": "dac02128bf58b15ac754d169d43a9d140e7fd471f004ebcafc9386afe526ad0a",
+    "supplied-invocations.json": "b862e7bd4270349f47776d6e97e2ce3ba531695268da2d95c4c76cf85e97b2d4",
+    "supplied-statements.json": "7f423fa6a3d36746ac0b9699e091663b35eff3d7c5a0f63efb57887277873eb1",
+    "tsquery-input.json": "2d5c5135c9a1037dff042186eb65004cb35268ffcee953cb031381dc2b3d2880"
+  },
+  "directChecks": 848,
+  "executables": {
+    "sqlean": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+    "sqlean_pg_grammar": "98fa3ea148f902a96fad9e1f6a1dd935d326c42f39e24dff76f85f8820b94b89",
+    "sqlean_scope_tests": "2c8bcfe2eb6a0358b583721c04eafea72812c529231a1ea67a910923e43dc966",
+    "sqlean_tests": "5342a5bade55a030449b50cb19a4b1c04aeca5ef68c8ee31fcffbec9f190b9a2"
+  },
+  "focusedIntegrationTests": {
+    "check_array_coercion_collations_cli": "e4fb1b851a7483ccbbc9390cc5cf549b19081964a531abe6052cac03282ce13c",
+    "check_array_predicates_cli": "30a7fe1fbc96c7dd0e7fac33033a6acc43517082c19a128a5302a1b80243e789",
+    "check_fresh_static_replay": "434def4004a1a3f11dd1a05f2e06f74db07a55b1065874a332969c9a81d0c271",
+    "check_initial_call_arguments_cli": "aea4279ba146fb0c15030ee29ad7d49cd1ec5106382c9e596aa1ccd70e60b4c5",
+    "check_initial_call_contexts_cli": "f486983c3f749b7f6ba0fbf4d1aeb29c6e01fa8009ce12b1e63646af49b969b7",
+    "check_initial_call_resolution_cli": "fd367ba626e08eefa4fafa708700c07e53abbae9b89f221e9e3b2094c429515a",
+    "check_initial_cast_inputs_cli": "0a75a62f5d90516ab7941a89825261cd70e7f9a1e20ee8e45ab06eb6dd09b69e",
+    "check_initial_catalog_inputs_cli": "15aea428befd285c1a2f909ef4bf3c0bca2e5617200b2e33e970e4c9d3944ed1",
+    "check_initial_contextual_literals_cli": "e25c7061b5338e2f789509e06064222076ae3d020ce9448d8be32335e6f7c366",
+    "check_initial_destination_analysis_cli": "19ba0d630e9e4140de39afe27a7c9b3dee7109e9292d047aca113bb565baf169",
+    "check_initial_destinations_cli": "8c8b9b1422f5946b4c87db4ac18c92d1d4697f7978b37898e4d9e383e66e9575",
+    "check_initial_relation_audit_cli": "94d3f993b8464af101d765dc6d9a83f10667d34b98bed7659d56533b27d8c85e",
+    "check_initial_standalone_calls_cli": "bed69a09fc71ef8d30551ac26c025a1f5368681f60feed04ae64229322fe5d4d",
+    "check_initial_statement_contexts_cli": "94c9b782d596379b40f733a9798237c89b9beb2ca648cbc1359ab4e480093784",
+    "check_initial_transfer_cli": "a5e0130bcbc09207549a41917ca281e13b99a955eb9cbbd35c59822a77dd8dd1",
+    "check_initial_type_inputs_cli": "c65d07cc36eac2cd10995ab67e2368d3c1b174cdcd1ac4a7ed870c37e34d8aa0",
+    "check_interval_inputs_cli": "c7ccda7d8c1afedf49a609538646c66ff2d55f67de442b431424ca01210d055f",
+    "check_literal_statement_coverage": "4182758d10d84e0336ae284e07f0fecef63597ca4087b72c36bbc45b1c1ebf4a",
+    "check_local_fixture_coverage": "208bbe597949b910383c6dedf6616a985cda00259cfe782cc6560d97b450ac1a",
+    "check_plpgsql_body_context_cli": "2d2af60b45cc94fde57f6d58e9d4208e41896df50124a9fc260f7a1106e0d4c6",
+    "check_plpgsql_catalog_bodies_cli": "40d51c161f60beb56565ecca077d09ad8b481a6eef7ce9a2315fc731de527806",
+    "check_plpgsql_range_cli": "c0e8e6b399ae0b307a7ecb129e5a67c017533ad52abcf515b7ee65c61732bd3b",
+    "check_plpgsql_source_bodies": "e83d73cf144933121a6d02fa3d1e68f3b0cfb20f5a6ef1bc0a8f7328994a5425",
+    "check_postgresql_bootstrap_cli": "e2e9dfbbcd4b623db650fda016332b376c823b0a4acc6db8b72e1d148673836d",
+    "check_postgresql_production_pairs_cli": "787089408921d445c8b40d8f98822ceaae08c36e801fa236bd36d5d98414be79",
+    "check_postgresql_static_progress": "608fe36e09df1d6446da7863bbce11788d61a36b643c48d82cfec2d2eff4d2fc",
+    "check_predicate_literals_cli": "6e281953ad6d0519a2890632b805d5cf6cb3c81c26e908a2ccea5fa85a43911d",
+    "check_quoted_search_names_cli": "b9e59dbff8cd01cbeed4616d045289846e8d426c565656ee6876b0044224a3ea",
+    "check_range_actions_cli": "b7c751dd74b23cfc85e0bc70e98b6b42f358a693d4da80ff7d979fe962045e27",
+    "check_range_literal_cli": "0fafa996da360080d23da6121b8f4c0ffee2eff3736d1137041d769e269bc05c",
+    "check_range_projection_cli": "39cccbb419137c309d6667dca3459c0e6e6f40cbee51e74acf7b010e40e5ae49",
+    "check_range_search_cli": "d8bc24ee4eed823fd9100a416ec245088a35a3b9f968e61cfcecd9046b0df923",
+    "check_search_projection_cli": "eb32705e77d418222b6d9a2f52f7c292122a5e9a4e8f05a43488b0202206e281",
+    "check_select_literal_inputs_cli": "bfa7272b553025652359f7e79bbc478d9d53efe86716d502457df3e586223ac1",
+    "check_sql_polymorphic_operators_cli": "707b2170e323b90ccd1663aa79b0a57af27286c86fd6a3096021b1dc8c3fa6a4",
+    "check_sql_polymorphic_projection_cli": "6c63a338b7e7ba03265e6e87650f9a31216333d881803f0634f1c358e73e45d2",
+    "check_sql_source_bodies": "334dace9eacb127b606357a42d9910be88b7aa3ced2b77431132d82a81f6e13a",
+    "check_stock_call_inputs_cli": "a0cf55451c5f2ce05bf2ba3a72a33f81a17646aaaa97e5d85da0e2aab56902f6",
+    "check_stock_query_analysis_cli": "6e51f7e36130b1e582c0a2d56c37cf6fd7fdc6811bf742a63ea4ba14f117cbac",
+    "check_stock_regtype_cli": "72a58dbe175d90ffd70ca5d3592c42d57cecf71ab5a4116cc45d73ad71cd5cff",
+    "check_stock_role_settings_cli": "884d4958b481f5540ac533fefac6dbbaad136d87720313d1a3831dc3738b5756",
+    "check_stock_routine_analysis_cli": "f333e3928e6adab8747eef47d8cfb9e0824d14985109ba2b65ca7b9c272dd765",
+    "check_stock_scalar_inputs_cli": "b1b5863968b18e649ce5f66bab237c37bcd34e46f1a5694556c50b0d9628d4cb",
+    "check_text_search_cli": "7b3c75870934548cb0524d6ea4377939d66203b15da26bf98064f47b827986c2",
+    "check_text_search_pairs_cli": "b932b989ddbc6506fb2ff7c0003f89f8df00bb90cc145be9c998c2d7219a4110",
+    "check_tsquery_input_cli": "0a1cf035226bce17e6a760636d700935ebb5daefef6e9f462d340a76f3bcb1e9",
+    "check_vendored_postgresql_cli": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3"
+  },
+  "gitHead": "3bbe0db7c04d7245bc054ce6845bfcbe59321ef2",
+  "implementation": {
+    ".github/workflows/ci.yml": "53bf73e03692ecb4896492a1e9be20a554fc7aa25ce9ec2a0fea4bcc4705496e",
+    "Main.lean": "04863f1e619b4cef4e9015a796b4f3f1b0d5b7dab44ac520db196f42d1340b3e",
+    "README.md": "2a21cfcee1243e23cae51ce12e5270ffc74103fb028f4b86d55e03056f519159",
+    "SQLean/InitialCatalog/RegistryInputs.lean": "4cf8213195d6b55a81da45eea8d34edce44d87520fe5222dacb20538f6c7a849",
+    "SQLean/InitialCatalog/SearchNames.lean": "4726aa6fdd93bb3b451914d642d9f5628b38bfa618084d8276953824ce880cb4",
+    "SQLean/SelectContract/LiteralInput.lean": "fa09be51690c4477b5484502baf3af0b81b0e5ce61cf2d7d40c15dced8becd8b",
+    "SQLean/SelectContract/RangeLiteral.lean": "dbc1ed892030f52337cf453dcfac4ad65ca816e51f54d1360f9bf4916581faec",
+    "SQLean/SelectContract/TsQueryInput.lean": "adc69e8e226189a2eb1b09c014beda8627f5f8297816869d663f51dfec48ae78",
+    "Tests.lean": "ebdc8df2c10fd4dfa3a37533fed824269a73355b6a47ac790a7232554c1fc993",
+    "Tests/RangeLiteral.lean": "a8043a02deccabe85c90ddbb4a5d4f18fcad4a4e7a5fdcb9173caaafabffa898",
+    "docs/corpus/typed-coverage-v0.37/README.md": "e77af5e6ae0c16b7cdf4f83de5861283a30d2c49634cdecce626f5906311ac84",
+    "docs/postgresql-16-typed-coverage.md": "3f2625d5442264d32584bb96aa12eb9ee07844d513ad419abd37d56cfabd06c4",
+    "scripts/audit_cli_literal_contexts.py": "80606380a2de3459d9bf5084fd9c8679c7fed64f9f706682daa392238cc7bcbc",
+    "scripts/audit_initial_catalog_inputs.py": "913e3fdf0a38c6a7f59166e57973269f379b4bd8ac67af900241bf17376a2c6d",
+    "scripts/audit_range_formats.py": "d548397158a87b6344bf68be95960a0c8d99d907c89dc69465d279c234b21f6c",
+    "scripts/check_initial_call_resolution_cli.py": "fd367ba626e08eefa4fafa708700c07e53abbae9b89f221e9e3b2094c429515a",
+    "scripts/check_initial_standalone_calls_cli.py": "bed69a09fc71ef8d30551ac26c025a1f5368681f60feed04ae64229322fe5d4d",
+    "scripts/check_initial_statement_contexts_cli.py": "94c9b782d596379b40f733a9798237c89b9beb2ca648cbc1359ab4e480093784",
+    "scripts/check_lean_trust.py": "863c3c856748482b069891ccf53b34a30f9d387da49c589af4dbf047a091ed00",
+    "scripts/check_quoted_search_names_cli.py": "b9e59dbff8cd01cbeed4616d045289846e8d426c565656ee6876b0044224a3ea",
+    "scripts/check_range_literal_cli.py": "0fafa996da360080d23da6121b8f4c0ffee2eff3736d1137041d769e269bc05c",
+    "scripts/check_range_search_cli.py": "d8bc24ee4eed823fd9100a416ec245088a35a3b9f968e61cfcecd9046b0df923",
+    "scripts/check_sql_polymorphic_projection_cli.py": "6c63a338b7e7ba03265e6e87650f9a31216333d881803f0634f1c358e73e45d2",
+    "scripts/check_stock_query_analysis_cli.py": "6e51f7e36130b1e582c0a2d56c37cf6fd7fdc6811bf742a63ea4ba14f117cbac",
+    "scripts/check_tsquery_input_cli.py": "0a1cf035226bce17e6a760636d700935ebb5daefef6e9f462d340a76f3bcb1e9",
+    "scripts/literal_input_pairs.py": "f95496d9fb7c2f4c2fc385bc5721c529c0e44f4e5be21eee9f8f0ee5a65996da",
+    "scripts/test_contract_independence.py": "691fc0a7dcfa221eac67637cd6069416884d448d5b000c8218d4bb76124df147",
+    "scripts/test_lean_trust.py": "5a6b466a8a3b66c2bc9526c765fd23fc93d55fd9bf22b5370e22dafa5c2a4787"
+  },
+  "localChecks": {
+    "fixtureReviews": 89,
+    "integrationDrivers": 47,
+    "leanBuildJobs": 3363,
+    "leanSuites": 2,
+    "leanVersion": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "leanWarningsAsErrors": true,
+    "postCleanup": {
+      "executableHashes": 4,
+      "intermediates": 0,
+      "isolationInputs": 2339,
+      "repeatedLiteralQueries": 6564,
+      "smokeTests": 252
+    },
+    "pythonTests": 1628,
+    "trust": "passed",
+    "trustInputsSha256": "2a044a6dc812370e29efb50601577290aa6ed19f9ae476d18480c67397067498"
+  },
+  "nativeParseAttempts": 13128,
+  "perStockProfile": {
+    "unchanged": 328,
+    "unsupported/invalid": 4203,
+    "unsupported/valid": 2033
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "rangeFormatOutcomes": {
+    "invalid": 23857,
+    "unsupported": 1997,
+    "valid": 2509
+  },
+  "regressionReports": {
+    "bootstrap": {
+      "counts": {
+        "default": {
+          "canonical": {
+            "invalid": 417,
+            "valid": 336
+          },
+          "source": {
+            "invalid": 417,
+            "valid": 336
+          }
+        },
+        "explicit": {
+          "canonical": {
+            "invalid": 412,
+            "valid": 341
+          },
+          "source": {
+            "invalid": 412,
+            "valid": 341
+          }
+        }
+      },
+      "inputs": 753
+    },
+    "extensions-full": {
+      "accepted": 3121,
+      "distinct": 3053,
+      "profiles": {
+        "canonicalSyntax": {
+          "typed": 3121
+        },
+        "default": {
+          "invalid": 2374,
+          "valid": 747
+        },
+        "defaultBody": {
+          "": 3121
+        },
+        "explicit": {
+          "invalid": 2062,
+          "valid": 1059
+        },
+        "explicitBody": {
+          "": 3121
+        },
+        "fixedPoint": {
+          "true": 3121
+        },
+        "nativeCanonical": {
+          "accepted": 3121
+        },
+        "sameAst": {
+          "true": 3121
+        },
+        "sameRawTree": {
+          "false": 142,
+          "true": 2979
+        },
+        "syntax": {
+          "typed": 3121
+        }
+      }
+    },
+    "fresh": {
+      "decided": 14923,
+      "emptyScript": 2,
+      "inconclusive": 0,
+      "invalid": 11281,
+      "nativeAccepted": 14925,
+      "nativeRejected": 500,
+      "submitted": 15425,
+      "unsupported": 0,
+      "valid": 3642
+    },
+    "initial-relation-audit": {
+      "rows": 3974,
+      "unchanged": 3974
+    },
+    "isolation-full": {
+      "accepted": 2339,
+      "distinct": 1401,
+      "profiles": {
+        "canonicalSyntax": {
+          "typed": 2339
+        },
+        "default": {
+          "invalid": 1265,
+          "valid": 1074
+        },
+        "defaultBody": {
+          "": 2317,
+          "invalid": 5,
+          "valid": 17
+        },
+        "explicit": {
+          "invalid": 1156,
+          "valid": 1183
+        },
+        "explicitBody": {
+          "": 2317,
+          "invalid": 5,
+          "valid": 17
+        },
+        "fixedPoint": {
+          "true": 2339
+        },
+        "nativeCanonical": {
+          "accepted": 2339
+        },
+        "sameAst": {
+          "true": 2339
+        },
+        "sameRawTree": {
+          "false": 91,
+          "true": 2248
+        },
+        "syntax": {
+          "typed": 2339
+        }
+      }
+    },
+    "localFixtures": {
+      "unchanged": 8967
+    },
+    "mainInventory": {
+      "callerDependent": 78,
+      "profiles": {
+        "explicit": {
+          "additionalStages": {
+            "bodyInvocation": {
+              "unsupported": 41
+            },
+            "inline": {
+              "invalid": 7,
+              "valid": 43
+            },
+            "invocation": {
+              "unsupported": 28
+            }
+          },
+          "bodies": {
+            "invalid": 28,
+            "valid": 123
+          },
+          "outer": {
+            "invalid": 5845,
+            "valid": 5181
+          },
+          "reasons": {}
+        },
+        "fresh": {
+          "additionalStages": {
+            "bodyInvocation": {
+              "unsupported": 77
+            },
+            "inline": {
+              "invalid": 8,
+              "valid": 42
+            }
+          },
+          "bodies": {
+            "invalid": 35,
+            "valid": 150
+          },
+          "outer": {
+            "invalid": 6420,
+            "valid": 4606
+          },
+          "reasons": {}
+        }
+      },
+      "reportsChanged": 1,
+      "sameVerdicts": 11026,
+      "typed": 11026
+    },
+    "postgresql-static-progress": {
+      "rows": 21247,
+      "unchanged": 21247
+    },
+    "productionPairs": {
+      "accepted": 16453,
+      "byMode": {
+        "default": {
+          "emptyScript": 3,
+          "invalid": 4393,
+          "valid": 1811
+        },
+        "plpgsql-assign1": {
+          "invalid": 6
+        },
+        "plpgsql-assign2": {
+          "invalid": 1
+        },
+        "plpgsql-assign3": {
+          "invalid": 1
+        },
+        "plpgsql-expr": {
+          "invalid": 9633,
+          "valid": 143
+        },
+        "type-name": {
+          "invalid": 356,
+          "valid": 106
+        }
+      },
+      "inputs": 18429
+    },
+    "routines": {
+      "catalogBodies": 42,
+      "inline": {
+        "canonical/invalid": 8,
+        "canonical/valid": 74,
+        "source/invalid": 8,
+        "source/valid": 74
+      },
+      "plpgsql": 585,
+      "plpgsqlBody": {
+        "canonical/invalid": 246,
+        "canonical/valid": 339,
+        "source/invalid": 246,
+        "source/valid": 339
+      },
+      "plpgsqlRegistration": {
+        "canonical/invalid": 68,
+        "canonical/valid": 437,
+        "source/invalid": 68,
+        "source/valid": 437
+      },
+      "sql": 434,
+      "sqlBodies": {
+        "declaration-only": 3,
+        "typed": 431
+      },
+      "sqlCreation": {
+        "canonical/invalid": 179,
+        "canonical/valid": 255,
+        "source/invalid": 179,
+        "source/valid": 255
+      },
+      "sqlFamilyContexts": {
+        "admitted": 621,
+        "count": 678,
+        "partitioned": 22,
+        "refused": 57,
+        "uniform": 68
+      }
+    },
+    "vendored": {
+      "distinctInputs": 37807,
+      "explicit": {
+        "invalid": 21504,
+        "valid": 15881
+      },
+      "files": 286,
+      "fresh": {
+        "invalid": 27815,
+        "valid": 9570
+      },
+      "outcomes": {
+        "accepted/typed": 37385,
+        "rejected/grammar-rejected": 393,
+        "rejected/typed": 29
+      },
+      "sourceCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+      "unchangedAccepted": 37385
+    }
+  },
+  "reports": {
+    "extensions-full.json": "2c0f7b0d697a6cf452f9954baa0a77a285ff15bbfc9c47cad984b70aad5cb8c1",
+    "isolation-full.json": "34265b179d72f953770ca8cd30afddb15c149c9616ed22022aa08fd1426cf9ac",
+    "trust.json": "156abb76aa9bc6830d1684dd9e31041efd42bd39eda8413b5b6dba99111d5407",
+    "v/fresh-static-replay.json": "a5608996f6d9b5b964791951f45911a178eda26e5fac7b409eeed99da5e20acd",
+    "v/gates/plpgsql-body-context.json": "3151b6ccc7aef4e45c90333cb0f424f5500c0f3388b3d8f65dd0f1088e9c88b2",
+    "v/initial-relation-audit.json": "78eaa8222f6b1d99fdc0364afe31416abc76703fa93fd781b43c5952195a79ce",
+    "v/literal-statement-coverage.json": "efbafb44baad92a75fbbc4bdd8cb42e667d2cfba0bc2cf32fc0b16b075781717",
+    "v/plpgsql-catalog-bodies.json": "4571ebb188f58bb267797a347ce6f584e0a76fbaec718e3e15ac98bc9036cdd2",
+    "v/plpgsql-source-bodies.json": "32283e3cc3acd28facf204a94d0efc26ca340a0758b20e4065ac627f7fd48720",
+    "v/postgresql-bootstrap.json": "7160a3933ce921159919e881d8d784113429306306ed67c01302691447a3f2de",
+    "v/postgresql-local-fixture-coverage.json": "53e5eb0c9a7184b0ee8f8350e2d3b25d7cbdb9a38a565015fd931b57d7a28046",
+    "v/postgresql-static-progress.json": "d297c1163e0af38e108f26e8236cdb38034b1dc4cb1f68ca505fc075f27f061d",
+    "v/postgresql-vendored-statements.json": "d2bf6c51770070200c075f22b8f34c001324a7499b0da26f6aec77014ecf5745",
+    "v/production-pairs.json": "e51ec78592b8beea0fb07b8db4f5f4e08aad98357840c92370e4a4ca6af4870a",
+    "v/sql-source-bodies.json": "a7fe14c2f4be9e16d6c438164c720dc1e667826beae3cd20e15becebf5c643d9"
+  },
+  "serverVersion": 160015,
+  "sourceQueries": 6564,
+  "worktree": "local changes"
+}

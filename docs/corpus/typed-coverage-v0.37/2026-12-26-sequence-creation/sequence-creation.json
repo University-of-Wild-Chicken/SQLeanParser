@@ -1,0 +1,3051 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 4,
+          "called": false,
+          "cycle": true,
+          "increment": -2,
+          "last": -7,
+          "max": -1,
+          "min": -32768,
+          "start": -3,
+          "type": "smallint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"tick\" AS smallint INCREMENT BY -2 START WITH -3 RESTART WITH -7 CACHE 4 CYCLE;",
+      "diagnostic": null,
+      "index": 0,
+      "native": {
+        "first": -7,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 4,
+          "called": false,
+          "cycle": true,
+          "increment": -2,
+          "last": -7,
+          "max": -1,
+          "min": -32768,
+          "start": -3,
+          "type": "smallint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE tick AS smallint INCREMENT -2 START -3 RESTART WITH -7 CACHE 4 CYCLE",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 7,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 7,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"tick\" START WITH 7 RESTART;",
+      "diagnostic": null,
+      "index": 1,
+      "native": {
+        "first": 7,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 7,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 7,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMP SEQUENCE tick START 7 RESTART",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 17,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 17,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "u"
+      },
+      "canonical": "CREATE UNLOGGED SEQUENCE \"Mixed.Name\" AS bigint START WITH 17 NO CYCLE OWNED BY NONE;",
+      "diagnostic": null,
+      "index": 2,
+      "native": {
+        "first": 17,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 17,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 17,
+          "type": "bigint"
+        },
+        "persistence": "u",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE UNLOGGED SEQUENCE \"Mixed.Name\" AS bigint START 17 NO CYCLE OWNED BY NONE",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "skip",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 4,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE IF NOT EXISTS \"public\".\"tick\" CACHE 4;",
+      "diagnostic": null,
+      "index": 3,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 4,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "00000",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE IF NOT EXISTS public.tick CACHE 4",
+      "status": "valid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE IF NOT EXISTS \"tick\" AS \"absent_type\";",
+      "diagnostic": "sequence.catalog",
+      "index": 4,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE SEQUENCE IF NOT EXISTS tick AS absent_type",
+      "status": "unsupported"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"tick\" AS \"int4\";",
+      "diagnostic": "sequence.catalog",
+      "index": 5,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 2147483647,
+          "min": 1,
+          "start": 1,
+          "type": "integer"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE tick AS int4",
+      "status": "unsupported"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"tick\" AS bigint;",
+      "diagnostic": null,
+      "index": 6,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE tick AS pg_catalog.int8",
+      "status": "valid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"tick\" AS \"text\";",
+      "diagnostic": "postgresql.22023",
+      "index": 7,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE SEQUENCE tick AS text",
+      "status": "invalid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"tick\" AS INTERVAL;",
+      "diagnostic": "postgresql.22023",
+      "index": 8,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE SEQUENCE tick AS interval",
+      "status": "invalid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"tick\" INCREMENT BY 0;",
+      "diagnostic": "postgresql.22023",
+      "index": 9,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE SEQUENCE tick INCREMENT 0",
+      "status": "invalid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE IF NOT EXISTS \"tick\" CACHE 0;",
+      "diagnostic": "sequence.catalog",
+      "index": 10,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE SEQUENCE IF NOT EXISTS tick CACHE 0",
+      "status": "unsupported"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"tick\" OWNED BY \"missing\".\"col\";",
+      "diagnostic": "sequence.missing_owner",
+      "index": 11,
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "sql": "CREATE SEQUENCE tick OWNED BY missing.col",
+      "status": "invalid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE TEMPORARY SEQUENCE \"public\".\"tick\";",
+      "diagnostic": "sequence.catalog",
+      "index": 12,
+      "native": {
+        "sqlstate": "42P16"
+      },
+      "sql": "CREATE TEMP SEQUENCE public.tick",
+      "status": "unsupported"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE UNLOGGED SEQUENCE \"pg_temp\".\"tick\";",
+      "diagnostic": "sequence.catalog",
+      "index": 13,
+      "native": {
+        "sqlstate": "42P16"
+      },
+      "sql": "CREATE UNLOGGED SEQUENCE pg_temp.tick",
+      "status": "unsupported"
+    },
+    {
+      "action": null,
+      "canonical": "ALTER SEQUENCE \"tick\" RESTART;",
+      "diagnostic": "sequence.missing_relation",
+      "index": 14,
+      "native": {
+        "sqlstate": "42P01"
+      },
+      "sql": "ALTER SEQUENCE tick RESTART",
+      "status": "invalid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"tick\" AS integer MINVALUE 4 MAXVALUE 3;",
+      "diagnostic": "postgresql.22023",
+      "index": 15,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE SEQUENCE tick AS integer MINVALUE 4 MAXVALUE 3",
+      "status": "invalid"
+    }
+  ],
+  "counts": {
+    "invalid": 1,
+    "unsupported": 2,
+    "valid": 56
+  },
+  "parserSha256": "266e31d225e722b5a5b5ee56ad2004173cce9542c2c2393bf8264b4fe9e00014",
+  "postgres": 160015,
+  "records": [
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"check_seq\";",
+      "diagnostic": null,
+      "index": 4913,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE CHECK_SEQ;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"default_seq\";",
+      "diagnostic": null,
+      "index": 4914,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE DEFAULT_SEQ;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "skip",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE IF NOT EXISTS \"sequence_test\";",
+      "diagnostic": null,
+      "index": 4915,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "00000",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE IF NOT EXISTS sequence_test;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"insert_seq\";",
+      "diagnostic": null,
+      "index": 4916,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE INSERT_SEQ;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"ctlseq1\";",
+      "diagnostic": null,
+      "index": 4917,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE ctlseq1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"ext_cine_seq\";",
+      "diagnostic": null,
+      "index": 4918,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE ext_cine_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 10,
+          "called": false,
+          "cycle": true,
+          "increment": 1,
+          "last": 10,
+          "max": 1000000,
+          "min": 0,
+          "start": 10,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"fkey_table_seq\" INCREMENT BY 1 MINVALUE 0 MAXVALUE 1000000 START WITH 10 CACHE 10 CYCLE;",
+      "diagnostic": null,
+      "index": 4919,
+      "native": {
+        "first": 10,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 10,
+          "called": false,
+          "cycle": true,
+          "increment": 1,
+          "last": 10,
+          "max": 1000000,
+          "min": 0,
+          "start": 10,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE fkey_table_seq\n  INCREMENT BY 1\n  MINVALUE 0\n  MAXVALUE 1000000\n  START 10\n  CACHE 10\n  CYCLE;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"foo_seq\";",
+      "diagnostic": null,
+      "index": 4920,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE foo_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"functest1\";",
+      "diagnostic": null,
+      "index": 4921,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE functest1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"regtest_seq\";",
+      "diagnostic": null,
+      "index": 4922,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE regtest_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"regtest_seq_1\";",
+      "diagnostic": null,
+      "index": 4923,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE regtest_seq_1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"seq1\";",
+      "diagnostic": null,
+      "index": 4924,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE seq1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"seq2\";",
+      "diagnostic": null,
+      "index": 4925,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE seq2;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"seq3\";",
+      "diagnostic": null,
+      "index": 4926,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE seq3;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"seq\";",
+      "diagnostic": null,
+      "index": 4927,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 2147483647,
+          "min": -100000,
+          "start": 1,
+          "type": "integer"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test10\" AS integer MINVALUE -100000 START WITH 1;",
+      "diagnostic": null,
+      "index": 4928,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 2147483647,
+          "min": -100000,
+          "start": 1,
+          "type": "integer"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test10 AS integer MINVALUE -100000 START 1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 32767,
+          "min": 1,
+          "start": 1,
+          "type": "smallint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test11\" AS smallint;",
+      "diagnostic": null,
+      "index": 4929,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 32767,
+          "min": 1,
+          "start": 1,
+          "type": "smallint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test11 AS smallint;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": -1,
+          "max": -1,
+          "min": -32768,
+          "start": -1,
+          "type": "smallint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test12\" AS smallint INCREMENT BY -1;",
+      "diagnostic": null,
+      "index": 4930,
+      "native": {
+        "first": -1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": -1,
+          "max": -1,
+          "min": -32768,
+          "start": -1,
+          "type": "smallint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test12 AS smallint INCREMENT -1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": -32768,
+          "max": 32767,
+          "min": -32768,
+          "start": -32768,
+          "type": "smallint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test13\" AS smallint MINVALUE -32768;",
+      "diagnostic": null,
+      "index": 4931,
+      "native": {
+        "first": -32768,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": -32768,
+          "max": 32767,
+          "min": -32768,
+          "start": -32768,
+          "type": "smallint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test13 AS smallint MINVALUE -32768;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": 32767,
+          "max": 32767,
+          "min": -32768,
+          "start": 32767,
+          "type": "smallint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test14\" AS smallint MAXVALUE 32767 INCREMENT BY -1;",
+      "diagnostic": null,
+      "index": 4932,
+      "native": {
+        "first": 32767,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": 32767,
+          "max": 32767,
+          "min": -32768,
+          "start": 32767,
+          "type": "smallint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test14 AS smallint MAXVALUE 32767 INCREMENT -1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 32,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 32,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test2\" START WITH 32;",
+      "diagnostic": null,
+      "index": 4933,
+      "native": {
+        "first": 32,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 32,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 32,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test2 START WITH 32;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test3\";",
+      "diagnostic": null,
+      "index": 4934,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test3;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": -1,
+          "max": -1,
+          "min": -9223372036854775808,
+          "start": -1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test4\" INCREMENT BY -1;",
+      "diagnostic": null,
+      "index": 4935,
+      "native": {
+        "first": -1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": -1,
+          "max": -1,
+          "min": -9223372036854775808,
+          "start": -1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test4 INCREMENT BY -1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 2147483647,
+          "min": 1,
+          "start": 1,
+          "type": "integer"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test5\" AS integer;",
+      "diagnostic": null,
+      "index": 4936,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 2147483647,
+          "min": 1,
+          "start": 1,
+          "type": "integer"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test5 AS integer;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 32767,
+          "min": 1,
+          "start": 1,
+          "type": "smallint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test6\" AS smallint;",
+      "diagnostic": null,
+      "index": 4937,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 32767,
+          "min": 1,
+          "start": 1,
+          "type": "smallint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test6 AS smallint;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test7\" AS bigint;",
+      "diagnostic": null,
+      "index": 4938,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test7 AS bigint;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 100000,
+          "min": 1,
+          "start": 1,
+          "type": "integer"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test8\" AS integer MAXVALUE 100000;",
+      "diagnostic": null,
+      "index": 4939,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 100000,
+          "min": 1,
+          "start": 1,
+          "type": "integer"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test8 AS integer MAXVALUE 100000;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": -1,
+          "max": -1,
+          "min": -2147483648,
+          "start": -1,
+          "type": "integer"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test9\" AS integer INCREMENT BY -1;",
+      "diagnostic": null,
+      "index": 4940,
+      "native": {
+        "first": -1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": -1,
+          "last": -1,
+          "max": -1,
+          "min": -2147483648,
+          "start": -1,
+          "type": "integer"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test9 AS integer INCREMENT BY -1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"sequence_test\";",
+      "diagnostic": null,
+      "index": 4941,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE sequence_test;",
+      "status": "valid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"sequence_testx\" AS \"nosuchtype\";",
+      "diagnostic": "sequence.integer_type",
+      "index": 4942,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE SEQUENCE sequence_testx AS nosuchtype;",
+      "status": "invalid"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"sequence_testx\" OWNED BY \"pg_class\".\"relname\";",
+      "diagnostic": "sequence.catalog",
+      "index": 4953,
+      "native": {
+        "sqlstate": "55000"
+      },
+      "sql": "CREATE SEQUENCE sequence_testx OWNED BY pg_class.relname;",
+      "status": "unsupported"
+    },
+    {
+      "action": null,
+      "canonical": "CREATE SEQUENCE \"sequence_testx\" OWNED BY \"pg_class_oid_index\".\"oid\";",
+      "diagnostic": "sequence.catalog",
+      "index": 4954,
+      "native": {
+        "sqlstate": "42809"
+      },
+      "sql": "CREATE SEQUENCE sequence_testx OWNED BY pg_class_oid_index.oid;",
+      "status": "unsupported"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"ss1\";",
+      "diagnostic": null,
+      "index": 4956,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE ss1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"tableam_seq_heapx\";",
+      "diagnostic": null,
+      "index": 4958,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE tableam_seq_heapx;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 10,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"test_seq1\" CACHE 10;",
+      "diagnostic": null,
+      "index": 4959,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 10,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE test_seq1 CACHE 10;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"test_sequence\";",
+      "diagnostic": null,
+      "index": 4960,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE test_sequence;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"test_sequence_exists\";",
+      "diagnostic": null,
+      "index": 4961,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE test_sequence_exists;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"tid_seq\";",
+      "diagnostic": null,
+      "index": 4962,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE tid_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1499,
+          "last": 79,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 79,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"toasttable_rand_seq\" START WITH 79 INCREMENT BY 1499;",
+      "diagnostic": null,
+      "index": 4963,
+      "native": {
+        "first": 79,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1499,
+          "last": 79,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 79,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE toasttable_rand_seq START 79 INCREMENT 1499;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 33,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 33,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"truncate_a_id1\" START WITH 33;",
+      "diagnostic": null,
+      "index": 4964,
+      "native": {
+        "first": 33,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 33,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 33,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE truncate_a_id1 START WITH 33;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"tststats\".\"s\";",
+      "diagnostic": null,
+      "index": 4965,
+      "native": {
+        "first": 1,
+        "namespace": "tststats",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE tststats.s;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"uv_seq\";",
+      "diagnostic": null,
+      "index": 4966,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE uv_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"x_seq\";",
+      "diagnostic": null,
+      "index": 4967,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE SEQUENCE x_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"myseq2\";",
+      "diagnostic": null,
+      "index": 7267,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMP SEQUENCE myseq2;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"myseq3\";",
+      "diagnostic": null,
+      "index": 7268,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMP SEQUENCE myseq3;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"rngfunc_rescan_seq1\";",
+      "diagnostic": null,
+      "index": 7456,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMPORARY SEQUENCE rngfunc_rescan_seq1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"rngfunc_rescan_seq2\";",
+      "diagnostic": null,
+      "index": 7457,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMPORARY SEQUENCE rngfunc_rescan_seq2;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"seq1_temp\";",
+      "diagnostic": null,
+      "index": 7458,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMPORARY SEQUENCE seq1_temp;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"sequence_test_temp1\";",
+      "diagnostic": null,
+      "index": 7459,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TEMPORARY SEQUENCE sequence_test_temp1;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "u"
+      },
+      "canonical": "CREATE UNLOGGED SEQUENCE \"sequence_test_unlogged\";",
+      "diagnostic": null,
+      "index": 7878,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "u",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE UNLOGGED SEQUENCE sequence_test_unlogged;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"ddef4_seq\";",
+      "diagnostic": null,
+      "index": 27183,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create sequence ddef4_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE SEQUENCE \"pg_temp\".\"twophase_seq\";",
+      "diagnostic": null,
+      "index": 27184,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create sequence pg_temp.twophase_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"rtest_seq\";",
+      "diagnostic": null,
+      "index": 27185,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create sequence rtest_seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 72057594037927937,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 72057594037927937,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"test_sequence\" START WITH 72057594037927937;",
+      "diagnostic": null,
+      "index": 27186,
+      "native": {
+        "first": 72057594037927937,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 72057594037927937,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 72057594037927937,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create sequence test_sequence start 72057594037927937;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"test_sequence\";",
+      "diagnostic": null,
+      "index": 27187,
+      "native": {
+        "first": 1,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create sequence test_sequence;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 10,
+          "last": 0,
+          "max": 9223372036854775807,
+          "min": 0,
+          "start": 0,
+          "type": "bigint"
+        },
+        "permission": "schema-create",
+        "persistence": "p"
+      },
+      "canonical": "CREATE SEQUENCE \"ttdummy_seq\" INCREMENT BY 10 START WITH 0 MINVALUE 0;",
+      "diagnostic": null,
+      "index": 27188,
+      "native": {
+        "first": 0,
+        "namespace": "public",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 10,
+          "last": 0,
+          "max": 9223372036854775807,
+          "min": 0,
+          "start": 0,
+          "type": "bigint"
+        },
+        "persistence": "p",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create sequence ttdummy_seq increment 10 start 0 minvalue 0;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"seq\";",
+      "diagnostic": null,
+      "index": 28351,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create temp sequence seq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"testseq\";",
+      "diagnostic": null,
+      "index": 28352,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create temp sequence testseq;",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "denied": "42501",
+        "identity": false,
+        "kind": "createSequence",
+        "occupied": "42P07",
+        "ownedBy": null,
+        "owner": "current-user",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "permission": "database-temp",
+        "persistence": "t"
+      },
+      "canonical": "CREATE TEMPORARY SEQUENCE \"ts1\";",
+      "diagnostic": null,
+      "index": 28353,
+      "native": {
+        "first": 1,
+        "namespace": "pg_temp",
+        "owner": "creator",
+        "params": {
+          "cache": 1,
+          "called": false,
+          "cycle": false,
+          "increment": 1,
+          "last": 1,
+          "max": 9223372036854775807,
+          "min": 1,
+          "start": 1,
+          "type": "bigint"
+        },
+        "persistence": "t",
+        "repeat": "42P07",
+        "sqlstate": "00000"
+      },
+      "sql": "create temp sequence ts1;",
+      "status": "valid"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "classifierSha256": "2d18f667e43447971021850d63691b79abde19d38e1f5ae6908ed2c69dafc22a",
+  "accepted": 37385,
+  "sameTopLevelTag": 37385,
+  "sameRawTree": 34147,
+  "differentRawTree": 3238,
+  "grouping": "Each distinct input appears once, grouped by the exact set of raw tree edit categories. The example minimizes the combined length of the source and rendering, with source order as the tie breaker.",
+  "groups": [
+    {
+      "categories": [
+        "explicit ascending order"
+      ],
+      "count": 1523,
+      "sqlSetSha256": "a76aabe6c9626cd042de722c6a8babc3217d38c7408150388201d8d6e9c3752a",
+      "example": {
+        "source": "src/test/regress/sql/select.sql",
+        "line": 242,
+        "sql": "SELECT 1 AS x ORDER BY x;",
+        "canonical": "SELECT 1 AS \"x\" ORDER BY \"x\" ASC;",
+        "editedFields": [
+          "SORTBY.sortby_dir"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "declaration option order",
+        "embedded routine body text"
+      ],
+      "count": 633,
+      "sqlSetSha256": "7a3d7153d1f46a6ce59f35a75afc294ce2f610d5629e671c5ea62039a881f713",
+      "example": {
+        "source": "src/test/regress/sql/privileges.sql",
+        "line": 1625,
+        "sql": "CREATE PROCEDURE testns.bar() AS 'select 1' LANGUAGE sql;",
+        "canonical": "CREATE PROCEDURE \"testns\".\"bar\"() LANGUAGE sql AS 'SELECT 1';",
+        "editedFields": [
+          "CREATEFUNCTIONSTMT.options",
+          "DEFELEM.arg"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "comma list and CROSS JOIN representation"
+      ],
+      "count": 454,
+      "sqlSetSha256": "53f273c79bc32abecc774fb3be67e5ce410261c39f0e6da31e68d6d9db1a5adb",
+      "example": {
+        "source": "src/test/regress/sql/privileges.sql",
+        "line": 521,
+        "sql": "SELECT * FROM atest1, atest5;",
+        "canonical": "SELECT * FROM (\"atest1\" CROSS JOIN \"atest5\");",
+        "editedFields": [
+          "SELECTSTMT.fromClause"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "embedded routine body text"
+      ],
+      "count": 227,
+      "sqlSetSha256": "75a81eb9cdc1f295485469d219cd7e9b89397e8c305e51cca98d78313a3b5264",
+      "example": {
+        "source": "src/test/regress/sql/plpgsql.sql",
+        "line": 3808,
+        "sql": "DO LANGUAGE plpgsql $$begin return 1; end$$;",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN RETURN 1; END';",
+        "editedFields": [
+          "DEFELEM.arg"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "comma list and CROSS JOIN representation",
+        "explicit ascending order"
+      ],
+      "count": 155,
+      "sqlSetSha256": "9d9f19538283bf66f3ff9b2c1ca31fa4335190f417ac6a40615f72af373c86b8",
+      "example": {
+        "source": "src/test/regress/sql/bit.sql",
+        "line": 39,
+        "sql": "SELECT v, b, (v || b) AS concat\n       FROM BIT_TABLE, VARBIT_TABLE\n       ORDER BY 3;",
+        "canonical": "SELECT \"v\", \"b\", (\"v\" || \"b\") AS \"concat\" FROM (\"bit_table\" CROSS JOIN \"varbit_table\") ORDER BY 3 ASC;",
+        "editedFields": [
+          "SELECTSTMT.fromClause",
+          "SORTBY.sortby_dir"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "field value"
+      ],
+      "count": 78,
+      "sqlSetSha256": "fd7e5dc4b27bb10d63e6c9bb0f7bc21bd2e924fcac0db4d82487a315c447b69c",
+      "example": {
+        "source": "src/test/regress/sql/numerology.sql",
+        "line": 76,
+        "sql": "SELECT 1_000.;",
+        "canonical": "SELECT 1000.;",
+        "editedFields": [
+          "A_CONST.val"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "declaration option presence",
+        "embedded routine body text"
+      ],
+      "count": 67,
+      "sqlSetSha256": "98a6b2600aa9b71317a7030aaf8da5782b52612c361d510f39e1dac60a7cca0e",
+      "example": {
+        "source": "src/test/regress/sql/plpgsql.sql",
+        "line": 4310,
+        "sql": "do $$\nbegin\n  assert NULL;  -- should fail\nend;\n$$;",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN ASSERT NULL; END';",
+        "editedFields": [
+          "DEFELEM.arg",
+          "DOSTMT.args"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "negated predicate representation"
+      ],
+      "count": 34,
+      "sqlSetSha256": "4cb07370f11c1ebdf69e441ddb3028cae6ce928d5e1f019f871d36179ce9188c",
+      "example": {
+        "source": "src/test/regress/sql/strings.sql",
+        "line": 409,
+        "sql": "SELECT 'hawkeye' NOT LIKE 'H%' AS \"true\";",
+        "canonical": "SELECT (NOT ('hawkeye' LIKE 'H%')) AS \"true\";",
+        "editedFields": [
+          "RESTARGET.val: A_EXPR -> BOOLEXPR"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "declaration option order",
+        "embedded routine body text",
+        "routine parameter mode"
+      ],
+      "count": 14,
+      "sqlSetSha256": "5fca2dcf2b9d2479400304d9dd267c9c8405cb4965b341c05dd59bffa0644215",
+      "example": {
+        "source": "src/test/regress/sql/rangefuncs.sql",
+        "line": 346,
+        "sql": "CREATE FUNCTION rngfunc(in f1 int, out f2 int)\nAS 'select $1+1' LANGUAGE sql;",
+        "canonical": "CREATE FUNCTION \"rngfunc\"(\"f1\" INTEGER, OUT \"f2\" INTEGER) LANGUAGE sql AS 'SELECT ($1 + 1)';",
+        "editedFields": [
+          "CREATEFUNCTIONSTMT.options",
+          "DEFELEM.arg",
+          "FUNCTIONPARAMETER.mode"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "expression or statement constructor",
+        "list length"
+      ],
+      "count": 13,
+      "sqlSetSha256": "c40a03f4ac541e327f3974db56d91a2cf9f6a84954202eeed2ce3126336e75d6",
+      "example": {
+        "source": "src/test/regress/sql/arrays.sql",
+        "line": 543,
+        "sql": "select c2[2].f2 from comptable;",
+        "canonical": "SELECT ((\"c2\")[2]).\"f2\" FROM \"comptable\";",
+        "editedFields": [
+          "A_INDIRECTION.arg: COLUMNREF -> A_INDIRECTION",
+          "A_INDIRECTION.indirection"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "explicit ROW constructor",
+        "explicit ascending order"
+      ],
+      "count": 12,
+      "sqlSetSha256": "4b07afae53565060ffbe3c2d5a4c4667a5c398a70d8364a4fa27ac68fd79aba7",
+      "example": {
+        "source": "src/test/regress/sql/rowtypes.sql",
+        "line": 176,
+        "sql": "select a,b from test_table where (a,b) > ('a','a') order by a,b;",
+        "canonical": "SELECT \"a\", \"b\" FROM \"test_table\" WHERE (ROW(\"a\", \"b\") > ROW('a', 'a')) ORDER BY \"a\" ASC, \"b\" ASC;",
+        "editedFields": [
+          "ROWEXPR.row_format",
+          "SORTBY.sortby_dir"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "explicit ascending order",
+        "negated predicate representation"
+      ],
+      "count": 9,
+      "sqlSetSha256": "0b4f77138aae6baa13e3d66e0404d533cf7cb6e8179519e23c5e5f05dd61d93e",
+      "example": {
+        "source": "contrib/citext/sql/citext.sql",
+        "line": 144,
+        "sql": "SELECT name FROM srt WHERE name NOT LIKE '%b%' ORDER BY name;",
+        "canonical": "SELECT \"name\" FROM \"srt\" WHERE (NOT (\"name\" LIKE '%b%')) ORDER BY \"name\" ASC;",
+        "editedFields": [
+          "SELECTSTMT.whereClause: A_EXPR -> BOOLEXPR",
+          "SORTBY.sortby_dir"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "comma list and CROSS JOIN representation",
+        "negated predicate representation"
+      ],
+      "count": 6,
+      "sqlSetSha256": "7fb6d31fd9a109ef29a95a16ba6b56ee8b1b39e74d0082ba5c563f3d5191b0a0",
+      "example": {
+        "source": "src/test/regress/sql/type_sanity.sql",
+        "line": 237,
+        "sql": "SELECT t1.oid, t1.typname, p1.oid, p1.proname\nFROM pg_type AS t1, pg_proc AS p1\nWHERE t1.typsend = p1.oid AND p1.provolatile NOT IN ('i', 's');",
+        "canonical": "SELECT \"t1\".\"oid\", \"t1\".\"typname\", \"p1\".\"oid\", \"p1\".\"proname\" FROM (\"pg_type\" AS \"t1\" CROSS JOIN \"pg_proc\" AS \"p1\") WHERE ((\"t1\".\"typsend\" = \"p1\".\"oid\") AND (NOT (\"p1\".\"provolatile\" IN ('i', 's'))));",
+        "editedFields": [
+          "BOOLEXPR.args: A_EXPR -> BOOLEXPR",
+          "SELECTSTMT.fromClause"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "declaration option order"
+      ],
+      "count": 5,
+      "sqlSetSha256": "2cd860df10ac7f5f54721b42b05bd848f4e3f89176086ac81dda20e088c2f235",
+      "example": {
+        "source": "src/test/regress/sql/security_label.sql",
+        "line": 19,
+        "sql": "CREATE FUNCTION seclabel_four() RETURNS integer AS $$SELECT 4$$ language sql;",
+        "canonical": "CREATE FUNCTION \"seclabel_four\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT 4';",
+        "editedFields": [
+          "CREATEFUNCTIONSTMT.options"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "declaration option presence"
+      ],
+      "count": 3,
+      "sqlSetSha256": "3cf7be7273dd48a224fb85d523dd8b4f0d3e0acd2d38f5c5ff60cc56314c0678",
+      "example": {
+        "source": "src/test/regress/sql/psql.sql",
+        "line": 1320,
+        "sql": "create function psql_df_sql (x integer)\n  returns integer\n  security definer\n  begin atomic select x + 1; end;",
+        "canonical": "CREATE FUNCTION \"psql_df_sql\"(\"x\" INTEGER) RETURNS INTEGER SECURITY DEFINER LANGUAGE sql BEGIN ATOMIC SELECT (\"x\" + 1); END;",
+        "editedFields": [
+          "CREATEFUNCTIONSTMT.options"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "embedded routine body text",
+        "routine parameter mode"
+      ],
+      "count": 3,
+      "sqlSetSha256": "f5e0a40a511dd4b552ecbec50280c5d4b996351ca0aaf8243507d30b44913dc0",
+      "example": {
+        "source": "src/test/regress/sql/create_procedure.sql",
+        "line": 200,
+        "sql": "CREATE PROCEDURE ptest10(OUT a int, IN b int, IN c int)\nLANGUAGE SQL AS $$ SELECT b - c $$;",
+        "canonical": "CREATE PROCEDURE \"ptest10\"(OUT \"a\" INTEGER, \"b\" INTEGER, \"c\" INTEGER) LANGUAGE sql AS 'SELECT (\"b\" - \"c\")';",
+        "editedFields": [
+          "DEFELEM.arg",
+          "FUNCTIONPARAMETER.mode"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "embedded routine body text",
+        "field value",
+        "list length"
+      ],
+      "count": 1,
+      "sqlSetSha256": "397f8895cd6aad26ff4ede4f7a07362fe2f77953d72307973a06fb62bbe78cab",
+      "example": {
+        "source": "src/test/regress/sql/rules.sql",
+        "line": 1214,
+        "sql": "CREATE FUNCTION func_with_set_params() RETURNS integer\n    AS 'select 1;'\n    LANGUAGE SQL\n    SET search_path TO PG_CATALOG\n    SET extra_float_digits TO 2\n    SET work_mem TO '4MB'\n    SET datestyle to iso, mdy\n    SET local_preload_libraries TO \"Mixed/Case\", 'c:/''a\"/path', '', '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789'\n    IMMUTABLE STRICT;",
+        "canonical": "CREATE FUNCTION \"func_with_set_params\"() RETURNS INTEGER SET \"search_path\" TO 'pg_catalog' SET \"extra_float_digits\" TO '2' SET \"work_mem\" TO '4MB' SET \"datestyle\" TO 'iso', 'mdy' SET \"local_preload_libraries\" TO 'Mixed/Case', 'c:/''a\"/path', '', '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789' IMMUTABLE STRICT LANGUAGE sql AS 'SELECT 1';",
+        "editedFields": [
+          "A_CONST.val",
+          "DEFELEM.arg",
+          "DEFELEM.defname",
+          "VARIABLESETSTMT.args",
+          "VARIABLESETSTMT.name"
+        ]
+      }
+    },
+    {
+      "categories": [
+        "explicit ascending order",
+        "field value"
+      ],
+      "count": 1,
+      "sqlSetSha256": "8d07fbca54407f87f736770acda56b0a5fd305c0f8abd292fff012648343090c",
+      "example": {
+        "source": "src/test/regress/sql/union.sql",
+        "line": 86,
+        "sql": "SELECT f1 AS five FROM TEXT_TBL\nUNION\nSELECT f1 FROM VARCHAR_TBL\nUNION\nSELECT TRIM(TRAILING FROM f1) FROM CHAR_TBL\nORDER BY 1;",
+        "canonical": "((SELECT \"f1\" AS \"five\" FROM \"text_tbl\") UNION (SELECT \"f1\" FROM \"varchar_tbl\")) UNION (SELECT \"pg_catalog\".\"rtrim\"(\"f1\") FROM \"char_tbl\") ORDER BY 1 ASC;",
+        "editedFields": [
+          "FUNCCALL.funcformat",
+          "SORTBY.sortby_dir"
+        ]
+      }
+    }
+  ]
+}

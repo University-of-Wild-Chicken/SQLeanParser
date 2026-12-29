@@ -1,0 +1,82 @@
+{
+  "binarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+  "combinedUniqueSources": 30441,
+  "driverSha256": "a9e246a39ba87bb60ff8515f1464fd128cc0eb0fe24b67999e807f9e509b16b6",
+  "pairs": {
+    "numeric-range-formats": 1560,
+    "range-literal-bodies": 182,
+    "temporal-range-formats": 336
+  },
+  "priorBinarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+  "profiles": {
+    "explicit": {
+      "numeric-range-formats": {
+        "priorReportsSha256": "9bdc06a1598c290a9d599298b6f1bae4cc0f090fde001ec38a967acc4bdb6642",
+        "reportsSha256": "95c2bda3b982a336a0839e4a0575ec2f2331f26c9d8e49015177bfbf50156846",
+        "syntaxSha256": "0fa5e6d2576d78aed848170fd9e47449a8fb0553732edc352b91461eb4c762d6",
+        "transitions": {
+          "22P02/00000": 2,
+          "22P02/22003": 2,
+          "unchanged": 36,
+          "unsupported/invalid": 1047,
+          "unsupported/valid": 473
+        }
+      },
+      "range-literal-bodies": {
+        "priorReportsSha256": "f3ed689d8b459bdfa4d7b7265fa08ba2b4eb68a80e5bbf467eacd0e4b030f4f6",
+        "reportsSha256": "01055afe94bdc7113aefdf15dc9aab68def7a9d77c53c562fc0374f49238404d",
+        "syntaxSha256": "7ec75bbae20dd00536c5b8c584502d60a517beb9a6eba63ad59ce91384ad0d41",
+        "transitions": {
+          "unsupported/invalid": 105,
+          "unsupported/valid": 77
+        }
+      },
+      "temporal-range-formats": {
+        "priorReportsSha256": "549594c65458e499d04b62ec30426953f31fb94e24d91ba6710f27f1cfc87970",
+        "reportsSha256": "b7e74f23dbbd1d00dd7b518630f53384f728176dfc7dcf9d7e564184422f2596",
+        "syntaxSha256": "165b07e871dd51ddb471817699a3b9acab1997e6f7cb53b72b4572ccbd611fc8",
+        "transitions": {
+          "unchanged": 7,
+          "unsupported/invalid": 149,
+          "unsupported/valid": 180
+        }
+      }
+    },
+    "fresh": {
+      "numeric-range-formats": {
+        "priorReportsSha256": "9bdc06a1598c290a9d599298b6f1bae4cc0f090fde001ec38a967acc4bdb6642",
+        "reportsSha256": "95c2bda3b982a336a0839e4a0575ec2f2331f26c9d8e49015177bfbf50156846",
+        "syntaxSha256": "0fa5e6d2576d78aed848170fd9e47449a8fb0553732edc352b91461eb4c762d6",
+        "transitions": {
+          "22P02/00000": 2,
+          "22P02/22003": 2,
+          "unchanged": 36,
+          "unsupported/invalid": 1047,
+          "unsupported/valid": 473
+        }
+      },
+      "range-literal-bodies": {
+        "priorReportsSha256": "7be96efd0c7e39547f07b859e33a77bb47391239236446f7c0fbfa88bdf60c46",
+        "reportsSha256": "9426c86c34aaf39a1c1edaf2f1e65aa5bbaf656a893256be23c83d337cf69581",
+        "syntaxSha256": "7ec75bbae20dd00536c5b8c584502d60a517beb9a6eba63ad59ce91384ad0d41",
+        "transitions": {
+          "unsupported/invalid": 105,
+          "unsupported/valid": 77
+        }
+      },
+      "temporal-range-formats": {
+        "priorReportsSha256": "549594c65458e499d04b62ec30426953f31fb94e24d91ba6710f27f1cfc87970",
+        "reportsSha256": "b7e74f23dbbd1d00dd7b518630f53384f728176dfc7dcf9d7e564184422f2596",
+        "syntaxSha256": "165b07e871dd51ddb471817699a3b9acab1997e6f7cb53b72b4572ccbd611fc8",
+        "transitions": {
+          "unchanged": 7,
+          "unsupported/invalid": 149,
+          "unsupported/valid": 180
+        }
+      }
+    }
+  },
+  "stressSampleSha256": "16b1f3600ffdbf4db25fc66ad1943aeacf14ad7da91d9e5398e585808a2bae25",
+  "stressSources": 28363,
+  "uniqueSources": 2078
+}

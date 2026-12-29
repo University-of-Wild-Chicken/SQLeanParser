@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare extra concrete SQL body invocations outside the finite family certificates."""
 import argparse
+from sql_family_context import invocation
 from collections import Counter
 import json
 from pathlib import Path
@@ -86,7 +87,7 @@ def registration(binary, source):
     item, = json.loads(subprocess.check_output([binary, "--postgres-typed"], input=source.encode(),
                                                timeout=30))["statements"]
     status = item["static"]
-    body = status["bodyAssurance"]
+    body = invocation(status["bodyAssurance"])
     require(status["status"] == "valid" and status["stage"] == "sql-creation"
             and body["status"] == "unsupported" and body["stage"] == "sql-body"
             and body["diagnostic"]["code"] == "routine_polymorphic_invocation", (source, status))
@@ -190,8 +191,11 @@ def scalar_controls(binary, schema):
             printed = item["canonical"]
             for text in (source, printed):
                 for tier in ("contract", "checked"):
-                    implicit = assurance(binary, text, tier)
+                    implicit = invocation(assurance(binary, text, tier))
                     explicit = assurance(binary, text, tier, schema)
+                    if result == "anyarray" and body == "SELECT ARRAY[x]":
+                        from check_sql_polymorphic_containers_cli import check_containers
+                        explicit = check_containers(explicit, tier, ["array:1"], strict=False)
                     for outcome in (implicit, explicit):
                         require(outcome["status"] == "unsupported" and
                                 outcome["diagnostic"]["code"] == "routine_polymorphic_invocation", (text, outcome))

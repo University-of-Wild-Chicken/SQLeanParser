@@ -100,6 +100,74 @@ structure Environment where
   collations : List TypeId
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- Isolated int4 identity sequences with stock ascending increments,
+bounds and cache. No other backend or session consumes sequence values.
+The last value and is_called flag are part of the successor. -/
+structure IdentitySequence where
+  start : Int
+  increment : Int
+  minimum : Int
+  maximum : Int
+  cache : Int
+  cycle : Bool
+  lastValue : Int
+  isCalled : Bool
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+def IdentitySequence.legal (seq : IdentitySequence) : Bool :=
+  seq.increment == 1 && seq.minimum == 1 && seq.maximum == 2147483647 && seq.cache == 1 &&
+    seq.minimum ≤ seq.start && seq.start ≤ seq.maximum &&
+    seq.minimum ≤ seq.lastValue && seq.lastValue ≤ seq.maximum
+
+/-- A slot explicitly closes a generated name in the table's schema.
+None certifies that the name is free. A present sequence is permanent,
+owned by the table owner and internally dependent on just this column,
+with no other dependents. Missing slots make no absence assertion. -/
+structure IdentitySlot where
+  table : TypeId
+  column : Name
+  sequence : Name
+  owned : Option IdentitySequence
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- A standalone partitioned table with no partitions, pending detaches
+or inherited catalog edges, and one local int4 key. Strategy codes use
+pg_partitioned_table.partstrat. -/
+structure PartitionKey where
+  table : TypeId
+  column : Name
+  strategy : String
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- Partial projection of pg_attribute.attstattarget. Omission of a
+column leaves its statistics target unknown. -/
+structure ColumnStatistics where
+  table : TypeId
+  column : Name
+  value : Int
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- PG16 per-attribute storage and compression. The type's storage
+strategy supplies the value for SET STORAGE DEFAULT. -/
+structure HeapColumnSettings where
+  name : Name
+  ordinal : Nat
+  defaultStorage : String
+  storage : String
+  compression : String
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- Complete local settings of a selected heap. This projection omits
+index, rule and trigger changes. The lz4 flag is a build capability. -/
+structure HeapSettings where
+  table : TypeId
+  rowSecurity : Bool
+  forceSecurity : Bool
+  replicaIdentity : String
+  lz4 : Bool
+  columns : List HeapColumnSettings
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- Complete indexes of the selected tables and the physical attributes and
 direct parents recorded for inheritance or typed-table edits. -/
 structure Relationships where
@@ -108,6 +176,10 @@ structure Relationships where
   types : List CompositeType
   closedTypes : List Name
   environment : Option Environment := none
+  identitySlots : Option (List IdentitySlot) := none
+  partitionKeys : Option (List PartitionKey) := none
+  statistics : Option (List ColumnStatistics) := none
+  settings : Option (List HeapSettings) := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 structure State where
@@ -136,13 +208,58 @@ def Environment.legal (s : State) (l : Relationships) (e : Environment) : Bool :
     s.relations.any fun r => r.id == id && r.kind == "r" && r.accessMethod == some "heap" &&
       !r.systemProtected && (owner != e.actor || r.owned)
 
+def IdentitySlot.legal (s : State) (l : Relationships) (slot : IdentitySlot) : Bool :=
+  s.superuser && DDLContract.exactName slot.sequence && DDLContract.userColumn slot.column &&
+  slot.sequence == slot.table.name ++ "_" ++ slot.column ++ "_seq" &&
+  !s.closedNames.contains slot.sequence && slot.owned.all IdentitySequence.legal &&
+  l.environment.any (fun e => e.independentHeaps.contains (slot.table,e.actor)) &&
+  !l.indexes.any (·.table == slot.table) &&
+  l.tables.any (fun t => t.id == slot.table && t.permanent && !t.partition && !t.transitionTrigger &&
+    t.parents.isEmpty && t.ofType.isNone && t.fields.any (fun f => f.name == slot.column &&
+      f.typeOid == 23 && f.modifier == -1 && f.collation == 0 && f.isLocal && f.inheritanceCount == 0)) &&
+  s.relations.any fun r =>
+    r.id == slot.table && r.empty && !r.hasChildren && r.constraints.isEmpty &&
+    r.columns.any fun c => c.name == slot.column && c.type == "int4" && c.notNull &&
+      c.generated.isEmpty && c.defaultSql.isNone && c.identity.isEmpty == slot.owned.isNone
+
+def PartitionKey.legal (s : State) (key : PartitionKey) : Bool :=
+  s.superuser && ["l","r","h"].contains key.strategy &&
+  s.relations.any fun r =>
+    r.id == key.table && r.kind == "p" && r.owned && r.empty && !r.hasChildren &&
+    !r.systemProtected && r.constraints.isEmpty &&
+    r.columns.any (fun c => c.name == key.column && c.type == "int4" && c.generated.isEmpty)
+
+def HeapSettings.legal (s : State) (h : HeapSettings) : Bool :=
+  ["d","n","f"].contains h.replicaIdentity &&
+  s.relations.any fun r =>
+    r.id == h.table && r.kind == "r" && r.accessMethod == some "heap" &&
+    r.columns.length == h.columns.length &&
+    (r.columns.zip h.columns).all fun (a,c) =>
+      a.name == c.name && a.ordinal == c.ordinal &&
+      RelationSettingsContract.storageCodes.contains c.defaultStorage &&
+      RelationSettingsContract.storageCodes.contains c.storage &&
+      ["","p","l"].contains c.compression &&
+      (c.defaultStorage != "p" || (c.storage == "p" && c.compression.isEmpty)) &&
+      (a.type != "int4" || c.defaultStorage == "p") && (a.type != "text" || c.defaultStorage == "x")
+
 def Relationships.legal (s : State) (l : Relationships) : Bool :=
   l.environment.all (Environment.legal s l) &&
+  l.settings.all (fun heaps => (heaps.map (·.table)).Nodup &&
+    heaps.all (fun h => h.legal s && l.tables.any (·.id == h.table))) &&
+  l.statistics.all (fun rows =>
+    (rows.map (fun x => (x.table,x.column))).Nodup &&
+    rows.all (fun x => -1 ≤ x.value && x.value ≤ 10000 &&
+      s.relations.any (fun r => r.id == x.table && r.columns.any (·.name == x.column)))) &&
+  l.partitionKeys.all (fun keys => (keys.map (·.table)).Nodup && keys.all (PartitionKey.legal s)) &&
+  l.identitySlots.all (fun slots =>
+    (slots.map (fun x => (x.table,x.column))).Nodup &&
+    (slots.map (fun x => (x.table.schema,x.sequence))).Nodup && slots.all (IdentitySlot.legal s l)) &&
   (l.tables.map (·.id)).Nodup && (l.indexes.map (·.id)).Nodup && (l.types.map (·.id)).Nodup &&
   (l.indexes.filter (·.clustered) |>.map (·.table)).Nodup && l.closedTypes.Nodup &&
   l.types.all (fun t => l.closedTypes.contains t.id.name && s.schemas.contains t.id.schema &&
     (t.fields.map (·.name)).Nodup) &&
-  l.indexes.all (fun i => s.relations.any (fun r => r.id == i.id && r.kind == "i") &&
+  l.indexes.all (fun i => s.relations.any (fun r => r.id == i.id && (r.kind == "i" ||
+      (r.kind == "I" && l.partitionKeys.any (fun keys => keys.any (·.table == i.table))))) &&
     i.table.schema == i.id.schema && s.relations.any (·.id == i.table)) &&
   l.tables.all fun t =>
     t.parents.Nodup && !t.parents.contains t.id && t.parents.all (fun id => (s.relations.find? (·.id == id)).any (·.hasChildren)) &&
@@ -168,7 +285,7 @@ abbrev Eval (α : Type) := Except Issue α
 private def err {α} (c : String) : Eval α := .error (.rejected c)
 private def outside {α} (detail : String) : Eval α := .error (.uncovered detail)
 
-private def findRelation (s : State) (name : ForeignRelationName) (guarded : Bool) : Eval (Option Relation) := do
+def findRelation (s : State) (name : ForeignRelationName) (guarded : Bool) : Eval (Option Relation) := do
   unless name.indirection.isEmpty do err "42601"
   let (ns,n) ← match name.path with
     | [n] => pure (none,n)
@@ -319,9 +436,16 @@ private def changeInteger (s : State) (r : Relation) (name : Name) (target : Rou
   unless r.kind == "r" do outside "ALTER TYPE relation kind"
   let .named t := target | outside "ALTER TYPE target syntax"
   unless t.base == ⟨.int,[]⟩ do outside "ALTER TYPE target"
-  if let some x := expr then transformUsing r x
+  if let some x := expr then
+    if let .unary .not (.column none input none) := x then
+      if let some c := r.columns.find? (·.name == input) then
+        if (← details s).stockScalars && c.type == "int4" then err "42804"
+    transformUsing r x
   let c ← findColumn r name
   let table ← plainHeap s r
+  if c.type == "_int4" && t.lookupType.name.isArray && expr.isNone && collation.isNone &&
+      table.fields.any (fun f => f.name == name && f.typeOid == 1007 && f.modifier == -1 && f.collation == 0) then
+    return r
   unless c.type == "int4" && table.fields.any (fun f => f.name == name && f.typeOid == 23 &&
       f.modifier == -1 && f.collation == 0) do outside "ALTER TYPE source"
   if let some path := collation then noncollatable s path
@@ -374,6 +498,179 @@ private def simpleAttribute (s : State) (r : Relation) (a : AlterAction) : Eval 
     return updateColumn r {c with notNull := required}
   | _ => outside "legacy alteration scheduling"
 
+namespace Prerequisites
+
+/-- A missing guarded target can skip even an invalid action. Retain the
+single-action schedule and the special case with a leading SET LOGGED.
+Arbitrary multi-pass changes may drop or replace an intermediate object. -/
+def action (cmd : RelationAlteration) : Option (List Name × RelationAlterStep) :=
+  match cmd.target with
+  | .relation false _ n [step] | .relation false _ n [.logged true,step] =>
+    some (n.path, step)
+  | _ => none
+
+/-- A freestanding composite has its own pg_class entry. With the same
+lookup path it cannot share the table's name. CLUSTER searches the table's
+own schema for an index, even when the table was schema-qualified. -/
+def selfReference (cmd : RelationAlteration) : Bool :=
+  match action cmd with
+  | some (name, .inherit _ parent) | some (name, .attach parent _) | some (name, .detach parent ..) =>
+    name == parent.path
+  | some (name, .ofType (some ty)) => name == ty
+  | some (name, .cluster (some i)) => name.getLast? == some i
+  | _ => false
+
+def incompatibleKinds (cmd : RelationAlteration) : Bool :=
+  cmd.target matches .relation false _ _ [.logged true,.foreignOptions ..]
+
+private def forbiddenInput (e : Advanced.Expr) : Bool :=
+  match DDLContract.firstInput (fun _ => .ok ()) () 1024 e with
+  | .ok .defaultMarker | .ok .sublink => true
+  | _ => false
+
+/-- A cast or column lookup may fail earlier. For assignment to int4 the
+stock boolean-to-integer cast is explicit only. -/
+def forbiddenExpression (cmd : RelationAlteration) : Bool :=
+  match action cmd with
+  | some (_, .changeType _ ty _ (some e)) =>
+    forbiddenInput e || match ty,e with
+    | .named t,.unary .not _ => t.lookupType == ⟨.int,[]⟩
+    | _,_ => false
+  | some (_, .constraint (.check rule)) =>
+    match rule.clause with
+    | .check e => forbiddenInput e
+    | _ => false
+  | _ => false
+
+def wrongCollation (cmd : RelationAlteration) : Bool :=
+  match action cmd with
+  | some (_, .changeType _ (.named t) (some _) _) => t.lookupType == ⟨.int,[]⟩
+  | _ => false
+
+def wrongStorage (cmd : RelationAlteration) : Bool :=
+  match action cmd with
+  | some (_, .column false (.table (.column col [⟨none,clause,[]⟩]))) =>
+    col.type == ⟨.int,[]⟩ && match clause with
+    | .compression mode => mode != "default"
+    | .storage mode => !["plain","default"].contains mode.toLower
+    | _ => false
+  | _ => false
+
+/-- SET requires an existing option. RESET also tolerates obsolete names.
+Use a superset over stock heap, index, TOAST and view options since ALTER
+TABLE alone does not tell us the target kind. -/
+def stockRelationOptions := DDLContract.TableStorage.heapOptions ++
+  ["check_option","security_barrier","security_invoker","deduplicate_items",
+   "vacuum_cleanup_index_scale_factor","buffering","fastupdate","gin_pending_list_limit",
+   "pages_per_range","autosummarize","n_distinct","n_distinct_inherited"]
+
+def unknownOption (cmd : RelationAlteration) : Bool :=
+  match action cmd with
+  | some (_, .reloptions column false [entry]) =>
+    match entry.name with
+    | [key] => if column.isSome then !["n_distinct","n_distinct_inherited"].contains key
+               else !stockRelationOptions.contains key
+    | _ => false
+  | _ => false
+
+def repeatedRestart (opts : List ColumnIdentityEdit) : Bool :=
+  (opts.filter (fun x => x matches .restart _ | .numericRestart _)).length > 1
+
+def invalidIdentity (cmd : RelationAlteration) : Bool :=
+  match action cmd with
+  | some (_, .changeIdentity _ opts) =>
+    repeatedRestart opts || opts.any fun
+      | .logged _ | .sequenceName _ => true
+      | .numericRestart raw | .numericLiteral _ raw => raw.toList.any (fun c => ['.','e','E'].contains c)
+      | _ => false
+  | _ => false
+
+/-- Necessary conditions for a successor, independent of lookup, privileges,
+physical rewrite and dependency scheduling. -/
+structure Admissible (cmd : RelationAlteration) : Prop where
+  distinct : selfReference cmd = false
+  kinds : incompatibleKinds cmd = false
+  stored : forbiddenExpression cmd = false
+  collation : wrongCollation cmd = false
+  storage : wrongStorage cmd = false
+  options : unknownOption cmd = false
+  identity : invalidIdentity cmd = false
+
+end Prerequisites
+
+private def identityMode (always : Bool) := if always then "a" else "d"
+
+private def editSequence (seq : IdentitySequence) (mode : String) (edit : ColumnIdentityEdit) :
+    Option (IdentitySequence × String) := do
+  match edit with
+  | .generated always => return (seq,identityMode always)
+  | .restart value =>
+    let n := value.getD seq.start
+    guard (seq.minimum ≤ n && n ≤ seq.maximum)
+    return ({seq with lastValue := n, isCalled := false},mode)
+  | .cycle cycle => return ({seq with cycle},mode)
+  | .minimum none | .maximum none => return (seq,mode)
+  | _ => none
+
+/-- Resolve sequence changes only against an explicitly registered slot.
+Unsupported edits fall through to the existing ordered failure checks.
+The scope here is a single identity option or a restart followed by a
+change in cycle or generation mode. -/
+private def identityTransition? (s : State) (r : Relation) (step : RelationAlterStep) : Option State := do
+  let name ← match step with
+    | .addIdentity n .. | .dropIdentity n _ | .changeIdentity n _ => some n
+    | _ => none
+  let l ← s.relationships
+  let inventory ← l.identitySlots
+  let slot ← inventory.find? (fun x => x.table == r.id && x.column == name)
+  let c ← r.columns.find? (·.name == name)
+  let (owned,identity) ← match step,slot.owned with
+    | .addIdentity _ always opts,none => do
+      let cycle ← match opts with
+        | [] => some false
+        | [.cycle b] => some b
+        | _ => none
+      let seq : IdentitySequence := ⟨1,1,1,2147483647,1,cycle,1,false⟩
+      pure (some seq, identityMode always)
+    | .dropIdentity ..,some _ => pure (none,"")
+    | .changeIdentity _ opts,some seq => do
+      guard (opts.length == 1 || (opts matches [.restart _,.cycle _] | [.restart _,.generated _]))
+      let (next,mode) ← opts.foldlM (fun (current,mode) edit => editSequence current mode edit) (seq,c.identity)
+      pure (some next,mode)
+    | _,_ => none
+  let slots := inventory.map fun x => if x == slot then {x with owned} else x
+  let changed := updateColumn r {c with identity}
+  let relations := s.relations.map fun old => if old.id == changed.id then changed else old
+  return {s with relationships := some {l with identitySlots := some slots}, relations}
+
+/-- Bound transformation precedes the self-attachment check. Hash parents
+cannot have a default partition. The same DEFAULT datum therefore gives
+different diagnostics under list, range and hash strategies. -/
+private def partitionError? (s : State) (r : Relation) (path : List Name)
+    (step : RelationAlterStep) : Option String := do
+  let l ← s.relationships
+  let keys ← l.partitionKeys
+  match step with
+  | .attach child none =>
+    guard (path == child.path && r.kind == "I" && !r.hasChildren)
+    let idx ← l.indexes.find? (·.id == r.id)
+    guard (idx.valid && keys.any (·.table == idx.table))
+    return "55000"
+  | _ =>
+    let key ← keys.find? (·.table == r.id)
+    match step with
+    | .detach child false _ =>
+      guard (path == child.path)
+      return "42P01"
+    | .attach child (some bound) =>
+      guard (path == child.path)
+      match bound with
+      | .ordinary .fallback => return if key.strategy == "h" then "42P16" else "42P07"
+      | .listWithDefault [none] => return if key.strategy == "l" then "42601" else "42P16"
+      | .rangeWithDefault [none] [none] => return if key.strategy == "r" then "42601" else "42P16"
+      | _ => none
+    | _ => none
+
 private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eval Relation := do
   if r.systemProtected || r.hasChildren then outside "protected relation or inherited operations"
   match cmd with
@@ -404,6 +701,8 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
     match cmd with
     | .changeIdentity _ opts =>
       if c.identity.isEmpty then err "55000"
+      if let .restart none :: next :: _ := opts then
+        if next matches .restart _ | .numericRestart _ then err "42601"
       match opts with
       | [.numericRestart literal] | [.numericLiteral _ literal] =>
         if literal.toList.any (fun ch => ['.','e','E'].contains ch) then err "22P02"
@@ -444,12 +743,16 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
     outside "partition relationships, bounds and dependencies"
   | .column guarded defn =>
     unless ["r","p","f"].contains r.kind do err "42809"
-    if let .columnOptions c [] [_] := defn then
+    if let .columnOptions c [] [option] := defn then
       unless c.type == ⟨.int,[]⟩ && !c.primaryKey && !c.unique && c.defaultValue.isNone do
         outside "column option target"
       if r.columns.any (·.name == c.name) then if guarded then return r else err "42701"
       unless DDLContract.userColumn c.name && r.physicalSlots < 1600 do outside "column option capacity"
       if r.kind == "r" then err "42809"
+      if r.kind == "f" && r.foreignValidatorAbsent && c.nullable.isNone then
+        let options ← foreignOptions [] [.add option.1 option.2] true
+        let col : Attribute := ⟨c.name,"int4",r.physicalSlots+1,false,"","",none,[],options⟩
+        return {r with columns := r.columns ++ [col], physicalSlots := r.physicalSlots+1}
     let (col,rules) ← match defn with
       | .table (.column col rules) => pure (col,rules)
       | .table (.modifiedColumn col target [] rules) => do
@@ -463,13 +766,15 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
     if r.physicalSlots == 1600 then err "54011"
     if col.type == ⟨.int,[]⟩ && !col.primaryKey && !col.unique && col.defaultValue.isNone then
       match rules with
-      | [⟨none,.compression _,[]⟩] => err "0A000"
+      | [⟨none,.compression mode,[]⟩] => if mode != "default" then err "0A000"
       | [⟨none,.storage mode,[]⟩] =>
-        unless ["plain","main","external","extended"].contains mode.toLower do err "22023"
-        if mode.toLower != "plain" then err "0A000"
+        unless ["plain","main","external","extended","default"].contains mode.toLower do err "22023"
+        if !["plain","default"].contains mode.toLower then err "0A000"
       | _ => pure ()
     let simpleStorage := match rules with
-      | [⟨none,.storage mode,[]⟩] => r.kind == "r" && col.type == ⟨.int,[]⟩ && mode.toLower == "plain"
+      | [⟨none,.storage mode,[]⟩] =>
+        r.kind == "r" && col.type == ⟨.int,[]⟩ && ["plain","default"].contains mode.toLower
+      | [⟨none,.compression "default",[]⟩] => r.kind == "r" && col.type == ⟨.int,[]⟩
       | _ => false
     unless (simpleStorage || rules.all (fun c => c.name.isNone && c.attributes.isEmpty &&
         (c.clause == .defaultStorage || c.clause == .defaultCompression))) &&
@@ -581,13 +886,104 @@ private def inheritTable (s : State) (r : Relation) (add : Bool) (name : Foreign
   let rels := s.relations.map fun (old : Relation) => if add && old.id == p.id then {old with hasChildren := true} else old
   return {s with relations := rels, relationships := some (replaceLinks l {t with parents,fields})}
 
+/-- A single identity edit or SET NOT NULL preserves all column names and
+ordinals. The identity slot carries the sequence and isolation conditions. -/
+private def columnCompanion (s : State) (r : Relation) (step : RelationAlterStep) : Eval State := do
+  match step with
+  | .dropIdentity .. | .changeIdentity .. | .addIdentity .. =>
+    if let some next := identityTransition? s r step then return next
+    let _ ← alterStep s r step
+    -- The only other successful identity action is a guarded no-op.
+    return s
+  | .legacy (.setNotNull name) =>
+    let c ← findColumn r name
+    if c.notNull then return s
+    unless r.empty do outside "NOT NULL verification scan"
+    let changed := updateColumn r {c with notNull := true}
+    return {s with relations := s.relations.map fun old => if old.id == r.id then changed else old}
+  | _ => outside "multi-pass ALTER TABLE scheduling"
+
+private def statisticsUpdates (r : Relation) (initial : List ColumnStatistics)
+    (steps : List RelationAlterStep) : Eval (List ColumnStatistics) := do
+  let mut rows := initial
+  for step in steps do
+    if let .statistics column n := step then
+      let .named name := column | err "0A000"
+      if n < -1 then err "22023"
+      let _ ← findColumn r name
+      let slot := fun (x : ColumnStatistics) => x.table == r.id && x.column == name
+      let value := min n 10000
+      if rows.any slot then
+        rows := rows.map fun x => if slot x then {x with value} else x
+      else rows := rows ++ [⟨r.id,name,value⟩]
+  return rows
+
+/-- Reuse the individual settings transition on the fields it reads.
+Index propagation, trigger/rule lookup, publication and persistence
+changes require a larger projection and are excluded here. -/
+private def settingUpdates (s : State) (r : Relation) (l : Relationships)
+    (settings : List RelationSetting) : Eval (Option (List HeapSettings)) := do
+  if settings.isEmpty then return l.settings
+  unless settings.all (fun a => a matches .rowSecurity .. | .withoutOids | .storage .. | .compression .. |
+      .replicaIdentity .standard | .replicaIdentity .nothing | .replicaIdentity .full) do
+    outside "additional setting dependencies"
+  if l.indexes.any (·.table == r.id) then outside "index propagation"
+  let some heaps := l.settings | outside "heap settings"
+  let some h := heaps.find? (·.table == r.id) | outside "target heap settings"
+  let catalog : RelationSettingsContract.State :=
+    { (default : RelationSettingsContract.State) with lz4 := h.lz4, superuser := s.superuser }
+  let parent : RelationSettingsContract.Relation := {
+    (default : RelationSettingsContract.Relation) with
+    schema := r.id.schema, name := r.id.name, kind := r.kind, owned := r.owned, persistence := "p",
+    rowSecurity := h.rowSecurity, forceSecurity := h.forceSecurity, identity := h.replicaIdentity,
+    columns := h.columns.map fun a => ⟨a.name,a.ordinal,-1,a.defaultStorage,a.storage,a.compression,false⟩ }
+  let result := settings.foldlM (RelationSettingsContract.applyOne catalog) parent
+  match result with
+  | .error why =>
+    unless settings.length == 1 do outside "multiple setting checks"
+    match why with
+    | .column => err "42703"
+    | .feature => err "0A000"
+    | .value => err "22023"
+    | _ => outside "relation setting preconditions"
+  | .ok changed =>
+    let output : HeapSettings := { h with
+      rowSecurity := changed.rowSecurity, forceSecurity := changed.forceSecurity, replicaIdentity := changed.identity,
+      columns := changed.columns.map fun a => ⟨a.name,a.ordinal,a.defaultStorage,a.storage,a.compression⟩ }
+    return some (heaps.map fun old => if old.table == r.id then output else old)
+
+/-- Independent metadata passes can be combined on success. If two
+could fail, textual order alone does not determine their first error. -/
+private def independent {α β} (left : Eval α) (right : Eval β) : Eval (α × β) :=
+  match left,right with
+  | .ok a, .ok b => .ok (a,b)
+  | .error issue, .ok _ | .ok _, .error issue => .error issue
+  | .error _, .error _ => outside "competing ALTER TABLE errors"
+
+private def mixedSettings (s : State) (r : Relation) (steps : List RelationAlterStep) : Eval State := do
+  let [edit] := steps.filter (fun a => !(a matches .statistics .. | .setting _))
+    | outside "multi-pass ALTER TABLE scheduling"
+  unless r.kind == "r" && !r.systemProtected && !r.hasChildren do outside "ordinary leaf heap"
+  let some l := s.relationships | outside "physical attributes"
+  let some t := l.tables.find? (·.id == r.id) | outside "physical table"
+  unless t.permanent && !t.partition && !t.transitionTrigger && t.ofType.isNone && t.parents.isEmpty &&
+      t.fields.all (fun f => f.isLocal && f.inheritanceCount == 0) do outside "standalone table"
+  let cmds := steps.filterMap (fun | .setting value => some value | _ => none)
+  let stats : Eval (Option (List ColumnStatistics)) := if steps.any (fun a => a matches .statistics ..) then
+      some <$> statisticsUpdates r (l.statistics.getD []) steps else pure l.statistics
+  let (after, (statistics, settings)) ← independent (columnCompanion s r edit)
+    (independent stats (settingUpdates s r l cmds))
+  return {after with relationships := after.relationships.map fun links => {links with statistics, settings}}
+
 def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
   if let some code := ConstraintActions.relation cmd then err code
   unless legal s do outside "consistent relation catalog"
   match cmd.target with
   | .allInTablespace src roles dest _ =>
     unless s.tablespaces.contains src && s.tablespaces.contains dest do err "42704"
-    unless roles.isEmpty do outside "tablespace role selection"
+    unless roles.isEmpty || (src == dest && s.superuser &&
+        roles.all (fun role => role matches .currentUser | .currentRole | .sessionUser)) do
+      outside "tablespace role selection"
     if src == "pg_global" || dest == "pg_global" then err "22023"
     unless dest == s.defaultSpace || s.writableSpaces.contains dest do err "42501"
     if src == dest then return s
@@ -596,12 +992,25 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     let some r ← findRelation s name guarded | return s
     unless RelationSettingsContract.accepts cmd.kind r.kind do err "42809"
     unless r.owned || s.superuser do err "42501"
+    match steps with
+    | [_] | [.logged true,_] => pure ()
+    | _ => return ← mixedSettings s r steps
     let step ← match steps with
       | [step] => pure step
       | [.logged true,step] => do
         -- SET LOGGED on an already permanent standalone heap contributes
         -- no rewrite. Do not generalize to arbitrary textual action order.
-        let _ ← plainHeap s r
+        unless ["r","p","S"].contains r.kind do err "42809"
+        match step with
+        | .dropExpression .. | .validateConstraint .. | .dropConstraint .. | .alterConstraint ..
+        | .ofType none | .accessMethod _ | .changeIdentity .. | .dropIdentity .. =>
+          -- These metadata-only actions have separate dependency checks.
+          -- SET LOGGED is inert on a permanent, uninherited base table.
+          let some l := s.relationships | outside "physical attributes"
+          let some t := l.tables.find? (·.id == r.id) | outside "physical table"
+          unless r.kind == "r" && t.permanent && !t.partition && !t.transitionTrigger &&
+              t.parents.isEmpty && !r.hasChildren do outside "persistence change"
+        | _ => discard (plainHeap s r)
         if step matches .logged _ | .attach .. | .detach .. then outside "multi-pass ALTER TABLE scheduling"
         pure step
       | _ => outside "multi-pass ALTER TABLE scheduling"
@@ -611,6 +1020,8 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     | .inherit add parent => return ← inheritTable s r add parent
     | .ofType ty => return ← tableOf s r ty
     | _ => pure ()
+    if let some code := partitionError? s r name.path step then err code
+    if let some result := identityTransition? s r step then return result
     let next ← alterStep s r step
     let mut links := s.relationships
     if let some l := links then
@@ -620,7 +1031,8 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
           let fields := t.fields.filter (·.name != n)
           let types := l.types.map fun (ty : CompositeType) =>
             if !ty.freestanding && ty.id == r.id then {ty with fields := fields.map (·.toPhysicalField)} else ty
-          links := some (replaceLinks {l with types} {t with fields})
+          let statistics := l.statistics.map fun rows => rows.filter (fun x => x.table != r.id || x.column != n)
+          links := some (replaceLinks {l with types,statistics} {t with fields})
         if let .column .. := step then
           if t.ofType.isSome then err "42809"
           if let some c := next.columns[r.columns.length]? then
@@ -636,7 +1048,7 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     return {s with relationships := links, relations := s.relations.map fun old => if old.id == r.id then next else old}
 
 def Transition (s : State) (cmd : RelationAlteration) (after : State) :=
-  legal s = true ∧ evaluate s cmd = .ok after ∧ legal after = true
+  legal s = true ∧ evaluate s cmd = .ok after ∧ legal after = true ∧ Prerequisites.Admissible cmd
 
 structure Certificate (s : State) (cmd : RelationAlteration) where
   after : State
@@ -653,5 +1065,244 @@ theorem noSuccessor_of_action (h : ConstraintActions.relation cmd = some code) :
   unfold evaluate
   rw [h]
   rfl
+
+/-- A closed list of physical user attributes determines these errors
+on an ordinary leaf table, before default, identity or rewrite metadata
+can affect the outcome. -/
+inductive AttributeFailure (columns : List Name) : RelationAlterStep → String → Prop where
+  | foreignOpts : AttributeFailure columns (.foreignOptions col options) "42809"
+  | missing (absent : n ∉ columns) (plain : n ∉ ["ctid","xmin","xmax","cmin","cmax","tableoid"])
+      (consumes : (∃ guard, step = .dropExpression n guard) ∨
+        (∃ guard, step = .dropIdentity n guard) ∨
+        (∃ edits, step = .changeIdentity n edits) ∨ (∃ b edits, step = .addIdentity n b edits)) :
+      AttributeFailure columns step "42703"
+
+private def missingAttribute (cols : List Name) (n : Name) (step : RelationAlterStep)
+    (prove : n ∉ cols → n ∉ ["ctid","xmin","xmax","cmin","cmax","tableoid"] →
+      AttributeFailure cols step "42703") : Option {code // AttributeFailure cols step code} :=
+  if h : n ∉ cols ∧ n ∉ ["ctid","xmin","xmax","cmin","cmax","tableoid"] then
+    some ⟨_,prove h.1 h.2⟩
+  else none
+
+def attributeFailure? (cols : List Name) : (step : RelationAlterStep) →
+    Option {code // AttributeFailure cols step code}
+  | .foreignOptions .. => some ⟨_,.foreignOpts⟩
+  | .dropExpression n b =>
+    missingAttribute cols n _ fun h ok => .missing h ok (.inl ⟨b,rfl⟩)
+  | .dropIdentity n b =>
+    missingAttribute cols n _ fun h ok => .missing h ok (.inr (.inl ⟨b,rfl⟩))
+  | .changeIdentity n edits =>
+    missingAttribute cols n _ fun h ok => .missing h ok (.inr (.inr (.inl ⟨edits,rfl⟩)))
+  | .addIdentity n b edits =>
+    missingAttribute cols n _ fun h ok => .missing h ok (.inr (.inr (.inr ⟨b,edits,rfl⟩)))
+  | _ => none
+
+private theorem AttributeFailure.first {s : State} {r : Relation} (h : AttributeFailure cols step code)
+    (path : List Name) (heap : r.kind = "r") (ordinary : r.systemProtected = false)
+    (leaf : r.hasChildren = false) (fields : r.columns.map (·.name) = cols) :
+    partitionError? s r path step = none ∧ identityTransition? s r step = none ∧
+    alterStep s r step = .error (.rejected code) := by
+  cases h with
+  | foreignOpts =>
+    simp [partitionError?,identityTransition?,alterStep,heap,ordinary,leaf,Bind.bind,Except.bind,err]
+  | @missing n step absent plain consumes =>
+    have miss : r.columns.find? (·.name == n) = none := by
+      rw [List.find?_eq_none]
+      intro a member eq
+      exact absent (fields ▸ List.mem_map.mpr ⟨a,member,eq_of_beq eq⟩)
+    have bad : findColumn r n = .error (.rejected "42703") := by
+      simp [findColumn,miss,err,plain]
+    rcases consumes with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,_,rfl⟩ <;>
+      simp [partitionError?,identityTransition?,alterStep,heap,ordinary,leaf,bad,miss,
+        Bind.bind,Except.bind]
+
+theorem AttributeFailure.rejects (h : AttributeFailure cols step code)
+    (s : State) (c : RelationAlteration) (wf : legal s = true) (raw : ConstraintActions.relation c = none)
+    (target : c.target = .relation guarded inh name [step])
+    (found : findRelation s name guarded = .ok (some r))
+    (heap : r.kind = "r") (ordinary : r.systemProtected = false) (leaf : r.hasChildren = false)
+    (fields : r.columns.map (·.name) = cols) (kind : RelationSettingsContract.accepts c.kind r.kind = true)
+    (owner : (r.owned || s.superuser) = true) : evaluate s c = .error (.rejected code) := by
+  obtain ⟨part,identity,bad⟩ := h.first (s := s) name.path heap ordinary leaf fields
+  have start : (step matches .cluster _ | .inherit .. | .ofType _) = false := by
+    cases h with
+    | foreignOpts => rfl
+    | missing _ _ acts =>
+      rcases acts with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,_,rfl⟩ <;> rfl
+  simp only [evaluate,raw,wf,target,found,kind,owner,ordinary,part,identity,bad,
+    Bind.bind,Except.bind,pure,Except.pure,↓reduceIte,Bool.false_eq_true]
+  cases step <;> first | contradiction | rfl
+
+/-! The internal dependency of an identity sequence determines two
+mutually exclusive attribute cases. Ordinary ownership of a serial
+sequence is not an internal dependency. -/
+namespace IdentityGuard
+
+inductive Test where
+  | edit (edits : List ColumnIdentityEdit)
+  | dropIdentity (guarded : Bool)
+  | dropExpression (guarded : Bool)
+  deriving Repr, BEq
+
+def Test.step (n : Name) : Test → RelationAlterStep
+  | .edit edits => .changeIdentity n edits
+  | .dropIdentity g => .dropIdentity n g
+  | .dropExpression g => .dropExpression n g
+
+def Test.steps (n : Name) (preLog : Bool) (t : Test) : List RelationAlterStep :=
+  if preLog then [.logged true,t.step n] else [t.step n]
+
+/-- The observed bit for which this test produces an error or guarded no-op.
+An identity column cannot also have a stored generation expression. -/
+def Test.identityBit : Test → Bool
+  | .dropExpression _ => true
+  | _ => false
+
+def Test.unchanged : Test → Bool
+  | .dropIdentity b | .dropExpression b => b
+  | .edit _ => false
+
+/-- A permanent table has no persistence work to schedule for a leading
+SET LOGGED. The metadata pass still requires its physical table record. -/
+def Prepared (s : State) (r : Relation) (preLog : Bool) :=
+  preLog = true → ∃ l t, s.relationships = some l ∧
+    l.tables.find? (·.id == r.id) = some t ∧ t.permanent = true ∧
+    t.partition = false ∧ t.transitionTrigger = false ∧ t.parents = []
+
+/-- No occupied identity slot is compatible with a non-identity column.
+An unoccupied slot (for a possible future sequence) is harmless. -/
+def NoSequence (s : State) (r : Relation) (n : Name) :=
+  ∀ l slots slot, s.relationships = some l → l.identitySlots = some slots →
+    slots.find? (fun x => x.table == r.id && x.column == n) = some slot → slot.owned = none
+
+private theorem absent_slot (h : NoSequence s r n) (xs : List ColumnIdentityEdit) (g : Bool) :
+    identityTransition? s r (.changeIdentity n xs) = none ∧
+    identityTransition? s r (.dropIdentity n g) = none := by
+  cases l : s.relationships with
+  | none => simp [identityTransition?,l]
+  | some links =>
+    cases i : links.identitySlots with
+    | none => simp [identityTransition?,l,i]
+    | some slots =>
+      cases found : slots.find? (fun x => x.table == r.id && x.column == n) with
+      | none => simp [identityTransition?,l,i,found]
+      | some slot =>
+        have no := h links slots slot l i found
+        cases a : r.columns.find? (·.name == n) <;> simp [identityTransition?,l,i,found,no,a]
+
+structure Completion (s : State) (cmd : RelationAlteration) (n : Name) (ordinal : Nat)
+    (id : TypeId) (preLog : Bool) (test : Test) where
+  legalBefore : legal s = true
+  protectedByIfExists : Bool
+  name : ForeignRelationName
+  inheritance : TruncateInheritance
+  target : cmd.target = .relation protectedByIfExists inheritance name (test.steps n preLog)
+  relation : Relation
+  resolved : findRelation s name protectedByIfExists = .ok (some relation)
+  key : relation.id = id
+  unique : ∀ x ∈ s.relations, (x.id == relation.id) = true → x = relation
+  heap : relation.kind = "r"
+  accepts : cmd.kind = .table
+  owned : (relation.owned || s.superuser) = true
+  ordinary : relation.systemProtected = false
+  leaf : relation.hasChildren = false
+  ready : Prepared s relation preLog
+  column : Attribute
+  resolvedColumn : relation.columns.find? (·.name == n) = some column
+  number : column.ordinal = ordinal
+  identity : column.identity.isEmpty = !test.identityBit
+  disjoint : column.identity.isEmpty = false → column.generated.isEmpty = true
+  slots : column.identity.isEmpty = true → NoSequence s relation n
+
+private theorem evaluate_one (c : Completion s cmd n ord identKey preLog t)
+    (raw : ConstraintActions.relation cmd = none)
+    (prep : partitionError? s c.relation c.name.path (t.step n) = none)
+    (seq : identityTransition? s c.relation (t.step n) = none)
+    (checked : alterStep s c.relation (t.step n) =
+      if t.unchanged then .ok c.relation else .error (.rejected "55000")) :
+    evaluate s cmd = if t.unchanged then .ok s else .error (.rejected "55000") := by
+  have same : (s.relations.map fun old => if old.id == c.relation.id then c.relation else old) =
+      s.relations := by
+    rw [List.map_congr_left (g := _root_.id) (by
+      intro x hx
+      simp only [_root_.id]
+      split
+      · next e => exact (c.unique x hx e).symm
+      · rfl)]
+    exact List.map_id _
+  have valid : RelationSettingsContract.accepts cmd.kind c.relation.kind = true := by
+    rw [c.accepts]; rfl
+  have bound := c.target
+  have live := c.resolved
+  have ready := c.ready
+  have owned := c.owned
+  have legalBefore := c.legalBefore
+  have ordinary := c.ordinary
+  have heap := c.heap
+  have leaf := c.leaf
+  generalize ht : t.unchanged = keep at checked ⊢
+  cases preLog with
+  | false =>
+    cases t <;> simp only [Test.step] at prep seq checked <;>
+      simp only [evaluate,raw,legalBefore,bound,live,Test.steps,Test.step,valid,ordinary,
+        owned,prep,seq,checked,Bind.bind,Except.bind,pure,Except.pure,↓reduceIte,
+        Bool.false_eq_true] <;>
+      cases keep <;> simp only [↓reduceIte,Bool.false_eq_true,same] <;>
+      split <;> first | rfl | split <;> rfl
+  | true =>
+    obtain ⟨l,tab,e,f,p,q,tr,pa⟩ := ready rfl
+    rw [heap] at valid
+    cases t <;> simp only [Test.step] at prep seq checked <;>
+      simp only [evaluate,raw,legalBefore,bound,live,Test.steps,Test.step,valid,ordinary,
+        owned,prep,seq,checked,Bind.bind,Except.bind,pure,Except.pure,↓reduceIte,
+        e,f,heap,leaf,p,q,tr,pa,Bool.false_eq_true] <;>
+      cases keep <;> simp [same,← e]
+
+theorem Completion.transfer (c : Completion s cmd n ord identKey preLog t)
+    (raw : ConstraintActions.relation cmd = none) :
+    evaluate s cmd = if t.unchanged then .ok s else .error (.rejected "55000") := by
+  have found : findColumn c.relation n = .ok c.column := by
+    simp [findColumn,c.resolvedColumn]; rfl
+  have heap := c.heap
+  have ordinary := c.ordinary
+  have leaf := c.leaf
+  have ident := c.identity
+  have none := c.slots
+  have exclusive := c.disjoint
+  apply evaluate_one c raw
+  · cases t <;> simp [Test.step,partitionError?]
+  · cases t with
+    | edit edits => exact (absent_slot (none ident) edits false).1
+    | dropIdentity g => exact (absent_slot (none ident) [] g).2
+    | dropExpression _ => simp [Test.step,identityTransition?]
+  · cases t with
+    | edit edits =>
+      simp only [Test.identityBit,Bool.not_false] at ident
+      simp [Test.step,Test.unchanged,alterStep,ordinary,leaf,heap,found,ident,Bind.bind,Except.bind,err]
+    | dropIdentity g =>
+      simp only [Test.identityBit,Bool.not_false] at ident
+      cases g <;> simp [Test.step,Test.unchanged,alterStep,ordinary,leaf,heap,found,ident,
+        Bind.bind,Except.bind,err] <;> rfl
+    | dropExpression g =>
+      have plain := exclusive ident
+      cases g <;> simp [Test.step,Test.unchanged,alterStep,ordinary,leaf,heap,found,plain,
+        Bind.bind,Except.bind,err] <;> rfl
+
+theorem Completion.refutes (c : Completion s cmd n ord identKey preLog t)
+    (raw : ConstraintActions.relation cmd = none) (bad : t.unchanged = false) :
+    ¬ ∃ after, Transition s cmd after := by
+  have err := c.transfer raw
+  rw [bad] at err
+  exact noSuccessor (code := "55000") err
+
+theorem Completion.preserved (c : Completion s cmd n ord identKey preLog t)
+    (raw : ConstraintActions.relation cmd = none) (good : t.unchanged = true)
+    (admitted : Prerequisites.Admissible cmd) :
+    Transition s cmd s := by
+  have ok := c.transfer raw
+  rw [good] at ok
+  exact ⟨c.legalBefore,ok,c.legalBefore,admitted⟩
+
+end IdentityGuard
 
 end SQLean.RelationAlterContract

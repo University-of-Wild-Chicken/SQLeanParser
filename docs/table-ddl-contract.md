@@ -30,6 +30,19 @@ returns Unsupported. A new relation name requires a collision-free namespace
 in which all key-backed index names are registered. The checker also considers index names in other schemas when a rename could change visibility. The input carries that
 association through `namedKeys`. The legacy CREATE profile uses the single-namespace catalog representation. DROP TABLE CASCADE has the same successor as RESTRICT when the only dependencies are table-local. Cascading through external objects needs a dependency inventory. Multi-action ALTER scheduling and conversion of stored data need additional evidence. ADD COLUMN assumes an available physical attribute slot; the snapshot omits PostgreSQL tombstones for previously dropped attributes.
 
+A multi-action ALTER first needs to open its target. The closed
+standalone profile can establish `42P01` before planning any column
+actions. This requires a supplied snapshot with only the compact fields
+(`tables`, `collations`, `rawModeVariables`), an exact non-stock name,
+no visible table, full key-index registration and no index of that name.
+The [lookup proof](../SQLean/DDLContract/Spec.lean) excludes both ways
+a name can be occupied in this profile. An omitted snapshot, other
+namespace objects, a possible index, an occupied target or `IF EXISTS`
+needs separate treatment. The
+[paired regression](../scripts/check_table_shape_failures_cli.py)
+checks 55 upstream multi-action statements against PostgreSQL 16.15
+with the empty standalone catalog and tests the boundaries of this rule.
+
 The `tableNamespace` snapshot enables unqualified and schema-qualified ordinary CREATE TABLE. It supplies the effective creation schema, search path, CREATE privileges and relation and type names. The rule checks collisions, allocates the table row and array type names, derives the primary and unique index names and records column nullability. It recomputes visibility for shadowed tables after allocating a table or key index. Its successor can be passed to another CREATE. Stored defaults, names requiring type relocation and equivalent key definitions requiring index coalescing remain outside this rule. [Schema-aware creation rules](../SQLean/DDLContract/SchemaCreateSpec.lean) · [Native creation checks](../scripts/check_schema_table_cli.py)
 
 Run `sqlean --assurance contract --schema catalog.json 'ALTER TABLE t RENAME TO u'`.
@@ -258,6 +271,31 @@ nonpartitioned target in a disposable PostgreSQL 16.15 cluster. The other
 production probes run inside rollback scopes.
 
 ### Relation settings and persistence
+
+With only a table list, the parser returns a
+`relation-setting-prerequisites` contract. Its `eligibleKinds` field gives
+necessary PostgreSQL relation kinds for the entire command. The actions
+appear in source order. A statistics ordinal needs an index expression,
+so no single kind can satisfy both `SET LOGGED` and `ALTER 1 SET STATISTICS 1`.
+Unknown storage strategies and compression methods can also eliminate all
+kinds. A listed kind still needs matching columns, privileges, dependency
+information and any required build features.
+
+`RelationSettingsContract.no_certificate_of_impossible` proves that an
+empty list rules out every successful transition when the target is required.
+The diagnostic `relation_settings.impossible` leaves the first SQLSTATE
+open. An earlier lookup can fail before the action is checked. When
+`IF EXISTS` permits a missing target the resolution is `absence-only`.
+A supplied inventory retains the ordered PostgreSQL checks. Invalid numeric
+ordinals are rejected before lookup even for a missing target.
+
+With the witness table supplied, 16 of the 98 generated pairs are excluded,
+nine require absence and 73 require further lookup. With an empty
+[closed table list](closed-alter.md), 66 more commands fail and three
+guarded commands skip. The other 13 still require lookup. The twelve snapshots
+give 192 failures for the 16 exclusions and nine successes on missing
+targets for the guarded cases. Each other success on a present target
+has a kind listed in the contract.
 
 The `relationSettings` snapshot records the physical rows of a table and its
 indexes. A persistence change requires each ordinary index row, matching

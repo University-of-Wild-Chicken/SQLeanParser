@@ -1,0 +1,166 @@
+{
+  "resolvedDefault": [
+    "19",
+    "3347",
+    "3348",
+    "3349",
+    "3352",
+    "3354",
+    "3355",
+    "3356",
+    "3357",
+    "3360",
+    "3361",
+    "3362",
+    "3363",
+    "3364",
+    "3365",
+    "3366",
+    "3367",
+    "3368",
+    "3371",
+    "3372",
+    "3373",
+    "3374",
+    "3375",
+    "3376",
+    "3377",
+    "3378",
+    "3379",
+    "3380",
+    "3383",
+    "3384",
+    "3385",
+    "3386",
+    "3387",
+    "3388",
+    "3389",
+    "3390"
+  ],
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "cf0047455af24326d3eb750a374f108237443e0ac6edf98386d23c41bde07a8a",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 597,
+        "unsupported": 2436,
+        "ofUnsupportedWithContract": 2436,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 597,
+        "unsupported": 2436,
+        "ofUnsupportedWithContract": 2436,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "f9a9d36ab84133290f79b07b021464733802a244defb44e83c26b6f7088acbee",
+    "tablesSha256": "f9a9d36ab84133290f79b07b021464733802a244defb44e83c26b6f7088acbee"
+  },
+  "after": {
+    "parserSha256": "8b43ec85b709f48561a407d29114f94f519b683e5c072c1cc577bf954f4ce7a7",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 633,
+        "unsupported": 2400,
+        "ofUnsupportedWithContract": 2400,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 633,
+        "unsupported": 2400,
+        "ofUnsupportedWithContract": 2400,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "fe4c6d1f0970743f5f064235104da3a76dc94c5c8e066b5a0afc5748cc534983",
+    "tablesSha256": "fe4c6d1f0970743f5f064235104da3a76dc94c5c8e066b5a0afc5748cc534983"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 36,
+      "transitions": [
+        [
+          "default_privileges.catalog",
+          "valid",
+          36
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 36,
+      "transitions": [
+        [
+          "default_privileges.catalog",
+          "valid",
+          36
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

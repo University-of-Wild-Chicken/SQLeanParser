@@ -1,0 +1,255 @@
+{
+  "distinctChanges": 2771,
+  "distinctChangesDeferredWithOnlyTables": 2769,
+  "profiles": {
+    "castTypes": {
+      "changed": 1382,
+      "changedInputCompactReplay": {
+        "counts": {
+          "unsupported": 1382
+        },
+        "decisionsSha256": "35c1d3140778b6dec2fcd44e77e125f6307580b8a5aeacf88cfab03fc552c91a",
+        "deferredByReason": {
+          "cast_type": 946,
+          "type_catalog_missing": 436
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "changedSha256": "234aa02cb537d27d12bf11b240945174e5502632a8ad1ac2e22868d0992e92c7",
+      "compactDeferrals": {
+        "cast_type": 946,
+        "type_catalog_missing": 436
+      },
+      "current": {
+        "counts": {
+          "invalid": 1382,
+          "unsupported": 62
+        },
+        "decisionsSha256": "d3f5a03c9aace744814a5cbed6d93bcf44b34359343cba200b3edf845104776c",
+        "deferredByReason": {
+          "cast_type": 47,
+          "catalog_type": 15
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "decidedOnlyWithAdditionalInputs": 1382,
+      "inputs": 1444,
+      "inputsSha256": "a31767ce834d80a2aa5fe571c757c339687ce977ae2422c064793c89ad31953c",
+      "prior": {
+        "counts": {
+          "unsupported": 1444
+        },
+        "decisionsSha256": "a6d85953b5d11a29596876576eb1755847722720ee49493795eca61812675c35",
+        "deferredByReason": {
+          "cast_type": 993,
+          "catalog_type": 451
+        },
+        "parserSha256": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+      },
+      "schema": {
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        }
+      }
+    },
+    "rangeCalls": {
+      "changed": 1202,
+      "changedInputCompactReplay": {
+        "counts": {
+          "invalid": 2,
+          "unsupported": 1200
+        },
+        "decisionsSha256": "0983252ad29cbbc8126769e0e91d6bba36715e0f3ed06d1b8034d874ef3afe2d",
+        "deferredByReason": {
+          "table_function_call": 36,
+          "table_function_descriptor": 1164
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "changedSha256": "631370eb9d0d183e711c8c7713984f92c239f4c2850a9746b48ba90584da2d9c",
+      "compactDeferrals": {
+        "table_function_call": 36,
+        "table_function_descriptor": 1164
+      },
+      "current": {
+        "counts": {
+          "invalid": 1202,
+          "unsupported": 37
+        },
+        "decisionsSha256": "5a038277f6eeb0ed125afaa6b4ab451308d806b25d1bdc784de572f811053d7d",
+        "deferredByReason": {
+          "table_function_call": 2,
+          "table_function_descriptor": 35
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "decidedOnlyWithAdditionalInputs": 1200,
+      "inputs": 1239,
+      "inputsSha256": "c01a03c9f6898d46fa0ba6e12b4ade112e8f0036ab56300bd9415df4f4056b3c",
+      "prior": {
+        "counts": {
+          "unsupported": 1239
+        },
+        "decisionsSha256": "2c4872279d722fb9fafef82eec1ccc41e31660eef2b73b44dfe213631355bb02",
+        "deferredByReason": {
+          "table_function_call": 40,
+          "table_function_descriptor": 1199
+        },
+        "parserSha256": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+      },
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": []
+      }
+    },
+    "textSearch": {
+      "changed": 151,
+      "changedInputCompactReplay": {
+        "counts": {
+          "unsupported": 151
+        },
+        "decisionsSha256": "be0c1f2fa4d6a7e7e3a601840c68e99edea81136424137e167acab143cd2bdfc",
+        "deferredByReason": {
+          "literal_input": 151
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "changedSha256": "fe4afe3d95e1f010dfdc53db084433b88d67f847521047a508eac640f8169c84",
+      "compactDeferrals": {
+        "literal_input": 151
+      },
+      "current": {
+        "counts": {
+          "invalid": 151,
+          "unsupported": 1
+        },
+        "decisionsSha256": "43f9d280723b9271f39d5833915aca6c25eb98b48428c1d541975a11f08221f2",
+        "deferredByReason": {
+          "literal_input": 1
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "decidedOnlyWithAdditionalInputs": 151,
+      "inputs": 152,
+      "inputsSha256": "133a5442f68ab76b74465c5634768085309f42d552d9e0bd519e2af4130cd2a2",
+      "prior": {
+        "counts": {
+          "unsupported": 152
+        },
+        "decisionsSha256": "cddcaf2cbdb506d1f6f121ee5b8fc840270eba0a016e66f52bfbc721645a67cf",
+        "deferredByReason": {
+          "literal_input": 152
+        },
+        "parserSha256": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+      },
+      "schema": {
+        "tables": [],
+        "textSearchState": {
+          "configurations": [],
+          "database": "postgres",
+          "dictionaries": [],
+          "namespaces": [
+            "public"
+          ],
+          "searchPath": [
+            "public"
+          ],
+          "stopLists": [],
+          "synonymFiles": []
+        }
+      }
+    },
+    "xml": {
+      "changed": 36,
+      "changedInputCompactReplay": {
+        "counts": {
+          "unsupported": 36
+        },
+        "decisionsSha256": "282e1bbfbf1b2016b8784d1650629ef75bb26c5bce1aea3e3fe55536767056ef",
+        "deferredByReason": {
+          "cast_type": 19,
+          "function_signature": 1,
+          "literal_input": 1,
+          "pg_scalar_operands": 12,
+          "type_catalog_missing": 3
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "changedSha256": "17706024f7c7ec309f44fab54ba73422239e853db474ee15a79e8381c1d93832",
+      "compactDeferrals": {
+        "cast_type": 19,
+        "function_signature": 1,
+        "literal_input": 1,
+        "pg_scalar_operands": 12,
+        "type_catalog_missing": 3
+      },
+      "current": {
+        "counts": {
+          "unsupported": 24,
+          "valid": 36
+        },
+        "decisionsSha256": "ae0d58ad91cfcc9d9a77fc440983ab3b92e1c0c10d46c2f953384bb4116c1a56",
+        "deferredByReason": {
+          "catalog_type": 4,
+          "function_signature": 11,
+          "pg_scalar_operands": 2,
+          "table_function_descriptor": 3,
+          "xmltable_input": 4
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "decidedOnlyWithAdditionalInputs": 36,
+      "inputs": 60,
+      "inputsSha256": "509fcfcbd1555ee383ecbecfb3de189174a82a9aea17255956091b96f86165b1",
+      "prior": {
+        "counts": {
+          "unsupported": 60
+        },
+        "decisionsSha256": "21d69ba95543d0ebb2b961faa2da0ec3f0c4ae2ba7cfb82d2761cc5a3be2c3cb",
+        "deferredByReason": {
+          "cast_type": 19,
+          "catalog_type": 7,
+          "function_signature": 12,
+          "literal_input": 1,
+          "pg_scalar_operands": 14,
+          "table_function_descriptor": 3,
+          "xmltable_input": 4
+        },
+        "parserSha256": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+      },
+      "schema": {
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "otherTypes": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "xmlOption": "content"
+      }
+    }
+  },
+  "scope": "Distinct upstream SELECTs under separate supplied environments"
+}

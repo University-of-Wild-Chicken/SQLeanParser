@@ -83,4 +83,13 @@ def builtinConversions : List (Nat × Nat × Nat) := [
   (4380, 38, 6), (4381, 6, 38), (4382, 5, 6), (4383, 6, 5), (4384, 41, 6),
   (4385, 6, 41), (4386, 5, 41), (4387, 41, 5)]
 
+/-- PostgreSQL name inputs keep at most 63 bytes, ending at a UTF8 boundary. -/
+def clipName (raw : String) : String := Id.run do
+  if raw.utf8ByteSize < 64 then return raw
+  let mut result := ""
+  for c in raw.toList do
+    if result.utf8ByteSize + c.utf8Size ≥ 64 then break
+    result := result.push c
+  return result
+
 end SQLean.PostgresEncoding

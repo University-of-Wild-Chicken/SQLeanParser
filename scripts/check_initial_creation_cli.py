@@ -10,14 +10,16 @@ import textwrap
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from plpgsql_installed_context import INLINE, SITES, installed_caller
 from tempfile import TemporaryDirectory
 
+import check_plpgsql_delayed_compilation_cli as delayed
 from check_assurance_cli import ROOT, EXIT_CODES, invoke
 from check_create_schema_cli import canonical, native
 import check_initial_pl_bodies_cli as first_use
 import check_initial_pl_stock_relations_cli as pl_stock
 from check_language_routines_cli import PROC_ROW, SNAPSHOT_SQL
-from check_plpgsql_catalog_bodies_cli import EXP, INDEPENDENT, PL
+from check_plpgsql_catalog_bodies_cli import INDEPENDENT, PL
 from check_postgresql_cli import connection
 from check_routine_signature_types_cli import initial_routines
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -179,10 +181,13 @@ def separate(sql, item, empty, row):
     key = row["serverSqlSha256"]
     origin = row["source"], int(row["line"])
     creation = item["static"].copy()
-    body = creation.pop("bodyAssurance").copy()
-    # Only the implicit typed script adds a certificate for a missing
-    # caller. Compare the original invocation result independently below.
-    if origin in {(EXP, 155), (EXP, 228), (EXP, 265)}:
+    judgment = creation.pop("bodyAssurance").copy()
+    assert ("signatureEntry" in judgment) == (origin in first_use.SIGNATURE_SITES)
+    assert ("argumentEntry" in judgment) == (origin in first_use.ARGUMENT_SITES)
+    assert ("compositeReturn" in judgment) == (origin in first_use.COMPOSITE_SITES)
+    body = delayed.prior_entry(origin, first_use.stock_caller(judgment))
+    # Compare the preserved caller with the independent, explicit profile.
+    if origin in first_use.SIGNATURE_SITES:
         contract = body.pop("staticContract")
         assert contract["kind"] == "signature" and contract["invocation"] == "unresolved"
         assert contract["registration"] == {"status": "invalid", "sqlstate": "42704"}
@@ -195,22 +200,71 @@ def separate(sql, item, empty, row):
         assert contract["kind"] and contract["stage"] and contract["conditions"] and contract["obligations"]
         assert contract.get("invocation", "unresolved") == "unresolved"
     assert creation["stage"] == "plpgsql-creation" and body["stage"] == "plpgsql-body"
-    baseline = direct(sql, ["--schema", str(empty)])
-    old = baseline.pop("creationAssurance")
-    assert old["status"] == "unsupported" and old["diagnostic"]["code"] == "plpgsql.creation_catalog"
+    from plpgsql_body_context import symbolic_body
+    baseline = symbolic_body(direct(sql, ["--schema", str(empty)]))
+    compact = baseline.pop("creationAssurance")
+    # The compact action assumes an ordinary owner. The stock bootstrap
+    # superuser can also create the LEAKPROOF declaration in this replay.
+    if creation["status"] == "valid" and not creation["outputRoutine"]["leakproof"]:
+        from check_plpgsql_creation_actions_cli import inspect_creation
+        proc = creation["outputRoutine"]
+        assert compact["status"] == "valid" and inspect_creation(compact) == dict(
+            name=proc["name"], args=proc["args"], schema=proc["schema"], kind=proc["kind"],
+            result=proc["result"], set=proc["setResult"]), (sql, compact)
+    else:
+        from check_plpgsql_signature_actions_cli import inspect_action
+        inspect_action(compact)
+        stock = "postgresql.42501" if creation["status"] == "valid" else creation["diagnostic"]["code"]
+        assert compact["plpgsqlSignatureAction"]["stockDiagnostic"] == stock, (sql, compact, creation)
     plain = direct(sql)
+    assert ("installedBody" in judgment) == (origin in SITES)
+    if origin in SITES:
+        assert plain == dict(judgment, creationAssurance=creation)
+        plain = installed_caller(plain, direct=True)
     if key in first_use.ALL:
         # First use has its own premises even when the body already type-checks.
-        first_use.check_explicit_body(key, {**baseline, "creationAssurance": old}, compact=False)
+        first_use.check_explicit_body(key, {**baseline, "creationAssurance": compact}, compact=False)
         first_use.check_body(plain, first_use.ALL[key])
     elif key in pl_stock.NAMED:
         assert creation["status"] == "valid"
         pl_stock.check_body(key, baseline, body)
+    elif origin == ("src/test/regress/sql/object_address.sql", 36):
+        # The explicit checker proves an entry failure without choosing
+        # a firing. The default catalog still rejects the schema first.
+        first_use.check_trigger_fallthrough(baseline)
+        assert creation["status"] == "invalid" and creation["diagnostic"]["code"] == "postgresql.3F000"
+        assert contract["kind"] == "trigger-end" and contract["error"] == "2F005"
+        assert body["status"] == "unsupported" and body["independentBody"] == INDEPENDENT[origin]
+        pending = plain["staticContract"]
+        assert pending["kind"] == "trigger-transfer" and pending["stage"] == "trigger-firing"
+        assert pending["control"] == [] and pending["conditionalSqlstate"] == "2F005"
+        assert pending["conditions"] and pending["obligations"]
+        body["staticContract"] = pending
     elif origin in INDEPENDENT:
         # The fresh catalog refutes registration. The separate fact is
         # conditional on reaching compilation or entry in another setting.
         assert creation["status"] == "invalid" and baseline["status"] == "unsupported", sql
-        if origin == (PL, 4058):
+        if origin in {("contrib/seg/sql/security.sql", 11), (PL, 337), (PL, 2192)}:
+            # The direct check leaves the entry context open. The initial
+            # report has separate evidence about the registration failure.
+            pending = baseline.pop("staticContract")
+            assert pending["conditions"] and pending["obligations"] and "registration" not in pending
+            if origin == (PL, 337):
+                assert contract["kind"] == "trigger-lookup" and pending["kind"] == "slot-assignment"
+                assert pending["stage"] == "trigger-firing" and pending["table"] == "hslot"
+                assert pending["lookup"] == "hub" and pending["anchor"] == "slotname"
+            elif origin == (PL, 2192):
+                assert contract["kind"] == "dynamic-row" and pending["kind"] == "execute-into-row"
+                assert pending["stage"] == "function-invocation"
+                required = pending["required"]
+                assert required["outputType"] == "eitype" and required["callerTypes"] == [23, 23]
+                assert required["table"] == required["relationArgument"] == "eifoo"
+                assert required["compositeFields"] == required["tableFields"] == [["i", 23], ["y", 23]]
+            else:
+                assert contract["kind"] == "extension-conflict" and pending["kind"] == "extension-entry"
+                assert pending["stage"] == "function-invocation" and pending["invocation"] == "unresolved"
+                assert pending["extension"] == "seg" and pending["version"] == "1.2"
+        elif origin == (PL, 4058):
             # The explicit open snapshot now retains the general FOREACH
             # entry rule. The fresh report has a separate named-slice proof.
             assert contract["kind"] == "slice-entry" and contract["arrayElement"] == "xy_tuple"
@@ -218,15 +272,47 @@ def separate(sql, item, empty, row):
             assert pending["kind"] == "foreach-array" and pending["invocation"] == "unresolved"
             assert pending["target"] == "xy_tuple[]" and pending["slice"] == contract["slice"] == 1
             assert pending["stage"] == "function-invocation" and pending["conditions"] and pending["obligations"]
-        elif origin == ("src/test/regress/sql/object_address.sql", 36):
-            # The empty trigger block falls through on any firing. Keep
-            # this conditional result separate from the missing schema.
-            pending = baseline["staticContract"]
-            assert creation["diagnostic"]["code"] == "postgresql.3F000"
-            assert pending["kind"] == "trigger-transfer" and pending["stage"] == "trigger-firing"
-            assert pending["control"] == [] and pending["conditionalSqlstate"] == "2F005"
-            assert pending["conditions"] and pending["obligations"]
-            body["staticContract"] = pending
+        elif contract["kind"] == "local-entry":
+            pending = baseline.pop("staticContract")
+            assert pending["kind"] == "local-type" and "missingType" not in pending
+            assert pending["type"] == contract["missingType"] and pending["invocation"] == "unresolved"
+            assert pending["stage"] == contract["stage"] and pending["conditions"] and pending["obligations"]
+            assert "registration" not in pending and "resolvedLocal" not in baseline
+        elif (contract["kind"] == "cursor-binding" or
+              (contract["kind"] == "input-binding" and contract["rule"] == "diagnostic")):
+            pending = baseline.pop("staticContract")
+            assert pending["kind"] == "compile-binding" and pending["conditionalSqlstate"] == "42601"
+            assert pending["type"] == contract.get("missingType", "refcursor") and "registration" not in pending
+            assert pending["stage"] == "compilation" and pending["conditions"] and pending["obligations"]
+            assert pending["invocation"] == "unresolved" and "compileBinding" not in baseline
+        elif contract["kind"] == "row-entry":
+            pending = baseline.pop("staticContract")
+            assert pending["kind"] == "row-result" and pending["invocation"] == "unresolved"
+            assert pending["type"] == contract["registration"]["missingType"] and "registration" not in pending
+            assert pending["returnsSet"] == contract["returnsSet"] and "rowInvocation" not in baseline
+            assert pending["stage"] == "function-invocation" and pending["conditions"] and pending["obligations"]
+        elif (contract["kind"] == "input-binding" and contract["rule"] in ("enum", "identity", "negate")
+              or contract["kind"] == "signature"):
+            pending = baseline.pop("staticContract")
+            assert pending["kind"] == "scalar-input" and pending["invocation"] == "unresolved"
+            assert pending["stage"] == "function-invocation" and pending["conditions"] and pending["obligations"]
+            assert "registration" not in pending and "scalarInvocation" not in baseline
+            if contract["kind"] == "signature":
+                assert pending["rule"] == "integer-equality" and pending["type"] == contract["missingType"]["name"]
+            else:
+                assert pending["rule"] == contract["rule"] and pending["type"] == contract["missingType"]
+        elif contract["kind"] == "domain-entry" or (contract["kind"] == "input-binding" and
+                contract["rule"] in ("domain", "array", "transition", "finish", "predicate")):
+            pending = baseline.pop("staticContract")
+            assert pending["invocation"] == "unresolved" and "registration" not in pending
+            assert pending["stage"] == "function-invocation" and pending["conditions"] and pending["obligations"]
+            if contract["kind"] == "domain-entry":
+                assert pending["kind"] == "domain-input" and pending["domain"] == contract["domain"]
+                assert pending["baseOid"] == contract["baseOid"]
+            elif contract["rule"] in ("domain", "array"):
+                assert pending["kind"] == "domain-input" and pending["domain"] == contract["missingType"]
+            else:
+                assert pending["kind"] == "composite-input" and pending["type"] == contract["missingType"]
         elif contract["kind"] == "trigger-append":
             # The direct report separately infers a minimal descriptor.
             # The typed invocation proves the stronger append rule above.
@@ -242,6 +328,13 @@ def separate(sql, item, empty, row):
     else:
         assert body == baseline, (sql, body, baseline)
     assert plain.pop("creationAssurance") == creation, sql
+    if origin in first_use.SIGNATURE_SITES | first_use.COMPOSITE_SITES | first_use.ARGUMENT_SITES:
+        assert plain == judgment
+        plain = first_use.stock_caller(plain)
+        assert plain.pop("staticContract") == contract
+    if origin in delayed.CASES:
+        assert plain["compileFailure"] == judgment["compileFailure"]
+        plain = delayed.prior_entry(origin, plain)
     assert plain == body, (sql, plain, body)
 
 
@@ -266,9 +359,51 @@ def replay(pg, directory):
                 checked = direct(sql, level="checked")
                 assert checked["status"] == ("checked" if row["sourceSqlstate"] == "00000" else "rejected"), checked
                 assert checked["stage"] == "sql-creation", checked
-                assert direct(sql, ["--schema", str(empty)])["status"] == "unsupported", sql
+                explicit = direct(sql, ["--schema", str(empty)])
+                rule = {
+                    ("src/test/regress/sql/create_function_sql.sql", 192): "conflicting-bodies",
+                    ("src/test/regress/sql/create_procedure.sql", 239): "procedure-option",
+                }.get((row["source"], int(row["line"])))
+                if rule:
+                    assert explicit["status"] == "invalid" and explicit["stage"] == "sql-creation", explicit
+                    assert explicit["diagnostic"]["code"] == "postgresql." + row["sourceSqlstate"], explicit
+                    assert explicit["declarationExclusion"]["rule"] == rule, explicit
+                elif (row["source"], row["line"]) == ("src/test/regress/sql/create_function_sql.sql", "326"):
+                    lookup = explicit["bodyLookup"]
+                    assert lookup["rule"] == "window"
+                    assert lookup["priorDiagnostic"]["code"] == "language_routine.catalog"
+                    assert lookup["stage"] == explicit["stage"] == "sql-creation"
+                    assert explicit["status"] == lookup["registration"]["status"] == statement["static"]["status"] == "valid"
+                else:
+                    # The independent registration now decides the same error
+                    # while retaining the caller's conditional installation.
+                    name, rule, state, detail, obligations = {
+                        ("src/test/regress/sql/create_function_sql.sql", "415"):
+                            ("test1", "two-as-strings", "42P13", None, ["one-sql-body"]),
+                        ("src/test/regress/sql/object_address.sql", "50"):
+                            ("sql_func_with_transform", "transform", "42704", ["INTEGER"],
+                             ["type-oids", "language-transforms"]),
+                    }[row["source"], row["line"]]
+                    assert row["sourceSqlstate"] == state
+                    assert explicit["status"] == "invalid" and explicit["stage"] == "sql-creation"
+                    assert explicit["diagnostic"] == statement["static"]["diagnostic"]
+                    assert explicit["diagnostic"]["code"] == "postgresql." + state
+                    assert explicit["evidence"] == "none" and explicit["externalConditions"]
+                    assert "outputRoutine" not in explicit and "bodyLookup" not in explicit
+                    assert explicit["standaloneRoutine"] == dict(languages=["sql"], routine=name, rule="registration")
+                    assert explicit["priorDiagnostic"]["code"] == "language_routine.catalog"
+                    plan = explicit["staticContract"]
+                    assert plan["conditions"] and plan == dict(
+                        conditions=plan["conditions"], kind="sql-installation", stage="conditional-sql-creation",
+                        routine=name, rule=rule, detail=detail, obligations=["languageRoutineState", *obligations],
+                        freshRegistration=dict(status="invalid", diagnostic="postgresql." + state))
+                    opts = ["--schema", str(empty)]
+                    assert typed(sql, opts)["static"] == explicit
+                    assert direct(sql, opts, "checked") == dict(explicit, assurance="executable", status="rejected")
         if row["language"] == "plpgsql":
-            original, rendered = [s["static"]["bodyAssurance"].get("staticContract") for _, s in pair]
+            origin = row["source"], int(row["line"])
+            original, rendered = [delayed.prior_entry(origin, first_use.stock_caller(s["static"]["bodyAssurance"])).get("staticContract")
+                                  for _, s in pair]
             assert original == rendered, (source, original, rendered)
         return pair
 
@@ -301,10 +436,21 @@ def replay(pg, directory):
     assert decisions == {("plpgsql", "valid"): 852, ("plpgsql", "invalid"): 136,
                          ("sql", "valid"): 2, ("sql", "invalid"): 8}, decisions
     # Both spellings of every successfully registered named program now
-    # have a body decision. Failed creation remains a separate judgment.
+    # have a body decision. The eight independent compiler refusals add
+    # sixteen rejections without changing any registration outcome.
+    assert Counter((r["source"], int(r["line"])) for r, _, report in comparable
+                   if "compileFailure" in report.get("bodyAssurance", {})) == Counter(dict.fromkeys(delayed.CASES, 2))
+    assert Counter((r["source"], int(r["line"])) for r, _, report in comparable
+                   if "signatureEntry" in report.get("bodyAssurance", {})) == Counter(dict.fromkeys(first_use.SIGNATURE_SITES, 2))
+    assert Counter((r["source"], int(r["line"])) for r, _, report in comparable
+                   if "compositeReturn" in report.get("bodyAssurance", {})) == Counter(dict.fromkeys(first_use.COMPOSITE_SITES, 2))
+    assert Counter((r["source"], int(r["line"])) for r, _, report in comparable
+                   if "argumentEntry" in report.get("bodyAssurance", {})) == Counter(dict.fromkeys(first_use.ARGUMENT_SITES, 2))
+    named = {key for key, (kind, _) in SITES.items() if kind not in INLINE}
+    assert Counter((r["source"], int(r["line"])) for r, _, report in comparable
+                   if "installedBody" in report.get("bodyAssurance", {})) == Counter(dict.fromkeys(named, 2))
     assert independent == {("valid", "valid"): 526, ("valid", "invalid"): 326,
-                           ("invalid", "valid"): 4, ("invalid", "invalid"): 34,
-                           ("invalid", "unsupported"): 98}, independent
+                           ("invalid", "valid"): 54, ("invalid", "invalid"): 82}, independent
     print("499 distinct declarations checked on both spellings, including one backend-assigned namespace")
     print("PL/pgSQL creation and separate body outcomes on both spellings", dict(independent))
 

@@ -1,0 +1,1197 @@
+{
+  "byKind": {
+    "aggregate": 2,
+    "call": 73,
+    "membership": 47,
+    "role-setting": 28,
+    "routine": 36,
+    "wrapper": 8
+  },
+  "byState": {
+    "00000": 37,
+    "0A000": 8,
+    "0LP01": 4,
+    "22023": 3,
+    "2BP01": 4,
+    "3D000": 8,
+    "3F000": 12,
+    "42601": 8,
+    "42704": 48,
+    "42725": 2,
+    "42803": 16,
+    "42804": 8,
+    "42809": 1,
+    "42883": 35
+  },
+  "parser": "1d1bb8aa7d320f11dc33eae10bd3b438b37941b71fa21bb269a6b9d30ec943d3",
+  "records": [
+    {
+      "canonical": "ALTER ROLE SESSION_USER SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE SESSION_USER SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE SESSION_USER IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE SESSION_USER IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER ROLE SESSION_USER IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE SESSION_USER IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE CURRENT_ROLE IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE CURRENT_ROLE IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE ALL SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE ALL IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE ALL IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER ROLE ALL IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE ALL IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE \"sqlean_test\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE sqlean_test SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE \"sqlean_test\" IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE sqlean_test IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER ROLE \"sqlean_test\" IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE sqlean_test IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER ROLE \"guest\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE guest SET NAMES",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER ROLE \"guest\" IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE guest IN DATABASE arbitrary SET NAMES",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER ROLE \"guest\" IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER ROLE guest IN DATABASE postgres SET NAMES",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER USER SESSION_USER SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER SESSION_USER SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER SESSION_USER IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER SESSION_USER IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER USER SESSION_USER IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER SESSION_USER IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER CURRENT_ROLE IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER CURRENT_ROLE IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER ALL SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER ALL SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER ALL IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER ALL IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER USER ALL IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER ALL IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER \"sqlean_test\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER sqlean_test SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER \"sqlean_test\" IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER sqlean_test IN DATABASE arbitrary SET NAMES",
+      "state": "3D000"
+    },
+    {
+      "canonical": "ALTER USER \"sqlean_test\" IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER sqlean_test IN DATABASE postgres SET NAMES",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER USER \"guest\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER guest SET NAMES",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER USER \"guest\" IN DATABASE \"arbitrary\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER guest IN DATABASE arbitrary SET NAMES",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER USER \"guest\" IN DATABASE \"postgres\" SET NAMES DEFAULT;",
+      "kind": "role-setting",
+      "sql": "ALTER USER guest IN DATABASE postgres SET NAMES",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE",
+      "state": "0LP01"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER ADD USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER ADD USER sqlean_test",
+      "state": "0LP01"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER ADD USER \"member\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER ADD USER member",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE ADD USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP CURRENT_ROLE ADD USER sqlean_test",
+      "state": "0LP01"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE ADD USER \"member\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP CURRENT_ROLE ADD USER member",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" ADD USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP sqlean_test ADD USER CURRENT_ROLE",
+      "state": "0LP01"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" ADD USER \"member\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP sqlean_test ADD USER member",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"tester\" ADD USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP tester ADD USER CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"tester\" ADD USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP tester ADD USER sqlean_test",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"tester\" ADD USER \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP tester ADD USER pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER DROP USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER DROP USER CURRENT_ROLE",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER DROP USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER DROP USER sqlean_test",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER DROP USER \"member\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER DROP USER member",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER DROP USER \"pg_monitor\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP SESSION_USER DROP USER pg_monitor",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE DROP USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP CURRENT_ROLE DROP USER CURRENT_ROLE",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE DROP USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP CURRENT_ROLE DROP USER sqlean_test",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE DROP USER \"member\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP CURRENT_ROLE DROP USER member",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE DROP USER \"pg_monitor\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP CURRENT_ROLE DROP USER pg_monitor",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" DROP USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP sqlean_test DROP USER CURRENT_ROLE",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" DROP USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP sqlean_test DROP USER sqlean_test",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" DROP USER \"member\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP sqlean_test DROP USER member",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" DROP USER \"pg_monitor\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP sqlean_test DROP USER pg_monitor",
+      "state": "00000"
+    },
+    {
+      "canonical": "ALTER GROUP \"tester\" DROP USER CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "ALTER GROUP tester DROP USER CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"tester\" DROP USER \"sqlean_test\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP tester DROP USER sqlean_test",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER GROUP \"tester\" DROP USER \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "ALTER GROUP tester DROP USER pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"missing\", \"pg_monitor\" TO CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "GRANT missing,pg_monitor TO CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"missing\", \"pg_monitor\" TO \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "GRANT missing,pg_monitor TO pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"missing\", \"pg_monitor\" TO CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "GRANT missing,pg_monitor TO CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"no_such_role\", \"other\" TO CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "GRANT no_such_role,other TO CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"no_such_role\", \"other\" TO \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "GRANT no_such_role,other TO pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"no_such_role\", \"other\" TO CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "GRANT no_such_role,other TO CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"select\", \"insert\" TO CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "GRANT SELECT,INSERT TO CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"select\", \"insert\" TO \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "GRANT SELECT,INSERT TO pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"select\", \"insert\" TO CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "GRANT SELECT,INSERT TO CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"missing\" TO CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "GRANT missing TO CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "GRANT \"public\" TO CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "GRANT public TO CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"missing\", \"pg_monitor\" FROM CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "REVOKE missing,pg_monitor FROM CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"missing\", \"pg_monitor\" FROM \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "REVOKE missing,pg_monitor FROM pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"missing\", \"pg_monitor\" FROM CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "REVOKE missing,pg_monitor FROM CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"no_such_role\", \"other\" FROM CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "REVOKE no_such_role,other FROM CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"no_such_role\", \"other\" FROM \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "REVOKE no_such_role,other FROM pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"no_such_role\", \"other\" FROM CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "REVOKE no_such_role,other FROM CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"select\", \"insert\" FROM CURRENT_ROLE;",
+      "kind": "membership",
+      "sql": "REVOKE SELECT,INSERT FROM CURRENT_ROLE",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"select\", \"insert\" FROM \"pg_database_owner\";",
+      "kind": "membership",
+      "sql": "REVOKE SELECT,INSERT FROM pg_database_owner",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"select\", \"insert\" FROM CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "REVOKE SELECT,INSERT FROM CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"missing\" FROM CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "REVOKE missing FROM CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "REVOKE \"public\" FROM CURRENT_ROLE, CURRENT_USER;",
+      "kind": "membership",
+      "sql": "REVOKE public FROM CURRENT_ROLE,CURRENT_USER",
+      "state": "42704"
+    },
+    {
+      "canonical": "DROP FUNCTION \"t\", \"t\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION t,t",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP FUNCTION \"pg_catalog\".\"now\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION pg_catalog.now",
+      "state": "2BP01"
+    },
+    {
+      "canonical": "DROP FUNCTION \"pg_catalog\".\"left\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION pg_catalog.left",
+      "state": "2BP01"
+    },
+    {
+      "canonical": "DROP FUNCTION \"pg_catalog\".\"abs\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION pg_catalog.abs",
+      "state": "42725"
+    },
+    {
+      "canonical": "DROP FUNCTION \"public\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION public.abc",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP FUNCTION \"no_schema\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION no_schema.abc",
+      "state": "3F000"
+    },
+    {
+      "canonical": "DROP FUNCTION \"no_schema\".\"abc\", \"now\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION no_schema.abc, now",
+      "state": "3F000"
+    },
+    {
+      "canonical": "DROP FUNCTION \"t\"(VARCHAR(0));",
+      "kind": "routine",
+      "sql": "DROP FUNCTION t(varchar(0))",
+      "state": "22023"
+    },
+    {
+      "canonical": "DROP FUNCTION \"t\", \"t\"(INTEGER);",
+      "kind": "routine",
+      "sql": "DROP FUNCTION t,t(INTEGER)",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"t\", \"t\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS t,t",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"pg_catalog\".\"now\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS pg_catalog.now",
+      "state": "2BP01"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"pg_catalog\".\"left\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS pg_catalog.left",
+      "state": "2BP01"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"pg_catalog\".\"abs\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS pg_catalog.abs",
+      "state": "42725"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"public\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS public.abc",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"no_schema\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS no_schema.abc",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"t\", \"t\"(INTEGER);",
+      "kind": "routine",
+      "sql": "DROP FUNCTION IF EXISTS t,t(INTEGER)",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP PROCEDURE \"t\", \"t\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE t,t",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP PROCEDURE \"public\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE public.abc",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP PROCEDURE \"no_schema\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE no_schema.abc",
+      "state": "3F000"
+    },
+    {
+      "canonical": "DROP PROCEDURE \"no_schema\".\"abc\", \"now\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE no_schema.abc, now",
+      "state": "3F000"
+    },
+    {
+      "canonical": "DROP PROCEDURE \"t\"(VARCHAR(0));",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE t(varchar(0))",
+      "state": "22023"
+    },
+    {
+      "canonical": "DROP PROCEDURE \"t\", \"t\"(INTEGER);",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE t,t(INTEGER)",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP PROCEDURE IF EXISTS \"t\", \"t\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE IF EXISTS t,t",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP PROCEDURE IF EXISTS \"public\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE IF EXISTS public.abc",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP PROCEDURE IF EXISTS \"no_schema\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE IF EXISTS no_schema.abc",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP PROCEDURE IF EXISTS \"t\", \"t\"(INTEGER);",
+      "kind": "routine",
+      "sql": "DROP PROCEDURE IF EXISTS t,t(INTEGER)",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP ROUTINE \"t\", \"t\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE t,t",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP ROUTINE \"public\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE public.abc",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP ROUTINE \"no_schema\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE no_schema.abc",
+      "state": "3F000"
+    },
+    {
+      "canonical": "DROP ROUTINE \"no_schema\".\"abc\", \"now\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE no_schema.abc, now",
+      "state": "3F000"
+    },
+    {
+      "canonical": "DROP ROUTINE \"t\"(VARCHAR(0));",
+      "kind": "routine",
+      "sql": "DROP ROUTINE t(varchar(0))",
+      "state": "22023"
+    },
+    {
+      "canonical": "DROP ROUTINE \"t\", \"t\"(INTEGER);",
+      "kind": "routine",
+      "sql": "DROP ROUTINE t,t(INTEGER)",
+      "state": "42883"
+    },
+    {
+      "canonical": "DROP ROUTINE IF EXISTS \"t\", \"t\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE IF EXISTS t,t",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP ROUTINE IF EXISTS \"public\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE IF EXISTS public.abc",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP ROUTINE IF EXISTS \"no_schema\".\"abc\";",
+      "kind": "routine",
+      "sql": "DROP ROUTINE IF EXISTS no_schema.abc",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP ROUTINE IF EXISTS \"t\", \"t\"(INTEGER);",
+      "kind": "routine",
+      "sql": "DROP ROUTINE IF EXISTS t,t(INTEGER)",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP AGGREGATE IF EXISTS \"t\"(*), \"t\"(*);",
+      "kind": "aggregate",
+      "sql": "DROP AGGREGATE IF EXISTS t(*),t(*)",
+      "state": "00000"
+    },
+    {
+      "canonical": "DROP AGGREGATE IF EXISTS \"f\"(*), \"missing_func\"(*);",
+      "kind": "aggregate",
+      "sql": "DROP AGGREGATE IF EXISTS f(*),missing_func(*)",
+      "state": "00000"
+    },
+    {
+      "canonical": "CALL \"no_fn\"();",
+      "kind": "call",
+      "sql": "CALL no_fn()",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(1.25);",
+      "kind": "call",
+      "sql": "CALL no_fn(1.25)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(1, 2);",
+      "kind": "call",
+      "sql": "CALL no_fn(1,2)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(\"x\" => 12.34);",
+      "kind": "call",
+      "sql": "CALL no_fn(x => 12.34)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL no_fn(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL no_fn(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"no_fn\"((1 / 0));",
+      "kind": "call",
+      "sql": "CALL no_fn(1/0)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL no_fn(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL no_fn(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL no_fn(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_fn\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL no_fn(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"no_fn\"(CAST(1 AS TEXT));",
+      "kind": "call",
+      "sql": "CALL no_fn(1::text)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"();",
+      "kind": "call",
+      "sql": "CALL public.abs()",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(1.25);",
+      "kind": "call",
+      "sql": "CALL public.abs(1.25)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(1, 2);",
+      "kind": "call",
+      "sql": "CALL public.abs(1,2)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(\"x\" => 12.34);",
+      "kind": "call",
+      "sql": "CALL public.abs(x => 12.34)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL public.abs(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL public.abs(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"((1 / 0));",
+      "kind": "call",
+      "sql": "CALL public.abs(1/0)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL public.abs(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL public.abs(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL public.abs(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL public.abs(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"public\".\"abs\"(CAST(1 AS TEXT));",
+      "kind": "call",
+      "sql": "CALL public.abs(1::text)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"pg_catalog\".\"random\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL pg_catalog.random(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"pg_catalog\".\"random\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL pg_catalog.random(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"pg_catalog\".\"random\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL pg_catalog.random(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"pg_catalog\".\"random\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL pg_catalog.random(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"pg_catalog\".\"random\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL pg_catalog.random(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"pg_catalog\".\"random\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL pg_catalog.random(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"();",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx()",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(1.25);",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(1.25)",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(1, 2);",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(1,2)",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(\"x\" => 12.34);",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(x => 12.34)",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"((1 / 0));",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(1/0)",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"no_schema\".\"xxx\"(CAST(1 AS TEXT));",
+      "kind": "call",
+      "sql": "CALL no_schema.xxx(1::text)",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"();",
+      "kind": "call",
+      "sql": "CALL public.f()",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(1.25);",
+      "kind": "call",
+      "sql": "CALL public.f(1.25)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(1, 2);",
+      "kind": "call",
+      "sql": "CALL public.f(1,2)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(\"x\" => 12.34);",
+      "kind": "call",
+      "sql": "CALL public.f(x => 12.34)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL public.f(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL public.f(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"((1 / 0));",
+      "kind": "call",
+      "sql": "CALL public.f(1/0)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL public.f(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL public.f(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL public.f(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL public.f(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"public\".\"f\"(CAST(1 AS TEXT));",
+      "kind": "call",
+      "sql": "CALL public.f(1::text)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"now\"();",
+      "kind": "call",
+      "sql": "CALL now()",
+      "state": "42809"
+    },
+    {
+      "canonical": "CALL \"now\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL now(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"now\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL now(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"now\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL now(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"now\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL now(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"now\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL now(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"now\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL now(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"char_length\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL char_length(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"char_length\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL char_length(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"char_length\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL char_length(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"char_length\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL char_length(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"char_length\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL char_length(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"char_length\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL char_length(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "CALL \"int4\"(SUM(1));",
+      "kind": "call",
+      "sql": "CALL int4(sum(1))",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"int4\"(\"unnest\"(ARRAY[1]));",
+      "kind": "call",
+      "sql": "CALL int4(unnest(array[1]))",
+      "state": "0A000"
+    },
+    {
+      "canonical": "CALL \"int4\"(\"x\" => 1, \"x\" => 2);",
+      "kind": "call",
+      "sql": "CALL int4(x=>1,x=>2)",
+      "state": "42601"
+    },
+    {
+      "canonical": "CALL \"int4\"(AVG(1), \"unknown\");",
+      "kind": "call",
+      "sql": "CALL int4(avg(1),unknown)",
+      "state": "42803"
+    },
+    {
+      "canonical": "CALL \"int4\"(\"no_call\"());",
+      "kind": "call",
+      "sql": "CALL int4(no_call())",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"int4\"((1 AND TRUE));",
+      "kind": "call",
+      "sql": "CALL int4(1 AND true)",
+      "state": "42804"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"missing\" HANDLER \"missing\".\"no_fn\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER missing HANDLER missing.no_fn",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"missing\" NO HANDLER VALIDATOR \"a\".\"b\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER missing NO HANDLER VALIDATOR a.b",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"other\" HANDLER \"missing\".\"no_fn\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER other HANDLER missing.no_fn",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"other\" NO HANDLER VALIDATOR \"a\".\"b\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER other NO HANDLER VALIDATOR a.b",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"postgres_fdw\" HANDLER \"missing\".\"no_fn\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER postgres_fdw HANDLER missing.no_fn",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"postgres_fdw\" VALIDATOR \"pg_catalog\".\"noname\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER postgres_fdw VALIDATOR pg_catalog.noname",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"postgres_fdw\" HANDLER \"no_fn\" VALIDATOR \"bad\".\"x\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER postgres_fdw HANDLER no_fn VALIDATOR bad.x",
+      "state": "42704"
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"postgres_fdw\" NO HANDLER VALIDATOR \"a\".\"b\";",
+      "kind": "wrapper",
+      "sql": "ALTER FOREIGN DATA WRAPPER postgres_fdw NO HANDLER VALIDATOR a.b",
+      "state": "42704"
+    }
+  ],
+  "samples": 441,
+  "selected": 194,
+  "server": 160015,
+  "typed": 441
+}

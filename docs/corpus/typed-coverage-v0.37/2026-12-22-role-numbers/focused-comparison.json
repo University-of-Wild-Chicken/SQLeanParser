@@ -1,0 +1,153 @@
+{
+  "afterParserSha256": "51cb39eeebc4a446a38c4ba68a58ce9c201d9a619b33e9bd75fa503f184b46c7",
+  "beforeParserSha256": "f56533ce757e192bced76c832cbc151ded77c28fdadb833d5e379d46fd94e506",
+  "checks": {
+    "plpgsql_session_failures": {
+      "additionalDeclarations": 1,
+      "additionalInvocations": 24,
+      "after": {
+        "invalid": 0,
+        "unsupported": 0,
+        "valid": 388
+      },
+      "baselineObservations": [
+        "PL/pgSQL session failures 16 388 {('CREATE TEMP VIEW', '22003'): 16, ('CREATE TEMP VIEW', '22004'): 4, ('CREATE TEMP VIEW', '22P02'): 40, ('CREATE TEMP VIEW', '42601'): 16, ('CREATE TEMP VIEW', '42703'): 8, ('CREATE TEMP VIEW', '42804'): 12, ('PREPARE', '22003'): 48, ('PREPARE', '22004'): 13, ('PREPARE', '22P02'): 122, ('PREPARE', '42601'): 49, ('PREPARE', '42703'): 24, ('PREPARE', '42804'): 36} guards 21 eaee77a0f78db36e5b7d23dc97bd63d402a782f4bc492832bbde4cce534c55c0"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 388,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL session failures 16 388 {('CREATE TEMP VIEW', '22003'): 16, ('CREATE TEMP VIEW', '22004'): 4, ('CREATE TEMP VIEW', '22P02'): 40, ('CREATE TEMP VIEW', '42601'): 16, ('CREATE TEMP VIEW', '42703'): 8, ('CREATE TEMP VIEW', '42804'): 12, ('PREPARE', '22003'): 48, ('PREPARE', '22004'): 13, ('PREPARE', '22P02'): 122, ('PREPARE', '42601'): 49, ('PREPARE', '42703'): 24, ('PREPARE', '42804'): 36} guards 21 eaee77a0f78db36e5b7d23dc97bd63d402a782f4bc492832bbde4cce534c55c0"
+      ],
+      "caughtErrors": {
+        "CREATE TEMP VIEW": {
+          "22003": 16,
+          "22004": 4,
+          "22P02": 40,
+          "42601": 16,
+          "42703": 8,
+          "42804": 12
+        },
+        "PREPARE": {
+          "22003": 48,
+          "22004": 13,
+          "22P02": 122,
+          "42601": 49,
+          "42703": 24,
+          "42804": 36
+        }
+      },
+      "originalDeclarations": 15,
+      "originalInvocations": 364,
+      "resolved": 388,
+      "script": "scripts/check_plpgsql_session_failures_cli.py",
+      "scriptSha256": "75cb7c61d8d2f44ee7383be45e60dd63b31dd41d20c45e9180b672b54bad2c37"
+    },
+    "polymorphic_numeric_ranges": {
+      "after": {
+        "invalid": 246,
+        "unsupported": 0,
+        "valid": 229
+      },
+      "baselineObservations": [
+        "Numeric range SQL calls 475 19 5 {'00000': 229, '22000': 76, '42601': 38, '42883': 132} 94631586d5db80c22e35b8de255c494455326f369ab94d65f79a5245790c06db aa5374b926128e2120d82f46202f441b335cb9b0b7e69599648a98d7805b2baf"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 475,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Numeric range SQL calls 475 19 5 {'00000': 229, '22000': 76, '42601': 38, '42883': 132} 94631586d5db80c22e35b8de255c494455326f369ab94d65f79a5245790c06db aa5374b926128e2120d82f46202f441b335cb9b0b7e69599648a98d7805b2baf"
+      ],
+      "originalStatements": 5,
+      "resolved": 475,
+      "script": "scripts/check_polymorphic_numeric_ranges_cli.py",
+      "scriptSha256": "ee6a2b13ef733ce5bcd710490ae620bd5c6343b82e83d18707bb3ad1a591b4b3",
+      "sqlstates": {
+        "00000": 229,
+        "22000": 76,
+        "42601": 38,
+        "42883": 132
+      },
+      "upstreamDeclarations": 19
+    },
+    "role_numeric_settings": {
+      "after": {
+        "invalid": 945,
+        "unsupported": 0,
+        "valid": 1047
+      },
+      "baselineObservations": [
+        "Role numeric settings 331 1992 {'00000': 1047, '22023': 945, 'changed': 1041} 4d510ef3ae344c063a3b60cabfbb9966941ee1873e81844fafff27ffa1ee31ee"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1992,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Role numeric settings 331 1992 {'00000': 1047, '22023': 945, 'changed': 1041} 4d510ef3ae344c063a3b60cabfbb9966941ee1873e81844fafff27ffa1ee31ee"
+      ],
+      "catalogWrites": 1041,
+      "databaseOwnerEdits": 6,
+      "editsPerContext": 331,
+      "numericSettings": 64,
+      "resolved": 1992,
+      "roleContexts": 6,
+      "script": "scripts/check_role_numeric_settings_cli.py",
+      "scriptSha256": "c7c17ee713d7dd7c01a50c9bcf7faf15a89c1abd7200657211c759b1f834399b",
+      "sqlstates": {
+        "00000": 1047,
+        "22023": 945
+      }
+    },
+    "table_copy_effects": {
+      "after": {
+        "invalid": 62,
+        "unsupported": 0,
+        "valid": 109
+      },
+      "baselineObservations": [
+        "Table copy effects 171 {'00000': 109, '42501': 29, '42701': 25, '42P07': 4, '42P16': 4} cccb79ec5fc29255e3baababd6b040c329226c85a53e484d099d5282dc0f3808"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 171,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Table copy effects 171 {'00000': 109, '42501': 29, '42701': 25, '42P07': 4, '42P16': 4} cccb79ec5fc29255e3baababd6b040c329226c85a53e484d099d5282dc0f3808"
+      ],
+      "featureCombinations": 48,
+      "generatedCommands": 29,
+      "generatedContexts": 87,
+      "multipleSources": 32,
+      "previousPhysicalControlsWithEvidence": 4,
+      "resolved": 171,
+      "script": "scripts/check_table_copy_effects_cli.py",
+      "scriptSha256": "c0e1a969227186755a015fc8a69cbacb54b9861b5d12598b4755df552ef8d22b",
+      "sqlstates": {
+        "00000": 109,
+        "42501": 29,
+        "42701": 25,
+        "42P07": 4,
+        "42P16": 4
+      }
+    }
+  },
+  "countedChecks": [
+    "role_numeric_settings",
+    "table_copy_effects",
+    "polymorphic_numeric_ranges",
+    "plpgsql_session_failures"
+  ],
+  "netReduction": 3026,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 3026,
+  "scope": "Numeric edits use six role contexts and an owner case. LIKE copies use source and property evidence. SQL calls register a numeric range and function. PL/pgSQL calls supply command arguments. Separate controls are excluded.",
+  "unit": "One statement or invocation per supplied context. Source and canonical spellings count together."
+}

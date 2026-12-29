@@ -3,6 +3,8 @@
 import argparse
 from pathlib import Path
 
+import check_plpgsql_delayed_compilation_cli as delayed
+from plpgsql_argument_context import argument_caller
 from check_assurance_cli import EXE
 from check_initial_routine_options_cli import typed
 from check_plpgsql_row_entry_cli import OTHER, sources
@@ -27,7 +29,9 @@ DOMAIN = {
 
 def check(binary, text, key):
     outer = typed(binary, text)["static"]
-    body = outer["bodyAssurance"]
+    judgment = outer["bodyAssurance"]
+    require(("argumentEntry" in judgment) == (key in DOMAIN), ("unexpected domain coverage", key))
+    body = delayed.prior_entry((delayed.PL, 4058) if key == SLICE else key, argument_caller(judgment))
     proof = body["staticContract"]
     require(outer["status"] == "invalid" and outer["diagnostic"]["code"] == "postgresql.42704"
             and body["status"] == "unsupported" and body["diagnostic"]["code"] == "routine_plpgsql_arguments"
@@ -136,6 +140,7 @@ def main():
             src = pairs[key][0]
             require(before in src, key)
             b = typed(args.binary, src.replace(before, after))["static"]["bodyAssurance"]
+            b = b.get("conditionalEntry", b)
             require(b.get("staticContract", {}).get("kind") not in ("domain-entry", "slice-entry"), b)
     print("5 domain pairs and one slice pair passed, including initialization, each write and 3 exclusions")
 

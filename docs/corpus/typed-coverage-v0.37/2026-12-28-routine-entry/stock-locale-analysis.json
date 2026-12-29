@@ -1,0 +1,52 @@
+{
+  "assuranceChecks": 152,
+  "binarySha256": "05c0bab59f220e2e5fa790526534d72dba8a21650c98e0cee2a0e8ed8512ce5f",
+  "decisionsSha256": "2a5e4ff974dfd556389de7968017ca6e131e048a26e12f96d6254721b6aab7af",
+  "driverSha256": "ffa4127a9a0a47771d0636fa3a0497354918f789d3333a3531114e809e2a110e",
+  "inputsSha256": "12f1416442755e1123dc429ad3bd74f20d475aae95f11a01006c0bd4f31bd376",
+  "nativeSha256": "4793a713570457f63a8bdd7cf3014cb74cbd24acf3b4518c0b5bb425f4945a6e",
+  "openStatementsSha256": "8542b84bfeef3c7f60d5cf0f27903b88bf9e628d9e438e7da0d7687767bed0ab",
+  "pairs": 19,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "079de68f80a4cc165c0291cbdef3451dca329d14441d4ed6b4fb6e78b3b2138d",
+  "profiles": {
+    "explicit": {
+      "resolved": 13,
+      "retained": 6,
+      "rules": {
+        "collation": 7,
+        "database": 3,
+        "set-memory": 2,
+        "show": 1
+      },
+      "states": {
+        "00000": 9,
+        "3F000": 3,
+        "42704": 1
+      }
+    },
+    "fresh": {
+      "resolved": 14,
+      "retained": 5,
+      "rules": {
+        "collation": 4,
+        "database": 3,
+        "database-option": 5,
+        "set-memory": 2
+      },
+      "states": {
+        "00000": 7,
+        "22023": 1,
+        "42601": 4,
+        "42704": 2
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 19,
+      "rules": {},
+      "states": {}
+    }
+  },
+  "serverVersion": 160015
+}

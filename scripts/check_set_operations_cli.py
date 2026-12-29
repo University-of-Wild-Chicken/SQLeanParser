@@ -115,7 +115,7 @@ def boundary_cases():
         add(factor, "aggregation", f"SELECT COUNT(*) FROM items {op} SELECT CAST(1 AS BIGINT)", "unsupported", "00000")
         add(factor, "scalar-subquery", f"SELECT (SELECT 1) {op} SELECT 1", "valid", "00000")
         add(factor, "recursive", f"WITH RECURSIVE c AS (SELECT 1 AS x) SELECT x FROM c {op} SELECT 1", "valid", "00000")
-        add(factor, "lateral", f"SELECT d.x FROM LATERAL (SELECT 1 AS x) d {op} SELECT 1", "unsupported", "00000")
+        add(factor, "lateral", f"SELECT d.x FROM LATERAL (SELECT 1 AS x) d {op} SELECT 1", "valid", "00000")
         add(factor, "unknown-string-conversion", f"SELECT 'bad' {op} SELECT 1", "invalid", "22P02")
     return result
 
@@ -155,10 +155,12 @@ def set_literal_inputs(psql):
 
 def boundaries():
     for row in boundary_cases():
-        label = "x" if row["id"].endswith("-recursive") else "?column?"
+        lateral = row["id"].endswith("-lateral")
+        label = "x" if lateral or row["id"].endswith("-recursive") else "?column?"
         assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), row["sql"]],
                       row["status"], "contract",
-                      ((label, "int32", row["id"].endswith("-scalar-subquery")),) if row["status"] == "valid" else None)
+                      ((label, "int32", row["id"].endswith("-scalar-subquery")),) if row["status"] == "valid" else None,
+                      profile="sqlean-pg16-supplied-scopes-v0.1" if lateral else None)
     for sql in ("SELECT ? AS v UNION SELECT 1", "SELECT 1 INTERSECT SELECT $1"):
         assert_report(["--assurance", "contract", sql], "invalid", "contract")
     return len(boundary_cases()) + 2

@@ -1,0 +1,215 @@
+{
+  "binarySha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335",
+  "callsPerSpelling": 410,
+  "driverSha256": "e343a65957bb0adf48b2299e71afe0b9aef135fff7601f2d76069f09c665d28e",
+  "helpers": {
+    "audit_array_json_bodies.py": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "limits": {
+    "checks": 80,
+    "reportsSha256": "1d7cc4fe95473ac63e10bf5c7b5e27cf9a56f0a41e714fd9b0b6b6adac9086c7",
+    "samplesSha256": "791b221744b38cea563c619a08e4bd8c1bcf95dc3c4f0c3cac872b5354d26226",
+    "states": {
+      "00000": 15,
+      "54023": 5
+    }
+  },
+  "nativeTypeOids": {
+    "bigint[]": 1016,
+    "bool": 16,
+    "bool[]": 1000,
+    "date[]": 1182,
+    "integer": 23,
+    "integer[]": 1007,
+    "json": 114,
+    "jsonb": 3802,
+    "text": 25,
+    "text[]": 1009
+  },
+  "observationsSha256": "ff2d293fecd199c3d9f9790996157e888416864b96339291649c2a776a7ff4b6",
+  "overloads": {
+    "assuranceChecks": 828,
+    "bodyContexts": 133,
+    "bodyGroups": {
+      "hidden": 42,
+      "qualified": 42,
+      "visible": 49
+    },
+    "bodyKinds": {
+      "do": 19,
+      "plpgsql-function": 19,
+      "plpgsql-procedure": 19,
+      "sql-atomic-procedure": 19,
+      "sql-procedure": 19,
+      "sql-return": 19,
+      "sql-string": 19
+    },
+    "contexts": 207,
+    "groups": {
+      "catalogFirst": 2,
+      "hidden": 13,
+      "literal": 5,
+      "nested": 13,
+      "publicFirst": 2,
+      "qualified": 13,
+      "quoted": 13,
+      "visible": 13
+    },
+    "helperSha256": "e33d8b9c4f87e560ae251ee908b107b1e3044e63d8eb433b718179caf2fb7a40",
+    "nativeSha256": "a82fb7d574457f42d6771cfc9c037af0378fb1c647f6c5013ea51920059dbec2",
+    "queryContexts": 74,
+    "reportsSha256": "9abad8bfd31d03ed34a8c6ff9ed1a0fb5101ed9bc01333c9f12f0d4775b9caa8",
+    "sourcesSha256": "d57730b9de827e9713c44fdfcf1e8a0156fe4373063bfab18755b16ef9a4384b",
+    "typedChecks": 414
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "priorReportSha256": "52c5b35e8aff2d56578c7bdcdc6d8137dda26d5d1fbc36ab306b4701beeadad9",
+  "profiles": {
+    "explicit": {
+      "canonicalReportsSha256": "201ade354c4a56a90763b566cadc54e10de0252c1d9302cbf0091f44acea31aa",
+      "invalid": 8,
+      "pending": [],
+      "sourceReportsSha256": "a8380aa149a6fb4688435c1eeca4f9a600457d4c2a6d0a9372fab9fe4aec4270",
+      "stages": {
+        "do/invalid": 1,
+        "do/valid": 68,
+        "plpgsql-function/invalid": 1,
+        "plpgsql-function/valid": 68,
+        "plpgsql-procedure/invalid": 1,
+        "plpgsql-procedure/valid": 68,
+        "select/invalid": 1,
+        "select/valid": 68,
+        "sql-atomic-procedure/invalid": 1,
+        "sql-atomic-procedure/valid": 68,
+        "sql-procedure/invalid": 1,
+        "sql-procedure/valid": 68,
+        "sql-return/invalid": 1,
+        "sql-return/valid": 68,
+        "sql-string/invalid": 1,
+        "sql-string/valid": 68
+      },
+      "valid": 544
+    },
+    "fresh": {
+      "canonicalReportsSha256": "d74e70858332b6f37e9adcf2645fb070f860fba1c8b18315bf8e3e95db88ef2a",
+      "invalid": 8,
+      "pending": [],
+      "sourceReportsSha256": "6b9d5c2241ccd0a635aaff579cb1474d27590ee26d801a1de4d2c4deecbe10fa",
+      "stages": {
+        "do/invalid": 1,
+        "do/valid": 68,
+        "plpgsql-function/invalid": 1,
+        "plpgsql-function/valid": 68,
+        "plpgsql-procedure/invalid": 1,
+        "plpgsql-procedure/valid": 68,
+        "select/invalid": 1,
+        "select/valid": 68,
+        "sql-atomic-procedure/invalid": 1,
+        "sql-atomic-procedure/valid": 68,
+        "sql-procedure/invalid": 1,
+        "sql-procedure/valid": 68,
+        "sql-return/invalid": 1,
+        "sql-return/valid": 68,
+        "sql-string/invalid": 1,
+        "sql-string/valid": 68
+      },
+      "valid": 544
+    }
+  },
+  "programs": 552,
+  "serverVersion": 160015,
+  "signatures": [
+    [
+      3217,
+      "jsonb_extract_path",
+      "3802 1009",
+      25,
+      3802
+    ],
+    [
+      3302,
+      "jsonb_delete",
+      "3802 25",
+      0,
+      3802
+    ],
+    [
+      3303,
+      "jsonb_delete",
+      "3802 23",
+      0,
+      3802
+    ],
+    [
+      3343,
+      "jsonb_delete",
+      "3802 1009",
+      25,
+      3802
+    ],
+    [
+      3940,
+      "jsonb_extract_path_text",
+      "3802 1009",
+      25,
+      25
+    ],
+    [
+      3951,
+      "json_extract_path",
+      "114 1009",
+      25,
+      114
+    ],
+    [
+      3953,
+      "json_extract_path_text",
+      "114 1009",
+      25,
+      25
+    ]
+  ],
+  "sourcesSha256": "ff509aaf6e1eb6f577ed773b0abaf50b519cdb35778dceded6502f4db39985cf",
+  "syntaxSha256": "e69e9f2ef9268c71b20a640f7b3388330d06a7ca4abe4940c77b9effc1260a2c",
+  "utilityDriverSha256": "c5b31362bc47a329a0407fbfb60aa83506eb10f8faa89ed06af6aa3a7c1cf2b1",
+  "widths": {
+    "binarySha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335",
+    "contexts": 155,
+    "executableChecks": 310,
+    "groups": {
+      "columns/00000": 17,
+      "columns/42883": 10,
+      "explicit/00000": 23,
+      "explicit/42883": 17,
+      "explicit/bigint/00000": 1,
+      "explicit/bigint/42883": 7,
+      "explicit/integer/00000": 7,
+      "explicit/integer/42883": 1,
+      "explicit/smallint/00000": 7,
+      "explicit/smallint/42883": 1,
+      "fresh/00000": 23,
+      "fresh/42883": 17,
+      "fresh/bigint/00000": 1,
+      "fresh/bigint/42883": 7,
+      "fresh/integer/00000": 7,
+      "fresh/integer/42883": 1,
+      "fresh/smallint/00000": 7,
+      "fresh/smallint/42883": 1
+    },
+    "helperSha256": "aa81a98e690eea1bad0b36d6c9774e879fd90ccd097dd7797abbd1135da4ffc0",
+    "nativeSha256": "a3e5f8c7ae3851ff5757ec7d6d2464e2923c34398933bfb7897063822faf6366",
+    "outcomes": {
+      "00000": 93,
+      "42883": 62
+    },
+    "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "reportsSha256": "1e6dd559d5cbca3f6b06c77e5d69c33cd9b6b25f88503342d2a8f16b53efb033",
+    "serverVersion": 160015,
+    "sourcesSha256": "17b54aa69e1fc3df05cdfb2c4f2920a326d2bc5db079d3735c98ef755c11a5f8",
+    "syntaxSha256": "9b73ae0c7b61f534f3f6082689dd901387a1ce55bb37e20699a3ab2c2935d492",
+    "typedChecks": 310
+  }
+}

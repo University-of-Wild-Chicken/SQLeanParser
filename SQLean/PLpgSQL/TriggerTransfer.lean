@@ -14,11 +14,62 @@ namespace SQLean.PLpgSQL.TriggerTransfer
 open Advanced SelectContract TriggerSite
 open Lean (Json toJson)
 
+/-- An unmodified bpchar datum has no width limit. Bare SQL CHAR is
+already represented by the type checker as a width of one. -/
+structure CharacterField where
+  fixed : Bool
+  width : Option Nat
+  deriving BEq
+
+namespace CharacterField
+
+def fromType? : ScalarType → Option CharacterField
+  | .varchar [] => some ⟨false,none⟩
+  | .varchar [n] => some ⟨false,some n⟩
+  | .char [] => some ⟨true,none⟩
+  | .char [n] => some ⟨true,some n⟩
+  | _ => none
+
+/-- In an assignment, excess U+0020 spaces may be discarded, but any
+other excess character causes 22001. Widths count characters, not bytes. -/
+def fit (fixed : Bool) (width : Nat) (s : String) : Option String :=
+  if (s.toList.drop width).all (· == ' ') then
+    some (String.ofList (s.toList.take width ++ List.replicate (if fixed then width - s.length else 0) ' '))
+  else none
+
+theorem fit_failure (fixed : Bool) (width : Nat) (s : String) :
+    fit fixed width s = none ↔ ∃ c ∈ s.toList.drop width, c ≠ ' ' := by
+  simp [fit,List.all_eq_true]
+
+theorem fit_length {fixed : Bool} {width : Nat} {s out : String} (h : fit fixed width s = some out) :
+    out.length = if fixed then width else min width s.length := by
+  unfold fit at h
+  split at h
+  · cases h
+    cases fixed <;> simp [String.length_toList] <;> omega
+  · contradiction
+
+theorem varying_exact {width : Nat} {s : String} (h : s.length ≤ width) :
+    fit false width s = some s := by
+  have len : s.toList.length ≤ width := by simpa [String.length_toList] using h
+  simp [fit,List.drop_eq_nil_of_le len,List.take_of_length_le len]
+
+/-- Concatenation converts bpchar to text, removing only trailing ASCII
+blanks. The original image still retains all of the stored padding. -/
+def asText (field : CharacterField) (s : String) : String :=
+  if field.fixed then (s.dropEndWhile (· == ' ')).toString else s
+
+def acceptsImage (field : CharacterField) (s : String) : Bool :=
+  field.width.all fun n => if field.fixed then s.length == n else s.length ≤ n
+
+end CharacterField
+
 /-- SQL NULL retains its declared field type. Errors are values of a
 reached assignment or expression, never substitutes for missing evidence. -/
 inductive Datum where
   | integer (n : Option Int)
   | text (s : Option String)
+  | character (field : CharacterField) (s : Option String)
   | date (ymd : Option String)
   | boolean (b : Option Bool)
   | vector (xs : Option (List String))
@@ -29,24 +80,78 @@ abbrev Row := List (Name × Datum)
 
 def Datum.json : Datum → Json
   | .integer n => toJson n
-  | .text s | .date s => toJson s
+  | .text s | .date s | .character _ s => toJson s
   | .boolean b => toJson b
   | .vector xs => toJson xs
   | .fault _ => .null
 
 def Datum.output : Datum → Option String
   | .integer n => n.map toString
-  | .text s | .date s => s
+  | .text s | .date s | .character _ s => s
   | .boolean b => b.map (fun x => if x then "t" else "f")
   | .fault _ | .vector _ => none
 
 def Datum.nul : Datum → Datum
   | .integer _ => .integer none
   | .text _ => .text none
+  | .character field _ => .character field none
   | .date _ => .date none
   | .boolean _ => .boolean none
   | .vector _ => .vector none
   | .fault s => .fault s
+
+def Datum.asText? : Datum → Option (Option String)
+  | .character field value => some (value.map field.asText)
+  | .text value => some value
+  | _ => none
+
+/-- PostgreSQL also allows int4 on either side of a text operand, using
+the decimal output function. A pair of integers has no such operator. -/
+def concatenate? (a b : Datum) : Option Datum := do
+  let (x,y) ← match a,b with
+    | .integer n,.text s => some (n.map toString,s)
+    | .text s,.integer n => some (s,n.map toString)
+    | _,_ => do pure (← a.asText?,← b.asText?)
+  return .text (do return (← x) ++ (← y))
+
+theorem concatenate_integer (n : Int) (s : String) :
+    concatenate? (.integer (some n)) (.text (some s)) =
+      some (.text (some (toString n ++ s))) := rfl
+
+theorem concatenate_null_integer (s : Option String) :
+    concatenate? (.integer none) (.text s) = some (.text none) := rfl
+
+def CharacterField.assign (field : CharacterField) (value : Option String) : Datum :=
+  match field.width, value with
+  | some n, some s =>
+    match CharacterField.fit field.fixed n s with
+    | none => .fault "22001"
+    | some result => .character field (some result)
+  | _, _ => .character field value
+
+theorem CharacterField.overflow (fixed : Bool) (n : Nat) (s : String) :
+    CharacterField.assign ⟨fixed,some n⟩ (some s) = .fault "22001" ↔
+      ∃ c ∈ s.toList.drop n, c ≠ ' ' := by
+  rw [← CharacterField.fit_failure fixed]
+  unfold assign
+  cases h : CharacterField.fit fixed n s <;> simp [h]
+
+theorem CharacterField.assigned_size (field : CharacterField) (source target : Option String)
+    (success : field.assign source = .character field target) :
+    target.all field.acceptsImage = true := by
+  rcases field with ⟨fixed,_ | n⟩
+  · cases target <;> simp [acceptsImage]
+  cases source with
+  | none =>
+    simp [assign] at success
+    simp [← success]
+  | some s =>
+    cases h : fit fixed n s with
+    | none => simp [assign,h] at success
+    | some result =>
+      simp [assign,h] at success
+      have len := fit_length h
+      cases fixed <;> simp [← success,acceptsImage,len,Nat.min_le_left]
 
 def rowJson (row : Row) : Json := Json.mkObj (row.map fun (n,v) => (n,v.json))
 
@@ -59,6 +164,14 @@ private def simpleText (s : String) : Bool :=
   s.length ≤ 1024 && s.toList.all (fun c => 32 ≤ c.toNat && c.toNat < 127)
 
 private def cell? (ty : ScalarType) (j : Json) : Option Datum := do
+  if let some field := CharacterField.fromType? ty then
+    -- Bound padding allocation independently of the incoming value.
+    guard (!field.fixed || field.width.all (· ≤ 4096))
+    if j == .null then return .character field none
+    let s ← j.getStr?.toOption
+    guard (s.length ≤ 4096 && s.toList.all (fun c => 32 ≤ c.toNat && c.toNat != 127) &&
+      field.acceptsImage s)
+    return .character field (some s)
   if ty == .date then
     if j == .null then return .date none
     let s ← j.getStr?.toOption
@@ -104,6 +217,7 @@ private def target? (catalog : Catalog) (site : Site) (j : Json) : Option Target
     table.columns.all (fun c => c.nullable != some false && c.defaultValue.isNone))
   let cols ← tableRow? catalog (some "public") name
   guard (!cols.isEmpty && cols.length ≤ 64 && cols.all (fun c =>
+    (CharacterField.fromType? c.type.base).isNone &&
     !["ctid","tableoid","xmin","xmax","cmin","cmax"].contains c.name))
   let fields ← readRow? cols false .null
   let values ← rows.toList.mapM (readRow? cols true)
@@ -259,6 +373,14 @@ private def binary (op : BinOp) : Datum → Datum → Option Datum
     | _ => none
   | _,_ => none
 
+/-- PostgreSQL bpchar comparison ignores trailing blanks, including for
+unbounded pg_catalog.bpchar. Preserve the original row for RETURN NEW. -/
+def Datum.comparisonValue : Datum → Datum
+  | .character field s => .character field (s.map field.asText)
+  | x => x
+
+private def comparisonRow (row : Row) := row.map (fun (n,v) => (n,v.comparisonValue))
+
 /-- ROW equality is a conjunction of nullable comparisons, whereas
 IS DISTINCT FROM is total on these same typed fields. -/
 def rowEq : List (Datum × Datum) → Option Bool
@@ -266,7 +388,7 @@ def rowEq : List (Datum × Datum) → Option Bool
   | (a,b)::tail =>
     if a.output.isNone || b.output.isNone then
       if rowEq tail == some false then some false else none
-    else if a == b then rowEq tail else some false
+    else if a.comparisonValue == b.comparisonValue then rowEq tail else some false
 
 theorem nullPair : rowEq [(.text none,.text none)] = none := rfl
 
@@ -322,6 +444,7 @@ private def eval (e : Environment) (f : Frame) : Nat → Advanced.Expr → Optio
   | n+1,.cast arg ⟨.text,[]⟩ => do
     let value ← eval e f n arg
     guard (!(value matches .boolean _ | .fault _ | .vector _))
+    if let .character field s := value then return .text (s.map field.asText)
     return .text value.output
   | n+1,.unary .not arg => do
     let .boolean b ← eval e f n arg | none
@@ -339,17 +462,15 @@ private def eval (e : Environment) (f : Frame) : Nat → Advanced.Expr → Optio
     guard (e.available a && e.available b)
     let left ← f.row? a
     let right ← f.row? b
-    return .boolean (some ((left != right) != neg))
+    return .boolean (some ((comparisonRow left != comparisonRow right) != neg))
   | n+1,.distinctFrom a b neg => do
     let left ← eval e f n a
     let right ← eval e f n b
     guard (left.nul == right.nul && !(left matches .fault _ | .vector _))
-    return .boolean (some ((left != right) != neg))
+    return .boolean (some ((left.comparisonValue != right.comparisonValue) != neg))
   | n+1,.binary op a b => do binary op (← eval e f n a) (← eval e f n b)
   | n+1,.concat a b => do
-    let .text x ← eval e f n a | none
-    let .text y ← eval e f n b | none
-    return .text (do return (← x) ++ (← y))
+    concatenate? (← eval e f n a) (← eval e f n b)
   | n+1,.inList a xs => do
     let .text x ← eval e f n a | none
     let items ← xs.mapM textLiteral?
@@ -386,6 +507,12 @@ private def coerce? (target : Datum) (source : Datum) : Option Datum := do
   match target,source with
   | _,.fault state => return .fault state
   | .integer _,.integer _ | .text _,.text _ | .date _,.date _ | .vector _,.vector _ => return source
+  -- A direct bpchar assignment keeps the stored blanks when the target
+  -- has no typmod. Only a conversion to text or varchar strips padding.
+  | .character field _,.character prior value =>
+    return field.assign (if field.fixed then value else value.map prior.asText)
+  | .character field _,_ => return field.assign (← source.asText?)
+  | .text _,.character field s => return .text (s.map field.asText)
   | .integer _,.text s => intInput? s
   | .integer _,.boolean b => return if b.isNone then .integer none else .fault "22P02"
   | .text _,.integer _ => return .text source.output

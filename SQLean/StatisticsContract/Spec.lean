@@ -39,7 +39,7 @@ def wellFormed (p : PrivilegeContract.State) (s : State) : Bool :=
     e.kinds.contains "e" == !e.expressions.isEmpty && e.target >= -1 && e.target <= 10000)
 
 inductive Error where
-  | outside | relation | crossDatabase | missing | duplicate | privilege | low | lookup | upperArity | lowerArity
+  | outside | relation | crossDatabase | missingSchema | missing | duplicate | privilege | low | lookup | upperArity | lowerArity
   | singleKind | badKind | duplicateColumn | systemColumn | unsortable
   deriving Repr, BEq, DecidableEq
 
@@ -48,6 +48,10 @@ private def findEntry (s : State) (path : List Name) (n : Name) : Option Entry :
 
 def alter (p : PrivilegeContract.State) (s : State) (ns : List Name) (ifExists : Bool) (target : Int) : Except Error State := do
   if target < -1 then throw .low
+  if let [sc,_] := ns then
+    unless p.namespaces.contains sc do
+      if sc == "pg_temp" then throw .lookup
+      if ifExists then return s else throw .missingSchema
   let (path,n) ← match ns with
     | [n] => pure (p.searchPath,n)
     | [sc,n] => if p.usableSchemas.contains sc then pure ([sc],n) else throw .lookup
@@ -67,15 +71,22 @@ def StatisticsExpr : StatisticsElement → Advanced.Expr
   | .column n => .column none n
   | .expression e => e
 
+/-- PostgreSQL clamps precisions above six. Retain only syntax that
+preserves the SQL value function and its exact typmod. -/
+def exactSQLValue : ContextValue → Bool
+  | .currentTime p | .currentTimestamp p | .localTime p | .localTimestamp p => p.all (· ≤ 6)
+  | _ => true
+
 /-- PostgreSQL stores bare Vars as attribute numbers, even inside parentheses.
 The covered non-Var constructors retain an expression node after analysis. -/
 def keyName (e : StatisticsElement) : Except Error (Option Name) :=
   match StatisticsExpr e with
   | .column _ n _ => pure (some n)
   | .binary .. | .concat .. | .isNull .. | .regex .. | .pattern .. | .decimal .. | .literal (.bool _) | .literal (.int _) => pure none
+  | .contextValue v => if exactSQLValue v then pure none else throw .outside
   | _ => throw .outside
 
-private def chooseName (s : State) (table : PrivilegeContract.Object) (ns : List Name)
+def chooseName (s : State) (table : PrivilegeContract.Object) (ns : List Name)
     (els : List StatisticsElement) : Except Error (Name × Name) := do
   match ns with
   | [n] => return (s.creationSchema,n)
@@ -96,6 +107,7 @@ inductive ExpressionIdentity where
   | column (name : Name)
   | int (value : Int)
   | bool (value : Bool)
+  | sqlValue (v : ContextValue)
   | binary (op : BinOp) (left right : ExpressionIdentity)
   | isNull (value : ExpressionIdentity) (negated : Bool)
   deriving DecidableEq, BEq
@@ -104,11 +116,21 @@ def expressionIdentity : Advanced.Expr → Option ExpressionIdentity
   | .column _ n _ => some (.column n)
   | .literal (.int i) => if i ≤ 2147483647 then some (.int i) else none
   | .literal (.bool b) => some (.bool b)
+  | .contextValue v => if exactSQLValue v then some (.sqlValue v) else none
   | .binary op l r => do
     guard (op != .and && op != .or)
     return .binary op (← expressionIdentity l) (← expressionIdentity r)
   | .isNull x neg => return .isNull (← expressionIdentity x) neg
   | _ => none
+
+def dimensions (kinds : List Name) (els : List StatisticsElement)
+    (slots : List (Option Name)) : Except Error Unit := do
+  let keys := slots.filterMap id
+  let exprCount := slots.length - keys.length
+  if els.length == 1 && exprCount == 1 && !kinds.isEmpty then throw .singleKind
+  unless kinds.all (kindCodes.map Prod.fst).contains do throw .badKind
+  if els.length < 2 && exprCount != 1 then throw .lowerArity
+  unless keys.Nodup do throw .duplicateColumn
 
 def create (p : PrivilegeContract.State) (s : State) (t : PrivilegeContract.Object)
     (ns : List Name) (conditional : Bool) (kinds : List Name) (els : List StatisticsElement)
@@ -128,10 +150,7 @@ def create (p : PrivilegeContract.State) (s : State) (t : PrivilegeContract.Obje
   unless keys.all t.columns.contains do throw .lookup
   if els.length > 1 || exprCount == 0 then
     unless output.all (·.type.base.orderable) do throw .unsortable
-  if els.length == 1 && exprCount == 1 && !kinds.isEmpty then throw .singleKind
-  unless kinds.all (kindCodes.map Prod.fst).contains do throw .badKind
-  if els.length < 2 && exprCount != 1 then throw .lowerArity
-  unless keys.Nodup do throw .duplicateColumn
+  dimensions kinds els slots
   if exprCount > 1 then
     let exprs := (els.zip slots).filterMap fun (el,k) => if k.isNone then some (StatisticsExpr el) else none
     let some ids := exprs.mapM expressionIdentity | throw .outside
@@ -142,6 +161,11 @@ def create (p : PrivilegeContract.State) (s : State) (t : PrivilegeContract.Obje
   return {s with entries := s.entries ++ [entry]}
 
 def items (els : List StatisticsElement) := els.map (fun e => Advanced.SelectItem.expression (StatisticsExpr e) none)
+
+def expressionItems (els : List StatisticsElement) : List Advanced.SelectItem :=
+  els.filterMap fun
+    | .column _ => none
+    | .expression e => some (.expression e none)
 
 def resolvedColumns (catalog : Catalog) (source : From) : List (Option Name × Name × List Name) :=
   match source with
@@ -163,10 +187,28 @@ def normalize (p : PrivilegeContract.State) : StatisticsDDL → Except Error Sta
   | .alter ns guard target => pure (.alter ns guard target)
   | _ => throw .relation
 
+def bare (els : List StatisticsElement) :=
+  els.all fun | .column _ => true | .expression _ => false
+
+def namedExisting (p : PrivilegeContract.State) (s : State) (t : PrivilegeContract.Object)
+    (ns : List Name) (els : List StatisticsElement) : Bool :=
+  match chooseName s t ns els with
+  | .error _ => false
+  | .ok (sc,n) => !ns.isEmpty && sc != "pg_temp" && p.namespaces.contains sc &&
+      s.createSchemas.contains sc && s.entries.any (fun e => e.schema == sc && e.name == n)
+
 inductive BaseTransition (profile : Profile) (tables : Catalog) (p : PrivilegeContract.State) (s : State) :
     StatisticsDDL → State → Prop where
   | alterTarget (step : alter p s name conditional target = .ok after) :
     BaseTransition profile tables p s (.alter name conditional target) after
+  /-- A preexisting explicitly named statistics object can short-circuit
+  bare attribute lookup. Parenthesized expressions have already been bound. -/
+  | existingName (relation : sourceObject p source = .ok obj)
+      (identity : resolvedColumns tables source = [(obj.id.schema,obj.id.name,obj.columns)])
+      (input : SourceValid profile tables [] [] (some source) scope [])
+      (expressions : ItemsValidCore NoSubqueries profile [] [] scope (expressionItems els) output [])
+      (existsName : namedExisting p s obj name els = true) :
+    BaseTransition profile tables p s (.create name true kinds els source) s
   | createObject (relation : sourceObject p source = .ok obj)
       (identity : resolvedColumns tables source = [(obj.id.schema,obj.id.name,obj.columns)])
       (input : SourceValid profile tables [] [] (some source) scope [])

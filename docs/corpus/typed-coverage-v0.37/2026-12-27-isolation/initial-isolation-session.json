@@ -1,0 +1,168 @@
+{
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "controlsSha256": "40dafe2caa6036f70edf9828ed450afbdb40f86aec0bbdbc8919829e89d6a6ea",
+  "driverSha256": "b6b447525dffb5941919d5ff7cd9709ea19463a771adf738aca90418fbe7c315",
+  "pairsSha256": "9b884b34002c3f6b76963d1e155898b733deaafd688c0a81bdd2cf04286bb294",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "ead56e0de5e0007191a2534cd0f512a74457af7b8d0bfb3b1ea1cce722a20d26",
+      "ordinal": 1,
+      "report": {
+        "entry": {
+          "functionOid": 2077,
+          "operation": "current_setting",
+          "parameter": "spec.session",
+          "site": "raise-argument",
+          "sqlState": "42704",
+          "suffixReached": false
+        },
+        "inputOids": [
+          25
+        ],
+        "resultOid": 25,
+        "routine": "blurt_and_lock_123"
+      },
+      "source": "insert-conflict-specconflict.spec",
+      "sqlSha256": "29b4ba3abf061f3f2ef3ed9f125aec39de25fc21e33bf8a69f71aaa599ad81c4",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e99e09a94595d5be96fdfd35a14399e31a8baae919a1e1985385c8eb5a4718dc",
+      "ordinal": 2,
+      "report": {
+        "entry": {
+          "functionOid": 2077,
+          "operation": "current_setting",
+          "parameter": "spec.session",
+          "site": "raise-argument",
+          "sqlState": "42704",
+          "suffixReached": false
+        },
+        "inputOids": [
+          25
+        ],
+        "resultOid": 25,
+        "routine": "blurt_and_lock_4"
+      },
+      "source": "insert-conflict-specconflict.spec",
+      "sqlSha256": "4938d060464bfef39d20a6be7fb449b5e6d5b8fa7f2b63f6425eefe654b64c35",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b9ff1b3af03432f37ac147dbed5c72bdd8e1e5db802770c7c349d7bbad6c94b6",
+      "ordinal": 3,
+      "report": {
+        "entry": {
+          "functionOid": 2881,
+          "keyArgument": 1,
+          "operation": "pg_advisory_lock_shared",
+          "returnValue": true,
+          "scope": "session"
+        },
+        "inputOids": [
+          20
+        ],
+        "resultOid": 16,
+        "routine": "lck_shr"
+      },
+      "source": "multiple-cic.spec",
+      "sqlSha256": "6959cee0de07ef9568464b2bf4346c9389bdc0e0ded12966fd081465d143aa6a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3d92f8648c96226080f3776a7c708863c349b9b9e326572fd05c1a88c19cb3b4",
+      "ordinal": 4,
+      "report": {
+        "entry": {
+          "functionOid": 2892,
+          "operation": "pg_advisory_unlock_all",
+          "returnValue": true,
+          "scope": "session"
+        },
+        "inputOids": [],
+        "resultOid": 16,
+        "routine": "unlck"
+      },
+      "source": "multiple-cic.spec",
+      "sqlSha256": "fc31ab0919fb6a0cbae99d40ee009b4f84385cfa938a946782c55bec14845f09",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a27aa17049afcfd85c1a0547cc8f3ed17b904a211c6957bbd7d2480f401bce03",
+      "ordinal": 10,
+      "report": {
+        "entry": {
+          "callee": "test_stat_func",
+          "caught": true,
+          "operation": "perform",
+          "sqlState": "42883"
+        },
+        "inputOids": [],
+        "resultOid": 2278,
+        "routine": "test_stat_func_ifexists"
+      },
+      "source": "stats.spec",
+      "sqlSha256": "2434713766f06ca02886255c4b590446d71d37ab94823560436c7d79ec2fb345",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "6048664ed5b715b956ded2eded7a47c9f904a777b85fa7a8fcc685959d0c17ed",
+      "ordinal": 1,
+      "report": {
+        "entry": {
+          "callee": "nobody_here",
+          "caught": false,
+          "operation": "perform",
+          "sqlState": "42883"
+        },
+        "inputOids": [],
+        "resultOid": 2278,
+        "routine": "absent_callee"
+      },
+      "source": "control",
+      "sqlSha256": "4e82e65d40af8a0e2102103534765a3f7fe4dc3c6ad2bd88d68ff9e16899ddcf",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "38cae4eac955be4d2c57aeab2cb2f207edc1c37da3532ce402b28ad05d54710d",
+      "ordinal": 2,
+      "report": {
+        "entry": {
+          "callee": "nobody_here",
+          "caught": true,
+          "operation": "perform",
+          "sqlState": "42883"
+        },
+        "inputOids": [],
+        "resultOid": 2278,
+        "routine": "absent_callee"
+      },
+      "source": "control",
+      "sqlSha256": "6f737ae8aafe01f6849b210bffedf9800ca5c04b57b14a13873051e8c3376a05",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "dc292fd2c8ed3a389c80f82ea1ad717978322e42f8773052554d2b3fb2f38e2f",
+      "ordinal": 3,
+      "report": {
+        "entry": {
+          "functionOid": 2881,
+          "keyArgument": 1,
+          "operation": "pg_advisory_lock_shared",
+          "returnValue": false,
+          "scope": "session"
+        },
+        "inputOids": [
+          20
+        ],
+        "resultOid": 16,
+        "routine": "locked"
+      },
+      "source": "control",
+      "sqlSha256": "4694ddef69bb77f948946f5f41fad307254754fd3f323b6bc7aefe7cf319bd94",
+      "sqlstate": "00000"
+    }
+  ],
+  "serverVersion": 160015
+}

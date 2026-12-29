@@ -178,6 +178,79 @@ private def decisionJson {r : Routine} {vs : List Invocation} (d : Decisions r v
   Lean.Json.mkObj [("count", Lean.toJson vs.length), ("accepted", Lean.toJson accepted),
     ("validCount", Lean.toJson (vs.length - refusals.length)), ("refutations", Lean.toJson refusals)]
 
+/-- The descriptor for an anonymous result is generated from the argument
+types. Distinct input labels therefore suffice to distinguish even these calls
+in the public report. No equality of rendered labels is used to type a call. -/
+private def Invocation.key (v : Invocation) := v.types.map typeLabel
+
+/-- The admitted subdomain is nonempty. Every other generated input must
+have a typed refusal. In particular an unsupported check cannot be omitted. -/
+structure Partition (r : Routine) where
+  calls : List Invocation
+  complete : vectors r .broad = some calls
+  distinct : (calls.map Invocation.key).Nodup
+  decisions : Decisions r calls
+  positive : ∃ v, (v,none) ∈ decisions.outcomes
+
+theorem Partition.unique (p : Partition r) {v w : Invocation} {i j : Option FirstFailure.Issue}
+    (hv : (v,i) ∈ p.decisions.outcomes) (hw : (w,j) ∈ p.decisions.outcomes)
+    (same : v.key = w.key) : (v,i) = (w,j) := by
+  have nodup := p.distinct
+  rw [← p.decisions.exactOrder, List.map_map] at nodup
+  have apart := List.pairwise_map.mp nodup
+  let R := fun a b : Invocation × Option FirstFailure.Issue => a.1.key = b.1.key → a = b
+  have fwd : p.decisions.outcomes.Pairwise R := apart.imp fun ne he => (ne he).elim
+  have rev : p.decisions.outcomes.Pairwise (flip R) := apart.imp fun ne he => (ne he.symm).elim
+  exact List.Pairwise.forall_of_forall_of_flip (fun _ _ _ => rfl) fwd rev hv hw same
+
+theorem Partition.total (p : Partition r) (v : Invocation) (h : v ∈ p.calls) :
+    ∃ i, (v,i) ∈ p.decisions.outcomes ∧ ∀ j, (v,j) ∈ p.decisions.outcomes → j = i := by
+  rw [← p.decisions.exactOrder] at h
+  obtain ⟨⟨w,i⟩, hw, rfl⟩ := List.mem_map.mp h
+  exact ⟨i,hw,fun _ hj => congrArg Prod.snd (p.unique hj hw rfl)⟩
+
+theorem Partition.admitted (p : Partition r) {v : Invocation}
+    (h : (v,none) ∈ p.decisions.outcomes) : Certificate .basicV37 [] r v.caller := by
+  have d : Decision r v none := p.decisions.derivation _ h
+  cases d with
+  | accepted proof => exact proof
+
+theorem Partition.refused (p : Partition r) {v : Invocation} {i : FirstFailure.Issue}
+    (h : (v,some i) ∈ p.decisions.outcomes) :
+    ∃ concrete, invocationRoutine r (some v.types) (arrayPolymorphic r) = .ok concrete ∧
+      FirstFailure.Refuted .basicV37 [] concrete i ∧ check .basicV37 [] r 1024 v.caller = .error i.failure := by
+  have d : Decision r v (some i) := p.decisions.derivation _ h
+  cases d with
+  | refused bound failed observed => exact ⟨_,bound,failed,observed⟩
+
+def partition? (r : Routine) : Option (Partition r) := do
+  match complete : vectors r .broad with
+  | none => none
+  | some vs =>
+    if hd : (vs.map Invocation.key).Nodup then
+      let d ← decideAll r vs
+      if h : d.outcomes.any (·.2.isNone) then
+        return ⟨vs,complete,hd,d,by
+          obtain ⟨⟨v,i⟩, hi, hh⟩ := List.any_eq_true.mp h
+          cases i with
+          | none => exact ⟨v,hi⟩
+          | some _ => contradiction⟩
+      else none
+    else none
+
+def Partition.context (p : Partition r) (schema : String) : Lean.Json :=
+  let refused := p.decisions.outcomes.countP (·.2.isSome)
+  Lean.Json.mkObj [("schema",Lean.toJson schema), ("domain","broad"),
+    ("policy", Lean.toJson (if refused == 0 then "uniform" else "partitioned")),
+    ("count",Lean.toJson p.calls.length), ("admitted",Lean.toJson (p.calls.length - refused)),
+    ("refused",Lean.toJson refused)]
+
+/-- Keep the ordered domain with its decisions when registration in the
+initial database is unavailable or the caller supplies only a table list. -/
+def Partition.report (p : Partition r) : Lean.Json :=
+  Lean.Json.mkObj [("broadVectors",Lean.toJson (p.calls.map invocationJson)),
+    ("broadDecisions",decisionJson p.decisions)]
+
 private def broadDecisions? (r : Routine) : Option Lean.Json := do
   let vs ← vectors r .broad
   return decisionJson (← decideAll r vs)
@@ -231,7 +304,7 @@ def report? (r : Routine) : Option Lean.Json := do
 
 end Projection
 
-private def summary {r : Routine} {domain : Domain} (proof : Witness r domain) (gaps : List Gap) : Lean.Json :=
+private def summary {r : Routine} (partition : Option (Partition r)) {domain : Domain} (proof : Witness r domain) (gaps : List Gap) : Lean.Json :=
   Lean.Json.mkObj [
     ("domain", Lean.toJson (if domain == .broad then "broad" else "arithmetic")),
     ("scope", Lean.toJson "All listed input vectors, in declared input order, with fully supplied arguments, packed variadics and the indicated caller record descriptor. Each family uses one element type. The simple and compatible families vary independently."),
@@ -239,7 +312,7 @@ private def summary {r : Routine} {domain : Domain} (proof : Witness r domain) (
     ("vectors", Lean.toJson (proof.calls.map invocationJson)),
     ("broadVectors", Lean.toJson (((vectors r .broad).getD []).map invocationJson)),
     ("broaderGaps", Lean.toJson (gaps.map gapJson)),
-    ("broadDecisions", Lean.toJson (broadDecisions? r)),
+    ("broadDecisions", Lean.toJson ((partition.map fun p => decisionJson p.decisions).orElse fun _ => broadDecisions? r)),
     ("outputShape", Lean.toJson (OutputShape.report? r <|> ((substitutions r .broad).bind (OutputShape.Guarded.report? r)))),
     ("symbolicBody", Lean.toJson (SymbolicBody.report? r <|> ContainerBody.report? r <|> GuardedBody.report? r)),
     ("parametricProjection", Lean.toJson (Projection.report? r))]
@@ -247,11 +320,11 @@ private def summary {r : Routine} {domain : Domain} (proof : Witness r domain) (
 /-- Supplement a deferred invocation without claiming its argument types.
 If the broad certificate fails, retain *all* of its unsuccessful checks
 alongside the independently generated arithmetic-domain certificate. -/
-def report? (r : Routine) : Option Lean.Json := do
+def report? (r : Routine) (partition : Option (Partition r) := none) : Option Lean.Json := do
   match ← certify r .broad with
-  | .ok proof => return summary proof []
+  | .ok proof => return summary partition proof []
   | .error gaps =>
     let .ok proof ← certify r .arithmetic | none
-    return summary proof gaps
+    return summary partition proof gaps
 
 end SQLean.RoutineContract.PolymorphicFamily

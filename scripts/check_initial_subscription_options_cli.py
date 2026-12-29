@@ -15,7 +15,7 @@ from check_assurance_cli import EXE
 from check_initial_database_transitions_cli import local_cluster
 from check_initial_expressions_cli import typed
 from check_initial_replication_cli import initial, inventory, sorted_inventory
-from check_initial_stock_actions_cli import check_request, request
+from check_initial_stock_actions_cli import check_local_replication, check_request, check_subscription_exclusion, request
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance
@@ -86,8 +86,7 @@ def local(conn, text, code, before, plan):
                                 plan["binary"], plan["runAsOwner"]), (text, sub))
                 require(conn.execute("SELECT NOT EXISTS(TABLE pg_replication_slots)").fetchone() == (True,),
                         "unexpected slot creation")
-            else:
-                return inventory(conn, before, text)
+            return inventory(conn, before, text, expected_connection=text.split("'")[1] if plan else None)
     except psycopg.Error as error:
         require(error.sqlstate == code, (text, error.sqlstate, code))
     return None
@@ -111,6 +110,7 @@ def public(binary, sql, result, code, state, plan):
 
 def replay(binary, bins, explicit):
     from psycopg.conninfo import conninfo_to_dict
+    from check_replication_transitions_cli import check_decision
     pairs = [(q, typed(binary, q)[1], disconnected, typed(binary, disconnected)[1], code)
              for q, disconnected, code in CASES]
     require(len(pairs) == 16 and digest(encoded(pairs)) == REVIEWED, "subscription pairs changed")
@@ -127,7 +127,20 @@ def replay(binary, bins, explicit):
                 state = local(conn, disabled, code, before, plan)
                 require(initial(conn) == before, "replication change survived rollback")
                 result, canonical = typed(binary, sql)
-                require(canonical == rendered and typed(binary, sql, explicit)[0]["status"] == "unsupported", sql)
+                require(canonical == rendered, sql)
+                # Only duplicate options and publication names in this set
+                # give a refutation independent of the replication catalog.
+                obstruction = {"42601": "settings", "42710": "publications"}.get(code)
+                for form in (sql, disabled):
+                    supplied = typed(binary, form, explicit)[0]
+                    if obstruction:
+                        check_subscription_exclusion(binary, form, explicit, supplied, obstruction)
+                    elif form == disabled and code != "42809":
+                        check_decision(supplied, "00000" if code == "request" else code)
+                        if code == "request":
+                            public(binary, form, typed(binary, form)[0], "00000", state, None)
+                    else:
+                        check_local_replication(binary, form, explicit, supplied, code, plan)
                 public(binary, sql, result, code, state, plan)
 
 

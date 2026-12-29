@@ -1,3 +1,4 @@
+import SQLean.OwnershipContract.PrerequisiteJson
 import SQLean.OwnershipContract.Checker
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
@@ -5,6 +6,9 @@ import Tests.Support
 
 namespace SQLean.Tests
 open Advanced OwnershipContract
+
+example (r : Prerequisites.Report source cmd) (cert : Certificate state cmd) :
+    Prerequisites.Required cert.before cmd cert.after := r.required cert
 
 example (c : Certificate state cmd) : Valid c.before cmd c.after := c.valid
 

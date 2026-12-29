@@ -776,8 +776,9 @@ def comparisonListSignature (types : List ExprType) : Option ExprType :=
         some (some ⟨.bool, types.any ExprType.nullable⟩)
       else none
 
-/-- Decimal token grammar, independent of the lexer/checker. Numeric conversion
-and arithmetic overflow remain execution obligations, as with explicit casts. -/
+/-- Decimal token grammar, independent of the lexer/checker. The expression
+judgment checks numeric storage separately. Arithmetic can still overflow
+at execution time. -/
 def decimalLexeme (text : String) : Bool := Id.run do
   let chars := text.toList
   let initial := chars.takeWhile Char.isDigit

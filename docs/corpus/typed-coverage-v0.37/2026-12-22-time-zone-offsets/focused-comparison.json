@@ -1,0 +1,197 @@
+{
+  "afterParserSha256": "383521c8cda68e730dfb048ba490ec9a96bc9c616ab2c78d603f64a57617d07b",
+  "beforeParserSha256": "0e435db9e1eb64c7399d1e813f60d6b9c7ba8956d679a6473d117e014b466f16",
+  "checks": {
+    "plpgsql_prepared_parameters": {
+      "after": {
+        "invalid": 0,
+        "unsupported": 0,
+        "valid": 413
+      },
+      "baselineObservations": [
+        "Prepared input 413 035903b35d9d4879e5259c5c9e2259dadc587a1e9b75439aa7afa638389c2639",
+        "PL/pgSQL prepared parameters 413 {('00000', '-', '-'): 239, ('00000', '-', '42601'): 52, ('00000', '42P02', '42601'): 82, ('42P18', '-', '-'): 40} guards 23 5a42754d7a18f3cb819a82d2c899760606041479a486ab619b09312b2c50e338"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 413,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Prepared input 413 035903b35d9d4879e5259c5c9e2259dadc587a1e9b75439aa7afa638389c2639",
+        "PL/pgSQL prepared parameters 413 {('00000', '-', '-'): 239, ('00000', '-', '42601'): 52, ('00000', '42P02', '42601'): 82, ('42P18', '-', '-'): 40} guards 23 5a42754d7a18f3cb819a82d2c899760606041479a486ab619b09312b2c50e338"
+      ],
+      "commandOutcomes": [
+        {
+          "count": 239,
+          "execute": "-",
+          "prepare": "00000",
+          "standalonePlan": "-"
+        },
+        {
+          "count": 52,
+          "execute": "42601",
+          "prepare": "00000",
+          "standalonePlan": "-"
+        },
+        {
+          "count": 82,
+          "execute": "42601",
+          "prepare": "00000",
+          "standalonePlan": "42P02"
+        },
+        {
+          "count": 40,
+          "execute": "-",
+          "prepare": "42P18",
+          "standalonePlan": "-"
+        }
+      ],
+      "helperBodies": 11,
+      "resolved": 413,
+      "script": "scripts/check_plpgsql_prepared_parameters_cli.py",
+      "scriptSha256": "b9b9fa28d775abb82dad63aedf9152d26fc6444ae5a4519672109c3a01009cb6",
+      "unsupportedControls": 23
+    },
+    "polymorphic_view_calls": {
+      "after": {
+        "invalid": 108,
+        "unsupported": 0,
+        "valid": 213
+      },
+      "baselineObservations": [
+        "Polymorphic view calls 321 23 {'00000': 213, '42601': 30, '42701': 5, '42883': 70, '42P10': 3} guards 14 2852feb20553e542320f91072a7afc5d955c38e8946973d39b60cf2f27c87bfb e54a0d41123f358d7f4fa576be34e50ff193521632b75990bcc38bf9cdd690c6"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 321,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Polymorphic view calls 321 23 {'00000': 213, '42601': 30, '42701': 5, '42883': 70, '42P10': 3} guards 14 2852feb20553e542320f91072a7afc5d955c38e8946973d39b60cf2f27c87bfb e54a0d41123f358d7f4fa576be34e50ff193521632b75990bcc38bf9cdd690c6"
+      ],
+      "originalViews": 1,
+      "resolved": 321,
+      "script": "scripts/check_polymorphic_view_calls_cli.py",
+      "scriptSha256": "e2a4c8d9e131538bf124386217a871e66e74c46f0d59c403fd74042a673fbd84",
+      "sqlstates": {
+        "00000": 213,
+        "42601": 30,
+        "42701": 5,
+        "42883": 70,
+        "42P10": 3
+      },
+      "unsupportedControls": 14,
+      "upstreamDeclarations": 23
+    },
+    "sequence_lookup": {
+      "additionalCases": 87,
+      "after": {
+        "invalid": 224,
+        "unsupported": 0,
+        "valid": 203
+      },
+      "baselineObservations": [
+        "absent 60",
+        "table 61",
+        "sequence 61",
+        "shadow 61",
+        "storage 42",
+        "namespace 30",
+        "denied 12",
+        "heap 30",
+        "temp-denied 18",
+        "Sequence lookup (427, {'00000': 203, '22003': 1, '22023': 37, '22P02': 3, '42501': 24, '42601': 6, '42704': 3, '42809': 56, '42P01': 70, '42P07': 24}, 129, 60, 19, '390b135afdbc99715ce9abb2a964b8611379ceff20a36b0105e0459c69319423')"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 427,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "absent 60",
+        "table 61",
+        "sequence 61",
+        "shadow 61",
+        "storage 42",
+        "namespace 30",
+        "denied 12",
+        "heap 30",
+        "temp-denied 18",
+        "Sequence lookup (427, {'00000': 203, '22003': 1, '22023': 37, '22P02': 3, '42501': 24, '42601': 6, '42704': 3, '42809': 56, '42P01': 70, '42P07': 24}, 129, 60, 19, '390b135afdbc99715ce9abb2a964b8611379ceff20a36b0105e0459c69319423')"
+      ],
+      "catalogChanges": 129,
+      "generatedCases": 288,
+      "generatedCommands": 42,
+      "resolved": 427,
+      "script": "scripts/check_sequence_lookup_cli.py",
+      "scriptSha256": "f581f07ad01200aad4eb8b02b0e857c99148d58f64afcd60d4d50a7551bca445",
+      "skipped": 60,
+      "sourceCommands": 52,
+      "sqlstates": {
+        "00000": 203,
+        "22003": 1,
+        "22023": 37,
+        "22P02": 3,
+        "42501": 24,
+        "42601": 6,
+        "42704": 3,
+        "42809": 56,
+        "42P01": 70,
+        "42P07": 24
+      },
+      "unsupportedControls": 19
+    },
+    "time_zone_offsets": {
+      "after": {
+        "invalid": 98,
+        "unsupported": 0,
+        "valid": 1062
+      },
+      "baselineObservations": [
+        "Time zone offsets 1160 61 6 {('compact', '00000'): 570, ('compact', '22023'): 12, ('role', '00000'): 282, ('role', '22023'): 84, ('session', '00000'): 210, ('session', '22023'): 2} 14 e828c4deb2e1709a0faa7b47a91c080f86662df0184050629e71a804f1ceefe5"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1160,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Time zone offsets 1160 61 6 {('compact', '00000'): 570, ('compact', '22023'): 12, ('role', '00000'): 282, ('role', '22023'): 84, ('session', '00000'): 210, ('session', '22023'): 2} 14 e828c4deb2e1709a0faa7b47a91c080f86662df0184050629e71a804f1ceefe5"
+      ],
+      "editsPerRoleContext": 61,
+      "outcomesByContext": {
+        "compact": {
+          "00000": 570,
+          "22023": 12
+        },
+        "role": {
+          "00000": 282,
+          "22023": 84
+        },
+        "session": {
+          "00000": 210,
+          "22023": 2
+        }
+      },
+      "resolved": 1160,
+      "roleContexts": 6,
+      "script": "scripts/check_time_zone_offsets_cli.py",
+      "scriptSha256": "050fb20424b94b3bab941db6f1cf036b6d80947fa2ea79e7bdc2b589a6b270fa",
+      "unsupportedControls": 14,
+      "upstreamCommands": 5
+    }
+  },
+  "countedChecks": [
+    "time_zone_offsets",
+    "sequence_lookup",
+    "polymorphic_view_calls",
+    "plpgsql_prepared_parameters"
+  ],
+  "netReduction": 2321,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 2321,
+  "scope": "Time zones use ordinary stock hooks. Sequences use namespace and ownership evidence. SQL views use a table inventory and installed routine. PL/pgSQL calls supply the dynamic text in a fresh session.",
+  "unit": "One statement or invocation per supplied context. Source and canonical spellings count together."
+}

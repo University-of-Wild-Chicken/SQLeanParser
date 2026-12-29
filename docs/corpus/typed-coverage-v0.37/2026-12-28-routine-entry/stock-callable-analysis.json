@@ -1,0 +1,182 @@
+{
+  "assuranceChecks": 108,
+  "binarySha256": "05c0bab59f220e2e5fa790526534d72dba8a21650c98e0cee2a0e8ed8512ce5f",
+  "decisionsSha256": "7f9f290fecc01b80728cbbcdbd2a0a65b64e1f9c5ae86525e96ba3f6c6df5e45",
+  "driverSha256": "7ff92f68224a15225bf6ff6ef02b8c49a233abfc13dad10ad9f7631b005b7e37",
+  "inputsSha256": "5d5d5d922b4e3550457363ed1e4003b120c733c1b002f8d67ae239ab6ced63be",
+  "inventorySha256": "63770b69a2816ece1bda441040662391c96c694af2a41212d1c7c524fd695e05",
+  "native": [
+    {
+      "effect": {
+        "after": {
+          "parallel": "safe",
+          "strict": true
+        },
+        "before": {
+          "parallel": "safe",
+          "strict": true
+        },
+        "inputs": [
+          23
+        ],
+        "name": "abs",
+        "oid": 1397
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "220de8b02ef771e3f1bee9045f632e1ab645e05a5a6ba9404fba66568e62deb4"
+    },
+    {
+      "effect": {
+        "after": {
+          "parallel": "safe",
+          "strict": true
+        },
+        "before": {
+          "parallel": "safe",
+          "strict": true
+        },
+        "inputs": [
+          23
+        ],
+        "name": "abs",
+        "oid": 1397
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "35b95b635ff598b053410e8035ff484c848700dd44125bdb0258841d5f27463e"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncWithArgs",
+      "sqlstate": "42883",
+      "statementSha256": "38fcdf41f63e652e4fec6912ed8b7fe458ca3bfe782cdaad64cc6b8fdc84ccc7"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncWithArgs",
+      "sqlstate": "42725",
+      "statementSha256": "3c2570dbbc6d822ab108a80944bd06fa799c9dbc6467d9883a9ef2bbd7b554ac"
+    },
+    {
+      "effect": null,
+      "source": "get_namespace_oid",
+      "sqlstate": "3F000",
+      "statementSha256": "3e5b4a3843ae77458bcbcf942476097be77d15e9765c09f4d1a0ff9e82435358"
+    },
+    {
+      "effect": null,
+      "source": "get_namespace_oid",
+      "sqlstate": "3F000",
+      "statementSha256": "400570c6b535137048ecc971fc8d649db688d6635a9c83e8c8c9946a6967eb2e"
+    },
+    {
+      "effect": {
+        "handler": 331,
+        "name": "witness_1",
+        "table": false
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "499564bafd30de917b7fbe299577440cdd0cf4dcffa844faea5ed5baa9d79b31"
+    },
+    {
+      "effect": null,
+      "source": "get_transform_oid",
+      "sqlstate": "42704",
+      "statementSha256": "6acb4f8a38e59bc6cda1d1cb945d0cc06ab2ba69b64bca223d3278c07b2daac3"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncWithArgs",
+      "sqlstate": "42725",
+      "statementSha256": "7066bd499b55dbd3ce8fd08795e81b0e8bbe761131b28020df8c6e57db212534"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncName",
+      "sqlstate": "42883",
+      "statementSha256": "87eb0d9d3e9615bc8d5fa4235284a36c4dbb97b04f6c56c0b06a3884e2936158"
+    },
+    {
+      "effect": {
+        "fromSql": 3721,
+        "language": 14,
+        "toSql": null,
+        "type": 23
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "a24477f9f7a94cdbc835dd17a91e091e2b4b9e1ca78230c69b30a363e8fef3e7"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncName",
+      "sqlstate": "42883",
+      "statementSha256": "a43b86902ce002dea2d8bd714c74e7b03678f83a9f8375cf530ab4fb1c75bb18"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncWithArgs",
+      "sqlstate": "42725",
+      "statementSha256": "bbd0dfd625f60b2488997bba9b53f206b7e6e6f61d9f028016e636fea3d86949"
+    },
+    {
+      "effect": null,
+      "source": "findDependentObjects",
+      "sqlstate": "2BP01",
+      "statementSha256": "cac938395350286729471abb37e6aa5c239463f5c62fc3cea4d65c604c1f24e6"
+    },
+    {
+      "effect": null,
+      "source": "LookupFuncWithArgs",
+      "sqlstate": "42883",
+      "statementSha256": "cf2ccfee3d7cb7c9888704662250d17a8777369799724996a5fec6c33141cce7"
+    },
+    {
+      "effect": {
+        "implementation": 1251,
+        "left": 0,
+        "name": "~",
+        "result": 23,
+        "right": 23,
+        "schema": "public"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "e79f82b466cdafc648760e89f69e0887eeb2ac5ae70d6d3dde15d3c895c4ad03"
+    }
+  ],
+  "pairs": 16,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "resolved": 14,
+      "retained": 2,
+      "states": {
+        "00000": 4,
+        "2BP01": 1,
+        "3F000": 2,
+        "42704": 1,
+        "42725": 3,
+        "42883": 3
+      }
+    },
+    "fresh": {
+      "resolved": 13,
+      "retained": 3,
+      "states": {
+        "00000": 5,
+        "2BP01": 1,
+        "42725": 3,
+        "42883": 4
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 16,
+      "states": {}
+    }
+  },
+  "serverVersion": 160015
+}

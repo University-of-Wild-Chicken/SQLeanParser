@@ -1,0 +1,3068 @@
+{
+  "changes": [
+    {
+      "canonical": "ALTER TEXT SEARCH CONFIGURATION \"witness_1\" DROP MAPPING FOR \"witness_1\";",
+      "index": 44,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "textsearch.catalog",
+          "message": "Supply text search parsers, dictionaries and token mappings"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": false,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "ALTER TEXT SEARCH CONFIGURATION witness_1 DROP MAPPING FOR witness_1",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "Text search declaration or edit failed under the reported catalog assumptions."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Independent PostgreSQL 16.15 UTF8 command as sqlean_test in postgres. Effective path pg_catalog, public. No event triggers or concurrent changes.",
+          "CREATE uses stock handlers, templates, default parser, English and simple mappings and the pinned tsearch_data samples. The target user schema exists and is empty. OID 16384 represents a fresh allocation.",
+          "ALTER uses the displayed owned target and dictionary identities. Configuration token types come from the default parser. Extension dictionaries start with the unmodified dict_int or dict_xsyn 1.0 options and xsyn_sample.rules is installed."
+        ],
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "searchBinding": {
+          "after": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "before": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "sqlstate": "22023"
+        },
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": false,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TEXT SEARCH CONFIGURATION \"witness_1\" DROP MAPPING IF EXISTS FOR \"witness_1\";",
+      "index": 266,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "textsearch.catalog",
+          "message": "Supply text search parsers, dictionaries and token mappings"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": true,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "ALTER TEXT SEARCH CONFIGURATION witness_1 DROP MAPPING IF EXISTS FOR witness_1",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "Text search declaration or edit failed under the reported catalog assumptions."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Independent PostgreSQL 16.15 UTF8 command as sqlean_test in postgres. Effective path pg_catalog, public. No event triggers or concurrent changes.",
+          "CREATE uses stock handlers, templates, default parser, English and simple mappings and the pinned tsearch_data samples. The target user schema exists and is empty. OID 16384 represents a fresh allocation.",
+          "ALTER uses the displayed owned target and dictionary identities. Configuration token types come from the default parser. Extension dictionaries start with the unmodified dict_int or dict_xsyn 1.0 options and xsyn_sample.rules is installed."
+        ],
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "searchBinding": {
+          "after": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "before": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "sqlstate": "22023"
+        },
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": true,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE COLLATION \"witness_1\" FROM \"witness_1\";",
+      "index": 335,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "create_collation.catalog",
+          "message": "Supply collationDefinitionState"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "CREATE COLLATION witness_1 FROM witness_1",
+      "static": {
+        "assurance": "declarative",
+        "collationBinding": {
+          "inserted": null,
+          "kind": "collation-registration",
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The collation declaration fails in the indicated host and schema environment."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public. The specified ordinary target schema exists, with no user collations, event triggers or concurrent changes.",
+          "The relevant stock collations and host provider facts follow the pinned PostgreSQL 16.15 profile, including ICU locale canonicalization and load errors, libc locales and library versions. A fresh collation identity is available.",
+          "This is a standalone registration. The projected result omits physical OIDs and dependencies. IF NOT EXISTS still checks the options and source."
+        ],
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE COLLATION IF NOT EXISTS \"witness_1\" FROM \"witness_1\";",
+      "index": 336,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "create_collation.catalog",
+          "message": "Supply collationDefinitionState"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": true,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "CREATE COLLATION IF NOT EXISTS witness_1 FROM witness_1",
+      "static": {
+        "assurance": "declarative",
+        "collationBinding": {
+          "inserted": null,
+          "kind": "collation-registration",
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The collation declaration fails in the indicated host and schema environment."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public. The specified ordinary target schema exists, with no user collations, event triggers or concurrent changes.",
+          "The relevant stock collations and host provider facts follow the pinned PostgreSQL 16.15 profile, including ICU locale canonicalization and load errors, libc locales and library versions. A fresh collation identity is available.",
+          "This is a standalone registration. The projected result omits physical OIDs and dependencies. IF NOT EXISTS still checks the options and source."
+        ],
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": true,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE COLLATION \"witness_1\".\"witness_1\" FROM \"witness_1\";",
+      "index": 2682,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "create_collation.catalog",
+          "message": "Supply collationDefinitionState"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1",
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "CREATE COLLATION witness_1 . witness_1 FROM witness_1",
+      "static": {
+        "assurance": "declarative",
+        "collationBinding": {
+          "inserted": null,
+          "kind": "collation-registration",
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The collation declaration fails in the indicated host and schema environment."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public. The specified ordinary target schema exists, with no user collations, event triggers or concurrent changes.",
+          "The relevant stock collations and host provider facts follow the pinned PostgreSQL 16.15 profile, including ICU locale canonicalization and load errors, libc locales and library versions. A fresh collation identity is available.",
+          "This is a standalone registration. The projected result omits physical OIDs and dependencies. IF NOT EXISTS still checks the options and source."
+        ],
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1",
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE COLLATION IF NOT EXISTS \"witness_1\".\"witness_1\" FROM \"witness_1\";",
+      "index": 2684,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "create_collation.catalog",
+          "message": "Supply collationDefinitionState"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": true,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1",
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "CREATE COLLATION IF NOT EXISTS witness_1 . witness_1 FROM witness_1",
+      "static": {
+        "assurance": "declarative",
+        "collationBinding": {
+          "inserted": null,
+          "kind": "collation-registration",
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The collation declaration fails in the indicated host and schema environment."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 UTF8 database postgres, bootstrap superuser sqlean_test, implicit pg_catalog before public. The specified ordinary target schema exists, with no user collations, event triggers or concurrent changes.",
+          "The relevant stock collations and host provider facts follow the pinned PostgreSQL 16.15 profile, including ICU locale canonicalization and load errors, libc locales and library versions. A fresh collation identity is available.",
+          "This is a standalone registration. The projected result omits physical OIDs and dependencies. IF NOT EXISTS still checks the options and source."
+        ],
+        "profile": "sqlean-pg16-create-collation-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 with stable namespace privileges, encoding and locale provider observations.",
+            "Schema resolution can fail before option checks. A conflicting option list leaves the first SQLSTATE open."
+          ],
+          "guarded": true,
+          "kind": "collation-definition-prerequisites",
+          "obligations": [
+            {
+              "field": "collationDefinitionState",
+              "type": "CollationDefinitionContract.State"
+            }
+          ],
+          "optionNames": [],
+          "resolution": "registration",
+          "source": [
+            "witness_1"
+          ],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1",
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TEXT SEARCH CONFIGURATION \"witness_1\" DROP MAPPING FOR \"witness_1\", \"witness_1\";",
+      "index": 4808,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "textsearch.catalog",
+          "message": "Supply text search parsers, dictionaries and token mappings"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": false,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "ALTER TEXT SEARCH CONFIGURATION witness_1 DROP MAPPING FOR witness_1 , witness_1",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "Text search declaration or edit failed under the reported catalog assumptions."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Independent PostgreSQL 16.15 UTF8 command as sqlean_test in postgres. Effective path pg_catalog, public. No event triggers or concurrent changes.",
+          "CREATE uses stock handlers, templates, default parser, English and simple mappings and the pinned tsearch_data samples. The target user schema exists and is empty. OID 16384 represents a fresh allocation.",
+          "ALTER uses the displayed owned target and dictionary identities. Configuration token types come from the default parser. Extension dictionaries start with the unmodified dict_int or dict_xsyn 1.0 options and xsyn_sample.rules is installed."
+        ],
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "searchBinding": {
+          "after": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "before": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "sqlstate": "22023"
+        },
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": false,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TEXT SEARCH CONFIGURATION \"witness_1\" DROP MAPPING IF EXISTS FOR \"witness_1\", \"witness_1\";",
+      "index": 4810,
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "textsearch.catalog",
+          "message": "Supply text search parsers, dictionaries and token mappings"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": true,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "unsupported"
+      },
+      "sql": "ALTER TEXT SEARCH CONFIGURATION witness_1 DROP MAPPING IF EXISTS FOR witness_1 , witness_1",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "Text search declaration or edit failed under the reported catalog assumptions."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Independent PostgreSQL 16.15 UTF8 command as sqlean_test in postgres. Effective path pg_catalog, public. No event triggers or concurrent changes.",
+          "CREATE uses stock handlers, templates, default parser, English and simple mappings and the pinned tsearch_data samples. The target user schema exists and is empty. OID 16384 represents a fresh allocation.",
+          "ALTER uses the displayed owned target and dictionary identities. Configuration token types come from the default parser. Extension dictionaries start with the unmodified dict_int or dict_xsyn 1.0 options and xsyn_sample.rules is installed."
+        ],
+        "profile": "sqlean-pg16-text-search-ddl-v0.1",
+        "searchBinding": {
+          "after": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "before": {
+            "configurations": [
+              {
+                "id": [
+                  "public",
+                  "witness_1"
+                ],
+                "mappings": [
+                  [
+                    "asciiword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "word",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "email",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "host",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "sfloat",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "version",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_numpart",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_part",
+                    [
+                      [
+                        "public",
+                        "ispell"
+                      ],
+                      [
+                        "public",
+                        "hunspell"
+                      ],
+                      [
+                        "public",
+                        "hunspell_long"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword_asciipart",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "numhword",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "asciihword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "hword",
+                    [
+                      [
+                        "pg_catalog",
+                        "english_stem"
+                      ]
+                    ]
+                  ],
+                  [
+                    "url_path",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "file",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "float",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "int",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ],
+                  [
+                    "uint",
+                    [
+                      [
+                        "pg_catalog",
+                        "simple"
+                      ]
+                    ]
+                  ]
+                ],
+                "owned": true,
+                "tokens": [
+                  "asciiword",
+                  "word",
+                  "numword",
+                  "email",
+                  "url",
+                  "host",
+                  "sfloat",
+                  "version",
+                  "hword_numpart",
+                  "hword_part",
+                  "hword_asciipart",
+                  "blank",
+                  "tag",
+                  "protocol",
+                  "numhword",
+                  "asciihword",
+                  "hword",
+                  "url_path",
+                  "file",
+                  "float",
+                  "int",
+                  "uint",
+                  "entity"
+                ]
+              }
+            ],
+            "database": "postgres",
+            "dictionaries": [
+              {
+                "id": [
+                  "pg_catalog",
+                  "simple"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "pg_catalog",
+                  "english_stem"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "other"
+              },
+              {
+                "id": [
+                  "public",
+                  "ispell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_long"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "hunspell_num"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "synonym"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              },
+              {
+                "id": [
+                  "public",
+                  "thesaurus"
+                ],
+                "options": [],
+                "owned": true,
+                "template": "simple"
+              }
+            ],
+            "namespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stopLists": [],
+            "synonymFiles": []
+          },
+          "sqlstate": "22023"
+        },
+        "staticContract": {
+          "action": "drop",
+          "dictionaries": [],
+          "ifExists": true,
+          "kind": "text-search-prerequisites",
+          "obligations": [
+            {
+              "field": "textSearchState",
+              "type": "TextSearchContract.State"
+            }
+          ],
+          "options": [],
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "witness_1"
+          ],
+          "tokens": [
+            "witness_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "current": {
+    "invalid": 3778,
+    "unsupported": 898,
+    "valid": 1528
+  },
+  "inputs": 6204,
+  "prior": {
+    "invalid": 3770,
+    "unsupported": 906,
+    "valid": 1528
+  },
+  "unchanged": 6196
+}

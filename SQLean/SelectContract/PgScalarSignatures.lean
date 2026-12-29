@@ -38,6 +38,8 @@ structure PgFormSelection where
 inductive PgFormError where
   | undefined | wrongType | wrongObject | syntax | badEncoding | encodingUnsupported | cannotCast | nonBoolean
   | booleanInput | invalidText | unsupported
+  | inputFailure (code : String)
+  | tooManyArguments
   deriving Repr, BEq, DecidableEq
 
 def PgFormError.sqlstate : PgFormError → Option String
@@ -45,6 +47,7 @@ def PgFormError.sqlstate : PgFormError → Option String
   | .syntax => some "42601" | .cannotCast => some "42846"
   | .wrongObject => some "42809" | .undefined => some "42883" | .wrongType | .nonBoolean => some "42804"
   | .booleanInput | .invalidText => some "22P02" | .unsupported => none
+  | .inputFailure code => some code | .tooManyArguments => some "54023"
 
 /-- These forms need the exact scalar descriptors when reached from the
 executable tier. Keep their full checker result through a scalar wrapper. -/
@@ -401,13 +404,120 @@ private def variadicArray (arg : ScalarInput) : Except PgFormError ScalarType :=
   | .catalogAtom .anyarray => throw .unsupported
   | _ => throw .wrongType
 
+/-- Each of these stock signatures requires anyarray in position one.
+An unknown literal can need polymorphic resolution. Leave catalog atoms
+to the catalog checker because PostgreSQL also has vector types. -/
+private def nonArrayDimensionArgument (path : List Name) (args : List ScalarInput) : Bool :=
+  match builtinName path, args with
+  | some fn, first :: rest =>
+    let signature :=
+      (["array_ndims","array_dims","cardinality"].contains fn && rest.isEmpty) ||
+      (["array_length","array_lower","array_upper"].contains fn && rest.length == 1)
+    signature && first.base.any fun t =>
+      match t with
+      | .array _ | .catalogAtom _ => false
+      | _ => true
+  | _, _ => false
+
+/-- A failed stock binding precedes contextual literal conversion. An
+explicit cast has already been checked by the argument traversal. Do not
+reject catalog-specific conversions or vector types outside this profile. -/
+def stockCallFailure? (path : List Name) (args : List ScalarInput) : Option (String × String) := do
+  if nonArrayDimensionArgument path args then
+    return ⟨"42883","The first argument of this array function must have an array type"⟩
+  let name ← builtinName path
+  if rankedCatalogCalls name args matches _ :: _ :: _ then
+    return ⟨"42725","More than one stock function matches the supplied argument types"⟩
+  if fixedTextNumericFunction name then
+    if args.length > 100 then
+      return ⟨"54023","A function call cannot have more than 100 arguments"⟩
+    -- Called only after selection fails. A nonempty candidate list before
+    -- ranking means ambiguity. In particular to_char(NULL, true) has no
+    -- candidate, whereas a text mask leaves multiple first-argument types.
+    let catalog := if functionNames.contains name then functionCatalog name else generatedOverloads name
+    if catalog.any (FunctionOverload.accepts args) then
+      return ⟨"42725","The unknown inputs do not select a unique stock overload"⟩
+    return ⟨"42883","No stock text or numeric function accepts these arguments"⟩
+  if (jsonKeyTypes name).isSome then
+    if args.length > 100 then
+      return ⟨"54023","A function call cannot have more than 100 arguments"⟩
+    return ⟨"42883","No stock JSON key or path function accepts these arguments"⟩
+  guard (["array_cat","array_replace","array_append","array_prepend","to_json","to_jsonb","jsonb_insert","jsonb_set_lax",
+          "jsonb_delete_path","jsonb_strip_nulls","jsonb_pretty","jsonb_object","jsonb_exists"].contains name)
+  guard (!args.any fun a => a.base.any fun t => t.arrayElement matches .catalogAtom _)
+  match name, args with
+  | "to_json", [.unknown _] | "to_jsonb", [.unknown _] =>
+    return ⟨"42804","An unknown input does not determine the polymorphic JSON argument type"⟩
+  | "array_append", [.unknown _,x] | "array_prepend", [x,.unknown _] =>
+    if x.base.any ScalarType.isArray then
+      return ⟨"42704","The supplied element has no corresponding array type"⟩
+  | "array_replace", [.unknown _,x,y] =>
+    -- When the element itself is an array the required array-of-array
+    -- OID does not exist. PostgreSQL stores multidimensional arrays under
+    -- the OID of a single array, independently of their dimensions.
+    if (conditionalBase [x,y]).any ScalarType.isArray then
+      return ⟨"42704","The replacement element has no corresponding array type"⟩
+  | _, _ => pure ()
+  return ⟨"42883","No stock array or JSON function accepts these arguments"⟩
+
+/-- Every pg_catalog overload of these names has provariadic = 0.
+An explicit VARIADIC clause suppresses expansion during lookup and
+leaves these fixed signatures eligible, including any default arguments.
+The catalog check covers every declaration under each name. -/
+def fixedArrayJsonFunction (name : Name) : Bool :=
+  ["cardinality", "array_ndims", "array_dims", "array_length", "array_lower", "array_upper",
+   "array_cat", "array_append", "array_prepend", "array_remove", "array_replace", "array_position",
+   "array_positions", "array_to_string", "string_to_array", "array_fill", "to_json", "to_jsonb",
+   "array_to_json", "jsonb_delete_path", "jsonb_strip_nulls", "jsonb_insert", "jsonb_set_lax",
+   "jsonb_set", "jsonb_pretty", "jsonb_object", "jsonb_exists"].contains name
+
+private def variadicInputs (args : List ScalarInput) (texts : List (Option String))
+    (targets : List ScalarType) (result : ExactType) : Except PgFormError PgFormSelection := do
+  -- Unknown literals run the selected input functions in argument order.
+  -- A literal key may require either text or text[] input.
+  unless (args.zip texts).all (fun (a,s) => a != .unknown false || s.isSome) do throw .unsupported
+  match positionalLiteralInputs targets texts with
+  | .accepted => return ⟨targets,result⟩
+  | .refused state => throw (.inputFailure state)
+  | .outside => throw .unsupported
+
+/-- Ordinary positional calls and explicitly marked calls consider the same
+overloads for these fixed signatures. Convert literals after ranking. -/
+def fixedCallSelection (path : List Name) (args : List ScalarInput) (texts : List (Option String)) :
+    Except PgFormError PgFormSelection := do
+  let some name := builtinName path | throw .unsupported
+  unless args.length == texts.length && (fixedArrayJsonFunction name || fixedTextNumericFunction name) do
+    throw .unsupported
+  if args.length > 100 then throw .tooManyArguments
+  let some selected := scalarCallOverload name args
+    | match stockCallFailure? path args with
+      | some (code,_) => throw (.inputFailure code)
+      | none => throw .unsupported
+  let some result := callSignature path args | throw .unsupported
+  variadicInputs args texts selected.inputs result
+
 /-- Resolve the stored signatures before checking the array argument.
 JSON object key count and format-string substitutions are execution checks.
 FORMAT treats a null array like an empty list, unlike CONCAT and the JSON
 constructors. Its single TEXT overload does not take a variadic argument. -/
-private def variadicForm (path : List Name) (args : List ScalarInput) :
+private def variadicForm (path : List Name) (args : List ScalarInput) (texts : List (Option String)) :
     Except PgFormError PgFormSelection := do
   let some name := builtinName path | throw .unsupported
+  if (jsonKeyTypes name).isSome then
+    if args.length > 100 then throw .tooManyArguments
+    let some selected := jsonKeyOverload name true args | throw .undefined
+    return ← variadicInputs args texts selected.inputs ⟨selected.output,true⟩
+  if fixedArrayJsonFunction name || fixedTextNumericFunction name then
+    return ← fixedCallSelection path args texts
+  -- The generated table excludes every name with a variadic or defaulted
+  -- competitor. Disabling expansion preserves the ordinary ranking.
+  -- An empty candidate list in this filtered inventory is inconclusive.
+  if !(exactBuiltinCatalog name).isEmpty then
+    if args.length > 100 then throw .tooManyArguments
+    let some fact := generatedCallOverload name args
+      | if rankedCatalogCalls name args matches _ :: _ :: _ then throw (.inputFailure "42725")
+        else throw .unsupported
+    return ← variadicInputs args texts fact.inputs ⟨fact.output,true⟩
   if args.isEmpty || args.length > 100 then throw .unsupported
   if name == "format" || name == "concat_ws" then
     let first :: rest := args | throw .unsupported
@@ -584,7 +694,7 @@ def pgFormSelection (form : PgScalarForm) (args : List ScalarInput) (texts : Lis
   if let .recordStar _ := form then throw .unsupported
   if let .quantifiedCall .variadic path labels [] := form then
     unless labels.all Option.isNone do throw .unsupported
-    return ← variadicForm path args
+    return ← variadicForm path args texts
   if let .bitLiteral hex digits := form then
     let allowed := if hex then "0123456789abcdefABCDEF" else "01"
     unless digits.toList.all allowed.toList.contains do throw .invalidText

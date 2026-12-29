@@ -111,8 +111,7 @@ def correctRelation (o : Object) : LabelNamedKind → Bool
   | .materializedView => o.kind == "m" | .sequence => o.kind == "S" | .column => ["r","p","f","m","v","c"].contains o.kind
   | _ => false
 
-def named (s : State) (kind : LabelNamedKind) (path : List Name) : Except Error (Object × Int) := do
-  unless supported kind do throw .kind
+private def namedObject (s : State) (kind : LabelNamedKind) (path : List Name) : Except Error (Object × Int) := do
   let cl := catalogOf kind
   if cl != "pg_class" then
     let [n] := path | throw .outside
@@ -131,6 +130,12 @@ def named (s : State) (kind : LabelNamedKind) (path : List Name) : Except Error 
     return (o,i)
   return (o,0)
 
+def named (s : State) (kind : LabelNamedKind) (path : List Name) : Except Error (Object × Int) :=
+  if supported kind then
+    if kind == .column && path.length < 2 then .error (.sql "42601")
+    else namedObject s kind path
+  else .error .kind
+
 private def labelRoutine (s : State) (k : LabelRoutineKind) (schema : Option Name) (name : Name)
     (args : Option (List Nat)) : Except Error (Object × Int) := do
     let matching := fun (ns : Name) => s.objects.filter (fun x => x.catalog == "pg_proc" && x.name == name &&
@@ -143,12 +148,37 @@ private def labelRoutine (s : State) (k : LabelRoutineKind) (schema : Option Nam
     unless ok do throw .outside
     return (o,0)
 
+/-- Array syntax selects a type's array OID. A domain over an array
+can be named directly, but it is not that array type. A scalar integer
+keyword still requires lookup, since the pg_catalog name can be rebound. -/
+private def writtenArray : RoutineTargetType → Bool
+  | .named ref | .modified ref .. => ref.lookupType.name.isArray
+  | _ => false
+
+/-- These obstructions do not depend on which provider is loaded.
+Provider selection can still determine the first SQLSTATE. -/
+inductive Obstruction where
+  | objectKind | columnPath | arrayDomain | oid (sqlstate : String)
+  deriving Repr
+
+def obstruction : LabelTarget → Option Obstruction
+  | .named k ids =>
+    if !supported k then some .objectKind
+    else if k == .column && ids.length < 2 then some .columnPath else none
+  | .writtenLargeObject raw =>
+    match largeObjectOidValue raw with
+    | .error code => some (.oid code)
+    | .ok _ => none
+  | .typeName domain t => if domain && t.name.isArray then some .arrayDomain else none
+  | .writtenType domain t => if domain && writtenArray t then some .arrayDomain else none
+  | _ => none
+
 def target (s : State) : LabelTarget → Except Error (Object × Int)
   | .named k ids => named s k ids
   | .writtenType d t => do
     let o ← (ConversionContract.addressType s.database (bindType s) (fun o => (o.schema,o.name,o.kind)) t).mapError
       (fun | .outside => .outside | .sql code => .sql code)
-    if d && o.kind != "d" then throw .kind
+    if d && (o.kind != "d" || writtenArray t) then throw .kind
     return (o,0)
   | .writtenLargeObject token => do
     let oid ← (largeObjectOidValue token).mapError Error.sql
@@ -156,7 +186,7 @@ def target (s : State) : LabelTarget → Except Error (Object × Int)
     return (o,0)
   | .typeName d t => do
     let some o := bindType s t | throw .outside
-    if d && o.kind != "d" then throw .kind
+    if d && (o.kind != "d" || t.name.isArray) then throw .kind
     return (o,0)
   | .largeObject oid => do
     let some o := s.objects.find? (fun x => x.catalog == "pg_largeobject" && x.oid == oid) | throw .outside
@@ -202,4 +232,74 @@ structure Certificate (state : Option State) (c : SecurityLabel) where
   input : legal inventory = true
   written : applyLabel inventory c = .ok (address,after)
   output : legal {inventory with labels := after} = true
+
+private theorem target_possible {s : State} {t : LabelTarget} {result : Object × Int}
+    (h : target s t = .ok result) : obstruction t = none := by
+  cases t with
+  | named k ids =>
+    rw [target, named] at h
+    split at h
+    next yes =>
+      split at h
+      · contradiction
+      next no => simp [obstruction, yes, no]
+    · contradiction
+  | writtenLargeObject raw =>
+    simp only [target, Bind.bind, Except.bind, Except.mapError] at h
+    cases e : largeObjectOidValue raw with
+    | ok => simp [obstruction, e]
+    | error => simp [e] at h
+  | typeName domain t =>
+    simp only [target, Bind.bind, Except.bind, throw, throwThe, MonadExceptOf.throw] at h
+    split at h
+    · split at h
+      · contradiction
+      next valid => simp [obstruction]; grind
+    · contradiction
+  | writtenType domain t =>
+    simp only [target, Bind.bind, Except.bind, throw, throwThe, MonadExceptOf.throw] at h
+    split at h
+    · contradiction
+    split at h
+    · contradiction
+    next valid => simp [obstruction]; grind
+  | _ => rfl
+
+theorem no_certificate_of_obstruction {c : SecurityLabel} {reason : Obstruction}
+    (excluded : obstruction c.target = some reason) (state : Option State) :
+    ¬ Nonempty (Certificate state c) := by
+  rintro ⟨cert⟩
+  have ok := cert.written
+  simp only [applyLabel, Bind.bind, Except.bind] at ok
+  split at ok
+  · contradiction
+  split at ok
+  · contradiction
+  next bound =>
+    have possible := target_possible bound
+    rw [excluded] at possible
+    contradiction
+
+/-- No provider can assign a label to a missing relation or one of its columns. -/
+theorem missingRelation {s : State} {cmd : SecurityLabel} {kind : LabelNamedKind}
+    {ids : List Name} {ns : Option Name} {n : Name}
+    (targeted : cmd.target = .named kind ids) (cls : catalogOf kind = "pg_class")
+    (parent : (if kind == .column then ids.dropLast else ids) = ns.toList ++ [n])
+    (miss : find s "pg_class" ns n = none) : ¬ Nonempty (Certificate (some s) cmd) := by
+  rintro ⟨cert⟩
+  have ok := cert.written
+  rw [← Option.some.inj cert.supplied] at ok
+  simp only [applyLabel,Bind.bind,Except.bind] at ok
+  split at ok
+  · contradiction
+  split at ok
+  · contradiction
+  next bound =>
+    rw [targeted,target,named] at bound
+    split at bound
+    · split at bound
+      · contradiction
+      cases ns <;> simp [namedObject,cls,parent,miss,Bind.bind,Except.bind,pure,Except.pure] at bound
+    · contradiction
+
 end SQLean.SecurityLabelContract

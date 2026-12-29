@@ -11,7 +11,13 @@ private def rankedCall (reg : Registry) (cmd : ProcedureCall) (inputs : List Sca
   | .absent => throw (invalid "postgresql.42883" "No procedure accepts the given argument types")
   | .ambiguous => throw (invalid "postgresql.42725" "More than one procedure remains after overload ranking")
   | .badInput code => throw (invalid ("postgresql." ++ code) "An unknown string failed its selected input conversion")
-  | .outside => throw fallback
+  | .outside =>
+    -- A procedure-only ranking cannot decide a function-only registry.
+    -- When all visible scalar signatures were checked against stock
+    -- implicit casts and none matched, lookup fails before the kind check.
+    match rankScalar reg cmd inputs with
+    | .absent => throw (invalid "postgresql.42883" "No routine accepts the given argument types")
+    | _ => throw fallback
 
 private def bindCall (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) :
     Except Failure { r // Binding reg cmd inputs r } := do

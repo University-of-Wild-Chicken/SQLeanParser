@@ -54,7 +54,7 @@ def search (s : NominalContract.Snapshot) (t : ObjectTypeName)
 
 def named (s : NominalContract.Snapshot) (schemas : Option (List Name)) (t : ObjectTypeName)
     (qualifiers : List Name) (args : List Advanced.Expr) : Option Result := do
-  let .named ns n := t.base.name | none
+  let (ns,n) ← lookupSpelling? t.base.name
   guard (Initial.nameOK n && ns.all Initial.nameOK && qualifiers.all Initial.nameOK)
   if let [db] := qualifiers then
     guard ns.isSome

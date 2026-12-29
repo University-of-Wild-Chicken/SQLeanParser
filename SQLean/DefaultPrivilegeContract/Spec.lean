@@ -83,17 +83,23 @@ def scopesOK (cmd : DefaultPrivileges) :=
   (cmd.scopes.map (fun s => s matches .roles _)).Nodup &&
     cmd.scopes.all (fun s => match s with | .roles xs => !xs.isEmpty | .schemas xs => !xs.isEmpty)
 
-def owners (s : RoleContract.State) (cmd : DefaultPrivileges) : Option (List Name) :=
+def ownerRoles (cmd : DefaultPrivileges) : List SchemaRole :=
   let opt := cmd.scopes.findSome? (fun clause => match clause with | .roles xs => some xs | _ => none)
-  (opt.getD [.currentUser]).mapM (RoleContract.targetName s)
+  opt.getD [.currentUser]
+
+def owners (s : RoleContract.State) (cmd : DefaultPrivileges) : Option (List Name) :=
+  (ownerRoles cmd).mapM (RoleContract.targetName s)
 
 def schemas (cmd : DefaultPrivileges) : List (Option Name) :=
   let ns := cmd.scopes.findSome? (fun clause => match clause with | .schemas xs => some xs | _ => none)
   (ns.map (List.map some)).getD [none]
 
+def beneficiary (s : RoleContract.State) : SchemaRole → Option (Option Name)
+  | .publicRole => some none
+  | r => (RoleContract.targetName s r).map some
+
 def beneficiaries (s : RoleContract.State) (cmd : DefaultPrivileges) : Option (List (Option Name)) :=
-  cmd.grantees.mapM fun r => match r with
-    | .publicRole => some none | _ => (RoleContract.targetName s r).map some
+  cmd.grantees.mapM (beneficiary s)
 
 def requested (cmd : DefaultPrivileges) : Option (List Name) := do
   let mask := rights cmd.kind
@@ -161,5 +167,82 @@ def Certificate.afterSequences {schemas : Option SchemaContract.Context} {roles 
     {registry : Option Registry} {seqs : Option SequenceContract.Inventory} {cmd : DefaultPrivileges}
     (c : Certificate schemas roles registry seqs cmd) : Option SequenceContract.Inventory :=
   (seqs : Option SequenceContract.Inventory).map (withSequenceDefaults c.after c.session.schema)
+
+/-- Duplicate scope options, an inadmissible privilege mask or a schema
+filter on schema defaults all prevent a transition independently of
+which lookup would be the first server error. -/
+inductive Defect where
+  | scope | privilege | namespace
+  deriving Repr, BEq
+
+def defect? (cmd : DefaultPrivileges) : Option Defect :=
+  if !scopesOK cmd then some .scope
+  else if (requested cmd).isNone then some .privilege
+  else if cmd.kind = .schemas ∧ schemas cmd ≠ [none] then some .namespace
+  else none
+
+theorem defect_excludes_certificate (bad : defect? cmd = some issue)
+    (cert : Certificate contexts roles templates seqs cmd) : False := by
+  obtain ⟨_,_,_,_,_,_,_,global,mask,_⟩ := cert.step.choices
+  have ok : defect? cmd = none := by
+    rcases global with h | h <;> simp [defect?,cert.step.scopes,mask,h]
+  rw [ok] at bad
+  contradiction
+
+private def current : SchemaRole → Bool
+  | .currentRole | .currentUser => true
+  | _ => false
+
+/-- A global template for the current role and only that role as a
+recipient. Its transition exists independently of the old ACL. The
+actual successor and dependency clearance still use the supplied rows. -/
+def selfTemplate (cmd : DefaultPrivileges) : Bool :=
+  scopesOK cmd && schemas cmd == [none] && (ownerRoles cmd).all current &&
+  !cmd.grantees.isEmpty && cmd.grantees.all current && (requested cmd).isSome
+
+private theorem resolveCurrent (f : SchemaRole → Option α) (x : α)
+    (user : f .currentUser = some x) (role : f .currentRole = some x)
+    (roles : List SchemaRole) (ok : roles.all current = true) :
+    roles.mapM f = some (roles.map fun _ => x) := by
+  induction roles with
+  | nil => rfl
+  | cons head tail ih =>
+    simp only [List.all_cons,Bool.and_eq_true] at ok
+    have found : f head = some x := by
+      have valid := ok.1
+      cases head <;> simp [current] at valid <;> assumption
+    simp [List.mapM_cons,found,ih ok.2]
+
+private theorem repeated (roles : List SchemaRole) (x : α) (p : α → Bool) (ok : p x = true) :
+    (roles.map fun _ => x).all p = true := by
+  induction roles <;> simp_all
+
+theorem selfTemplate_step (ok : selfTemplate cmd = true) (s : RoleContract.State)
+    (actor : RoleContract.Entry) (registry : Registry) (identity : actor.name = s.schema.currentUser)
+    (known : s.schema.roles.contains s.schema.currentUser = true) :
+    ∃ after, Valid s actor registry cmd after := by
+  simp only [selfTemplate,Bool.and_eq_true] at ok
+  obtain ⟨⟨⟨⟨⟨scope,ns⟩,creator⟩,nonempty⟩,recipient⟩,present⟩ := ok
+  have global : schemas cmd = [none] := eq_of_beq ns
+  have nonempty' : cmd.grantees ≠ [] := by intro h; simp [h] at nonempty
+  have auth : DatabaseContract.canOwn s actor s.schema.currentUser = true := by
+    simp [DatabaseContract.canOwn,identity]
+  let creators := (ownerRoles cmd).map fun _ => s.schema.currentUser
+  let recipients := cmd.grantees.map fun _ => some s.schema.currentUser
+  have ownerEq : owners s cmd = some creators :=
+    resolveCurrent (RoleContract.targetName s) _ rfl rfl _ creator
+  have recipientEq : beneficiaries s cmd = some recipients :=
+    resolveCurrent (beneficiary s) _ rfl rfl _ recipient
+  cases mask : requested cmd with
+  | none => simp [mask] at present
+  | some privileges =>
+    refine ⟨applied registry cmd creators privileges recipients,scope,?_⟩
+    refine ⟨creators,privileges,recipients,ownerEq,?_,?_,?_,.inr global,mask,recipientEq,?_,?_,.inr ?_,rfl⟩
+    · exact repeated _ _ _ known
+    · exact repeated _ _ _ auth
+    · rw [global]; rfl
+    · simp [recipients,nonempty']
+    · exact repeated _ _ _ known
+    · simp [recipients]
 
 end SQLean.DefaultPrivilegeContract

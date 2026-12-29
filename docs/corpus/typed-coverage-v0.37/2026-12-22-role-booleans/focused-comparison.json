@@ -1,0 +1,149 @@
+{
+  "afterParserSha256": "8bd3427520d039411903a5fdbcfafaa63fb53e4bf6b3b490899d73e2762c482d",
+  "beforeParserSha256": "bd544973770f2228ba19a7ac61091d753cf43329a892c5ac2767dbddb91a2b2b",
+  "checks": {
+    "drop_graph_reuse": {
+      "after": {
+        "invalid": 321,
+        "unsupported": 0,
+        "valid": 139
+      },
+      "baselineObservations": [
+        "DROP graph reuse 460 {'00000': 139, '2BP01': 69, '3F000': 3, '42501': 18, '42704': 62, '42725': 10, '42809': 50, '42883': 97, '42P01': 12} changes 53 guards 31 ef0596618b393675b5def185ef394f1122b0c474b8add810e3f04cf6e40e9917"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 460,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "DROP graph reuse 460 {'00000': 139, '2BP01': 69, '3F000': 3, '42501': 18, '42704': 62, '42725': 10, '42809': 50, '42883': 97, '42P01': 12} changes 53 guards 31 ef0596618b393675b5def185ef394f1122b0c474b8add810e3f04cf6e40e9917"
+      ],
+      "changed": 53,
+      "distinctPairs": 146,
+      "resolved": 460,
+      "script": "scripts/check_drop_graph_reuse_cli.py",
+      "scriptSha256": "6698594095113fe9f7ed1c9c39438a99c8ac26695c1050e24ad026d8de5b6427",
+      "sqlstates": {
+        "00000": 139,
+        "2BP01": 69,
+        "3F000": 3,
+        "42501": 18,
+        "42704": 62,
+        "42725": 10,
+        "42809": 50,
+        "42883": 97,
+        "42P01": 12
+      },
+      "unsupportedControls": 31
+    },
+    "plpgsql_domain_planning": {
+      "after": {
+        "invalid": 146,
+        "unsupported": 109,
+        "valid": 192
+      },
+      "baselineObservations": [
+        "PL/pgSQL domain planning 447 {'00000': 192, '23502': 53, '23514': 93, 'mixed': 109} {206: 7, 226: 16, 233: 18, 564: 73, 572: 73, 580: 35, 728: 50, 748: 50, 4099: 16} 03708e3685698639abdfcf4839ab1fd510eaa64d608421511596b4608e6d8ba5 d71eaea70be0efb17d0e7117ad017fb38ed2c5d5a123e7916310f47ce95e1633"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 447,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL domain planning 447 {'00000': 192, '23502': 53, '23514': 93, 'mixed': 109} {206: 7, 226: 16, 233: 18, 564: 73, 572: 73, 580: 35, 728: 50, 748: 50, 4099: 16} 03708e3685698639abdfcf4839ab1fd510eaa64d608421511596b4608e6d8ba5 d71eaea70be0efb17d0e7117ad017fb38ed2c5d5a123e7916310f47ce95e1633"
+      ],
+      "decisionsPerLine": {
+        "206": 7,
+        "226": 16,
+        "233": 18,
+        "564": 73,
+        "572": 73,
+        "580": 35,
+        "728": 50,
+        "748": 50,
+        "4099": 16
+      },
+      "resolved": 338,
+      "script": "scripts/check_plpgsql_domain_planning_cli.py",
+      "scriptSha256": "96ed51af7ba8d7e54464e58682f525cbccb1e6c2590c25abf9d4961f0c011789",
+      "sqlstates": {
+        "00000": 192,
+        "23502": 53,
+        "23514": 93
+      }
+    },
+    "polymorphic_input_calls": {
+      "additional": 83,
+      "after": {
+        "invalid": 56,
+        "unsupported": 0,
+        "valid": 41
+      },
+      "baselineObservations": [
+        "SQL input calls 97 14 {'00000': 41, '22003': 9, '22P02': 12, '42804': 15, '42883': 10, '42P13': 10} 78e7b92838c99dd1c63022e90f0864d15734e0eb6938c2fd06626bb3bae08d79 93fd8ac68276c8db8dc827b25fbdf55a54b1ebb5a4da5bdc34ecda9e8ea976b1"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 97,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL input calls 97 14 {'00000': 41, '22003': 9, '22P02': 12, '42804': 15, '42883': 10, '42P13': 10} 78e7b92838c99dd1c63022e90f0864d15734e0eb6938c2fd06626bb3bae08d79 93fd8ac68276c8db8dc827b25fbdf55a54b1ebb5a4da5bdc34ecda9e8ea976b1"
+      ],
+      "previouslyOpenUpstream": 14,
+      "resolved": 97,
+      "script": "scripts/check_polymorphic_input_calls_cli.py",
+      "scriptSha256": "cd285dc3089daca87804a60f7ec22d9a7aa99692d7b7db4bbe2574af3f7de734",
+      "sqlstates": {
+        "00000": 41,
+        "22003": 9,
+        "22P02": 12,
+        "42804": 15,
+        "42883": 10,
+        "42P13": 10
+      }
+    },
+    "role_boolean_settings": {
+      "additionalKeys": 22,
+      "after": {
+        "invalid": 302,
+        "unsupported": 0,
+        "valid": 683
+      },
+      "baselineObservations": [
+        "Role Boolean defaults 985 {'00000': 683, '22023': 302, 'changed': 551} c27ced2632fd8a1088af2e52b22aca69b902440d302e4718eb2ea5d755a12852"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 985,
+        "valid": 0
+      },
+      "booleanKeys": 43,
+      "candidateObservations": [
+        "Role Boolean defaults 985 {'00000': 683, '22023': 302, 'changed': 551} c27ced2632fd8a1088af2e52b22aca69b902440d302e4718eb2ea5d755a12852"
+      ],
+      "changed": 551,
+      "resolved": 985,
+      "script": "scripts/check_role_boolean_settings_cli.py",
+      "scriptSha256": "947ac1524f80035c23df26db21d0caa940bf9f222dbf4b8dd51b92e3e2c790b8",
+      "sqlstates": {
+        "00000": 683,
+        "22023": 302
+      }
+    }
+  },
+  "countedChecks": [
+    "role_boolean_settings",
+    "drop_graph_reuse",
+    "polymorphic_input_calls",
+    "plpgsql_domain_planning"
+  ],
+  "netReduction": 1880,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 1880,
+  "scope": "Role settings use partial and full catalog contexts. DROP uses the other dedicated graph. SQL calls use a complete singleton registry. PL/pgSQL bodies use supplied domains with missing arguments. Mixed outcomes stay deferred. Separate controls are excluded.",
+  "unit": "One statement or invocation per test context. Source and canonical spellings count together."
+}

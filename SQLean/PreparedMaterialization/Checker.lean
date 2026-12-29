@@ -29,6 +29,8 @@ def check (p : Profile) (st : Option State) (site : Option Site) (reg : Prepared
   if fuel == 0 then throw exhausted
   match hs : st, hx : site with
   | some s, some x =>
+    unless (reg.map (·.definition.name) ++ x.otherPrepared).Nodup do
+      throw (invalid "execute_into.catalog" "Prepared names must identify one session entry")
     if wf : legal x s then
       let ⟨id,resolved⟩ ← observe (target s x c)
       if occupied : MaterializationContract.occupied s id = true then

@@ -1,0 +1,2351 @@
+{
+  "after": {
+    "counts": {
+      "invalid": 7,
+      "unsupported": 282,
+      "valid": 370
+    },
+    "parserSha256": "9181115c9b438e43bf3206249db2e26ac40e177fa582f5dee25e70cadfca40e1"
+  },
+  "before": {
+    "counts": {
+      "invalid": 3,
+      "unsupported": 469,
+      "valid": 187
+    },
+    "parserSha256": "a60e13f7828e67f90bdfbd2aa053b72e9f68fff75f6802159e2b71228ddce219"
+  },
+  "cohortSha256": "8b35167061781c9d832b49f1d805c13f72cef788fc99c06abe2e723c92edd965",
+  "preservedDecisions": 190,
+  "resolved": [
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "preempt",
+          "pg_catalog",
+          "public"
+        ]
+      },
+      "canonicalSha256": "5be3a3eaa3bc623faa6d23d4718df6d9ee7a4925723742edf2f69f9993ffa7b5",
+      "line": 143,
+      "source": "contrib/amcheck/sql/check_btree.sql",
+      "sqlSha256": "1e130f40dc42e6b32486676c3b8b41d042bc0e3e91e29d3c33f46962c46900e1",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "b49a72dfc96111bbe6417a2b54f9186fd09bbb818a56cf9d875dde19551fdfc0",
+      "line": 347,
+      "source": "contrib/cube/sql/cube.sql",
+      "sqlSha256": "501a133e1f40649ee55d84e98b4ff642b5736d7e06206a22322a6769b277fae9",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "ISO"
+      },
+      "canonicalSha256": "989a8d7a95efe3b3d889e6291cf69fdd71ac0403dcd2c26f879bdfbc490f9893",
+      "line": 541,
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "6f1d5a53f89bdf11e94c1037aba84bd68a5844c32e79b5c3c896b5a209984f61",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "postgres"
+      },
+      "canonicalSha256": "5472c3bd5ac20f1539b4d728721f9550f7a356f5035c3ccddba95abaf805cf62",
+      "line": 542,
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "c42180fa7b0084b5b811354c14106ca2b26b78a4f5422d89512f64558f2c7110",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "warning"
+      },
+      "canonicalSha256": "583c21f8bfe703ff10e2fd1d3d30b73b7ee685682bc9375f8c404c75c0acfb92",
+      "line": 9,
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "08d4dc62214a894ed0291149552249f25ba4c173e922352f3f79f3289f29e15f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "5894e1ab48624a96684ea6c2c3177fe157d795549b417fb7528e265a60266117",
+      "line": 185,
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "0a47f080e0c24c2cb507c031e1ecc4b2f7daad9761916fb1a90a214b95c8ee3d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1MB"
+      },
+      "canonicalSha256": "1970503e05b0a0e16e7e3da46ca63bf35b1797ae60272d8ed8bd944101913d28",
+      "line": 215,
+      "source": "contrib/pg_stat_statements/sql/utility.sql",
+      "sqlSha256": "d3d0aab8200534c35674dbc3bed1d853c334bc3baa06b555e94f18296ee7ae3b",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1MB"
+      },
+      "canonicalSha256": "1970503e05b0a0e16e7e3da46ca63bf35b1797ae60272d8ed8bd944101913d28",
+      "line": 216,
+      "source": "contrib/pg_stat_statements/sql/utility.sql",
+      "sqlSha256": "0aafa9986e392ffae8b3e0e4ab581b554e29bed29f6c019fe2c032460efca55c",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2MB"
+      },
+      "canonicalSha256": "6f7f38e8dc44b12634fa32be61e18afd243707cc036851b66a9a0a7f090ec832",
+      "line": 217,
+      "source": "contrib/pg_stat_statements/sql/utility.sql",
+      "sqlSha256": "6de94c1e67baf24dd45eacb6a592c4f70322bbb2af3b5a9869de399aeec18a92",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "b49a72dfc96111bbe6417a2b54f9186fd09bbb818a56cf9d875dde19551fdfc0",
+      "line": 13,
+      "source": "contrib/pg_trgm/sql/pg_trgm.sql",
+      "sqlSha256": "ea5760fb59df4b92444891afbb5d4e01af78bff0d229b6bcfa97f558bfd16348",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "error"
+      },
+      "canonicalSha256": "114e187b13ecd2a70897c199aa04532695572077c7fe86dab89d62504d8c4f67",
+      "line": 3370,
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "4be156996a4974af7027340ac116af33f10493b1ac122c5331e1a443ace6dc77",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "10"
+      },
+      "canonicalSha256": "8f5bd2b1ae9403d881d628f8c46922d39256c8e3df54f07067cdabda65c155b5",
+      "line": 4181,
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "bd887e849b97682eadbacc849a02dbf2ba778eebe8c256589c214cb65d8fa2c9",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "regtest_schema_1",
+          "regtest_schema_2",
+          "public"
+        ]
+      },
+      "canonicalSha256": "a2e1c58d9ca9e67e47d8bb280724aef37182b9c435ca01c3f85f79f682bb5d60",
+      "line": 27,
+      "source": "contrib/sepgsql/sql/alter.sql",
+      "sqlSha256": "9e9e9af42bb777e2bc845dd907fa7cb95946e42ecb610d7ac91f4ec3f5c41579",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "log"
+      },
+      "canonicalSha256": "4e5e516400c0e6a32f39794acd4bbf05bc14664600ef0cf9c854b6be7e1bb65c",
+      "line": 53,
+      "source": "contrib/sepgsql/sql/alter.sql",
+      "sqlSha256": "3523e15eebfd7886e5fd3b56a22dd3a7db8de38155e68d885836d1a1c955d153",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "regtest_schema",
+          "regtest_schema_2",
+          "public"
+        ]
+      },
+      "canonicalSha256": "dd2ee4f3fa0897511e611e0248888cb17f94b37174ab9c54c9b1c93b942aa4f1",
+      "line": 104,
+      "source": "contrib/sepgsql/sql/alter.sql",
+      "sqlSha256": "7f2d2647b021e4da698f471f2114ad5362f75329ef7ad8c8e78b5a91863a9cab",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "regtest_schema",
+          "public"
+        ]
+      },
+      "canonicalSha256": "dfe6cc8b4108d6900ab72f6b7e82908695ec892f0022cb0926a763b56ec80b74",
+      "line": 27,
+      "source": "contrib/sepgsql/sql/ddl.sql",
+      "sqlSha256": "3b8d1ac9c117f9268014b313d3d09f9b392cda46c7910024bbcb3cfae4edf9b8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "my_schema_1",
+          "my_schema_2",
+          "public"
+        ]
+      },
+      "canonicalSha256": "87ec7d8b0be1463df66be2230cbb3f999883df4e1e990e9fc054f9626e0dd822",
+      "line": 240,
+      "source": "contrib/sepgsql/sql/dml.sql",
+      "sqlSha256": "c303f173a2652bd33b46f5d34c4f40416cc04c1f571847d34a51626dd6db316c",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "log"
+      },
+      "canonicalSha256": "4e5e516400c0e6a32f39794acd4bbf05bc14664600ef0cf9c854b6be7e1bb65c",
+      "line": 145,
+      "source": "contrib/sepgsql/sql/label.sql",
+      "sqlSha256": "734de792aecfdd583427e98fa1fd346fe02fa65c52c7dd02bf1f12742727c316",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "c87263e342a1cb47bc1e0f78352b37ba2f647e2648f00cdf9550b8f8e7fe7072",
+      "line": 2,
+      "source": "contrib/test_decoding/sql/ddl.sql",
+      "sqlSha256": "acd94455a0cd808ca5bc3fbe66064d43041131ac631e9db91ff4348ad6c748e6",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "notice"
+      },
+      "canonicalSha256": "faa4145cb8557d9e736296863185ba100e3f02c092f59ef944101f52ec0eabe2",
+      "line": 17,
+      "source": "src/test/modules/dummy_index_am/sql/reloptions.sql",
+      "sqlSha256": "bf571a6e995f7fe84afe4c0c026ee851fcc682ec47e833fad92b8fcd3e88ee1d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "error"
+      },
+      "canonicalSha256": "b9615dd69276bdaf727c737a8e330b0474bdd4be8b395fb21e2b338179cc8092",
+      "line": 78,
+      "source": "src/test/modules/dummy_seclabel/sql/dummy_seclabel.sql",
+      "sqlSha256": "8b9e3074150f9cd42fccaa3d7801e470a8799e00458ae3bd0d68697dbee0bbb7",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "8MB"
+      },
+      "canonicalSha256": "0361b78622a0231970e47dd203a12da03d386e97296230932ca6200f05c8e8a0",
+      "line": 56,
+      "source": "src/test/modules/test_oat_hooks/sql/test_oat_hooks.sql",
+      "sqlSha256": "e04afa14a1814d40cd0ce168d8feb34ae71ab57ebd0cbc4c5d559b5e9f0e5d39",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "ISO"
+      },
+      "canonicalSha256": "f6a05a66ca4d84ae40cedc3efee320a9d477c58784cc62e828222bf9988228eb",
+      "line": 45,
+      "source": "src/test/modules/unsafe_tests/sql/guc_privs.sql",
+      "sqlSha256": "b65484b2a3f29cbbd771d70ad2417d110eda8ecec15483d7c8511f812da36717",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "error"
+      },
+      "canonicalSha256": "b9615dd69276bdaf727c737a8e330b0474bdd4be8b395fb21e2b338179cc8092",
+      "line": 52,
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "280f413c95734c70f27e06ddf793cd3f0e05aa2b632bda34b1669cd5e0cb865d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "b0b0123ab8601757988a8f56a559c42d525c6af0c9014030c2227a2ded612b8b",
+      "line": 370,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "bbc8c2f0293fc75b6ecfaae35c0f471c0b3e41802a2ec9eb5e81bf4ec03ec4d8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 786,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "5ad932f42a322ae6037f49bffe29b0b160a84502fa5b209ae31efecb083b14f3",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 787,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "91f3868983f2073d2af9023f3c05e8fde1e55cc5ac9c26ac38830def8be9efd9",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "86c3b5a2a39872aadd5dca7c8ffa9973c2c64412ebc7ee8721e664a7a21fd11b",
+      "line": 789,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "d15984eeebf0f8bdb30c91875d5aa335b87d5024580b1ead22afa2829aff05af",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2"
+      },
+      "canonicalSha256": "45378906255953f00a30b9dfac1d4131489f974ad8c2272ff30b3c1371cc978d",
+      "line": 791,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "756231a7b28a723624daef9fb6de54a449b5a89300e3c61d04ce6db76c726031",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "f1b423dde9b62e99ffa9b43a6a572a1f6c9a6f1fe63c92217ae2c11e437cb377",
+      "line": 828,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "a6bec838b48054c08de53ca52b0520d4a56afe7c9a871e97cdb787b3bd164bf8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "88c013860da736e9b862baa88fec662f8137ab0cb91ab4d7fbedf51961179b26",
+      "line": 1245,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "5a2322d87133a54ca3a80551f616decfc3773aaca7a374b36c3e0a0f430479af",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4"
+      },
+      "canonicalSha256": "26f474f894dc2bfaa8ed8bce9a3554b783b4193a7234b292235a0982549ec05f",
+      "line": 1246,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "c2f09e45b2f1a518aed1e5dbc1c98ce0244851078fe797f40813941e2930f952",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 1295,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "33dfd800360e5a5c97954a707fdcc6a6a1731e8d509d5fb86b0ec6224baf8911",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 1296,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "ff172dba124d995f7ccc7d5a01698c480a193b19b0bcfba6f613bb9f399dce2c",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "86c3b5a2a39872aadd5dca7c8ffa9973c2c64412ebc7ee8721e664a7a21fd11b",
+      "line": 1297,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "2fef57edc27c2ad14280964dee1f0a94a268b7679844ce5707a8aaa9fe060c23",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4"
+      },
+      "canonicalSha256": "542fb553518a045c55ba390e64abdb71328a62f453e9af2724e7ba7d48e6e902",
+      "line": 1298,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "76d1ce03a0ce2ee918db97b45ad0cfafb61e96ad742889a9f14f5a48c7e7a5be",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "64kB"
+      },
+      "canonicalSha256": "91e586f944af2fd2be52e66f854b1c99e27164c27d789fa00cd506821e83ca64",
+      "line": 1367,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "249acc4e2ec1b3d80b7d03e0170abbb5463e967e625c754290c072b41a51e356",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restore"
+      },
+      "canonicalSha256": "73ce24d53bc80b0298f13c073b49e52b5db6e58c20e9b739d34902a3dff87399",
+      "line": 1374,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "480fd22b10ba1749787ee63d7e3e1dab5c340eb995a215ad126ae92368124a8a",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "13ad3f2e27e8870bf08380ae6fd870bf773a2e7acf1958b4d3971b21add1bd59",
+      "line": 1396,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "7a6a401da6fa5ba73bb4d888d9a476c33fedf4b4ce2dd99036fa2b164d7574e8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restore"
+      },
+      "canonicalSha256": "6b3385a62491dfb7205a3c95f933c980872ff5c2cb6c9e9ab002b7a3895c5f73",
+      "line": 1417,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "9908cd2ecfb8699e9db589e263e96669357b5e4c49956aa985adf8b768630d9b",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "alt_nsp1",
+          "public"
+        ]
+      },
+      "canonicalSha256": "7e9522e466d786a48c46eac8339befd1ac421956b50b094fe67ad46e5c81930b",
+      "line": 34,
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "c57c25cf9f71f4e4f90b635baf93f22f4fcf0e14424ea862d0e522d6648704c3",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "partition"
+      },
+      "canonicalSha256": "7586ae03948c3475b3a44781bea1fedac2d0e7279f9f3915573c5b7de5a64f4e",
+      "line": 447,
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "68ab07a25ce2aa5f06f1b738a731fcdc0d821299ce32263c4ef85c72fdfdf366",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "error"
+      },
+      "canonicalSha256": "114e187b13ecd2a70897c199aa04532695572077c7fe86dab89d62504d8c4f67",
+      "line": 3109,
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "b6d3a02a1e5c7f8f60b6a56c5533bfd3e37b8ee7e3f17236855d5734eb45bb9c",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "64kB"
+      },
+      "canonicalSha256": "cc12902ccc4421374219d7dbf1d55de1950e3c8bee870c56a4832ac0d9f9dc35",
+      "line": 30,
+      "source": "src/test/regress/sql/bitmapops.sql",
+      "sqlSha256": "2d33d586cf8a59a3868db3eabf43b2a50ab3813a36d5ab4ea3f9aa8ff7fa3202",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": null,
+        "style": "ISO"
+      },
+      "canonicalSha256": "3d53bacea0430e513af18dcee7e03957d667bc919f0f699ee087e6420df76ce5",
+      "line": 428,
+      "source": "src/test/regress/sql/brin_multi.sql",
+      "sqlSha256": "c577885b157dc28d8ad4ef6bf5c507eb35d07882a9c7d4069df2e5ddf94229b6",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1MB"
+      },
+      "canonicalSha256": "aea53980e686113ea58d3ca5de7964d8c0bfaa2432d745fe2d950ff941c1ac1d",
+      "line": 259,
+      "source": "src/test/regress/sql/cluster.sql",
+      "sqlSha256": "32b5f8f29552ef7f1b3a679fc7651b2824ec2c8864de694dc04f4ad914265e4e",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "warning"
+      },
+      "canonicalSha256": "583c21f8bfe703ff10e2fd1d3d30b73b7ee685682bc9375f8c404c75c0acfb92",
+      "line": 360,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "d1420d50e6b3876a5f054ee2a1290ce1e0391ceff104a1e1603a70044f91fc73",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "disabled"
+      },
+      "canonicalSha256": "0c58c043da9031bffe34b29736382ab89956c435c095412d8450d489c3ee165f",
+      "line": 361,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "0c21f8d69f3452d7def0abb6055726de5f7b72ec535f7e4cc5e17f2456f05e77",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "error"
+      },
+      "canonicalSha256": "007a1216cb80b9f923656621918643b0fb603f4ec7a945162b5be72f86cf983a",
+      "line": 381,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "bea5d766dcf233bbb5cb219c8fc9adf2c0b76355ac388c28f0676a5613c34c00",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "warning"
+      },
+      "canonicalSha256": "583c21f8bfe703ff10e2fd1d3d30b73b7ee685682bc9375f8c404c75c0acfb92",
+      "line": 469,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "423c36746a7a7afdef322a0133493bf184f42917f48cd82fc91ae389c056d2ce",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "f1b423dde9b62e99ffa9b43a6a572a1f6c9a6f1fe63c92217ae2c11e437cb377",
+      "line": 933,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "8300c867cb1a994e2f22032d7b3598fb5f1a99fef25a8bd3d76308d24e9ae0a9",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "warning"
+      },
+      "canonicalSha256": "583c21f8bfe703ff10e2fd1d3d30b73b7ee685682bc9375f8c404c75c0acfb92",
+      "line": 989,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "b92689d6a65df3bcfdaad2693bb0a593f0d9dc5e10bb9689bda60110382eda7a",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "pglz"
+      },
+      "canonicalSha256": "8ccbaf60e1a6f397fa2df82caebb0261b2d143c3017de2ec0e0d4a075979b0d1",
+      "line": 4,
+      "source": "src/test/regress/sql/compression.sql",
+      "sqlSha256": "925e49d588af035aa985026ebd3e77526dc5b8fb7dfaf13ab21011b417098336",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "refuse",
+        "sqlState": "22023"
+      },
+      "canonicalSha256": "29e8e530a1e73f15eb2ba52d1bc76cee933451a7d67b12b69b3941011cd25434",
+      "line": 101,
+      "source": "src/test/regress/sql/compression.sql",
+      "sqlSha256": "e604fd0a8eda8a35eeb03773e8f0f7366e9b37f25c4e52300df46a9e4cd7e315",
+      "sqlState": "22023",
+      "status": "invalid"
+    },
+    {
+      "action": {
+        "kind": "refuse",
+        "sqlState": "22023"
+      },
+      "canonicalSha256": "567cc3d3f15d8441b218a6e355946f7565d6cf22f9f38a3785ac8cb9b7e2ae13",
+      "line": 102,
+      "source": "src/test/regress/sql/compression.sql",
+      "sqlSha256": "db34e5e96bb7b9625ebb470d41b2b566b6dd7f43f2c3cb60237a603fdbe0ca45",
+      "sqlState": "22023",
+      "status": "invalid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "lz4"
+      },
+      "canonicalSha256": "baedf89ee4405e9f95876e542b05b6f01c39c7459e930af127878e5b6a5a4ced",
+      "line": 103,
+      "source": "src/test/regress/sql/compression.sql",
+      "sqlSha256": "2f4ec8652db640c35579318e2a8344815aaa7b751db051db8c7a7ff14fdb353f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "temp_func_test",
+          "public"
+        ]
+      },
+      "canonicalSha256": "5bd5b9ed22a016960dbe63cf12e7b8991a3fc810f178429e3e550a913d981d5a",
+      "line": 14,
+      "source": "src/test/regress/sql/create_function_sql.sql",
+      "sqlSha256": "80e174768928a8a6e39526349f6f0ac010a2b5e61ca547d8ae6698c42ab0da48",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1MB"
+      },
+      "canonicalSha256": "aea53980e686113ea58d3ca5de7964d8c0bfaa2432d745fe2d950ff941c1ac1d",
+      "line": 374,
+      "source": "src/test/regress/sql/create_index.sql",
+      "sqlSha256": "492002f95366f2b1df83557cd21980615f6a6968b6dad0959f516c92f791d984",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "ctl_schema",
+          "public"
+        ]
+      },
+      "canonicalSha256": "7ae6da2072bbb21bda6f3070bf4813dddec0e5954b7100ea8dec5261808a9c30",
+      "line": 189,
+      "source": "src/test/regress/sql/create_table_like.sql",
+      "sqlSha256": "447471b697c1cf9f78f1d34b2c7af5958c7fd1ad19e6d4a0b60d11b27872c6aa",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "temp_view_test",
+          "public"
+        ]
+      },
+      "canonicalSha256": "462792921dc64b48da843f3e5a11e4447be65fe4be76b1e6c0d93e931e1ceb28",
+      "line": 125,
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "02b9575737a87577db652db0d5e13b655a57b4bc8a693f72aade3a7ec73587e8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "testviewschm2",
+          "public"
+        ]
+      },
+      "canonicalSha256": "9ec17a6060918e86663fd7739d9f04b5774cb6a6b002812db379a5fd2137cc90",
+      "line": 195,
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "8880359504954b65ae5163679da6c09d88179e4198da45bfaa2349e1ccba69e8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "YMD",
+        "style": null
+      },
+      "canonicalSha256": "e6cd2611e22371cd746643c50ee68086557d67d954efd1bc7284c3505657a554",
+      "line": 37,
+      "source": "src/test/regress/sql/date.sql",
+      "sqlSha256": "d1897b3bd9453f16784430852ff8dd6ccebed4df93ac5d6189eddb740953c659",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": null
+      },
+      "canonicalSha256": "4dd1103fd9eda8f3467df426137c5c7e819a68f7f8514304b1555402f07cf326",
+      "line": 88,
+      "source": "src/test/regress/sql/date.sql",
+      "sqlSha256": "0fe918b9e89fd895a477244e7ecf1fca8b334143167eb032d7f5961accb05771",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": null
+      },
+      "canonicalSha256": "c0aa2b1462a604802e736316926587bb56079225e3d0410a90fdfab9b2c30e46",
+      "line": 139,
+      "source": "src/test/regress/sql/date.sql",
+      "sqlSha256": "fe3012b034f54523801871f6027aef77470c6ac1599795aef7c8d3d09e70b11a",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 127,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "92b22a565c865b61e417d3d1aa8263393115322463819accf3b41d96e1991fb6",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 128,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "67ed00b5b2dc3fa40ade60ab024a62b379385c235172236675ca95addf5ae0e3",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "86c3b5a2a39872aadd5dca7c8ffa9973c2c64412ebc7ee8721e664a7a21fd11b",
+      "line": 129,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "ec83254b547c1294db74445e40d4e62e7aa48f2e70a0b52a522c13214632585f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4"
+      },
+      "canonicalSha256": "542fb553518a045c55ba390e64abdb71328a62f453e9af2724e7ba7d48e6e902",
+      "line": 130,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "b7ee7bfeb880c38a40d3903afcb332845599c1c984bd1139ec6a1dc18b03a6c2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "-1"
+      },
+      "canonicalSha256": "1f65aa8676d4c668b6ba7a507cb1bf3ee326b04b51b969399443d263f002fdb2",
+      "line": 235,
+      "source": "src/test/regress/sql/float8.sql",
+      "sqlSha256": "d3d6714596507fa2c4286733d1b68d2361249ca75315bf589a07f809fc01dc0f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1000"
+      },
+      "canonicalSha256": "36c3a13fbdf2e641441c2bfa8ec9960b980bb5b253f9baa3c2bebc7d9a1d52fa",
+      "line": 45,
+      "source": "src/test/regress/sql/gin.sql",
+      "sqlSha256": "f95b83715991fed9f7d08d4cd9789079c654c2716576b11a9ed3d93ffb101013",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1"
+      },
+      "canonicalSha256": "81898825eff895284dd435db613b7d98eae899d96e92d1bdb9324f0c5576a73c",
+      "line": 450,
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "530b0e47c19b06b93fbc3b7c1bf986e3c2c8ace22eec91b3b854ef22ae2c1471",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "64kB"
+      },
+      "canonicalSha256": "91e586f944af2fd2be52e66f854b1c99e27164c27d789fa00cd506821e83ca64",
+      "line": 451,
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "58f7dd855055a2c3d8b2a1d4f6ee466bfb92f1bfa91785557ca99b36a7c2face",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "384kB"
+      },
+      "canonicalSha256": "8590213d7df54c67c996e58c8f72c58740a6285b7430302d54a9929db22507fd",
+      "line": 465,
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "ee8a2cbbf21a13f6b6d53d010aac3030e69bbb0197da92a681059f8c1a2821d1",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restore"
+      },
+      "canonicalSha256": "1b7957426abd88b5b068d70fc8837ba58042a1a8c4789f9187089476ccf60c3b",
+      "line": 546,
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "f1cbe0239d27448de52b8cc9cf027b71527d3e68d974522b28db3dd8634bb1fd",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "40ms"
+      },
+      "canonicalSha256": "fcce173dc8b1e241d9dd6d09b9ee91dad2f5c54fe88644d23ced6456402543d2",
+      "line": 6,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "80b176de8031ed65d2c2b622f6cfa5b19abd82767ccdf29f3d5277640fe18ac2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "YMD",
+        "style": "ISO"
+      },
+      "canonicalSha256": "13afb0b4c213552006c857c2540197e237e4713e787fc8ea86571d50607204a2",
+      "line": 7,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "05cfbb331c3c3ab580a415fa0e22e377d6c8d3ff2048983abff1e76f0b561adb",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "50ms"
+      },
+      "canonicalSha256": "90e05889f86c417ab5bb44dffa2c1a21e34d4e85fd2d7fcbb5f5e5fc15169370",
+      "line": 13,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "79df6fbe923058f1af07dc3e871e090ec21ed7aad8c56a41dc0375d6f999c0b7",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": null,
+        "style": "SQL"
+      },
+      "canonicalSha256": "b114078aad9d2fd0b0cb9b3faa08f2134f2689befbf1c5940dde93de15b1e1f9",
+      "line": 15,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "c355748126a924e68acad0f472730f4f3748236f00be2806bf5c21870bdfe8dd",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "60ms"
+      },
+      "canonicalSha256": "ba1eadcf74fc6f338c67601a868e689fc7fa65e9591b68406d8146a573555907",
+      "line": 33,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "323f8a354ecedadc015987cfe3767dcdd2110546fcc36d818589d3572f0dfb83",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "German"
+      },
+      "canonicalSha256": "7cc9b9dd614f51902433eef17efe247769a5fb2641d590b18942738fadaad0fd",
+      "line": 35,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "dbd966815261571a886695a9889ecc726a617fc6181850fb5e8615e952fb0032",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "70ms"
+      },
+      "canonicalSha256": "3666610bf744ff9f531145035748574e2dc3bf30f53682d3b4368b15e7d7b35d",
+      "line": 45,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "e80cd6f0d676f81a3b4f1cb984ff2e78a73febe65e123ecb8d8348bafb4ff9cf",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": null
+      },
+      "canonicalSha256": "243086426c1ed4c3a735b18b1d231c547237bc9324c979c4d7f462a6e3bf9a2f",
+      "line": 46,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "e33a38787ce7faf61052e3c626e7e839fe65b266c2c5123681710bb9a54bd045",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "80100us"
+      },
+      "canonicalSha256": "6caa750a4df981f1472f9ade81ca9d6c875e4a78f0ffececf0a7a36fccfa1213",
+      "line": 50,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "c891f6efc2d874ca0071115dfc6c1be3960ed87c8846ae21721c602454bf0797",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "German"
+      },
+      "canonicalSha256": "f5e321f03c88c952b2f478292ae9c88891c7b564693f2d2115b837391a57080a",
+      "line": 52,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "b83e35cfab666ffb8f83ea3ac8bc726245d409077bb958ab44bd97350ff5a1a2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "900us"
+      },
+      "canonicalSha256": "c2411bc6f565c456c40427eb526c1a37aa4a8962c1ce252fada506c8a4922a75",
+      "line": 59,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "ea256ea5fc44b736a2f3b3cad7e620da89eff6012ca7ca48e4dde99e110405bc",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "YMD",
+        "style": "SQL"
+      },
+      "canonicalSha256": "6c87eb9e7fe054ecd71470bb9caa3f4adb579b811ac7de1b43bfa7364b1f8f54",
+      "line": 60,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "01037933652609e4e520d5dcbfdf214395daec59b80c84daa1971b22646aa576",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "100ms"
+      },
+      "canonicalSha256": "b4eafcea898bf3e07fdf3e4e3cb0cdf225a9eb634bd432a7a109f557ba89b319",
+      "line": 64,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "8c2bd33aa1a26d53b3ef92ab27b12d97a692073adf73f52ea18990f9ed8e92cb",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "Postgres"
+      },
+      "canonicalSha256": "775336c9b76984165857466855d0c9989f8bb9475b4baa35f191a651def18e8b",
+      "line": 66,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "ff548ba893479ecc3c88e1f53a477121a6488f6b569d717bf14f744017a2699b",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "30ms"
+      },
+      "canonicalSha256": "26e84b79de8c8321874c9977057672fa17565cd1edadc1c2abded309415e9ea1",
+      "line": 88,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "6cedbc49a13632dbf78e567cdcb43feb1fcba749a42886d07d612e23af987562",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "Postgres"
+      },
+      "canonicalSha256": "341787d457dcc5ccad0496ab1680c8752f4b7e8d82d13dd55ad37361e275e843",
+      "line": 90,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "a972035fef17f99bdc5ae8e67a88bb23d0215a1f704842e205455c2126ec8695",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "ISO"
+      },
+      "canonicalSha256": "48a47b2acb339a96538dd1872b14704f6baec98e699f5eabf5f51ebeeafb300f",
+      "line": 127,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "235f383f6105e1bf54471741faec3892b63d3c1f1d9774454085c5f36bf3d039",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "YMD",
+        "style": "ISO"
+      },
+      "canonicalSha256": "20e6b2c233ce073e3dab693e3233f921f28e88a64c31d0c546bb88286f51b13c",
+      "line": 140,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "17b49ef4d7e6f410eafa98200d678e56dd0c83bb11671235ac4bd466eb2cfd2f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "refuse",
+        "sqlState": "22023"
+      },
+      "canonicalSha256": "5603d0136f7191d785d87901e7eb292546299016b0944c82765f6d31538b5f14",
+      "line": 148,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "944acff086dc235a58ecafc4a22bf769d54d65a65ad5b60c29ebe74b04cc4a22",
+      "sqlState": "22023",
+      "status": "invalid"
+    },
+    {
+      "action": {
+        "kind": "refuse",
+        "sqlState": "22023"
+      },
+      "canonicalSha256": "4070767fb1b015b7174608ca10688c51456f04a7d962f33d02560f28d2837e29",
+      "line": 149,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "43abe927758aff31de76c78c3b4d383248f2b3e1934a3427dafed4520c595ba6",
+      "sqlState": "22023",
+      "status": "invalid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "13ms"
+      },
+      "canonicalSha256": "58f508b173beb44a58289441e9937c1b4e0494c169b434f59df6701746a5d295",
+      "line": 189,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "a441b22e33b8e07ffea89827cf17571eaf543950379a0136b316c9a6d7ba8942",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "foo",
+          "public",
+          "not_there_initially"
+        ]
+      },
+      "canonicalSha256": "86a9ece876d966ef67bedb4f17c0118790a758f1d83b3f5ea9954cecb3b39737",
+      "line": 215,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "3358def26e3b7fad8c56b4152e9b1ea7d676a30bd3c2879f03cbde69385ba956",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "3MB"
+      },
+      "canonicalSha256": "3fca5bc055f9897d86c9c75d147280f895a2b90248c713bae95b5d9c7e612924",
+      "line": 227,
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "72e7f72a981eb5aa55e99aee0b05b6be7f9ce60970218b6bb74726e65f8d1431",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": null
+      },
+      "canonicalSha256": "4dd1103fd9eda8f3467df426137c5c7e819a68f7f8514304b1555402f07cf326",
+      "line": 27,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "027ad8d50e089f9681804bae3c6f0811bf8c43c5e16be46e2cac8971a0a473c7",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "German"
+      },
+      "canonicalSha256": "7cc9b9dd614f51902433eef17efe247769a5fb2641d590b18942738fadaad0fd",
+      "line": 43,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "2044a81ad82c58f59aa80fe9a407bd3ad4f3d4e5a0b367583e9351c7e508de6f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": null,
+        "style": "ISO"
+      },
+      "canonicalSha256": "cfea773618266fb7a027db84b8162dc15f82b3bccb7ebc9d641af202f63c374b",
+      "line": 46,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "c1500c32b445890d74efa35432aa82faf43375fdca1fa002630c506136842b69",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "Postgres"
+      },
+      "canonicalSha256": "775336c9b76984165857466855d0c9989f8bb9475b4baa35f191a651def18e8b",
+      "line": 91,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "9b6ce596af067d86a49a54895426135c25680abc309a2ac36466a21e3208c69d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "Postgres"
+      },
+      "canonicalSha256": "3bdbb0475bfc82f1bff16b9a431456051fdeaece2d8be4d68ba973b4f1df21e1",
+      "line": 408,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "db9f1922f9956ae5dde0b504c5f82c8d439a367d206170151d50603c365b5389",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "ISO"
+      },
+      "canonicalSha256": "c0f0f9b8c9be88e517a36fbbda12b8ab69dc017b7f79e94ae86b6fe6326d741a",
+      "line": 414,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "27e367df314b3164ba13bb122caf015aea1d38494cb5b970e3cdf58f536866a9",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "MDY",
+        "style": "SQL"
+      },
+      "canonicalSha256": "d00301d5124615c8d80d993226781ff63eda727bd900f014dfb62e8d8d5b3025",
+      "line": 418,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "3b4fd1a3eee059df767746f14bcad98c76ab794b298a047956ea007c6e6b3780",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "Postgres"
+      },
+      "canonicalSha256": "5167c5d305772f99111935f51c681c526ed3beb65b68698989225a2537c54ee3",
+      "line": 424,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "c099dfa9b42a84ab89b2c95a8cc68f278b9460d1bd812908155e14d195acbef3",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "ISO"
+      },
+      "canonicalSha256": "70404cce1f615d027fb82b8d6a2baf5fea4231b69874cc283a73de132ef4f8ad",
+      "line": 434,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "4b888b1d9d1c7a40b9d8b19d4aeeee29dabfa600d0c2258713e97bd033e4466e",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": "DMY",
+        "style": "SQL"
+      },
+      "canonicalSha256": "9d4f18e818b114cfa6cc53cd38a01417181cad8d0b038cc2f54bdb6ff68b6f1e",
+      "line": 440,
+      "source": "src/test/regress/sql/horology.sql",
+      "sqlSha256": "ce282bc6196a968ae6a001fbd00c6350ad71aa09303765999ae2e87fe5aae79a",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2MB"
+      },
+      "canonicalSha256": "6f7f38e8dc44b12634fa32be61e18afd243707cc036851b66a9a0a7f090ec832",
+      "line": 9,
+      "source": "src/test/regress/sql/incremental_sort.sql",
+      "sqlSha256": "1764aa41b602d2a32f9fa70e2981cc468bd8d89163dc1e6dfb28ad8c4ebe9eca",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "37152f851c7407caee1325e96ca8e308812b9d1f7aaa8d5a82cd8419b3a4e3e4",
+      "line": 204,
+      "source": "src/test/regress/sql/incremental_sort.sql",
+      "sqlSha256": "e8d9c0203e57204dca93990fd9c3a7a0ed5512c0bf6d75015d446daa3f0dc334",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "a69c5d8e01fb9cd0e7cb1d3ffa0248ee58b4a9f22872073c8f523fa30bf0617c",
+      "line": 205,
+      "source": "src/test/regress/sql/incremental_sort.sql",
+      "sqlSha256": "ab6182fa4c88bfd0f4bb0c517025fddee81ed37be37b0ac8229fcdded145ce00",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 206,
+      "source": "src/test/regress/sql/incremental_sort.sql",
+      "sqlSha256": "e4d6f068d417272f671f35d85633f8db077d7f816b284a6a2c78d579d3467a22",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 207,
+      "source": "src/test/regress/sql/incremental_sort.sql",
+      "sqlSha256": "74ad7442a808030c4defa8e652c5a9d1e3e66677d36ba97a2fa7ecead1ef0465",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "623138ac06ba66760b44abc5096d1133bcb703ec078a1941f9589aa9d722b98b",
+      "line": 241,
+      "source": "src/test/regress/sql/incremental_sort.sql",
+      "sqlSha256": "1847acb2ca62dae3b7a9da1689c9b0749433f5bd69d456add48a87e06c7e3957",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": null,
+        "style": "ISO"
+      },
+      "canonicalSha256": "cfea773618266fb7a027db84b8162dc15f82b3bccb7ebc9d641af202f63c374b",
+      "line": 5,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "197a2ab8f2290d86674656db63628a5c580e42075e69c10564da3ca1b2b3cf64",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "postgres"
+      },
+      "canonicalSha256": "5472c3bd5ac20f1539b4d728721f9550f7a356f5035c3ccddba95abaf805cf62",
+      "line": 6,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "6932469ecc527a6f6549d4821f6215b21b12b8aab92b2526f5d489dd0f5c3e11",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "dateStyle",
+        "order": null,
+        "style": "Postgres"
+      },
+      "canonicalSha256": "e3de3f13a2e4edd37eaf4900f145b449d3263ce770dede75271a9c1fe35267ec",
+      "line": 134,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "8a956c4ee7b032a0c191dc24852d156dbc433df4dfddad2d63c83dd18b443643",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "postgres_verbose"
+      },
+      "canonicalSha256": "f0e5ee3f1384320f4f456bfa021484ef9a9ef72e2ead7d8d845b93f4164d9479",
+      "line": 135,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "9ea1130b5fbb12120fb7e3f201a10b84c2718da85cede2684b0d255f95462d88",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "postgres"
+      },
+      "canonicalSha256": "5472c3bd5ac20f1539b4d728721f9550f7a356f5035c3ccddba95abaf805cf62",
+      "line": 185,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "22967c77a0b9e30062471a7070a40ec3bab6c4e10b4e66baaf33621d3cb6bf6f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "sql_standard"
+      },
+      "canonicalSha256": "9661ab935b3cddd0f6a9f7d6f6b88f54e9d8ecdecffb9f0232920c3b92257482",
+      "line": 262,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "004437d6f7b8031c99f49d72eb04dab373a46b28eddbd449795b7598a64e7eed",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "iso_8601"
+      },
+      "canonicalSha256": "c0d08f9afdf1c231c641e583568c98fbf3d4febca4aa194597a41b8490dc6cb1",
+      "line": 299,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "2e6e09741ae5ac760f25d8e00fc91d178bf01fde2f1cbd02d379ecd9e3ceed3f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "sql_standard"
+      },
+      "canonicalSha256": "9661ab935b3cddd0f6a9f7d6f6b88f54e9d8ecdecffb9f0232920c3b92257482",
+      "line": 309,
+      "source": "src/test/regress/sql/interval.sql",
+      "sqlSha256": "30c6f5e8a330c34f76ef162148ea7769bcee6ef82d20f03f98a77848829ecf6d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2"
+      },
+      "canonicalSha256": "9489ecf64596c928ec6ec5cff045bc63e198d2df3ffeadd83b4684ea76c1b381",
+      "line": 382,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "5a45cc40c949a3fbe83e0738f8c3d852f020ccf458852acd2285517d1cc6dd10",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "64kB"
+      },
+      "canonicalSha256": "91e586f944af2fd2be52e66f854b1c99e27164c27d789fa00cd506821e83ca64",
+      "line": 724,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "4cead89a663b63a84d16fd2f243f73ddae9b90975a4be7aff3689751cd92c580",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4"
+      },
+      "canonicalSha256": "069659dbae48485386a992ea4e1d8920a022b1f67dbb01101838fdb4353a47fc",
+      "line": 2066,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "73af67e4c59fe2e9aefac693e048ade9067a1ae2a0a1325f11e37f5c44ff465a",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "8d88a5706050d44b5b6a0fbeb2c6a6dbbe64a0fc09f58302c718762a5f76f0a4",
+      "line": 7,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "58c11a5a4391a929b086d7d638f36c2f2eb3a88b247ddfba5c77c82cb221a0f2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "88c013860da736e9b862baa88fec662f8137ab0cb91ab4d7fbedf51961179b26",
+      "line": 8,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "9f2e2790154e2ae82832408ebfec4041c7f2442db5f92b2f14a820ce1931dd8b",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4MB"
+      },
+      "canonicalSha256": "b5102122fcf73ede5ae7f353b3fd3023cd4e50049a3584c43eb0c08cdaed3caf",
+      "line": 97,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "901d8a491ad31ff90b4eb0329b20a4716d8b874034e32c8212f74eb6e7f29820",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1"
+      },
+      "canonicalSha256": "a9dd0af3dcbf042524b0c0c7399ecdac1b10efe237930fab5b7b1b6b6a30ef88",
+      "line": 98,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "394f43dc39f40cc0e085987449f592dba5fa207bb4ce748afca8e79445e85d30",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2"
+      },
+      "canonicalSha256": "1cbcfbbec1b22a4cc9f2859e7535ce1cba0671aac091a4bbc0ae70e6f1354df1",
+      "line": 111,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "8f4ace40a4d677ca587664589f62132ec24cd719e4d3b42184c903770f60a5ca",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "128kB"
+      },
+      "canonicalSha256": "ac46fc3f4ae4f1d3c41bca2e481585a549739206b9fc963cdeec4ae7445bb786",
+      "line": 148,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "c0252e7aa91c57958de021474284c70819e18682306ddda35b211db75631926d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "192kB"
+      },
+      "canonicalSha256": "3522846af6bb3bde499b9733442fee790448b918c69199dc08ce2e450882c55c",
+      "line": 179,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "7c0e5881b8907ee73a396307659d90f66d12ec7122ad7e89bf400ada58192ffc",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1"
+      },
+      "canonicalSha256": "5b1ba9cd074c0cd0cbd8be6e29ec2da6cbeaa184b434a5023308b3984168ba34",
+      "line": 232,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "3f3c497c50353d5fd6655f225182f7b0ff1a85d7ab14ea40e93a5bd85dce9c2e",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4MB"
+      },
+      "canonicalSha256": "02eec920e8fc3d54ea1e639e032a8753e27fc96f126561f22634815f1c61313a",
+      "line": 356,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "aaf085b16356ccbb8a5616668d341377ce2403d7242db9957e566d6d83f5d9b4",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "128kB"
+      },
+      "canonicalSha256": "9f5014eb282b69c3a8a623e576f2b8b3f7191c644162b7f2922b9305efaf2550",
+      "line": 494,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "deff92039baed42d2a331d495cd5fd542f16ca18e9c0a9f6316b8b42a9b1bae2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1"
+      },
+      "canonicalSha256": "121021da540543bab150e67a022e19f0f6bb6523ffbc4f974ac2c3ed31ef3fb6",
+      "line": 552,
+      "source": "src/test/regress/sql/join_hash.sql",
+      "sqlSha256": "f2293e373561c7e655beaba20e36de6875bb73ca418740f7cc85c7b96adfcead",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "mvtest_mvschema",
+          "public"
+        ]
+      },
+      "canonicalSha256": "33f8e47bb8d47e710b5fecfaf52ccf678287dd672a78de572313f011bb3419e2",
+      "line": 53,
+      "source": "src/test/regress/sql/matview.sql",
+      "sqlSha256": "2afaf1917870a8e269f2782b2c18a13c903000365c8e9172639627111fa7cf3f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "64kB"
+      },
+      "canonicalSha256": "91e586f944af2fd2be52e66f854b1c99e27164c27d789fa00cd506821e83ca64",
+      "line": 83,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "afb58fb3d90a5be390046cf577c9f47cf75578e5d4713e42177b50e0dd302c3c",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1"
+      },
+      "canonicalSha256": "81898825eff895284dd435db613b7d98eae899d96e92d1bdb9324f0c5576a73c",
+      "line": 84,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "e0ea459373a7642f0c52c70c179c42f74d857350abc4e7fdd087263c29dabcf2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "86c3b5a2a39872aadd5dca7c8ffa9973c2c64412ebc7ee8721e664a7a21fd11b",
+      "line": 185,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "eb53e98dedff500939036940a7173562f92011ef8ffda7b0790610b547fe1a3b",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 186,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "c54df9984a0e9f780f171728fbcb34277308c531b46352f76c6dcbdd32fbfc45",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 187,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "0766cff135517b5bc519a03c222836927098b29596f2bde0c8fbdccd688b4e87",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2"
+      },
+      "canonicalSha256": "45378906255953f00a30b9dfac1d4131489f974ad8c2272ff30b3c1371cc978d",
+      "line": 188,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "20c1f7eff0da7870327b81803d578f2b97db3684de96a6efdc459dbf01386791",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "public",
+          "test_ns_schema_1"
+        ]
+      },
+      "canonicalSha256": "55a8fd180de801803b26fd599cfe4376a56a33b1959db15d48bea1ce1e227604",
+      "line": 23,
+      "source": "src/test/regress/sql/namespace.sql",
+      "sqlSha256": "5d48676e8cb0293d5cc5c885be0673cd72bf82d40559c6d85f16e97bcf3a9f91",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "88c013860da736e9b862baa88fec662f8137ab0cb91ab4d7fbedf51961179b26",
+      "line": 1461,
+      "source": "src/test/regress/sql/numeric.sql",
+      "sqlSha256": "7733fbe549ab977b794ec75990177144f6d50f2965f0b35f33fb779487f60083",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4"
+      },
+      "canonicalSha256": "26f474f894dc2bfaa8ed8bce9a3554b783b4193a7234b292235a0982549ec05f",
+      "line": 1462,
+      "source": "src/test/regress/sql/numeric.sql",
+      "sqlSha256": "682f52b8e0aa2717e773affaf3b585e5606b453f0a78d7fce7d129dc1798ca75",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "f1b423dde9b62e99ffa9b43a6a572a1f6c9a6f1fe63c92217ae2c11e437cb377",
+      "line": 103,
+      "source": "src/test/regress/sql/partition_join.sql",
+      "sqlSha256": "08f350b4c8fadbb7881165803ff4bc00220d508734c1e001f701a5d748458305",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "partition"
+      },
+      "canonicalSha256": "7586ae03948c3475b3a44781bea1fedac2d0e7279f9f3915573c5b7de5a64f4e",
+      "line": 1125,
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "9db81273b8e2d89fc69113a08d2ebcad08d8ceb16b4a5840a4c1cece023af96d",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "off"
+      },
+      "canonicalSha256": "042246448ccc25818be6d565f062de726652ede9e5df11f7612592d70759397e",
+      "line": 1131,
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "7ee78c5c0e5329b4609e8d0b7fcad83d84d2b2164932cb8ddf8a3879d72e96c2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "partition"
+      },
+      "canonicalSha256": "7586ae03948c3475b3a44781bea1fedac2d0e7279f9f3915573c5b7de5a64f4e",
+      "line": 1239,
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "cc62a33634fe4451b6065552db50f4455aca973a314f666715256896c0663f38",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "5894e1ab48624a96684ea6c2c3177fe157d795549b417fb7528e265a60266117",
+      "line": 1243,
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "07e60df0aec2b266e6696050a1eb9511365702300220d0337e82a4f007baf050",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 1253,
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "29ef077675f705a5eebdc7a76c7279f4d15790cd1f6a9395337b5c11cfc4b391",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 1254,
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "90414bdcfe18cbe2be4c388459ea6e7669aa25cc1786acdc66d5bc51e4d926f2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1024"
+      },
+      "canonicalSha256": "a89093e0f271e5133394c0443f2c04593e27abefab4304175ec8bc9163b7b5cc",
+      "line": 67,
+      "source": "src/test/regress/sql/password.sql",
+      "sqlSha256": "3b1991df98edd6bc754e24fc4f87f2da9222e082b5bcc021b81e25854128a59b",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "pglz"
+      },
+      "canonicalSha256": "8ccbaf60e1a6f397fa2df82caebb0261b2d143c3017de2ec0e0d4a075979b0d1",
+      "line": 590,
+      "source": "src/test/regress/sql/portals.sql",
+      "sqlSha256": "bc76239c03e4b15c281c5c9a685bba6301bebe53c64a4ba4d3f35770da5c14a2",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "off"
+      },
+      "canonicalSha256": "ceeea17adafdb5a26c4c5cec4c7b259ae79b234e30347893aa467fc4cacc7bb5",
+      "line": 139,
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "73bdcf4d852711bfbff8d1d2b52f7872615884b571a3035839aba2be12403244",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "e97e946a6ba5a2e675bc61b271839c2494b4b267283c5087cf627f55ff651cf1",
+      "line": 141,
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "e1c2594397d476bca077ee63654eb6c1b2ba5f41c9b2dfc91142ee0a23b74abe",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "10000"
+      },
+      "canonicalSha256": "3f3a69971d6a4c402efd1a36210df48f37f0bf914f9b0f2af17ead6ce4f78a4f",
+      "line": 323,
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "053ef00a352369d2ee60baf8ddac89d7d53ee4fa82172bc77f4af2a5ef8bc386",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "5894e1ab48624a96684ea6c2c3177fe157d795549b417fb7528e265a60266117",
+      "line": 456,
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "f700c4bdbb7bede1b6d6ad2aa951683f79fb590fb212ccdbc0441716bd8d0a45",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "10MB"
+      },
+      "canonicalSha256": "ba78be75c7a2290eaf78337f22c0f857179a248d1ceeb2be51f617ff4ec696d6",
+      "line": 1291,
+      "source": "src/test/regress/sql/psql.sql",
+      "sqlSha256": "99a514798a246b1592dfe0cd7c5cf11a45d4f132a182a601572b3db96b000f88",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "identifier",
+        "name": ""
+      },
+      "canonicalSha256": "685408047269f52cc7eaab7a2fcf7ac8965a8efedfa64c8fb55312361b34dd03",
+      "line": 876,
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "3c33c8e6232b29ba68c6a723b55e95d07e5e67c0cdedcda414973ded53b9e835",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "64kB"
+      },
+      "canonicalSha256": "91e586f944af2fd2be52e66f854b1c99e27164c27d789fa00cd506821e83ca64",
+      "line": 53,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "4872562bb0588edc33c43f4a30c02b682ad73510b39a8a1577ac01bfa8f574df",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "13ad3f2e27e8870bf08380ae6fd870bf773a2e7acf1958b4d3971b21add1bd59",
+      "line": 59,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "fed7ac07d7fe248d841fe7c154f8e751cfb0c8a3b2d60b76efba19e7c4714acb",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restore"
+      },
+      "canonicalSha256": "6b3385a62491dfb7205a3c95f933c980872ff5c2cb6c9e9ab002b7a3895c5f73",
+      "line": 67,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "5fe540c2ada109598b6bea5ebbe4d598fd4712fb48f673bf3d1d80950fcfef65",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restore"
+      },
+      "canonicalSha256": "73ce24d53bc80b0298f13c073b49e52b5db6e58c20e9b739d34902a3dff87399",
+      "line": 101,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "12bb56177f22df90268735cb81ea0807e6b0e98ff70afee3ef3aabb65e4167fd",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0a406fe11c6d10c417243f4b4b2aac5e845b7326f2e1f9af6c189b616228a0e2",
+      "line": 119,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "72bc4a16b6f8846b6e273d10b6cfa302a6fcc5b3190e2be7c794c555e456535e",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "0025e9628c6abad71825c9c9123e88555691b15ea86d6b7a7ff442032a277d23",
+      "line": 120,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "05eaa1a7674dd68e5a2c8c79349bf772e28793afbeaab1e28e34c9254315bb65",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "86c3b5a2a39872aadd5dca7c8ffa9973c2c64412ebc7ee8721e664a7a21fd11b",
+      "line": 121,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "33664c609d45894455fae24dbac602a0a9df301be70ddb5838d7373ddaa3be1f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "2"
+      },
+      "canonicalSha256": "45378906255953f00a30b9dfac1d4131489f974ad8c2272ff30b3c1371cc978d",
+      "line": 122,
+      "source": "src/test/regress/sql/select_distinct.sql",
+      "sqlSha256": "82446542c8fbb560cb3689b5eab48c062513d177877145725ab478f7e6bf3642",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "cf4415b936b4ea79b1d64fbd8a305742d7f66157b823d07c0cf151801e997ffe",
+      "line": 73,
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "054ba42c6a2350a7fdafdc91f37412b3b162a3a5d720d7dafe1b8efe273d04f0",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "08e8353008ffbce24f6cadd51463f40a19d853ab201b4e5b969a91d3ae7876be",
+      "line": 347,
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "416e06c7e6f884c72bd1a0c924fef4deacfac57b3ab99259324e0f82be30f780",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "e97e946a6ba5a2e675bc61b271839c2494b4b267283c5087cf627f55ff651cf1",
+      "line": 378,
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "a5c9bc075531b3dfbaa6e005e59b8cded8c1a6ea3ea6d34e2a9266e3f85f24f7",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "10"
+      },
+      "canonicalSha256": "e73831d6cf3e49c47547b5e54f48392bbb5edb3b9a01b96b9530a66c3ebc19aa",
+      "line": 412,
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "d60631c83e7b9f9d2e892401efefc3281aa14f9dcc6f5a1cdb0c4fca0cc26e40",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "off"
+      },
+      "canonicalSha256": "ceeea17adafdb5a26c4c5cec4c7b259ae79b234e30347893aa467fc4cacc7bb5",
+      "line": 477,
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "b28553df134c0cd1bb154b4d88a3dbeb839c974150b06ec4e7b5c6cfce17d0e3",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "dd589508e9d7dcdce4e5cf846f8361420fec88c7f234afcb12743cd05a718af4",
+      "line": 515,
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "e0e0e28e590d796aac301bc985cb22374ea12425ee7655c9c71a9aab05dc3e92",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "1kB"
+      },
+      "canonicalSha256": "dd3fd47b98cec505c398cb8f23369a54e271201a661e681dfec26bea632678e8",
+      "line": 731,
+      "source": "src/test/regress/sql/stats.sql",
+      "sqlSha256": "1dbd9b98206e398c282d9a11e29629f514be62dfbb446cade9630cb37346e091",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "public",
+          "stts_s1",
+          "stts_s2",
+          "tststats"
+        ]
+      },
+      "canonicalSha256": "06c73f6ed7c2ac8bba94dae65d91aa7131cdce0534f9501e5b247a5533fbd693",
+      "line": 1610,
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "da5b99169387f7ba5a15f787871bbbd9b5ff439bf4879de7b720fc20e53f7a53",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "public",
+          "stts_s1"
+        ]
+      },
+      "canonicalSha256": "49e1c802203073008d3c848f820b8b0d95cfda698e976cfa0da3ba7a0f9557c0",
+      "line": 1628,
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "f6badfaba16ff8cd7259120f38943e496c5908aff11dc651212901035f048c30",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "pg_temp",
+          "public"
+        ]
+      },
+      "canonicalSha256": "d3759b5e79711ecd58a6e1237d2093657726205a051c337340b213be6c1ad8d9",
+      "line": 160,
+      "source": "src/test/regress/sql/temp.sql",
+      "sqlSha256": "4b589a20fc0c8dbc3d5930593a740b893c3ac8f7f5d45d09ca36b524cbc80819",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "searchPath",
+        "names": [
+          "public",
+          "pg_temp"
+        ]
+      },
+      "canonicalSha256": "44dc1dea545cf17bbb16c85f2848ddc35a6926eeea4af2395bb8ad5decd5ed95",
+      "line": 165,
+      "source": "src/test/regress/sql/temp.sql",
+      "sqlSha256": "70048cb59857a275269664bba8cd51c8f9db2911673da82dab7b8b8caca534ab",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "9f6875d22226a69ce21bd2066c99e655fa93420a4bdaee0b3ab4871cc3fc4bee",
+      "line": 2,
+      "source": "src/test/regress/sql/tuplesort.sql",
+      "sqlSha256": "4eb74050489f169e368e379c25c902f6f8c52d08c9b4595445d117fb83fc3af4",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "cf4415b936b4ea79b1d64fbd8a305742d7f66157b823d07c0cf151801e997ffe",
+      "line": 3,
+      "source": "src/test/regress/sql/tuplesort.sql",
+      "sqlSha256": "d2ccb978e3945fdec908e35263e433480df36a9e3fe3a17205a78e884685706a",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "100kB"
+      },
+      "canonicalSha256": "1cd9c63875f8605f2bc709b8985d4a3e966bcf3eb781106afab33e166caafbf3",
+      "line": 186,
+      "source": "src/test/regress/sql/tuplesort.sql",
+      "sqlSha256": "c2ab289627d0220ad141b1f47a2b558a3de21d0d164b57d6c080f364975a7caa",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "0"
+      },
+      "canonicalSha256": "623138ac06ba66760b44abc5096d1133bcb703ec078a1941f9589aa9d722b98b",
+      "line": 118,
+      "source": "src/test/regress/sql/vacuum.sql",
+      "sqlSha256": "222374edeec3236b90f2d181788ffd56a1dee4b6f8d0469a4139a9408853092f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "error"
+      },
+      "canonicalSha256": "114e187b13ecd2a70897c199aa04532695572077c7fe86dab89d62504d8c4f67",
+      "line": 244,
+      "source": "src/test/regress/sql/vacuum.sql",
+      "sqlSha256": "7f36753cf66b9c64063961093c570676dd9664f33e8d600fcd5550c9e55bde3f",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "4"
+      },
+      "canonicalSha256": "dac9d82b70f14755353a94d4457cfd364013416ab440f623462ad0eb3af82e2c",
+      "line": 1,
+      "source": "src/test/regress/sql/vacuum_parallel.sql",
+      "sqlSha256": "7febd120e186ba16415f289b0f989776ad8f5cc6506dc2e40656b9be5bd693e8",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "128kB"
+      },
+      "canonicalSha256": "e7577698409b9300e28c018d1fd48d5be0ab9bca655c2de0e6d6c698bb109880",
+      "line": 2,
+      "source": "src/test/regress/sql/vacuum_parallel.sql",
+      "sqlSha256": "02820c0ef82103f61483c0cfc8b78d9c115c77b8ee5e4f71b1e16e8d2955de17",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "display",
+        "value": "on"
+      },
+      "canonicalSha256": "75592990bf5466001ef0549ddbf5fdf047a090be66fa3cff0a1edbc450e8e0a2",
+      "line": 1321,
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "7ea48ad8fa33aa2c43baf6d4d051b9405424073ad82e83c8d4857eeb657fce36",
+      "sqlState": "00000",
+      "status": "valid"
+    }
+  ],
+  "schema": {
+    "tables": []
+  },
+  "stillDeferred": 282
+}

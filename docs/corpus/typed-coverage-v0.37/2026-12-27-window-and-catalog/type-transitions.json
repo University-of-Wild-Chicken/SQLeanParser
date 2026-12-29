@@ -1,0 +1,5366 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 23,
+    "valid": 44
+  },
+  "generated": [
+    {
+      "index": 38,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1158,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "witness_1",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1160,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1161,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1162,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1164,
+      "native": {
+        "after": [
+          null,
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1165,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1167,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1168,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1169,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "abort",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1170,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "between",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1171,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1172,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1173,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "abort",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1174,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "between",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1175,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1176,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1177,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "abort",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "abort",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1178,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "between",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "between",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1179,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1180,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1181,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1182,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1183,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1184,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1186,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 1187,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 21
+          }
+        ],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6465,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "abort",
+            "oid": 23
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6466,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "between",
+            "oid": 23
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6467,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 23
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6468,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6469,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6470,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 6471,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "witness_1",
+            "oid": 1007
+          }
+        ],
+        "before": [],
+        "name": "witness_1",
+        "schema": "public",
+        "state": "00000"
+      }
+    }
+  ],
+  "nativeSha256": "159bbe1ff39b91d8305bbf642c7443c8b4b87d3ef0e3da6bb9b34f264d16f6a9",
+  "pairSha256": "1122838cc08a0ff3ca0049373765a0909ac2de158c06f0f7c55fa51fc8c57823",
+  "parserSha256": "5cc57ddea47effaf40da3bde2c6fb9a6b35fd0c28885d9341c5e2f7b0353d6ee",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER TYPE \"comptype\" ALTER ATTRIBUTE \"r\" SET DATA TYPE BIGINT RESTRICT;",
+      "index": 2133,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "r",
+            "oid": 20
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "r",
+            "oid": 21
+          }
+        ],
+        "name": "comptype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE comptype ALTER ATTRIBUTE r TYPE bigint;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "comptype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "r",
+              "oid": 20
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "r",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "comptype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"myvarchar\" SET (STORAGE = \"extended\");",
+      "index": 2139,
+      "native": {
+        "after": {
+          "id": {
+            "name": "myvarchar",
+            "schema": "public"
+          },
+          "length": -1,
+          "noDomains": true,
+          "owner": "sqlean_test",
+          "storage": "extended"
+        },
+        "before": {
+          "id": {
+            "name": "myvarchar",
+            "schema": "public"
+          },
+          "length": -1,
+          "noDomains": true,
+          "owner": "sqlean_test",
+          "storage": "plain"
+        },
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE myvarchar SET (storage = extended);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, public variable-length base type with plain storage, owned by bootstrap superuser sqlean_test. No domains, shadowing, concurrent DDL, event triggers or custom privilege checks."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "type-storage",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "myvarchar"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": {
+            "id": {
+              "name": "myvarchar",
+              "schema": "public"
+            },
+            "length": -1,
+            "noDomains": true,
+            "owner": "sqlean_test",
+            "storage": "extended"
+          },
+          "before": {
+            "id": {
+              "name": "myvarchar",
+              "schema": "public"
+            },
+            "length": -1,
+            "noDomains": true,
+            "owner": "sqlean_test",
+            "storage": "plain"
+          },
+          "kind": "storage",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"myvarchar\" SET (STORAGE = \"plain\");",
+      "index": 2140,
+      "native": {
+        "after": {
+          "id": {
+            "name": "myvarchar",
+            "schema": "public"
+          },
+          "length": -1,
+          "noDomains": true,
+          "owner": "sqlean_test",
+          "storage": "plain"
+        },
+        "before": {
+          "id": {
+            "name": "myvarchar",
+            "schema": "public"
+          },
+          "length": -1,
+          "noDomains": true,
+          "owner": "sqlean_test",
+          "storage": "plain"
+        },
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE myvarchar SET (storage = plain);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, public variable-length base type with plain storage, owned by bootstrap superuser sqlean_test. No domains, shadowing, concurrent DDL, event triggers or custom privilege checks."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "type-storage",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "myvarchar"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": {
+            "id": {
+              "name": "myvarchar",
+              "schema": "public"
+            },
+            "length": -1,
+            "noDomains": true,
+            "owner": "sqlean_test",
+            "storage": "plain"
+          },
+          "before": {
+            "id": {
+              "name": "myvarchar",
+              "schema": "public"
+            },
+            "length": -1,
+            "noDomains": true,
+            "owner": "sqlean_test",
+            "storage": "plain"
+          },
+          "kind": "storage",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"nosuchtype\" ADD ATTRIBUTE \"b\" TEXT RESTRICT;",
+      "index": 2141,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "b",
+            "oid": 25
+          }
+        ],
+        "before": [],
+        "name": "nosuchtype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE nosuchtype ADD ATTRIBUTE b text;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "nosuchtype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "b",
+              "oid": 25
+            }
+          ],
+          "before": [],
+          "kind": "alter",
+          "name": "nosuchtype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test8a\" ADD ATTRIBUTE \"c\" \"priv_testdomain1\" RESTRICT;",
+      "index": 2154,
+      "native": {
+        "after": [],
+        "before": [],
+        "name": "test8a",
+        "schema": "public",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE test8a ADD ATTRIBUTE c priv_testdomain1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test8a"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "after": [],
+          "before": [],
+          "kind": "alter",
+          "name": "test8a",
+          "schema": "public",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test8a\" ALTER ATTRIBUTE \"b\" SET DATA TYPE \"priv_testdomain1\" RESTRICT;",
+      "index": 2155,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test8a",
+        "schema": "public",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE test8a ALTER ATTRIBUTE b TYPE priv_testdomain1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test8a"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test8a",
+          "schema": "public",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test8b\" ADD ATTRIBUTE \"c\" \"priv_testdomain1\" RESTRICT;",
+      "index": 2156,
+      "native": {
+        "after": [],
+        "before": [],
+        "name": "test8b",
+        "schema": "public",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE test8b ADD ATTRIBUTE c priv_testdomain1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test8b"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "after": [],
+          "before": [],
+          "kind": "alter",
+          "name": "test8b",
+          "schema": "public",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test8b\" ALTER ATTRIBUTE \"a\" SET DATA TYPE BIGINT CASCADE;",
+      "index": 2157,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 20
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "test8b",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test8b ALTER ATTRIBUTE a TYPE bigint CASCADE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test8b"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 20
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test8b",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test8b\" ALTER ATTRIBUTE \"b\" SET DATA TYPE \"priv_testdomain1\" RESTRICT;",
+      "index": 2158,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test8b",
+        "schema": "public",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE test8b ALTER ATTRIBUTE b TYPE priv_testdomain1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test8b"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test8b",
+          "schema": "public",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" ADD ATTRIBUTE \"b\" TEXT RESTRICT;",
+      "index": 2159,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "b",
+            "oid": 25
+          }
+        ],
+        "before": [],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type ADD ATTRIBUTE b text;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "b",
+              "oid": 25
+            }
+          ],
+          "before": [],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" ALTER ATTRIBUTE \"b\" SET DATA TYPE INTEGER RESTRICT;",
+      "index": 2160,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type ALTER ATTRIBUTE b SET DATA TYPE integer;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 23
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" ALTER ATTRIBUTE \"b\" SET DATA TYPE VARCHAR RESTRICT;",
+      "index": 2161,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "b",
+            "oid": 1043
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type ALTER ATTRIBUTE b SET DATA TYPE varchar;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "b",
+              "oid": 1043
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" DROP ATTRIBUTE IF EXISTS \"c\" RESTRICT;",
+      "index": 2162,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "c",
+            "oid": 21
+          }
+        ],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type DROP ATTRIBUTE IF EXISTS c;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "c",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" DROP ATTRIBUTE \"a\" RESTRICT, ADD ATTRIBUTE \"d\" BOOLEAN RESTRICT;",
+      "index": 2163,
+      "native": {
+        "after": [
+          null,
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "d",
+            "oid": 16
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type DROP ATTRIBUTE a, ADD ATTRIBUTE d boolean;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "alter",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null,
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "d",
+              "oid": 16
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" DROP ATTRIBUTE \"b\" RESTRICT;",
+      "index": 2164,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type DROP ATTRIBUTE b;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type\" DROP ATTRIBUTE \"c\" RESTRICT;",
+      "index": 2165,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "c",
+            "oid": 21
+          }
+        ],
+        "name": "test_type",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type DROP ATTRIBUTE c;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "c",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type1\" ALTER ATTRIBUTE \"b\" SET DATA TYPE VARCHAR RESTRICT;",
+      "index": 2168,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "b",
+            "oid": 1043
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type1",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type1 ALTER ATTRIBUTE b TYPE varchar;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type1"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "b",
+              "oid": 1043
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type1",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type2\" ADD ATTRIBUTE \"c\" TEXT CASCADE;",
+      "index": 2169,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "c",
+            "oid": 25
+          }
+        ],
+        "before": [],
+        "name": "test_type2",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type2 ADD ATTRIBUTE c text CASCADE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "c",
+              "oid": 25
+            }
+          ],
+          "before": [],
+          "kind": "alter",
+          "name": "test_type2",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type2\" ADD ATTRIBUTE \"c\" TEXT RESTRICT;",
+      "index": 2170,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "c",
+            "oid": 25
+          }
+        ],
+        "before": [],
+        "name": "test_type2",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type2 ADD ATTRIBUTE c text;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "c",
+              "oid": 25
+            }
+          ],
+          "before": [],
+          "kind": "alter",
+          "name": "test_type2",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type2\" ALTER ATTRIBUTE \"b\" SET DATA TYPE VARCHAR CASCADE;",
+      "index": 2171,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "b",
+            "oid": 1043
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type2",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type2 ALTER ATTRIBUTE b TYPE varchar CASCADE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "b",
+              "oid": 1043
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type2",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type2\" ALTER ATTRIBUTE \"b\" SET DATA TYPE VARCHAR RESTRICT;",
+      "index": 2172,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "b",
+            "oid": 1043
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type2",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type2 ALTER ATTRIBUTE b TYPE varchar;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "b",
+              "oid": 1043
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type2",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type2\" DROP ATTRIBUTE \"b\" CASCADE;",
+      "index": 2173,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type2",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type2 DROP ATTRIBUTE b CASCADE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type2",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type2\" DROP ATTRIBUTE \"b\" RESTRICT;",
+      "index": 2174,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 21
+          }
+        ],
+        "name": "test_type2",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type2 DROP ATTRIBUTE b;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type2",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_type3\" DROP ATTRIBUTE \"a\" RESTRICT, ADD ATTRIBUTE \"b\" INTEGER RESTRICT;",
+      "index": 2177,
+      "native": {
+        "after": [
+          null,
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "b",
+            "oid": 23
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "test_type3",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_type3 DROP ATTRIBUTE a, ADD ATTRIBUTE b int;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "alter",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_type3"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null,
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "b",
+              "oid": 23
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_type3",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_typex\" DROP ATTRIBUTE \"a\" CASCADE;",
+      "index": 2178,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "test_typex",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_typex DROP ATTRIBUTE a CASCADE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_typex"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_typex",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"test_typex\" DROP ATTRIBUTE \"a\" RESTRICT;",
+      "index": 2179,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "test_typex",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE test_typex DROP ATTRIBUTE a;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_typex"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "test_typex",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"tt_t0\" DROP ATTRIBUTE \"z\" RESTRICT;",
+      "index": 2180,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "z",
+            "oid": 21
+          }
+        ],
+        "name": "tt_t0",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "ALTER TYPE tt_t0 DROP ATTRIBUTE z;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "tt_t0"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "z",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "tt_t0",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"collate_dep_test2\" AS (\"x\" INTEGER, \"y\" TEXT COLLATE \"test0\");",
+      "index": 7729,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE collate_dep_test2 AS (x int, y text COLLATE test0);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "composite",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "collate_dep_test2"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"default_test_row\" AS (\"f1\" \"text_w_default\", \"f2\" \"int42\");",
+      "index": 7732,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE default_test_row AS (f1 text_w_default, f2 int42);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "default_test_row"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"deptest_range\" AS RANGE (\"subtype\" = \"int4\");",
+      "index": 7734,
+      "native": {
+        "arrayName": "_deptest_range",
+        "collation": null,
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "deptest_multirange",
+        "multiArray": "_deptest_multirange",
+        "name": "deptest_range",
+        "opclass": 1978,
+        "state": "00000",
+        "subtype": 23
+      },
+      "sql": "CREATE TYPE deptest_range AS RANGE (SUBTYPE = int4);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "deptest_range"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_deptest_range",
+          "collation": null,
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "deptest_multirange",
+          "multiArray": "_deptest_multirange",
+          "name": "deptest_range",
+          "opclass": 1978,
+          "sqlstate": null,
+          "subtype": 23
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"jsrec\" AS (\"i\" INTEGER, \"ia\" \"_int4\", \"ia1\" INTEGER[], \"ia2\" INTEGER[][], \"ia3\" INTEGER[][][], \"ia1d\" \"js_int_array_1d\", \"ia2d\" \"js_int_array_2d\", \"t\" TEXT, \"ta\" TEXT[], \"c\" CHAR(10), \"ca\" CHAR(10)[], \"ts\" TIMESTAMP, \"js\" JSON, \"jsb\" JSONB, \"jsa\" JSON[], \"rec\" \"jpop\", \"reca\" \"jpop\"[]);",
+      "index": 7744,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE jsrec AS (\n\ti\tint,\n\tia\t_int4,\n\tia1\tint[],\n\tia2\tint[][],\n\tia3\tint[][][],\n\tia1d\tjs_int_array_1d,\n\tia2d\tjs_int_array_2d,\n\tt\ttext,\n\tta\ttext[],\n\tc\tchar(10),\n\tca\tchar(10)[],\n\tts\ttimestamp,\n\tjs\tjson,\n\tjsb\tjsonb,\n\tjsa\tjson[],\n\trec\tjpop,\n\treca\tjpop[]\n);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "jsrec"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"jsrec_i_not_null\" AS (\"i\" \"js_int_not_null\");",
+      "index": 7745,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE jsrec_i_not_null AS (\n\ti\tjs_int_not_null\n);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "jsrec_i_not_null"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"myrange\" AS RANGE (\"subtype\" = \"mytype\");",
+      "index": 7747,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE myrange AS RANGE (subtype = mytype);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "myrange"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"test7a\" AS (\"a\" INTEGER, \"b\" \"priv_testdomain1\");",
+      "index": 7766,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE test7a AS (a int, b priv_testdomain1);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test7a"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"test7b\" AS (\"a\" INTEGER, \"b\" \"priv_testdomain1\");",
+      "index": 7767,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "CREATE TYPE test7b AS (a int, b priv_testdomain1);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test7b"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"unknown_comptype\" AS (\"u\" \"unknown\");",
+      "index": 7788,
+      "native": {
+        "state": "42P16"
+      },
+      "sql": "CREATE TYPE unknown_comptype AS (\n\tu unknown    -- fail\n);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P16",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "unknown_comptype"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42P16"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"comptype\" ALTER ATTRIBUTE \"r\" SET DATA TYPE BIGINT RESTRICT;",
+      "index": 25930,
+      "native": {
+        "after": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "r",
+            "oid": 20
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "r",
+            "oid": 21
+          }
+        ],
+        "name": "comptype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "alter type comptype alter attribute r type bigint;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "comptype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "r",
+              "oid": 20
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "r",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "comptype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"comptype\" ALTER ATTRIBUTE \"r\" SET DATA TYPE VARCHAR RESTRICT;",
+      "index": 25931,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "r",
+            "oid": 1043
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "r",
+            "oid": 21
+          }
+        ],
+        "name": "comptype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "alter type comptype alter attribute r type varchar;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "comptype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "r",
+              "oid": 1043
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "r",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "comptype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"comptype\" DROP ATTRIBUTE \"i\" RESTRICT;",
+      "index": 25932,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "i",
+            "oid": 21
+          }
+        ],
+        "name": "comptype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "alter type comptype drop attribute i;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "comptype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "i",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "comptype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"comptype\" DROP ATTRIBUTE \"r\" RESTRICT;",
+      "index": 25933,
+      "native": {
+        "after": [
+          null
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "r",
+            "oid": 21
+          }
+        ],
+        "name": "comptype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "alter type comptype drop attribute r;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "comptype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            null
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "r",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "comptype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"rewritetype\" ALTER ATTRIBUTE \"a\" SET DATA TYPE TEXT CASCADE;",
+      "index": 25965,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "a",
+            "oid": 25
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "rewritetype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "alter type rewritetype alter attribute a type text cascade;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "rewritetype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "a",
+              "oid": 25
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "rewritetype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"rewritetype\" ALTER ATTRIBUTE \"a\" SET DATA TYPE VARCHAR CASCADE;",
+      "index": 25966,
+      "native": {
+        "after": [
+          {
+            "collation": 100,
+            "modifier": -1,
+            "name": "a",
+            "oid": 1043
+          }
+        ],
+        "before": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 21
+          }
+        ],
+        "name": "rewritetype",
+        "schema": "public",
+        "state": "00000"
+      },
+      "sql": "alter type rewritetype alter attribute a type varchar cascade;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "rewritetype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "after": [
+            {
+              "collation": 100,
+              "modifier": -1,
+              "name": "a",
+              "oid": 1043
+            }
+          ],
+          "before": [
+            {
+              "collation": 0,
+              "modifier": -1,
+              "name": "a",
+              "oid": 21
+            }
+          ],
+          "kind": "alter",
+          "name": "rewritetype",
+          "schema": "public",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"two_ints\" ADD ATTRIBUTE \"c\" \"two_ints_multirange\" RESTRICT;",
+      "index": 25968,
+      "native": {
+        "after": [],
+        "before": [],
+        "name": "two_ints",
+        "schema": "public",
+        "state": "42704"
+      },
+      "sql": "alter type two_ints add attribute c two_ints_multirange;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "two_ints"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "after": [],
+          "before": [],
+          "kind": "alter",
+          "name": "two_ints",
+          "schema": "public",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"two_ints\" ADD ATTRIBUTE \"c\" \"two_ints_range\" RESTRICT;",
+      "index": 25969,
+      "native": {
+        "after": [],
+        "before": [],
+        "name": "two_ints",
+        "schema": "public",
+        "state": "42704"
+      },
+      "sql": "alter type two_ints add attribute c two_ints_range;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres, bootstrap role sqlean_test owns the displayed standalone composite and has schema and type privileges. The named schema exists. The search path is pg_catalog, public.",
+          "The composite initially has the displayed smallint slots, in order. No stored values, dependent relations, views, typed tables, other application types, shadowing, hooks or concurrent DDL. Null slots are dropped attributes."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "alter-composite",
+          "checkOrder": [
+            "schema access and object lookup",
+            "kind and ownership",
+            "attribute or storage changes"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "two_ints"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "after": [],
+          "before": [],
+          "kind": "alter",
+          "name": "two_ints",
+          "schema": "public",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"arrayrange\" AS RANGE (\"subtype\" = \"int4\"[]);",
+      "index": 28781,
+      "native": {
+        "arrayName": "_arrayrange",
+        "collation": null,
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "arraymultirange",
+        "multiArray": "_arraymultirange",
+        "name": "arrayrange",
+        "opclass": 10000,
+        "state": "00000",
+        "subtype": 1007
+      },
+      "sql": "create type arrayrange as range (subtype=int4[]);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "arrayrange"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_arrayrange",
+          "collation": null,
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "arraymultirange",
+          "multiArray": "_arraymultirange",
+          "name": "arrayrange",
+          "opclass": 10000,
+          "sqlstate": null,
+          "subtype": 1007
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus_float8range\" AS RANGE (\"subtype\" = \"float8\", \"subtype_diff\" = \"float4mi\");",
+      "index": 28783,
+      "native": {
+        "state": "42883"
+      },
+      "sql": "create type bogus_float8range as range (subtype=float8, subtype_diff=float4mi);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "bogus_float8range"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"cashrange\" AS RANGE (\"subtype\" = \"money\");",
+      "index": 28785,
+      "native": {
+        "arrayName": "_cashrange",
+        "collation": null,
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "cashmultirange",
+        "multiArray": "_cashmultirange",
+        "name": "cashrange",
+        "opclass": 10047,
+        "state": "00000",
+        "subtype": 790
+      },
+      "sql": "create type cashrange as range (subtype = money);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "cashrange"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_cashrange",
+          "collation": null,
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "cashmultirange",
+          "multiArray": "_cashmultirange",
+          "name": "cashrange",
+          "opclass": 10047,
+          "sqlstate": null,
+          "subtype": 790
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"ddtest1\" AS (\"f1\" \"posint\");",
+      "index": 28793,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "create type ddtest1 as (f1 posint);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "ddtest1"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"float8range\" AS RANGE (\"subtype\" = \"float8\", \"subtype_diff\" = \"float8mi\");",
+      "index": 28796,
+      "native": {
+        "arrayName": "_float8range",
+        "collation": null,
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 219,
+        "multi": "float8multirange",
+        "multiArray": "_float8multirange",
+        "name": "float8range",
+        "opclass": 3123,
+        "state": "00000",
+        "subtype": 701
+      },
+      "sql": "create type float8range as range (subtype = float8, subtype_diff = float8mi);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "float8range"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_float8range",
+          "collation": null,
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 219,
+          "kind": "range",
+          "multi": "float8multirange",
+          "multiArray": "_float8multirange",
+          "name": "float8range",
+          "opclass": 3123,
+          "sqlstate": null,
+          "subtype": 701
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"intr\" AS RANGE (\"subtype\" = INT);",
+      "index": 28804,
+      "native": {
+        "arrayName": "_intr",
+        "collation": null,
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "intr_multirange",
+        "multiArray": "_intr_multirange",
+        "name": "intr",
+        "opclass": 1978,
+        "state": "00000",
+        "subtype": 23
+      },
+      "sql": "create type intr as range(subtype=int);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "intr"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_intr",
+          "collation": null,
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "intr_multirange",
+          "multiArray": "_intr_multirange",
+          "name": "intr",
+          "opclass": 1978,
+          "sqlstate": null,
+          "subtype": 23
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"intrange\" AS RANGE (\"subtype\" = INT);",
+      "index": 28806,
+      "native": {
+        "arrayName": "_intrange",
+        "collation": null,
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "intmultirange",
+        "multiArray": "_intmultirange",
+        "name": "intrange",
+        "opclass": 1978,
+        "state": "00000",
+        "subtype": 23
+      },
+      "sql": "create type intrange as range(subtype=int);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "intrange"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_intrange",
+          "collation": null,
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "intmultirange",
+          "multiArray": "_intmultirange",
+          "name": "intrange",
+          "opclass": 1978,
+          "sqlstate": null,
+          "subtype": 23
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"mydomainrange\" AS RANGE (\"subtype\" = \"mydomain\");",
+      "index": 28813,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "create type mydomainrange as range(subtype=mydomain);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "mydomainrange"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"mytype\" AS RANGE (\"subtype\" = \"int4\", \"multirange_type_name\" = \"mr_sch\".\"mr_type\");",
+      "index": 28816,
+      "native": {
+        "state": "3F000"
+      },
+      "sql": "create type mytype as range (subtype=int4, multirange_type_name=mr_sch.mr_type);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "mytype"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "3F000"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"nestedcomposite\" AS (\"x\" \"int8_tbl\");",
+      "index": 28817,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "create type nestedcomposite as (x int8_tbl);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "nestedcomposite"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"pg_temp\".\"twophase_type\" AS (\"a\" INTEGER);",
+      "index": 28818,
+      "native": {
+        "name": "twophase_type",
+        "slots": [
+          {
+            "collation": 0,
+            "modifier": -1,
+            "name": "a",
+            "oid": 23
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "create type pg_temp.twophase_type as (a int);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "pg_temp",
+            "twophase_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "composite": {
+            "id": {
+              "name": "twophase_type",
+              "schema": "pg_temp"
+            },
+            "independent": true,
+            "owner": "sqlean_test",
+            "slots": [
+              {
+                "name": "a",
+                "type": {
+                  "collation": null,
+                  "modifier": -1,
+                  "name": "int4"
+                }
+              }
+            ]
+          },
+          "kind": "create",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"quad\" AS (\"c1\" \"complex\", \"c2\" \"complex\");",
+      "index": 28821,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "create type quad as (c1 complex, c2 complex);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed."
+        ],
+        "profile": "sqlean-pg16-type-definitions-v0.1",
+        "staticContract": {
+          "action": "create-composite",
+          "checkOrder": [
+            "creation schema and CREATE",
+            "name occupancy",
+            "duplicate field names",
+            "field types and USAGE"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15, stable catalog and search path, standard transformation rules without custom hooks or concurrent DDL.",
+            "Supplied type inventories close their declared names over the registered schemas. Ownership, type usage, schema privileges and checked constraint names must be complete."
+          ],
+          "kind": "type-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "quad"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "type-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"rposint\" AS RANGE (\"subtype\" = \"posint\");",
+      "index": 28826,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "create type rposint as range (subtype = posint);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "rposint"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange\" AS RANGE (\"subtype\" = TEXT, \"collation\" = \"C\");",
+      "index": 28835,
+      "native": {
+        "arrayName": "_textrange",
+        "collation": "C",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "textmultirange",
+        "multiArray": "_textmultirange",
+        "name": "textrange",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange as range (subtype = text, collation = \"C\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange",
+          "collation": "C",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "textmultirange",
+          "multiArray": "_textmultirange",
+          "name": "textrange",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange1\" AS RANGE (\"subtype\" = TEXT, \"collation\" = \"C\");",
+      "index": 28836,
+      "native": {
+        "arrayName": "_textrange1",
+        "collation": "C",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "textmultirange1",
+        "multiArray": "_textmultirange1",
+        "name": "textrange1",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange1 as range(subtype=text, collation=\"C\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange1"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange1",
+          "collation": "C",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "textmultirange1",
+          "multiArray": "_textmultirange1",
+          "name": "textrange1",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange1\" AS RANGE (\"subtype\" = TEXT, \"multirange_type_name\" = INT, \"collation\" = \"C\");",
+      "index": 28837,
+      "native": {
+        "state": "42710"
+      },
+      "sql": "create type textrange1 as range(subtype=text, multirange_type_name=int, collation=\"C\");",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 3,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange1"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42710"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange1\" AS RANGE (\"subtype\" = TEXT, \"multirange_type_name\" = \"multirange_of_text\", \"collation\" = \"C\");",
+      "index": 28838,
+      "native": {
+        "arrayName": "_textrange1",
+        "collation": "C",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "multirange_of_text",
+        "multiArray": "_multirange_of_text",
+        "name": "textrange1",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange1 as range(subtype=text, multirange_type_name=multirange_of_text, collation=\"C\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 3,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange1"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange1",
+          "collation": "C",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "multirange_of_text",
+          "multiArray": "_multirange_of_text",
+          "name": "textrange1",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange2\" AS RANGE (\"subtype\" = TEXT, \"collation\" = \"C\");",
+      "index": 28839,
+      "native": {
+        "arrayName": "_textrange2",
+        "collation": "C",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "textmultirange2",
+        "multiArray": "_textmultirange2",
+        "name": "textrange2",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange2 as range(subtype=text, collation=\"C\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange2",
+          "collation": "C",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "textmultirange2",
+          "multiArray": "_textmultirange2",
+          "name": "textrange2",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange2\" AS RANGE (\"subtype\" = TEXT, \"multirange_type_name\" = \"_textrange1\", \"collation\" = \"C\");",
+      "index": 28840,
+      "native": {
+        "arrayName": "_textrange2",
+        "collation": "C",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "_textrange1",
+        "multiArray": "__textrange1",
+        "name": "textrange2",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange2 as range(subtype=text, multirange_type_name=_textrange1, collation=\"C\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 3,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange2",
+          "collation": "C",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "_textrange1",
+          "multiArray": "__textrange1",
+          "name": "textrange2",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange_c\" AS RANGE (\"subtype\" = TEXT, \"collation\" = \"C\");",
+      "index": 28841,
+      "native": {
+        "arrayName": "_textrange_c",
+        "collation": "C",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "textmultirange_c",
+        "multiArray": "_textmultirange_c",
+        "name": "textrange_c",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange_c as range(subtype=text, collation=\"C\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange_c"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange_c",
+          "collation": "C",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "textmultirange_c",
+          "multiArray": "_textmultirange_c",
+          "name": "textrange_c",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange_en_us\" AS RANGE (\"subtype\" = TEXT, \"collation\" = \"en-x-icu\");",
+      "index": 28842,
+      "native": {
+        "arrayName": "_textrange_en_us",
+        "collation": "en-x-icu",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "textmultirange_en_us",
+        "multiArray": "_textmultirange_en_us",
+        "name": "textrange_en_us",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange_en_us as range(subtype=text, collation=\"en-x-icu\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange_en_us"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange_en_us",
+          "collation": "en-x-icu",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "textmultirange_en_us",
+          "multiArray": "_textmultirange_en_us",
+          "name": "textrange_en_us",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"textrange_en_us\" AS RANGE (\"subtype\" = TEXT, \"collation\" = \"en_US\");",
+      "index": 28843,
+      "native": {
+        "arrayName": "_textrange_en_us",
+        "collation": "en_US",
+        "constructors": [
+          "range_constructor2",
+          "range_constructor3",
+          "multirange_constructor0",
+          "multirange_constructor1",
+          "multirange_constructor2"
+        ],
+        "difference": 0,
+        "multi": "textmultirange_en_us",
+        "multiArray": "_textmultirange_en_us",
+        "name": "textrange_en_us",
+        "opclass": 3126,
+        "state": "00000",
+        "subtype": 25
+      },
+      "sql": "create type textrange_en_us as range(subtype=text, collation=\"en_US\");",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 2,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "textrange_en_us"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "typeTransition": {
+          "arrayName": "_textrange_en_us",
+          "collation": "en_US",
+          "constructors": [
+            "range_constructor2",
+            "range_constructor3",
+            "multirange_constructor0",
+            "multirange_constructor1",
+            "multirange_constructor2"
+          ],
+          "difference": 0,
+          "kind": "range",
+          "multi": "textmultirange_en_us",
+          "multiArray": "_textmultirange_en_us",
+          "name": "textrange_en_us",
+          "opclass": 3126,
+          "sqlstate": null,
+          "subtype": 25
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"two_ints_range\" AS RANGE (\"subtype\" = \"two_ints\");",
+      "index": 28845,
+      "native": {
+        "state": "42704"
+      },
+      "sql": "create type two_ints_range as range (subtype = two_ints);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type operation failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Stock btree operator classes, binary coercions and support routines. The UTF8 catalog has C, POSIX, en_US and en-x-icu collations. Fresh object identities are compared through their names and links. System catalog modifications are disabled."
+        ],
+        "profile": "sqlean-pg16-range-composite-types-v0.1",
+        "staticContract": {
+          "action": "range",
+          "count": 1,
+          "kind": "structured-type-prerequisites",
+          "obligations": [
+            {
+              "field": "structuredTypeState",
+              "type": "StructuredTypeContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "two_ints_range"
+          ]
+        },
+        "status": "invalid",
+        "typeTransition": {
+          "kind": "structured-lookup",
+          "sqlstate": "42704"
+        }
+      }
+    }
+  ],
+  "treeSha256": "01b200b4b765e9323d60c4f28adf90c68f5d74ed120313d45691f7c1ca3768f6"
+}

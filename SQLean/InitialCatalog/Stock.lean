@@ -102,6 +102,11 @@ private def lookup (name : Name) : Lookup Control := do
   let some p := controls.find? (·.name == name) | throw .outside
   return p
 
+/-- Reviewed install and direct update chain. Absence here means the
+control is unmodeled, independently of the installed package inventory. -/
+def versionPath? (name : Name) : Option (List String) :=
+  (lookup name).toOption.map (·.path)
+
 private def install (p : Control) (version schema : String) : ExtensionContract.Installed :=
   ⟨p.name,"sqlean_test",schema,version,p.relocatable,p.requires,some p.comment,[]⟩
 

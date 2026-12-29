@@ -1,0 +1,202 @@
+{
+  "afterParserSha256": "a60e13f7828e67f90bdfbd2aa053b72e9f68fff75f6802159e2b71228ddce219",
+  "beforeParserSha256": "4d4fb847579106f504dee5c2733ad4b7542a2ff006ba212283be8d33d7182f3e",
+  "checks": {
+    "database_role_actions": {
+      "after": {
+        "invalid": 772,
+        "unsupported": 0,
+        "valid": 414
+      },
+      "baselineObservations": [
+        "Database role actions 1186 {'00000': 414, '3D000': 320, '42501': 452, 'changed': 302} 8a18f6e611d6dc70ab444a5b30939bf84ba30c0256ec91868cb1d0c487f33244"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1186,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Database role actions 1186 {'00000': 414, '3D000': 320, '42501': 452, 'changed': 302} 8a18f6e611d6dc70ab444a5b30939bf84ba30c0256ec91868cb1d0c487f33244"
+      ],
+      "changed": 302,
+      "native": {
+        "00000": 414,
+        "3D000": 320,
+        "42501": 452
+      },
+      "resolved": 1186,
+      "script": "scripts/check_database_role_actions_cli.py",
+      "scriptSha256": "c698990f0e39d9479b4ced37264afe1b134dbf45c3df9bf1dfa014251b9aad76"
+    },
+    "plpgsql_composite_arithmetic": {
+      "after": {
+        "invalid": 197,
+        "unsupported": 0,
+        "valid": 546
+      },
+      "baselineObservations": [
+        "743 PL/pgSQL composite comparisons {('accumulate', '00000'): 276, ('accumulate', '22003'): 133, ('divide', '00000'): 148, ('divide', '22012'): 32, ('divide', '22003'): 28, ('narrow', '00000'): 94, ('narrow', '22003'): 4, ('compare', '00000'): 28} guards 15"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 743,
+        "valid": 0
+      },
+      "bySource": [
+        {
+          "cases": 276,
+          "source": "accumulate",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 133,
+          "source": "accumulate",
+          "sqlstate": "22003"
+        },
+        {
+          "cases": 148,
+          "source": "divide",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 32,
+          "source": "divide",
+          "sqlstate": "22012"
+        },
+        {
+          "cases": 28,
+          "source": "divide",
+          "sqlstate": "22003"
+        },
+        {
+          "cases": 94,
+          "source": "narrow",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 4,
+          "source": "narrow",
+          "sqlstate": "22003"
+        },
+        {
+          "cases": 28,
+          "source": "compare",
+          "sqlstate": "00000"
+        }
+      ],
+      "candidateObservations": [
+        "743 PL/pgSQL composite comparisons {('accumulate', '00000'): 276, ('accumulate', '22003'): 133, ('divide', '00000'): 148, ('divide', '22012'): 32, ('divide', '22003'): 28, ('narrow', '00000'): 94, ('narrow', '22003'): 4, ('compare', '00000'): 28} guards 15"
+      ],
+      "native": {
+        "00000": 546,
+        "22003": 165,
+        "22012": 32
+      },
+      "resolved": 743,
+      "script": "scripts/check_plpgsql_composite_arithmetic_cli.py",
+      "scriptSha256": "48dd444f4950865b8a017bf1be32ed460b0d0756731c88a6ff646f1dfa2c5fa8"
+    },
+    "polymorphic_distinct_on": {
+      "after": {
+        "invalid": 1377,
+        "unsupported": 0,
+        "valid": 709
+      },
+      "baselineObservations": [
+        "Range DISTINCT ON 2086 {'sql': {'00000': 560, '42601': 80, '42702': 80, '42703': 240, '42804': 160, '42P01': 80, '42P10': 400}, 'plpgsql': {'00000': 121, '22003': 2, '42601': 17, '42702': 17, '42703': 51, '42804': 34, '42883': 2, '42P01': 17, '42P10': 89}, 'record': {'00000': 28, '42701': 12, '42702': 24, '42P10': 62, '42P13': 10}} cd058f87b8cb1e3914da14cb5ecee7198565e84a8ec892ca238c7299645b5270"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 2086,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 121,
+          "22003": 2,
+          "42601": 17,
+          "42702": 17,
+          "42703": 51,
+          "42804": 34,
+          "42883": 2,
+          "42P01": 17,
+          "42P10": 89
+        },
+        "record": {
+          "00000": 28,
+          "42701": 12,
+          "42702": 24,
+          "42P10": 62,
+          "42P13": 10
+        },
+        "sql": {
+          "00000": 560,
+          "42601": 80,
+          "42702": 80,
+          "42703": 240,
+          "42804": 160,
+          "42P01": 80,
+          "42P10": 400
+        }
+      },
+      "candidateObservations": [
+        "Range DISTINCT ON 2086 {'sql': {'00000': 560, '42601': 80, '42702': 80, '42703': 240, '42804': 160, '42P01': 80, '42P10': 400}, 'plpgsql': {'00000': 121, '22003': 2, '42601': 17, '42702': 17, '42703': 51, '42804': 34, '42883': 2, '42P01': 17, '42P10': 89}, 'record': {'00000': 28, '42701': 12, '42702': 24, '42P10': 62, '42P13': 10}} cd058f87b8cb1e3914da14cb5ecee7198565e84a8ec892ca238c7299645b5270"
+      ],
+      "native": {
+        "00000": 709,
+        "22003": 2,
+        "42601": 97,
+        "42701": 12,
+        "42702": 121,
+        "42703": 291,
+        "42804": 194,
+        "42883": 2,
+        "42P01": 97,
+        "42P10": 551,
+        "42P13": 10
+      },
+      "resolved": 2086,
+      "script": "scripts/check_polymorphic_distinct_on_cli.py",
+      "scriptSha256": "0acd107abceae3172f1bdecbe018cd43855165a51bc797cbdf00e2e08665ca96"
+    },
+    "stock_settings": {
+      "after": {
+        "invalid": 89,
+        "unsupported": 0,
+        "valid": 201
+      },
+      "baselineObservations": [
+        "Stock settings 290 {'00000': 201, '0A000': 2, '22023': 87} 95f903f275c400e5e616ef4cefcc2a52de1af00afda5d02e2a072f75a5bfa488"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 290,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Stock settings 290 {'00000': 201, '0A000': 2, '22023': 87} 95f903f275c400e5e616ef4cefcc2a52de1af00afda5d02e2a072f75a5bfa488"
+      ],
+      "native": {
+        "00000": 201,
+        "0A000": 2,
+        "22023": 87
+      },
+      "resolved": 290,
+      "script": "scripts/check_stock_settings_cli.py",
+      "scriptSha256": "0035788543f1cc48891383fee926f258986457b4d9b04248bf7c78c99ea9c17d"
+    }
+  },
+  "countedChecks": [
+    "stock_settings",
+    "database_role_actions",
+    "polymorphic_distinct_on",
+    "plpgsql_composite_arithmetic"
+  ],
+  "netReduction": 4305,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 4305,
+  "scope": "The 290 stock commands include all 16 newly resolved generated scripts with an empty table list. The other three comparisons supply session, catalog or invocation context.",
+  "unit": "One invocation or statement per supplied context in each comparison. Source and canonical spellings count together."
+}

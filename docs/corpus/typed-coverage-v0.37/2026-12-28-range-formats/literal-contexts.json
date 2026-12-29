@@ -1,0 +1,97 @@
+{
+  "acceptedScripts": 8891,
+  "binarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 11455,
+  "decisionsSha256": "d53eee1af7137b7e75d0e51bb2192fc6ce626993e14b2869a0de16a7b7c47026",
+  "deferredAcrossStages": 78,
+  "deferredScripts": 0,
+  "deferredSha256": "61804d1be8552784779d3fd1ef9671365d548e272352ae4e8676d3109ad1c376",
+  "deferredStages": 146,
+  "deferredStatements": 0,
+  "deferredTexts": 0,
+  "driverSha256": "80606380a2de3459d9bf5084fd9c8679c7fed64f9f706682daa392238cc7bcbc",
+  "drivers": 806,
+  "indexSha256": "c3f124a4f98685dce625ad70ff2c690392d80b355bc2a3fab3407c913868ce09",
+  "multiStatementScripts": 695,
+  "nativeStatements": 11026,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+    "changedStatements": 0,
+    "changesSha256": "53c38ce9b1805994ac8c8133f8156935e51e756fc482801297e339ecda853228",
+    "decisionsSha256": "d53eee1af7137b7e75d0e51bb2192fc6ce626993e14b2869a0de16a7b7c47026",
+    "newlyTyped": 0,
+    "profiles": {
+      "explicit": {
+        "unchanged": 11026
+      },
+      "fresh": {
+        "unchanged": 11026
+      }
+    },
+    "syntax": {
+      "typed": 8891
+    },
+    "typedStatements": 11026
+  },
+  "profiles": {
+    "explicit": {
+      "additionalStages": {
+        "bodyInvocation": {
+          "unsupported": 41
+        },
+        "inline": {
+          "invalid": 7,
+          "valid": 43
+        },
+        "invocation": {
+          "unsupported": 28
+        }
+      },
+      "bodies": {
+        "invalid": 28,
+        "valid": 123
+      },
+      "outer": {
+        "invalid": 5845,
+        "valid": 5181
+      },
+      "reasons": {}
+    },
+    "fresh": {
+      "additionalStages": {
+        "bodyInvocation": {
+          "unsupported": 77
+        },
+        "inline": {
+          "invalid": 8,
+          "valid": 42
+        }
+      },
+      "bodies": {
+        "invalid": 35,
+        "valid": 150
+      },
+      "outer": {
+        "invalid": 6420,
+        "valid": 4606
+      },
+      "reasons": {}
+    }
+  },
+  "raw": {
+    "00000": 8891,
+    "0A000": 8,
+    "22021": 1,
+    "22023": 10,
+    "42601": 2540,
+    "42939": 5
+  },
+  "serverVersion": 160015,
+  "stagesSha256": "da4093b42b9f629a14befa81358d2f8deb12263ed60fb9008f024fc4f707b52c",
+  "syntax": {
+    "typed": 8891
+  },
+  "typedStatements": 11026
+}

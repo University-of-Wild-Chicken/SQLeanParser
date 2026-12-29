@@ -20,6 +20,15 @@ The [per-body replay](corpus/typed-coverage-v0.37/2026-12-16-scope/README.md) ch
 
 ## Deferred invocation contracts
 
+For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`
+identifies the installation assumptions and either an ordered type
+partition or the relation missing at first use. A successful body
+contract covers only the admitted calls. Supplying
+`routineInvocationTypes` checks a concrete invocation independently.
+The original caller obligation stays in `invocationAssurance`.
+
+For a [conditional PL/pgSQL command family](plpgsql-dynamic-entry.md), read `commandContext.bindings` as the exact list of checked environments. An actual caller's unresolved argument stays under `invocationAssurance`. Use `plpgsqlCommandBindings` to supply another list, or `plpgsqlCommandText` for one invocation.
+
 When an implicit `--postgres-typed` request reports an unsupported invocation, inspect `bodyAssurance.staticContract` for a separate conditional result. The field identifies the checked stage, prerequisites and remaining obligations. The [polymorphic judgment](../SQLean/RoutineContract/PolymorphicObligation.lean) specializes a typed program at the resolved argument types. The [missing-signature judgment](../SQLean/InitialCatalog/SignatureObligation.lean) can retain a registration rejection together with a conditional result on entry. The [dynamic SQL contract](plpgsql-dynamic-sql.md) records which part of an EXECUTE body is independent of its command. Replaying with caller data uses the ordinary assurance rules. Each report keeps its own status and diagnostic.
 
 The [information schema and procedure catalog checks](../scripts/check_information_sql_bodies_cli.py) also exercise polymorphic functions whose declarations succeed and whose bodies fail after binding. The checker distinguishes an unbound subscript column (`42703`), an unavailable argument number (`42P02`) and an absent function or operator (`42883`). The replay specializes each failure across integer, bigint, numeric, Boolean, text, JSON and date inputs or their arrays.
@@ -125,9 +134,58 @@ For a STRICT function with two input arguments, supply `"routineInvocationNulls"
 
 ## Evaluated arguments
 
+The [polymorphic NULL checker](polymorphic-nulls.md) resolves unknown argument types before the ordinary SQL and PL/pgSQL invocation checks. Once types are known, PL/pgSQL can check [composite arguments](plpgsql-composite-inputs.md) in physical field order and [domain assignments](plpgsql-domain-inputs.md) in execution order. These body checks assume the declaration is installed.
+
 The optional schema field `routineInvocationArguments` is a JSON array in input order. For example, an integer, Boolean and integer-array invocation can supply `[2, true, [5, null, 7]]`. A JSON null means SQL NULL. A null array, an empty array and an array containing a null are distinct. If `routineInvocationNulls` is also present its flags must agree. No SQL expressions are evaluated while decoding the array.
 
 The [PL/pgSQL control-flow checker](../SQLean/PLpgSQL/InvocationFlow.lean) first checks the full compiled program. It then follows supported IF, CASE, loop and labeled jump paths under a particular input vector. A path can return, raise an error or fall through. The certificate recovers the earlier entry result wherever both judgments apply. Missing input values, unsupported expressions and exhausted evaluation bounds leave the invocation open. A successful registration alone says nothing about which path will run.
+
+For a compiled scalar function with possible fallthrough, `IntegerFault` identifies the error in a reached int4 expression. Its recovery theorem shows that the checker finds each derivable arithmetic fault. The determinism theorem excludes two distinct faults for the same expression and bound values. The rules cover RETURN values, integer comparisons, IS NULL tests, NOT, CASE subjects and reached WHEN arms. Integer FOR loops evaluate and check the lower bound, upper bound and BY expression in that order.
+
+PostgreSQL truncates integer division toward zero. For example, `-7 / 3` gives `-2` and `-7 % 3` gives `-1`. With non-NULL operands, dividing or taking the remainder by zero raises `22012`. The minimum int4 divided by `-1` overflows with `22003`, while its remainder is zero. A NULL operand yields NULL when both operands evaluate successfully. A nested fault requires a known non-NULL sibling. This leaves the result open when two operands can fail or a strict operator could skip an operand.
+
+With argument `2147483647`, `IF x>0 THEN RETURN x+1; END IF;` overflows. With `2147483646` the same body returns `2147483647`. A NULL argument skips that arm and reaches the end without a return. Addition, subtraction, multiplication, division and unary negation check each intermediate result for overflow.
+
+The [mutable variable rules](../SQLean/PLpgSQL/InvocationFlow.lean) follow assignments to named integer and Boolean arguments and locals. A write changes the named, positional and function-qualified references to the same argument. Initializers run in declaration order. A variable without an initializer starts as SQL NULL. Constants retain their initial values. A NOT NULL declaration requires the compiler to establish non-nullability. For a zero-argument call, supply `"routineInvocationArguments":[]` explicitly to request this evaluation.
+
+Boolean AND, OR and NOT preserve SQL's three truth values. IF, WHILE, EXIT WHEN, CONTINUE WHEN and searched CASE take a branch only on TRUE. A simple Boolean CASE never matches a NULL subject. AND and OR require two known values. The checker leaves the call open if an operand could raise an error because PostgreSQL may reorder evaluation.
+
+A scalar PERFORM with no FROM sets FOUND even when its value is NULL. A SELECT INTO with one integer or Boolean expression, one target and no FROM reads the old values, including FOUND, before applying its optional WHERE. A selected row sets FOUND and writes the value. A missing row clears FOUND and assigns NULL, or raises `P0002` for INTO STRICT. If the projection could fail for a filtered row, or both the predicate and projection could fail, the checker leaves the outcome open.
+
+For example, given `x = 4`, this block returns 10. With zero it falls through and raises `2F005`. A null upper bound raises `22004`.
+
+```sql
+DECLARE n int := 0;
+BEGIN
+  FOR i IN 1..x LOOP
+    n := n + i;
+  END LOOP;
+  IF n > 0 THEN RETURN n; END IF;
+END
+```
+
+An integer FOR index has its own scope. Assigning to the index changes its current value in the body. The next iteration follows the progression fixed on entry. FOREACH writes an existing variable, so its final value survives the loop. Both forms set FOUND on exit according to whether an iteration ran. WHILE rechecks its condition after each completed iteration and after CONTINUE.
+
+Lean proves that assignment updates the nearest local or the corresponding argument slot, that leaving an index scope restores its outer binding, and that finite traces have a unique outcome. The store also proves the Boolean truth tables, rejects writes to the nearest constant and relates a successful SELECT INTO to its predicate, FOUND and destination value. `Store.run_iff` relates the search at some finite budget to a terminating trace. The public checker uses up to 2,048 steps for this rule. Exhaustion leaves the outcome conditional.
+
+The [invocation checks](../scripts/check_plpgsql_invocation_flow_cli.py) compare both spellings of 176 functions with PostgreSQL 16.15 across 707 argument vectors. They check function creation separately. For a simple Boolean CASE, a reached WHEN with one expression evaluates it even when the subject is null. A proven arithmetic error passes through NOT, a null test or a comparison with a known non-null Boolean. Wider operands, competing faults and errors within a multi-value CASE comparison remain outside these rules.
+
+The scalar checker also follows protected blocks with ordered exception handlers. For example, this body returns `0` for `x = -1`. The prior assignment survives the division error. At `x = 0` the protected statements complete and this scalar function reaches its end without a return, producing `2F005`.
+
+```sql
+BEGIN
+  x := x + 1;
+  PERFORM 1 / x;
+EXCEPTION
+  WHEN division_by_zero THEN RETURN x;
+END
+```
+
+A declaration initializer runs before its own block installs the handlers. A fault at that point can reach a surrounding block. Once inside the protected body, the first matching condition wins, including a class name or a category SQLSTATE. Both `OTHERS` and `WHEN SQLSTATE '00000'` skip query cancellation and assertion failures and catch all other errors. A bare `RAISE` rethrows the nearest active exception. A new error in a handler bypasses its siblings. The Lean theorems `Store.chooses_iff`, `Store.signal_selected`, `Store.signal_unmatched` and `Store.rethrow_nearest` relate these rules to execution with the current local variables and FOUND.
+
+An aborted counted loop skips its final FOUND update. A strict SELECT with zero rows clears FOUND before raising `P0002`, leaving its target unchanged. RAISE evaluates supported scalar message arguments in order before using a named, literal or default error code. The checker observes the SQLSTATE, including equality and inequality tests against a literal five-character code in an IF. It leaves localized SQLERRM, dynamic option values, table writes and their rollback, and conflicting diagnostic bindings outside this fragment.
+
+The [exception replay](../scripts/check_plpgsql_invocation_handlers_cli.py) compares both spellings of 70 functions under 243 argument vectors. On the preceding parser, 239 vectors required a fallthrough decision. Of those, 85 return integers, four return null, 135 reach the end of the function and 15 propagate other errors. The remaining four vectors exercise earlier loop outcomes. Nine guards cover unsupported operations and missing, inconsistent or out-of-range inputs.
 
 The [RAISE checker](../SQLean/PLpgSQL/RaiseInvocation.lean) accepts text or null inputs for the first RAISE USING. It resolves named, numbered and qualified inputs before checking the options in order. A null option can fail before a duplicate, and assigning SQLSTATE `00000` can leave the code unset. An otherwise well-formed RAISE EXCEPTION still raises an exception when reached.
 
@@ -259,9 +317,9 @@ The body contract carries decimal `COST` and `ROWS` coefficients and scales with
 
 [Specialization rules](../SQLean/RoutineContract/Polymorphic.lean) · [Native calls and boundary cases](../scripts/check_polymorphic_routine_bodies_cli.py)
 
-With the default initial catalog, SQLean can register all 90 polymorphic SQL declarations in the upstream replay. The 86 distinct commands include names that also occur in `pg_catalog`. Registration checks the exact overloads of `unnest` and `concat` against [the initial inventory](../scripts/check_initial_creation_cli.py). For `--postgres-typed`, the statement has `stage = sql-creation` with a valid result and a nested `bodyAssurance` carrying `routine_polymorphic_invocation`. Direct assurance preserves the deferred body verdict and adds `creationAssurance`. Neither interface invents argument types.
+With the default initial catalog, SQLean can register all 90 polymorphic SQL declarations in the upstream replay. The 86 distinct commands include names that also occur in `pg_catalog`. Registration checks the exact overloads of `unnest` and `concat` against [the initial inventory](../scripts/check_initial_creation_cli.py). For `--postgres-typed`, the statement has `stage = sql-creation` with a valid result. The nested `bodyAssurance` carries the [conditional body judgment](sql-family-context.md) and `familyContext`. Direct assurance returns that body judgment alongside `creationAssurance`. In both interfaces the unbound call remains under `invocationAssurance` with diagnostic `routine_polymorphic_invocation`.
 
-The [concrete replay](../scripts/check_polymorphic_source_calls.py) fixes 108 declarations that need invocation types in the empty catalog. It checks both spellings of 104 functions and four procedures in separate rolled-back transactions. All 90 SQL and 18 PL/pgSQL invocations received certificates. The [per-call results](corpus/typed-coverage-v0.37/2026-12-16-execution/polymorphic-source-calls.json) preserve 70 earlier observations and add 38. For two older observations, a column named `t` shadowed the table alias in the result collector. The replay now checks the original projection and the full row independently. These comparisons apply to the chosen arguments, values and catalog.
+The [concrete replay](../scripts/check_polymorphic_source_calls.py) fixes the original 108 polymorphic declarations, including bodies now decidable without a caller descriptor. It checks both spellings of 104 functions and four procedures in separate rolled-back transactions. All 90 SQL and 18 PL/pgSQL invocations received certificates. The [per-call results](corpus/typed-coverage-v0.37/2026-12-16-execution/polymorphic-source-calls.json) preserve 70 earlier observations and add 38. For two older observations, a column named `t` shadowed the table alias in the result collector. The replay now checks the original projection and the full row independently. These comparisons apply to the chosen arguments, values and catalog.
 
 The [extended SQL replay](corpus/typed-coverage-v0.37/2026-12-16-execution/sql-extended-invocations.json) tests 48 more calls across 14 source occurrences, outside the finite family vectors. PostgreSQL accepts 18. Of the other 30, 24 lack an applicable overload, five have an incompatible return type and one has an ambiguous operator. The 17 separate assignment controls distinguish an explicit cast or array constructor from an implicit scalar-to-array conversion. [Checker](../scripts/check_sql_extended_invocations_cli.py)
 
@@ -269,7 +327,7 @@ The [additional invocation replay](../scripts/check_sql_additional_invocations_c
 
 ### Conditional SQL invocation families
 
-The [family witness](../SQLean/RoutineContract/PolymorphicFamily.lean) certifies each vector in a nonempty list generated from the declaration. It appears in `bodyAssurance.polymorphicFamily` for the implicit initial catalog. Each vector fixes fully supplied input types in declaration order, packed variadic arguments and any required caller record descriptor. The simple and compatible families can choose different element types. The rules preserve the associated array, range and multirange shapes.
+The [family witness](../SQLean/RoutineContract/PolymorphicFamily.lean) certifies each vector in a nonempty list generated from the declaration. For these registered definitions the implicit initial catalog exposes it under `bodyAssurance.invocationAssurance.polymorphicFamily` in a script and `invocationAssurance.polymorphicFamily` in direct assurance. The [registration and partition certificate](../SQLean/RoutineContract/InitialFamily.lean) restricts the positive result to the listed admitted inputs with the stated entry conditions. A `partitioned` result also has concrete type failures. Each vector fixes fully supplied input types in declaration order, packed variadic arguments and any required caller record descriptor. The simple and compatible families can choose different element types. The rules preserve the associated array, range and multirange shapes.
 
 Of 90 source occurrences, 68 admit the broader finite domain and 22 admit the arithmetic domain of integer, bigint and numeric. The [paired replay](corpus/typed-coverage-v0.37/2026-12-16-execution/sql-polymorphic-families.json) confirms all 601 vectors in the positive families. It also resolves all 77 wider probes, with 20 successes and 57 rejections. Of those rejections, 43 involve addition, eight involve MIN, three involve assignment to the declared result, two involve ordering and one involves equality. The public JSON lists the positive family in `vectors`, the full ordered domain in `broadVectors` and each successful call in `broadDecisions.accepted`, including all 20 wider successes. The `broadDecisions.refutations` list identifies each failure by call, cause and SQLSTATE.
 
@@ -311,7 +369,9 @@ For a typed PL/pgSQL routine, the public interfaces identify the stage being che
 | --- | --- |
 | `--assurance contract` or `--assurance checked` with no context options | The result and exit code cover `plpgsql-body`. The nested `creationAssurance` checks registration in the initial catalog. |
 | `--postgres-typed` with no context options | The statement's `static` result checks `plpgsql-creation` and includes an independent `bodyAssurance`. A successful registration includes `outputRoutine`. |
-| An explicit schema without a creation context | Registration remains unsupported with `plpgsql.creation_catalog`. The direct command checks the body, and the typed script reports registration with a nested body result. |
+| An explicit `{"tables":[]}` schema | A successful ordinary-role compilation can yield a [conditional insertion](plpgsql-creation-actions.md). The direct command checks the body, and the typed script reports registration with a nested body result. |
+| An explicit application namespace and routine registry | [Fresh registration](plpgsql-fresh-registration.md) checks the name, privileges and compiler result in the supplied environment. |
+| Other explicit schemas without a creation context | Registration remains unsupported with `plpgsql.creation_catalog`. The body check stays independent. |
 | A `languageRoutineState` snapshot | Both interfaces report `plpgsql-creation`. A successful registration includes `outputRoutine`. With the validator enabled, `bodyAssurance` records the body check independently. |
 | A `routineCreation` context without a language snapshot | The ordinary installation profile reports `plpgsql-installation` and checks the registry and caller assumptions required by that profile. |
 
@@ -329,9 +389,9 @@ Of the 25 additions, 24 succeed and one DO block fails with 42883. The [polymorp
 
 The logical slot wrapper illustrates the distinction between a typed body and an executable call. With an explicit empty relation snapshot, the query has a valid result descriptor while registration still needs a creation catalog. On first invocation under the pinned fresh server settings, logical decoding requires a different WAL level and fails with SQLSTATE `55000`. The [replay](../scripts/check_initial_pl_bodies_cli.py) checks both outcomes separately.
 
-All 509 direct programs with successful registration or compilation have an initial body judgment. Of the [56 still open](corpus/typed-coverage-v0.37/2026-12-16-execution/open-obligations.tsv), 49 fail registration and seven fail inline compilation. Another 20 programs have independent body results despite unsuccessful registration or compilation. A failed definition by itself supplies no execution certificate.
+All 509 direct programs with successful registration or compilation have an initial body judgment. Of the [48 still open](corpus/typed-coverage-v0.37/2026-12-21-compilation/open-obligations.tsv), 41 fail registration and seven fail inline compilation. Another 28 programs have independent body results despite unsuccessful registration or compilation. These include [eight failures at first compilation](plpgsql-delayed-compilation.md). A failed definition by itself supplies no execution certificate.
 
-The [supplied-catalog replay](corpus/typed-coverage-v0.37/2026-12-16-execution/plpgsql-catalog-bodies.json) matches all 56 open locations and SQL hashes across three groups. Each group checks both spellings. The counts below use one occurrence per definition.
+The [supplied-catalog replay](corpus/typed-coverage-v0.37/2026-12-21-compilation/plpgsql-catalog-bodies.json) matches the original 56 locations and SQL hashes across three groups. Each group checks both spellings. The counts below use one occurrence per definition.
 
 | Supplied conditions | Entries | Registered or compiled | First use succeeded | First use failed | Compiler refused |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -383,7 +443,22 @@ With `languageRoutineState.checkFunctionBodies` set to false, a quoted SQL or PL
 
 ### Conditional PL/pgSQL body facts
 
-The direct replay covers **585 PL/pgSQL inputs**. The fresh-database body judgment gives 311 valid, 218 invalid and **56 unsupported**. Creation fails for 49 named functions in that initial environment. The inline handler rejects the other seven `DO` blocks before their first instruction. Each of these 56 occurrences has an `independentBody` fact in both its source and canonical spelling. The two spellings count once. The separate supplied-catalog replay checks what PostgreSQL actually does under its specified setup.
+The direct upstream replay covers **585 PL/pgSQL inputs**. The default
+body judgment gives 339 valid under stated conditions, 246 invalid and
+**zero unsupported**. In the original 56-program comparison, CREATE fails
+for 49 named functions. Eight have a [compiler refusal](plpgsql-delayed-compilation.md)
+independent of validation timing. Three have a [conditional entry](plpgsql-signature-entry.md)
+after installing the same declaration with a supplied domain. Another
+18 have a [checked composite return](plpgsql-composite-return.md)
+with five successful calls and 13 execution errors. A further 16 have
+[checked argument installations](plpgsql-argument-entry.md), covering nine
+domains, four composites and three scalar or enum cases. The [installation checks](plpgsql-installed-bodies.md)
+cover the last four named functions and seven inline blocks. One named
+trigger and three blocks succeed under their stated conditions. Seven
+other bodies fail. The fresh database still rejects all eleven programs
+before their first instruction. All 56 occurrences
+retain an `independentBody` fact in both spellings. Each pair counts once.
+The supplied-catalog replay checks PostgreSQL under its own stated setup.
 
 | Stage and outcome | Occurrences | What the fact establishes |
 | --- | ---: | --- |
@@ -396,7 +471,7 @@ Read the `stage`, `conditions`, `scope` and operand fields together. The named r
 
 For `execute_into_test`, the full rule specializes the non-NULL identifier, reparses the three generated commands and checks both two-integer row descriptors. Under the specified ordinary-table assumptions one row is inserted. Each `LIMIT 1` can select any visible row after the insertion. The reported three notices assume the table was empty. The final literal assignment returns `(1, 2)` after successful earlier commands regardless of those choices. Its nested suffix proof is counted once within the full fact. No inventory case relies solely on a suffix. A changed dynamic prefix may retain just the conditional suffix without proving any earlier effect.
 
-The typed coverage summary reports these counts under `explicitCatalogBodies.independentBody`. The catalog gate compares the emitted facts for both spellings, checks the corresponding native outcomes and rejects changed operands or unsupported headers. These checks do not discharge the 56 fresh-database body obligations or establish arbitrary PL/pgSQL program validity.
+The typed coverage summary reports these counts under `explicitCatalogBodies.independentBody`. The catalog gate compares the emitted facts for both spellings, checks the corresponding native outcomes and rejects changed operands or unsupported headers. They retain the conditional results even when the fresh database independently rules out compilation. The assumptions limit each result to the specified environment.
 
 ### Routine options and prepared signatures
 
@@ -469,7 +544,7 @@ both when the USERSET integer passes and when its check hook rejects it. The
 final setting remains unspecified. The native prefetch-enabled probe checks the
 observed setting separately and uses an out-of-range control to exercise `22023`.
 This one source changes the 585 explicit empty-table reports to 200 valid, 157
-invalid and 228 unsupported. The initial-catalog totals stay at 311 valid, 218
+invalid and 228 unsupported. At that checkpoint the initial catalog gave 311 valid, 218
 invalid and 56 unsupported for each spelling.
 
 Run `scripts/check_plpgsql_closed_query_cli.py` with `--local-bin` pointing to the
@@ -481,16 +556,19 @@ input and do not add distinct upstream definitions.
 
 ### PL/pgSQL polymorphic calls with open arguments
 
-Among 585 source bodies, all 18 PL/pgSQL definitions that defer with
-`routine_polymorphic_invocation` now carry a `plpgsql-polymorphic`
-contract with the explicit schema `{"tables":[]}`. The contract
-lists declared input and output types in order, entry strictness, and
-expression tokens. The dispatcher keeps the original diagnostic and the
-unsupported status at both assurance tiers. The script exposes the same object
-under the creation report's `bodyAssurance`. The contract applies after
-registration, resolution of simple and compatible families, and coercion of the
-supplied inputs. Additional metadata, concrete caller evidence, and other
-schema snapshots use the existing dispatch.
+The original cohort contains 18 polymorphic PL/pgSQL definitions among
+585 source bodies. With `{"tables":[]}`, four have
+[direct return proofs](plpgsql-polymorphic-return.md) and seven have
+[constructor proofs](plpgsql-polymorphic-construction.md).
+Three more have [subscript or notice proofs](plpgsql-polymorphic-projection.md).
+The two subscript constructors cover ordinary array bindings at any rank.
+The notice covers resolved calls with total type output. These three keep
+their caller obligations in `invocationAssurance`. Explicit stock vector
+arguments can instead determine a strict bypass or a `22P02` conversion
+failure. Four bodies still return `routine_polymorphic_invocation` and a
+`plpgsql-polymorphic` contract with input and output types, strictness,
+and expression tokens. The typed script exposes the same body result
+under the creation report's `bodyAssurance`.
 
 For twelve straight-line programs, Lean checks the written arguments and
 outputs, lowers pure target expressions, and proves a unique row and the
@@ -499,7 +577,9 @@ preserves numbered input slots, OUT assignment order, and local `%TYPE`
 references. A constant-size `array_fill` expansion accepts only pure reads and
 constant subscripts. The two polymorphic families retain independent element
 carriers. Ranges use normalized endpoints. Arrays are empty or one-dimensional
-and retain actual lower bounds and NULL cells.
+and retain actual lower bounds and NULL cells. For the separate subscript
+proof, a scalar read of any other rank yields NULL while the containing
+array remains present for strict dispatch.
 
 Six additional programs carry typed operations for integer or bigint addition,
 enum labels, Boolean returns with or without a notice, and a conditional append
@@ -520,11 +600,7 @@ Run `scripts/check_plpgsql_polymorphic_entry_cli.py --local-bin` with the
 private PostgreSQL 16.15 binary directory. The gate pins all 18 source and
 canonical hash pairs, checks symbolic tokens and output order, and compares 106
 native calls, including ten outside the stated premises. A further 72
-spelling-level guards cover AST mutations and supplied metadata. Of 228
-unsupported empty-snapshot reports, 47 at this stage carry `staticContract`. The explicit
-empty-table totals stay at 200 valid, 157 invalid and 228 unsupported. The
-separate initial-catalog totals stay at 311 valid, 218 invalid and 56
-unsupported.
+spelling-level guards cover AST mutations and supplied metadata.
 
 ### Row triggers with supplied OLD and NEW values
 
@@ -558,9 +634,11 @@ both spellings and checks 84 incomplete or inconsistent metadata inputs.
 
 ### PL/pgSQL FOREACH with evaluated arrays
 
-The seven upstream `foreach_test(anyarray)` functions now expose a
-`foreach-array` contract for the empty snapshot `{"tables":[]}`. Their
-`routine_plpgsql_arguments` diagnostic stays open. A declared record previously
+Six of the seven upstream `foreach_test(anyarray)` functions expose a
+`foreach-array` contract for the empty snapshot `{"tables":[]}`.
+The [seventh](plpgsql-foreach-rejection.md) always fails before iteration
+because it requests a slice into an integer. The argument determines
+which error occurs first. A declared record previously
 triggered the undeclared-variable error even after selecting an array type.
 The descriptor alone now yields `plpgsql_foreach_record`. A genuinely missing
 loop variable still yields `plpgsql_foreach_target`.
@@ -602,11 +680,10 @@ function. Registration remains a separate judgment.
 
 Run `scripts/check_plpgsql_foreach_entry_cli.py --local-bin` with a private
 PostgreSQL 16.15 binary directory. The gate pins seven original and canonical
-pairs. It checks 80 fresh calls plus 110 open or malformed snapshots through
+pairs. It checks 80 fresh calls plus 110 declaration-only or malformed snapshots through
 both assurance tiers and the public typed script. The previous fresh
 `slice-entry` proof for plpgsql.sql line 4058 remains separate from the
-empty-snapshot contract. All seven empty snapshots retain their original
-unsupported status.
+empty-snapshot contract.
 
 ### Dynamic cursor consumers and catalog-derived DO commands
 
@@ -699,3 +776,27 @@ checks one firing against the installed binding, relation descriptor, event,
 depth and OLD and NEW images. A trigger function may have a valid definition
 and still fail on a particular row. A conditional report lists the firing facts
 that remain unknown.
+
+### Dynamic PL/pgSQL commands and the supplied catalog
+
+Nine PostgreSQL 16.15 source bodies gain conditional derivations. The explicit empty schema keeps its original `unsupported` status and `plpgsql_dynamic_sql` diagnostic, adding a `staticContract`. An actual verdict requires the stated input below. The new rules leave the separate initial-cluster, installation and inline compilation judgments intact. Both original and canonical SQL are checked through the contract, checked and typed-script interfaces.
+
+| Source | Contract | Inputs | Decisions under those inputs |
+| --- | --- | --- | --- |
+| `contrib/dblink/sql/dblink.sql:459`, `contrib/postgres_fdw/sql/postgres_fdw.sql:8,228,3192` | `server-commands` | Empty `tables`, complete `foreignState`, and `plpgsqlServerSession` with database name and port | CREATE or ALTER SERVER, including the first missing object or option (42704), duplicate server (42710), or privilege failure (42501) |
+| `src/test/regress/sql/select_into.sql:101` | `explained-population` | Empty `tables`, `materializationState` and `executeIntoState` | EXPLAIN ANALYZE table creation with physical placement and exact row bags, missing source (42P01), or occupied destination (42P07) |
+| `src/test/regress/sql/privileges.sql:1479` | `current-database-owner` | Empty `tables`, `schemaState` and `roleCatalog` including `settings.databaseInfo` | Missing role (42704) or assigning the database to its existing owner |
+| `src/test/regress/sql/truncate.sql:136` | `truncate-log` | Firing table, statement-level `triggerInvocation`, `triggerBinding`, `triggerDepth` 1 and `triggerTruncate` | A BEFORE or AFTER TRUNCATE firing appends one audit row or encounters a missing log (42P01) |
+| `src/test/regress/sql/plpgsql.sql:4393,4430` | `transition-plan` | Table with `triggerInvocation`, plus `triggerBinding`, `triggerDepth` 1 and `triggerTransition` for a firing | A typed one-column EXPLAIN, a missing transition relation (42P01), or a missing FULL JOIN key (42703) |
+
+The server rule extracts text fragments and typed session slots from a sequence of EXECUTEs. Two probe substitutions infer a candidate shape. Each attempted command must independently reparse with the real session values to the expected foreign DDL before any transition can be used. A Lean proof connects the derivation to first-error interpretation, including determinism and the impossibility of returning a successful catalog for a failed sequence. The port may be null if it is never read. Database names use a safe ASCII subset for unescaped SQL string concatenation. Wrapper validators, unmodeled privilege inheritance and concurrent DDL are outside this rule. The private regression cluster creates only transaction-local wrappers with no handlers or validators. No extension or connection to a foreign server is required.
+
+The population rule parses literal EXPLAIN ANALYZE commands selecting all columns of one unqualified table. The utility certificate and its physical storage certificate must agree on the encoded successor. This rule requires a closed public inventory of ordinary integer heaps, exact canonical integer text and nulls, a superuser, and the supported heap defaults. Each failed storage precondition excludes the corresponding creation certificate. The first source fixture copies a row bag into one table and creates the second table WITH NO DATA. Tests include bigint extrema, repeated and null values, an empty source, and duplicate failures at both commands. Another paired control reads the table created by the first command to populate the second. On failure neither a successor nor placements are reported.
+
+The current database rule reparses the actual identifier produced for `format('%I',current_catalog)` under stock identifier quoting. The missing-role theorem rules out both a transfer and a no-op using the existing database contract. A no-op requires an actual certificate with output equal to the input. A different existing recipient remains unresolved. Native tests verify the absent recipient or the identity of the current owner before issuing any SQL in a rolled-back transaction.
+
+The logger rule checks the supplied `pg_trigger` identity, type bits, argument bytes, ordinary heap descriptor and complete data. `triggerTruncate.beforeRows` holds the source before the TRUNCATE, `name` identifies the audit log, `complete` must be true, and `log` is its descriptor and rows or null for an explicitly absent log. A reparsed count query must have a checked bigint aggregate descriptor. BEFORE observes the original bag, AFTER observes zero. A missing TG_ARGV element becomes SQL NULL. The audit successor covers only the firing itself, with complete writable nullable columns, no interference, and no other triggers. Descriptor status and execution are reported separately. No registration, row images or transaction outcome are inferred.
+
+The transition rule reparses the literal dynamic EXPLAIN and checks its exact options and query tree. A normalized FOR EXPLAIN loop with the same locals and continuation must type-check on success. Both source queries return one non-null text column named `QUERY PLAN`. The trigger descriptor supplies OLD and NEW aliases on an ordinary heap with int4 or text attributes. A missing alias defers unless the firing additionally closes ordinary relation lookup with a matching ordered `triggerTransition.absent` list. The first absent relation takes precedence over the FULL JOIN key. When all aliases are available, the descriptor alone suffices for checking the key. A separate installed-trigger record, including the transition names and exact event bits, binds each firing. The optional `triggerTransition.planLines` field is either null or the observed plan rows in order. A Lean induction justifies the INFO text for any such rows, retaining every space and trailing newline. Without the rows the check returns only the descriptor and INFO level. This judgment neither predicts optimizer output nor executes the child SELECT. The gate checks both Hash and Merge Full Join plans, statement triggers that fire on zero changed rows, and the separate CREATE TRIGGER rejection for OLD TABLE on INSERT (42P17).
+
+The five gates use a private PostgreSQL 16.15 cluster and pinned SQL. They cover 96 native observations across both renderings and 400 guards or additional contracts, spanning 1,488 public-interface replies. These counts include repeated forms, data and error variants. They are separate from the nine source bodies and from the 88 Lean guards.

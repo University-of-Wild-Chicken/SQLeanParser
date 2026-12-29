@@ -747,7 +747,10 @@ def check_tiers(binary, text, contract):
 
 
 def main():
+    import check_materialization_transitions_cli as transitions
     import psycopg
+    from check_copy_targets_cli import missing as missing_copy_target, pending as pending_copy
+    from check_definition_prerequisites_cli import direct
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--binary", type=Path, default=EXE)
@@ -774,6 +777,8 @@ def main():
             host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1], dbname="postgres", autocommit=True) as conn:
         schema = Path(tmp) / "open.json"
         schema.write_text('{"tables":[]}')
+        known = Path(tmp) / "copy-target.json"
+        known.write_text(json.dumps({"tables": [{"name": "missing", "columns": [{"name": "i", "type": "int"}]}]}))
         from audit_application_contracts import observe
         from check_initial_destination_analysis_cli import CASES as additional
         destinations = dict(additional)
@@ -794,11 +799,71 @@ def main():
                         ("unexpected CTAS boundary result", text, obs, expected))
         states = [state for _, _, state in CASES] + [state for _, state in SERIES_CASES + EXPLAIN_CASES + PREPARE_CASES]
         states.extend(["00000"] * (len(registrations) + len(query_pairs)))
-        for (node, source, canonical), expected in zip(pairs, states, strict=True):
+        for index, ((node, source, canonical), expected) in enumerate(zip(pairs, states, strict=True)):
             observed = []
             for text in (source, canonical):
                 result, _ = typed(args.binary, text)
-                require(typed(args.binary, text, schema)[0]["status"] == "unsupported", text)
+                compact = typed(args.binary, text, schema)[0]
+                from check_initial_standalone_ddl_cli import previous as before_ddl
+                compact = before_ddl(compact, result, text)
+                if index in {21, 52, 54, 76}:
+                    from check_initial_standalone_destinations_cli import confirm
+                    compact = confirm(compact, result)
+                if index in {10, 11, 12, 15, 16, 17, *range(27, 34), *range(35, 46),
+                             48, 49, *range(60, 66), *range(68, 76), 78}:
+                    # The conditional projection supplies the destination namespace.
+                    if index == 45:
+                        require(expected == "3F000" and compact["materializationAction"]["schema"] == "missing_ns",
+                                (text, compact))
+                    compact = transitions.confirm(compact, "00000" if index == 45 else expected)
+                if index in {23, 55}:
+                    from check_table_source_lookup_cli import previous as prior_lookup
+                    require(expected == "42883" and compact["status"] == "invalid" and
+                            compact["diagnostic"]["code"] == "postgresql.42883" and
+                            compact["tableSourceLookup"]["rule"] == "child-range", (text, compact))
+                    compact = prior_lookup(compact)
+                if index == 79:
+                    from check_scalar_operands_cli import previous as prior_operand
+                    require(expected == "00000" and compact["status"] == "valid" and
+                            compact["scalarOperands"]["view"] == "sq_reg_xml" and
+                            compact["scalarOperands"]["rule"] == "xml-input", (text, compact))
+                    compact = prior_operand(compact)
+                if index in {13, 14, 18, 19, 25, 26, 34, 46, 66, 67, 77}:
+                    from check_schema_materialization_cli import check_decision
+                    info = compact["destinationCreation"]
+                    for key, field in (("state", "outputMaterializationState"), ("placement", "outputTablePlacement"),
+                                       ("relation", "materializationRegistration"), ("descriptor", "describedSource")):
+                        require(info.get(key) == result.get(field), (text, key, info))
+                    compact = check_decision(compact, expected)
+                if index in {22, 24, 56, 57, 58, 59, 80, 81, 82, 83}:
+                    from check_expression_resolution_cli import previous
+                    require(compact["status"] == result["status"] and compact["externalConditions"] and
+                            compact["expressionResolution"]["sqlstate"] == (None if expected == "00000" else expected) and
+                            compact.get("diagnostic", {}).get("code") == result.get("diagnostic", {}).get("code"),
+                            (text, compact))
+                    compact = previous(compact)
+                if node == "CopyStmt" and expected == "00000":
+                    require(compact["status"] == "valid" and compact["catalogUnchanged"] and
+                            [c["name"] for c in compact["copyColumns"]] ==
+                            (["n", "val"] if " AS val" in source else ["label"] if " AS label" in source else ["n"]),
+                            (text, compact))
+                elif node == "CopyStmt" and expected == "0A000":
+                    require(compact["status"] == "invalid" and compact["diagnostic"]["code"] == "copy.impossible"
+                            and compact["staticContract"]["resolution"] == ("subject" if " INTO " in source else "options"),
+                            (text, compact))
+                elif node == "CopyStmt" and expected == "42P01":
+                    # Both the locking SELECT and DELETE RETURNING need this relation.
+                    missing_copy_target(compact, ["missing"])
+                    pending = typed(args.binary, text, known)[0]
+                    pending_copy(pending)
+                    if text == source:
+                        direct(args.binary, schema, [(0, source, canonical)], [compact])
+                        direct(args.binary, known, [(0, source, canonical)], [pending])
+                elif source == "CREATE TABLE q ON COMMIT DROP AS SELECT 4":
+                    require(compact["status"] == "invalid" and compact["diagnostic"]["code"] == "destination.on-commit"
+                            and compact["staticContract"]["resolution"] == "on-commit", (text, compact))
+                else:
+                    require(compact["status"] == "unsupported", text)
                 if (node, source, canonical) in query_pairs:
                     wanted = DESCRIBED_PROFILE if node == "CreateTableAsStmt" else QUERY_PROFILE
                     require(result["profile"] == wanted, ("expected query descriptor", text))

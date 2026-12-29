@@ -6,6 +6,121 @@ import Lean.Data.Json
 
 namespace SQLean.Tests
 
+-- A concrete element type determines the anyarray input. It does not
+-- determine the rank or number of elements of the value at runtime.
+open SelectContract in
+#guard callSignature ["array_ndims"] [.known ⟨.array .text, false⟩] == some ⟨.int32, true⟩
+open SelectContract in
+#guard callSignature ["pg_catalog","cardinality"] [.known ⟨.array .date, true⟩] == some ⟨.int32, true⟩
+open SelectContract in
+#guard (callSignature ["array_ndims"] [.unknown false]).isNone
+open SelectContract in
+#guard (callSignature ["other","array_ndims"] [.known ⟨.array .text, false⟩]).isNone
+
+section ArrayTransforms
+open SelectContract
+
+-- Named concatenation coerces both operands to the returned array type.
+-- Replacement uses its common element for both scalar positions.
+example (left right : ScalarInput) (overload : FunctionOverload)
+    (h : arrayTransformOverload "array_cat" [left,right] = some overload) :
+    overload.inputs = [overload.output, overload.output] ∧ overload.output.isArray = true := by
+  simp [arrayTransformOverload, Option.bind_eq_some_iff] at h
+  obtain ⟨_, _, _, _, _, _, rfl⟩ := h
+  exact ⟨rfl,rfl⟩
+
+example (array old new : ScalarInput) (overload : FunctionOverload)
+    (h : arrayTransformOverload "array_replace" [array,old,new] = some overload) :
+    ∃ t, overload.inputs = [t.asArray,t,t] ∧ overload.output = t.asArray := by
+  simp [arrayTransformOverload, Option.bind_eq_some_iff] at h
+  obtain ⟨_, _, t, _, _, rfl⟩ := h
+  exact ⟨t.unmodified,rfl,rfl⟩
+
+#guard arrayTransformOverload "array_cat" [.unknown false,.unknown true] ==
+  some ⟨[.array .text,.array .text],.array .text⟩
+#guard arrayTransformOverload "array_cat" [.known ⟨.array .int32,false⟩,.known ⟨.int32,false⟩] == none
+#guard arrayTransformOverload "array_replace"
+    [.known ⟨.array .int32,false⟩,.known ⟨.int64,true⟩,.unknown false] ==
+  some ⟨[.array .int64,.int64,.int64],.array .int64⟩
+#guard callSignature ["pg_catalog","to_jsonb"] [.known ⟨.array .date,false⟩] == some ⟨.jsonb,true⟩
+#guard (callSignature ["to_json"] [.unknown false]).isNone
+#guard scalarCallOverload "jsonb_set_lax" (List.replicate 3 (.unknown false)) ==
+  some ⟨[.jsonb,.array .text,.jsonb],.jsonb⟩
+#guard scalarCallOverload "jsonb_set_lax" (List.replicate 5 (.unknown false)) ==
+  some ⟨[.jsonb,.array .text,.jsonb,.bool,.text],.jsonb⟩
+#guard (scalarCallOverload "jsonb_insert" (List.replicate 5 (.unknown false))).isNone
+#guard (callSignature ["public","jsonb_insert"] (List.replicate 3 (.unknown false))).isNone
+
+-- Bidirectional implicit casts keep the first element type. Numeric
+-- promotion can instead change both input target types.
+#guard arrayCallOverload "array_append" [.known ⟨.array (.varchar []),false⟩,.known ⟨.text,false⟩] ==
+  some ⟨[.array (.varchar []),.varchar []],.array (.varchar [])⟩
+#guard arrayCallOverload "array_prepend" [.known ⟨.text,false⟩,.known ⟨.array (.varchar []),false⟩] ==
+  some ⟨[.text,.array .text],.array .text⟩
+#guard arrayCallOverload "array_append" [.known ⟨.array .int32,false⟩,.known ⟨.int64,true⟩] ==
+  some ⟨[.array .int64,.int64],.array .int64⟩
+#guard callSignature ["array_prepend"] [.unknown true,.unknown true] == some ⟨.array .text,false⟩
+
+end ArrayTransforms
+
+section JsonKeyCalls
+open SelectContract
+
+-- All ordinary and packed calls use the same document and argument limit.
+example (name : Name) (packed : Bool) (args : List ScalarInput) (hit : FunctionOverload)
+    (h : jsonKeyOverload name packed args = some hit) :
+    (jsonKeyTypes name).isSome ∧ 2 ≤ args.length ∧ args.length ≤ 100 := by
+  cases doc : jsonKeyTypes name with
+  | none => simp [jsonKeyOverload, doc] at h
+  | some entry =>
+    obtain ⟨input,output⟩ := entry
+    by_cases arity : 2 ≤ args.length ∧ args.length ≤ 100
+    · exact ⟨rfl,arity⟩
+    · simp [jsonKeyOverload, doc, arity, guard] at h
+      cases h
+
+-- A packed call can still select a fixed signature. An unknown string
+-- chooses TEXT over the packed TEXT[] candidate, before input conversion.
+example : jsonKeyOverload "jsonb_delete" true [.known ⟨.jsonb,false⟩,.unknown false] =
+    some ⟨[.jsonb,.text],.jsonb⟩ := by decide
+
+example : jsonKeyOverload "jsonb_delete" true [.known ⟨.jsonb,false⟩,.known ⟨.smallInt,false⟩] =
+    some ⟨[.jsonb,.int32],.jsonb⟩ := by decide
+
+private def jsonKeys : List ScalarInput := [.known ⟨.jsonb,false⟩,.known ⟨.array (.varchar []),false⟩]
+
+#guard jsonKeyOverload "jsonb_delete" false jsonKeys == none
+#guard jsonKeyOverload "jsonb_delete" true jsonKeys == some ⟨[.jsonb,.array .text],.jsonb⟩
+#guard jsonKeyOverload "jsonb_delete" false [.unknown false,.unknown false,.unknown false] ==
+  some ⟨[.jsonb,.text,.text],.jsonb⟩
+#guard jsonKeyOverload "jsonb_extract_path_text" true jsonKeys == some ⟨[.jsonb,.array .text],.text⟩
+#guard jsonKeyOverload "json_extract_path" false [.unknown false,.unknown false] == some ⟨[.json,.text],.json⟩
+#guard jsonKeyOverload "json_extract_path" true jsonKeys == none
+#guard jsonKeyOverload "jsonb_delete" false (List.replicate 101 (.unknown true)) == none
+
+private def jsonVariadic (fn : String) : Advanced.PgScalarForm :=
+  .quantifiedCall .variadic ["pg_catalog",fn] [none,none] []
+
+#guard pgFormSelection (jsonVariadic "jsonb_delete") [.unknown false,.unknown false]
+    [some "{}",some "{a,"] matches .ok ⟨[.jsonb,.text],⟨.jsonb,true⟩⟩
+#guard pgFormSelection (jsonVariadic "jsonb_extract_path") [.unknown false,.unknown false]
+    [some "{}",some "{a,"] matches .error (.inputFailure "22P02")
+#guard pgFormSelection (jsonVariadic "json_extract_path_text") [.unknown false,.unknown false]
+    [some "{}",some "{a,b}"] matches .ok ⟨[.json,.array .text],⟨.text,true⟩⟩
+#guard pgFormSelection (jsonVariadic "jsonb_extract_path") [.unknown false,.known ⟨.int32,false⟩]
+    [some "bad JSON",none] matches .error .undefined
+
+-- PostgreSQL also considers fixed signatures without expanding them.
+#guard pgFormSelection (jsonVariadic "array_append")
+    [.known ⟨.array .int32,false⟩,.known ⟨.int32,false⟩] [none,none] matches
+      .ok ⟨[.array .int32,.int32],⟨.array .int32,false⟩⟩
+#guard pgFormSelection (jsonVariadic "jsonb_delete_path") [.unknown false,.unknown false]
+    [some "{}",some "{a,"] matches .error (.inputFailure "22P02")
+#guard pgFormSelection (.quantifiedCall .variadic ["cardinality"] [none] [])
+    [.known ⟨.array .date,true⟩] [none] matches .ok ⟨[.array .date],⟨.int32,true⟩⟩
+
+end JsonKeyCalls
+
 /-- Empty arrays have no inferred type, independently of checker execution. -/
 example (params : SelectContract.ParameterEnv) (scope : SelectContract.Scope)
     (type : SelectContract.ExprType) (uses : List Advanced.Parameter) :

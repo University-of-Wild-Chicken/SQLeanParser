@@ -16,7 +16,7 @@ def conditions :=
    "All initial roles have PostgreSQL 16.15 OIDs below FirstUnpinnedObjectId (12000). Their ownership is pinned.",
   "Stock object owners, ACLs, parameter names, languages and roles. Empty public schema, no user-defined routines, policies, default or parameter ACLs, foreign objects or large objects."]
 
-private def actor := "sqlean_test"
+def actor := "sqlean_test"
 
 /-- Each row is a complete direct ACL at one address. A routine is
 identified by OID, and a column is separate from its table's ACL. -/
@@ -26,25 +26,26 @@ structure Row where
   grantor : Name
   rights : List Right
   column : Option Name := none
+  deriving BEq
 
 structure Output where
   rows : List Row := []
   templates : List DefaultPrivilegeContract.Template := []
 
-private def within (b : Bool) : Lookup Unit := unless b do throw .outside
+def within (b : Bool) : Lookup Unit := unless b do throw .outside
 private def requireName (n : Name) := within (TableNamespace.idOK n)
-private def known (b : Bool) (code := "42704") : Lookup Unit := unless b do throw (.sql code)
+def known (b : Bool) (code := "42704") : Lookup Unit := unless b do throw (.sql code)
 
 private def role : SchemaRole → Lookup Name
   | .named n => do requireName n; known (roleNames.contains n); return n
   | .currentUser | .currentRole | .sessionUser => pure actor
   | .publicRole => throw (.sql "42704")
 
-private def recipient : SchemaRole → Lookup (Option Name)
+def recipient : SchemaRole → Lookup (Option Name)
   | .publicRole => pure none
   | other => some <$> role other
 
-private def issuer (r : Option SchemaRole) : Lookup Unit := do
+def issuer (r : Option SchemaRole) : Lookup Unit := do
   if let some r := r then known ((← role r) == actor) "0A000"
 
 private def namespaceCheck (n : Name) : Lookup Unit := do
@@ -54,7 +55,7 @@ private def namespaceCheck (n : Name) : Lookup Unit := do
 
 /-- PostgreSQL grants object privileges under the object's owner when the
 issuer is the superuser. No delegated grant chains exist in this projection. -/
-private def change (edit : PrivilegeEdit) (names : List Name) (users : List (Option Name))
+def change (edit : PrivilegeEdit) (names : List Name) (users : List (Option Name))
     (before : List Right) : Lookup (List Right) := do
   within (!users.isEmpty)
   known (edit != .grant true || !users.contains none) "0LP01"
@@ -85,7 +86,7 @@ private def defaults (cmd : DefaultPrivileges) : Lookup Output := do
   let registry := DefaultPrivilegeContract.applied ⟨"postgres",[],[]⟩ cmd owners rights users
   return {templates := registry.rows}
 
-private def object (kind : PrivilegeObjectKind) (ref : ConstraintRef) : Lookup Unit := do
+def object (kind : PrivilegeObjectKind) (ref : ConstraintRef) : Lookup Unit := do
   within ref.database.isNone
   requireName ref.name
   let n := ref.name
@@ -105,7 +106,7 @@ private def object (kind : PrivilegeObjectKind) (ref : ConstraintRef) : Lookup U
 
 /-- pg_attribute names in attnum order. The privilege gate compares all
 four projections to the server before issuing grants or revokes. -/
-private def stockColumns : List (Name × List Name) :=
+def stockColumns : List (Name × List Name) :=
   [("pg_attribute", ["attrelid", "attname", "atttypid", "attlen", "attnum", "attcacheoff", "atttypmod",
       "attndims", "attbyval", "attalign", "attstorage", "attcompression", "attnotnull", "atthasdef",
       "atthasmissing", "attidentity", "attgenerated", "attisdropped", "attislocal", "attinhcount",
@@ -173,7 +174,7 @@ private def ordinary (cmd : ObjectPrivileges) : Lookup Output := do
       return rows
     return {rows := parts.flatten}
 
-private def routine (kind : DroppedRoutineKind) (ref : RoutineTarget) : Lookup Row := do
+def routine (kind : DroppedRoutineKind) (ref : RoutineTarget) : Lookup Row := do
   if let some state := RoutineLookup.failure ref then throw (.sql state)
   let (ns,n) ← RoutineLookup.namespaceOf ref.path
   within (ns.all (· == "pg_catalog") && kind != .procedure && ref.indirection.isEmpty)
@@ -200,7 +201,7 @@ private def parameter (edit : PrivilegeEdit) (path : List Name) : Lookup Name :=
       known exists_ "42602"
   return n
 
-private def lookupResult (r : ExtendedPrivilegeContract.Result α) : Lookup α :=
+def lookupResult (r : ExtendedPrivilegeContract.Result α) : Lookup α :=
   match r with
   | .ok value => .ok value
   | .error .outside => .error .outside

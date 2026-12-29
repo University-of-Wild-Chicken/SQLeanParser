@@ -246,7 +246,21 @@ def invalidOrdinal (c : AlterRelationSettings) : Bool :=
     | .statistics (.numbered n) _ => n == 0 || n > 32767
     | _ => false
 
-private def applySettings (s : State) (c : AlterRelationSettings) : Except Error State := do
+/-- Keep preparation in command order. For example, the first rewrite can
+fail before a later command encounters an incompatible relation kind. -/
+def prepare (s : State) (c : AlterRelationSettings) (r : Relation) (changing : Bool) :
+    List RelationSetting → Except Error Bool
+  | [] => .ok changing
+  | cmd :: rest => do
+    unless (allowed cmd).contains r.kind do throw .kind
+    if r.hasChildren && c.relation.inheritance != .only && recurse cmd then throw .outside
+    match cmd with
+    | .logged b =>
+      if changing then throw .feature
+      prepare s c r ((← persistence r b (some s)) != r.persistence) rest
+    | _ => prepare s c r changing rest
+
+def applySettings (s : State) (c : AlterRelationSettings) : Except Error State := do
   let id := c.relation
   unless id.database.all (· == s.database) && id.schema.all s.usableSchemas.contains &&
       s.closedNames.contains id.name && !c.settings.isEmpty do throw .outside
@@ -255,13 +269,7 @@ private def applySettings (s : State) (c : AlterRelationSettings) : Except Error
     | if c.ifExists then return s else throw .missing
   unless r.owned && !r.systemProtected do throw .privilege
   unless accepts c.kind r.kind do throw .kind
-  let mut changing := false
-  for cmd in c.settings do
-    unless (allowed cmd).contains r.kind do throw .kind
-    if r.hasChildren && id.inheritance != .only && recurse cmd then throw .outside
-    if let .logged b := cmd then
-      if changing then throw .feature
-      changing := (← persistence r b (some s)) != r.persistence
+  let changing ← prepare s c r false c.settings
   let after ← c.settings.foldlM (applyOne s) r
   let propagate := fun (other : Relation) =>
     if other.name == r.name && other.schema == r.schema then after
@@ -295,5 +303,110 @@ theorem no_certificate_of_invalid_ordinal (state : Option State) (cmd : AlterRel
   rintro ⟨c⟩
   have h := c.transition
   simp [change, invalid] at h
+
+/-- Necessary conditions on a present target. An ordinal identifies an
+index expression. Storage accepts case-insensitive names, compression
+uses exact method names and can additionally depend on build options. -/
+def possibleValue (k : String) : RelationSetting → Bool
+  | .statistics col n => (match col with
+    | .numbered _ => ["i","I"].contains k
+    | .named _ => true) && n >= -1
+  | .storage _ strategy =>
+    (strategy.map String.toLower).all fun x => ["plain","extended","external","main","default"].contains x
+  | .compression _ method => method.all fun x => ["pglz","lz4","default"].contains x
+  | _ => true
+
+def eligibleKinds (c : AlterRelationSettings) : List String :=
+  match c.settings with
+  | [] => []
+  | head :: tail =>
+    (allowed head).filter fun k =>
+      accepts c.kind k && tail.all (fun cmd => (allowed cmd).contains k) &&
+        c.settings.all (possibleValue k)
+
+def impossible (c : AlterRelationSettings) : Bool :=
+  !c.ifExists && (eligibleKinds c).isEmpty
+
+private theorem prepare_kinds {s : State} {c : AlterRelationSettings} {r : Relation}
+    {changing result : Bool} {cmds : List RelationSetting}
+    (ok : prepare s c r changing cmds = .ok result) :
+    cmds.all (fun cmd => (allowed cmd).contains r.kind) = true := by
+  induction cmds generalizing changing with
+  | nil => rfl
+  | cons cmd rest ih =>
+    simp only [prepare] at ok
+    rw [List.all_cons, Bool.and_eq_true]
+    split at ok
+    next h =>
+      refine ⟨h, ?_⟩
+      split at ok
+      · contradiction
+      split at ok
+      · split at ok
+        · contradiction
+        simp only [Bind.bind, Except.bind] at ok
+        split at ok
+        · contradiction
+        · exact ih ok
+      · exact ih ok
+    · contradiction
+
+private theorem action_success {s : State} {r out : Relation} {cmd : RelationSetting}
+    (ok : applyOne s r cmd = .ok out) :
+    possibleValue r.kind cmd = true ∧ out.kind = r.kind := by
+  cases cmd <;> simp only [applyOne, possibleValue, setIdentity, Bind.bind, Except.bind,
+    pure, Except.pure, true_and, throw, throwThe, MonadExceptOf.throw] at ok ⊢
+  all_goals
+    repeat' first | contradiction | (cases ok; rfl) | split at ok
+  all_goals
+    cases ok
+    simp_all only [Option.all, updateColumn]
+    simp_all <;> grind
+
+private theorem actions_success {s : State} {r out : Relation} {cmds : List RelationSetting}
+    (ok : cmds.foldlM (applyOne s) r = .ok out) : cmds.all (possibleValue r.kind) = true := by
+  induction cmds generalizing r with
+  | nil => rfl
+  | cons cmd rest ih =>
+    simp only [List.foldlM_cons, Bind.bind, Except.bind] at ok
+    split at ok
+    · contradiction
+    next x h =>
+      obtain ⟨first, kind⟩ := action_success h
+      have tail := ih ok
+      rw [kind] at tail
+      simp only [List.all_cons, first, tail, Bool.and_self]
+
+private theorem eligible_of_success {c : AlterRelationSettings} {s out : State}
+    (required : c.ifExists = false) (ok : applySettings s c = .ok out) :
+    ∃ r ∈ s.relations, r.name = c.relation.name ∧ r.kind ∈ eligibleKinds c := by
+  simp only [applySettings, required, Bool.false_eq_true, ↓reduceIte, Bind.bind, Except.bind,
+    pure, Except.pure, throw, throwThe, MonadExceptOf.throw] at ok
+  repeat' first | contradiction | split at ok
+  rename_i guard _ row located _ accepted _ _ prepared _ _ applied
+  obtain ⟨_, _, _, _, found, _⟩ := List.findSome?_eq_some_iff.mp located
+  refine ⟨row, List.mem_of_find?_eq_some found,
+    by have hd := List.find?_some found; simp only [Bool.and_eq_true] at hd; exact eq_of_beq hd.1, ?_⟩
+  have kinds := prepare_kinds prepared
+  have values := actions_success applied
+  cases eq : c.settings with
+  | nil => simp [eq] at guard
+  | cons head tail =>
+    rw [eq, List.all_cons, Bool.and_eq_true] at kinds
+    simp only [eligibleKinds, eq, List.mem_filter, Bool.and_eq_true]
+    exact ⟨List.contains_iff_mem.mp kinds.1, ⟨accepted, kinds.2⟩, eq ▸ values⟩
+
+/-- No completion of the catalog admits the command in this profile.
+With IF EXISTS, an absent target can still make the command a no-op. -/
+theorem no_certificate_of_impossible (state : Option State) (cmd : AlterRelationSettings)
+    (excluded : impossible cmd = true) : ¬ Nonempty (Certificate state cmd) := by
+  rintro ⟨cert⟩
+  simp only [impossible, Bool.and_eq_true, Bool.not_eq_true', List.isEmpty_iff] at excluded
+  have ok := cert.transition
+  unfold change at ok
+  split at ok
+  · contradiction
+  obtain ⟨_, _, _, member⟩ := eligible_of_success excluded.1 ok
+  simp [excluded.2] at member
 
 end SQLean.RelationSettingsContract

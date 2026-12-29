@@ -1,3 +1,4 @@
+import SQLean.ExtensionContract.PrerequisiteJson
 import SQLean.ExtensionContract.Checker
 import SQLean.ExtensionParser
 import SQLean.AdvancedPretty
@@ -5,6 +6,15 @@ import Tests.Support
 
 namespace SQLean.Tests
 open Advanced ExtensionContract
+
+example (r : Prerequisites.Report source cmd) (cert : Certificate state cmd) :
+    Prerequisites.Required state cmd cert.after := r.required cert
+example (r : Prerequisites.Report source cmd) (bad : r.failed = true) (cert : Certificate state cmd) :
+    False := r.excludes bad cert
+
+example : Prerequisites.conflict ⟨"e",.create false [.cascade,.cascade]⟩ = true := by decide
+example : Prerequisites.conflict ⟨"e",.create true [.cascade,.cascade]⟩ = false := by decide
+example : Prerequisites.conflict ⟨"e",.update ["1","1"]⟩ = true := by decide
 
 example (c : Checked inventory cmd) : Transition c.before cmd c.evidence.after := c.evidence.step
 example : scriptIsEmpty " \r\n\t" = true := by decide

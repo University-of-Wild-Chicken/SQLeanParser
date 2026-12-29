@@ -1,4 +1,4 @@
-import SQLean.RelationAlterContract.Spec
+import SQLean.RelationAlterContract.Prerequisites
 namespace SQLean.RelationAlterContract
 open Advanced
 
@@ -17,7 +17,11 @@ def decideRelation (s : State) (cmd : RelationAlteration) : Decision s cmd :=
     | .error (.rejected code) => .rejected code h₀ h (noSuccessor h)
     | .error (.uncovered why) => .uncovered why
     | .ok after =>
-      if h₁ : legal after = true then .accepted ⟨after,h₀,h,h₁⟩ else .uncovered "consistent successor"
+      if h₁ : legal after = true then
+        match Prerequisites.evidence cmd with
+        | some ⟨required⟩ => .accepted ⟨after,h₀,h,h₁,required⟩
+        | none => .uncovered "relation action prerequisites"
+      else .uncovered "consistent successor"
   else .uncovered "consistent catalog"
 
 def check (s : State) (cmd : RelationAlteration) : Eval (Certificate s cmd) :=

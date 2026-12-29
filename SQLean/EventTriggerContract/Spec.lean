@@ -62,14 +62,19 @@ def handler (s : State) (ref : List Name) : Except Error Function := do
   unless f.eventResult do throw .resultType
   return f
 
+/-- Check the event and WHEN tags after privilege admission and
+before checking the registration name or zero-argument handler. -/
+def validateFilters (ev : Name) (fs : List EventFilter) : Except Error (List String) := do
+  unless events.contains ev do throw .syntax
+  match fs with
+  | [] => pure []
+  | [f] => if f.name == "tag" then f.values.mapM (tag ev) else throw .syntax
+  | _ => throw .syntax
+
 def transition (s : State) : EventTriggerDDL → Except Error State
   | .create n ev fs fn => do
     unless s.superuser do throw .permission
-    unless events.contains ev do throw .syntax
-    let values ← match fs with
-      | [] => pure []
-      | [f] => if f.name == "tag" then f.values.mapM (tag ev) else throw .syntax
-      | _ => throw .syntax
+    let values ← validateFilters ev fs
     if s.triggers.any (·.name == n) then throw .duplicate
     let function ← handler s fn
     return {s with triggers := s.triggers ++ [⟨n,s.actor,ev,function,values,.origin⟩]}

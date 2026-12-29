@@ -184,7 +184,7 @@ private def extension (cmd : ExtensionDDL) : Lookup Effect := do
   match cmd.edit with
   -- ALTER EXTENSION resolves the installed extension before decoding
   -- UPDATE options. Even duplicate TO clauses cannot mask its absence.
-  | .update [] => if cmd.name == "plpgsql" then return .extension []
+  | .update [] | .update ["1.0"] => if cmd.name == "plpgsql" then return .extension []
   | .update _ => need (cmd.name != "plpgsql")
   | .member .. => need (cmd.name != "plpgsql")
   | .create guarded options =>
@@ -551,7 +551,8 @@ private def vacuum (m : Maintenance) : Lookup Effect := do
     return .maintenance (if !m.vacuum then "analyze" else if s.full then "vacuum full"
       else if s.analyze then "vacuum analyze" else "vacuum") r.name
 
-private def parameter (name : Name) (args : Option (List ConfigValue)) :
+/-- Project the file-input domain for a single reviewed GUC operation. -/
+def parameter (name : Name) (args : Option (List ConfigValue)) :
     Lookup SystemConfigContract.Parameter := do
   let fixed := ["block_size","config_file","ssl_renegotiation_limit"].contains name
   let domain : SystemConfigContract.Domain ← match name with

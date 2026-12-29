@@ -9,6 +9,11 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+import check_plpgsql_delayed_compilation_cli as delayed
+from plpgsql_signature_context import signature_caller
+from plpgsql_argument_context import argument_caller
+from plpgsql_installed_context import installed_caller, installed_entries
+from plpgsql_composite_context import composite_caller, same
 from check_assurance_cli import EXE, EXIT_CODES
 import check_initial_pl_stock_relations_cli as pl_stock
 from check_postgresql_cli import connection
@@ -16,6 +21,8 @@ from check_postgresql_grammar_cli import require
 from check_prepared_materialization_cli import canon
 from check_procedure_call_cli import native
 from check_plpgsql_source_entry_cli import PINS as ENTRY_PINS
+from check_plpgsql_polymorphic_entry_cli import UNIVERSAL, check_return
+from check_plpgsql_concrete_entry_cli import ANONYMOUS
 
 
 def sha(text):
@@ -1384,7 +1391,105 @@ SETTING_STACK = {
 }
 
 
+def check_trigger_fallthrough(result, *, compact=False):
+    require(result["stage"] == "plpgsql-body" and result["status"] == "invalid" and
+            result["profile"] == "sqlean-pg16-routine-body-v0.1" and result["evidence"] == "none" and
+            result["diagnostic"]["code"] == "postgresql.2F005" and "staticContract" not in result, result)
+    if not compact:
+        require(result["triggerFallthrough"] == dict(stage="trigger-firing", scope="every-entry",
+                sqlstate="2F005", control=[], frameUnchanged=True) and result["externalConditions"] and
+                "triggerInvocationChecked" not in result, result)
+
+
+# Compact server commands have wrappers and any ALTER target installed.
+# The fresh instance has neither. Retain separate results for the two contexts.
+INLINE_CATALOG = {
+    "40ba7195aa58658e1ba2940e3f7e14a54066d44384c48cf444fdee9f940550a9": None,
+    "7524cf781862e8cfe4577e6df3ec81599f42fdb7f9a10480a537f4f08d794aa5": None,
+    "34aa19805f40f199856b3d997b7f714780c09019646714afe645555975a4d250": None,
+    "8046deca2a51eab5c16030691c8a39f4f67a679873754beeaf20b7754421af86": None,
+    "608d0e510a6b17b9cd7dcb76de9e2500cadf9658bfe3c1720d70718f7a7affcc": None,
+    "4f4e1f1e2be32b9aaa9957ada2db7848fa8524578080aa6abec71637c1ca30ba": None,
+    "829823b1365c6abfa7f762ceffc8067e78d71b55a9c99809c453d858911fc2f6": None,
+    "5570154e97e1729c163430bc11c82a66633ab49382991c5e3ac64cec4727931b": None,
+    "ce15033ce41385493032efa5cc8bec4013c1c5b4bae85537c2e9f8f10c1a3159": "42704",
+    "cdd03790743153ae6ca804f0fc2310195e70bf565a3ccbcc66c17f680368eca4": "42P01",
+    "f1c7de64a40604dd497ddedaa7ec7548b45d198b9b46e140ea71653471318e70": None,
+}
+
+
+INLINE_LOOKUPS = {
+    "e04cdab3a402a5ec3cad418276a9d5964d8aa7fb52524726c1cb5a3cea737f15": ("cast-target", "42704"),
+    "72c04dadc0f18624d283585dfc1fec57c450d801ab843f57a164a04c760fb9bb": ("cast-target", "42704"),
+    "a6a7c1dbda7ac0075f590b188c6f32ebc2e7bb0dcc2baf5590ca16a343cc4599": ("range-argument", "42883"),
+    "5b9bb1fc6f2ed35ff9b6db099106cc6d0df4f0c3430eef6f2b66da27d1fa778f": ("named-argument", "42883"),
+}
+
+
 def check_explicit_body(key, result, *, compact=False):
+    from plpgsql_body_context import symbolic_body
+    result = symbolic_body(result)
+    if key in INLINE_LOOKUPS:
+        rule, state = INLINE_LOOKUPS[key]
+        lookup = result["bodyLookup"]
+        require(lookup["stage"] == "plpgsql-first-use" and lookup["rule"] == rule
+                and result["status"] == "invalid" and ALL[key][2] == state
+                and result["diagnostic"]["code"] == "postgresql." + state, (key, result))
+        return
+    if key == "d7947da87544abe3ae6c3897bb62ed2a35426d5d31669b969218210cbc59053f":
+        require(result["status"] == "valid" and result["evidence"] == "declarative-derivation" and
+                result.get("diagnostic") is None and ALL[key][2] == "00000", (key, result))
+        if not compact:
+            action = result["inlineType"]
+            require(action["entryObservation"]["xpathEvaluated"] and result["externalConditions"], action)
+        return
+    if key in INLINE_CATALOG:
+        issue = INLINE_CATALOG[key]
+        require(result["status"] == ("invalid" if issue else "valid") and
+                result["evidence"] == ("none" if issue else "declarative-derivation") and
+                (result.get("diagnostic") or {}).get("code") == ("postgresql." + issue if issue else None),
+                (key, result))
+        if not compact:
+            require(result["inlineTransition"]["sqlstate"] == issue and result["externalConditions"], result)
+        return
+    # All named entries here succeeded under the bootstrap role. Only
+    # the LEAKPROOF declaration still needs elevated creation privileges.
+    if ALL[key][1]:
+        from check_plpgsql_creation_actions_cli import inspect_creation
+        created = result["creationAssurance"]
+        if key == "77d7dde133b1148ce1e62a5be4f3a0eb58409576b7619657e4a3e639098e2935":
+            from check_plpgsql_signature_actions_cli import inspect_action
+            require(inspect_action(created, 4215) == "postgresql.42501", (key, created))
+        else:
+            require(created["status"] == "valid" and inspect_creation(created), (key, created))
+    if key in ANONYMOUS:
+        require(result["stage"] == "plpgsql-body" and result["status"] == "valid" and
+                result["evidence"] == "declarative-derivation" and result.get("diagnostic") is None and
+                result["profile"] == "sqlean-pg16-routine-body-v0.1" and
+                result["recordAlternatives"] == ANONYMOUS[key] and "staticContract" not in result and
+                (compact or result["externalConditions"]), (key, result))
+        return
+    if key in UNIVERSAL:
+        require(key in POLYMORPHIC, result)
+        check_return(key, result, compact=compact)
+        return
+    if key == "da9bbf476bba975f6848b1378235d02a0b290cb23d54413c26ab86dc3c24102d":
+        # In the initial database the reviewed matrix supplies the rank.
+        # The explicit declaration alone has three possible first errors.
+        require(ALL[key][2] == "42804" and result["stage"] == "plpgsql-body" and
+                result["profile"] == "sqlean-pg16-routine-body-v0.1" and
+                result["status"] == "invalid" and result["evidence"] == "none" and
+                result["diagnostic"]["code"] == "plpgsql_foreach_rejection" and
+                "staticContract" not in result, (key, result))
+        if not compact:
+            require(result["externalConditions"] and "foreachInvocation" not in result and
+                    result["foreachRejection"] == dict(target="integer", slice=1,
+                        scope="every-array", stage="function-invocation", iterations=0,
+                        notices=[], possibleSqlstates=["22004", "2202E", "42804"]), result)
+        return
+    if ALL[key][2] == "2F005" and (ALL[key][1] or "").startswith("trigger:"):
+        check_trigger_fallthrough(result, compact=compact)
+        return
     if key in SETTING_STACK and not compact:
         local, divide = SETTING_STACK[key]
         settings = result["routineSettings"]
@@ -1398,9 +1503,6 @@ def check_explicit_body(key, result, *, compact=False):
         require(result.get("stage") == ("plpgsql-body" if routine else None) and
                 result["profile"] == ("sqlean-pg16-routine-body-v0.1" if routine else "sqlean-pg16-plpgsql-block-v0.1"),
                 (key, result))
-        if routine:
-            require(result["creationAssurance"]["status"] == "unsupported" and
-                    result["creationAssurance"]["stage"] == "plpgsql-creation", (key, result))
         if key in EVENT_FACTS:
             kind, event = EVENT_FACTS[key]
             reason = "function_signature" if event == "table_rewrite" else "table_function_descriptor"
@@ -1427,15 +1529,159 @@ def check_explicit_body(key, result, *, compact=False):
         require(result["status"] == "valid" and result["stage"] == "plpgsql-body" and
                 result["profile"] == "sqlean-pg16-routine-body-v0.1" and
                 result.get("diagnostic") is None and result["evidence"] == "declarative-derivation" and
-                result["creationAssurance"]["status"] == "unsupported" and ALL[key][2] == expected,
+                ALL[key][2] == expected,
                 (key, result))
     else:
         require(result["status"] == "unsupported", (key, result))
 
 
-def check_replay(rows):
+# These inline blocks need an application type to compile. The
+# fresh database cannot install it. Recheck the two contexts separately.
+INLINE_LOCAL_TYPES = {
+    "686596d912b6796b6acafab3cbd8a338377e8f774dd946cc5f61e976b9105443": None,
+    "60392a413ebcd9181e3274ee25b7d1491972ac3fb5e1c3e7903fb4e3aa37e0aa": "42804",
+    "ac7489b9e9cdd7886568fa43d1469c49e84f88220e5b432278f8cb8ff16f7350": "42804",
+    "b0043a6c4b94bff03ee92fbac67ccf058820ee7555ac7300e58d184df1f4f1a1": None,
+    "a207b44da9803b8a6761ec89c1e32b6e6bd0ab8942cfc02e304ad13132356923": "23514",
+    "6a8a75289923f7883f756ff0d3d64a0411ed71e72d34f5582417bf9c73f3826b": None,
+    "ac7e029f61c768877a8de8d062db45794232cdfe0732f625572d476c5758d7f5": "23514",
+}
+
+
+SIGNATURE_SITES = {("src/test/regress/sql/expressions.sql", line) for line in (155, 228, 265)}
+
+
+def signature_entries(rows, *, required=False):
+    """Count supplied-domain certificates separately from stock first use."""
+    entries = []
+    seen = set()
+    for row in rows:
+        pair = row["initialBodyContract"]
+        if not any("signatureEntry" in body for body in pair.values()):
+            continue
+        key = row["source"], row["line"]
+        native = row["nativeDefinition"]
+        require(key in SIGNATURE_SITES and key not in seen and "initialBodyReplay" not in row
+                and native["stage"] == "create" and native["sourceSqlstate"] == native["canonicalSqlstate"] == "42704"
+                and pair["source"] == pair["canonical"], ("unexpected supplied-domain entry", key))
+        for body in pair.values():
+            caller = signature_caller(body, compact=True)
+            require(body["status"] == "valid" and caller["status"] == "unsupported"
+                    and caller["diagnostic"]["code"] == "routine_signature"
+                    and body["creationAssurance"] == {"stage": "plpgsql-creation", "status": "invalid"},
+                    ("changed signature prerequisites", key))
+        entries.append(dict(source=row["source"], line=row["line"], sqlSha256=row["sqlSha256"],
+                            canonicalSha256=native["canonicalSha256"], initialCreationSqlstate="42704",
+                            signatureEntry=pair["source"]["signatureEntry"]))
+        seen.add(key)
+    # Historical reports predate this field. New runs must contain the full cohort.
+    require(seen == SIGNATURE_SITES or (not required and not seen), ("incomplete signature entries", seen))
+    return entries
+
+
+def stock_caller(body, *, compact=False):
+    """Recover the unresolved stock call after validating any supplied context."""
+    if "installedBody" in body:
+        return installed_caller(body, compact=compact)
+    if "argumentEntry" in body:
+        return argument_caller(body, compact=compact)
+    if "compositeReturn" in body:
+        require("signatureEntry" not in body, "conflicting PL entry contexts")
+        return composite_caller(body, compact=compact)
+    return signature_caller(body, compact=compact)
+
+
+COMPOSITE_SITES = {
+    ("src/test/regress/sql/create_view.sql", 576),
+    *((delayed.PL, n) for n in (1490, 1502, 2876, 3054, 3086, 3098, 3110, 3119,
+                                3128, 3162, 3178, 3187, 3881, 3893, 3906)),
+    ("src/test/regress/sql/rangefuncs.sql", 185),
+    ("src/test/regress/sql/rangefuncs.sql", 237),
+}
+
+
+def composite_entries(rows, *, required=False):
+    """Cross-check a separate public composite installation against the independent call."""
+    entries, seen = [], set()
+    for row in rows:
+        pair = row["initialBodyContract"]
+        if not any("compositeReturn" in body for body in pair.values()):
+            continue
+        key = row["source"], row["line"]
+        native = row["nativeDefinition"]
+        context = row["emptyCatalogContract"]["bodyContext"]
+        require(key in COMPOSITE_SITES and key not in seen and "initialBodyReplay" not in row
+                and native["stage"] == "create" and native["sourceSqlstate"] == native["canonicalSqlstate"] == "42704"
+                and context["site"] == "row" and context["kind"] == "row-result"
+                and same(pair["source"], pair["canonical"]), ("unexpected composite entry", key))
+        for body in pair.values():
+            prior = stock_caller(body, compact=True)
+            require(prior["status"] == "unsupported" and prior["diagnostic"] == context["priorDiagnostic"]
+                    and body["creationAssurance"] == {"stage": "plpgsql-creation", "status": "invalid"}
+                    and same(context["facts"], body["compositeReturn"])
+                    and body["status"] == row["emptyCatalogContract"]["status"],
+                    ("changed composite caller or result", key))
+        entries.append(dict(source=row["source"], line=row["line"], sqlSha256=row["sqlSha256"],
+                            canonicalSha256=native["canonicalSha256"], initialCreationSqlstate="42704",
+                            compositeReturn=pair["source"]["compositeReturn"]))
+        seen.add(key)
+    require(seen == COMPOSITE_SITES or (not required and not seen), ("incomplete composite returns", seen))
+    return entries
+
+
+ARGUMENT_SITES = {
+    ("src/test/modules/test_custom_types/sql/test_custom_types.sql", 26),
+    *((f"src/test/regress/sql/{file}.sql", line)
+      for file, lines in (("aggregates", [1010, 1032, 1043]), ("case", [206, 226, 233]),
+                          ("copy2", [384]), ("domain", [564, 572, 580, 728, 748]),
+                          ("enum", [238]), ("expressions", [165]), ("plpgsql", [4099]))
+      for line in lines),
+}
+
+
+def argument_entries(rows, *, required=False):
+    """Match each installation to the independent call over evaluated inputs."""
+    entries, seen = [], set()
+    for row in rows:
+        pair = row["initialBodyContract"]
+        if not any("argumentEntry" in body for body in pair.values()):
+            continue
+        key = row["source"], row["line"]
+        native = row["nativeDefinition"]
+        context = row["emptyCatalogContract"]["bodyContext"]
+        require(key in ARGUMENT_SITES and key not in seen and "initialBodyReplay" not in row
+                and native["stage"] == "create" and native["sourceSqlstate"] == native["canonicalSqlstate"] == "42704"
+                and context["site"] == "argument" and set(pair) == {"source", "canonical"}
+                and same(pair["source"], pair["canonical"]), ("unexpected argument entry", key))
+        facts = context["facts"]
+        kind = "domain" if "binding" in facts else "composite" if "fields" in facts else "scalar"
+        for body in pair.values():
+            prior = argument_caller(body, compact=True)
+            require(prior["status"] == "unsupported" and prior["diagnostic"] == context["priorDiagnostic"]
+                    and body["creationAssurance"] == {"stage": "plpgsql-creation", "status": "invalid"}
+                    and context["kind"] == kind + "-input" and same(facts, body["argumentEntry"])
+                    and body["status"] == row["emptyCatalogContract"]["status"] == "valid",
+                    ("changed argument caller or result", key))
+        entries.append(dict(source=row["source"], line=row["line"], sqlSha256=row["sqlSha256"],
+                            canonicalSha256=native["canonicalSha256"], initialCreationSqlstate="42704",
+                            argumentEntry=facts))
+        seen.add(key)
+    require(seen == ARGUMENT_SITES or (not required and not seen), ("incomplete argument entries", seen))
+    return entries
+
+
+def check_replay(rows, *, require_signatures=False, require_composites=False, require_arguments=False,
+                 require_installed=False):
     """Bind the additional body comparisons to both SQL forms and entry outcomes."""
+    from plpgsql_body_context import symbolic_body
+    # This gate compares the pre-specialization obligation with the initial
+    # first use. The independent body-context gate checks the selected answers.
+    composite_entries(rows, required=require_composites)
+    argument_entries(rows, required=require_arguments)
+    installed_entries(rows, required=require_installed)
+    rows = [dict(r, emptyCatalogContract=symbolic_body(r["emptyCatalogContract"])) for r in rows]
     pl_stock.validate(rows)
+    signature_entries(rows, required=require_signatures)
     pinned = set(ENTRY_PINS.values()) | {IO_SETTING}
     require(ENTRY_FACTS.keys() | EVENT_FACTS.keys() == pinned and pinned <= ALL.keys(),
             "unmatched explicit PL/pgSQL checks")
@@ -1451,12 +1697,42 @@ def check_replay(rows):
                 ("body changed on rendering", key, reports))
         for form in ("source", "canonical"):
             counts[form + "/" + reports[form]["status"]] += 1
+        origin = row["source"], row["line"]
+        if origin in delayed.CASES:
+            require(key not in ALL and key not in pl_stock.REVIEWED and old == "unsupported", key)
+            delayed.verify_row(origin, row)
+            continue
         if key in pl_stock.REVIEWED:
             require(key not in ALL, ("static binding counted as first use", key))
             continue
+        if "installedBody" in reports["source"]:
+            reports = {k: installed_caller(v, compact=True) for k, v in reports.items()}
+        if origin == ("src/test/regress/sql/object_address.sql", 36):
+            # The initial catalog cannot install the definition. The explicit
+            # schema judges the body independently for all possible entries.
+            check_trigger_fallthrough(row["emptyCatalogContract"], compact=True)
+            require(key not in ALL and "initialBodyReplay" not in row and all(
+                r["status"] == "unsupported" and r["diagnostic"]["code"] == "routine_plpgsql_fallthrough" and
+                r["independentBody"]["sqlstate"] == "2F005" and r["creationAssurance"]["status"] == "invalid"
+                for r in reports.values()), (key, reports))
+            continue
+        if key in INLINE_LOCAL_TYPES:
+            code = INLINE_LOCAL_TYPES[key]
+            require(key not in ALL and "initialBodyReplay" not in row and
+                    old == ("invalid" if code else "valid") and
+                    (row["emptyCatalogContract"].get("diagnostic") or {}).get("code") ==
+                    ("postgresql." + code if code else None), (key, row))
+            entry = row["nativeDefinition"]
+            require(entry["sourceSqlstate"] == entry["canonicalSqlstate"] == "42704" and
+                    all(r["status"] == "unsupported" and r["diagnostic"]["code"] == "plpgsql_local_type"
+                        for r in reports.values()), (key, entry, reports))
+            continue
         if key not in ALL:
+            # An installation discharges the body while leaving the original
+            # stock caller and the explicit empty-schema prerequisites open.
+            caller = stock_caller(reports["source"], compact=True)
             require("initialBodyReplay" not in row and all(
-                row["emptyCatalogContract"].get(k) == reports["source"].get(k) for k in fields),
+                row["emptyCatalogContract"].get(k) == caller.get(k) for k in fields),
                 ("unexpected body change", key, old, reports))
             continue
         if key in WITNESSES:
@@ -1716,7 +1992,7 @@ def specialization_controls(pg, binary, inputs, folder):
 
     arithmetic = select("return x + 1;")
     calls = [
-        (arithmetic, ["text"], "f1('a'::text)", "operator_signature"),
+        (arithmetic, ["text"], "f1('a'::text)", "postgresql.42883"),
         (select("z anycompatible"), ["int4range", "bigint", "bigint"],
          "f1(int4range(1,2),3::bigint,4::bigint)", "postgresql.42883"),
         (select("echo_me(anyenum)"), ["integer"], "echo_me(7)", "postgresql.42883"),
@@ -1729,8 +2005,9 @@ def specialization_controls(pg, binary, inputs, folder):
         for sql in (source, printed):
             for tier, negative in (("contract", "invalid"), ("checked", "rejected")):
                 body = command(binary, sql, ["--assurance", tier, "--schema", schema])
-                status = negative if code in {"operator_signature", "postgresql.42883"} else "unsupported"
-                require(body["status"] == status and body["diagnostic"]["code"] == code, (key, body))
+                require(body["status"] == negative and body["diagnostic"]["code"] == code, (key, body))
+                if key == arithmetic:
+                    require(body["controlStage"] == "body-operator", (key, body))
             result = native(pg, f"BEGIN; {sql}; SELECT 'created'; SELECT {invocation}; ROLLBACK;", "42883")
             require(result == "created", (key, result))
 
@@ -1756,9 +2033,9 @@ def specialization_controls(pg, binary, inputs, folder):
             for tier in ("contract", "checked"):
                 body = command(binary, sql, ["--assurance", tier])
                 require(body["status"] == "unsupported", (key, body))
-    # An explicitly open catalog or resource override cannot inherit the
+    # An unrecognized catalog or resource override cannot inherit the
     # default stock type namespace used to compile the XML local.
-    schema.write_text('{"tables":[]}')
+    schema.write_text('{"tables":[],"unrelated":[]}')
     xml = inputs[select("xml_declaration text")]
     overrides = (["--schema", schema], ["--max-depth", "1024"])
     for options in overrides:

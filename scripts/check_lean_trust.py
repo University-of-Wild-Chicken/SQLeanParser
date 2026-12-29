@@ -231,6 +231,9 @@ def check_specification_independence(root: Path) -> None:
             "SQLean.SelectContract.ScalarSignatures", "SQLean.SelectContract.PgScalarSignatures", "SQLean.SelectContract.StockOperators", "SQLean.SelectContract.ExactBuiltinCatalog",
             "SQLean.SelectContract.Recursion",
             "SQLean.SelectContract.ExpressionSpec", "SQLean.SelectContract.LiteralInput", "SQLean.SelectContract.JsonPathInput", "SQLean.SelectContract.Collation",
+            "SQLean.SelectContract.NumericInput", "SQLean.SelectContract.DateTimeFields",
+            "SQLean.SelectContract.TemporalBound", "SQLean.SelectContract.TimeFraction", "SQLean.SelectContract.FloatInput",
+            "SQLean.SelectContract.RangeLiteral", "SQLean.SelectContract.TsQueryInput",
             "SQLean.SelectContract.CollationApplications", "SQLean.SelectContract.CollationRules",
             "SQLean.SelectContract.Values",
             "SQLean.CollationSyntax", "SQLean.CatalogSyntax",
@@ -247,12 +250,21 @@ def check_specification_independence(root: Path) -> None:
             "SQLean.MutationContract.Spec": {"SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
             "SQLean.DDLContract.Spec": set(),
             "SQLean.DDLContract.SchemaCreateSpec": {"SQLean.DDLContract.Spec","SQLean.TableNamespace"},
+            "SQLean.DDLContract.DeclarationShape": {"SQLean.DDLContract.SchemaCreateSpec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace"},
             "SQLean.NominalContract.Spec": set(),
             "SQLean.EnumContract.Spec": {"SQLean.NominalContract.Spec"},
             "SQLean.SchemaContract.Spec": set(),
-            "SQLean.MaintenanceContract.IndexSpec": {"SQLean.MaintenanceContract.Spec", "SQLean.PrivilegeContract.Spec", "SQLean.TransactionControl.Spec"},
+            "SQLean.SchemaCreation.Spec": {"SQLean.SchemaContract.Spec"},
+            # The pinned pg_class names prevent a lookup miss in a user
+            # namespace from claiming absence of a system relation.
+            "SQLean.MaintenanceContract.IndexSpec": {
+                "SQLean.MaintenanceContract.Spec", "SQLean.PrivilegeContract.Spec",
+                "SQLean.TransactionControl.Spec", "SQLean.InitialCatalog.Relations",
+            },
             "SQLean.EventTriggerContract.Spec": {"SQLean.EventTriggerContract.Tags"},
-            "SQLean.ReplicationContract.Spec": set(),
+            "SQLean.ReplicationContract.Declaration": {"SQLean.InitialCatalog.Routines"},
+            "SQLean.ReplicationContract.Spec": {"SQLean.ReplicationContract.Declaration",
+                                                "SQLean.InitialCatalog.Routines"},
             "SQLean.ForeignContract.Spec": set(),
             "SQLean.MaintenanceContract.Spec": {"SQLean.PrivilegeContract.Spec", "SQLean.TransactionControl.Spec"},
             "SQLean.SessionGucContract.Spec": {"SQLean.SystemConfigContract.Spec","SQLean.GucContract.Spec","SQLean.TransactionControl.Spec"},
@@ -263,12 +275,19 @@ def check_specification_independence(root: Path) -> None:
             "SQLean.CollationVersionContract.Spec": set(),
             "SQLean.LibraryLoadContract.Spec": set(),
             "SQLean.LanguageRoutineContract.Spec": {"SQLean.ConversionContract.Spec"},
-            "SQLean.RoutinePropertyContract.Spec": {"SQLean.AlterObjectContract.Spec","SQLean.GucContract.Spec"},
+            # Persistent settings consult only the pinned stock parameter inventory
+            # and immutable keyword spellings for unquoted search path entries.
+            "SQLean.RoutinePropertyContract.Spec": {
+                "SQLean.AlterObjectContract.Spec", "SQLean.GucContract.Spec",
+                "SQLean.InitialCatalog.ParameterNames", "SQLean.PostgresGrammar.Generated.Symbols",
+                "SQLean.PostgresGrammar.Syntax"},
             "SQLean.AlterObjectContract.Spec": set(),
             "SQLean.OwnershipContract.Spec": {"SQLean.PrivilegeContract.Spec"},
             "SQLean.PrivilegeContract.Spec": set(),
+            "SQLean.PrivilegeCall.Spec": set(),
             "SQLean.TransactionControl.Spec": set(),
             "SQLean.CursorContract.Spec": set(),
+            "SQLean.CursorContract.Scan": {"SQLean.CursorContract.Spec"},
             "SQLean.IndexDefinitionContract.Spec": {"SQLean.IndexContract.Spec","SQLean.DDLContract.Spec","SQLean.BaseTypeContract.Spec"},
             "SQLean.IndexContract.Spec": {"SQLean.DDLContract.Spec"},
             "SQLean.RoleContract.Spec": {"SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec",
@@ -357,7 +376,7 @@ def check_specification_independence(root: Path) -> None:
             "SQLean.GucContract.Spec": set(),
             "SQLean.CorrelatedContract.Spec": {"SQLean.SelectContract.Spec"},
             "SQLean.NotificationContract.Spec": {"SQLean.CTERowsContract.Spec", "SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.AssignmentContract", "SQLean.SetReturningContract.Spec", "SQLean.CorrelatedContract.Spec"},
-            "SQLean.DDLContract.TableStorageSpec": {"SQLean.DDLContract.HeapSettings", "SQLean.DDLContract.StorageProperties", "SQLean.DDLContract.SchemaCreateSpec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace", "SQLean.SequenceContract.Parameters"},
+            "SQLean.DDLContract.TableStorageSpec": {"SQLean.DDLContract.HeapSettings", "SQLean.DDLContract.StorageProperties", "SQLean.DDLContract.DeclarationShape", "SQLean.DDLContract.SchemaCreateSpec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace", "SQLean.SequenceContract.Parameters"},
             "SQLean.DDLContract.StorageProperties": {"SQLean.DDLContract.SchemaCreateSpec", "SQLean.DDLContract.Spec", "SQLean.TableNamespace", "SQLean.SequenceContract.Parameters"},
             "SQLean.ScopedWithContract.Spec": {"SQLean.WindowContract.Spec", "SQLean.IndexInferenceContract.Spec", "SQLean.ZippedProjection.Spec", "SQLean.CatalogStatementContract.WriteSpec", "SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
             "SQLean.ZippedProjection.Spec": {"SQLean.CatalogStatementContract.RowSpec", "SQLean.CatalogStatementContract.Spec", "SQLean.NominalContract.Spec", "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract"},
@@ -389,7 +408,9 @@ def check_specification_independence(root: Path) -> None:
         # The first range binding can itself be an independently typed aggregate.
         for owner in ("SQLean.CTERowsContract.Spec", "SQLean.NotificationContract.Spec"):
             normative_dependencies[owner].add("SQLean.AggregateContract.Spec")
-        pl_query_rules = {"SQLean.MutationTreeContract.Spec", "SQLean.CTERowsContract.Spec", "SQLean.AggregateContract.Spec",
+        normative_dependencies["SQLean.PgCatalogContract.StockFields"] = {"SQLean.PgCatalogContract.Inventory"}
+        pl_query_rules = {"SQLean.PgCatalogContract.StockFields", "SQLean.PgCatalogContract.Inventory",
+                          "SQLean.CursorContract.Spec", "SQLean.MutationTreeContract.Spec", "SQLean.CTERowsContract.Spec", "SQLean.AggregateContract.Spec",
                           "SQLean.CorrelatedContract.Spec", "SQLean.CatalogStatementContract.RowSpec"}
         for owner in ("SQLean.PLpgSQL.Spec", "SQLean.PLpgSQL.Portal", "SQLean.RoutineContract.Spec", "SQLean.CallContract.Spec"):
             for child in ("SQLean.ForeignTableContract.Spec", "SQLean.ExtensionContract.Spec", "SQLean.CallableDefinitionContract.Spec", "SQLean.ViewDefinitionContract.Spec", "SQLean.IndexContract.Spec", "SQLean.ExplainContract.Spec", query_destination, "SQLean.TruncateContract.Spec", "SQLean.MaintenanceContract.Spec", "SQLean.CatalogObjectContract.Spec", "SQLean.SessionGucContract.Spec", "SQLean.DDLContract.Spec"):
@@ -411,7 +432,7 @@ def check_specification_independence(root: Path) -> None:
             "SQLean.MutationContract.Spec", "SQLean.SetReturningContract.Spec", "SQLean.AssignmentContract",
         }
         written_mutations = normative_dependencies["SQLean.MutationTreeContract.Spec"] | {"SQLean.MutationTreeContract.Spec"}
-        for rule in ("SQLean.PreparedContract.Spec", physical, query_destination, "SQLean.ExplainContract.CommandSpec",
+        for rule in ("SQLean.CopyContract.Spec", "SQLean.PreparedContract.Spec", physical, query_destination, "SQLean.ExplainContract.CommandSpec",
                      "SQLean.RoutineContract.Spec", "SQLean.CallContract.Spec"):
             normative_dependencies[rule].update(written_mutations)
         normative_dependencies["SQLean.PostgresGrammar.TypedModes.Spec"] = (
@@ -434,6 +455,80 @@ def check_specification_independence(root: Path) -> None:
             if spec in constraint_owners or dependencies & constraint_owners:
                 dependencies.add("SQLean.ConstraintActions")
         storage_spec = "SQLean.DDLContract.TableStorageSpec"
+        for spec in ("SQLean.DDLContract.ParentRequirement", "SQLean.DDLContract.ForeignKeyRequirement",
+                     "SQLean.DDLContract.IsolatedCreateSpec"):
+            normative_dependencies[spec] = normative_dependencies[storage_spec] | {storage_spec}
+        isolated = "SQLean.DDLContract.IsolatedCreateSpec"
+        normative_dependencies["SQLean.DDLContract.IsolatedRegistrationSpec"] = (
+            normative_dependencies[isolated] | {isolated})
+        registration = "SQLean.DDLContract.IsolatedRegistrationSpec"
+        normative_dependencies["SQLean.DDLContract.StandalonePlacementSpec"] = (
+            normative_dependencies[registration] | {registration})
+        alter_spec = "SQLean.RelationAlterContract.Spec"
+        normative_dependencies["SQLean.ClosedAlter.Spec"] = normative_dependencies[alter_spec] | {alter_spec}
+        drop_spec = "SQLean.ObjectDropContract.Spec"
+        normative_dependencies["SQLean.ObjectDropContract.Effect"] = normative_dependencies[drop_spec] | {drop_spec}
+        normative_dependencies["SQLean.ObjectDropContract.Nominal"] = (
+            normative_dependencies[drop_spec] | {drop_spec, "SQLean.NominalContract.Spec"})
+        normative_dependencies["SQLean.ClosedDrop.Spec"] = (
+            normative_dependencies[drop_spec] | normative_dependencies["SQLean.ClosedAlter.Spec"]
+            | {drop_spec, "SQLean.ClosedAlter.Spec"})
+        targets = {"SQLean.RuleContract.Spec", "SQLean.RowPolicyContract.Spec", "SQLean.ClosedAlter.Spec"}
+        normative_dependencies["SQLean.RulePolicyTarget.Spec"] = targets.union(
+            *(normative_dependencies[spec] for spec in targets))
+        privilege_targets = {"SQLean.PrivilegeContract.Spec", "SQLean.ClosedAlter.Spec"}
+        normative_dependencies["SQLean.PrivilegeTarget.Spec"] = privilege_targets.union(
+            *(normative_dependencies[spec] for spec in privilege_targets))
+        stored_specs = {"SQLean.IndexDefinitionContract.Spec", "SQLean.StatisticsContract.Spec"}
+        normative_dependencies["SQLean.StoredTarget.Spec"] = stored_specs.union(
+            *(normative_dependencies[spec] for spec in stored_specs))
+        address_specs = {"SQLean.CatalogObjectContract.Spec", "SQLean.CommentContract.Spec", "SQLean.ClosedAlter.Spec"}
+        normative_dependencies["SQLean.ClosedObjectTarget.Spec"] = address_specs.union(
+            *(normative_dependencies[spec] for spec in address_specs))
+        normative_dependencies["SQLean.MergeFieldContract.Spec"] = (
+            {"SQLean.MutationContract.Spec"} | normative_dependencies["SQLean.MutationContract.Spec"])
+        field_copy = {"SQLean.CopyContract.Spec", "SQLean.MergeFieldContract.Spec"}
+        normative_dependencies["SQLean.CopyContract.FieldSpec"] = field_copy.union(
+            *(normative_dependencies[spec] for spec in field_copy))
+        normative_dependencies["SQLean.PLMutationRows.Spec"] = (
+            {"SQLean.CopyContract.FieldSpec"} | normative_dependencies["SQLean.CopyContract.FieldSpec"])
+        normative_dependencies["SQLean.PLLoopRows.Spec"] = (
+            {"SQLean.PLMutationRows.Spec"} | normative_dependencies["SQLean.PLMutationRows.Spec"])
+        normative_dependencies["SQLean.PLQualifiedRows.Spec"] = (
+            {"SQLean.PLLoopRows.Spec"} | normative_dependencies["SQLean.PLLoopRows.Spec"])
+        normative_dependencies["SQLean.PLScopedDestinations.Spec"] = (
+            {"SQLean.RoutineContract.Spec"} | normative_dependencies["SQLean.RoutineContract.Spec"])
+        select_dependencies = {"SQLean.CopyContract.Spec", "SQLean.NominalContract.Spec"}
+        normative_dependencies["SQLean.SelectContract.Dependencies"] = select_dependencies.union(
+            *(normative_dependencies[spec] for spec in select_dependencies))
+        normative_dependencies["SQLean.SelectContract.StockCalls"] = {"SQLean.TextSearchContract.Spec"}
+        select_inputs = {"SQLean.SelectContract.Dependencies", "SQLean.WithContract.Spec"}
+        normative_dependencies["SQLean.SelectContract.ScopedInputs"] = select_inputs.union(
+            *(normative_dependencies[spec] for spec in select_inputs))
+        normative_dependencies["SQLean.NominalContract.RequiredTypes"] = (
+            {"SQLean.SelectContract.ScopedInputs"} |
+            normative_dependencies["SQLean.SelectContract.ScopedInputs"])
+        call_inputs = {"SQLean.SelectContract.ScopedInputs", "SQLean.SelectContract.StockCalls"}
+        normative_dependencies["SQLean.SelectContract.RequiredCalls"] = call_inputs.union(
+            *(normative_dependencies[spec] for spec in call_inputs))
+        normative_dependencies["SQLean.SelectContract.Obligations"] = (
+            {"SQLean.SelectContract.RequiredCalls"} |
+            normative_dependencies["SQLean.SelectContract.RequiredCalls"])
+        lookup_inputs = {"SQLean.SelectContract.RequiredCalls", "SQLean.NominalContract.RequiredTypes"}
+        normative_dependencies["SQLean.SelectContract.Requirements"] = lookup_inputs.union(
+            *(normative_dependencies[spec] for spec in lookup_inputs))
+        cursor_specs = {"SQLean.CursorContract.Spec", "SQLean.CopyContract.Spec"}
+        normative_dependencies["SQLean.CursorContract.Dependencies"] = cursor_specs.union(
+            *(normative_dependencies[spec] for spec in cursor_specs))
+        sequence_specs = {"SQLean.SequenceContract.Spec", "SQLean.ClosedAlter.Spec"}
+        normative_dependencies["SQLean.SequenceContract.TargetSpec"] = sequence_specs.union(
+            *(normative_dependencies[spec] for spec in sequence_specs))
+        normative_dependencies["SQLean.CallContract.Removal"] = (
+            normative_dependencies["SQLean.CallContract.Spec"] | {"SQLean.CallContract.Spec"})
+        normative_dependencies["SQLean.RoleContract.Creation"] = (
+            normative_dependencies["SQLean.RoleContract.Spec"] | {"SQLean.RoleContract.Spec"})
+        normative_dependencies["SQLean.RoleContract.Removal"] = (
+            normative_dependencies["SQLean.RoleContract.Spec"] | {"SQLean.RoleContract.Spec"})
         stock_names = {"SQLean.InitialCatalog.Relations", "SQLean.InitialCatalog.Types",
                        "SQLean.InitialCatalog.Routines"}
         normative_dependencies["SQLean.InitialCatalog.Query"] = stock_names | {"SQLean.TableNamespace"}
@@ -498,6 +593,48 @@ def check_specification_independence(root: Path) -> None:
             stock_names | {"SQLean.RoutineContract.SQLDefinition", "SQLean.InitialCatalog.Settings"} |
             normative_dependencies["SQLean.RoutineContract.SQLDefinition"] |
             normative_dependencies["SQLean.InitialCatalog.Settings"])
+        # Cursors can keep the declarative result of the same query
+        # descriptor relation as views. No executable inference imports.
+        cursor_rules = {"SQLean.SelectContract.Descriptor.Spec"} | normative_dependencies["SQLean.SelectContract.Descriptor.Spec"]
+        for spec, dependencies in normative_dependencies.items():
+            if spec == "SQLean.CursorContract.Spec" or "SQLean.CursorContract.Spec" in dependencies:
+                dependencies.update(cursor_rules)
+        # Only the two setting rules and their reviewed consumers use
+        # client encoding negotiation. Keep the lookup itself independent
+        # of all contracts, syntax, parsers and executable inference.
+        encoding = {"SQLean.ClientEncoding", "SQLean.PostgresEncoding"}
+        for module in encoding:
+            permitted = encoding if module == "SQLean.ClientEncoding" else {module}
+            extra = local_import_closure(root, module) - permitted
+            if extra:
+                raise ValueError(f"{module} imports unreviewed encoding dependencies: "
+                                 + ", ".join(sorted(extra)))
+        for spec, dependencies in normative_dependencies.items():
+            if spec == settings_spec or {settings_spec, "SQLean.RoleContract.Settings"} & dependencies:
+                dependencies.update(encoding)
+        # Both numeric readers may import only the independent bounds
+        # and rounding module. Neither can use the session specification,
+        # a syntax reader, or the other numeric reader.
+        numeric = "SQLean.NumericSetting"
+        reader = "SQLean.RoleContract.Numbers"
+        offset = "SQLean.TimeZoneOffset"
+        # Session and routine settings share the same pure binary rounding
+        # functions. The shared module must itself remain import-free.
+        estimate = "SQLean.RoutinePropertyContract.Estimate"
+        routine_properties = "SQLean.RoutinePropertyContract.Spec"
+        for module, permitted in ((numeric, {numeric}), (reader, {reader, numeric}),
+                                  (offset, {offset, numeric}), (estimate, {estimate})):
+            extra = local_import_closure(root, module) - permitted
+            if extra:
+                raise ValueError(f"{module} imports unreviewed numeric dependencies: "
+                                 + ", ".join(sorted(extra)))
+        for spec, dependencies in normative_dependencies.items():
+            if spec == settings_spec or settings_spec in dependencies:
+                dependencies.update({numeric, offset})
+            if {settings_spec, routine_properties} & (dependencies | {spec}):
+                dependencies.add(estimate)
+            if "SQLean.RoleContract.Settings" in dependencies:
+                dependencies.update({reader, numeric, offset})
         # Window expressions may consume an independently derived aggregate
         # result. Only allow its two normative imports for window consumers.
         for deps in normative_dependencies.values():

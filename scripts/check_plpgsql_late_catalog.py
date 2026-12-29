@@ -11,12 +11,14 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import check_plpgsql_delayed_compilation_cli as delayed
 from check_language_routines_cli import PROC_ROW, SNAPSHOT_SQL
 from check_plpgsql_source_bodies import SOURCES, language_catalog
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 from check_prepared_materialization_cli import canon
 from check_plpgsql_inline_catalog import FIELDS, FORMS, digest
+from check_initial_pl_bodies_cli import stock_caller
 
 SETUP = """
 CREATE TEMP TABLE probe(i int);
@@ -106,7 +108,8 @@ def review(pl):
         initial = {11:"3F000",2192:"42P01",3025:"42601"}.get(key[1],"42704")
         native = row["nativeDefinition"]
         require(native["stage"] == "create" and all(
-                native[form+"Sqlstate"] == initial and row["initialBodyContract"][form]["status"] == "unsupported"
+                native[form+"Sqlstate"] == initial
+                and stock_caller(row["initialBodyContract"][form], compact=True)["status"] == delayed.status(key)
                 and row["creationContracts"][form]["status"] == "invalid"
                 and row["creationContracts"][form]["diagnostic"]["code"] == "postgresql."+initial
                 for form in FORMS), ("wrong initial registration",key))

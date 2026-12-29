@@ -219,7 +219,12 @@ def main():
         assert native(psql, prelude + "CALL act('hello');" + finish) == "3"
         ranked_controls(psql, path, schema["tables"])
         path.write_text(json.dumps({"tables":[]}))
-        report("CALL empty()", path, "unsupported")
+        # The registry above supplied p1.empty. The standalone stock session
+        # has an empty public schema and does not search p1.
+        missing = report("CALL empty()", path, "invalid")
+        assert missing["diagnostic"]["code"] == "postgresql.42883" and missing["externalConditions"]
+        assert missing["roleRoutineLookup"]["priorDiagnostic"]["code"] == "call_environment"
+        native(psql, "SET search_path = public; CALL empty()", "42883")
         path.write_text(json.dumps({"tables":[], "routineRegistry":{"searchPath":["p1"], "definitions":[
             "CREATE PROCEDURE p1.outputs(OUT x int) LANGUAGE SQL AS 'SELECT 1'"]}}))
         report("CALL p1.outputs(NULL)", path, "valid", output_names=("x",))

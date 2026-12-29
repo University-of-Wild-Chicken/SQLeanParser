@@ -42,7 +42,8 @@ mutual
     | .handled _ body handlers next => serial (outcomes body ++ handlerOutcomes handlers) (outcomes next)
     | .raiseStructured level _ _ next | .raiseMessage level _ _ next => if level = .exception then [.raised] else outcomes next
     | .returnSource .. | .returnVoid _ | .returnValue .. => [.returned]
-    | .fieldInto _ _ _ next | .installRoutine _ _ next | .sqlStatement _ next | .routineComment _ next | .positioned _ _ next | .mutation _ _ next | .returnNextOutputs next | .executeSQL _ _ _ next | .assignQuery _ _ _ next | .assignSubscript _ _ _ _ next | .assignField _ _ _ next | .qualifiedCursor _ _ _ next | .cursorAction _ _ next | .diagnosticFields _ _ next | .diagnostics _ _ next | .returnNext _ next | .intoRows _ _ _ next | .returnRows _ next | .returnQuery _ _ next | .skip next | .performRows _ next | .perform _ next | .selectInto _ _ _ _ next | .assertion _ _ next | .assign _ _ next => outcomes next
+    | .qualifiedInto _ _ _ next | .qualifiedDiagnostics _ _ next
+    | .fieldInto _ _ _ next | .installRoutine _ _ next | .sqlStatement _ next | .routineComment _ next | .positioned _ _ next | .writeTree _ _ next | .mutationRows _ _ next | .mutation _ _ next | .returnNextOutputs next | .executeSQL _ _ _ next | .assignQuery _ _ _ next | .assignPath _ _ next | .assignSubscript _ _ _ _ next | .assignField _ _ _ next | .qualifiedCursor _ _ _ next | .cursorAction _ _ next | .diagnosticFields _ _ next | .diagnostics _ _ next | .returnNext _ next | .intoRows _ _ _ next | .returnRows _ next | .returnQuery _ _ next | .skip next | .performRows _ next | .perform _ next | .selectInto _ _ _ _ next | .assertion _ _ next | .assign _ _ next => outcomes next
     | .openRows _ _ _ next | .openQuery _ _ _ next | .openExecute _ _ _ _ next | .procedureCall _ next | .transaction _ _ next => outcomes next
     | .anonymous body next => serial ((outcomes body).map fun o => if o = .returned then .normal else o) (outcomes next)
     | .caseStmt _ arms next => serial (caseOutcomes arms) (outcomes next)
@@ -51,6 +52,8 @@ mutual
     | .block body next | .declared _ body next => serial (outcomes body) (outcomes next)
     | .transfer kind target guard next =>
       if guard.isSome then (.jump kind target :: outcomes next).eraseDups else [.jump kind target]
+    | .forQualifiedCursor label _ _ _ body next _ | .forQualifiedRows label _ _ body next
+    | .forQualifiedEach label _ _ _ body next
     | .forExecute label _ _ _ body next | .forCursor label _ _ body next _ | .forExplain label _ _ _ body next | .forEachTargets label _ _ _ body next | .forRows label _ _ body next | .forQuery label _ _ body next | .forEach label _ _ _ body next _ | .forRange label _ _ _ _ _ body next =>
       serial (.normal :: (outcomes body).filterMap (leaveLoop? label)) (outcomes next)
     | .loopStmt label test body next =>
@@ -119,10 +122,14 @@ mutual
     | raiseError : Reaches (.raiseMessage .exception msg args next) .raised
     | raiseLog (continues : level ≠ .exception) (rest : Reaches next o) :
         Reaches (.raiseMessage level msg args next) o
+    | qualifiedInto (rest : Reaches next o) : Reaches (.qualifiedInto cmd s dest next) o
+    | qualifiedDiagnostics (rest : Reaches next o) : Reaches (.qualifiedDiagnostics a entries next) o
     | fieldInto (rest : Reaches next o) : Reaches (.fieldInto cmd s dest next) o
     | installRoutine (rest : Reaches next o) : Reaches (.installRoutine h b next) o
     | sqlStatement (rest : Reaches next o) : Reaches (.sqlStatement c next) o
     | routineComment (rest : Reaches next o) : Reaches (.routineComment c next) o
+    | mutationRows (rest : Reaches next o) : Reaches (.mutationRows tree dest next) o
+    | writeTree (rest : Reaches next o) : Reaches (.writeTree tree into next) o
     | positioned (rest : Reaches next o) : Reaches (.positioned write cursor next) o
     | mutation (rest : Reaches next o) : Reaches (.mutation cmd into next) o
     | executeSQL (rest : Reaches next o) : Reaches (.executeSQL cmd args dest next) o
@@ -135,6 +142,7 @@ mutual
     | perform (rest : Reaches next o) : Reaches (.perform e next) o
     | assertion (rest : Reaches next o) : Reaches (.assertion e msg next) o
     | assignQuery (rest : Reaches next o) : Reaches (.assignQuery n f q next) o
+    | pathAssignment (rest : Reaches next o) : Reaches (.assignPath t e next) o
     | subscript (rest : Reaches next o) : Reaches (.assignSubscript n f indices e next) o
     | field (rest : Reaches next o) : Reaches (.assignField n f e next) o
     | assign (rest : Reaches next o) : Reaches (.assign name e next) o
@@ -170,6 +178,11 @@ mutual
         (rest : Continues after next o) : Reaches (.forCursor label n c body next actuals) o
     | cursorAgain (inside : Reaches body mid) (routing : leaveLoop? label mid = none)
         (later : Reaches (.forCursor label n c body next actuals) o) : Reaches (.forCursor label n c body next actuals) o
+    | qualifiedCursorDone (rest : Reaches next o) : Reaches (.forQualifiedCursor label n blockName c body next actuals) o
+    | qualifiedCursorLeave (inside : Reaches body mid) (routing : leaveLoop? label mid = some after)
+        (rest : Continues after next o) : Reaches (.forQualifiedCursor label n blockName c body next actuals) o
+    | qualifiedCursorAgain (inside : Reaches body mid) (routing : leaveLoop? label mid = none)
+        (later : Reaches (.forQualifiedCursor label n blockName c body next actuals) o) : Reaches (.forQualifiedCursor label n blockName c body next actuals) o
     | execDone (rest : Reaches next o) : Reaches (.forExecute label targets cmd args body next) o
     | execLeave (inside : Reaches body mid) (routing : leaveLoop? label mid = some after)
         (rest : Continues after next o) : Reaches (.forExecute label targets cmd args body next) o
@@ -185,11 +198,21 @@ mutual
         (rest : Continues after next o) : Reaches (.forRows label targets source body next) o
     | rowsAgain (inside : Reaches body mid) (routing : leaveLoop? label mid = none)
         (later : Reaches (.forRows label targets source body next) o) : Reaches (.forRows label targets source body next) o
+    | qualifiedRowsDone (rest : Reaches next o) : Reaches (.forQualifiedRows label targets source body next) o
+    | qualifiedRowsLeave (inside : Reaches body mid) (routing : leaveLoop? label mid = some after)
+        (rest : Continues after next o) : Reaches (.forQualifiedRows label targets source body next) o
+    | qualifiedRowsAgain (inside : Reaches body mid) (routing : leaveLoop? label mid = none)
+        (later : Reaches (.forQualifiedRows label targets source body next) o) : Reaches (.forQualifiedRows label targets source body next) o
     | arrayTargetsDone (rest : Reaches next o) : Reaches (.forEachTargets label targets slice array body next) o
     | arrayTargetsLeave (inside : Reaches body mid) (routing : leaveLoop? label mid = some after)
         (rest : Continues after next o) : Reaches (.forEachTargets label targets slice array body next) o
     | arrayTargetsAgain (inside : Reaches body mid) (routing : leaveLoop? label mid = none)
         (later : Reaches (.forEachTargets label targets slice array body next) o) : Reaches (.forEachTargets label targets slice array body next) o
+    | qualifiedEachDone (rest : Reaches next o) : Reaches (.forQualifiedEach label targets slice array body next) o
+    | qualifiedEachLeave (inside : Reaches body mid) (routing : leaveLoop? label mid = some after)
+        (rest : Continues after next o) : Reaches (.forQualifiedEach label targets slice array body next) o
+    | qualifiedEachAgain (inside : Reaches body mid) (routing : leaveLoop? label mid = none)
+        (later : Reaches (.forQualifiedEach label targets slice array body next) o) : Reaches (.forQualifiedEach label targets slice array body next) o
     | queryDone (rest : Reaches next o) : Reaches (.forQuery label targets q body next) o
     | queryLeave (inside : Reaches body mid) (routing : leaveLoop? label mid = some after)
         (rest : Continues after next o) : Reaches (.forQuery label targets q body next) o
@@ -226,7 +249,8 @@ theorem Reaches.mem {body : PLProgram} {o : Outcome} (p : Reaches body o) : o �
     (motive_2 := fun mid next o _ => ∀ {first : List Outcome}, mid ∈ first → o ∈ serial first (outcomes next)) with
   | done | returnVoid | returnSource | returnValue | raiseError | structuredError | returnIntoRelation | rethrow => simp [outcomes]
   | raiseLog continues _ rest | structuredLog continues _ rest => simpa [outcomes, continues] using rest
-  | fieldInto _ rest | installRoutine _ rest | sqlStatement _ rest | routineComment _ rest | positioned _ rest | mutation _ rest | returnNextOutputs _ rest | executeSQL _ rest | assignQuery _ rest | subscript _ rest | field _ rest | qualifiedCursor _ rest | cursorAction _ rest | returnRows _ rest | intoRows _ rest | diagnosticFields _ rest | diagnostics _ rest | returnNext _ rest | returnQuery _ rest | skip _ rest | performRows _ rest | perform _ rest | selectInto _ rest | assertion _ rest | assign _ rest => exact rest
+  | qualifiedInto _ rest | qualifiedDiagnostics _ rest
+  | fieldInto _ rest | installRoutine _ rest | sqlStatement _ rest | routineComment _ rest | positioned _ rest | writeTree _ rest | mutationRows _ rest | mutation _ rest | returnNextOutputs _ rest | executeSQL _ rest | assignQuery _ rest | pathAssignment _ rest | subscript _ rest | field _ rest | qualifiedCursor _ rest | cursorAction _ rest | returnRows _ rest | intoRows _ rest | diagnosticFields _ rest | diagnostics _ rest | returnNext _ rest | returnQuery _ rest | skip _ rest | performRows _ rest | perform _ rest | selectInto _ rest | assertion _ rest | assign _ rest => exact rest
   | guarded _ _ inside tail => exact tail (List.mem_append_left _ inside)
   | caught _ selected _ _ inside tail => exact tail (List.mem_append_right _ (selected.mem inside))
   | configured _ inside => exact inside
@@ -240,10 +264,10 @@ theorem Reaches.mem {body : PLProgram} {o : Outcome} (p : Reaches body o) : o �
   | block _ _ inside tail | declared _ _ inside tail => exact tail inside
   | jump => simp [outcomes]; split <;> simp
   | skipJump _ rest => simp [outcomes, rest]
-  | execDone _ rest | cursorDone _ rest | planDone _ rest | rowsDone _ rest | arrayTargetsDone _ rest | queryDone _ rest | eachDone _ rest | rangeDone _ rest => exact serialNormal (by simp) rest
-  | execLeave _ routing _ inside tail | cursorLeave _ routing _ inside tail | planLeave _ routing _ inside tail | rowsLeave _ routing _ inside tail | arrayTargetsLeave _ routing _ inside tail | queryLeave _ routing _ inside tail | eachLeave _ routing _ inside tail | rangeLeave _ routing _ inside tail =>
+  | execDone _ rest | cursorDone _ rest | qualifiedCursorDone _ rest | planDone _ rest | rowsDone _ rest | qualifiedRowsDone _ rest | arrayTargetsDone _ rest | qualifiedEachDone _ rest | queryDone _ rest | eachDone _ rest | rangeDone _ rest => exact serialNormal (by simp) rest
+  | execLeave _ routing _ inside tail | cursorLeave _ routing _ inside tail | qualifiedCursorLeave _ routing _ inside tail | planLeave _ routing _ inside tail | rowsLeave _ routing _ inside tail | qualifiedRowsLeave _ routing _ inside tail | arrayTargetsLeave _ routing _ inside tail | qualifiedEachLeave _ routing _ inside tail | queryLeave _ routing _ inside tail | eachLeave _ routing _ inside tail | rangeLeave _ routing _ inside tail =>
     exact tail (List.mem_cons_of_mem _ (List.mem_filterMap.mpr ⟨_, inside, routing⟩))
-  | execAgain _ _ _ _ later | cursorAgain _ _ _ _ later | planAgain _ _ _ _ later | rowsAgain _ _ _ _ later | arrayTargetsAgain _ _ _ _ later | queryAgain _ _ _ _ later | eachAgain _ _ _ _ later | rangeAgain _ _ _ _ later => exact later
+  | execAgain _ _ _ _ later | cursorAgain _ _ _ _ later | qualifiedCursorAgain _ _ _ _ later | planAgain _ _ _ _ later | rowsAgain _ _ _ _ later | qualifiedRowsAgain _ _ _ _ later | arrayTargetsAgain _ _ _ _ later | qualifiedEachAgain _ _ _ _ later | queryAgain _ _ _ _ later | eachAgain _ _ _ _ later | rangeAgain _ _ _ _ later => exact later
   | whileDone _ rest => exact serialNormal (by simp) rest
   | leave _ routing _ inside tail =>
     exact tail (List.mem_append_right _ (List.mem_filterMap.mpr ⟨_, inside, routing⟩))

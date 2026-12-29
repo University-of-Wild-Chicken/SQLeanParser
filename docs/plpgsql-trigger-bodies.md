@@ -16,13 +16,12 @@ The invocation profile covers ordinary tables at BEFORE or AFTER timing. View IN
 
 ## Row trigger firings with supplied images
 
-The new gate uses 61 function definitions from PostgreSQL 16.15. With
-`{"tables":[]}` each remains unsupported for a concrete firing. The 23
-existing `trigger-fields` contracts are retained and 38 more functions now
-report `trigger-transfer` with the control operations and outstanding
-obligations. This applies to explicit table input. Four empty blocks
-additionally expose the conditional failure `2F005` at firing. Function creation and the initial database replay stay
-separate.
+The regression gate uses 61 function definitions from PostgreSQL 16.15.
+With `{"tables":[]}`, 23 carry a `trigger-fields` contract and 34 carry
+a `trigger-transfer` contract describing the outstanding firing evidence.
+The four empty blocks have a [site-independent body rejection](plpgsql-trigger-fallthrough.md)
+with SQLSTATE `2F005` on every entry. Function creation and the initial
+database replay stay separate.
 
 To request a single firing, supply the table descriptors, `triggerInvocation`,
 `triggerBinding`, `triggerImages` and an integer `triggerDepth` from 1 to 128.
@@ -60,8 +59,8 @@ and an explicit `plpgsqlRoutineAbsence` observation.
 
 The dynamic command rule renders only an integer from a trigger image into
 one bare INSERT. It parses the complete command before applying its effects.
-The other expressions use the declared integer, printable ASCII text and
-ISO date subset. The interpreter checks at most 256 steps. Exhaustion,
+The other expressions use integer, printable ASCII text, ISO date and
+the character fields described below. The interpreter checks at most 256 steps. Exhaustion,
 unsupported operations or incomplete evidence produce no firing proof.
 Lean proves determinism, preservation of update cardinality, the delete
 survivor condition, skipped IF arms, handler recovery and BEFORE/AFTER
@@ -77,3 +76,45 @@ and 58 excluded snapshots. Of the excluded snapshots, 36 formerly received
 a descriptor success. They now defer when the explicit firing data are
 malformed or insufficient. Each input exercises contract, checked and
 typed script reporting.
+
+### Character field assignments and comparisons
+
+A firing image contains stored values. For example, a `char(4)` field with
+the value `'ab'` has two trailing spaces in the JSON input. A shorter
+`char(4)` image or an overlong `varchar(4)` image leaves the firing
+undecided. The checker accepts at most 4,096 characters per input field
+for these types, excludes ASCII control characters and limits fixed-width
+padding to 4,096 characters.
+
+[The transfer rule](../SQLean/PLpgSQL/TriggerTransfer.lean) converts
+fixed-width character fields to text for concatenation by removing trailing
+ASCII spaces. It preserves the spaces of a variable-width input. Assigning
+the result back to a constrained field can discard excess ASCII spaces.
+Any other excess character raises `22001`. Lean proves that this failure
+occurs exactly when a non-space character lies beyond the width, and that
+every successfully assigned value fits the field. The UTF-8 checks count
+characters, so `'界'` fits a width of one.
+
+A row comparison ignores trailing ASCII spaces on a `bpchar` field, even
+when its width is unconstrained. A `varchar` field keeps those spaces.
+The returned row retains its original representation in either case.
+Assigning an unbounded `bpchar` field to itself preserves stored blanks.
+Concatenating an empty string converts the field to text and removes them.
+
+The same append expression can read an integer field. Concatenation with
+text uses decimal output, followed by integer input on assignment. A
+non-numeric suffix can cause `22P02`, and an appended digit can cause
+`22003`. A NULL operand yields NULL. The integer descriptor alone still
+leaves the conversion open.
+
+[The PostgreSQL comparison](../scripts/check_plpgsql_trigger_character_cli.py)
+covers three definitions at lines 1462, 1915 and 2444 of `postgres_fdw.sql`.
+It tests 57 firings of these definitions on ordinary tables, eight
+derived cases at space and integer boundaries, two assignments to unbounded
+`bpchar` and eight comparisons using `triggers.sql` at lines 607 and 630.
+Each case uses both source and canonical SQL. The 75 previously deferred
+firings give 47 successes, 17 width errors, nine integer syntax errors and
+two integer overflows. Twelve
+malformed image controls remain unsupported. Each test reads the binding
+and column metadata from its own transaction and checks both assurance
+tiers and the typed script report.

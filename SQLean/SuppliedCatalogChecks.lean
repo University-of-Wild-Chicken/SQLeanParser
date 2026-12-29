@@ -13,12 +13,12 @@ open Lean (Json toJson)
 def profileName := "sqlean-pg16-catalog-checks-v0.1"
 
 inductive Error where
-  | limit | options | layout | repeated | conflict | assignment | wrongKind
+  | limit | options | databaseSyntax | createLimit | layout | repeated | conflict | assignment | wrongKind
   deriving DecidableEq
 
 def Error.state : Error → String
-  | .limit => "22023"
-  | .options => "42601"
+  | .limit | .createLimit => "22023"
+  | .options | .databaseSyntax => "42601"
   | .layout => "42P17"
   | .repeated => "42701"
   | .conflict => "42P07"
@@ -26,8 +26,9 @@ def Error.state : Error → String
   | .wrongKind => "42809"
 
 def Error.message : Error → String
-  | .limit => "Database connection limit must be at least -1"
+  | .limit | .createLimit => "Database connection limit must be at least -1"
   | .options => "Conflicting options or non-integer database connection limit"
+  | .databaseSyntax => "Unrecognized, conflicting or malformed database options"
   | .layout => "A binary cast requires physically compatible source and target types"
   | .repeated => "Column specified more than once"
   | .conflict => "A relation with this name already exists in the creation schema"
@@ -41,6 +42,8 @@ def Error.conditions : Error → List String
     ["The qualified pg_catalog and information_schema view and index names retain their stock PostgreSQL 16.15 kinds. Only the first TRUNCATE target is inspected."]
   | .limit | .options =>
     ["PostgreSQL 16.15 processes ALTER DATABASE flags before opening the target database row."]
+  | .databaseSyntax | .createLimit =>
+    ["PostgreSQL 16.15 processes database option syntax and limits before checking the target database or creation privilege."]
   | _ =>
     ["The creation namespace is public. The actor has CREATE privilege and uses stock PostgreSQL 16.15 types and assignment casts. No intervening event triggers, hooks or concurrent changes."]
 
@@ -53,6 +56,17 @@ private def flags (opts : List DatabaseOption) : Option Error := do
     return .options
   guard (!DatabaseContract.validLimits opts)
   return .limit
+
+/-- Direct database option errors are independent of the inventory.
+Stored commands keep their existing invocation-time rules. -/
+private def databaseProblem (cmd : DatabaseDDL) : Option Error :=
+  match DatabaseContract.decodeCommand cmd with
+  | .error "42601" =>
+    match cmd.edit with
+    | .alter opts => (flags opts).orElse (fun _ => some .databaseSyntax)
+    | _ => some .databaseSyntax
+  | .error "22023" => some (if cmd.edit matches .create _ then .createLimit else .limit)
+  | _ => none
 
 structure BinaryRefutation (a b : RoutineTargetType) where
   source : ConversionContract.TypeEntry
@@ -116,17 +130,27 @@ private def foreign (catalog : Advanced.Catalog) (c : ForeignTableContract.Cmd) 
 inductive Refutes (catalog : Advanced.Catalog) : Advanced.Statement → Finding → Prop where
   | database (h : flags options = some problem) :
       Refutes catalog (.databaseDDL ⟨name,.alter options⟩) ⟨problem,none⟩
+  | decoded (h : databaseProblem cmd = some problem) :
+      Refutes catalog (.databaseDDL cmd) ⟨problem,none⟩
   | cast (p : BinaryRefutation a b) :
       Refutes catalog (.conversionDDL (.createCast a b .binary ctx)) ⟨.layout,none⟩
   | table (h : foreign catalog c = some f) : Refutes catalog (.foreignTable c) f
   | kind (h : truncate c = some f) : Refutes catalog (.truncate c) f
 
-private def derive? (catalog : Advanced.Catalog) :
+private def derive? (catalog : Advanced.Catalog) (body : Bool) :
     (s : Advanced.Statement) → Option {f // Refutes catalog s f}
-  | .databaseDDL ⟨_,.alter opts⟩ =>
-    match h : flags opts with
-    | some _ => some ⟨_,.database h⟩
-    | none => none
+  | .databaseDDL cmd =>
+    if body then
+      match cmd with
+      | ⟨_,.alter opts⟩ =>
+        match h : flags opts with
+        | some _ => some ⟨_,.database h⟩
+        | none => none
+      | _ => none
+    else
+      match h : databaseProblem cmd with
+      | some _ => some ⟨_,.decoded h⟩
+      | none => none
   | .conversionDDL (.createCast a b .binary _) => do
     let proof ← mismatch a b
     return ⟨_,.cast proof⟩
@@ -141,7 +165,7 @@ private def derive? (catalog : Advanced.Catalog) :
   | _ => none
 
 def relevant : Advanced.Statement → Bool
-  | .databaseDDL ⟨_,.alter _⟩ | .conversionDDL (.createCast _ _ .binary _)
+  | .databaseDDL ⟨_,.alter _⟩ | .databaseDDL ⟨_,.create _⟩ | .conversionDDL (.createCast _ _ .binary _)
   | .foreignTable (.create ..) | .truncate _ | .quotedRoutine .. => true
   | _ => false
 
@@ -155,7 +179,9 @@ private def plan? : Advanced.Statement → Option (Bool × Advanced.Statement)
 
 private def tablesOnly (schema : String) : Bool :=
   match Json.parse schema >>= Json.getObj? with
-  | .ok obj => obj.size == 1 && (obj.get? "tables").isSome
+  | .ok fields =>
+    (fields.get? "tables").isSome &&
+    fields.toList.all (fun (k,v) => k == "tables" || (k == "rawModeVariables" && v == Json.arr #[]))
   | _ => false
 
 structure Certificate (schema : String) (s : Advanced.Statement) where
@@ -173,7 +199,7 @@ def check? (schema : String) (s : Advanced.Statement) : Option (Certificate sche
   if supplied : tablesOnly schema then
     match decoded : Advanced.decodeCatalogJson schema, site : plan? s with
     | .ok catalog, some (body,cmd) =>
-      let f ← derive? catalog cmd
+      let f ← derive? catalog body cmd
       let .ok env := checkEnvironment .basicV37 catalog [] | none
       return ⟨supplied,catalog,decoded,env.down,body,cmd,site,f.val,f.property⟩
     | _,_ => none

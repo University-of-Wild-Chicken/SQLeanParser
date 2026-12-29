@@ -5,6 +5,9 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+from sql_family_context import invocation
+from plpgsql_dynamic_context import command_caller
+from plpgsql_signature_context import signature_caller
 from check_initial_routine_options_cli import assurance
 from check_invocation_supplements_cli import declarations, verify_fact
 from check_plpgsql_session_commands_cli import inputs, spellings
@@ -32,17 +35,25 @@ def bound(binary, path, stmt, contexts):
     return evidence
 
 
+def caller(body):
+    if "signatureEntry" in body:
+        return signature_caller(body)
+    return command_caller(body) if "commandContext" in body else invocation(body)
+
+
 def symbolic_contract(binary, item, row):
     """Demand a checked open contract for both spellings of each unresolved invocation."""
     expected = {"supplied-command": "dynamic", "missing-type": "signature", "polymorphic": "polymorphic"}[row["kind"]]
-    first = item["static"]["bodyAssurance"]
+    first = caller(item["static"]["bodyAssurance"])
     contract = first["staticContract"]
     require(contract["kind"] == expected and contract["conditions"] and contract["obligations"]
             and isinstance(contract["stage"], str) and contract["stage"], row)
     for text in (item["source"], item["canonical"]):
         script = json.loads(subprocess.check_output([binary, "--postgres-typed"], input=text, text=True, timeout=30))
         only, = script["statements"]
-        body = only["static"]["bodyAssurance"]
+        body = caller(only["static"]["bodyAssurance"])
+        for context in ("familyContext", "commandContext", "polymorphicEntry", "signatureEntry"):
+            require(only["static"]["bodyAssurance"].get(context) == row.get(context), row)
         require(body["status"] == "unsupported" and body["diagnostic"] == first["diagnostic"]
                 and body["staticContract"] == contract and only["canonical"] == item["canonical"], row)
     return contract
@@ -68,15 +79,23 @@ def body_evidence(binary, accepted):
                 gap = old["previous"][i][2][1]
                 row = dict(sqlSha256=old["id"], position=i, previous=gap, current=body["status"])
                 if gap == "plpgsql_dynamic_sql":
-                    require(body["status"] == "unsupported" and body["diagnostic"]["code"] == gap, row)
-                    row.update(kind="supplied-command", evidence=bound(binary, path, item, helpers))
+                    row.update(kind="supplied-command", commandContext=body["commandContext"],
+                               evidence=bound(binary, path, item, helpers))
+                    body = command_caller(body)
+                    require(body["diagnostic"]["code"] == gap and all(
+                        e["context"] in row["commandContext"]["bindings"] for e in row["evidence"]), row)
                 elif gap == "routine_signature":
                     fact = body["independentBody"]
                     require(outer["status"] == "invalid" and outer["diagnostic"]["code"] == "postgresql.42704"
                             and fact["stage"] in ("signature", "on-entry") and fact["conditions"], row)
-                    row.update(kind="missing-type", evidence=fact)
+                    row.update(kind="missing-type", evidence=fact, signatureEntry=body["signatureEntry"])
+                    body = signature_caller(body)
                 else:
                     name = known[item["canonical"]]
+                    for key in ("familyContext", "polymorphicEntry"):
+                        if key in body:
+                            row[key] = body[key]
+                    body = invocation(body)
                     verify_fact(name, body)
                     field = next(k for k in ("entryFlow", "independentBody", "polymorphicFamily") if k in body)
                     row.update(kind="initializer" if name == "temporary" else "polymorphic",

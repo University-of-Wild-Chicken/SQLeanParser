@@ -59,14 +59,16 @@ CASES = [
     ("GRANT SELECT ON TABLE perms.t TO PUBLIC WITH GRANT OPTION", "invalid", "0LP01"),
     ("GRANT SELECT ON TABLE perms.t TO missing_reader", "invalid", "42704"),
     ("REVOKE SELECT ON perms.t FROM aclreader GRANTED BY aclwriter", "invalid", "0A000"),
-    ("GRANT SELECT ON TABLE perms.s TO aclreader", "unsupported", None),
-    ("GRANT SELECT ON perms.t TO CURRENT_USER", "unsupported", None),
-    ("GRANT CREATE ON ALL TABLES IN SCHEMA empty_acl TO aclreader", "unsupported", "0LP01"),
+    ("GRANT SELECT ON TABLE perms.s TO aclreader", "valid", None),
+    ("GRANT ALL ON TABLE perms.s TO aclwriter", "valid", None),
+    ("REVOKE ALL ON TYPE perms.positive FROM aclreader", "valid", None),
+    ("GRANT SELECT ON perms.t TO CURRENT_USER", "valid", None),
+    ("GRANT CREATE ON ALL TABLES IN SCHEMA empty_acl TO aclreader", "invalid", "0LP01"),
 ]
 
 
-def snapshot(psql):
-    rows = json.loads(native(psql, f"""WITH objects AS ({REGISTRY}),
+def projection(registry):
+    return f"""WITH objects AS ({registry}),
       ids AS (SELECT *,json_build_object('kind',kind,'name',name,'schema',schema) id FROM objects),
       acls AS (SELECT id,NULL::text AS col,acl FROM ids UNION ALL
       SELECT id,attname,attacl FROM ids JOIN pg_attribute ON attrelid=to_regclass(format('%I.%I',schema,name))
@@ -76,7 +78,11 @@ def snapshot(psql):
         'acl',(SELECT json_agg(json_build_object('object',id,'column',col,'privilege',lower(privilege_type),
           'grantee',CASE WHEN grantee<>0 THEN pg_get_userbyid(grantee) END,'grantor',pg_get_userbyid(grantor),'grantable',is_grantable))
           FROM acls CROSS JOIN LATERAL aclexplode(acl)))""".replace(
-        "to_regclass(format('%I.%I',schema,name))", "to_regclass(format('%I.%I',coalesce(schema,'perms'),name))")))
+        "to_regclass(format('%I.%I',schema,name))", "to_regclass(format('%I.%I',coalesce(schema,'perms'),name))")
+
+
+def snapshot(psql):
+    rows = json.loads(native(psql, projection(REGISTRY)))
     return {**rows, "database": "postgres", "currentUser": "sqlean_test", "sessionUser": "sqlean_test",
             "roles": ["sqlean_test", "aclreader", "aclwriter"], "namespaces": ["pg_catalog","public","perms","empty_acl"],
             "searchPath": ["pg_catalog","public"], "usableSchemas": ["pg_catalog","public","perms","empty_acl"]}

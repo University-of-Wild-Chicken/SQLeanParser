@@ -228,8 +228,39 @@ def cli(binary, empty, item, sql, expected, mode):
     explicit = assurance(binary, sql, "contract", empty)
     require(actual == direct and actual.get("outputRoutine") == checked.get("outputRoutine")
             and actual.get("diagnostic") == checked.get("diagnostic"), ("contract/checked/script", sql, actual, checked))
-    require(explicit["status"] == "unsupported" and explicit["diagnostic"]["code"] == "language_routine.catalog",
-            ("snapshot bypassed", sql, explicit))
+    declaration = item["ast"].get("routineDeclaration", {}).get("definition")
+    if (declaration and declaration["parsedBody"] is None
+            and not any("source" in clause for clause in declaration["clauses"])):
+        require(explicit["status"] == "invalid" and explicit["diagnostic"]["code"] == "language_routine.body"
+                and explicit["refutation"] == "all-language-registrations" and "outputRoutine" not in explicit,
+                ("missing body", sql, explicit))
+    elif mode == "options" and expected == "42601":
+        require(explicit["status"] == "invalid" and explicit["stage"] == "sql-creation"
+                and explicit["diagnostic"]["code"] == "postgresql." + expected
+                and explicit["declarationExclusion"]["rule"] == "duplicate-option"
+                and "outputRoutine" not in explicit, ("duplicate language", sql, explicit))
+    elif "languageAction" in explicit:
+        from check_external_actions_cli import inspect
+        inspect(explicit, actual)
+    elif mode in ("tablefunc", "fuzzystrmatch") and not re.search(r"\bCOST\b", sql, re.I):
+        link = explicit["initialExtensionRoutine"]
+        symbol = "crosstab" if mode == "tablefunc" else "soundex"
+        require(explicit["status"] == "valid" and explicit["outputRoutine"] == actual["outputRoutine"]
+                and link["priorDiagnostic"]["code"] == "language_routine.catalog"
+                and link["library"] == "$libdir/" + mode and link["symbol"] == symbol
+                and explicit["externalConditions"], (sql, explicit))
+        richer = empty.with_name("session.json")
+        richer.write_text('{"tables":[],"rawModeVariables":["x"]}')
+        other = assurance(binary, sql, "contract", richer)
+        require(other["status"] == "unsupported" and "initialExtensionRoutine" not in other, (sql, other))
+    else:
+        require(explicit["status"] == actual["status"] and explicit["stage"] == actual["stage"]
+                and explicit["priorDiagnostic"]["code"] == "language_routine.catalog"
+                and explicit["standaloneRoutine"]["rule"] == ("array-shell" if mode == "shell" else "registration")
+                and explicit.get("diagnostic") == actual.get("diagnostic")
+                and explicit.get("outputRoutine") == actual.get("outputRoutine")
+                and explicit.get("arrayShellResolution") == actual.get("arrayShellResolution")
+                and explicit["externalConditions"], ("independent registration", sql, explicit))
     if mode == "shell":
         require(actual["arrayShellResolution"] == checked["arrayShellResolution"] ==
                 dict(release="REL_16_15", grammarSourceCommit="f0595c3d839debdb140903621c1b44a4f4d86256",

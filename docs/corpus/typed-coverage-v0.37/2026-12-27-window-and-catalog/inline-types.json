@@ -1,0 +1,585 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 4,
+    "valid": 4
+  },
+  "generated": [],
+  "nativeSha256": "39a44d961014f41262fc8c412c6810d463d1f14d3883dcd53f37c66a0b507d09",
+  "pairSha256": "a49064817b8c5271065a1d0d0a1c9a2984e6bd6e9662c093372ef69b1f12a837",
+  "parserSha256": "5cc57ddea47effaf40da3bde2c6fb9a6b35fd0c28885d9341c5e2f7b0353d6ee",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"xml_declaration\" TEXT := ''<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>''; \"degree_symbol\" TEXT; \"res\" \"xml\"[]; BEGIN IF (\"current_setting\"(''server_encoding'') <> ''UTF8'') THEN RAISE LOG ''skip: encoding % unsupported for xpath'', \"current_setting\"(''server_encoding''); RETURN; END IF; \"degree_symbol\" := \"convert_from\"(''\\xc2b0'', ''UTF8''); \"res\" := \"xpath\"(''text()'', CAST((((\"xml_declaration\" || ''<x>'') || \"degree_symbol\") || ''</x>'') AS \"xml\")); IF (\"degree_symbol\" <> CAST((\"res\")[1] AS TEXT)) THEN RAISE EXCEPTION ''expected % (%), got % (%)'', \"degree_symbol\", \"convert_to\"(\"degree_symbol\", ''UTF8''), (\"res\")[1], \"convert_to\"(CAST((\"res\")[1] AS TEXT), ''UTF8''); END IF; EXCEPTION WHEN \"untranslatable_character\" OR \"undefined_function\" OR \"feature_not_supported\" THEN RAISE LOG ''skip: %'', \"sqlerrm\"; END; END';",
+      "index": 8652,
+      "native": {
+        "name": "xml",
+        "state": "00000"
+      },
+      "sql": "DO $$\nDECLARE\n  xml_declaration text := '<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>';\n  degree_symbol text;\n  res xml[];\nBEGIN\n  -- Per the documentation, except when the server encoding is UTF8, xpath()\n  -- may not work on non-ASCII data.  The untranslatable_character and\n  -- undefined_function traps below, currently dead code, will become relevant\n  -- if we remove this limitation.\n  IF current_setting('server_encoding') <> 'UTF8' THEN\n    RAISE LOG 'skip: encoding % unsupported for xpath',\n      current_setting('server_encoding');\n    RETURN;\n  END IF;\n\n  degree_symbol := convert_from('\\xc2b0', 'UTF8');\n  res := xpath('text()', (xml_declaration ||\n    '<x>' || degree_symbol || '</x>')::xml);\n  IF degree_symbol <> res[1]::text THEN\n    RAISE 'expected % (%), got % (%)',\n      degree_symbol, convert_to(degree_symbol, 'UTF8'),\n      res[1], convert_to(res[1]::text, 'UTF8');\n  END IF;\nEXCEPTION\n  -- character with byte sequence 0xc2 0xb0 in encoding \"UTF8\" has no equivalent in encoding \"LATIN8\"\n  WHEN untranslatable_character\n  -- default conversion function for encoding \"UTF8\" to \"MULE_INTERNAL\" does not exist\n  OR undefined_function\n  -- unsupported XML feature\n  OR feature_not_supported THEN\n    RAISE LOG 'skip: %', SQLERRM;\nEND\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "Execution reaches this body after successful compilation. Use stock PL/pgSQL, casts, operators and settings, sufficient resources and no hooks or concurrent changes.",
+          "Use the supplied server encoding and stock pg_catalog.xml and xpath functions with XML support."
+        ],
+        "inlineCompilation": {
+          "source": "\nDECLARE\n  xml_declaration text := '<?xml version=\"1.0\" encoding=\"ISO-8859-1\"?>';\n  degree_symbol text;\n  res xml[];\nBEGIN\n  -- Per the documentation, except when the server encoding is UTF8, xpath()\n  -- may not work on non-ASCII data.  The untranslatable_character and\n  -- undefined_function traps below, currently dead code, will become relevant\n  -- if we remove this limitation.\n  IF current_setting('server_encoding') <> 'UTF8' THEN\n    RAISE LOG 'skip: encoding % unsupported for xpath',\n      current_setting('server_encoding');\n    RETURN;\n  END IF;\n\n  degree_symbol := convert_from('\\xc2b0', 'UTF8');\n  res := xpath('text()', (xml_declaration ||\n    '<x>' || degree_symbol || '</x>')::xml);\n  IF degree_symbol <> res[1]::text THEN\n    RAISE 'expected % (%), got % (%)',\n      degree_symbol, convert_to(degree_symbol, 'UTF8'),\n      res[1], convert_to(res[1]::text, 'UTF8');\n  END IF;\nEXCEPTION\n  -- character with byte sequence 0xc2 0xb0 in encoding \"UTF8\" has no equivalent in encoding \"LATIN8\"\n  WHEN untranslatable_character\n  -- default conversion function for encoding \"UTF8\" to \"MULE_INTERNAL\" does not exist\n  OR undefined_function\n  -- unsupported XML feature\n  OR feature_not_supported THEN\n    RAISE LOG 'skip: %', SQLERRM;\nEND\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "entryObservation": {
+            "sqlstate": null,
+            "value": null,
+            "xpathEvaluated": true
+          },
+          "environment": {
+            "plpgsqlEntry": {
+              "encoding": "UTF8",
+              "stockXml": true
+            },
+            "tables": []
+          },
+          "requirements": {
+            "conditions": [
+              "Execution reaches this body after successful compilation. Use stock PL/pgSQL, casts, operators and settings, sufficient resources and no hooks or concurrent changes.",
+              "Use the supplied server encoding and stock pg_catalog.xml and xpath functions with XML support."
+            ],
+            "invocation": "unresolved",
+            "kind": "xpath-text",
+            "obligations": [
+              "Supply the server encoding and the stock XML and XPath implementation."
+            ],
+            "selector": "text()",
+            "stage": "inline-entry"
+          }
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"t\" \"test_01\"; BEGIN SELECT 1 INTO \"t\"; END; END';",
+      "index": 29146,
+      "native": {
+        "failedWrite": 1,
+        "name": "test_01",
+        "state": "42804"
+      },
+      "sql": "do $$\ndeclare\n  t test_01;\nbegin\n  select 1 into t; -- should fail;\nend;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": "\ndeclare\n  t test_01;\nbegin\n  select 1 into t; -- should fail;\nend;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "attributeOids": [
+                23,
+                23
+              ],
+              "name": "test_01",
+              "schema": "public",
+              "strictMultiAssignment": true,
+              "typmods": [
+                -1,
+                -1
+              ]
+            },
+            "tables": []
+          },
+          "requirements": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "42804",
+            "invocation": "unresolved",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Supply a live integer descriptor and strict_multi_assignment mode. Strict mode fails at the first unequal width. Default mode permits truncation or NULL padding."
+            ],
+            "selectWidths": [
+              1
+            ],
+            "stage": "inline-entry",
+            "type": "test_01"
+          },
+          "resolvedLocal": {
+            "failedWrite": 1,
+            "rule": "record-into",
+            "sqlstate": "42804",
+            "stage": "inline-entry",
+            "type": "test_01",
+            "value": null
+          }
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"t\" \"test_01\"; BEGIN SELECT 1, 2 INTO \"t\"; RAISE NOTICE ''ok''; SELECT 1, 2, 3 INTO \"t\"; END; END';",
+      "index": 29147,
+      "native": {
+        "failedWrite": 2,
+        "name": "test_01",
+        "state": "42804"
+      },
+      "sql": "do $$\ndeclare\n  t test_01;\nbegin\n  select 1, 2 into t;  -- should be ok\n  raise notice 'ok';\n  select 1, 2, 3 into t; -- should fail;\nend;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": "\ndeclare\n  t test_01;\nbegin\n  select 1, 2 into t;  -- should be ok\n  raise notice 'ok';\n  select 1, 2, 3 into t; -- should fail;\nend;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "attributeOids": [
+                23,
+                23
+              ],
+              "name": "test_01",
+              "schema": "public",
+              "strictMultiAssignment": true,
+              "typmods": [
+                -1,
+                -1
+              ]
+            },
+            "tables": []
+          },
+          "requirements": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "42804",
+            "invocation": "unresolved",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Supply a live integer descriptor and strict_multi_assignment mode. Strict mode fails at the first unequal width. Default mode permits truncation or NULL padding."
+            ],
+            "selectWidths": [
+              2,
+              3
+            ],
+            "stage": "inline-entry",
+            "type": "test_01"
+          },
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "record-into",
+            "sqlstate": "42804",
+            "stage": "inline-entry",
+            "type": "test_01",
+            "value": null
+          }
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"v_test\" \"plpgsql_arr_domain\" := ARRAY[1]; BEGIN \"v_test\" := (0 || \"v_test\"); END; END';",
+      "index": 29152,
+      "native": {
+        "name": "plpgsql_arr_domain",
+        "state": "23514"
+      },
+      "sql": "do $$\ndeclare v_test plpgsql_arr_domain := array[1];\nbegin\n  v_test := 0 || v_test;  -- fail\nend;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.23514",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": "\ndeclare v_test plpgsql_arr_domain := array[1];\nbegin\n  v_test := 0 || v_test;  -- fail\nend;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 1007,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_arr_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "requirements": {
+            "baseOid": 1007,
+            "checks": [
+              1,
+              0
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": 2,
+            "invocation": "unresolved",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry",
+            "type": "plpgsql_arr_domain"
+          },
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "positive-check",
+            "sqlstate": "23514",
+            "stage": "inline-entry",
+            "type": "plpgsql_arr_domain",
+            "value": null
+          }
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"v_test\" \"plpgsql_arr_domain\"; BEGIN \"v_test\" := ARRAY[1]; \"v_test\" := (\"v_test\" || 2); END; END';",
+      "index": 29153,
+      "native": {
+        "name": "plpgsql_arr_domain",
+        "state": "00000"
+      },
+      "sql": "do $$\ndeclare v_test plpgsql_arr_domain;\nbegin\n  v_test := array[1];\n  v_test := v_test || 2;\nend;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": "\ndeclare v_test plpgsql_arr_domain;\nbegin\n  v_test := array[1];\n  v_test := v_test || 2;\nend;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 1007,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_arr_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "requirements": {
+            "baseOid": 1007,
+            "checks": [
+              1,
+              1
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": null,
+            "invocation": "unresolved",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry",
+            "type": "plpgsql_arr_domain"
+          },
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "positive-check",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "plpgsql_arr_domain",
+            "value": null
+          }
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"v_test\" \"plpgsql_domain\" := 1; BEGIN \"v_test\" := 0; END; END';",
+      "index": 29154,
+      "native": {
+        "name": "plpgsql_domain",
+        "state": "23514"
+      },
+      "sql": "do $$\ndeclare v_test plpgsql_domain := 1;\nbegin\n  v_test := 0;  -- fail\nend;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.23514",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": "\ndeclare v_test plpgsql_domain := 1;\nbegin\n  v_test := 0;  -- fail\nend;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 23,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "requirements": {
+            "baseOid": 23,
+            "checks": [
+              1,
+              0
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": 2,
+            "invocation": "unresolved",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry",
+            "type": "plpgsql_domain"
+          },
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "positive-check",
+            "sqlstate": "23514",
+            "stage": "inline-entry",
+            "type": "plpgsql_domain",
+            "value": null
+          }
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"v_test\" \"plpgsql_domain\"; BEGIN \"v_test\" := 1; END; END';",
+      "index": 29155,
+      "native": {
+        "name": "plpgsql_domain",
+        "state": "00000"
+      },
+      "sql": "do $$\ndeclare v_test plpgsql_domain;\nbegin\n  v_test := 1;\nend;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": "\ndeclare v_test plpgsql_domain;\nbegin\n  v_test := 1;\nend;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 23,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "requirements": {
+            "baseOid": 23,
+            "checks": [
+              1
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": null,
+            "invocation": "unresolved",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry",
+            "type": "plpgsql_domain"
+          },
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "positive-check",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "plpgsql_domain",
+            "value": null
+          }
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"h\" \"hstore\"; BEGIN \"h\"[''a''] := ''b''; RAISE NOTICE ''h = %, h[a] = %'', \"h\", (\"h\")[''a'']; END; END';",
+      "index": 29163,
+      "native": {
+        "name": "hstore",
+        "state": "00000",
+        "value": "b"
+      },
+      "sql": "do $$ declare h hstore;\nbegin h['a'] := 'b'; raise notice 'h = %, h[a] = %', h, h['a']; end $$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres with bootstrap superuser sqlean_test and stock PL/pgSQL. The displayed local types are installed in public and resolve without shadowing. Type identity is symbolic. No extra checks, defaults or exception handlers interfere.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "inlineCompilation": {
+          "source": " declare h hstore;\nbegin h['a'] := 'b'; raise notice 'h = %, h[a] = %', h, h['a']; end ",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "inlineType": {
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "extension": "hstore",
+              "handler": "hstore_subscript_handler",
+              "name": "hstore",
+              "schema": "public",
+              "version": "1.8"
+            },
+            "tables": []
+          },
+          "requirements": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "invocation": "unresolved",
+            "key": "a",
+            "kind": "local-type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "The visible hstore type and its stock subscript handler support assignment into an initially NULL value, followed by lookup at the same key."
+            ],
+            "stage": "inline-entry",
+            "type": "hstore",
+            "value": "b"
+          },
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "hstore-read",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "hstore",
+            "value": "b"
+          }
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "364517bbd3e19e6e38d23ba64563b779f8c62f18a812564917c21e43ee4aef5a"
+}

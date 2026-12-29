@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check the fresh-catalog query scopes against PostgreSQL 16.15.
 
-All source statements are hash-selected from reviewed static SELECT probes.
-The server only receives Parse and Describe for these inputs. Read-only metadata
-queries independently verify the relevant stock procedure, operator, cast and
-type inventories. No tested query receives Bind or Execute.
+The server receives Parse and Describe for reviewed SELECT probes and
+their controls. One projection is also analyzed as a temporary view to
+check its collations and against a public overload created in a rolled-back
+transaction. Metadata probes verify the stock procedure, operator, cast
+and type inventories. No SELECT under test is executed.
 """
 import argparse
 import ast
@@ -18,8 +19,11 @@ from audit_application_contracts import observe, same_type
 from check_assurance_cli import EXE, ROOT
 from check_initial_catalog_select_cli import PROFILE, compare, direct
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import previous as previous_call
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
+from check_select_obligations_cli import inspect_pending
+from check_session_parameters_cli import direct as supplied
 
 from check_initial_call_contexts_cli import PROFILE as CALL_PROFILE, compare as compare_call
 
@@ -214,6 +218,106 @@ def other_control(sql, reply, native, tier):
                 for c, (name, typ) in zip(columns, native["columns"])), (sql, reply, native))
 
 
+def prior_reports(rows, expected):
+    """Check each newly exposed binding and retain the prior report for comparison."""
+    previous = [row.copy() for row in rows]
+    for i, (site, name, arity) in expected.items():
+        binding = inspect_pending(previous[i])
+        require((binding["site"], binding["path"], binding["actualArity"]) == (site, [name], arity),
+                (i, name, binding))
+        del previous[i]["staticContract"]
+    return previous
+
+
+def schema_projection(conn, binary, explicit, sql, snapshot, fresh, native):
+    """A name-to-text cast now exposes stock table references in later targets."""
+    compare(sql, snapshot, native, "contract")
+    require(snapshot == fresh and "default search path, an empty public schema" in fresh["externalConditions"][0]
+            and snapshot["typePrecision"] == "exact" and "standaloneCalls" not in snapshot, (sql, snapshot))
+    contract = supplied(binary, explicit, sql, "contract")
+    checked = supplied(binary, explicit, sql, "checked")
+    require(contract == snapshot and checked == dict(
+        snapshot, assurance="executable", status="checked", evidence="checker-acceptance", typePrecision="family"),
+        (sql, snapshot, contract, checked))
+    # Describe supplies original names, including duplicates. The view needs
+    # distinct aliases and supplies the collation OIDs without reading any rows.
+    with conn.transaction(force_rollback=True):
+        conn.execute("SET TRANSACTION READ WRITE")
+        conn.execute("CREATE TEMP VIEW schema_projection(a,b,c,d,e,f,g,h) AS " + sql)
+        fields = conn.execute("""
+            SELECT format_type(a.atttypid, a.atttypmod), c.collname
+            FROM pg_attribute a LEFT JOIN pg_collation c ON c.oid=a.attcollation
+            WHERE a.attrelid='pg_temp.schema_projection'::regclass AND a.attnum>0
+            ORDER BY a.attnum""").fetchall()
+    require([t for t, _ in fields] == [t for _, t in native["columns"]]
+            and [c for _, c in fields] == snapshot["outputCollations"], (sql, fields, snapshot))
+
+
+def competing_quote_ident(conn, binary, path, source, canonical, stock):
+    """An exact public overload beats the implicit cast to pg_catalog.quote_ident(text)."""
+    ddl = "CREATE FUNCTION public.quote_ident(name) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$"
+    path.write_text(json.dumps(dict(tables=[], routineRegistry=dict(searchPath=["public"], definitions=[ddl]))))
+    require(stock["columns"][1] == ["quote_ident", "text"], stock)
+    columns = stock["columns"].copy()
+    columns[1] = ["quote_ident", "boolean"]
+    with conn.transaction(force_rollback=True):
+        conn.execute("SET TRANSACTION READ WRITE")
+        conn.execute(ddl)
+        search, = conn.execute("SELECT current_schemas(true)").fetchone()
+        require(search == ["pg_catalog", "public"], search)
+        for spelling in (source, canonical):
+            native = observe(conn, spelling, {})
+            require(native == dict(stock, columns=columns), (spelling, native))
+            snapshot, rendered = typed(binary, spelling, path)
+            require(rendered == canonical and snapshot["status"] == "unsupported"
+                    and snapshot["evidence"] == "none" and "outputColumns" not in snapshot
+                    and snapshot["diagnostic"]["code"] == "function_signature"
+                    and "competing signature" in snapshot["diagnostic"]["message"], (spelling, snapshot))
+            contract = supplied(binary, path, spelling, "contract")
+            checked = supplied(binary, path, spelling, "checked")
+            require(contract == snapshot and checked == dict(snapshot, assurance="executable"),
+                    (spelling, contract, checked))
+    require(observe(conn, source, {}) == stock, "The public overload survived rollback")
+
+
+def missing_relations(conn, binary, explicit, source, conditions):
+    """Neither the wrong schema nor an absent relation admits catalog recovery."""
+    for name in ("public.pg_proc", "public.missing_application", "pg_catalog.missing_relation"):
+        sql = source.replace("FROM pg_proc WHERE", f"FROM {name} WHERE")
+        expected, canonical = typed(binary, sql, explicit)
+        for spelling in (sql, canonical):
+            native = observe(conn, spelling, {})
+            require(native == dict(status="prepare_error", sqlstate="42P01"), (spelling, native))
+            snapshot, rendered = typed(binary, spelling, explicit)
+            require(snapshot == expected and rendered == canonical and snapshot["status"] == "invalid"
+                    and snapshot["diagnostic"]["code"] == "postgresql." + native["sqlstate"]
+                    and snapshot["profile"] == PROFILE and snapshot["externalConditions"] == conditions
+                    and snapshot["refutation"] == "initial-catalog-select" and snapshot["evidence"] == "none"
+                    and "outputColumns" not in snapshot, (spelling, snapshot))
+            contract = supplied(binary, explicit, spelling, "contract")
+            checked = supplied(binary, explicit, spelling, "checked")
+            require(contract == snapshot and checked == dict(snapshot, assurance="executable", status="rejected"),
+                    (spelling, contract, checked))
+
+    # A missing table in a later subquery cannot preempt an error in an
+    # earlier target. Exercise the same projection with both error orders.
+    missing = source.replace("FROM pg_proc WHERE", "FROM public.pg_proc WHERE")
+    for target, state in (("to_hex(1::smallint)", "42725"), ("CAST('abc' AS int)", "22P02")):
+        sql = missing.replace("current_schema(),quote_ident", target + ",quote_ident")
+        expected, canonical = typed(binary, sql, explicit)
+        for spelling in (sql, canonical):
+            native = observe(conn, spelling, {})
+            require(native == dict(status="prepare_error", sqlstate=state), (spelling, native))
+            snapshot, rendered = typed(binary, spelling, explicit)
+            require(snapshot == expected and rendered == canonical
+                    and supplied(binary, explicit, spelling, "contract") == snapshot, (spelling, snapshot))
+            checked = supplied(binary, explicit, spelling, "checked")
+            for reply, status in ((snapshot, "invalid"), (checked, "rejected")):
+                require(reply["status"] == status and reply["evidence"] == "none"
+                        and reply["diagnostic"]["code"] == "postgresql." + state
+                        and "outputColumns" not in reply, (spelling, reply))
+
+
 def check(conn, binary, explicit):
     require(conn.info.server_version == 160015, conn.info.server_version)
     stock = sources()
@@ -223,7 +327,7 @@ def check(conn, binary, explicit):
             digest(metadata) == "68596463b028238fa85af6d3039b5b48dfd2c19198bc249e58cdf5f67abf6ab0",
             ("Catalog facts changed", sizes, digest(metadata)))
     explicit.write_text('{"tables":[]}')
-    cache, records, saved, checks = {}, [], [], []
+    cache, records, saved, checks, explicit_controls = {}, [], [], [], []
     decisions, controls = Counter(), Counter()
     for i, sql in enumerate(stock + CONTROLS):
         expected, canonical = typed(binary, sql)
@@ -235,8 +339,12 @@ def check(conn, binary, explicit):
             current, replay = typed(binary, spelling)
             require(current == expected and canonical == replay, (spelling, current, expected, replay))
             snapshot, rendered = typed(binary, spelling, explicit)
-            require(snapshot["profile"] not in (PROFILE, CALL_PROFILE) and rendered == canonical, (spelling, snapshot))
-            snapshots.append(snapshot)
+            require(rendered == canonical, (spelling, rendered))
+            if i == 1:
+                schema_projection(conn, binary, explicit, spelling, snapshot, current, native)
+            else:
+                require(snapshot["profile"] not in (PROFILE, CALL_PROFILE), (spelling, snapshot))
+            snapshots.append(previous_call(snapshot, native))
             for tier in ("contract", "checked"):
                 answer = direct(binary, tier, spelling)
                 if tier == "contract":
@@ -257,6 +365,7 @@ def check(conn, binary, explicit):
             records.append([sql, canonical, observations[0]])
             saved.append(snapshots[0])
         else:
+            explicit_controls.append(snapshots[0])
             key = expected["status"]
             if expected["profile"] not in (PROFILE, CALL_PROFILE) and key != "unsupported":
                 key = "existing_" + key
@@ -265,15 +374,42 @@ def check(conn, binary, explicit):
     require(decisions == {"valid": 15, "invalid": 21} and
             digest(records) == "bb28dd9a1bc6f3de2ede7810f6f0cad629f6c93a220f82abd80d28f974a54be2",
             ("Unexpected PostgreSQL decisions", decisions, digest(records)))
-    # Every explicit-empty-catalog reply is pinned to the pre-expansion CLI.
-    require(digest(saved) == "98511abbe7ad2ebc3cf7035e4f68aab35d05f5494945497d47b7d2994aa87724",
-            ("Explicit catalog behavior changed", digest(saved)))
+    competing_quote_ident(conn, binary, explicit.with_name("visible.json"), *records[1])
+    missing_relations(conn, binary, explicit, stock[1], saved[1]["externalConditions"])
+    require(digest(saved) == "2ea46f8d19ad77b11470e1e65235587ee0962435b4cd70844817f213065f4308",
+            ("Explicit catalog projections changed", digest(saved)))
+    # Replay the historical hashes separately. Prior binary afed2aa65c85
+    # reported the same current_schema() obligation at 1 and 35, with
+    # different messages for the unresolved function signature.
+    historical = saved.copy()
+    historical[1] = dict(saved[35], diagnostic=dict(code="function_signature",
+        message="These arguments require inference outside the exact built-in signature profile"))
+    schema = ("target", "current_schema", 0)
+    notify = ("operand", "pg_notify", 2)
+    prior = prior_reports(historical, {1: schema, 5: notify, 6: ("operand", "pg_my_temp_schema", 0), 35: schema})
+    prior_controls = prior_reports(explicit_controls, {34: schema, 40: notify, 41: notify})
+    require(digest(prior_controls) == "9c2f806c410bca9248504399c3a6ef3d59fe01a02a2a856bd6eb4caaf2de23be" and
+            digest(explicit_controls) == "744d34614a12dfde965c3496d12506f753a7bd87fd6b2873bd7985e3202733fb",
+            ("Explicit controls changed", digest(prior_controls), digest(explicit_controls)))
+    missing = {8: ["absent"]}
+    kept = [(i, row) for i, row in enumerate(prior) if i not in missing]
+    require(digest(kept) == "1708807c770c8ee951ff8dd7a1dc99395cc404f94581d9a8d5bfa11006159cc5",
+            ("Unrelated explicit catalog behavior changed", digest(kept)))
+    for i, target in missing.items():
+        row = saved[i]
+        require(row["status"] == "invalid" and row["refutation"] == "select-dependency" and
+                row["diagnostic"]["code"] == "select.missing_regclass" and
+                row["staticContract"]["missingRelation"] == target, (stock[i], row))
+    require(digest(prior) == "54132099cfd6226e5b865aea38a42e39925e8cede3e107d96518433523d23268" and
+            digest(historical) == "6301af5c8f017cd194e1dad1adad4c20d8963a14cc5903b2dbc6f5bc3d4e8b6c",
+            ("Explicit catalog behavior changed", digest(prior), digest(historical)))
     require(controls == {"valid": 14, "invalid": 23, "existing_valid": 2, "existing_invalid": 3} and
             digest(checks) == "710d77cad6f6d4cde24234b11fabcd6314e41b5a4e128816ac8e0ecee558b389",
             ("Guard decisions changed", controls, digest(checks)))
     return dict(queries=dict(decisions), controls=dict(controls), spellings=2 * (len(records) + len(checks)),
                 facts=sizes, facts_sha256=digest(metadata), observed_sha256=digest(records),
-                explicit_sha256=digest(saved), controls_sha256=digest(checks))
+                explicit_sha256=digest(saved), controls_sha256=digest(checks), missing_relation_spellings=6,
+                earlier_error_spellings=4, competing_overload_spellings=2)
 
 
 def main():

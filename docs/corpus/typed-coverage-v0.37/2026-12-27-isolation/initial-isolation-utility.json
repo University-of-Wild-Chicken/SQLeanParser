@@ -1,0 +1,257 @@
+{
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "controls": 7,
+  "driverSha256": "3affec49c21077436bdea39d16a62b337eceaa8d57679abb60fc16d3585210ab",
+  "inputs": 5,
+  "native": {
+    "00000": 5,
+    "0A000": 2,
+    "3F000": 1,
+    "42P01": 4
+  },
+  "pairsSha256": "99e946fcfdc969b953fca37b4a781341617fac41db2c7de0fd154bfeda5c8a50",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "d5698ee6f37dd16599f170038aa9a65d4aa8ee451a44557d5df27a8102469f80",
+      "mode": "default",
+      "ordinal": 10,
+      "source": "ddl-dependency-locking.spec",
+      "sqlSha256": "c576ef2f5ce2b56392d2f1fc9059e5a8031c01b1890e81aa237144680f241702",
+      "sqlstate": "00000",
+      "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "41bdd03108ec7d49f0cc305dc4eafa16ec77a415cde3f82fd344f5e1fd61cd07",
+      "mode": "default",
+      "ordinal": 15,
+      "source": "ddl-dependency-locking.spec",
+      "sqlSha256": "4ca843c69aad771bd45a241075c7a49b97937ff1d3f1a28f9a9b4d09bcf5d59b",
+      "sqlstate": "00000",
+      "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "be268d75afee37f71ab4152a1cc5b271602083bbc3bceb1cf09858483ad24827",
+      "mode": "default",
+      "ordinal": 28,
+      "source": "detach-partition-concurrently-4.spec",
+      "sqlSha256": "f3ec3dd763f17a2242e7a4b1ccbac880dbdd7983b59194e1aa87e9a2953d9931",
+      "sqlstate": "00000",
+      "staticSha256": "74ea2070fa43060b38f6e906c8d1dee5b44db1715c1a3753f23d3b3606f3209b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e0c1bc3dc47e0e9e63e3b36f5fcc3cd98c9b3f73519ef709d3620eeef3b3fb9e",
+      "mode": "default",
+      "ordinal": 17,
+      "source": "reindex-concurrently-toast.spec",
+      "sqlSha256": "7e0be298f1246a9f7f688418ebcedabbcfda6b5486b06297cbe4f90b435a0711",
+      "sqlstate": "42P01",
+      "staticSha256": "573bf74761ead3ddf3061dff09bd29db9b100c0c96af959cb3ca74745674807f",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "4c47af091d764f484ab80868f83608cfeac60291560e636e5240b4df51eef8a2",
+      "mode": "default",
+      "ordinal": 18,
+      "source": "reindex-concurrently-toast.spec",
+      "sqlSha256": "cbd1a7ec9cfb7f90e95d2ad324d78bb496fcb8b55651e94b1292028b61addc2c",
+      "sqlstate": "42P01",
+      "staticSha256": "1c091a624bad05c51dd00d13a8b61322813454befe32f7951c28c7139d5cc215",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "c52e4d67a76fc564c330a6075ef9d001990a727fbf201d7f64636f4414069442",
+      "mode": "default",
+      "ordinal": 1,
+      "source": "control",
+      "sqlSha256": "5cf416dccb3e6c3fc14cfed205db393a9e1ec3673cf726bc11342f8423f661bd",
+      "sqlstate": "00000",
+      "staticSha256": "e9955616ab7e02034411382efa0241ab85328a41a52657946909f6c6cc5d0134",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "372ab71bbedc40f94e55908f722d6c629eb3fecb1fc9c902235d24cd00e9f6f9",
+      "mode": "default",
+      "ordinal": 2,
+      "source": "control",
+      "sqlSha256": "8882b918e3c06f702e20eb49af031d06782cafc2cb899ce4a58fb4c545e5512d",
+      "sqlstate": "42P01",
+      "staticSha256": "e379eee519808dc8c5d0a2d93c618dec7655db97cc55c7e35b44db51d83684cd",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "0b7c7af9ef0dac8abcf7dafadaa43b88d7e82f692fed167db4e59ebe3c88ab02",
+      "mode": "default",
+      "ordinal": 3,
+      "source": "control",
+      "sqlSha256": "bb29eba20c523793930bfcd8883f6fdb411d719be20b9d1dc8230e4cde1415c0",
+      "sqlstate": "00000",
+      "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "39cd69e14715797c97b6861fb713d3f89bb1e2bf9090c1c6882b2fa9615deb93",
+      "mode": "default",
+      "ordinal": 4,
+      "source": "control",
+      "sqlSha256": "00fdf8229c840234ec88a07c9b35e60a5350968fab3a872d3027647853db26e6",
+      "sqlstate": "42P01",
+      "staticSha256": "4b812f039bf68e30e7e0d46421c15b5ef174022010536b018f31065c53d7da0a",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "b689e7d51396337652ca824416219c41a45b7864d9d1b00c758f647e6e95373d",
+      "mode": "default",
+      "ordinal": 5,
+      "source": "control",
+      "sqlSha256": "b0313adbcddba0d08b4e6788bba9892eaa5fad1144a1c3888284350ddb8b2788",
+      "sqlstate": "0A000",
+      "staticSha256": "ef49afe2d84c11d13cf0897e0ff65bddbe59c820d5eb9e63aa94a408d847c0dd",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "f85776fe51acfcf8075c4694af527e7bf767402abe8418aaa40387aa417d9d4d",
+      "mode": "default",
+      "ordinal": 6,
+      "source": "control",
+      "sqlSha256": "54ba3fba2853a6216f425b5d087676ba7c745052b085d8969706eaf99c6336f1",
+      "sqlstate": "3F000",
+      "staticSha256": "1793812b5eab854dfd6e8c4d3e19455e4f6149fc59ec0f5620e9173d0cc8250e",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "5509ec7b5ebb4c6186adb86737493a3a39bc51038f584002ba07d5968ce3c31c",
+      "mode": "default",
+      "ordinal": 7,
+      "source": "control",
+      "sqlSha256": "976c9ec2791c71e1e46b0b00db950420ff740dbb6f703cbbbb0617486504ca9f",
+      "sqlstate": "0A000",
+      "staticSha256": "268264ad7651844b9ca3fe079b686b4fb860c71afea3b72c8c5ad755b6356185",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "d5698ee6f37dd16599f170038aa9a65d4aa8ee451a44557d5df27a8102469f80",
+      "mode": "explicit",
+      "ordinal": 10,
+      "source": "ddl-dependency-locking.spec",
+      "sqlSha256": "c576ef2f5ce2b56392d2f1fc9059e5a8031c01b1890e81aa237144680f241702",
+      "sqlstate": "00000",
+      "staticSha256": "6806558eb8c8e2d71c943dfa6f37a73a31a0c596275981ea448703571d654960",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "41bdd03108ec7d49f0cc305dc4eafa16ec77a415cde3f82fd344f5e1fd61cd07",
+      "mode": "explicit",
+      "ordinal": 15,
+      "source": "ddl-dependency-locking.spec",
+      "sqlSha256": "4ca843c69aad771bd45a241075c7a49b97937ff1d3f1a28f9a9b4d09bcf5d59b",
+      "sqlstate": "00000",
+      "staticSha256": "fc46f444131abb118085166aa9116bdf6d90818b90252599b89b462765750260",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "be268d75afee37f71ab4152a1cc5b271602083bbc3bceb1cf09858483ad24827",
+      "mode": "explicit",
+      "ordinal": 28,
+      "source": "detach-partition-concurrently-4.spec",
+      "sqlSha256": "f3ec3dd763f17a2242e7a4b1ccbac880dbdd7983b59194e1aa87e9a2953d9931",
+      "sqlstate": "00000",
+      "staticSha256": "a5f86636f5f98e06edb36ef7215a5dce436473d2f06de4e5bc336f3ce8d524b8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e0c1bc3dc47e0e9e63e3b36f5fcc3cd98c9b3f73519ef709d3620eeef3b3fb9e",
+      "mode": "explicit",
+      "ordinal": 17,
+      "source": "reindex-concurrently-toast.spec",
+      "sqlSha256": "7e0be298f1246a9f7f688418ebcedabbcfda6b5486b06297cbe4f90b435a0711",
+      "sqlstate": "42P01",
+      "staticSha256": "36fe1ac3ebc483771066d085ab0a68a5038097682c2a93bef55a066e037279f6",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "4c47af091d764f484ab80868f83608cfeac60291560e636e5240b4df51eef8a2",
+      "mode": "explicit",
+      "ordinal": 18,
+      "source": "reindex-concurrently-toast.spec",
+      "sqlSha256": "cbd1a7ec9cfb7f90e95d2ad324d78bb496fcb8b55651e94b1292028b61addc2c",
+      "sqlstate": "42P01",
+      "staticSha256": "05e68e06865c79b29fcf6169369b67d5c910004ecc21fb3f48da64cf22359394",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "c52e4d67a76fc564c330a6075ef9d001990a727fbf201d7f64636f4414069442",
+      "mode": "explicit",
+      "ordinal": 1,
+      "source": "control",
+      "sqlSha256": "5cf416dccb3e6c3fc14cfed205db393a9e1ec3673cf726bc11342f8423f661bd",
+      "sqlstate": "00000",
+      "staticSha256": "f2470d014beaa642201260f5eb343afbec80e7361f9b814601e1cce26966feb2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "372ab71bbedc40f94e55908f722d6c629eb3fecb1fc9c902235d24cd00e9f6f9",
+      "mode": "explicit",
+      "ordinal": 2,
+      "source": "control",
+      "sqlSha256": "8882b918e3c06f702e20eb49af031d06782cafc2cb899ce4a58fb4c545e5512d",
+      "sqlstate": "42P01",
+      "staticSha256": "dc863ccbf258c0a6a8654c56ccad24980aecc25fa3f1b5c78714a0b9e0c28057",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "0b7c7af9ef0dac8abcf7dafadaa43b88d7e82f692fed167db4e59ebe3c88ab02",
+      "mode": "explicit",
+      "ordinal": 3,
+      "source": "control",
+      "sqlSha256": "bb29eba20c523793930bfcd8883f6fdb411d719be20b9d1dc8230e4cde1415c0",
+      "sqlstate": "00000",
+      "staticSha256": "0e5e542deda0715fb60a35bafddcea67d34acd98bf8dbaf1abaf0da9b6b8e53e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "39cd69e14715797c97b6861fb713d3f89bb1e2bf9090c1c6882b2fa9615deb93",
+      "mode": "explicit",
+      "ordinal": 4,
+      "source": "control",
+      "sqlSha256": "00fdf8229c840234ec88a07c9b35e60a5350968fab3a872d3027647853db26e6",
+      "sqlstate": "42P01",
+      "staticSha256": "ef06a1ef2bbed4177bdcac947099568e7fef71880dce6cb8e02faee698739559",
+      "status": "unsupported"
+    },
+    {
+      "canonicalSha256": "b689e7d51396337652ca824416219c41a45b7864d9d1b00c758f647e6e95373d",
+      "mode": "explicit",
+      "ordinal": 5,
+      "source": "control",
+      "sqlSha256": "b0313adbcddba0d08b4e6788bba9892eaa5fad1144a1c3888284350ddb8b2788",
+      "sqlstate": "0A000",
+      "staticSha256": "8fe1fc957e18674fd6bd6a9d140083569cae6794f1d7c34b7873a7630e3bf1c5",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "f85776fe51acfcf8075c4694af527e7bf767402abe8418aaa40387aa417d9d4d",
+      "mode": "explicit",
+      "ordinal": 6,
+      "source": "control",
+      "sqlSha256": "54ba3fba2853a6216f425b5d087676ba7c745052b085d8969706eaf99c6336f1",
+      "sqlstate": "3F000",
+      "staticSha256": "0de01e31a30c97984c319bdb110d2ecbe3fdc0db0c42145c35f3699fddb7a4f7",
+      "status": "unsupported"
+    },
+    {
+      "canonicalSha256": "5509ec7b5ebb4c6186adb86737493a3a39bc51038f584002ba07d5968ce3c31c",
+      "mode": "explicit",
+      "ordinal": 7,
+      "source": "control",
+      "sqlSha256": "976c9ec2791c71e1e46b0b00db950420ff740dbb6f703cbbbb0617486504ca9f",
+      "sqlstate": "0A000",
+      "staticSha256": "268264ad7651844b9ca3fe079b686b4fb860c71afea3b72c8c5ad755b6356185",
+      "status": "invalid"
+    }
+  ],
+  "serverVersion": 160015
+}

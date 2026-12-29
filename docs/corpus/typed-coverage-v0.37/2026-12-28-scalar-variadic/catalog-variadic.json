@@ -1,0 +1,108 @@
+{
+  "binarySha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7",
+  "callsPerSpelling": 0,
+  "descriptorsPerSpelling": 1353,
+  "driverSha256": "94d2908b701b0d8215a9b74bcc279618747c5aa3ceeb7cbba584ab52f4daa908",
+  "helpers": {
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_exact_builtins_cli.py": "b9843afdf39b802cb6f6970b23b9b862f8cffa81995bedb2f1270556f0062b3f",
+    "generate_postgresql_scalar_catalog.py": "ff9a6518458f4d7e9ad2144ad5aceaf8e9c18637e0604867466e2054e73ed5ef"
+  },
+  "names": 736,
+  "nativeSha256": "659f7996cc076cf0e8a88981b2026799ad0e58c76bb2b8de2834bf9aeed5e4fe",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "priorReportsSha256": "fffc0601d3dc372bba05568622777aebe9bd8d26f73097c4a7fa3505ef000947",
+        "reportsSha256": "5672b17e9cd941fc7fdcefed04f8a3ff0c28eba15cff54a61fb486a524836ba2",
+        "stages": {
+          "plpgsql-function/resolved": 1334,
+          "plpgsql-function/retained": 19,
+          "plpgsql-procedure/resolved": 1334,
+          "plpgsql-procedure/retained": 19,
+          "select/resolved": 1334,
+          "select/retained": 19,
+          "sql-atomic-procedure/resolved": 1334,
+          "sql-atomic-procedure/retained": 19,
+          "sql-procedure/resolved": 1334,
+          "sql-procedure/retained": 19,
+          "sql-return/resolved": 1334,
+          "sql-return/retained": 19,
+          "sql-string/resolved": 1334,
+          "sql-string/retained": 19
+        }
+      },
+      "source": {
+        "priorReportsSha256": "fffc0601d3dc372bba05568622777aebe9bd8d26f73097c4a7fa3505ef000947",
+        "reportsSha256": "5672b17e9cd941fc7fdcefed04f8a3ff0c28eba15cff54a61fb486a524836ba2",
+        "stages": {
+          "plpgsql-function/resolved": 1334,
+          "plpgsql-function/retained": 19,
+          "plpgsql-procedure/resolved": 1334,
+          "plpgsql-procedure/retained": 19,
+          "select/resolved": 1334,
+          "select/retained": 19,
+          "sql-atomic-procedure/resolved": 1334,
+          "sql-atomic-procedure/retained": 19,
+          "sql-procedure/resolved": 1334,
+          "sql-procedure/retained": 19,
+          "sql-return/resolved": 1334,
+          "sql-return/retained": 19,
+          "sql-string/resolved": 1334,
+          "sql-string/retained": 19
+        }
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "priorReportsSha256": "a2fec2a7e4c03b818b24a20dd477ffff333d53cc3f16fdb7d29da17a8fd43105",
+        "reportsSha256": "1b615e884af32c1b96212d2efd8b62104ac327fe6c5722d80c920168ce829511",
+        "stages": {
+          "plpgsql-function/resolved": 1334,
+          "plpgsql-function/retained": 19,
+          "plpgsql-procedure/resolved": 1334,
+          "plpgsql-procedure/retained": 19,
+          "select/resolved": 1334,
+          "select/retained": 19,
+          "sql-atomic-procedure/resolved": 1334,
+          "sql-atomic-procedure/retained": 19,
+          "sql-procedure/resolved": 1334,
+          "sql-procedure/retained": 19,
+          "sql-return/resolved": 1334,
+          "sql-return/retained": 19,
+          "sql-string/resolved": 1334,
+          "sql-string/retained": 19
+        }
+      },
+      "source": {
+        "priorReportsSha256": "227a63e6875208abc7eabe26c22a1464fd7bfbd34573ee334840e6f82334c817",
+        "reportsSha256": "0bcec980bd2a439c38450492c33d7f14063534be30251c987383cc4eefacaa57",
+        "stages": {
+          "plpgsql-function/resolved": 1334,
+          "plpgsql-function/retained": 19,
+          "plpgsql-procedure/resolved": 1334,
+          "plpgsql-procedure/retained": 19,
+          "select/resolved": 1334,
+          "select/retained": 19,
+          "sql-atomic-procedure/resolved": 1334,
+          "sql-atomic-procedure/retained": 19,
+          "sql-procedure/resolved": 1334,
+          "sql-procedure/retained": 19,
+          "sql-return/resolved": 1334,
+          "sql-return/retained": 19,
+          "sql-string/resolved": 1334,
+          "sql-string/retained": 19
+        }
+      }
+    }
+  },
+  "programs": 9471,
+  "registrationsPerSpelling": 8118,
+  "serverVersion": 160015,
+  "signatures": 869,
+  "signaturesSha256": "c02af69ec537fed425323ba233d1a060cd449258b468e62c05572fcd3b802730",
+  "sourcesSha256": "7a5c8559bd0c33f4ac89908b5fb364669de06c1b50e431544651cc522cb12f7f",
+  "syntaxSha256": "d350671a2f050835b0611529d3386699c4827d4c87cd39c8efaba266f3e4af83"
+}

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from check_assurance_cli import EXE
 from check_initial_expressions_cli import typed
+from check_definition_prerequisites_cli import direct
 from check_initial_relation_audit_cli import check_tiers, public
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
@@ -128,6 +129,8 @@ def native(conn, query, state):
 
 def controls(binary, conn, explicit):
     explicit.write_text('{"tables":[]}')
+    raw = explicit.with_name("raw-empty.json")
+    raw.write_text('{"tables":[],"rawModeVariables":[]}')
     require(len(CASES) == 32, "incomplete paired utility controls")
     for state, source, canonical in CASES:
         explained = source.startswith("EXPLAIN")
@@ -144,7 +147,45 @@ def controls(binary, conn, explicit):
             require(rendered == canonical, (query, rendered))
             check_tiers(public(binary, query, canonical, True), expected, {"columns": columns}, True, query)
             scoped, _ = typed(binary, query, explicit)
-            require(scoped["status"] == "unsupported", ("explicit schema was ignored", query, scoped))
+            if copied and state == "00000":
+                copy_columns = [{"name": "n", "type": "int32", "nullable": False}] if "SELECT 7" in source else []
+                require(scoped["status"] == "valid" and scoped["catalogUnchanged"]
+                        and scoped["copyColumns"] == copy_columns, (query, scoped))
+            elif copied:
+                reason = {"0A000": "subject", "42601": "options", "42602": "destination"}[state]
+                require(scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "copy.impossible"
+                        and scoped["staticContract"]["resolution"] == reason, (query, scoped))
+            elif explained:
+                from check_schema_materialization_cli import check_decision
+                check_decision(scoped, state)
+                require(scoped["catalogUnchanged"] == contract["catalogUnchanged"] and
+                        scoped["outputColumns"] == contract["outputColumns"] and
+                        scoped["destinationCreation"]["state"] == contract.get("outputMaterializationState"),
+                        (query, scoped))
+            elif source.startswith("CREATE TABLE") and " OF " in source:
+                require(state == "3F000" and scoped["status"] == "invalid" and
+                        scoped["diagnostic"]["code"] == "postgresql.3F000" and
+                        scoped["tableDeclarationAction"]["rule"] == "storage-refusal" and
+                        typed(binary, query, raw)[0] == scoped, (query, scoped))
+            elif source.startswith("CREATE TABLE") and "CHECK" in source and "DEFAULT" in source:
+                plan = scoped["staticContract"]
+                require(state == "42601" and scoped["status"] == plan["status"] == "invalid"
+                        and scoped["diagnostic"]["code"] == "ddl.check_default"
+                        and scoped["profile"] == "sqlean-pg16-table-ddl-v0.1"
+                        and scoped["refutation"] == "table-declaration"
+                        and plan["kind"] == "table-prerequisites"
+                        and plan["resolution"] == "declaration-refutation"
+                        and "outputCatalog" not in scoped, (query, scoped))
+            elif source.startswith("SELECT ") and source.endswith(("GROUP BY DEFAULT", "HAVING DEFAULT")):
+                reason = "unbound-star" if "*" in source else "misplaced-default"
+                require(scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "postgresql.42601"
+                        and scoped["refutation"] == "query-clause"
+                        and scoped["staticContract"]["resolution"] == reason
+                        and typed(binary, query, raw)[0] == scoped, (query, scoped))
+                if query == source:
+                    direct(binary, explicit, [(0, source, canonical)], [scoped])
+            else:
+                require(scoped["status"] == "unsupported", ("explicit schema was ignored", query, scoped))
             if explained:
                 run = "ANALYZE" in query
                 require(contract["catalogUnchanged"] != run, query)

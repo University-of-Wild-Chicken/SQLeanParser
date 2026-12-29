@@ -181,10 +181,19 @@ def controls(binary, conn, empty):
     replay = list(typed(binary, canonical))
     empty.write_text('{"tables":[]}')
     scoped = list(typed(binary, sources, empty))
+    require(sum('standaloneCalls' in item['static'] for item in scoped) == 49, 'changed conditional scope')
     for (sql, rule, expected), left, right, alternate in zip(CASES, original, replay, scoped, strict=True):
         require(left["ast"] == right["ast"] and left["canonical"] == right["canonical"] and
                 left["static"] == right["static"], ("unstable rendering", sql))
         require(alternate["static"]["profile"] != PROFILE, ("ignored supplied catalog", sql))
+        conditional = alternate["static"]
+        if "standaloneCalls" in conditional:
+            proof = conditional["standaloneCalls"]
+            require(proof["rule"] == rule and proof["profile"] == PROFILE and proof["priorDiagnostic"]
+                    and conditional["externalConditions"] and all(
+                        conditional.get(k) == left["static"].get(k) for k in
+                        ("status", "outputColumns", "outputCollations", "inferredParameterTypes", "diagnostic")),
+                    (sql, conditional, left["static"]))
         for text, item in [(sql, left), (left["canonical"], right)]:
             observed = describe(conn, text)
             require(observed == expected, (text, expected, observed))
@@ -207,7 +216,7 @@ def main():
                              autocommit=True, options="-c default_transaction_read_only=on") as conn:
             require(conn.info.server_version == 160015, "requires PostgreSQL 16.15")
             controls(args.binary, conn, Path(tmp) / "empty.json")
-    print(f"PASS {len(CASES)} scalar pairs, three assurance modes and explicit schema opt-out")
+    print(f"PASS {len(CASES)} scalar pairs, three assurance modes and 49 conditional proofs")
 
 
 if __name__ == "__main__":

@@ -328,16 +328,18 @@ def aggregateArgs (s : State) (r : OpMemberRef) (decl : AggregateDeclaration) (o
   -- attributes require their own support-function and dependency rules.
   covered (!(opts.any fun o => ["msfunc","minvfunc","mfinalfunc","mfinalfunc_extra","mfinalfunc_modify",
     "mstype","msspace","minitcond","serialfunc","deserialfunc","sortop"].contains o.name))
-    "moving, serialized, sorted or hypothetical aggregate declaration"
+    "moving, serialized or sorted aggregate declaration"
+  -- DefineAggregate parses Boolean options before checking for a
+  -- missing STYPE or SFUNC and resolving argument type names.
+  let flags ← (opts.filter (·.name == "hypothetical")).mapM BaseTypeContract.asBoolean
   let some st := get opts "stype" | throw (.sql "42P13")
   need ((get opts "sfunc").isSome) "42P13"
   let sig ← signature s decl opts
   let mut kind := sig.kind
-  for opt in opts do
-    if opt.name == "hypothetical" then
-      if ← BaseTypeContract.asBoolean opt then
-        need (kind == "o") "42P13"
-        kind := "h"
+  for enabled in flags do
+    if enabled then
+      need (kind == "o") "42P13"
+      kind := "h"
   let sig := {sig with kind}
   let ids := sig.types.map (·.oid)
   covered (sig.types.all fun t => t.kind != "p" || [2276,2277,2283,5077,5078].contains t.oid)

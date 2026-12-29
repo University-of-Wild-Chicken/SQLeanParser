@@ -1,0 +1,775 @@
+{
+  "parserSha256": "4926c79943fa4a140be678d1790f82589b0513c24610fb95b7ac58fced7d2e36",
+  "postgresVersion": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "schema": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "public",
+        "exposeUnqualified": true,
+        "columns": [
+          {
+            "name": "i",
+            "type": "int",
+            "nullable": true
+          }
+        ]
+      },
+      {
+        "name": "s",
+        "schema": "public",
+        "exposeUnqualified": true,
+        "columns": [
+          {
+            "name": "i",
+            "type": "int",
+            "nullable": true
+          }
+        ]
+      }
+    ]
+  },
+  "setup": "CREATE TABLE t(i int);CREATE TABLE s(i int);INSERT INTO t VALUES (2);INSERT INTO s VALUES (3)",
+  "positionedSetup": "DECLARE c CURSOR FOR SELECT i FROM t FOR UPDATE; FETCH c",
+  "rows": [
+    {
+      "context": "standalone",
+      "target": "t",
+      "assignment": "i = 1",
+      "sql": "UPDATE t SET i = 1 WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "update",
+      "canonical": "UPDATE \"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE t SET (i) = ROW(1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"t\" SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE t SET (i) = (SELECT 1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"t\" SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "ONLY t",
+      "assignment": "i = 1",
+      "sql": "UPDATE ONLY t SET i = 1 WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "ONLY t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE ONLY t SET (i) = ROW(1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"t\" SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "ONLY t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE ONLY t SET (i) = (SELECT 1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"t\" SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "ONLY (public.t)",
+      "assignment": "i = 1",
+      "sql": "UPDATE ONLY (public.t) SET i = 1 WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"public\".\"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE ONLY (public.t) SET (i) = ROW(1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"public\".\"t\" SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE ONLY (public.t) SET (i) = (SELECT 1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"public\".\"t\" SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "public.t *",
+      "assignment": "i = 1",
+      "sql": "UPDATE public.t * SET i = 1 WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"public\".\"t\" * SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "public.t *",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE public.t * SET (i) = ROW(1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"public\".\"t\" * SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "standalone",
+      "target": "public.t *",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE public.t * SET (i) = (SELECT 1) WHERE i = 2 RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"public\".\"t\" * SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "t",
+      "assignment": "i = 1",
+      "sql": "UPDATE t SET i = 1 WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"t\" SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE t SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"t\" SET (\"i\") = ROW(1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE t SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"t\" SET (\"i\") = (SELECT 1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "ONLY t",
+      "assignment": "i = 1",
+      "sql": "UPDATE ONLY t SET i = 1 WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"t\" SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "ONLY t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE ONLY t SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"t\" SET (\"i\") = ROW(1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "ONLY t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE ONLY t SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"t\" SET (\"i\") = (SELECT 1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "ONLY (public.t)",
+      "assignment": "i = 1",
+      "sql": "UPDATE ONLY (public.t) SET i = 1 WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"public\".\"t\" SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE ONLY (public.t) SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"public\".\"t\" SET (\"i\") = ROW(1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE ONLY (public.t) SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE ONLY \"public\".\"t\" SET (\"i\") = (SELECT 1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "public.t *",
+      "assignment": "i = 1",
+      "sql": "UPDATE public.t * SET i = 1 WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"public\".\"t\" * SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "public.t *",
+      "assignment": "(i) = ROW(1)",
+      "sql": "UPDATE public.t * SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"public\".\"t\" * SET (\"i\") = ROW(1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "positioned",
+      "target": "public.t *",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "UPDATE public.t * SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "mutationTree",
+      "canonical": "UPDATE \"public\".\"t\" * SET (\"i\") = (SELECT 1) WHERE CURRENT OF \"c\" RETURNING \"i\";",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "t",
+      "assignment": "i = 1",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE t SET i = 1 WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "routine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE sql AS 'UPDATE \"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE t SET (i) = ROW(1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE \"t\" SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE t SET (i) = (SELECT 1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE \"t\" SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "ONLY t",
+      "assignment": "i = 1",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE ONLY t SET i = 1 WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE ONLY \"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "ONLY t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE ONLY t SET (i) = ROW(1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE ONLY \"t\" SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "ONLY t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE ONLY t SET (i) = (SELECT 1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE ONLY \"t\" SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "ONLY (public.t)",
+      "assignment": "i = 1",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE ONLY (public.t) SET i = 1 WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE ONLY \"public\".\"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = ROW(1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE ONLY (public.t) SET (i) = ROW(1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE ONLY \"public\".\"t\" SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE ONLY (public.t) SET (i) = (SELECT 1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE ONLY \"public\".\"t\" SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "public.t *",
+      "assignment": "i = 1",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE public.t * SET i = 1 WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE \"public\".\"t\" * SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "public.t *",
+      "assignment": "(i) = ROW(1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE public.t * SET (i) = ROW(1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE \"public\".\"t\" * SET (\"i\") = ROW(1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "sql-function",
+      "target": "public.t *",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "CREATE FUNCTION f() RETURNS int LANGUAGE SQL AS $$ UPDATE public.t * SET (i) = (SELECT 1) WHERE i = 2 RETURNING i $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "quotedRoutine",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS INTEGER LANGUAGE \"sql\" AS 'UPDATE \"public\".\"t\" * SET (\"i\") = (SELECT 1) WHERE (\"i\" = 2) RETURNING \"i\"';",
+      "status": "unsupported",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "plpgsql",
+      "target": "t",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE t SET i = 1 WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "doBlock",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"x\" INTEGER; \"c\" CURSOR FOR SELECT \"i\" FROM \"t\" FOR UPDATE; BEGIN OPEN \"c\"; FETCH NEXT FROM \"c\" INTO \"x\"; UPDATE \"t\" SET \"i\" = 1 WHERE (\"i\" = 2) RETURNING \"i\" INTO \"x\"; ASSERT (\"x\" = 1); CLOSE \"c\"; END; END';",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "plpgsql",
+      "target": "t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE t SET (i) = ROW(1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 180 }\n  { position := { offset := 102, line := 1, column := 103 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE t SET (i) = (SELECT 1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 184 }\n  { position := { offset := 102, line := 1, column := 103 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "ONLY t",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY t SET i = 1 WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 178 }\n  { position := { offset := 100, line := 1, column := 101 },\n    message := \"in PL/pgSQL body: reserved column identifier only\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "ONLY t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY t SET (i) = ROW(1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 185 }\n  { position := { offset := 100, line := 1, column := 101 },\n    message := \"in PL/pgSQL body: reserved column identifier only\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "ONLY t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY t SET (i) = (SELECT 1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 189 }\n  { position := { offset := 100, line := 1, column := 101 },\n    message := \"in PL/pgSQL body: reserved column identifier only\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "ONLY (public.t)",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY (public.t) SET i = 1 WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 187 }\n  { position := { offset := 100, line := 1, column := 101 },\n    message := \"in PL/pgSQL body: reserved column identifier only\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY (public.t) SET (i) = ROW(1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 194 }\n  { position := { offset := 100, line := 1, column := 101 },\n    message := \"in PL/pgSQL body: reserved column identifier only\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY (public.t) SET (i) = (SELECT 1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 198 }\n  { position := { offset := 100, line := 1, column := 101 },\n    message := \"in PL/pgSQL body: reserved column identifier only\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "public.t *",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE public.t * SET i = 1 WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 182 }\n  { position := { offset := 104, line := 1, column := 105 }, message := \"in PL/pgSQL body: expected set\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "public.t *",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE public.t * SET (i) = ROW(1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 189 }\n  { position := { offset := 104, line := 1, column := 105 }, message := \"in PL/pgSQL body: expected set\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql",
+      "target": "public.t *",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE public.t * SET (i) = (SELECT 1) WHERE i = 2 RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 193 }\n  { position := { offset := 104, line := 1, column := 105 }, message := \"in PL/pgSQL body: expected set\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "t",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE t SET i = 1 WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "doBlock",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"x\" INTEGER; \"c\" CURSOR FOR SELECT \"i\" FROM \"t\" FOR UPDATE; BEGIN OPEN \"c\"; FETCH NEXT FROM \"c\" INTO \"x\"; UPDATE \"t\" SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\" INTO \"x\"; ASSERT (\"x\" = 1); CLOSE \"c\"; END; END';",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE t SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 187 }\n  { position := { offset := 102, line := 1, column := 103 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE t SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 191 }\n  { position := { offset := 102, line := 1, column := 103 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "ONLY t",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY t SET i = 1 WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "doBlock",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"x\" INTEGER; \"c\" CURSOR FOR SELECT \"i\" FROM \"t\" FOR UPDATE; BEGIN OPEN \"c\"; FETCH NEXT FROM \"c\" INTO \"x\"; UPDATE ONLY \"t\" SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\" INTO \"x\"; ASSERT (\"x\" = 1); CLOSE \"c\"; END; END';",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "ONLY t",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY t SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 192 }\n  { position := { offset := 107, line := 1, column := 108 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "ONLY t",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY t SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 196 }\n  { position := { offset := 107, line := 1, column := 108 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "ONLY (public.t)",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY (public.t) SET i = 1 WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "doBlock",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"x\" INTEGER; \"c\" CURSOR FOR SELECT \"i\" FROM \"t\" FOR UPDATE; BEGIN OPEN \"c\"; FETCH NEXT FROM \"c\" INTO \"x\"; UPDATE ONLY \"public\".\"t\" SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\" INTO \"x\"; ASSERT (\"x\" = 1); CLOSE \"c\"; END; END';",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY (public.t) SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 201 }\n  { position := { offset := 116, line := 1, column := 117 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "ONLY (public.t)",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE ONLY (public.t) SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 205 }\n  { position := { offset := 116, line := 1, column := 117 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "public.t *",
+      "assignment": "i = 1",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE public.t * SET i = 1 WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed",
+      "astKind": "doBlock",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"x\" INTEGER; \"c\" CURSOR FOR SELECT \"i\" FROM \"t\" FOR UPDATE; BEGIN OPEN \"c\"; FETCH NEXT FROM \"c\" INTO \"x\"; UPDATE \"public\".\"t\" * SET \"i\" = 1 WHERE CURRENT OF \"c\" RETURNING \"i\" INTO \"x\"; ASSERT (\"x\" = 1); CLOSE \"c\"; END; END';",
+      "status": "valid",
+      "nativeCanonical": "00000"
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "public.t *",
+      "assignment": "(i) = ROW(1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE public.t * SET (i) = ROW(1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 196 }\n  { position := { offset := 111, line := 1, column := 112 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    },
+    {
+      "context": "plpgsql-positioned",
+      "target": "public.t *",
+      "assignment": "(i) = (SELECT 1)",
+      "sql": "DO $$ DECLARE x int;  c CURSOR FOR SELECT i FROM t FOR UPDATE; BEGIN OPEN c; FETCH c INTO x; UPDATE public.t * SET (i) = (SELECT 1) WHERE CURRENT OF c RETURNING i INTO x; ASSERT x = 1; CLOSE c; END $$",
+      "native": "00000",
+      "parse": "typed-unavailable",
+      "error": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 200 }\n  { position := { offset := 111, line := 1, column := 112 }, message := \"in PL/pgSQL body: expected identifier\" }",
+      "rejections": [
+        "contract",
+        "checked"
+      ]
+    }
+  ]
+}

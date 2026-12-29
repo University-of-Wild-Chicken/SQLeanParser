@@ -282,7 +282,6 @@ private def selectRow (ctes outer : Ranges) (child : Ranges → Subquery)
   guard (unique (ranges.map Prod.fst))
   let grouped := !s.groupBy.isEmpty || s.having.isSome || s.items.any aggregateItem
   let infer := scalar (child ranges) ranges 128
-  if let some e := s.whereClause then guard ((← infer e).base == .bool)
   for e in s.groupBy do
     let .column (some a) n none := e | failure
     guard ((resolve localRanges (some a) n).any orderable)
@@ -311,6 +310,10 @@ private def selectRow (ctes outer : Ranges) (child : Ranges → Subquery)
         | _ => outputName e alias
       out := out ++ [rename f label]
     | _ => failure
+  -- transformSelectStmt transforms the target list before WHERE.
+  -- A shared Param is fixed by its first occurrence, including when the
+  -- other comparison uses the name/"char" cross-type equality operator.
+  if let some e := s.whereClause then guard ((← infer e).base == .bool)
   if let some e := s.having then
     let .binary .eq (.filteredAggregate .countAll p) (.scalarQuery q) := e | failure
     guard ((← scalar noSubqueries localRanges 128 p).base == .bool)

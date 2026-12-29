@@ -462,6 +462,18 @@ private def eventHeader (r : Routine) : Bool :=
   baseHeader r && r.arguments.isEmpty && r.properties.isEmpty && RoutineContract.triggerKind? r == some .event &&
     (r.result matches .scalar _)
 
+/-- Reuse the event SRF inventory and scope checks when a loop needs a
+specialized interpretation of an internal field or of control transfer. -/
+def eventStream? (r : Routine) : Option (Event × Signature × Name × PLProgram) := do
+  guard (eventHeader r)
+  let .plpgsql (.declared [.recordVar n] (.forQuery none [dest] q action .done) .done) := r.body | none
+  guard (n == dest && ordinary n)
+  for ev in [Event.dropped,.commands] do
+    if let some [f] := descriptor? ev then
+      if f.returnsSet && f.inputs.isEmpty && f.result == 2249 && reads f.name q then
+        return (ev,f,n,action)
+  none
+
 /-- The row projection is built from the pinned OUT column list. A whole
 record, a missing field or a reference to command (OID 32) cannot use it. -/
 inductive EventUse (r : Routine) : PLProgram → Event → List Signature → Prop where

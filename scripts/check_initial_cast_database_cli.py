@@ -57,8 +57,49 @@ def check(db, binary, sql, rendered, path):
     model, canonical = typed(binary, sql)
     require(model["profile"] == PROFILE and canonical == rendered, (sql, model))
     explicit = typed(binary, sql, path)[0]
-    require(explicit["status"] == "unsupported" and explicit["profile"] != PROFILE, (sql, explicit))
     is_cast = "CAST" in sql.split()[:2]
+    require(explicit["profile"] != PROFILE, (sql, explicit))
+    if is_cast:
+        contract = explicit["staticContract"]
+        create = sql.startswith("CREATE")
+        array = "ARRAY" in sql.upper() or "[" in sql
+        code = "conversion.catalog"
+        if create and not array:
+            code = "conversion.self_cast"
+        elif create and "WITHOUT FUNCTION" in sql.upper():
+            code = "conversion.binary_array"
+        pending = code == "conversion.catalog"
+        if pending:
+            from check_conversion_transitions_cli import previous
+            action = explicit["conversionTransition"]
+            expected = None if create or "IF EXISTS" in sql else "42704"
+            require(action["sqlstate"] == expected and explicit["externalConditions"] and
+                    explicit["status"] == ("invalid" if expected else "valid"), explicit)
+            if expected is None:
+                require(action["after"]["casts"] == model["initialAdministration"]["integerCasts"]["casts"],
+                        (sql, explicit, model))
+            explicit = previous(explicit)
+        require(explicit["diagnostic"]["code"] == code and
+                explicit["status"] == contract["status"] == ("unsupported" if pending else "invalid")
+                and contract["kind"] == "conversion-prerequisites"
+                and contract["action"] == ("create-cast" if create else "drop-cast")
+                and contract["resolution"] == ("registration" if pending else "catalog-independent-refutation")
+                and explicit["evidence"] == "none", (sql, explicit))
+    elif "DATABASE" in sql.split()[:2] and model.get("diagnostic", {}).get("code") == "postgresql.42601":
+        require(explicit["status"] == "invalid" and explicit["diagnostic"]["code"] == "postgresql.42601"
+                and explicit["refutation"] == "catalog-check" and "outputCatalog" not in explicit,
+                (sql, explicit))
+    elif sql.startswith("CREATE TABLESPACE ") and "LOCATION 'value_1'" in sql:
+        require(explicit["status"] == "invalid" and explicit["diagnostic"]["code"] == "tablespace.relative_location"
+                and explicit["staticContract"]["kind"] == "tablespace-prerequisites"
+                and explicit["refutation"] == "tablespace-declaration" and "outputCatalog" not in explicit,
+                (sql, explicit))
+    else:
+        from check_cluster_lookup_cli import restore
+        explicit = restore(explicit, model.get("diagnostic", {}).get("code", "postgresql.00000").split(".")[-1])
+        kind = "database" if "DATABASE" in sql.split()[:2] else "tablespace"
+        require(explicit["status"] == "unsupported" and explicit["staticContract"]["kind"] == kind + "-prerequisites"
+                and explicit["staticContract"]["resolution"] == "registration", (sql, explicit))
     # Only missing databases, absent tablespaces or relative LOCATION
     # names are approved outside rollback. All positive casts are rolled back.
     try:

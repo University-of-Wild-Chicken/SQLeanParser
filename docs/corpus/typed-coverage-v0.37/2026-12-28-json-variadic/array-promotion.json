@@ -1,0 +1,215 @@
+{
+  "binarySha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335",
+  "callsPerSpelling": 384,
+  "canonicalSha256": "e0813d1543944d30e9b75d096f7e2466744d46b0a880d792b400c1d3db226849",
+  "correctedTypes": {
+    "array_prepend('b'::text,ARRAY['a'::varchar])": {
+      "native": "text[]",
+      "prior": "varchar[]"
+    },
+    "array_prepend('b'::varchar,ARRAY['a'::text])": {
+      "native": "varchar[]",
+      "prior": "text[]"
+    }
+  },
+  "driverSha256": "4a8b8f00626c3ecbd67a345cc5dc5ef8487230ffe570e9597bdd565b61f90309",
+  "expressions": 64,
+  "helpers": {
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_json_delete_bodies_cli.py": "422c6da148b2dc9a55ca02f26e951e5c7b887615092fcc9f7100588a4fd7cc86",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "inputPairs": 16,
+  "nativeSha256": "5256849a022f953df3a8eebeac15f4b74034a1fd3e447bfbcaafaa3d9ccc91d0",
+  "nativeTypeOids": {
+    "bigint[]": 1016,
+    "double precision[]": 1022,
+    "integer[]": 1007,
+    "numeric[]": 1231,
+    "text[]": 1009,
+    "timestamp[]": 1115,
+    "varchar[]": 1015
+  },
+  "pairs": 512,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "compactCertificates": 0,
+        "deferredByCode": {
+          "function_signature": 198,
+          "pg_scalar_operands": 256
+        },
+        "executableChecks": 64,
+        "executableSha256": "bfc14894b838ae0f6503010ecf818621bc0bb93f6864daba581543ee37a27bbb",
+        "executableTransitions": {
+          "checked/checked": 2,
+          "expanded.rejected/checked": 62
+        },
+        "priorCompactCertificates": 2,
+        "priorExecutableSha256": "52927d4e8c6af1d5a7aa6f3e66c0cf7728523e22a93c2413114f21386ae42d19",
+        "priorReportsSha256": "0dcd77d8d67de6b5d3fda696fea29d3ace9adeebdc1b598352adc1527a90eacc",
+        "reportsSha256": "f49c18cb0be0238512ffeea11cc2dac0e04f849f3b3e7e49969c59fe49a127ec",
+        "retainedSha256": "bf6ab7d26730100415d83ceaeddb47dddd8de95d66684dd97971ff3b19e0f400",
+        "stages": {
+          "do/ordinary": 32,
+          "do/variadic": 32,
+          "plpgsql-function/ordinary": 32,
+          "plpgsql-function/variadic": 32,
+          "plpgsql-procedure/ordinary": 32,
+          "plpgsql-procedure/variadic": 32,
+          "select/ordinary": 32,
+          "select/variadic": 32,
+          "sql-atomic-procedure/ordinary": 32,
+          "sql-atomic-procedure/variadic": 32,
+          "sql-procedure/ordinary": 32,
+          "sql-procedure/variadic": 32,
+          "sql-return/ordinary": 32,
+          "sql-return/variadic": 32,
+          "sql-string/ordinary": 32,
+          "sql-string/variadic": 32
+        },
+        "transitions": {
+          "body/unsupported/valid": 114,
+          "compact/direct": 2,
+          "correction": 2,
+          "statement/unsupported/valid": 340,
+          "unchanged": 54
+        }
+      },
+      "source": {
+        "compactCertificates": 0,
+        "deferredByCode": {
+          "function_signature": 198,
+          "pg_scalar_operands": 256
+        },
+        "executableChecks": 64,
+        "executableSha256": "bfc14894b838ae0f6503010ecf818621bc0bb93f6864daba581543ee37a27bbb",
+        "executableTransitions": {
+          "checked/checked": 2,
+          "expanded.rejected/checked": 62
+        },
+        "priorCompactCertificates": 2,
+        "priorExecutableSha256": "52927d4e8c6af1d5a7aa6f3e66c0cf7728523e22a93c2413114f21386ae42d19",
+        "priorReportsSha256": "1551830950dc78b2a8e49da1d7acaaa522340316fd8998354c17601f723e934c",
+        "reportsSha256": "ed14c12f1f2a625f653f19eee35fae9f7ec94f6433db7b3c63ff9422e70664e2",
+        "retainedSha256": "c4e5c10a444d871dade14e4560141b2d222e6f4637ade5eb7b7cc0f14331ac7a",
+        "stages": {
+          "do/ordinary": 32,
+          "do/variadic": 32,
+          "plpgsql-function/ordinary": 32,
+          "plpgsql-function/variadic": 32,
+          "plpgsql-procedure/ordinary": 32,
+          "plpgsql-procedure/variadic": 32,
+          "select/ordinary": 32,
+          "select/variadic": 32,
+          "sql-atomic-procedure/ordinary": 32,
+          "sql-atomic-procedure/variadic": 32,
+          "sql-procedure/ordinary": 32,
+          "sql-procedure/variadic": 32,
+          "sql-return/ordinary": 32,
+          "sql-return/variadic": 32,
+          "sql-string/ordinary": 32,
+          "sql-string/variadic": 32
+        },
+        "transitions": {
+          "body/unsupported/valid": 114,
+          "compact/direct": 2,
+          "correction": 2,
+          "statement/unsupported/valid": 340,
+          "unchanged": 54
+        }
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "compactCertificates": 0,
+        "deferredByCode": {
+          "function_signature": 200,
+          "pg_scalar_operands": 256
+        },
+        "executableChecks": 64,
+        "executableSha256": "bfc14894b838ae0f6503010ecf818621bc0bb93f6864daba581543ee37a27bbb",
+        "executableTransitions": {
+          "checked/checked": 0,
+          "expanded.rejected/checked": 64
+        },
+        "priorCompactCertificates": 0,
+        "priorExecutableSha256": "4b1095e5a8f2d40141dd217911b39b548b00432a6c52da300d4c92ee0978b507",
+        "priorReportsSha256": "b41615b99c936b233cd6b1a3758e01cb9e1319aa35a430e3705395af26f161da",
+        "reportsSha256": "31812897ae883152befb877020d6ea292ba4c65531607f18de3fa5d76d6b65e7",
+        "retainedSha256": "b08c140f87a9545ef9c8aa3c3b045fa71911f9a37cc5b66defae75e3e60d1027",
+        "stages": {
+          "do/ordinary": 32,
+          "do/variadic": 32,
+          "plpgsql-function/ordinary": 32,
+          "plpgsql-function/variadic": 32,
+          "plpgsql-procedure/ordinary": 32,
+          "plpgsql-procedure/variadic": 32,
+          "select/ordinary": 32,
+          "select/variadic": 32,
+          "sql-atomic-procedure/ordinary": 32,
+          "sql-atomic-procedure/variadic": 32,
+          "sql-procedure/ordinary": 32,
+          "sql-procedure/variadic": 32,
+          "sql-return/ordinary": 32,
+          "sql-return/variadic": 32,
+          "sql-string/ordinary": 32,
+          "sql-string/variadic": 32
+        },
+        "transitions": {
+          "body/unsupported/valid": 114,
+          "correction": 2,
+          "statement/unsupported/valid": 342,
+          "unchanged": 54
+        }
+      },
+      "source": {
+        "compactCertificates": 0,
+        "deferredByCode": {
+          "function_signature": 200,
+          "pg_scalar_operands": 256
+        },
+        "executableChecks": 64,
+        "executableSha256": "bfc14894b838ae0f6503010ecf818621bc0bb93f6864daba581543ee37a27bbb",
+        "executableTransitions": {
+          "checked/checked": 0,
+          "expanded.rejected/checked": 64
+        },
+        "priorCompactCertificates": 0,
+        "priorExecutableSha256": "4b1095e5a8f2d40141dd217911b39b548b00432a6c52da300d4c92ee0978b507",
+        "priorReportsSha256": "897fd8f2150ff18ff0578a8868749cec2fc10689da0ec37441c4330773536212",
+        "reportsSha256": "a4e059ab6e79f9affef09b7ffe04b3b3da174151a7e105d518c95eba339280dc",
+        "retainedSha256": "8a7bd2200ad76a4b6b340772c0214ab5d1793455d63b005bf97b2348a3a3d5d9",
+        "stages": {
+          "do/ordinary": 32,
+          "do/variadic": 32,
+          "plpgsql-function/ordinary": 32,
+          "plpgsql-function/variadic": 32,
+          "plpgsql-procedure/ordinary": 32,
+          "plpgsql-procedure/variadic": 32,
+          "select/ordinary": 32,
+          "select/variadic": 32,
+          "sql-atomic-procedure/ordinary": 32,
+          "sql-atomic-procedure/variadic": 32,
+          "sql-procedure/ordinary": 32,
+          "sql-procedure/variadic": 32,
+          "sql-return/ordinary": 32,
+          "sql-return/variadic": 32,
+          "sql-string/ordinary": 32,
+          "sql-string/variadic": 32
+        },
+        "transitions": {
+          "body/unsupported/valid": 114,
+          "correction": 2,
+          "statement/unsupported/valid": 342,
+          "unchanged": 54
+        }
+      }
+    }
+  },
+  "serverVersion": 160015,
+  "sourcesSha256": "f075523427f73d777ca9010ffde923c9d1c16799e42c1aad18c8795ee72006bf",
+  "syntaxSha256": "df138f9ad7e9f6f0aec7d74addf353d8227ff4b565d2c3db1425d436ff12a074"
+}

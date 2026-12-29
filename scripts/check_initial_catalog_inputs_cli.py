@@ -437,15 +437,66 @@ def main():
     with TemporaryDirectory() as tmp:
         empty = Path(tmp) / "empty.json"
         empty.write_text('{"tables":[]}')
-        for (query, canonical, _), record in zip(pairs, records, strict=True):
+        # The explicit empty schema can now carry projected transitions.
+        # Pin every compact report separately from the fresh database effects.
+        registrations = {
+            "handlerRegistration": [0, 2, 3, 17, 29, 30, 31, 32, 39, 40, 42],
+            "clusterLookup": [6, 7, 38, 45],
+            "domainTransition": [9, 11, 12, 13, 14, 15, 16, 28, 49, 50, 51, 52, 53],
+            "materializationAction": [20, 22, 23, 24, 25, 26, 27, 54, 57, 58, 59, 60, 61, 62],
+            "searchBinding": [63, 66, 67, 68, 69, 70, 76, 83, 84, 85, 86, 87],
+            "typeTransition": [64, 65, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82],
+        }
+        registered = {i: key for key, indices in registrations.items() for i in indices}
+        snapshots = []
+        for i, ((query, canonical, code), record) in enumerate(zip(pairs, records, strict=True)):
             for form in (query, canonical):
                 result, stable = typed(args.binary, form)
                 require(stable == canonical, ("rendering", form))
                 check(result, record, form)
                 for tier in ("contract", "checked"):
                     check(assurance(args.binary, form, tier), record, form, tier == "checked")
-                require(typed(args.binary, form, empty)[0]["status"] == "unsupported",
-                        ("fresh catalog assumptions used with explicit schema", form))
+                supplied = typed(args.binary, form, empty)[0]
+                from check_initial_standalone_ddl_cli import previous as before_ddl
+                supplied = before_ddl(supplied, result, form)
+                if i in {1, 4, 8, 18, 37, 41, 46, 47}:
+                    from check_initial_standalone_objects_cli import restore as prior_object
+                    supplied = prior_object(supplied, code, fresh=result)
+                if i in {19, 55, 56}:
+                    from check_initial_standalone_destinations_cli import confirm
+                    supplied = confirm(supplied, result)
+                if len(snapshots) == i:
+                    snapshots.append(supplied)
+                require(snapshots[i] == supplied, ("compact rendering", form))
+                if i in registered:
+                    action = supplied[registered[i]]
+                    require(supplied["externalConditions"] and
+                            supplied["status"] == ("valid" if code == "00000" else "invalid") and
+                            (action.get("sqlstate") or "00000") == record[0], (form, supplied))
+                    if code != "00000":
+                        require(supplied["diagnostic"]["code"] == "postgresql." + code, supplied)
+                    if registered[i] == "clusterLookup":
+                        require(action["effect"] == record[2], (form, action, record))
+                elif query.startswith("CREATE DOMAIN ") and "absent_column AT TIME ZONE" in query:
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "domain.check_column" and
+                            supplied["refutation"] == "all-domain-catalogs" and
+                            supplied["staticContract"]["clauseSqlstate"] == "42703", (form, supplied))
+                elif query.startswith("CREATE CONVERSION ") and code in {"42P17", "42704"}:
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "handler.encoding" and
+                            supplied["refutation"] == "all-handler-catalogs", (form, supplied))
+                elif query.startswith("CREATE STATISTICS ") and code == "42P01":
+                    target = "missing_source" if "missing_source" in query else "items"
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "stored.missing_table" and
+                            supplied["refutation"] == "closed-table-binding" and
+                            supplied["staticContract"]["table"] == target and
+                            supplied["staticContract"]["resolution"] == "closed-tables", (form, supplied))
+                else:
+                    require(supplied["status"] == "unsupported", ("explicit snapshot", form))
+        require(digest(encoded(snapshots)) == "1c2c24f9e688c7b9f4aa47c621fb1e31b2309bf32af5a5f2451172ff503842b3",
+                ("Changed explicit catalog reports", digest(encoded(snapshots))))
         from check_initial_type_inputs_cli import EXPECTED, check_control
         from check_initial_destination_analysis_cli import CASES as destinations
         destination_states = dict(destinations)

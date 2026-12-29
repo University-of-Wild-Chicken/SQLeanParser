@@ -1,0 +1,248 @@
+{
+  "serverVersionNum": 160015,
+  "schema": {
+    "tables": []
+  },
+  "priorParserSha256": "36c7e65d05d0d1f4059e5149d294b965360d06885338c434a104b81e3ea44e23",
+  "parserSha256": "b78ada8eb90f8c8f8eb4abbcef35611da73510ec81b79db44c5eb9af491dc33a",
+  "prior": {
+    "typed-unavailable": 15,
+    "typed-unsupported": 6
+  },
+  "current": {
+    "typed-valid": 21
+  },
+  "rows": [
+    {
+      "kind": "PERFORM",
+      "case": "minimal",
+      "sql": "DO $$ BEGIN PERFORM 1 UNION ALL SELECT 2; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN PERFORM 1 UNION ALL (SELECT 2); END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "1-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 UNION ALL SELECT 2; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM 1 UNION ALL (SELECT 2); GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 2) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "1-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 UNION ALL SELECT 2) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM * FROM ((SELECT 1) UNION ALL (SELECT 2)) AS \"q\"; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 2) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unsupported",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "2-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 UNION SELECT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM 1 UNION (SELECT 1); GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 1) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "2-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 UNION SELECT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM * FROM ((SELECT 1) UNION (SELECT 1)) AS \"q\"; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 1) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unsupported",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "3-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 EXCEPT SELECT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 0 OR FOUND IS DISTINCT FROM false THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM 1 EXCEPT (SELECT 1); GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 0) OR (\"found\" IS DISTINCT FROM FALSE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "3-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 EXCEPT SELECT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 0 OR FOUND IS DISTINCT FROM false THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM * FROM ((SELECT 1) EXCEPT (SELECT 1)) AS \"q\"; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 0) OR (\"found\" IS DISTINCT FROM FALSE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unsupported",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "4-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 INTERSECT SELECT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM 1 INTERSECT (SELECT 1); GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 1) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "4-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 INTERSECT SELECT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM * FROM ((SELECT 1) INTERSECT (SELECT 1)) AS \"q\"; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 1) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unsupported",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "5-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM v FROM (VALUES(1),(2),(3)) s(v) EXCEPT ALL SELECT 3; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM \"v\" FROM (VALUES (1), (2), (3)) AS \"s\"(\"v\") EXCEPT ALL (SELECT 3); GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 2) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "5-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT v FROM (VALUES(1),(2),(3)) s(v) EXCEPT ALL SELECT 3) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM * FROM ((SELECT \"v\" FROM (VALUES (1), (2), (3)) AS \"s\"(\"v\")) EXCEPT ALL (SELECT 3)) AS \"q\"; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 2) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unsupported",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "6-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 UNION ALL (SELECT 2 EXCEPT SELECT 1) ORDER BY 1 LIMIT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM 1 UNION ALL ((SELECT 2) EXCEPT (SELECT 1)) ORDER BY 1 ASC LIMIT 1; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 1) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "PERFORM",
+      "case": "6-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 UNION ALL (SELECT 2 EXCEPT SELECT 1) ORDER BY 1 LIMIT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" BIGINT; BEGIN PERFORM * FROM ((SELECT 1) UNION ALL ((SELECT 2) EXCEPT (SELECT 1)) ORDER BY 1 ASC LIMIT 1) AS \"q\"; GET DIAGNOSTICS \"n\" = ROW_COUNT; IF ((\"n\" IS DISTINCT FROM 1) OR (\"found\" IS DISTINCT FROM TRUE)) THEN RAISE EXCEPTION ''wrong row count or FOUND''; END IF; END; END';",
+      "prior": "typed-unsupported",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-1",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT 1 UNION SELECT 1 INTO i; ASSERT i=1; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 1 UNION (SELECT 1) INTO \"i\"; ASSERT (\"i\" = 1); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-2",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT 1 INTO STRICT i UNION SELECT 1; ASSERT i=1; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 1 UNION (SELECT 1) INTO STRICT \"i\"; ASSERT (\"i\" = 1); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-3",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT INTO i 3 EXCEPT SELECT 3; ASSERT i IS NULL AND NOT FOUND; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 3 EXCEPT (SELECT 3) INTO \"i\"; ASSERT ((\"i\" IS NULL) AND (NOT \"found\")); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-4",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT 4 INTERSECT SELECT 4 INTO STRICT i; ASSERT i=4 AND FOUND; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 4 INTERSECT (SELECT 4) INTO STRICT \"i\"; ASSERT ((\"i\" = 4) AND \"found\"); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-5",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT 1 UNION ALL SELECT i+2 ORDER BY 1 DESC LIMIT 1 INTO i; ASSERT i=3; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 1 UNION ALL (SELECT (\"i\" + 2)) ORDER BY 1 DESC LIMIT 1 INTO \"i\"; ASSERT (\"i\" = 3); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-6",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT i UNION SELECT 2 ORDER BY 1 FETCH FIRST 1 ROW WITH TIES INTO i; ASSERT i=1; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT \"i\" UNION (SELECT 2) ORDER BY 1 ASC FETCH FIRST (1) ROWS WITH TIES INTO \"i\"; ASSERT (\"i\" = 1); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-7",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT 1,2 INTO STRICT i,j UNION SELECT 1,2; ASSERT i=1 AND j=2; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 1, 2 UNION (SELECT 1, 2) INTO STRICT \"i\", \"j\"; ASSERT ((\"i\" = 1) AND (\"j\" = 2)); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    },
+    {
+      "kind": "SELECT INTO",
+      "case": "into-8",
+      "sql": "DO $$ DECLARE i int := 1; j int; BEGIN SELECT 1 UNION SELECT 2 INTO i ORDER BY 1 DESC; ASSERT i=2; END $$",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"i\" INTEGER := 1; \"j\" INTEGER; BEGIN SELECT 1 UNION (SELECT 2) ORDER BY 1 DESC INTO \"i\"; ASSERT (\"i\" = 2); END; END';",
+      "prior": "typed-unavailable",
+      "current": "typed-valid",
+      "astRoundTrip": true,
+      "postgresqlOriginal": "00000",
+      "postgresqlCanonical": "00000"
+    }
+  ]
+}

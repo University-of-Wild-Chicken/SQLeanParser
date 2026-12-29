@@ -29,6 +29,7 @@ persistence and the active backend namespace when they affect the state. -/
 def inventoryJson (s : Inventory) : Json := Id.run do
   let rows := s.entries.map (fun r => if r.persistence == .permanent then removeField (toJson r) "persistence" else toJson r)
   let j := (toJson s).setObjVal! "entries" (toJson rows)
+  let j := if s.closedTypeNames.isEmpty then removeField j "closedTypeNames" else j
   return if s.tempNamespace.isNone && !s.tempPrivilege then removeField (removeField j "tempNamespace") "tempPrivilege" else j
 
 def readInventory (source : String) : Except String Inventory := do
@@ -37,7 +38,7 @@ def readInventory (source : String) : Except String Inventory := do
     for (key,_) in (← v.getObj?).toList do unless names.contains key do throw s!"unknown sequence field {key}"
     for name in names do let _ ← v.getObjVal? name; pure ()
   let optional := fun (v : Json) (ks : List String) => ks.filter fun k => (v.getObjVal? k).isOk
-  exact j (["actor","closedNames","createSchemas","usageSchemas","defaultAclSchemas","tables","entries"] ++ optional j ["tempNamespace","tempPrivilege"])
+  exact j (["actor","closedNames","createSchemas","usageSchemas","defaultAclSchemas","tables","entries"] ++ optional j ["tempNamespace","tempPrivilege","closedTypeNames"])
   for t in ← (← j.getObjVal? "tables").getArr? do
     exact t ["id","owner"]
     exact (← t.getObjVal? "id") ["schema","name"]
@@ -53,6 +54,20 @@ def readInventory (source : String) : Except String Inventory := do
     if (obj.getObjVal? key).isOk then obj else obj.setObjVal! key fallback
   let rows := (← (← j.getObjVal? "entries").getArr?).map fun row => withDefault row "persistence" "p"
   let j := withDefault (withDefault j "tempNamespace" Json.null) "tempPrivilege" (toJson false)
+  let j := withDefault j "closedTypeNames" (.arr #[])
   Lean.fromJson? (j.setObjVal! "entries" (.arr rows))
+
+/-- The same inventory can travel in a typed statement context or a file.
+Two sources would make both the input and the successor ambiguous. -/
+def readState (source : String) (file : Option String) : Except String (Option Inventory) := do
+  match (← (← Json.parse source).getObj?).get? "sequenceState",file with
+  | none,none => return none
+  | none,some text => return some (← readInventory text)
+  | some obj,none => return some (← readInventory obj.compress)
+  | some _,some _ => throw "Supply sequenceState or --sequence-state only once"
+
+def updateState (doc : Json) (inv : Inventory) : Json :=
+  if (doc.getObjVal? "sequenceState").isOk then doc.setObjVal! "sequenceState" (inventoryJson inv)
+  else doc
 
 end SQLean.SequenceContract

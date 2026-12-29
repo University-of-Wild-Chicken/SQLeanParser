@@ -17,8 +17,8 @@ def conditions := roleConditions ++
 
 /-- The current and session users coincide in this database. Scope ALL
 requires a superuser. Individually named targets are restricted to self. -/
-private def authority (actor : Entry) : (target : Option SchemaRole) →
-    Option {name : Option Name // SettingScope roleState actor target name}
+private def authority (actor : Entry) (db : Option Name) : (target : Option SchemaRole) →
+    Option {name : Option Name // SettingScope roleState actor db target name}
   | none => do
     if h : actor.flags.contains .superuser = true then return ⟨none,.all h⟩
     none
@@ -110,7 +110,7 @@ def evaluate (cmd : RoleDDL) : Option (Except String State) := do
   let actor ← roleState.lookup roleState.schema.currentUser
   let cfg ← roleState.roles.settings
   guard (cfg.rows.isEmpty && req.database.all cfg.databases.contains)
-  let scope ← authority actor req.target
+  let scope ← authority actor req.database req.target
   match ← extract req.edit with
   | .error code => return .error code
   | .ok edit =>

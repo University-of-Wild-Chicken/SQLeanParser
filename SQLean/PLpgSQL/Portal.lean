@@ -23,6 +23,8 @@ def resolvedDirection (value : Advanced.Expr → Int) : PLCursorMotion → Curso
 
 inductive FetchEffect where
   | unchanged
+  | qualifiedNulls (targets : List PLLoopTarget)
+  | qualifiedRow (targets : List PLLoopTarget)
   | fieldNulls (targets : List (Name × Option Name))
   | fieldRow (targets : List (Name × Option Name))
   | nulls (targets : List Name)
@@ -55,7 +57,7 @@ def observePortal (state : PortalState) (action : PLCursorAction) (scrollable : 
   | _, .unassigned => .sqlstate "22004"
   | _, .closed => .sqlstate "34000"
   | .closeCursor, .live _ => .complete ⟨.closed, none, .unchanged⟩
-  | .fetchFields motion _, .live p | .fetch motion _, .live p | .move motion, .live p =>
+  | .fetchQualified motion _, .live p | .fetchFields motion _, .live p | .fetch motion _, .live p | .move motion, .live p =>
     let moving := action matches .move _
     let d := resolvedDirection value motion
     let need := CursorContract.backwardScan moving p d
@@ -63,6 +65,7 @@ def observePortal (state : PortalState) (action : PLCursorAction) (scrollable : 
     else if !scrollable && need == .positionDependent then .needsPosition
     else
       let assignments := match action with
+        | .fetchQualified _ dest => if processed == 0 then .qualifiedNulls dest else .qualifiedRow dest
         | .fetchFields _ dest => if processed == 0 then .fieldNulls dest else .fieldRow dest
         | .fetch _ dest => if processed == 0 then .nulls dest else .row dest
         | _ => .unchanged
@@ -88,7 +91,7 @@ action. The caller supplies transaction-local portal facts and SPI row count. -/
 structure ObservedCursor (profile : Profile) (ctx : Context) (locals : Locals) (name : Name)
     (action : PLCursorAction) (before : PortalState) (result : PortalObservation) : Prop where
   observation : ∃ decl scroll value processed, ctx.portal? name = some decl ∧
-    (requiresBoundOpen action = true → (ctx.cursors.lookup name).isSome = true ∧ decl.cursorable = true) ∧
+    (requiresBoundOpen action = true → (ctx.cursors.lookup name).isSome = true ∧ decl.canOpen = true) ∧
     CursorActionValid profile ctx locals decl.columns decl.formals action ∧ decl.scroll.all (· == scroll) = true ∧
     ((action matches .fetch ..) = true → processed ≤ 1) ∧
     observePortal before action scroll value processed = result

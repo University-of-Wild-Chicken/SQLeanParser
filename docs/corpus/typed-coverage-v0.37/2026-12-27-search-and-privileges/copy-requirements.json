@@ -1,0 +1,4999 @@
+{
+  "added": [
+    808,
+    843,
+    844,
+    845,
+    846,
+    859,
+    988,
+    1080,
+    1083,
+    1084,
+    1085,
+    1986,
+    2196,
+    2232,
+    2715,
+    3170,
+    3497
+  ],
+  "compactSha256": "2f800d539519f2e744919c198629759b1dc5fb25dc29bc1e5ab6e7967125c58c",
+  "namespace": {
+    "createSchemas": [
+      "public"
+    ],
+    "creationSchema": "public",
+    "namespaces": [
+      "pg_catalog",
+      "public"
+    ],
+    "relations": [
+      [
+        "pg_catalog",
+        "pg_aggregate"
+      ],
+      [
+        "pg_catalog",
+        "pg_aggregate_fnoid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_am"
+      ],
+      [
+        "pg_catalog",
+        "pg_am_name_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_am_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_amop"
+      ],
+      [
+        "pg_catalog",
+        "pg_amop_fam_strat_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_amop_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_amop_opr_fam_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_amproc"
+      ],
+      [
+        "pg_catalog",
+        "pg_amproc_fam_proc_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_amproc_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_attrdef"
+      ],
+      [
+        "pg_catalog",
+        "pg_attrdef_adrelid_adnum_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_attrdef_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_attribute"
+      ],
+      [
+        "pg_catalog",
+        "pg_attribute_relid_attnam_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_attribute_relid_attnum_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_auth_members"
+      ],
+      [
+        "pg_catalog",
+        "pg_auth_members_grantor_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_auth_members_member_role_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_auth_members_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_auth_members_role_member_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_authid"
+      ],
+      [
+        "pg_catalog",
+        "pg_authid_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_authid_rolname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_available_extension_versions"
+      ],
+      [
+        "pg_catalog",
+        "pg_available_extensions"
+      ],
+      [
+        "pg_catalog",
+        "pg_backend_memory_contexts"
+      ],
+      [
+        "pg_catalog",
+        "pg_cast"
+      ],
+      [
+        "pg_catalog",
+        "pg_cast_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_cast_source_target_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_class"
+      ],
+      [
+        "pg_catalog",
+        "pg_class_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_class_relname_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_class_tblspc_relfilenode_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_collation"
+      ],
+      [
+        "pg_catalog",
+        "pg_collation_name_enc_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_collation_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_config"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint_conname_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint_conparentid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint_conrelid_contypid_conname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint_contypid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_conversion"
+      ],
+      [
+        "pg_catalog",
+        "pg_conversion_default_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_conversion_name_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_conversion_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_cursors"
+      ],
+      [
+        "pg_catalog",
+        "pg_database"
+      ],
+      [
+        "pg_catalog",
+        "pg_database_datname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_database_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_db_role_setting"
+      ],
+      [
+        "pg_catalog",
+        "pg_db_role_setting_databaseid_rol_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_default_acl"
+      ],
+      [
+        "pg_catalog",
+        "pg_default_acl_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_default_acl_role_nsp_obj_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_depend"
+      ],
+      [
+        "pg_catalog",
+        "pg_depend_depender_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_depend_reference_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_description"
+      ],
+      [
+        "pg_catalog",
+        "pg_description_o_c_o_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_enum"
+      ],
+      [
+        "pg_catalog",
+        "pg_enum_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_enum_typid_label_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_enum_typid_sortorder_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_event_trigger"
+      ],
+      [
+        "pg_catalog",
+        "pg_event_trigger_evtname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_event_trigger_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_extension"
+      ],
+      [
+        "pg_catalog",
+        "pg_extension_name_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_extension_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_file_settings"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_data_wrapper"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_data_wrapper_name_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_data_wrapper_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_server"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_server_name_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_server_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_table"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_table_relid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_group"
+      ],
+      [
+        "pg_catalog",
+        "pg_hba_file_rules"
+      ],
+      [
+        "pg_catalog",
+        "pg_ident_file_mappings"
+      ],
+      [
+        "pg_catalog",
+        "pg_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_index_indexrelid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_index_indrelid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_inherits"
+      ],
+      [
+        "pg_catalog",
+        "pg_inherits_parent_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_inherits_relid_seqno_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_init_privs"
+      ],
+      [
+        "pg_catalog",
+        "pg_init_privs_o_c_o_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_language"
+      ],
+      [
+        "pg_catalog",
+        "pg_language_name_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_language_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_largeobject"
+      ],
+      [
+        "pg_catalog",
+        "pg_largeobject_loid_pn_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_largeobject_metadata"
+      ],
+      [
+        "pg_catalog",
+        "pg_largeobject_metadata_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_locks"
+      ],
+      [
+        "pg_catalog",
+        "pg_matviews"
+      ],
+      [
+        "pg_catalog",
+        "pg_namespace"
+      ],
+      [
+        "pg_catalog",
+        "pg_namespace_nspname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_namespace_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_opclass"
+      ],
+      [
+        "pg_catalog",
+        "pg_opclass_am_name_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_opclass_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_operator"
+      ],
+      [
+        "pg_catalog",
+        "pg_operator_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_operator_oprname_l_r_n_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_opfamily"
+      ],
+      [
+        "pg_catalog",
+        "pg_opfamily_am_name_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_opfamily_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_parameter_acl"
+      ],
+      [
+        "pg_catalog",
+        "pg_parameter_acl_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_parameter_acl_parname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_partitioned_table"
+      ],
+      [
+        "pg_catalog",
+        "pg_partitioned_table_partrelid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_policies"
+      ],
+      [
+        "pg_catalog",
+        "pg_policy"
+      ],
+      [
+        "pg_catalog",
+        "pg_policy_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_policy_polrelid_polname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_prepared_statements"
+      ],
+      [
+        "pg_catalog",
+        "pg_prepared_xacts"
+      ],
+      [
+        "pg_catalog",
+        "pg_proc"
+      ],
+      [
+        "pg_catalog",
+        "pg_proc_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_proc_proname_args_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_namespace"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_namespace_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_namespace_pnnspid_pnpubid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_pubname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_rel"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_rel_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_rel_prpubid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_rel_prrelid_prpubid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_range"
+      ],
+      [
+        "pg_catalog",
+        "pg_range_rngmultitypid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_range_rngtypid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_origin"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_origin_roiident_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_origin_roname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_origin_status"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_slots"
+      ],
+      [
+        "pg_catalog",
+        "pg_rewrite"
+      ],
+      [
+        "pg_catalog",
+        "pg_rewrite_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_rewrite_rel_rulename_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_roles"
+      ],
+      [
+        "pg_catalog",
+        "pg_rules"
+      ],
+      [
+        "pg_catalog",
+        "pg_seclabel"
+      ],
+      [
+        "pg_catalog",
+        "pg_seclabel_object_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_seclabels"
+      ],
+      [
+        "pg_catalog",
+        "pg_sequence"
+      ],
+      [
+        "pg_catalog",
+        "pg_sequence_seqrelid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_settings"
+      ],
+      [
+        "pg_catalog",
+        "pg_shadow"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdepend"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdepend_depender_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdepend_reference_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdescription"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdescription_o_c_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_shmem_allocations"
+      ],
+      [
+        "pg_catalog",
+        "pg_shseclabel"
+      ],
+      [
+        "pg_catalog",
+        "pg_shseclabel_object_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_activity"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_all_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_archiver"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_bgwriter"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_database"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_database_conflicts"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_gssapi"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_io"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_analyze"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_basebackup"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_cluster"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_copy"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_create_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_vacuum"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_recovery_prefetch"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_replication"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_replication_slots"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_slru"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_ssl"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_subscription"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_subscription_stats"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_sys_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_user_functions"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_user_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_wal"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_wal_receiver"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_user_functions"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_all_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_all_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_sys_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_sys_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_user_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_user_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext_data"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext_data_stxoid_inh_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext_name_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext_relid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_relid_att_inh_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_stats"
+      ],
+      [
+        "pg_catalog",
+        "pg_stats_ext"
+      ],
+      [
+        "pg_catalog",
+        "pg_stats_ext_exprs"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription_rel"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription_rel_srrelid_srsubid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription_subname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_tablespace"
+      ],
+      [
+        "pg_catalog",
+        "pg_tablespace_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_tablespace_spcname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_timezone_abbrevs"
+      ],
+      [
+        "pg_catalog",
+        "pg_timezone_names"
+      ],
+      [
+        "pg_catalog",
+        "pg_transform"
+      ],
+      [
+        "pg_catalog",
+        "pg_transform_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_transform_type_lang_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_trigger"
+      ],
+      [
+        "pg_catalog",
+        "pg_trigger_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_trigger_tgconstraint_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_trigger_tgrelid_tgname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config_cfgname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config_map"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config_map_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_dict"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_dict_dictname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_dict_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_parser"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_parser_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_parser_prsname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_template"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_template_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_template_tmplname_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_type"
+      ],
+      [
+        "pg_catalog",
+        "pg_type_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_type_typname_nsp_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_user"
+      ],
+      [
+        "pg_catalog",
+        "pg_user_mapping"
+      ],
+      [
+        "pg_catalog",
+        "pg_user_mapping_oid_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_user_mapping_user_server_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_user_mappings"
+      ],
+      [
+        "pg_catalog",
+        "pg_views"
+      ]
+    ],
+    "searchPath": [
+      "pg_catalog",
+      "public"
+    ],
+    "types": [
+      [
+        "pg_catalog",
+        "_aclitem"
+      ],
+      [
+        "pg_catalog",
+        "_bit"
+      ],
+      [
+        "pg_catalog",
+        "_bool"
+      ],
+      [
+        "pg_catalog",
+        "_box"
+      ],
+      [
+        "pg_catalog",
+        "_bpchar"
+      ],
+      [
+        "pg_catalog",
+        "_bytea"
+      ],
+      [
+        "pg_catalog",
+        "_char"
+      ],
+      [
+        "pg_catalog",
+        "_cid"
+      ],
+      [
+        "pg_catalog",
+        "_cidr"
+      ],
+      [
+        "pg_catalog",
+        "_circle"
+      ],
+      [
+        "pg_catalog",
+        "_cstring"
+      ],
+      [
+        "pg_catalog",
+        "_date"
+      ],
+      [
+        "pg_catalog",
+        "_datemultirange"
+      ],
+      [
+        "pg_catalog",
+        "_daterange"
+      ],
+      [
+        "pg_catalog",
+        "_float4"
+      ],
+      [
+        "pg_catalog",
+        "_float8"
+      ],
+      [
+        "pg_catalog",
+        "_gtsvector"
+      ],
+      [
+        "pg_catalog",
+        "_inet"
+      ],
+      [
+        "pg_catalog",
+        "_int2"
+      ],
+      [
+        "pg_catalog",
+        "_int2vector"
+      ],
+      [
+        "pg_catalog",
+        "_int4"
+      ],
+      [
+        "pg_catalog",
+        "_int4multirange"
+      ],
+      [
+        "pg_catalog",
+        "_int4range"
+      ],
+      [
+        "pg_catalog",
+        "_int8"
+      ],
+      [
+        "pg_catalog",
+        "_int8multirange"
+      ],
+      [
+        "pg_catalog",
+        "_int8range"
+      ],
+      [
+        "pg_catalog",
+        "_interval"
+      ],
+      [
+        "pg_catalog",
+        "_json"
+      ],
+      [
+        "pg_catalog",
+        "_jsonb"
+      ],
+      [
+        "pg_catalog",
+        "_jsonpath"
+      ],
+      [
+        "pg_catalog",
+        "_line"
+      ],
+      [
+        "pg_catalog",
+        "_lseg"
+      ],
+      [
+        "pg_catalog",
+        "_macaddr"
+      ],
+      [
+        "pg_catalog",
+        "_macaddr8"
+      ],
+      [
+        "pg_catalog",
+        "_money"
+      ],
+      [
+        "pg_catalog",
+        "_name"
+      ],
+      [
+        "pg_catalog",
+        "_numeric"
+      ],
+      [
+        "pg_catalog",
+        "_nummultirange"
+      ],
+      [
+        "pg_catalog",
+        "_numrange"
+      ],
+      [
+        "pg_catalog",
+        "_oid"
+      ],
+      [
+        "pg_catalog",
+        "_oidvector"
+      ],
+      [
+        "pg_catalog",
+        "_path"
+      ],
+      [
+        "pg_catalog",
+        "_pg_aggregate"
+      ],
+      [
+        "pg_catalog",
+        "_pg_am"
+      ],
+      [
+        "pg_catalog",
+        "_pg_amop"
+      ],
+      [
+        "pg_catalog",
+        "_pg_amproc"
+      ],
+      [
+        "pg_catalog",
+        "_pg_attrdef"
+      ],
+      [
+        "pg_catalog",
+        "_pg_attribute"
+      ],
+      [
+        "pg_catalog",
+        "_pg_auth_members"
+      ],
+      [
+        "pg_catalog",
+        "_pg_authid"
+      ],
+      [
+        "pg_catalog",
+        "_pg_available_extension_versions"
+      ],
+      [
+        "pg_catalog",
+        "_pg_available_extensions"
+      ],
+      [
+        "pg_catalog",
+        "_pg_backend_memory_contexts"
+      ],
+      [
+        "pg_catalog",
+        "_pg_cast"
+      ],
+      [
+        "pg_catalog",
+        "_pg_class"
+      ],
+      [
+        "pg_catalog",
+        "_pg_collation"
+      ],
+      [
+        "pg_catalog",
+        "_pg_config"
+      ],
+      [
+        "pg_catalog",
+        "_pg_constraint"
+      ],
+      [
+        "pg_catalog",
+        "_pg_conversion"
+      ],
+      [
+        "pg_catalog",
+        "_pg_cursors"
+      ],
+      [
+        "pg_catalog",
+        "_pg_database"
+      ],
+      [
+        "pg_catalog",
+        "_pg_db_role_setting"
+      ],
+      [
+        "pg_catalog",
+        "_pg_default_acl"
+      ],
+      [
+        "pg_catalog",
+        "_pg_depend"
+      ],
+      [
+        "pg_catalog",
+        "_pg_description"
+      ],
+      [
+        "pg_catalog",
+        "_pg_enum"
+      ],
+      [
+        "pg_catalog",
+        "_pg_event_trigger"
+      ],
+      [
+        "pg_catalog",
+        "_pg_extension"
+      ],
+      [
+        "pg_catalog",
+        "_pg_file_settings"
+      ],
+      [
+        "pg_catalog",
+        "_pg_foreign_data_wrapper"
+      ],
+      [
+        "pg_catalog",
+        "_pg_foreign_server"
+      ],
+      [
+        "pg_catalog",
+        "_pg_foreign_table"
+      ],
+      [
+        "pg_catalog",
+        "_pg_group"
+      ],
+      [
+        "pg_catalog",
+        "_pg_hba_file_rules"
+      ],
+      [
+        "pg_catalog",
+        "_pg_ident_file_mappings"
+      ],
+      [
+        "pg_catalog",
+        "_pg_index"
+      ],
+      [
+        "pg_catalog",
+        "_pg_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_inherits"
+      ],
+      [
+        "pg_catalog",
+        "_pg_init_privs"
+      ],
+      [
+        "pg_catalog",
+        "_pg_language"
+      ],
+      [
+        "pg_catalog",
+        "_pg_largeobject"
+      ],
+      [
+        "pg_catalog",
+        "_pg_largeobject_metadata"
+      ],
+      [
+        "pg_catalog",
+        "_pg_locks"
+      ],
+      [
+        "pg_catalog",
+        "_pg_lsn"
+      ],
+      [
+        "pg_catalog",
+        "_pg_matviews"
+      ],
+      [
+        "pg_catalog",
+        "_pg_namespace"
+      ],
+      [
+        "pg_catalog",
+        "_pg_opclass"
+      ],
+      [
+        "pg_catalog",
+        "_pg_operator"
+      ],
+      [
+        "pg_catalog",
+        "_pg_opfamily"
+      ],
+      [
+        "pg_catalog",
+        "_pg_parameter_acl"
+      ],
+      [
+        "pg_catalog",
+        "_pg_partitioned_table"
+      ],
+      [
+        "pg_catalog",
+        "_pg_policies"
+      ],
+      [
+        "pg_catalog",
+        "_pg_policy"
+      ],
+      [
+        "pg_catalog",
+        "_pg_prepared_statements"
+      ],
+      [
+        "pg_catalog",
+        "_pg_prepared_xacts"
+      ],
+      [
+        "pg_catalog",
+        "_pg_proc"
+      ],
+      [
+        "pg_catalog",
+        "_pg_publication"
+      ],
+      [
+        "pg_catalog",
+        "_pg_publication_namespace"
+      ],
+      [
+        "pg_catalog",
+        "_pg_publication_rel"
+      ],
+      [
+        "pg_catalog",
+        "_pg_publication_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_range"
+      ],
+      [
+        "pg_catalog",
+        "_pg_replication_origin"
+      ],
+      [
+        "pg_catalog",
+        "_pg_replication_origin_status"
+      ],
+      [
+        "pg_catalog",
+        "_pg_replication_slots"
+      ],
+      [
+        "pg_catalog",
+        "_pg_rewrite"
+      ],
+      [
+        "pg_catalog",
+        "_pg_roles"
+      ],
+      [
+        "pg_catalog",
+        "_pg_rules"
+      ],
+      [
+        "pg_catalog",
+        "_pg_seclabel"
+      ],
+      [
+        "pg_catalog",
+        "_pg_seclabels"
+      ],
+      [
+        "pg_catalog",
+        "_pg_sequence"
+      ],
+      [
+        "pg_catalog",
+        "_pg_sequences"
+      ],
+      [
+        "pg_catalog",
+        "_pg_settings"
+      ],
+      [
+        "pg_catalog",
+        "_pg_shadow"
+      ],
+      [
+        "pg_catalog",
+        "_pg_shdepend"
+      ],
+      [
+        "pg_catalog",
+        "_pg_shdescription"
+      ],
+      [
+        "pg_catalog",
+        "_pg_shmem_allocations"
+      ],
+      [
+        "pg_catalog",
+        "_pg_shseclabel"
+      ],
+      [
+        "pg_catalog",
+        "_pg_snapshot"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_activity"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_all_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_archiver"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_bgwriter"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_database"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_database_conflicts"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_gssapi"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_io"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_progress_analyze"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_progress_basebackup"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_progress_cluster"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_progress_copy"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_progress_create_index"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_progress_vacuum"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_recovery_prefetch"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_replication"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_replication_slots"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_slru"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_ssl"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_subscription"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_subscription_stats"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_sys_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_user_functions"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_user_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_wal"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_wal_receiver"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_xact_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_xact_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_xact_user_functions"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stat_xact_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_all_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_all_sequences"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_sys_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_sys_sequences"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_user_indexes"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_user_sequences"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statio_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statistic"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statistic_ext"
+      ],
+      [
+        "pg_catalog",
+        "_pg_statistic_ext_data"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stats"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stats_ext"
+      ],
+      [
+        "pg_catalog",
+        "_pg_stats_ext_exprs"
+      ],
+      [
+        "pg_catalog",
+        "_pg_subscription"
+      ],
+      [
+        "pg_catalog",
+        "_pg_subscription_rel"
+      ],
+      [
+        "pg_catalog",
+        "_pg_tables"
+      ],
+      [
+        "pg_catalog",
+        "_pg_tablespace"
+      ],
+      [
+        "pg_catalog",
+        "_pg_timezone_abbrevs"
+      ],
+      [
+        "pg_catalog",
+        "_pg_timezone_names"
+      ],
+      [
+        "pg_catalog",
+        "_pg_transform"
+      ],
+      [
+        "pg_catalog",
+        "_pg_trigger"
+      ],
+      [
+        "pg_catalog",
+        "_pg_ts_config"
+      ],
+      [
+        "pg_catalog",
+        "_pg_ts_config_map"
+      ],
+      [
+        "pg_catalog",
+        "_pg_ts_dict"
+      ],
+      [
+        "pg_catalog",
+        "_pg_ts_parser"
+      ],
+      [
+        "pg_catalog",
+        "_pg_ts_template"
+      ],
+      [
+        "pg_catalog",
+        "_pg_type"
+      ],
+      [
+        "pg_catalog",
+        "_pg_user"
+      ],
+      [
+        "pg_catalog",
+        "_pg_user_mapping"
+      ],
+      [
+        "pg_catalog",
+        "_pg_user_mappings"
+      ],
+      [
+        "pg_catalog",
+        "_pg_views"
+      ],
+      [
+        "pg_catalog",
+        "_point"
+      ],
+      [
+        "pg_catalog",
+        "_polygon"
+      ],
+      [
+        "pg_catalog",
+        "_record"
+      ],
+      [
+        "pg_catalog",
+        "_refcursor"
+      ],
+      [
+        "pg_catalog",
+        "_regclass"
+      ],
+      [
+        "pg_catalog",
+        "_regcollation"
+      ],
+      [
+        "pg_catalog",
+        "_regconfig"
+      ],
+      [
+        "pg_catalog",
+        "_regdictionary"
+      ],
+      [
+        "pg_catalog",
+        "_regnamespace"
+      ],
+      [
+        "pg_catalog",
+        "_regoper"
+      ],
+      [
+        "pg_catalog",
+        "_regoperator"
+      ],
+      [
+        "pg_catalog",
+        "_regproc"
+      ],
+      [
+        "pg_catalog",
+        "_regprocedure"
+      ],
+      [
+        "pg_catalog",
+        "_regrole"
+      ],
+      [
+        "pg_catalog",
+        "_regtype"
+      ],
+      [
+        "pg_catalog",
+        "_text"
+      ],
+      [
+        "pg_catalog",
+        "_tid"
+      ],
+      [
+        "pg_catalog",
+        "_time"
+      ],
+      [
+        "pg_catalog",
+        "_timestamp"
+      ],
+      [
+        "pg_catalog",
+        "_timestamptz"
+      ],
+      [
+        "pg_catalog",
+        "_timetz"
+      ],
+      [
+        "pg_catalog",
+        "_tsmultirange"
+      ],
+      [
+        "pg_catalog",
+        "_tsquery"
+      ],
+      [
+        "pg_catalog",
+        "_tsrange"
+      ],
+      [
+        "pg_catalog",
+        "_tstzmultirange"
+      ],
+      [
+        "pg_catalog",
+        "_tstzrange"
+      ],
+      [
+        "pg_catalog",
+        "_tsvector"
+      ],
+      [
+        "pg_catalog",
+        "_txid_snapshot"
+      ],
+      [
+        "pg_catalog",
+        "_uuid"
+      ],
+      [
+        "pg_catalog",
+        "_varbit"
+      ],
+      [
+        "pg_catalog",
+        "_varchar"
+      ],
+      [
+        "pg_catalog",
+        "_xid"
+      ],
+      [
+        "pg_catalog",
+        "_xid8"
+      ],
+      [
+        "pg_catalog",
+        "_xml"
+      ],
+      [
+        "pg_catalog",
+        "aclitem"
+      ],
+      [
+        "pg_catalog",
+        "any"
+      ],
+      [
+        "pg_catalog",
+        "anyarray"
+      ],
+      [
+        "pg_catalog",
+        "anycompatible"
+      ],
+      [
+        "pg_catalog",
+        "anycompatiblearray"
+      ],
+      [
+        "pg_catalog",
+        "anycompatiblemultirange"
+      ],
+      [
+        "pg_catalog",
+        "anycompatiblenonarray"
+      ],
+      [
+        "pg_catalog",
+        "anycompatiblerange"
+      ],
+      [
+        "pg_catalog",
+        "anyelement"
+      ],
+      [
+        "pg_catalog",
+        "anyenum"
+      ],
+      [
+        "pg_catalog",
+        "anymultirange"
+      ],
+      [
+        "pg_catalog",
+        "anynonarray"
+      ],
+      [
+        "pg_catalog",
+        "anyrange"
+      ],
+      [
+        "pg_catalog",
+        "bit"
+      ],
+      [
+        "pg_catalog",
+        "bool"
+      ],
+      [
+        "pg_catalog",
+        "box"
+      ],
+      [
+        "pg_catalog",
+        "bpchar"
+      ],
+      [
+        "pg_catalog",
+        "bytea"
+      ],
+      [
+        "pg_catalog",
+        "char"
+      ],
+      [
+        "pg_catalog",
+        "cid"
+      ],
+      [
+        "pg_catalog",
+        "cidr"
+      ],
+      [
+        "pg_catalog",
+        "circle"
+      ],
+      [
+        "pg_catalog",
+        "cstring"
+      ],
+      [
+        "pg_catalog",
+        "date"
+      ],
+      [
+        "pg_catalog",
+        "datemultirange"
+      ],
+      [
+        "pg_catalog",
+        "daterange"
+      ],
+      [
+        "pg_catalog",
+        "event_trigger"
+      ],
+      [
+        "pg_catalog",
+        "fdw_handler"
+      ],
+      [
+        "pg_catalog",
+        "float4"
+      ],
+      [
+        "pg_catalog",
+        "float8"
+      ],
+      [
+        "pg_catalog",
+        "gtsvector"
+      ],
+      [
+        "pg_catalog",
+        "index_am_handler"
+      ],
+      [
+        "pg_catalog",
+        "inet"
+      ],
+      [
+        "pg_catalog",
+        "int2"
+      ],
+      [
+        "pg_catalog",
+        "int2vector"
+      ],
+      [
+        "pg_catalog",
+        "int4"
+      ],
+      [
+        "pg_catalog",
+        "int4multirange"
+      ],
+      [
+        "pg_catalog",
+        "int4range"
+      ],
+      [
+        "pg_catalog",
+        "int8"
+      ],
+      [
+        "pg_catalog",
+        "int8multirange"
+      ],
+      [
+        "pg_catalog",
+        "int8range"
+      ],
+      [
+        "pg_catalog",
+        "internal"
+      ],
+      [
+        "pg_catalog",
+        "interval"
+      ],
+      [
+        "pg_catalog",
+        "json"
+      ],
+      [
+        "pg_catalog",
+        "jsonb"
+      ],
+      [
+        "pg_catalog",
+        "jsonpath"
+      ],
+      [
+        "pg_catalog",
+        "language_handler"
+      ],
+      [
+        "pg_catalog",
+        "line"
+      ],
+      [
+        "pg_catalog",
+        "lseg"
+      ],
+      [
+        "pg_catalog",
+        "macaddr"
+      ],
+      [
+        "pg_catalog",
+        "macaddr8"
+      ],
+      [
+        "pg_catalog",
+        "money"
+      ],
+      [
+        "pg_catalog",
+        "name"
+      ],
+      [
+        "pg_catalog",
+        "numeric"
+      ],
+      [
+        "pg_catalog",
+        "nummultirange"
+      ],
+      [
+        "pg_catalog",
+        "numrange"
+      ],
+      [
+        "pg_catalog",
+        "oid"
+      ],
+      [
+        "pg_catalog",
+        "oidvector"
+      ],
+      [
+        "pg_catalog",
+        "path"
+      ],
+      [
+        "pg_catalog",
+        "pg_aggregate"
+      ],
+      [
+        "pg_catalog",
+        "pg_am"
+      ],
+      [
+        "pg_catalog",
+        "pg_amop"
+      ],
+      [
+        "pg_catalog",
+        "pg_amproc"
+      ],
+      [
+        "pg_catalog",
+        "pg_attrdef"
+      ],
+      [
+        "pg_catalog",
+        "pg_attribute"
+      ],
+      [
+        "pg_catalog",
+        "pg_auth_members"
+      ],
+      [
+        "pg_catalog",
+        "pg_authid"
+      ],
+      [
+        "pg_catalog",
+        "pg_available_extension_versions"
+      ],
+      [
+        "pg_catalog",
+        "pg_available_extensions"
+      ],
+      [
+        "pg_catalog",
+        "pg_backend_memory_contexts"
+      ],
+      [
+        "pg_catalog",
+        "pg_brin_bloom_summary"
+      ],
+      [
+        "pg_catalog",
+        "pg_brin_minmax_multi_summary"
+      ],
+      [
+        "pg_catalog",
+        "pg_cast"
+      ],
+      [
+        "pg_catalog",
+        "pg_class"
+      ],
+      [
+        "pg_catalog",
+        "pg_collation"
+      ],
+      [
+        "pg_catalog",
+        "pg_config"
+      ],
+      [
+        "pg_catalog",
+        "pg_constraint"
+      ],
+      [
+        "pg_catalog",
+        "pg_conversion"
+      ],
+      [
+        "pg_catalog",
+        "pg_cursors"
+      ],
+      [
+        "pg_catalog",
+        "pg_database"
+      ],
+      [
+        "pg_catalog",
+        "pg_db_role_setting"
+      ],
+      [
+        "pg_catalog",
+        "pg_ddl_command"
+      ],
+      [
+        "pg_catalog",
+        "pg_default_acl"
+      ],
+      [
+        "pg_catalog",
+        "pg_depend"
+      ],
+      [
+        "pg_catalog",
+        "pg_dependencies"
+      ],
+      [
+        "pg_catalog",
+        "pg_description"
+      ],
+      [
+        "pg_catalog",
+        "pg_enum"
+      ],
+      [
+        "pg_catalog",
+        "pg_event_trigger"
+      ],
+      [
+        "pg_catalog",
+        "pg_extension"
+      ],
+      [
+        "pg_catalog",
+        "pg_file_settings"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_data_wrapper"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_server"
+      ],
+      [
+        "pg_catalog",
+        "pg_foreign_table"
+      ],
+      [
+        "pg_catalog",
+        "pg_group"
+      ],
+      [
+        "pg_catalog",
+        "pg_hba_file_rules"
+      ],
+      [
+        "pg_catalog",
+        "pg_ident_file_mappings"
+      ],
+      [
+        "pg_catalog",
+        "pg_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_inherits"
+      ],
+      [
+        "pg_catalog",
+        "pg_init_privs"
+      ],
+      [
+        "pg_catalog",
+        "pg_language"
+      ],
+      [
+        "pg_catalog",
+        "pg_largeobject"
+      ],
+      [
+        "pg_catalog",
+        "pg_largeobject_metadata"
+      ],
+      [
+        "pg_catalog",
+        "pg_locks"
+      ],
+      [
+        "pg_catalog",
+        "pg_lsn"
+      ],
+      [
+        "pg_catalog",
+        "pg_matviews"
+      ],
+      [
+        "pg_catalog",
+        "pg_mcv_list"
+      ],
+      [
+        "pg_catalog",
+        "pg_namespace"
+      ],
+      [
+        "pg_catalog",
+        "pg_ndistinct"
+      ],
+      [
+        "pg_catalog",
+        "pg_node_tree"
+      ],
+      [
+        "pg_catalog",
+        "pg_opclass"
+      ],
+      [
+        "pg_catalog",
+        "pg_operator"
+      ],
+      [
+        "pg_catalog",
+        "pg_opfamily"
+      ],
+      [
+        "pg_catalog",
+        "pg_parameter_acl"
+      ],
+      [
+        "pg_catalog",
+        "pg_partitioned_table"
+      ],
+      [
+        "pg_catalog",
+        "pg_policies"
+      ],
+      [
+        "pg_catalog",
+        "pg_policy"
+      ],
+      [
+        "pg_catalog",
+        "pg_prepared_statements"
+      ],
+      [
+        "pg_catalog",
+        "pg_prepared_xacts"
+      ],
+      [
+        "pg_catalog",
+        "pg_proc"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_namespace"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_rel"
+      ],
+      [
+        "pg_catalog",
+        "pg_publication_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_range"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_origin"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_origin_status"
+      ],
+      [
+        "pg_catalog",
+        "pg_replication_slots"
+      ],
+      [
+        "pg_catalog",
+        "pg_rewrite"
+      ],
+      [
+        "pg_catalog",
+        "pg_roles"
+      ],
+      [
+        "pg_catalog",
+        "pg_rules"
+      ],
+      [
+        "pg_catalog",
+        "pg_seclabel"
+      ],
+      [
+        "pg_catalog",
+        "pg_seclabels"
+      ],
+      [
+        "pg_catalog",
+        "pg_sequence"
+      ],
+      [
+        "pg_catalog",
+        "pg_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_settings"
+      ],
+      [
+        "pg_catalog",
+        "pg_shadow"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdepend"
+      ],
+      [
+        "pg_catalog",
+        "pg_shdescription"
+      ],
+      [
+        "pg_catalog",
+        "pg_shmem_allocations"
+      ],
+      [
+        "pg_catalog",
+        "pg_shseclabel"
+      ],
+      [
+        "pg_catalog",
+        "pg_snapshot"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_activity"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_all_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_archiver"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_bgwriter"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_database"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_database_conflicts"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_gssapi"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_io"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_analyze"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_basebackup"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_cluster"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_copy"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_create_index"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_progress_vacuum"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_recovery_prefetch"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_replication"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_replication_slots"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_slru"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_ssl"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_subscription"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_subscription_stats"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_sys_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_user_functions"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_user_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_wal"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_wal_receiver"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_user_functions"
+      ],
+      [
+        "pg_catalog",
+        "pg_stat_xact_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_all_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_all_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_all_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_sys_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_sys_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_sys_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_user_indexes"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_user_sequences"
+      ],
+      [
+        "pg_catalog",
+        "pg_statio_user_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext"
+      ],
+      [
+        "pg_catalog",
+        "pg_statistic_ext_data"
+      ],
+      [
+        "pg_catalog",
+        "pg_stats"
+      ],
+      [
+        "pg_catalog",
+        "pg_stats_ext"
+      ],
+      [
+        "pg_catalog",
+        "pg_stats_ext_exprs"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription"
+      ],
+      [
+        "pg_catalog",
+        "pg_subscription_rel"
+      ],
+      [
+        "pg_catalog",
+        "pg_tables"
+      ],
+      [
+        "pg_catalog",
+        "pg_tablespace"
+      ],
+      [
+        "pg_catalog",
+        "pg_timezone_abbrevs"
+      ],
+      [
+        "pg_catalog",
+        "pg_timezone_names"
+      ],
+      [
+        "pg_catalog",
+        "pg_transform"
+      ],
+      [
+        "pg_catalog",
+        "pg_trigger"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_config_map"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_dict"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_parser"
+      ],
+      [
+        "pg_catalog",
+        "pg_ts_template"
+      ],
+      [
+        "pg_catalog",
+        "pg_type"
+      ],
+      [
+        "pg_catalog",
+        "pg_user"
+      ],
+      [
+        "pg_catalog",
+        "pg_user_mapping"
+      ],
+      [
+        "pg_catalog",
+        "pg_user_mappings"
+      ],
+      [
+        "pg_catalog",
+        "pg_views"
+      ],
+      [
+        "pg_catalog",
+        "point"
+      ],
+      [
+        "pg_catalog",
+        "polygon"
+      ],
+      [
+        "pg_catalog",
+        "record"
+      ],
+      [
+        "pg_catalog",
+        "refcursor"
+      ],
+      [
+        "pg_catalog",
+        "regclass"
+      ],
+      [
+        "pg_catalog",
+        "regcollation"
+      ],
+      [
+        "pg_catalog",
+        "regconfig"
+      ],
+      [
+        "pg_catalog",
+        "regdictionary"
+      ],
+      [
+        "pg_catalog",
+        "regnamespace"
+      ],
+      [
+        "pg_catalog",
+        "regoper"
+      ],
+      [
+        "pg_catalog",
+        "regoperator"
+      ],
+      [
+        "pg_catalog",
+        "regproc"
+      ],
+      [
+        "pg_catalog",
+        "regprocedure"
+      ],
+      [
+        "pg_catalog",
+        "regrole"
+      ],
+      [
+        "pg_catalog",
+        "regtype"
+      ],
+      [
+        "pg_catalog",
+        "table_am_handler"
+      ],
+      [
+        "pg_catalog",
+        "text"
+      ],
+      [
+        "pg_catalog",
+        "tid"
+      ],
+      [
+        "pg_catalog",
+        "time"
+      ],
+      [
+        "pg_catalog",
+        "timestamp"
+      ],
+      [
+        "pg_catalog",
+        "timestamptz"
+      ],
+      [
+        "pg_catalog",
+        "timetz"
+      ],
+      [
+        "pg_catalog",
+        "trigger"
+      ],
+      [
+        "pg_catalog",
+        "tsm_handler"
+      ],
+      [
+        "pg_catalog",
+        "tsmultirange"
+      ],
+      [
+        "pg_catalog",
+        "tsquery"
+      ],
+      [
+        "pg_catalog",
+        "tsrange"
+      ],
+      [
+        "pg_catalog",
+        "tstzmultirange"
+      ],
+      [
+        "pg_catalog",
+        "tstzrange"
+      ],
+      [
+        "pg_catalog",
+        "tsvector"
+      ],
+      [
+        "pg_catalog",
+        "txid_snapshot"
+      ],
+      [
+        "pg_catalog",
+        "unknown"
+      ],
+      [
+        "pg_catalog",
+        "uuid"
+      ],
+      [
+        "pg_catalog",
+        "varbit"
+      ],
+      [
+        "pg_catalog",
+        "varchar"
+      ],
+      [
+        "pg_catalog",
+        "void"
+      ],
+      [
+        "pg_catalog",
+        "xid"
+      ],
+      [
+        "pg_catalog",
+        "xid8"
+      ],
+      [
+        "pg_catalog",
+        "xml"
+      ]
+    ]
+  },
+  "observedSQLStates": [
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ],
+    [
+      "42P01",
+      "42P01"
+    ]
+  ],
+  "pairs": [
+    [
+      211,
+      "CREATE TABLE batch_cp_upd_test1 (LIKE batch_cp_upd_test);",
+      "CREATE TABLE \"batch_cp_upd_test1\" (LIKE \"batch_cp_upd_test\");"
+    ],
+    [
+      213,
+      "CREATE TABLE batch_cp_upd_test3 (LIKE batch_cp_upd_test);",
+      "CREATE TABLE \"batch_cp_upd_test3\" (LIKE \"batch_cp_upd_test\");"
+    ],
+    [
+      218,
+      "CREATE TABLE batch_table_p0 (LIKE batch_table);",
+      "CREATE TABLE \"batch_table_p0\" (LIKE \"batch_table\");"
+    ],
+    [
+      219,
+      "CREATE TABLE batch_table_p1 (LIKE batch_table);",
+      "CREATE TABLE \"batch_table_p1\" (LIKE \"batch_table\");"
+    ],
+    [
+      314,
+      "CREATE TABLE cmdata2 (LIKE cmdata1 INCLUDING COMPRESSION);",
+      "CREATE TABLE \"cmdata2\" (LIKE \"cmdata1\" INCLUDING COMPRESSION);"
+    ],
+    [
+      358,
+      "CREATE TABLE collate_test_like (\n    LIKE collate_test1\n);",
+      "CREATE TABLE \"collate_test_like\" (LIKE \"collate_test1\");"
+    ],
+    [
+      409,
+      "CREATE TABLE ctl_stats3_child (LIKE ctl_stats3_parent INCLUDING STATISTICS);",
+      "CREATE TABLE \"ctl_stats3_child\" (LIKE \"ctl_stats3_parent\" INCLUDING STATISTICS);"
+    ],
+    [
+      411,
+      "CREATE TABLE ctl_stats4_child (LIKE ctl_stats4_parent INCLUDING STATISTICS);",
+      "CREATE TABLE \"ctl_stats4_child\" (LIKE \"ctl_stats4_parent\" INCLUDING STATISTICS);"
+    ],
+    [
+      415,
+      "CREATE TABLE ctlt1 (LIKE ctlt1 INCLUDING ALL);",
+      "CREATE TABLE \"ctlt1\" (LIKE \"ctlt1\" INCLUDING ALL);"
+    ],
+    [
+      417,
+      "CREATE TABLE ctlt10 (LIKE ctlseq1);",
+      "CREATE TABLE \"ctlt10\" (LIKE \"ctlseq1\");"
+    ],
+    [
+      418,
+      "CREATE TABLE ctlt11 (LIKE ctlv1);",
+      "CREATE TABLE \"ctlt11\" (LIKE \"ctlv1\");"
+    ],
+    [
+      419,
+      "CREATE TABLE ctlt11a (LIKE ctlv1 INCLUDING ALL);",
+      "CREATE TABLE \"ctlt11a\" (LIKE \"ctlv1\" INCLUDING ALL);"
+    ],
+    [
+      420,
+      "CREATE TABLE ctlt12 (LIKE ctlty1);",
+      "CREATE TABLE \"ctlt12\" (LIKE \"ctlty1\");"
+    ],
+    [
+      421,
+      "CREATE TABLE ctlt12_comments (LIKE ctlt1 INCLUDING COMMENTS, LIKE ctlt2 INCLUDING COMMENTS);",
+      "CREATE TABLE \"ctlt12_comments\" (LIKE \"ctlt1\" INCLUDING COMMENTS, LIKE \"ctlt2\" INCLUDING COMMENTS);"
+    ],
+    [
+      422,
+      "CREATE TABLE ctlt12_storage (LIKE ctlt1 INCLUDING STORAGE, LIKE ctlt2 INCLUDING STORAGE);",
+      "CREATE TABLE \"ctlt12_storage\" (LIKE \"ctlt1\" INCLUDING STORAGE, LIKE \"ctlt2\" INCLUDING STORAGE);"
+    ],
+    [
+      430,
+      "CREATE TABLE ctlt_all (LIKE ctlt1 INCLUDING ALL);",
+      "CREATE TABLE \"ctlt_all\" (LIKE \"ctlt1\" INCLUDING ALL);"
+    ],
+    [
+      448,
+      "CREATE TABLE def_part (LIKE list_parted INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"def_part\" (LIKE \"list_parted\" INCLUDING CONSTRAINTS);"
+    ],
+    [
+      529,
+      "CREATE TABLE fail_def_part (LIKE part_1 INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"fail_def_part\" (LIKE \"part_1\" INCLUDING CONSTRAINTS);"
+    ],
+    [
+      535,
+      "CREATE TABLE fail_part (LIKE hpart_1);",
+      "CREATE TABLE \"fail_part\" (LIKE \"hpart_1\");"
+    ],
+    [
+      536,
+      "CREATE TABLE fail_part (LIKE list_parted);",
+      "CREATE TABLE \"fail_part\" (LIKE \"list_parted\");"
+    ],
+    [
+      537,
+      "CREATE TABLE fail_part (LIKE part_1 INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"fail_part\" (LIKE \"part_1\" INCLUDING CONSTRAINTS);"
+    ],
+    [
+      539,
+      "CREATE TABLE fail_part (like list_parted, c int);",
+      "CREATE TABLE \"fail_part\" (LIKE \"list_parted\", \"c\" INTEGER);"
+    ],
+    [
+      540,
+      "CREATE TABLE fail_part (like unparted);",
+      "CREATE TABLE \"fail_part\" (LIKE \"unparted\");"
+    ],
+    [
+      575,
+      "CREATE TABLE fail_part(LIKE hash_parted);",
+      "CREATE TABLE \"fail_part\" (LIKE \"hash_parted\");"
+    ],
+    [
+      598,
+      "CREATE TABLE fk4 (LIKE fk);",
+      "CREATE TABLE \"fk4\" (LIKE \"fk\");"
+    ],
+    [
+      646,
+      "CREATE TABLE foo (LIKE nonexistent);",
+      "CREATE TABLE \"foo\" (LIKE \"nonexistent\");"
+    ],
+    [
+      661,
+      "CREATE TABLE fprt1_p1 (LIKE fprt1);",
+      "CREATE TABLE \"fprt1_p1\" (LIKE \"fprt1\");"
+    ],
+    [
+      662,
+      "CREATE TABLE fprt1_p2 (LIKE fprt1);",
+      "CREATE TABLE \"fprt1_p2\" (LIKE \"fprt1\");"
+    ],
+    [
+      664,
+      "CREATE TABLE fprt2_p1 (LIKE fprt2);",
+      "CREATE TABLE \"fprt2_p1\" (LIKE \"fprt2\");"
+    ],
+    [
+      665,
+      "CREATE TABLE fprt2_p2 (LIKE fprt2);",
+      "CREATE TABLE \"fprt2_p2\" (LIKE \"fprt2\");"
+    ],
+    [
+      714,
+      "CREATE TABLE gtest28b (LIKE gtest28a INCLUDING GENERATED);",
+      "CREATE TABLE \"gtest28b\" (LIKE \"gtest28a\" INCLUDING GENERATED);"
+    ],
+    [
+      804,
+      "CREATE TABLE hpart_2 (LIKE hash_parted);",
+      "CREATE TABLE \"hpart_2\" (LIKE \"hash_parted\");"
+    ],
+    [
+      808,
+      "CREATE TABLE hpart_5 (\n\tLIKE hash_parted\n) PARTITION BY LIST (b);",
+      "CREATE TABLE \"hpart_5\" (LIKE \"hash_parted\") PARTITION BY \"list\" (\"b\");"
+    ],
+    [
+      819,
+      "CREATE TABLE idxpart1 (LIKE idxpart);",
+      "CREATE TABLE \"idxpart1\" (LIKE \"idxpart\");"
+    ],
+    [
+      838,
+      "CREATE TABLE inh_test (LIKE part_2);",
+      "CREATE TABLE \"inh_test\" (LIKE \"part_2\");"
+    ],
+    [
+      840,
+      "CREATE TABLE inhf (LIKE inhx INCLUDING DEFAULTS INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"inhf\" (LIKE \"inhx\" INCLUDING DEFAULTS INCLUDING CONSTRAINTS);"
+    ],
+    [
+      841,
+      "CREATE TABLE inhf (LIKE inhx, LIKE inhx);",
+      "CREATE TABLE \"inhf\" (LIKE \"inhx\", LIKE \"inhx\");"
+    ],
+    [
+      842,
+      "CREATE TABLE inhg (LIKE inhx);",
+      "CREATE TABLE \"inhg\" (LIKE \"inhx\");"
+    ],
+    [
+      843,
+      "CREATE TABLE inhg (x text UNIQUE, LIKE inhz INCLUDING INDEXES);",
+      "CREATE TABLE \"inhg\" (\"x\" TEXT UNIQUE, LIKE \"inhz\" INCLUDING INDEXES);"
+    ],
+    [
+      844,
+      "CREATE TABLE inhg (x text, LIKE inhx INCLUDING CONSTRAINTS, y text);",
+      "CREATE TABLE \"inhg\" (\"x\" TEXT, LIKE \"inhx\" INCLUDING CONSTRAINTS, \"y\" TEXT);"
+    ],
+    [
+      845,
+      "CREATE TABLE inhg (x text, LIKE inhx INCLUDING INDEXES, PRIMARY KEY(x));",
+      "CREATE TABLE \"inhg\" (\"x\" TEXT, LIKE \"inhx\" INCLUDING INDEXES, PRIMARY KEY (\"x\"));"
+    ],
+    [
+      846,
+      "CREATE TABLE inhg (x text, LIKE inhx INCLUDING INDEXES, y text);",
+      "CREATE TABLE \"inhg\" (\"x\" TEXT, LIKE \"inhx\" INCLUDING INDEXES, \"y\" TEXT);"
+    ],
+    [
+      859,
+      "CREATE TABLE inhz (x text REFERENCES inhz, LIKE inhx INCLUDING INDEXES);",
+      "CREATE TABLE \"inhz\" (\"x\" TEXT REFERENCES \"inhz\", LIKE \"inhx\" INCLUDING INDEXES);"
+    ],
+    [
+      904,
+      "CREATE TABLE like_constraint_rename_cache\n  (LIKE constraint_rename_cache INCLUDING ALL);",
+      "CREATE TABLE \"like_constraint_rename_cache\" (LIKE \"constraint_rename_cache\" INCLUDING ALL);"
+    ],
+    [
+      905,
+      "CREATE TABLE like_datatype_table (\n  LIKE datatype_table\n  EXCLUDING ALL\n);",
+      "CREATE TABLE \"like_datatype_table\" (LIKE \"datatype_table\" EXCLUDING ALL);"
+    ],
+    [
+      906,
+      "CREATE TABLE like_fkey_table (\n  LIKE fkey_table\n  INCLUDING DEFAULTS\n  INCLUDING INDEXES\n  INCLUDING STORAGE\n);",
+      "CREATE TABLE \"like_fkey_table\" (LIKE \"fkey_table\" INCLUDING DEFAULTS INCLUDING INDEXES INCLUDING STORAGE);"
+    ],
+    [
+      982,
+      "CREATE TABLE new_measurement (LIKE measurement) WITH (autovacuum_enabled=off);",
+      "CREATE TABLE \"new_measurement\" (LIKE \"measurement\") WITH (\"autovacuum_enabled\" = \"off\");"
+    ],
+    [
+      987,
+      "CREATE TABLE noinh_con_copy1 (LIKE noinh_con_copy INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"noinh_con_copy1\" (LIKE \"noinh_con_copy\" INCLUDING CONSTRAINTS);"
+    ],
+    [
+      988,
+      "CREATE TABLE noinh_con_copy1_parted (LIKE noinh_con_copy INCLUDING ALL)\n  PARTITION BY LIST (a);",
+      "CREATE TABLE \"noinh_con_copy1_parted\" (LIKE \"noinh_con_copy\" INCLUDING ALL) PARTITION BY \"list\" (\"a\");"
+    ],
+    [
+      992,
+      "CREATE TABLE not_owned_by_me (LIKE list_parted);",
+      "CREATE TABLE \"not_owned_by_me\" (LIKE \"list_parted\");"
+    ],
+    [
+      1031,
+      "CREATE TABLE pagg_tab_p1 (LIKE pagg_tab);",
+      "CREATE TABLE \"pagg_tab_p1\" (LIKE \"pagg_tab\");"
+    ],
+    [
+      1032,
+      "CREATE TABLE pagg_tab_p2 (LIKE pagg_tab);",
+      "CREATE TABLE \"pagg_tab_p2\" (LIKE \"pagg_tab\");"
+    ],
+    [
+      1033,
+      "CREATE TABLE pagg_tab_p3 (LIKE pagg_tab);",
+      "CREATE TABLE \"pagg_tab_p3\" (LIKE \"pagg_tab\");"
+    ],
+    [
+      1037,
+      "CREATE TABLE parent (LIKE list_parted);",
+      "CREATE TABLE \"parent\" (LIKE \"list_parted\");"
+    ],
+    [
+      1063,
+      "CREATE TABLE part3 (LIKE range_parted);",
+      "CREATE TABLE \"part3\" (LIKE \"range_parted\");"
+    ],
+    [
+      1075,
+      "CREATE TABLE part5_p1 (LIKE part_5);",
+      "CREATE TABLE \"part5_p1\" (LIKE \"part_5\");"
+    ],
+    [
+      1077,
+      "CREATE TABLE part_2 (LIKE list_parted2);",
+      "CREATE TABLE \"part_2\" (LIKE \"list_parted2\");"
+    ],
+    [
+      1078,
+      "CREATE TABLE part_3 (LIKE list_parted2);",
+      "CREATE TABLE \"part_3\" (LIKE \"list_parted2\");"
+    ],
+    [
+      1079,
+      "CREATE TABLE part_3_4 (\n\tLIKE list_parted2,\n\tCONSTRAINT check_a CHECK (a IN (3))\n);",
+      "CREATE TABLE \"part_3_4\" (LIKE \"list_parted2\", CONSTRAINT \"check_a\" CHECK ((\"a\" IN (3))));"
+    ],
+    [
+      1080,
+      "CREATE TABLE part_5 (\n\tLIKE list_parted2\n) PARTITION BY LIST (b);",
+      "CREATE TABLE \"part_5\" (LIKE \"list_parted2\") PARTITION BY \"list\" (\"b\");"
+    ],
+    [
+      1083,
+      "CREATE TABLE part_6 (\n\tc int,\n\tLIKE list_parted2,\n\tCONSTRAINT check_a CHECK (a IS NOT NULL AND a = 6)\n);",
+      "CREATE TABLE \"part_6\" (\"c\" INTEGER, LIKE \"list_parted2\", CONSTRAINT \"check_a\" CHECK (((\"a\" IS NOT NULL) AND (\"a\" = 6))));"
+    ],
+    [
+      1084,
+      "CREATE TABLE part_7 (\n\tLIKE list_parted2,\n\tCONSTRAINT check_a CHECK (a IS NOT NULL AND a = 7)\n) PARTITION BY LIST (b);",
+      "CREATE TABLE \"part_7\" (LIKE \"list_parted2\", CONSTRAINT \"check_a\" CHECK (((\"a\" IS NOT NULL) AND (\"a\" = 7)))) PARTITION BY \"list\" (\"b\");"
+    ],
+    [
+      1085,
+      "CREATE TABLE part_7_a_null (\n\tc int,\n\td int,\n\te int,\n\tLIKE list_parted2,  -- 'a' will have attnum = 4\n\tCONSTRAINT check_b CHECK (b IS NULL OR b = 'a'),\n\tCONSTRAINT check_a CHECK (a IS NOT NULL AND a = 7)\n);",
+      "CREATE TABLE \"part_7_a_null\" (\"c\" INTEGER, \"d\" INTEGER, \"e\" INTEGER, LIKE \"list_parted2\", CONSTRAINT \"check_b\" CHECK (((\"b\" IS NULL) OR (\"b\" = 'a'))), CONSTRAINT \"check_a\" CHECK (((\"a\" IS NOT NULL) AND (\"a\" = 7))));"
+    ],
+    [
+      1184,
+      "CREATE TABLE partr_def2 (LIKE part1 INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"partr_def2\" (LIKE \"part1\" INCLUDING CONSTRAINTS);"
+    ],
+    [
+      1199,
+      "CREATE TABLE pg_attrdef (LIKE ctlt1 INCLUDING ALL);",
+      "CREATE TABLE \"pg_attrdef\" (LIKE \"ctlt1\" INCLUDING ALL);"
+    ],
+    [
+      1235,
+      "CREATE TABLE pk4 (LIKE pk);",
+      "CREATE TABLE \"pk4\" (LIKE \"pk\");"
+    ],
+    [
+      1757,
+      "CREATE TABLE test14 (LIKE test12 INCLUDING CONSTRAINTS);",
+      "CREATE TABLE \"test14\" (LIKE \"test12\" INCLUDING CONSTRAINTS);"
+    ],
+    [
+      1758,
+      "CREATE TABLE test15 (LIKE test13 INCLUDING DEFAULTS);",
+      "CREATE TABLE \"test15\" (LIKE \"test13\" INCLUDING DEFAULTS);"
+    ],
+    [
+      1831,
+      "CREATE TABLE test_like_4a (LIKE test_like_4);",
+      "CREATE TABLE \"test_like_4a\" (LIKE \"test_like_4\");"
+    ],
+    [
+      1832,
+      "CREATE TABLE test_like_4b (LIKE test_like_4 INCLUDING DEFAULTS);",
+      "CREATE TABLE \"test_like_4b\" (LIKE \"test_like_4\" INCLUDING DEFAULTS);"
+    ],
+    [
+      1833,
+      "CREATE TABLE test_like_4c (LIKE test_like_4 INCLUDING GENERATED);",
+      "CREATE TABLE \"test_like_4c\" (LIKE \"test_like_4\" INCLUDING GENERATED);"
+    ],
+    [
+      1834,
+      "CREATE TABLE test_like_4d (LIKE test_like_4 INCLUDING DEFAULTS INCLUDING GENERATED);",
+      "CREATE TABLE \"test_like_4d\" (LIKE \"test_like_4\" INCLUDING DEFAULTS INCLUDING GENERATED);"
+    ],
+    [
+      1839,
+      "CREATE TABLE test_like_6c (LIKE test_like_6 INCLUDING ALL);",
+      "CREATE TABLE \"test_like_6c\" (LIKE \"test_like_6\" INCLUDING ALL);"
+    ],
+    [
+      1841,
+      "CREATE TABLE test_like_gen_2 (LIKE test_like_gen_1);",
+      "CREATE TABLE \"test_like_gen_2\" (LIKE \"test_like_gen_1\");"
+    ],
+    [
+      1842,
+      "CREATE TABLE test_like_gen_3 (LIKE test_like_gen_1 INCLUDING GENERATED);",
+      "CREATE TABLE \"test_like_gen_3\" (LIKE \"test_like_gen_1\" INCLUDING GENERATED);"
+    ],
+    [
+      1844,
+      "CREATE TABLE test_like_id_2 (LIKE test_like_id_1);",
+      "CREATE TABLE \"test_like_id_2\" (LIKE \"test_like_id_1\");"
+    ],
+    [
+      1845,
+      "CREATE TABLE test_like_id_3 (LIKE test_like_id_1 INCLUDING IDENTITY);",
+      "CREATE TABLE \"test_like_id_3\" (LIKE \"test_like_id_1\" INCLUDING IDENTITY);"
+    ],
+    [
+      1886,
+      "CREATE TABLE testpub_parted1 (LIKE testpub_parted);",
+      "CREATE TABLE \"testpub_parted1\" (LIKE \"testpub_parted\");"
+    ],
+    [
+      1887,
+      "CREATE TABLE testpub_parted2 (LIKE testpub_parted);",
+      "CREATE TABLE \"testpub_parted2\" (LIKE \"testpub_parted\");"
+    ],
+    [
+      1983,
+      "CREATE TABLE trgfire3 (LIKE trgfire);",
+      "CREATE TABLE \"trgfire3\" (LIKE \"trgfire\");"
+    ],
+    [
+      1986,
+      "CREATE TABLE trgfire5 (LIKE trgfire) PARTITION BY LIST (i);",
+      "CREATE TABLE \"trgfire5\" (LIKE \"trgfire\") PARTITION BY \"list\" (\"i\");"
+    ],
+    [
+      2094,
+      "CREATE TABLE vistest (LIKE testeoc);",
+      "CREATE TABLE \"vistest\" (LIKE \"testeoc\");"
+    ],
+    [
+      2196,
+      "CREATE TEMP TABLE onek_copy (LIKE onek);",
+      "CREATE TEMPORARY TABLE \"onek_copy\" (LIKE \"onek\");"
+    ],
+    [
+      2232,
+      "CREATE TEMP TABLE stud_emp_copy (LIKE stud_emp);",
+      "CREATE TEMPORARY TABLE \"stud_emp_copy\" (LIKE \"stud_emp\");"
+    ],
+    [
+      2546,
+      "create table defpart_attach_test_2 (like defpart_attach_test_d);",
+      "CREATE TABLE \"defpart_attach_test_2\" (LIKE \"defpart_attach_test_d\");"
+    ],
+    [
+      2686,
+      "create table idxpart0 (like idxpart);",
+      "CREATE TABLE \"idxpart0\" (LIKE \"idxpart\");"
+    ],
+    [
+      2698,
+      "create table idxpart1 (like idxpart including indexes);",
+      "CREATE TABLE \"idxpart1\" (LIKE \"idxpart\" INCLUDING INDEXES);"
+    ],
+    [
+      2699,
+      "create table idxpart1 (like idxpart);",
+      "CREATE TABLE \"idxpart1\" (LIKE \"idxpart\");"
+    ],
+    [
+      2715,
+      "create table idxpart2 (c int, like idxpart);",
+      "CREATE TABLE \"idxpart2\" (\"c\" INTEGER, LIKE \"idxpart\");"
+    ],
+    [
+      2718,
+      "create table idxpart2 (like idxpart);",
+      "CREATE TABLE \"idxpart2\" (LIKE \"idxpart\");"
+    ],
+    [
+      2937,
+      "create table mlparted11 (like mlparted1);",
+      "CREATE TABLE \"mlparted11\" (LIKE \"mlparted1\");"
+    ],
+    [
+      2941,
+      "create table mlparted4 (like mlparted);",
+      "CREATE TABLE \"mlparted4\" (LIKE \"mlparted\");"
+    ],
+    [
+      2982,
+      "create table p11 (like p1);",
+      "CREATE TABLE \"p11\" (LIKE \"p1\");"
+    ],
+    [
+      3126,
+      "create table parted_trig3 (like parted_trig);",
+      "CREATE TABLE \"parted_trig3\" (LIKE \"parted_trig\");"
+    ],
+    [
+      3169,
+      "create table pk4 (like pk);",
+      "CREATE TABLE \"pk4\" (LIKE \"pk\");"
+    ],
+    [
+      3170,
+      "create table pk5 (like pk) partition by range (a);",
+      "CREATE TABLE \"pk5\" (LIKE \"pk\") PARTITION BY \"range\" (\"a\");"
+    ],
+    [
+      3430,
+      "create table trigpart3 (like trigpart);",
+      "CREATE TABLE \"trigpart3\" (LIKE \"trigpart\");"
+    ],
+    [
+      3433,
+      "create table trigpart42 (like trigpart);",
+      "CREATE TABLE \"trigpart42\" (LIKE \"trigpart\");"
+    ],
+    [
+      3466,
+      "create table uv_pt11 (like uv_pt1);",
+      "CREATE TABLE \"uv_pt11\" (LIKE \"uv_pt1\");"
+    ],
+    [
+      3497,
+      "create temp table copytest2 (like copytest);",
+      "CREATE TEMPORARY TABLE \"copytest2\" (LIKE \"copytest\");"
+    ]
+  ],
+  "reports": [
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "hash_parted"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "inhz"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "inhx"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "inhx"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "inhx"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "inhx"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "noinh_con_copy"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "list_parted2"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "list_parted2"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "list_parted2"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "list_parted2"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "trgfire"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "onek"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "stud_emp"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "idxpart"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "pk"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "postgresql.42P01",
+        "message": "No source relation in the registered search path"
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "status": "invalid"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl.copy_source",
+        "message": "A required LIKE source is absent from the registered relation namespace."
+      },
+      "evidence": "none",
+      "externalConditions": [
+        "tableNamespace lists every relation in the searched PostgreSQL 16.15 schemas, including views, foreign tables and standalone composites. The effective path includes implicit catalog and temporary schemas.",
+        "Lookup is stable. Missing a required source excludes creation without selecting the first SQLSTATE."
+      ],
+      "missingCopySource": [
+        "copytest"
+      ],
+      "profile": "sqlean-pg16-schema-table-create-v0.1",
+      "refutation": "table-copy-source",
+      "status": "invalid"
+    }
+  ],
+  "serverVersion": 160015
+}

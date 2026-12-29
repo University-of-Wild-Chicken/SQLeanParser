@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import psycopg
 
+from check_cursor_ordinals_cli import query
 from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_initial_scalar_calls_cli import typed
 from check_postgresql_cli import connection
@@ -108,7 +109,8 @@ def verify(conn, path, sql, original, counts):
     row, = typed(EXE, [sql], path)
     model = row["static"]
     if original is not None:
-        assert model == original["static"] and row["canonical"] == original["canonical"]
+        from check_cursor_declaration_cli import spelling
+        assert model == spelling(original["static"], row["source"]) and row["canonical"] == original["canonical"]
     contract = model["staticContract"]
     checked = invoke(["--assurance", "checked", "--schema", str(path)], stdin=sql)
     result = json.loads(checked.stdout)
@@ -116,6 +118,26 @@ def verify(conn, path, sql, original, counts):
     if "excluded" in contract:
         assert model["status"] == "invalid" and result["status"] == "rejected"
         assert model["diagnostic"]["code"] == result["diagnostic"]["code"] == contract["excluded"]
+    elif contract["command"] == "close-all":
+        assert model["status"] == "valid" and result["status"] == "checked"
+        assert model["outputColumns"] == result["outputColumns"] == []
+        assert "outputCursorState" not in model and "outputCursorState" not in result
+    elif contract["command"] in ("fetch", "move", "close"):
+        from check_cursor_scan_effects_cli import PROFILE, prior_report, target
+        assert prior_report(model)["staticContract"] == contract
+        assert result["status"] == "checked" and result["profile"] == PROFILE
+        assert result["cursorEffect"] == model["cursorEffect"] == target(row["ast"])
+        assert "outputCursorState" not in result
+    elif "cursorDeclaration" in model:
+        opened = not contract["needsActiveTransaction"]
+        assert model["cursorDeclaration"] == result["cursorDeclaration"]
+        assert model["cursorDeclaration"]["opened"] == opened
+        if opened:
+            assert model["status"] == "valid" and result["status"] == "checked"
+            assert model["outputCursorState"]["cursors"][0]["committed"]
+        else:
+            assert model["status"] == "invalid" and result["status"] == "rejected"
+            assert model["diagnostic"]["code"] == result["diagnostic"]["code"] == "postgresql.25P01"
     else:
         assert model["status"] == result["status"] == "unsupported"
         assert model["diagnostic"]["code"] == result["diagnostic"]["code"] == "cursor_environment"
@@ -158,9 +180,14 @@ def boundary(conn, path):
                     except psycopg.Error as exc:
                         observed = exc.sqlstate
                 assert observed == ("55000" if first or size else "00000")
-                report = supplied(path, sql, snapshot(path, "NO SCROLL", "after"))
-                code = "cursor_no_scroll" if first else "cursor_scroll_evidence"
-                assert report["diagnostic"]["code"] == code
+                declaration_sql = "DECLARE witness_1 NO SCROLL CURSOR FOR " + query(size)
+                opened = supplied(path, declaration_sql, dict(cursors=[], readOnly=False, transaction="active"))
+                moved = supplied(path, "MOVE ALL FROM witness_1", opened["outputCursorState"])
+                report = supplied(path, sql, moved["outputCursorState"])
+                if observed == "00000":
+                    assert report["status"] == "valid" and report["outputCursorState"] == moved["outputCursorState"]
+                else:
+                    assert report["status"] == "invalid" and report["diagnostic"]["code"] == "cursor_no_scroll"
     bad = dict(cursors=[], readOnly=False, transaction="failed")
     assert supplied(path, "CLOSE ALL", bad)["diagnostic"]["code"] == "cursor_failed_transaction"
 

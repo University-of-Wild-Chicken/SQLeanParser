@@ -1,0 +1,1332 @@
+{
+  "baseline": false,
+  "binarySha256": "45788af41f91910c0e1845242403c572e673d836bb9a7fc834f8f31e94549748",
+  "excluded": [
+    "CREATE FUNCTION f() RETURNS int[] LANGUAGE plpgsql AS $$BEGIN RETURN NULL; END$$",
+    "CREATE FUNCTION f() RETURNS void[] LANGUAGE plpgsql AS $$BEGIN RETURN 2; END$$",
+    "CREATE FUNCTION myinteq(int, int) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+    "CREATE FUNCTION myinteq(myint, other) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+    "CREATE FUNCTION myinteq(myint, myint) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql STRICT",
+    "CREATE FUNCTION myinteq(myint, myint) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $1::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+    "create or replace function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return false;\n  else\n    return coalesce($1::int,2) = coalesce($2::int, 0);\n  end if;\nend;\n$$ language plpgsql immutable;"
+  ],
+  "excludedNames": [
+    [
+      "CREATE FUNCTION myinteq(_reserved, _reserved) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "CREATE FUNCTION \"myinteq\"(\"_reserved\", \"_reserved\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ],
+    [
+      "CREATE FUNCTION myinteq(pg_probe, pg_probe) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "CREATE FUNCTION \"myinteq\"(\"pg_probe\", \"pg_probe\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ],
+    [
+      "CREATE FUNCTION myinteq(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "CREATE FUNCTION \"myinteq\"(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ]
+  ],
+  "excludedSha256": "f2ef5a647ed8e264970f490ee66c96ea79df8eea84836d35033e0b45214bb5c8",
+  "observations": [
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Set search_path to public, pg_catalog before CREATE. The array belongs to the public domain named void. The built-in void type still has no array."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "rule": "missing-array",
+          "scope": "If given a concrete nullable array result type, RETURN NULL reaches a return and accepts untyped NULL. Stock PostgreSQL has no void[] result type. No compilation or invocation is certified.",
+          "sqlstate": "42704",
+          "stage": "signature"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "rule": "missing-array",
+            "scope": "If given a concrete nullable array result type, RETURN NULL reaches a return and accepts untyped NULL. Stock PostgreSQL has no void[] result type. No compilation or invocation is certified.",
+            "sqlstate": "42704",
+            "stage": "signature"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "reachesReturn": true,
+              "rule": "return-null",
+              "value": null
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "array": true,
+              "name": "void",
+              "position": "result"
+            },
+            "obligations": [
+              "Replace the missing void array result with a concrete nullable array type.",
+              "Register and compile the resulting declaration before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "void",
+          "installation": "supplied-domain",
+          "result": "domain[]",
+          "rule": "return-null",
+          "schema": "public",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            null
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [],
+        "arrayOid": 16387,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": true,
+        "domain": "void",
+        "domainOid": 16388,
+        "function": "f",
+        "functionOid": 16389,
+        "initial": {
+          "message": "type \"void[]\" does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16387,
+        "searchPath": [
+          "public",
+          "pg_catalog"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "320b2a06125159fbebb4bc53f52697095d51a37f141de2189f4b78f45ad38ad7",
+        "validatorOid": 13665,
+        "values": [
+          null
+        ]
+      },
+      "source": {
+        "arguments": [],
+        "arrayOid": 16384,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": true,
+        "domain": "void",
+        "domainOid": 16385,
+        "function": "f",
+        "functionOid": 16386,
+        "initial": {
+          "message": "type \"void[]\" does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16384,
+        "searchPath": [
+          "public",
+          "pg_catalog"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "320b2a06125159fbebb4bc53f52697095d51a37f141de2189f4b78f45ad38ad7",
+        "validatorOid": 13665,
+        "values": [
+          null
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Both inputs have the same named domain and may independently be NULL or any int4 value. The two casts discard the domain without changing its representation."
+        ],
+        "independentBody": {
+          "bothNull": true,
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "fallback": null,
+          "requiresBinaryInt4": "myint",
+          "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+          "stage": "on-entry"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "bothNull": true,
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "fallback": null,
+            "requiresBinaryInt4": "myint",
+            "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "bothNull": true,
+              "comparisonTypeOid": 23,
+              "resultTypeOid": 16,
+              "rule": "integer-equality",
+              "singleNullReplacement": null
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "arguments": [
+                1,
+                2
+              ],
+              "array": false,
+              "name": "myint",
+              "position": "inputs"
+            },
+            "obligations": [
+              "Resolve both input positions to the same ordinary scalar type in a supplied catalog.",
+              "Provide a binary cast from that type to pg_catalog.int4 with its ordinary integer representation.",
+              "Register and compile the declaration with unshadowed integer equality before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "myint",
+          "installation": "supplied-domain",
+          "result": "boolean",
+          "rule": "integer-equality",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            null,
+            false,
+            true
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [
+          16394,
+          16394
+        ],
+        "arrayOid": 16393,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16394,
+        "function": "myinteq",
+        "functionOid": 16395,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "3812579e279c861ef673e4d865e20e8014be018381daf00663a19409096229da",
+        "validatorOid": 13665,
+        "values": [
+          true,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "source": {
+        "arguments": [
+          16391,
+          16391
+        ],
+        "arrayOid": 16390,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16391,
+        "function": "myinteq",
+        "functionOid": 16392,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "b170ecae934e0344d1b4c2a0898bd1236b82ab59e48d16760b7bb5749ea05b58",
+        "validatorOid": 13665,
+        "values": [
+          true,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Both inputs have the same named domain and may independently be NULL or any int4 value. The two casts discard the domain without changing its representation."
+        ],
+        "independentBody": {
+          "bothNull": true,
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "fallback": null,
+          "requiresBinaryInt4": "myint",
+          "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+          "stage": "on-entry"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "bothNull": true,
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "fallback": null,
+            "requiresBinaryInt4": "myint",
+            "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "bothNull": true,
+              "comparisonTypeOid": 23,
+              "resultTypeOid": 16,
+              "rule": "integer-equality",
+              "singleNullReplacement": null
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "arguments": [
+                1,
+                2
+              ],
+              "array": false,
+              "name": "myint",
+              "position": "inputs"
+            },
+            "obligations": [
+              "Resolve both input positions to the same ordinary scalar type in a supplied catalog.",
+              "Provide a binary cast from that type to pg_catalog.int4 with its ordinary integer representation.",
+              "Register and compile the declaration with unshadowed integer equality before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "myint",
+          "installation": "supplied-domain",
+          "result": "boolean",
+          "rule": "integer-equality",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            null,
+            false,
+            true
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [
+          16400,
+          16400
+        ],
+        "arrayOid": 16399,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16400,
+        "function": "myinteq",
+        "functionOid": 16401,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "3812579e279c861ef673e4d865e20e8014be018381daf00663a19409096229da",
+        "validatorOid": 13665,
+        "values": [
+          true,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "source": {
+        "arguments": [
+          16397,
+          16397
+        ],
+        "arrayOid": 16396,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16397,
+        "function": "myinteq",
+        "functionOid": 16398,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "b170ecae934e0344d1b4c2a0898bd1236b82ab59e48d16760b7bb5749ea05b58",
+        "validatorOid": 13665,
+        "values": [
+          true,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Both inputs have the same named domain and may independently be NULL or any int4 value. The two casts discard the domain without changing its representation."
+        ],
+        "independentBody": {
+          "bothNull": false,
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "fallback": null,
+          "requiresBinaryInt4": "myint",
+          "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+          "stage": "on-entry"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "bothNull": false,
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "fallback": null,
+            "requiresBinaryInt4": "myint",
+            "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "bothNull": false,
+              "comparisonTypeOid": 23,
+              "resultTypeOid": 16,
+              "rule": "integer-equality",
+              "singleNullReplacement": null
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "arguments": [
+                1,
+                2
+              ],
+              "array": false,
+              "name": "myint",
+              "position": "inputs"
+            },
+            "obligations": [
+              "Resolve both input positions to the same ordinary scalar type in a supplied catalog.",
+              "Provide a binary cast from that type to pg_catalog.int4 with its ordinary integer representation.",
+              "Register and compile the declaration with unshadowed integer equality before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "myint",
+          "installation": "supplied-domain",
+          "result": "boolean",
+          "rule": "integer-equality",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            null,
+            false,
+            true
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [
+          16406,
+          16406
+        ],
+        "arrayOid": 16405,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16406,
+        "function": "myinteq",
+        "functionOid": 16407,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "a7b010d4f39240ecc7c0aa3512cc630446cb4ef13f57147b6d4961db6a8fc744",
+        "validatorOid": 13665,
+        "values": [
+          false,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "source": {
+        "arguments": [
+          16403,
+          16403
+        ],
+        "arrayOid": 16402,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16403,
+        "function": "myinteq",
+        "functionOid": 16404,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "73d9abdfc6b12211029db64546f4eeeb4e745dc8b19ff54f9462fb5b90aa0d8f",
+        "validatorOid": 13665,
+        "values": [
+          false,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Both inputs have the same named domain and may independently be NULL or any int4 value. The two casts discard the domain without changing its representation."
+        ],
+        "independentBody": {
+          "bothNull": false,
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "fallback": 0,
+          "requiresBinaryInt4": "myint",
+          "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+          "stage": "on-entry"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "bothNull": false,
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "fallback": 0,
+            "requiresBinaryInt4": "myint",
+            "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "bothNull": false,
+              "comparisonTypeOid": 23,
+              "resultTypeOid": 16,
+              "rule": "integer-equality",
+              "singleNullReplacement": 0
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "arguments": [
+                1,
+                2
+              ],
+              "array": false,
+              "name": "myint",
+              "position": "inputs"
+            },
+            "obligations": [
+              "Resolve both input positions to the same ordinary scalar type in a supplied catalog.",
+              "Provide a binary cast from that type to pg_catalog.int4 with its ordinary integer representation.",
+              "Register and compile the declaration with unshadowed integer equality before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "myint",
+          "installation": "supplied-domain",
+          "result": "boolean",
+          "rule": "integer-equality",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            false,
+            true
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [
+          16412,
+          16412
+        ],
+        "arrayOid": 16411,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16412,
+        "function": "myinteq",
+        "functionOid": 16413,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "57f8d6c0b485397dc8641078027bf03958d20791a7339c26cdc07b58d611f024",
+        "validatorOid": 13665,
+        "values": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      },
+      "source": {
+        "arguments": [
+          16409,
+          16409
+        ],
+        "arrayOid": 16408,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "myint",
+        "domainOid": 16409,
+        "function": "myinteq",
+        "functionOid": 16410,
+        "initial": {
+          "message": "type myint does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "3c33755e426630335fedcb0c2983e5e17939d14a67d66c0cc17f5f8c806395df",
+        "validatorOid": 13665,
+        "values": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Set search_path to public, pg_catalog before CREATE. The array belongs to the public domain named void. The built-in void type still has no array."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "rule": "missing-array",
+          "scope": "If given a concrete nullable array result type, RETURN NULL reaches a return and accepts untyped NULL. Stock PostgreSQL has no void[] result type. No compilation or invocation is certified.",
+          "sqlstate": "42704",
+          "stage": "signature"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "rule": "missing-array",
+            "scope": "If given a concrete nullable array result type, RETURN NULL reaches a return and accepts untyped NULL. Stock PostgreSQL has no void[] result type. No compilation or invocation is certified.",
+            "sqlstate": "42704",
+            "stage": "signature"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "reachesReturn": true,
+              "rule": "return-null",
+              "value": null
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "array": true,
+              "name": "void",
+              "position": "result"
+            },
+            "obligations": [
+              "Replace the missing void array result with a concrete nullable array type.",
+              "Register and compile the resulting declaration before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "void",
+          "installation": "supplied-domain",
+          "result": "domain[]",
+          "rule": "return-null",
+          "schema": "public",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            null
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [],
+        "arrayOid": 16417,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": true,
+        "domain": "void",
+        "domainOid": 16418,
+        "function": "other",
+        "functionOid": 16419,
+        "initial": {
+          "message": "type \"void[]\" does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16417,
+        "searchPath": [
+          "public",
+          "pg_catalog"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "320b2a06125159fbebb4bc53f52697095d51a37f141de2189f4b78f45ad38ad7",
+        "validatorOid": 13665,
+        "values": [
+          null
+        ]
+      },
+      "source": {
+        "arguments": [],
+        "arrayOid": 16414,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": true,
+        "domain": "void",
+        "domainOid": 16415,
+        "function": "other",
+        "functionOid": 16416,
+        "initial": {
+          "message": "type \"void[]\" does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16414,
+        "searchPath": [
+          "public",
+          "pg_catalog"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "320b2a06125159fbebb4bc53f52697095d51a37f141de2189f4b78f45ad38ad7",
+        "validatorOid": 13665,
+        "values": [
+          null
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Both inputs have the same named domain and may independently be NULL or any int4 value. The two casts discard the domain without changing its representation."
+        ],
+        "independentBody": {
+          "bothNull": true,
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "fallback": null,
+          "requiresBinaryInt4": "label_t",
+          "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+          "stage": "on-entry"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "bothNull": true,
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "fallback": null,
+            "requiresBinaryInt4": "label_t",
+            "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "bothNull": true,
+              "comparisonTypeOid": 23,
+              "resultTypeOid": 16,
+              "rule": "integer-equality",
+              "singleNullReplacement": null
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "arguments": [
+                1,
+                2
+              ],
+              "array": false,
+              "name": "label_t",
+              "position": "inputs"
+            },
+            "obligations": [
+              "Resolve both input positions to the same ordinary scalar type in a supplied catalog.",
+              "Provide a binary cast from that type to pg_catalog.int4 with its ordinary integer representation.",
+              "Register and compile the declaration with unshadowed integer equality before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "label_t",
+          "installation": "supplied-domain",
+          "result": "boolean",
+          "rule": "integer-equality",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            null,
+            false,
+            true
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [
+          16424,
+          16424
+        ],
+        "arrayOid": 16423,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "label_t",
+        "domainOid": 16424,
+        "function": "label_eq",
+        "functionOid": 16425,
+        "initial": {
+          "message": "type label_t does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "3812579e279c861ef673e4d865e20e8014be018381daf00663a19409096229da",
+        "validatorOid": 13665,
+        "values": [
+          true,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      },
+      "source": {
+        "arguments": [
+          16421,
+          16421
+        ],
+        "arrayOid": 16420,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "label_t",
+        "domainOid": 16421,
+        "function": "label_eq",
+        "functionOid": 16422,
+        "initial": {
+          "message": "type label_t does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "b170ecae934e0344d1b4c2a0898bd1236b82ab59e48d16760b7bb5749ea05b58",
+        "validatorOid": 13665,
+        "values": [
+          true,
+          true,
+          false,
+          null,
+          null,
+          false
+        ]
+      }
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 42704. In a separate fresh PostgreSQL 16.15 database, add just the named public domain over int4 with no constraints, default or NOT NULL. Install and compile this same PL/pgSQL declaration with check_function_bodies enabled.",
+          "Use the displayed effective search path, stock casts, operators, bootstrap privileges and default settings. Assume sufficient resources, no interfering hooks or later changes, and entry to this overload with evaluated arguments.",
+          "Both inputs have the same named domain and may independently be NULL or any int4 value. The two casts discard the domain without changing its representation."
+        ],
+        "independentBody": {
+          "bothNull": false,
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "fallback": 7,
+          "requiresBinaryInt4": "intlike",
+          "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+          "stage": "on-entry"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "bothNull": false,
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "fallback": 7,
+            "requiresBinaryInt4": "intlike",
+            "scope": "For two ordinary scalar inputs with binary casts to integer, return the indicated Boolean on two NULLs. Otherwise compare as integers with the indicated optional NULL replacement.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditionalResult": {
+              "bothNull": false,
+              "comparisonTypeOid": 23,
+              "resultTypeOid": 16,
+              "rule": "integer-equality",
+              "singleNullReplacement": 7
+            },
+            "conditions": [
+              "Fresh PostgreSQL 16.15 database with the stock pg_catalog type and array OIDs, an empty public schema, the default search path and PL/pgSQL enabled.",
+              "The independent result assumes entry into this non-STRICT body after satisfying its type obligations. No compilation, invocation or stored function is certified."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "signature",
+            "missingType": {
+              "arguments": [
+                1,
+                2
+              ],
+              "array": false,
+              "name": "intlike",
+              "position": "inputs"
+            },
+            "obligations": [
+              "Resolve both input positions to the same ordinary scalar type in a supplied catalog.",
+              "Provide a binary cast from that type to pg_catalog.int4 with its ordinary integer representation.",
+              "Register and compile the declaration with unshadowed integer equality before invocation."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "signatureEntry": {
+          "baseTypeOid": 23,
+          "compiled": true,
+          "domain": "intlike",
+          "installation": "supplied-domain",
+          "result": "boolean",
+          "rule": "integer-equality",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "sqlstate": "00000",
+          "values": [
+            false,
+            true
+          ]
+        },
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonical": {
+        "arguments": [
+          16430,
+          16430
+        ],
+        "arrayOid": 16429,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "intlike",
+        "domainOid": 16430,
+        "function": "probe",
+        "functionOid": 16431,
+        "initial": {
+          "message": "type intlike does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "8eb7fc19eab1c3e09e9b34c9167c35393cf1221ce810cfe7f41e696f83737d0a",
+        "validatorOid": 13665,
+        "values": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "source": {
+        "arguments": [
+          16427,
+          16427
+        ],
+        "arrayOid": 16426,
+        "baseTypeOid": 23,
+        "checkFunctionBodies": true,
+        "defaultPathStillMissing": false,
+        "domain": "intlike",
+        "domainOid": 16427,
+        "function": "probe",
+        "functionOid": 16428,
+        "initial": {
+          "message": "type intlike does not exist",
+          "sqlstate": "42704"
+        },
+        "languageOid": 13666,
+        "resultOid": 16,
+        "searchPath": [
+          "pg_catalog",
+          "public"
+        ],
+        "sqlstate": "00000",
+        "storedBodySha256": "5e5c1813ebc57032919e48b186cdddb34f10397b79a8ac236890524ac02a1da3",
+        "validatorOid": 13665,
+        "values": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    [
+      "CREATE FUNCTION f() RETURNS void[] LANGUAGE plpgsql AS $$BEGIN RETURN NULL; END$$",
+      "CREATE FUNCTION \"f\"() RETURNS \"void\"[] LANGUAGE plpgsql AS 'BEGIN RETURN NULL; END';"
+    ],
+    [
+      "CREATE FUNCTION myinteq(myint, myint) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "CREATE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ],
+    [
+      "create function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "CREATE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ],
+    [
+      "create or replace function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return false;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "CREATE OR REPLACE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN FALSE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ],
+    [
+      "create or replace function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return false;\n  else\n    return coalesce($1::int,0) = coalesce($2::int, 0);\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "CREATE OR REPLACE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN FALSE; ELSE RETURN (COALESCE(CAST($1 AS INTEGER), 0) = COALESCE(CAST($2 AS INTEGER), 0)); END IF; END';"
+    ],
+    [
+      "CREATE FUNCTION public.other() RETURNS void[] LANGUAGE plpgsql AS $$BEGIN RETURN NULL; END$$",
+      "CREATE FUNCTION \"public\".\"other\"() RETURNS \"void\"[] LANGUAGE plpgsql AS 'BEGIN RETURN NULL; END';"
+    ],
+    [
+      "CREATE FUNCTION public.label_eq(label_t, label_t) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "CREATE FUNCTION \"public\".\"label_eq\"(\"label_t\", \"label_t\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';"
+    ],
+    [
+      "create or replace function probe(intlike, intlike) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return false;\n  else\n    return coalesce($1::int,7) = coalesce($2::int, 7);\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "CREATE OR REPLACE FUNCTION \"probe\"(\"intlike\", \"intlike\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN FALSE; ELSE RETURN (COALESCE(CAST($1 AS INTEGER), 7) = COALESCE(CAST($2 AS INTEGER), 7)); END IF; END';"
+    ]
+  ],
+  "pairsSha256": "f9f817d896fb9e8eb7ea18bfb5bc8aebd632197a9a6f81b75e3c226bc7453be8",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorCallersSha256": "534ad671d242f625b5d2c82e92466ba84c72c6f60b23a1a6fe71e8eaf62922b5",
+  "serverVersion": 160015
+}

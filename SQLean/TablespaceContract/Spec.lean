@@ -33,6 +33,41 @@ def free (s : State) := s.externalObjectClear.filter fun n => !s.entries.any (fu
 def canonicalLocation (s : String) := s.startsWith "/" && !s.contains (Char.ofNat 0) && s.utf8ByteSize ≤ 900 &&
   ((s.splitOn "/").drop 1).all (fun part => !part.isEmpty && part != "." && part != "..")
 
+private def digitsIn (radix : Nat) (digits : String) : Option Nat := do
+  guard (!digits.isEmpty)
+  let mut n := 0
+  for c in digits.toLower.toList do
+    let digit := if c.isDigit then c.toNat - '0'.toNat
+      else if 'a' ≤ c && c ≤ 'f' then c.toNat - 'a'.toNat + 10 else radix
+    guard (digit < radix)
+    n := n * radix + digit
+  return n
+
+/-- PostgreSQL first scans a base-zero integer. Decimal points can
+trigger a second pass through the real parser, followed by nearest-even
+rounding. Restrict that path to exactly representable quarter steps. -/
+private def ioOption (cap : Nat) (negative : Bool) (text : String) : Option Bool := Id.run do
+  let within := fun n => (!negative || n == 0) && decide (n ≤ cap)
+  if text.toLower.startsWith "0x" then
+    let digits := (text.drop 2).toString
+    if digits.isEmpty then return some false
+    return (digitsIn 16 digits).map within
+  match text.splitOn "." with
+  | [whole] =>
+    if !whole.toList.all Char.isDigit then return none
+    let base := if whole.startsWith "0" then 8 else 10
+    return some ((digitsIn base whole).any within)
+  | [whole,fraction] =>
+    if whole.length > 6 || fraction.length > 6 then return none
+    let some n := whole.toNat? | return none
+    let some frac := fraction.toNat? | return none
+    if whole.startsWith "0" && (digitsIn 8 whole).isNone then return some false
+    let scale := 10 ^ fraction.length
+    if frac * 4 % scale != 0 then return none
+    let up := frac * 2 > scale || (frac * 2 == scale && n % 2 == 1)
+    return some (within (if up then n+1 else n))
+  | _ => return none
+
 /-- Signed plain decimal spellings and conservative finite real magnitudes.
 Other PostgreSQL numeric input forms require float8 or GUC input semantics. -/
 def optionOK (cap : Nat) (o : TablespaceOption) : Option Bool := Id.run do
@@ -41,13 +76,11 @@ def optionOK (cap : Nat) (o : TablespaceOption) : Option Bool := Id.run do
   let io := ["effective_io_concurrency","maintenance_io_concurrency"].contains o.name
   unless cost || io do return some false
   let some orig := o.value | return some false
+  let orig := orig.trimAscii.toString
   let negative := orig.startsWith "-"
   let text := if negative || orig.startsWith "+" then (orig.drop 1).toString else orig
   if text.isEmpty || text.utf8ByteSize > 48 then return none
-  if io then
-    if text.length > 1 && text.startsWith "0" then return none
-    let some n := text.toNat? | return none
-    return some ((!negative || n == 0) && n ≤ cap)
+  if io then return ioOption cap negative text
   let parts := text.splitOn "."
   if parts.length > 2 || !parts.all (fun p => p.toList.all Char.isDigit) then return none
   let all := String.join parts
@@ -123,6 +156,13 @@ inductive Transition (s : State) (ctx : RoleContract.State) (actor : RoleContrac
       (userSpace : e.pinned = false) (clear : e.occupied = false) :
       Transition s ctx actor ⟨e.name,.drop guarded⟩ {s with entries := s.entries.filter (·.name != e.name)}
   | missing (absent : s.entries.any (·.name == name) = false) : Transition s ctx actor ⟨name,.drop true⟩ s
+
+theorem option_failure_excludes (rejected : optionRules s os reset = false)
+    (step : Transition s ctx actor ⟨name,.options reset os⟩ after) : False := by
+  cases step with
+  | edit _ _ _ fields =>
+    rw [rejected] at fields
+    contradiction
 
 structure Certificate (schema : Option SchemaContract.Context) (roles : Option RoleContract.Catalog)
     (state : Option State) (cmd : TablespaceDDL) where

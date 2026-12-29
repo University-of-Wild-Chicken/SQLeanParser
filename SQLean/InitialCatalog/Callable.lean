@@ -110,12 +110,14 @@ private def operatorNames : List Name :=
     "~~", "~~*"]
 -- END stock inventory
 
-private def initial : State :=
+def stockOperator (name : Name) : Bool := operatorNames.contains name
+
+def initial : State :=
   let catalog : ConversionContract.State :=
     {superuser := true, searchPath := ["pg_catalog","public"], usableSchemas := schemas
      closedTypes := types.map (·.name), closedFunctions := supports.map (·.name)
      types, functions := supports, languages := [], casts := [], transforms := []}
-  {objects := ⟨catalog,schemas,[],[],[]⟩, database := "postgres", schemas, createSchemas := schemas
+  {objects := ⟨catalog,schemas,[],[],[],none⟩, database := "postgres", schemas, createSchemas := schemas
    creationSchema := some "public", strictFunctions, variadicFunctions := variadics
    binaryCoercions := [], freshOids := [16384,16385,16386], stockRoutineAcl := true, aggregateRows := []}
 
@@ -407,12 +409,20 @@ private def checkTransitionArity (s : State) (r : OpMemberRef) (decl : Aggregate
       (!sig.types.isEmpty || [20,21,23,700,701,790,1186,1700].contains st.oid) then
     throw (.sql "42883")
 
+/-- These rows are needed only to resolve operands before looking up
+the procedure. They make no claim about other operators on these types. -/
+private def distanceOperands : List Ty := [
+    ⟨1082,"pg_catalog","date","b",true,true,true,true,some 1182,false,4,true,"i"⟩,
+    ⟨1083,"pg_catalog","time","b",true,true,true,true,some 1183,false,8,true,"d"⟩,
+    ⟨1186,"pg_catalog","interval","b",true,true,true,true,some 1187,false,16,false,"d"⟩]
+
 private def simpleOperatorOption (o : DefinitionOption) : Bool :=
   match o.name,o.value with
   | "leftarg",some (.name [n]) | "rightarg",some (.name [n])
   | "procedure",some (.name [n]) | "function",some (.name [n])
   | "restrict",some (.name [n]) | "join",some (.name [n]) => ConversionContract.nameOk n
-  | "leftarg",some (.keyword "timestamp") | "rightarg",some (.keyword "timestamp") => true
+  | "leftarg",some (.keyword k) | "rightarg",some (.keyword k) =>
+    ["text","time","timestamp","interval","int","integer","smallint","bigint","real"].contains k
   | "commutator",some (.operator [n]) | "commutator",some (.string n) => validOperator n
   | _,_ => false
 
@@ -440,11 +450,11 @@ private def absentImplementation? (obj : OpMemberRef) (opts : List DefinitionOpt
   guard (!routineNames.contains fn && !fn.startsWith "_pg_")
   let left ← (refOption initial (← get opts "leftarg")).toOption
   let right ← (refOption initial (← get opts "rightarg")).toOption
-  let known := "anyarray" :: leftOperands.map (·.name)
+  let known := (distanceOperands ++ leftOperands ++ types).map (·.name)
   guard (known.contains left.name && (known.contains right.name || !catalogNames.contains right.name))
   let c := initial.objects.catalog
   let extra := if catalogNames.contains right.name then [] else [right.name]
-  let catalog := {c with types := leftOperands ++ c.types
+  let catalog := {c with types := distanceOperands ++ leftOperands ++ c.types
                          closedTypes := (extra ++ known ++ c.closedTypes).eraseDups
                          closedFunctions := fn :: c.closedFunctions}
   let s := {initial with objects := {initial.objects with catalog}}
@@ -454,6 +464,17 @@ private def absentImplementation? (obj : OpMemberRef) (opts : List DefinitionOpt
     | .error (.sql "42883") => return ⟨s,coherent,"42883",.inr rfl,fail⟩
     | _ => none
   else none
+
+/-- A well-formed SORTOP name does not need to resolve until after the
+input signature. Keep successful signatures subject to the full checker. -/
+private def simpleSorted (opts : List DefinitionOption) : Bool :=
+  (opts.map (·.name)).Nodup && ["sortop","sfunc","stype"].all (fun k => (get opts k).isSome) &&
+    opts.all fun o => match o.name,o.value with
+    | "sortop",some (.operator [op]) => validOperator op
+    | "sfunc",some (.name [n]) | "stype",some (.name [n])
+    | "combinefunc",some (.name [n]) => ConversionContract.nameOk n
+    | "parallel",some (.name [n]) => ["safe","restricted","unsafe"].contains n
+    | _,_ => false
 
 def evaluate (cmd : CallableDefinition) : Result Output := do
   let result ← match cmd with
@@ -471,6 +492,9 @@ def evaluate (cmd : CallableDefinition) : Result Output := do
         | .legacy => []
         | .arguments direct ordered => direct ++ ordered.getD []
       let s ← projection r args opts false
+      if simpleSorted opts && (decl matches .arguments [_] none) then
+        let _ ← creation s r
+        let _ ← signature s decl opts
       checkTransitionArity s r decl opts
       aggregateOutput s replace r decl opts
   covered (legal result.after) "consistent successor catalog"

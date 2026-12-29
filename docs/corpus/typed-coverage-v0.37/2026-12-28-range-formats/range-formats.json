@@ -1,0 +1,141 @@
+{
+  "binarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+  "cases": 28363,
+  "driverSha256": "b3ddf2d17e7ff5aabb1004641b655fc4e9f0f1d3d60e539cb23b9307bb53607b",
+  "nativeSha256": "7544416710031d39ed1eb1a3fd21700078332b6dafefac9287eb1d0cb7a56fe3",
+  "pending": [],
+  "pendingFields": [
+    "sql",
+    "sqlstate",
+    "reason"
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcomes": {
+        "invalid": 25600,
+        "valid": 2763
+      },
+      "prior": {
+        "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+        "deferredSha256": "41c138ddee527e40017ec8150469548524ab801aec98fe190892facd4dcae751",
+        "reportsSha256": "29ce1eb525a32f7be6c4cf03f73d53a3a8a9709b13fa4a2c89c1ae8f61bb15d5",
+        "resolvedByTypeAndState": {
+          "datemultirange/22000": 6,
+          "datemultirange/22007": 138,
+          "datemultirange/22008": 40,
+          "datemultirange/22009": 7,
+          "datemultirange/22023": 1,
+          "datemultirange/22P02": 2,
+          "daterange/00000": 6,
+          "daterange/22000": 1,
+          "daterange/22007": 197,
+          "daterange/22008": 50,
+          "daterange/22009": 6,
+          "daterange/22023": 2,
+          "nummultirange/00000": 118,
+          "nummultirange/22000": 234,
+          "nummultirange/22003": 34,
+          "nummultirange/22P02": 141,
+          "numrange/00000": 128,
+          "numrange/22000": 102,
+          "numrange/22003": 11,
+          "numrange/22P02": 47,
+          "tsmultirange/22000": 1,
+          "tsmultirange/22007": 67,
+          "tsmultirange/22008": 66,
+          "tsmultirange/22009": 6,
+          "tsmultirange/22023": 3,
+          "tsrange/00000": 1,
+          "tsrange/22000": 4,
+          "tsrange/22007": 101,
+          "tsrange/22008": 102,
+          "tsrange/22009": 11,
+          "tsrange/22023": 8,
+          "tstzmultirange/22007": 81,
+          "tstzmultirange/22008": 54,
+          "tstzmultirange/22009": 5,
+          "tstzmultirange/22023": 8,
+          "tstzrange/00000": 1,
+          "tstzrange/22000": 1,
+          "tstzrange/22007": 115,
+          "tstzrange/22008": 68,
+          "tstzrange/22009": 17,
+          "tstzrange/22023": 6
+        },
+        "transitions": {
+          "unchanged": 26366,
+          "unsupported/invalid": 1743,
+          "unsupported/valid": 254
+        }
+      },
+      "remainingByReason": {},
+      "reportsSha256": "cf903cdacacd2ae112eb4a9666e99491a4631643c8af4f671f11e0f069ec10f6"
+    },
+    "fresh": {
+      "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcomes": {
+        "invalid": 25600,
+        "valid": 2763
+      },
+      "prior": {
+        "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+        "deferredSha256": "41c138ddee527e40017ec8150469548524ab801aec98fe190892facd4dcae751",
+        "reportsSha256": "29ce1eb525a32f7be6c4cf03f73d53a3a8a9709b13fa4a2c89c1ae8f61bb15d5",
+        "resolvedByTypeAndState": {
+          "datemultirange/22000": 6,
+          "datemultirange/22007": 138,
+          "datemultirange/22008": 40,
+          "datemultirange/22009": 7,
+          "datemultirange/22023": 1,
+          "datemultirange/22P02": 2,
+          "daterange/00000": 6,
+          "daterange/22000": 1,
+          "daterange/22007": 197,
+          "daterange/22008": 50,
+          "daterange/22009": 6,
+          "daterange/22023": 2,
+          "nummultirange/00000": 118,
+          "nummultirange/22000": 234,
+          "nummultirange/22003": 34,
+          "nummultirange/22P02": 141,
+          "numrange/00000": 128,
+          "numrange/22000": 102,
+          "numrange/22003": 11,
+          "numrange/22P02": 47,
+          "tsmultirange/22000": 1,
+          "tsmultirange/22007": 67,
+          "tsmultirange/22008": 66,
+          "tsmultirange/22009": 6,
+          "tsmultirange/22023": 3,
+          "tsrange/00000": 1,
+          "tsrange/22000": 4,
+          "tsrange/22007": 101,
+          "tsrange/22008": 102,
+          "tsrange/22009": 11,
+          "tsrange/22023": 8,
+          "tstzmultirange/22007": 81,
+          "tstzmultirange/22008": 54,
+          "tstzmultirange/22009": 5,
+          "tstzmultirange/22023": 8,
+          "tstzrange/00000": 1,
+          "tstzrange/22000": 1,
+          "tstzrange/22007": 115,
+          "tstzrange/22008": 68,
+          "tstzrange/22009": 17,
+          "tstzrange/22023": 6
+        },
+        "transitions": {
+          "unchanged": 26366,
+          "unsupported/invalid": 1743,
+          "unsupported/valid": 254
+        }
+      },
+      "remainingByReason": {},
+      "reportsSha256": "cf903cdacacd2ae112eb4a9666e99491a4631643c8af4f671f11e0f069ec10f6"
+    }
+  },
+  "sampleSha256": "16b1f3600ffdbf4db25fc66ad1943aeacf14ad7da91d9e5398e585808a2bae25",
+  "serverVersion": 160015
+}

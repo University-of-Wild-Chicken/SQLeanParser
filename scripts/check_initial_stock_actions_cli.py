@@ -481,6 +481,23 @@ def check_request(result, plan, executable=False):
             any("can fail" in c and "publisher" in c for c in result["externalConditions"]), result)
 
 
+def check_local_replication(binary, text, schema, supplied, code, plan=None):
+    """Preserve the original catalog obligation. Never execute this text."""
+    for tier in ("contract", "checked"):
+        row = assurance(binary, text, tier, schema)
+        if tier == "contract":
+            require(row == supplied, ("typed/direct mismatch", text))
+        require(row["priorDiagnostic"]["code"] == "replication.catalog"
+                and row["staticContract"]["obstruction"] is None and row["externalConditions"]
+                and "outputReplicationState" not in row and "replicationTransition" not in row, row)
+        if code == "request":
+            check_request(row, plan, tier == "checked")
+        else:
+            require(code in {"42602", "42809"} and row["diagnostic"]["code"] == "postgresql." + code
+                    and row["status"] == ("invalid" if tier == "contract" else "rejected")
+                    and "subscriptionRequest" not in row, (text, row))
+
+
 def check(result, record, text, before, executable=False):
     code, _, effect = record
     valid = code == "00000"
@@ -526,8 +543,47 @@ def check(result, record, text, before, executable=False):
             result.get("catalogUnchanged", False) == same, text)
 
 
+def check_subscription_exclusion(binary, sql, schema, supplied, obstruction):
+    # A contradiction needs no catalog. The first SQLSTATE still depends on
+    # the separate initial-database observations checked by the caller.
+    for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+        reply = assurance(binary, sql, tier, schema)
+        if tier == "contract":
+            require(reply == supplied, (sql, supplied, reply))
+        proof = reply["staticContract"]
+        require(reply["status"] == status and reply["diagnostic"]["code"] == "replication." + obstruction and
+                reply["refutation"] == "all-local-replication-catalogs" and
+                proof["kind"] == "replication-prerequisites" and proof["operation"] == "subscriptionCreate" and
+                proof["obstruction"] == obstruction and
+                "outputReplicationState" not in reply and "subscriptionRequest" not in reply, (sql, reply))
+
+
+FOREIGN_LAYOUTS = {
+    "CREATE FOREIGN TABLE def (n bigint DEFAULT 7 NOT NULL) SERVER handlerless":
+        ("def", "handlerless", [("n", "int8", None, True, 7)]),
+    "CREATE FOREIGN TABLE f (i smallint DEFAULT 1, t text) SERVER absent_server":
+        ("f", "absent_server", [("i", "int2", None, False, 1), ("t", "text", "default", False, None)]),
+}
+
+
+def check_foreign_layout(query, supplied, record):
+    from check_foreign_table_creation_cli import inspect
+    name, server, fields = FOREIGN_LAYOUTS[query]
+    plan = supplied["staticContract"]
+    columns = [dict(name=n, type=dict(name=t, modifier=-1, collation=coll),
+                    notNull=nn, defaultValue=value, options=[]) for n, t, coll, nn, value in fields]
+    # The initial database has no server. A conditional layout can still
+    # specify all columns without assuming the server exists.
+    require(record[0] == "42704" and plan["target"] == [name] and plan["server"] == server and
+            inspect(supplied) == dict(kind="createForeignTable", owner="current-user", arrayName="_" + name,
+                                      builtinUsage=[f[1] for f in fields], columns=columns,
+                                      options=[], postgresFdwOptions=True), (query, supplied, record))
+
+
 def main():
     from psycopg import pq
+    from check_initial_privilege_controls_cli import CASES as PRIVILEGE_INPUTS, check_compact
+    from check_replication_transitions_cli import check_decision
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
@@ -551,7 +607,13 @@ def main():
                 for tier in ("contract", "checked"):
                     check(assurance(args.binary, form, tier), record, form, before, tier == "checked")
                 supplied = typed(args.binary, form, empty)[0]
-                if form.startswith("DROP TABLE ") and supplied["profile"] == "sqlean-pg16-table-ddl-v0.1":
+                if "standaloneObjects" in supplied:
+                    from check_initial_standalone_objects_cli import restore as prior_object
+                    prior_object(supplied, record[0], fresh=result)
+                elif query.startswith("TRUNCATE ") or query in (CASES[12][0], CASES[51][0]):
+                    from check_initial_cast_inputs_cli import check_ddl
+                    check_ddl(supplied, record[0], query.startswith("TRUNCATE "))
+                elif form.startswith("DROP TABLE ") and supplied["profile"] == "sqlean-pg16-table-ddl-v0.1":
                     # The compact, unqualified DROP TABLE syntax admits
                     # an explicitly closed user-catalog projection.
                     expected = "valid" if form.startswith("DROP TABLE IF EXISTS ") else "invalid"
@@ -564,13 +626,56 @@ def main():
                             supplied["status"] == "invalid" and record[0] == "42701" and
                             supplied["diagnostic"]["code"] == "postgresql.42701" and
                             supplied["externalConditions"], (form, supplied))
+                elif query in FOREIGN_LAYOUTS:
+                    check_foreign_layout(query, supplied, record)
+                elif query in ("CREATE CAST (integer AS text) WITH INOUT", "CREATE CAST (text AS integer) WITH INOUT"):
+                    projection = supplied["conversionTransition"]
+                    require(record[0] == "00000" and supplied["status"] == "valid" and
+                            supplied["externalConditions"] and projection["before"]["casts"] == [] and
+                            projection["after"]["casts"] == [result["outputInitialChange"]["cast"]["row"]],
+                            (query, supplied))
+                elif query.startswith("ALTER POLICY "):
+                    require(record[0] == "42P01", (query, record))
+                    if form == query:
+                        access.check_missing_policy_target(args.binary, query, canonical, empty, query.split()[4], supplied)
+                    else:
+                        require(supplied == typed(args.binary, query, empty)[0], (form, supplied))
+                elif query.startswith("CREATE SUBSCRIPTION ") and record[0] in ("42601", "42710"):
+                    # The two disconnected startup contradictions and the
+                    # duplicate publication in the pinned stock-action set.
+                    why = "startup" if record[0] == "42601" else "publications"
+                    check_subscription_exclusion(args.binary, form, empty, supplied, why)
+                elif query.startswith("CREATE SUBSCRIPTION "):
+                    check_decision(supplied, record[0])
+                elif query.startswith("CREATE PUBLICATION "):
+                    check_local_replication(args.binary, form, empty, supplied, record[0])
+                elif query.startswith(("GRANT ", "REVOKE ")):
+                    check_compact(query, supplied)
+                elif query in {"ALTER LANGUAGE plpgsql OWNER TO CURRENT_USER", "ALTER LANGUAGE sql OWNER TO CURRENT_ROLE"}:
+                    require(record[0] == "00000" and supplied["status"] == "valid"
+                            and supplied["catalogUnchanged"] and supplied["externalConditions"]
+                            and supplied["priorDiagnostic"]["code"] == "object_owner.catalog"
+                            and supplied["outputInitialChange"] == result["outputInitialChange"], (query, supplied))
+                elif query in ("DROP TYPE pg_catalog.pg_roles", "DROP TYPE pg_catalog.pg_class"):
+                    from check_object_visibility_cli import restore
+                    require(record[0] == "2BP01" and restore(supplied, record[0])["status"] == "unsupported", query)
+                elif "addressLookup" in supplied:
+                    from check_stock_addresses_cli import restore
+                    restore(supplied, record[0])
+                    if record[0] == "00000":
+                        description = result["outputInitialDescription"]
+                        action = supplied["addressLookup"]
+                        require(all(action[k] == v for k, v in description["address"].items())
+                                and (action["before"], action["after"]) == (description["before"], description["after"]),
+                                (query, supplied))
                 else:
                     require(supplied["status"] == "unsupported",
                             ("fresh catalog assumptions used with explicit schema", form, supplied))
         for query, canonical, plan in requests:
             for form in (query, canonical):
                 result, stable = typed(args.binary, form)
-                require(stable == canonical and typed(args.binary, form, empty)[0]["status"] == "unsupported", form)
+                require(stable == canonical, form)
+                check_local_replication(args.binary, form, empty, typed(args.binary, form, empty)[0], "request", plan)
                 check_request(result, plan)
                 for tier in ("contract", "checked"):
                     check_request(assurance(args.binary, form, tier), plan, tier == "checked")
@@ -580,7 +685,6 @@ def main():
         from check_initial_ownership_cli import REVIEWED_STATES
         from check_initial_subscription_options_cli import DECISIONS
         from check_initial_cast_inputs_cli import CASES as CAST_INPUTS, check_supplied
-        from check_initial_privilege_controls_cli import CASES as PRIVILEGE_INPUTS
         from check_initial_type_inputs_cli import check_control
         additional = dict(CAST_INPUTS + PRIVILEGE_INPUTS)
         for query in GUARDS:
@@ -590,13 +694,25 @@ def main():
                 if query in dict(CAST_INPUTS):
                     check_supplied(query, supplied, additional[query])
                 else:
-                    require(supplied["status"] == "unsupported", query)
+                    check_compact(query, supplied)
                 continue
             result, canonical = typed(args.binary, query)
             expected = REVIEWED_STATES.get(query, DECISIONS.get(query, "unsupported"))
             require(result["status"] == typed(args.binary, canonical)[0]["status"] == expected, query)
             if query in REVIEWED_STATES:
-                require(typed(args.binary, query, empty)[0]["status"] == "unsupported", query)
+                compact = typed(args.binary, query, empty)[0]
+                if query.startswith(("COMMENT ON TYPE information_schema.", "ALTER EXTENSION plpgsql ADD ")):
+                    from check_stock_addresses_cli import restore
+                    restore(compact, "00000" if expected == "valid" else "42704")
+                elif query == "DROP TYPE pg_catalog.pg_roles CASCADE":
+                    from check_object_visibility_cli import restore
+                    require(expected == "invalid" and restore(compact, "2BP01")["status"] == "unsupported", query)
+                elif "standaloneObjects" in compact:
+                    from check_initial_standalone_objects_cli import restore as prior_object
+                    prior_object(compact, result.get("diagnostic", {}).get("code", "00000").removeprefix("postgresql."),
+                                 fresh=result)
+                else:
+                    require(compact["status"] == "unsupported", query)
     counts = dict(Counter(code for code, _, _ in records))
     require([digest(p.read_bytes()) for p in inputs] == hashes, "changed binary during replay")
     if args.report_json:

@@ -7,11 +7,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, ROOT, invoke
+from check_assurance_cli import EXE, EXIT_CODES, ROOT, invoke
 from check_plpgsql_query_cli import function
 from check_postgresql_cli import connection, sql_literal
 from check_postgresql_grammar_cli import require, strict_json
 from check_procedure_call_cli import canonical, native
+from plpgsql_dynamic_context import command_caller
 
 # The files supply the literal standalone test declarations. No test module
 # is evaluated. Both SQL texts must match the reviewed digest before use.
@@ -55,20 +56,37 @@ def declarations():
     return pairs
 
 
-def check(path, text, expected):
+def check(path, text, expected, *, family=None):
+    from check_plpgsql_creation_actions_cli import check_registration
     for tier in ("contract", "checked"):
         result = invoke(["--assurance", tier, "--schema", str(path)], stdin=text)
         row = strict_json(result.stdout)
-        state = ("valid" if tier == "contract" else "checked") if expected else "unsupported"
+        state = ("valid" if tier == "contract" else "checked") if expected or family else "unsupported"
         refused = isinstance(expected, tuple)
         if refused:
             state = "invalid" if tier == "contract" else "rejected"
             require(row["diagnostic"]["code"] == "postgresql." + expected[1], (text, row))
         binding = expected[0] if refused else expected
         require(result.returncode == EXIT_CODES[state] and row["status"] == state and
-                row["stage"] == "plpgsql-body" and row.get("dynamicCommandBinding") == binding and
-                row["creationAssurance"]["status"] == "unsupported", (text, row))
-        if refused:
+                row["stage"] == "plpgsql-body" and row.get("dynamicCommandBinding") == binding, (text, row))
+        check_registration(EXE, path, text, row["creationAssurance"])
+        if family:
+            # Only the reviewed helper frames get a conditional judgment.
+            # A single caller without its own command still has no binding.
+            schema, name = family.split(".")
+            rule = ("stock-probe" if name in STOCK else
+                    "jsonb-capture" if name in ("signed_capture", "values_capture") else "discard")
+            environments = [dict(tables=[], plpgsqlCommandText=q) for q in (COMMAND, "SELECT 7 AS a")]
+            if name in STOCK:
+                for env in environments:
+                    env["plpgsqlInitialCatalog"] = True
+            caller = command_caller(row)
+            plan = caller["staticContract"]
+            require(expected is None and row["commandContext"]["bindings"] == environments
+                    and plan["rule"] == rule and plan["specialization"]["schema"] == schema
+                    and plan["specialization"]["routine"] == name
+                    and "dynamicCommandBinding" not in caller, (family, row))
+        elif refused:
             require(row["evidence"] == "none" and row["externalConditions"], (text, row))
         elif expected:
             require(row["externalConditions"] and row["evidence"] ==
@@ -78,7 +96,7 @@ def check(path, text, expected):
         if tier == "contract":
             script = invoke(["--postgres-typed", "--schema", str(path)], stdin=text)
             item, = strict_json(script.stdout)["statements"]
-            require(item["static"]["status"] == "unsupported" and
+            require({k: v for k, v in item["static"].items() if k != "bodyAssurance"} == row["creationAssurance"] and
                     item["static"]["bodyAssurance"] == {k: v for k, v in row.items() if k != "creationAssurance"},
                     (text, item["static"], row))
 
@@ -118,7 +136,7 @@ def embedded(pg, supplied, empty):
             "d0b5fe02b9dc9767069f5a76503021933aeebefde3896e9e6603bd0612581276", "embedded helpers changed")
     for (_, target, setup), pair in zip(cases, pairs, strict=True):
         for text in pair:
-            check(empty, text, None)
+            check(empty, text, None, family=target)
             check(supplied, text, "argument")
             reply = native(pg, "BEGIN;" + setup + text.rstrip(";") +
                            ";SELECT " + target + "(" + sql_literal(COMMAND) + ");ROLLBACK;")
@@ -217,7 +235,7 @@ def main():
                 context["plpgsqlInitialCatalog"] = True
             vector.write_text(json.dumps(context))
             for text in pair:
-                check(empty, text, None)
+                check(empty, text, None, family="pg_temp." + name)
                 check(supplied, text, None if name in STOCK else "argument")
                 check(vector, text, "invocation")
                 if name in STOCK:

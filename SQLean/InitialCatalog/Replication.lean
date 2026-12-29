@@ -71,27 +71,7 @@ def admissible : ReplicationDDL → Bool
   | .subscriptionEnabled n _ | .subscriptionRefresh n _ | .subscriptionSkip n _
   | .subscriptionMembers n .. | .subscriptionOptions n _ | .subscriptionDrop n .. => nameOK n
 
-/-- Keyword entries of PQconninfoParse("") in the stock libpq 16 build,
-plus the accepted legacy alias requiressl. -/
-private def connKeys :=
-  ["service","user","password","passfile","channel_binding","connect_timeout",
-   "dbname","host","hostaddr","port","client_encoding","options","application_name",
-   "fallback_application_name","keepalives","keepalives_idle","keepalives_interval",
-   "keepalives_count","tcp_user_timeout","sslmode","sslcompression","sslcert","sslkey",
-   "sslcertmode","sslpassword","sslrootcert","sslcrl","sslcrldir","sslsni","requirepeer",
-   "require_auth","ssl_min_protocol_version","ssl_max_protocol_version","gssencmode",
-   "krbsrvname","gsslib","gssdelegation","replication","target_session_attrs",
-   "load_balance_hosts","requiressl"]
-
-/-- A bare word lacks an equals sign. An unrecognized single assignment
-is rejected by the connection string parser before publisher access. -/
-private def malformed (info : String) : Bool :=
-  let token := fun (s : String) => !s.isEmpty && s.toList.all
-    (fun c => c.toNat < 128 && (c.isAlphanum || c == '_'))
-  match info.splitOn "=" with
-  | [key] => token key
-  | [key,value] => token key && token value && !connKeys.contains key
-  | _ => false
+private abbrev malformed := ReplicationContract.Declaration.malformed
 
 private def slotIdentifier (n : String) : Bool :=
   nameOK n && n.toList.all (fun c => ('a' ≤ c && c ≤ 'z') || c.isDigit || c == '_')
@@ -122,7 +102,9 @@ private def admissionError (n info : String) (pubs : List Name)
 General transition failures keep their own dependent evidence. -/
 def special : ReplicationDDL → Option String
   | .subscriptionCreate n info pubs os =>
-    if nameOK n && pubs.length == 1 && pubs.all nameOK && malformed info &&
+    if nameOK n && !pubs.isEmpty && pubs.all nameOK &&
+        (ReplicationContract.defect (.subscriptionCreate n info pubs os)).isSome then some "42601"
+    else if nameOK n && pubs.length == 1 && pubs.all nameOK && malformed info &&
         (os.isEmpty || (os.length == 1 && os.all (fun o =>
           o.name == "create_slot" && o.value.isNone && !o.integer))) then some "42601"
     else admissionError n info pubs os
@@ -164,37 +146,6 @@ def publisherConditions :=
    "Only local names, privileges, supported options and a restricted libpq connection string are checked. The stock libpqwalreceiver and libpq 16 build with SSL are available.",
    "Execution requires a successful publisher connection. Transport, authentication, publication lookup, remote slot actions and synchronization can fail. No publisher contact or catalog successor is certified."]
 
-private def hostToken (s : String) : Bool :=
-  nameOK s && s.toList.all fun c => c.toNat < 128 && (c.isAlphanum || c == '_' || c == '-' || c == '.')
-
-/-- libpq replaces earlier host options with the last one. Accept simple
-unquoted repeated hosts only after validating each assignment. The public
-plan retains the option class, never the address. -/
-private def endpoint (c : String) : Option (Option String × Option Nat) := do
-  if c.isEmpty then return (none,none)
-  if c.contains ' ' then
-    let entries := c.splitOn " "
-    guard (entries.length ≤ 16 && entries.all fun entry =>
-      match entry.splitOn "=" with
-      | ["host",v] => hostToken v
-      | _ => false)
-    return (some "host",none)
-  let [key,v] := c.splitOn "=" | none
-  guard (nameOK v)
-  match key with
-  | "port" =>
-    guard (v.length ≤ 5 && v.toList.all Char.isDigit)
-    let p ← v.toNat?
-    guard (0 < p && p ≤ 65535)
-    return (some key,some p)
-  | "dbname" | "host" =>
-    guard (hostToken v)
-    return (some key,none)
-  | "requiressl" =>
-    guard (v == "0" || v == "1")
-    return (some key,none)
-  | _ => none
-
 /-- Validate CREATE defaults with connect=true. In particular, disabling
 the slot does not disable publisher contact. With slot_name=NONE both
 enabled and create_slot must be explicitly false. -/
@@ -202,7 +153,7 @@ def publisherPlan (cmd : ReplicationDDL) : Option PublisherPlan := do
   let .subscriptionCreate n c pubs os := cmd | none
   guard (fresh.superuser && fresh.subscriptions.isEmpty && nameOK n &&
     !pubs.isEmpty && pubs.all nameOK && pubs.Nodup && (os.map (·.name)).Nodup)
-  let (key,port) ← endpoint c
+  let (key,port) ← connectionEndpoint? c
   let mut enabled := true
   let mut createSlot := true
   let mut copyData := true

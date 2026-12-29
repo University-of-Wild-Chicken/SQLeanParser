@@ -226,7 +226,10 @@ def matrix(conn, binary):
     import json
     import subprocess
     from collections import Counter
+    from check_domain_production_pairs_cli import typed as batch_typed
+    from check_initial_control_records_cli import prior
     from check_initial_relation_audit_cli import tier_result
+    from check_postgresql_bootstrap_cli import fingerprint
 
     def batch(forms):
         result = subprocess.run([binary, "--postgres-typed"], input=";\n".join(q.removesuffix(";") for q in forms) + ";",
@@ -237,12 +240,20 @@ def matrix(conn, binary):
 
     queries = list(comparison_matrix())
     require(len(queries) == len(set(queries)) == 1077, "incomplete row comparison matrix")
+    # Replay the same Parse/Describe observations against both spellings
+    # in the compact catalog. Pin precisely the previously deferred subset.
+    with TemporaryDirectory(prefix="sqlean-record-") as tmp:
+        path = Path(tmp) / "compact.json"
+        compact = batch_typed(binary, path, queries, {"tables": []})
+        forms = [r["canonical"] for r in compact]
+        again = batch_typed(binary, path, forms, {"tables": [], "rawModeVariables": []})
+    selected, pending = [], []
     cache, counts = {}, Counter()
     for offset in range(0, len(queries), 24):
         part = queries[offset:offset+24]
         parsed = batch(part)
         rerendered = batch([item["canonical"] for item in parsed])
-        for query, item, replay in zip(part, parsed, rerendered, strict=True):
+        for i, (query, item, replay) in enumerate(zip(part, parsed, rerendered, strict=True), offset):
             canonical, contract = item["canonical"], item["static"]
             require(replay["static"] == contract and replay["canonical"] == canonical, (query, item, replay))
             native = observe(conn, query, cache)
@@ -254,6 +265,20 @@ def matrix(conn, binary):
             if sqlstate != "00000":
                 expected["code"] = "postgresql." + sqlstate
             check_tiers({"typed": tier_result(contract)}, expected, native, False, query)
+            result = compact[i]["static"]
+            if "controlRecord" in result:
+                require(compact[i]["ast"] == again[i]["ast"] == item["ast"] and
+                        forms[i] == again[i]["canonical"] == canonical and result == again[i]["static"],
+                        ("compact record round trip", query))
+                element, = item["ast"]["query"]["query"]["body"]["select"]["items"]
+                rule = {"inList": "membership", "between": "bounds",
+                        "distinctFrom": "distinct"}[element["expr"]["constructor"]]
+                selected.append((query, canonical, fingerprint(item["ast"])))
+                pending.append(prior(result, contract, rule, sqlstate))
+    require(len(selected) == 564 and
+            fingerprint(selected) == "74622ea79f09fb5cf74969c8d07e960cb4accd292b2d55c0a8cb293b380c0292" and
+            fingerprint(pending) == "4258b2689ed034e03603c2aeb24a1637f199f2343d25c3aa0670a634af57c0fc",
+            ("changed record comparisons", len(selected), fingerprint(selected), fingerprint(pending)))
     require(counts == {"00000": 154, "42883": 496, "42601": 248, "0A000": 113, "22P02": 59, "XX000": 7},
             counts)
     return len(queries)
@@ -272,7 +297,49 @@ def scoped(binary):
             ("SELECT jsonb_populate_recordset(NULL::record,'bad',true)", "jsonpath_input"),
         ]:
             result, _ = typed(binary, query, explicit)
-            require(result["status"] == "unsupported" and result["diagnostic"]["code"] == code, (query, result))
+            if code == "function_signature":
+                require(result["status"] == "invalid" and result["externalConditions"] and
+                        result["expressionResolution"]["rule"] == "record" and
+                        result["diagnostic"]["code"] == "postgresql.42883", (query, result))
+            elif code in {"record_comparison", "distinct_composite"}:
+                from check_initial_control_records_cli import prior
+                rule, expected = ("membership", "00000") if code == "record_comparison" else ("distinct", "42883")
+                fresh, _ = typed(binary, query)
+                original = prior(result, fresh, rule, expected)
+                require(original["diagnostic"]["code"] == code, (query, original))
+            elif code == "row_sublink":
+                # A subquery keeps the earlier scope derivation. Its
+                # descriptor is independent of the closed row predicates.
+                fresh, _ = typed(binary, query)
+                proof = result["standaloneCalls"]
+                require(result["status"] == "valid" and result["catalogUnchanged"] and
+                        result["externalConditions"] and proof["rule"] == "query-scope" and
+                        proof["priorDiagnostic"]["code"] == code and result["sqlOutputTypes"] == ["boolean"]
+                        and result["outputColumns"] == fresh["outputColumns"], (query, result))
+                rich = Path(tmp) / "rich.json"
+                rich.write_text('{"tables":[{"name":"u","columns":[{"name":"id","type":"int"}]}]}')
+                pending, _ = typed(binary, query, rich)
+                require(pending["status"] == "unsupported" and pending["diagnostic"] == proof["priorDiagnostic"],
+                        (query, pending))
+            elif code in {"composite_field", "jsonpath_input"}:
+                fresh, _ = typed(binary, query)
+                require(result["status"] == fresh["status"] and result["externalConditions"] and
+                        result["priorDiagnostic"]["code"] == code, (query, result))
+                if code == "composite_field":
+                    require(result["contextQuery"] == dict(rule="record-output", sqlstate=None) and
+                            result["outputColumns"] == fresh["outputColumns"] ==
+                            [dict(name="record_out", type="cstring", nullable=False)], (query, result))
+                else:
+                    require(result["contextQuery"] == dict(rule="record-analysis", sqlstate="42883") and
+                            result["diagnostic"]["code"] == fresh["diagnostic"]["code"] == "postgresql.42883",
+                            (query, result))
+                rich = Path(tmp) / "rich.json"
+                rich.write_text('{"tables":[{"name":"u","columns":[{"name":"id","type":"int"}]}]}')
+                pending, _ = typed(binary, query, rich)
+                require(pending["status"] == "unsupported" and pending["diagnostic"] == result["priorDiagnostic"],
+                        (query, pending))
+            else:
+                require(result["status"] == "unsupported" and result["diagnostic"]["code"] == code, (query, result))
 
 
 def controls(conn, binary):

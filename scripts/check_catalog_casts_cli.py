@@ -173,10 +173,15 @@ def main():
             for sql in spellings:
                 static(row,sql,path)
                 forms.append((row,sql))
-        for schema,status in [({"tables":[]}, "unsupported"),({"tables":[],"typeCatalog":{**ENUM, "enums":ENUM["enums"]*2}}, "invalid")]:
+        for schema in [{"tables":[]}, {"tables":[],"typeCatalog":{**ENUM, "enums":ENUM["enums"]*2}}]:
             path.write_text(json.dumps(schema))
             obj=strict_json(invoke(["--assurance","contract","--schema",str(path)],stdin=rows[0].sql).stdout)
-            require(obj["status"]==status,obj)
+            require(obj["status"] == "invalid", obj)
+            if "typeCatalog" not in schema:
+                require(obj["diagnostic"]["code"] == "postgresql.42704" and obj["externalConditions"]
+                        and obj["expressionResolution"]["name"] == "state", obj)
+            else:
+                require("expressionResolution" not in obj, obj)
     with connection(args) as psql:
         version=int(run([*psql,"-XAtc","SHOW server_version_num"]).stdout.strip())
         require(160000<=version<170000, version)

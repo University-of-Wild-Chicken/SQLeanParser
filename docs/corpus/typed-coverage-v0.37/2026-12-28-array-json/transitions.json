@@ -1,0 +1,118 @@
+{
+  "binarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "driverSha256": "e47c723e6407ed828c9ebf8a3f228101ba58ec5c05e6a389041218c1f9a9948d",
+  "helpers": {
+    "audit_array_json_bodies.py": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+    "check_array_transform_bodies_cli.py": "81d371dd6330beb5bbcfe903f509c9cf6794e91b14255683d02138fccbb0798a",
+    "check_json_transform_bodies_cli.py": "d2b07e0a8f6b5825830169fe6063ea520d2a99f5cd5cb3f1f5ef2ea689c217ad"
+  },
+  "priorBinarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+  "priorPendingSha256": "f90c5e0d2d3e6b454cdb4f69406643593bdb8641f42c6629eb2a9ce52ebadca2",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "newDecisions": {
+          "00000": 1716,
+          "postgresql.22003": 8,
+          "postgresql.22P02": 120,
+          "postgresql.42704": 32,
+          "postgresql.42804": 28,
+          "postgresql.42883": 343
+        },
+        "outcomesSha256": "cfb9ae4dfa23ca102baed5c1af63c512883a89e25a4944c51f58cb5bc661137f",
+        "priorReportsSha256": "5150e199795f12af97fdeb7ac30e7725408320fc08cee421f122567b8b3ddd50",
+        "reportsSha256": "e25fa24f465c2bf3e23f75cd934e873f60644aceaf129db8e2fb253d489bb572",
+        "transitions": {
+          "body/unsupported/invalid": 134,
+          "body/unsupported/valid": 480,
+          "evidence/invalid": 5,
+          "evidence/valid": 157,
+          "statement/unsupported/invalid": 397,
+          "statement/unsupported/valid": 1236,
+          "unchanged": 415
+        }
+      },
+      "source": {
+        "newDecisions": {
+          "00000": 1716,
+          "postgresql.22003": 8,
+          "postgresql.22P02": 120,
+          "postgresql.42704": 32,
+          "postgresql.42804": 28,
+          "postgresql.42883": 343
+        },
+        "outcomesSha256": "cfb9ae4dfa23ca102baed5c1af63c512883a89e25a4944c51f58cb5bc661137f",
+        "priorReportsSha256": "fd67d55c4437bf52ae8e1bd8385a1627e53c6a702ed823c423a63215a055e330",
+        "reportsSha256": "6be03d9f60f3651076cf61f3551f4d8590fe506e9cf860fc7c06cad5b8f3e555",
+        "transitions": {
+          "body/unsupported/invalid": 134,
+          "body/unsupported/valid": 480,
+          "evidence/invalid": 5,
+          "evidence/valid": 157,
+          "statement/unsupported/invalid": 397,
+          "statement/unsupported/valid": 1236,
+          "unchanged": 415
+        }
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "newDecisions": {
+          "00000": 1716,
+          "postgresql.22003": 8,
+          "postgresql.22P02": 120,
+          "postgresql.42704": 32,
+          "postgresql.42804": 28,
+          "postgresql.42883": 343
+        },
+        "outcomesSha256": "c87ca6a680fd9434918b6b6af99a9017d43585fe9522c5cc9401701ca8cdb030",
+        "priorReportsSha256": "9d7f5b90b2918cd23ef409048fc06886dbd88e6e32147699396d15ad838c5434",
+        "reportsSha256": "cd88e115565d4d0c8c310b25b62e904f553b582049364c0cdc4a58dfadcb9819",
+        "transitions": {
+          "body/unsupported/invalid": 134,
+          "body/unsupported/valid": 480,
+          "evidence/invalid": 5,
+          "evidence/valid": 204,
+          "statement/unsupported/invalid": 397,
+          "statement/unsupported/valid": 1236,
+          "unchanged": 368
+        }
+      },
+      "source": {
+        "newDecisions": {
+          "00000": 1716,
+          "postgresql.22003": 8,
+          "postgresql.22P02": 120,
+          "postgresql.42704": 32,
+          "postgresql.42804": 28,
+          "postgresql.42883": 343
+        },
+        "outcomesSha256": "c87ca6a680fd9434918b6b6af99a9017d43585fe9522c5cc9401701ca8cdb030",
+        "priorReportsSha256": "ff0f051662aae6ce41a611052912c141c3764dc7149da5ae6b879336ff974f1b",
+        "reportsSha256": "4ce1fd851969264c596bdbd762d597b1e8b7a31d3a5c153c1b4adfb0093faa8f",
+        "transitions": {
+          "body/unsupported/invalid": 134,
+          "body/unsupported/valid": 480,
+          "evidence/invalid": 5,
+          "evidence/valid": 204,
+          "statement/unsupported/invalid": 397,
+          "statement/unsupported/valid": 1236,
+          "unchanged": 368
+        }
+      }
+    }
+  },
+  "programs": {
+    "array": 1096,
+    "json": 1384,
+    "probe": 424
+  },
+  "sharedWithEarlierSuites": {
+    "array": 80,
+    "json": 0,
+    "probe": 0
+  },
+  "sourcesSha256": "90d965206dbbae27013f656aa3c549b03edc331e0963f564b01b235ab83881b6",
+  "syntaxSha256": "f94b830592c7b44061a8c1bc853016d929ad1a06d9e77f14386625e6fdd899f0",
+  "uniqueSources": 2824
+}

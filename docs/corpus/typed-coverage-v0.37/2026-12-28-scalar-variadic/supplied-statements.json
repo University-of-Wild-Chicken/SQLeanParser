@@ -1,0 +1,43 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "changes": [
+    {
+      "canonicalSha256": "ddb5f61aa5513d8822d71ecc9c169a0b3a6bd3b587ceeb93deb7052d08bc5742",
+      "collations": null,
+      "columns": null,
+      "diagnostic": "postgresql.42883",
+      "diagnosticRefinement": true,
+      "line": 15,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/text.sql",
+      "sqlSha256": "fa29431b8132610c7bc5e3ab6b603c46028199ba0ad77d0a5319d39356a2b67a",
+      "status": "invalid"
+    }
+  ],
+  "current": {
+    "counts": {
+      "invalid": 21504,
+      "valid": 15881
+    },
+    "decisionsSha256": "0b570bde3be69e05f3b3f5c1b35653b12c406ab2f40db944a7f4f941d6d89601",
+    "deferredByReason": {},
+    "parserSha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7"
+  },
+  "inputs": 37385,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "prior": {
+    "counts": {
+      "invalid": 21504,
+      "valid": 15881
+    },
+    "decisionsSha256": "1fac2f5a46329ae4d614b287af5ee39667924efdb0dae8c49f73966c378b13ef",
+    "deferredByReason": {},
+    "parserSha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335"
+  },
+  "resolved": {},
+  "schema": {
+    "tables": []
+  },
+  "unchanged": 37384
+}

@@ -1,0 +1,85 @@
+{
+  "binarySha256": "35136b6f693f226e829e05ef208892e824b564957920719d8401c2f72142b675",
+  "differentRenderedAst": [
+    "ebb67914dab8a1c2ff141f593b5088191e7105d5b33eac0c692ed9f9380c59ec",
+    "abcb532b6a1fb805f5bb12df8e5b4216a3eee173b330cfa89d16ed40d7715a91",
+    "b8a8995411286a6ce0a6ce97ccce3b3652a0c109de910c6231551974531c698c"
+  ],
+  "distinctFullyResolved": 0,
+  "distinctPending": 0,
+  "distinctPriorPending": 0,
+  "distinctResolved": 0,
+  "excluded": 18,
+  "indexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "inputsSha256": "c771cb6bb7ff691806ea164c7f1114b8c802a09e2618c04cc09e0ab681a7b171",
+  "priorBinarySha256": "a092a7050ceff39fed345da49a27bf7aa1773dbca38d007dbd179929aafa4efb",
+  "profiles": {
+    "explicit": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1673,
+          "valid": 1128
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1673,
+          "valid": 1128
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "priorReportsSha256": "ab1f992c9a183d836960ed63e3a8608e018a5573a2ded0461ac33a92d6c78c82",
+      "reportsSha256": "ab1f992c9a183d836960ed63e3a8608e018a5573a2ded0461ac33a92d6c78c82",
+      "resolved": {
+        "body": {},
+        "outer": {}
+      }
+    },
+    "fresh": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1636,
+          "valid": 1165
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1636,
+          "valid": 1165
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "priorReportsSha256": "d16c0555e8e5dbb7d5d48297d48d6b6734663af6b304d1b0b9df410acc8530dd",
+      "reportsSha256": "d16c0555e8e5dbb7d5d48297d48d6b6734663af6b304d1b0b9df410acc8530dd",
+      "resolved": {
+        "body": {},
+        "outer": {}
+      }
+    }
+  },
+  "syntaxSha256": "126a24066f4c81a14158d6bd15f406891d997d9d9b2cb003558330a3ec9f4544",
+  "typed": 2801,
+  "typedSqlSha256": "915f157d5fe7e6e3b0a23d3532cbdf0268f4d87ccfd15adca746bc037f3162a5"
+}

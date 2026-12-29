@@ -18,7 +18,12 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+import check_plpgsql_delayed_compilation_cli as delayed
+from check_initial_pl_bodies_cli import (ARGUMENT_SITES, COMPOSITE_SITES, SIGNATURE_SITES,
+                                         argument_entries, composite_entries,
+                                         signature_entries, stock_caller)
 from check_assurance_cli import EXE, EXIT_CODES, ROOT
+from plpgsql_installed_context import SITES as INSTALLED, installed_entries
 from check_language_routines_cli import PROC_ROW, SNAPSHOT_SQL
 from check_plpgsql_source_bodies import SOURCES, language_catalog
 import check_plpgsql_inline_catalog as inline
@@ -189,6 +194,10 @@ def encoded(obj):
 def reviewed(pl):
     """Refuse altered original text or rendering before any command can be run."""
     chosen = {}
+    signature_entries(pl["definitions"])
+    composite_entries(pl["definitions"])
+    argument_entries(pl["definitions"])
+    installed_entries(pl["definitions"])
     for row in pl["definitions"]:
         key = (row["source"], row["line"])
         if key not in CASES:
@@ -203,9 +212,9 @@ def reviewed(pl):
         native = row["nativeDefinition"]
         state = "3F000" if key[0] in (FDW, ADDRESS) else "42601" if key == (PL,337) else "42704"
         require(native["stage"] == "create" and native["sourceSqlstate"] == native["canonicalSqlstate"] == state
-                and all(row["initialBodyContract"][form]["status"] == "unsupported" and
-                        row["creationContracts"][form]["status"] == "invalid" and
-                        row["creationContracts"][form]["diagnostic"]["code"] == "postgresql." + state
+                and all(stock_caller(row["initialBodyContract"][form], compact=True)["status"] == delayed.status(key)
+                        and row["creationContracts"][form]["status"] == "invalid"
+                        and row["creationContracts"][form]["diagnostic"]["code"] == "postgresql." + state
                         for form in FORMS), ("changed initial registration or body", key))
         chosen[key] = (sql, row["sqlSha256"], native["canonicalSha256"], state)
     require(chosen.keys() == CASES.keys(), "incomplete PL catalog population")
@@ -302,7 +311,7 @@ def record(key, prior, catalog, observations):
     name, call, _ = CASES[key]
     caller = invocation(name)
     return {"source": path, "line": line, "sqlSha256": prior[1], "canonicalSha256": prior[2],
-            "initialCreationSqlstate": prior[3], "initialBodyStatus": "unsupported", "caller": caller,
+            "initialCreationSqlstate": prior[3], "initialBodyStatus": delayed.status(key), "caller": caller,
             "catalogSha256": digest(encoded({**catalog, **caller})), "call": call, "forms": observations}
 
 
@@ -580,7 +589,8 @@ def verify_independent(pl, raw):
             proof = INDEPENDENT[key]
             blocked = (row["initialInlineRejection"][form]["status"] if proof["stage"] == "inline-entry"
                        else body["creationAssurance"]["status"])
-            require(body["status"] == "unsupported" and blocked == "invalid"
+            entry = delayed.prior_entry(key, stock_caller(body, compact=True))
+            require(entry["status"] == "unsupported" and blocked == "invalid"
                     and encoded(body["independentBody"]) == encoded(proof), ("changed independent proof", key, form))
             if "requiresSite" in proof:
                 require(late.dynamic_site(raw["late"]["catalog"]) == proof["requiresSite"],
@@ -763,7 +773,7 @@ def transfer_controls(conn, pairs):
                 conn.execute(pairs[PL, line][form])
 
 
-def independent_cli(binary, pairs):
+def independent_cli(binary, pairs, composites, arguments):
     def read(sql, *args):
         proc = subprocess.run([binary, *args], input=sql, text=True, capture_output=True, timeout=30)
         document = strict_json(proc.stdout)
@@ -774,11 +784,25 @@ def independent_cli(binary, pairs):
             return item["static"]["bodyAssurance"]
         return document.get("bodyAssurance", document)
 
+    require(arguments.keys() == ARGUMENT_SITES, "incomplete argument controls")
+    require(composites.keys() == COMPOSITE_SITES, "incomplete composite controls")
     for key, proof in INDEPENDENT.items():
         for sql in pairs[key].values():
             for args in (("--postgres-typed",), ("--assurance", "checked"), ("--assurance", "contract")):
                 body = read(sql, *args)
-                require(body["status"] == "unsupported" and encoded(body["independentBody"]) == encoded(proof),
+                require(("signatureEntry" in body) == (key in SIGNATURE_SITES), ("signature coverage", key, args))
+                require(("compositeReturn" in body) == (key in composites), ("composite coverage", key, args))
+                require(("argumentEntry" in body) == (key in arguments), ("argument coverage", key, args))
+                require(("installedBody" in body) == (key in INSTALLED), ("installed body", key, args))
+                if key in arguments:
+                    require(encoded(body["argumentEntry"]) == encoded(arguments[key]),
+                            ("changed argument environment or outcome", key, args))
+                if key in composites:
+                    require(encoded(body["compositeReturn"]) == encoded(composites[key]),
+                            ("changed composite environment or outcome", key, args))
+                tier = args[-1] if args[0] == "--assurance" else "contract"
+                entry = delayed.prior_entry(key, stock_caller(body), tier)
+                require(entry["status"] == "unsupported" and encoded(body["independentBody"]) == encoded(proof),
                         ("changed independent body proof or discharged invocation", key, args, body))
     source = pairs[DYNAMIC_KEY]["source"]
     for old, new in [("values(10,15)", "values(10,15),(12,17)"), ("*, 20", "*, 20, 30"),
@@ -847,7 +871,11 @@ def replay(args, pl):
             require(digest(canonical.encode()) == row["nativeDefinition"]["canonicalSha256"],
                     ("changed inline control", key))
             controls[key] = {"source": sql, "canonical": canonical}
-    independent_cli(args.binary, controls)
+    composites = {(row["source"], row["line"]): row["emptyCatalogContract"]["bodyContext"]["facts"]
+                  for row in pl["definitions"] if (row["source"], row["line"]) in COMPOSITE_SITES}
+    arguments = {(row["source"], row["line"]): row["emptyCatalogContract"]["bodyContext"]["facts"]
+                 for row in pl["definitions"] if (row["source"], row["line"]) in ARGUMENT_SITES}
+    independent_cli(args.binary, controls, composites, arguments)
     observations = []
     with connection(args) as pg, TemporaryDirectory() as tmp, psycopg.connect(
             host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1], dbname="postgres",
@@ -920,15 +948,23 @@ def expected_tiers(expected):
 
 
 def verify_population(pl, raw):
-    """Every unassessed initial body appears exactly once across the three supplied contexts."""
+    """Keep all original callers, including supplied domains, composites and compilation defects."""
     def identity(row):
         return row["source"], row["line"], row["sqlSha256"]
 
+    compiled = []
+    for row in pl["definitions"]:
+        key = row["source"], row["line"]
+        if key in delayed.CASES:
+            delayed.verify_row(key, row)
+            compiled.append(identity(row))
+    require(len(compiled) == len(delayed.CASES), "missing compilation comparison")
     pending = [identity(row) for row in pl["definitions"]
-               if all(row["initialBodyContract"][f]["status"] == "unsupported" for f in FORMS)]
+               if all(stock_caller(row["initialBodyContract"][f], compact=True)["status"] == "unsupported"
+                      for f in FORMS)]
     observed = [identity(row) for group in (raw,raw["inline"],raw["late"]) for row in group["observations"]]
-    require(len(observed) == len(set(observed)) and Counter(observed) == Counter(pending),
-            "supplied PL contexts differ from the initially unassessed bodies")
+    require(len(observed) == len(set(observed)) and Counter(observed) == Counter(pending + compiled),
+            "supplied PL contexts differ from the conditional and compiler-blocked bodies")
 
 
 def validate(pl, report):

@@ -13,6 +13,7 @@ Use forced rollback for catalog edits and autocommit for standalone session
 commands and transaction-prohibited operations on absent objects.
 """
 import argparse
+from sql_family_context import invocation, unbound
 from collections import Counter, defaultdict
 from contextlib import nullcontext
 from concurrent.futures import ThreadPoolExecutor
@@ -457,9 +458,9 @@ def registrations(sql, pl=None):
         for row in sql["definitions"]:
             if "initialCreationContract" in row or row.get("diagnostic") == "routine_polymorphic_invocation":
                 require(row.get("definitionBody") == "polymorphic-raw-body"
-                        and row.get("contract") == "unsupported"
+                        and unbound(row).get("contract") == "unsupported"
                         and row.get("contractProfile") == "sqlean-pg16-routine-body-v0.1"
-                        and row.get("diagnostic") == "routine_polymorphic_invocation"
+                        and unbound(row).get("diagnostic") == "routine_polymorphic_invocation"
                         and set(row.get("initialCreationContract") or {}) == {"source", "canonical"},
                         ("incomplete SQL creation or deferred body", row["sqlSha256"]))
             result[row["sqlSha256"]].append(row)
@@ -504,8 +505,11 @@ def initial_creation(records, row, forms=None):
         if deferred:
             require(expected == "00000" and row["emptyCatalogContract"].get("profile")
                     == "sqlean-pg16-language-routines-v0.1", ("wrong SQL creation profile", key))
+            caller = unbound(record)
             item["deferredBody"] = {"stage": "sql-body", "profile": record["contractProfile"],
-                                    "status": record["contract"], "code": record["diagnostic"], "evidence": "none"}
+                                    "status": caller["contract"], "code": caller["diagnostic"], "evidence": "none"}
+            if "familyContext" in record:
+                item["familyContext"] = record["familyContext"]
         for i, form in enumerate(("source", "canonical")):
             observed = record["creationContracts"][form]
             require(observed["status"] == row["emptyCatalogContract"]["status"], ("changed verdict", key))
@@ -535,6 +539,9 @@ def initial_creation(records, row, forms=None):
                     require(all(answer.get(k) == v for k, v in initial.items()),
                             ("SQL registration differs from replay", key, form))
                     body = answer.get("bodyAssurance", {})
+                    require(body.get("familyContext") == record.get("familyContext"),
+                            ("SQL body partition differs from replay", key, form))
+                    body = invocation(body)
                     pending = {k: body.get(k) for k in ("stage", "profile", "status", "evidence")}
                     pending["code"] = (body.get("diagnostic") or {}).get("code")
                     require(pending == item["deferredBody"], ("changed SQL invocation requirement", key, form))
@@ -595,13 +602,16 @@ def inline_refusal(block, row, forms=None):
     require(native_entry["stage"] == "compileInline" and code == "42704" and
             native_entry["sourceSqlstate"] == native_entry["canonicalSqlstate"] == code,
             ("wrong DO compiler outcome", key))
+    # This receipt describes only the fresh database. Validate any
+    # installation separately and compare the full body on each spelling.
     result = {"stage": pl_inline.STAGE, "compileSqlstate": code, "bodyStatus": "unsupported"}
     for i, form in enumerate(("source", "canonical")):
         entry = block["initialInlineRejection"][form]
         body = block["initialBodyContract"][form]
         digest_ = native_entry[form + "BodySha256"]
         require(entry["bodySha256"] == digest_ and re.fullmatch("[0-9a-f]{64}", digest_) and
-                body["status"] == "unsupported" and entry["diagnostic"]["code"] == "postgresql." + code,
+                pl_bodies.stock_caller(body, compact=True)["status"] == result["bodyStatus"] and
+                entry["diagnostic"]["code"] == "postgresql." + code,
                 ("wrong DO body or stage", key, form))
         if forms is not None:
             answer = forms[i]
@@ -612,7 +622,7 @@ def inline_refusal(block, row, forms=None):
                     sha(compiled["source"]) == digest_ and
                     pl_inline.direct_body(key, answer.get("bodyAssurance", {})) ==
                     {**body, "assurance": "declarative"},
-                    ("changed DO command or deferred body", key, form))
+                    ("changed DO command or body assurance", key, form))
         result[form + "BodySha256"] = digest_
     return result
 

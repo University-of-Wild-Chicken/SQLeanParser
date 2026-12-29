@@ -1,0 +1,149 @@
+{
+  "afterParserSha256": "fbf5d50b94c11aa35460b5ed1941aa77a1dd607abc220bf2ff425f90f0d47f89",
+  "beforeParserSha256": "8bd3427520d039411903a5fdbcfafaa63fb53e4bf6b3b490899d73e2762c482d",
+  "checks": {
+    "cursor_cardinality": {
+      "after": {
+        "invalid": 37,
+        "unsupported": 0,
+        "valid": 381
+      },
+      "ambiguousControls": 6,
+      "baselineObservations": [
+        "Cursor cardinality 418 {'00000': 381, '22P02': 3, '42601': 3, '42804': 3, '55000': 28} 68378407260de529e9a42548f09dfc3e694baa8a6de5cca79490fd5ae4fbb713"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 418,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Cursor cardinality 418 {'00000': 381, '22P02': 3, '42601': 3, '42804': 3, '55000': 28} 68378407260de529e9a42548f09dfc3e694baa8a6de5cca79490fd5ae4fbb713"
+      ],
+      "declarations": 36,
+      "inconsistentControls": 4,
+      "movements": 382,
+      "resolved": 418,
+      "script": "scripts/check_cursor_cardinality_cli.py",
+      "scriptSha256": "545aff38a64be1a48bd0b745493431aac7ab857c767a19f8c79b39b02e3d3d7a",
+      "sqlstates": {
+        "00000": 381,
+        "22P02": 3,
+        "42601": 3,
+        "42804": 3,
+        "55000": 28
+      }
+    },
+    "plpgsql_composite_numeric": {
+      "after": {
+        "invalid": 26,
+        "unsupported": 0,
+        "valid": 112
+      },
+      "baselineObservations": [
+        "PL/pgSQL composite numeric 138 {('accumulate', '00000'): 21, ('accumulate', '22003'): 9, ('divide', '00000'): 53, ('divide', '22012'): 6, ('divide', '22003'): 5, ('narrow', '00000'): 21, ('narrow', '22003'): 6, ('compare', '00000'): 17} guards 11 4204e5e27b0c4f783f0c594d7ed49ff89a92b893450fc115414afd3d7ae4c257"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 138,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL composite numeric 138 {('accumulate', '00000'): 21, ('accumulate', '22003'): 9, ('divide', '00000'): 53, ('divide', '22012'): 6, ('divide', '22003'): 5, ('narrow', '00000'): 21, ('narrow', '22003'): 6, ('compare', '00000'): 17} guards 11 4204e5e27b0c4f783f0c594d7ed49ff89a92b893450fc115414afd3d7ae4c257"
+      ],
+      "guards": 11,
+      "operations": {
+        "accumulate": {
+          "00000": 21,
+          "22003": 9
+        },
+        "compare": {
+          "00000": 17
+        },
+        "divide": {
+          "00000": 53,
+          "22003": 5,
+          "22012": 6
+        },
+        "narrow": {
+          "00000": 21,
+          "22003": 6
+        }
+      },
+      "resolved": 138,
+      "script": "scripts/check_plpgsql_composite_numeric_cli.py",
+      "scriptSha256": "7d08778e9754965937778479403a30d6ec10a6dfb81917cd3f928fda5e1b6755",
+      "sqlstates": {
+        "00000": 112,
+        "22003": 20,
+        "22012": 6
+      }
+    },
+    "polymorphic_target_list": {
+      "after": {
+        "invalid": 86,
+        "unsupported": 0,
+        "valid": 82
+      },
+      "baselineObservations": [
+        "SQL target lists 168 74 10 {'00000': 82, '22P02': 2, '42804': 2, '42883': 82} e056d8ed8bb1147d2a4c24c8bbbfb3e64b45a06d8e99f41d52575abdad228ea8 288c0a0acda216770cca7a53c6399ae027d3ff1ceaaa1f360a8ba2e3b98c5b3e"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 168,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL target lists 168 74 10 {'00000': 82, '22P02': 2, '42804': 2, '42883': 82} e056d8ed8bb1147d2a4c24c8bbbfb3e64b45a06d8e99f41d52575abdad228ea8 288c0a0acda216770cca7a53c6399ae027d3ff1ceaaa1f360a8ba2e3b98c5b3e"
+      ],
+      "declarations": 74,
+      "resolved": 168,
+      "script": "scripts/check_polymorphic_target_list_cli.py",
+      "scriptSha256": "9f6f35967122e2ffc2ee361cd5286aaeaad15d6bf1a0295dd26c04bf291c15f2",
+      "sqlstates": {
+        "00000": 82,
+        "22P02": 2,
+        "42804": 2,
+        "42883": 82
+      },
+      "upstream": 10
+    },
+    "routine_property_owners": {
+      "additional": 112,
+      "after": {
+        "invalid": 468,
+        "unsupported": 61,
+        "valid": 303
+      },
+      "baselineObservations": [
+        "Routine property owners 832 Counter({'invalid': 468, 'valid': 303, 'held': 61}) dd46a4af7da8769309a6e6a79c6e57066abc0a9bde67576361cdb7139a0e1f0a"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 832,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Routine property owners 832 Counter({'invalid': 468, 'valid': 303, 'held': 61}) dd46a4af7da8769309a6e6a79c6e57066abc0a9bde67576361cdb7139a0e1f0a"
+      ],
+      "distinctPairs": 48,
+      "generatedContexts": 720,
+      "generatedDecisions": 678,
+      "resolved": 771,
+      "script": "scripts/check_routine_property_owners_cli.py",
+      "scriptSha256": "5f2dfe2288738fc16b122194604415ddb2164b7b468385270107ae91ee2445bb"
+    }
+  },
+  "countedChecks": [
+    "cursor_cardinality",
+    "routine_property_owners",
+    "polymorphic_target_list",
+    "plpgsql_composite_numeric"
+  ],
+  "netReduction": 1495,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 1495,
+  "scope": "Cursor cases use a supplied portal state. Routine changes use ownership and namespace facts. The SQL replay supplies a singleton registry and actual callers. PL/pgSQL uses supplied composite types and argument values. Separate controls in the cursor and numeric checks are excluded.",
+  "unit": "One statement or invocation per test context. Source and canonical spellings count together."
+}

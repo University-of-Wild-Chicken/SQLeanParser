@@ -1,0 +1,52 @@
+{
+  "assuranceChecks": 1144,
+  "binarySha256": "3c4c75761d2e1c95b8ac15ac2d776405abed4a0a3fa79b51a3654e6b0755cf57",
+  "decisionsSha256": "b320a5140038afa98f457b0fb2dda6914fe8ee05e0835e793d32b0f80a64c131",
+  "deferredSha256": "f1c5642fc26881bcf375dfcf34626ab9b3d6081ae1c7c014fe0d6a9cdb083f17",
+  "driverSha256": "d00e8f3350f34d5c7e990ceb6e78ac067361fc1dfc37b9cb86a964b1d965a91b",
+  "indexSha256": "c3f124a4f98685dce625ad70ff2c690392d80b355bc2a3fab3407c913868ce09",
+  "nativeSha256": "b28cb3366c46b30dcc68189b1569d9ff4c209fd2dd5ec532c43e0aa1b71b1af9",
+  "nativeStates": {
+    "00000": 39,
+    "3F000": 4,
+    "42703": 155,
+    "42704": 5,
+    "42883": 10,
+    "42P01": 6
+  },
+  "pairs": 219,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "application": {
+      "resolved": 0,
+      "retained": 219,
+      "states": {}
+    },
+    "explicit": {
+      "resolved": 69,
+      "retained": 150,
+      "states": {
+        "00000": 15,
+        "3F000": 1,
+        "42703": 45,
+        "42883": 7,
+        "42P01": 1
+      }
+    },
+    "fresh": {
+      "resolved": 217,
+      "retained": 2,
+      "states": {
+        "00000": 38,
+        "3F000": 4,
+        "42703": 155,
+        "42704": 5,
+        "42883": 10,
+        "42P01": 5
+      }
+    }
+  },
+  "resolvedTexts": 219,
+  "serverVersion": 160015,
+  "templates": 163
+}

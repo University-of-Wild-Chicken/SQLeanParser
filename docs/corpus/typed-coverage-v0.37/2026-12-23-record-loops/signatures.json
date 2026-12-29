@@ -1,0 +1,43 @@
+{
+  "currentChecked": {
+    "rejected": 102
+  },
+  "currentContract": {
+    "invalid": 102
+  },
+  "currentSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e",
+  "declarations": {
+    "plpgsql": 38,
+    "sql": 64
+  },
+  "directReportsSha256": "8427355f2dc843360a4efe7ad9d18df95f43c09d8f0e35a4b10a28939b85d584",
+  "missingSlotsSha256": "658810cd88cb88b21785373adbf258cd3dd455d530245dc3cdd6585e5e12fa6e",
+  "missingType": {
+    "argument": 45,
+    "result": 57
+  },
+  "preservedPlpgsqlBodyReports": 38,
+  "priorChecked": {
+    "unsupported": 102
+  },
+  "priorContract": {
+    "unsupported": 102
+  },
+  "priorSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215",
+  "schema": {
+    "tables": [],
+    "typeCatalog": {
+      "closedNamespaces": [
+        "pg_catalog",
+        "public"
+      ],
+      "enums": [],
+      "relations": [],
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ]
+    }
+  },
+  "sqlPairsSha256": "8b5a16ab3a28d0228d7cfd7d0a8134c86fc18527d7f562568e7af5dca703825d"
+}

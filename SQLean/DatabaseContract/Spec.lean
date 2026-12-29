@@ -130,14 +130,77 @@ inductive Transition (s : RoleContract.State) (actor : Entry) (cfg : Settings) (
       Transition s actor cfg db ⟨name,.drop conditional force⟩ (withoutDb s cfg db name)
   | missing (absent : name ∉ cfg.databases) : Transition s actor cfg db ⟨name,.drop true force⟩ s
 
+/-- DefElem conversion happens before looking up the database or testing
+CREATEDB. Numeric booleans accept integer tokens 0 and 1, whereas a
+quoted number is a string. Signed limits are formed by applying the
+sign to the scanner's nonnegative int32 token. -/
+private def decodeFlag (v : DatabaseArgument) : Except String Bool := do
+  match v with
+  | .numeric raw =>
+    match raw.toInt? with
+    | some 0 => return false
+    | some 1 => return true
+    | _ => throw "42601"
+  | .text raw =>
+    if ["true","on"].contains raw.toLower then return true
+    if ["false","off"].contains raw.toLower then return false
+    throw "42601"
+  | .defaultValue => throw "42601"
+
+private def decodeOption : DatabaseOption → Except String DatabaseOption
+  | .argument "connection_limit" _ => throw "42601"
+  | .argument "is_template" v => DatabaseOption.isTemplate <$> decodeFlag v
+  | .argument "allow_connections" v => DatabaseOption.allowConnections <$> decodeFlag v
+  | .connectionLimit n => do
+    if n.natAbs > 2147483647 then throw "42601"
+    if n < -1 then throw "22023"
+    return .connectionLimit n
+  | opt => pure opt
+
+/-- Convert the singleton ALTER DATABASE TABLESPACE spelling, retaining
+the name that must match the supplied physical destination. Float tokens
+remain strings. Ordinary integer tokens use their canonical decimal text. -/
+def decodeCommand (cmd : DatabaseDDL) : Except String DatabaseDDL := do
+  let some (creating,opts) := (match cmd.edit with
+    | .create os => some (true,os)
+    | .alter os => some (false,os)
+    | _ => none) | return cmd
+  unless (opts.map optionName).Nodup do throw "42601"
+  if creating then
+    unless opts.all createOptionKnown do throw "42601"
+  else
+    unless opts.all (fun o => ["is_template","allow_connections","connection_limit","tablespace"].contains (optionName o))
+      do throw "42601"
+    if let [.argument "tablespace" value] := opts then
+      match value with
+      | .defaultValue => throw "42601"
+      | .text n => return ⟨cmd.name,.move n⟩
+      | .numeric raw =>
+        if let some n := raw.toInt? then
+          if n.natAbs ≤ 2147483647 then return ⟨cmd.name,.move (toString n)⟩
+        return ⟨cmd.name,.move raw⟩
+  let converted ← opts.mapM decodeOption
+  return ⟨cmd.name, if creating then .create converted else .alter converted⟩
+
 inductive CheckedTransition (s : RoleContract.State) (actor : Entry) (cfg : Settings) (db : DatabaseInventory)
     (site : Option MoveSite) : DatabaseDDL → RoleContract.State → Prop where
-  | ordinary (step : Transition s actor cfg db cmd out) : CheckedTransition s actor cfg db site cmd out
-  | move (bound : lookup db name = some e) (permission : canOwn s actor e.owner = true) (other : name ≠ db.current)
+  | ordinary (decoded : decodeCommand raw = .ok cmd) (step : Transition s actor cfg db cmd out) :
+      CheckedTransition s actor cfg db site raw out
+  | move (decoded : decodeCommand raw = .ok ⟨name,.move dest⟩) (bound : lookup db name = some e) (permission : canOwn s actor e.owner = true) (other : name ≠ db.current)
       (supplied : site = some d) (dbName : d.database = name) (space : d.destination = dest)
       (present : d.present = true) (authorized : d.createAllowed = true) (nonglobal : dest ≠ "pg_global")
       (idle : dest = e.layout.tablespace ∨ (e.quiet = true ∧ d.occupied = false)) :
-      CheckedTransition s actor cfg db site ⟨name,.move dest⟩ (withEntry s cfg db {e with layout := {e.layout with tablespace := dest}})
+      CheckedTransition s actor cfg db site raw (withEntry s cfg db {e with layout := {e.layout with tablespace := dest}})
+
+theorem decode_excludes (rejected : decodeCommand raw = .error code)
+    (step : CheckedTransition s actor cfg db site raw out) : False := by
+  cases step with
+  | ordinary decoded _ =>
+    rw [rejected] at decoded
+    contradiction
+  | move decoded _ _ _ _ _ _ _ _ _ _ =>
+    rw [rejected] at decoded
+    contradiction
 
 def actionError (cmd : DatabaseDDL) : Option String :=
   match cmd.edit with

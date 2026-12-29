@@ -116,10 +116,42 @@ inductive Steps (p : Profile) : Objects → List SchemaElement → Objects → T
   | nil : Steps p s [] s
   | cons : Step p s e mid → Steps p mid es out → Steps p s (e :: es) out
 
+/-- CREATE SCHEMA installs a fresh namespace. Its utility transform
+qualifies an index or trigger target with that namespace. With no
+preceding relation creator, an outer relation cannot satisfy the lookup. -/
+inductive Defect where
+  | sequenceName | relation | aliases
+  deriving Repr, BEq
+
+def Defect.code : Defect → String
+  | .sequenceName => "42P07"
+  | .relation => "42P01"
+  | .aliases => "42P10"
+
+private def simpleSequence (c : SequenceDDL) : Bool :=
+  c.create && c.persistence == .permanent && c.options.isEmpty && c.target.schema.isNone
+
+def defect? : List SchemaElement → Option Defect
+  | [.sequence a,.sequence b] =>
+    if simpleSequence a && simpleSequence b && !b.conditional && a.target.name == b.target.name
+    then some .sequenceName else none
+  | [.index i] =>
+    if i.schema.isNone && !i.concurrently then some .relation else none
+  | [.indexDefinition i] =>
+    if i.target.schema.isNone && !i.concurrently then some .relation else none
+  | [.trigger t] =>
+    if t.relation.schema.isNone && t.relation.database.isNone then some .relation else none
+  | [.view d] =>
+    if d.recursive && !d.aliases.isEmpty && d.query == {body := .select {items := []}} &&
+        d.options.isEmpty && d.checkOption.isNone && d.into.isNone && d.persistence == .permanent
+    then some .aliases else none
+  | _ => none
+
 structure Certificate (p : Profile) (environment : Option SchemaContract.Context)
     (outer : Option TableNamespace.State) (cmd : CreateSchema) (elements : List SchemaElement) (layout : Option IndexDefinitionContract.Layout := none) where
   header : SchemaContract.Certificate environment cmd
   grammarAction : actionError cmd elements = none
+  childShape : defect? elements = none
   notConditional : cmd.ifNotExists = false
   created : header.created = true
   nonempty : elements ≠ []
@@ -131,5 +163,10 @@ theorem not_certified_of_actionError (err : actionError cmd es = some code) :
     ¬ Nonempty (Certificate p env scope cmd es layout) := by
   rintro ⟨c⟩
   simp [c.grammarAction] at err
+
+theorem defect_excludes_certificate (bad : defect? es = some issue)
+    (cert : Certificate p env scope cmd es layout) : False := by
+  rw [cert.childShape] at bad
+  contradiction
 
 end SQLean.SchemaElementContract

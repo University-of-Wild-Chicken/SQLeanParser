@@ -134,6 +134,7 @@ OUTSIDE = ["CREATE FOREIGN TABLE f (" + fields + ") SERVER s" for fields in
            ("n int DEFAULT absent()", "n int CHECK (absent())",
             "n int GENERATED ALWAYS AS (absent()) STORED", "n varchar(0)", 'n int COLLATE "C"')]
 CONTROL_HASH = "1df49b6c74a1a39ec4f413adc31a538cd461fbf74c5db71f8c10d37909545866"
+DECLARATION_HASH = "481a7c80aee3adda3021fd18bb4a6de586edc1d21c20d65f873741b598a5f233"
 
 
 def typed(binary, sql, schema=None):
@@ -145,6 +146,8 @@ def typed(binary, sql, schema=None):
 
 def main():
     import psycopg
+    from check_schema_relation_targets_cli import FORBIDDEN, PARENT, decision
+    from check_foreign_table_creation_cli import inspect as inspect_table
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--binary", type=Path, default=EXE)
@@ -161,15 +164,92 @@ def main():
                 results = []
                 for text in (source, canonical):
                     result, _ = typed(args.binary, text)
-                    require(typed(args.binary, text, explicit)[0]["status"] == "unsupported", text)
+                    partial = typed(args.binary, text, explicit)[0]
+                    from check_initial_standalone_ddl_cli import previous as before_ddl
+                    partial = before_ddl(partial, result, text)
+                    if node == "CreateFdwStmt" and code == "42710":
+                        require(partial["status"] == "invalid" and partial["diagnostic"]["code"] == "foreign.conflict"
+                                and partial["staticContract"]["resolution"] == "option-conflict", (text, partial))
+                    elif node in {"CreateForeignServerStmt", "AlterForeignServerStmt"}:
+                        plan = partial["staticContract"]
+                        effect = plan["effect"]
+                        create = node == "CreateForeignServerStmt"
+                        require(partial["status"] == plan["status"] == "valid" and
+                                plan["resolution"] == "conditional-foreign-server" and
+                                effect["server"] == "s" and code == "42704" and
+                                effect["operation"] == ("insert" if create else "update") and
+                                (effect["wrapper"] == "w" and effect["missingWrapper"] == code if create else
+                                 effect["missingServer"] == code and effect["replaceVersion"] and
+                                 effect["version"] == "test") and
+                                plan["obligations"] == [dict(field="foreignState", type="ForeignContract.State")] and
+                                "outputForeignState" not in partial and "catalogUnchanged" not in partial, (text, partial))
+                    elif node in {"CreateUserMappingStmt", "AlterUserMappingStmt", "DropUserMappingStmt"}:
+                        plan = partial["staticContract"]
+                        effect = plan["effect"]
+                        operation = {"CreateUserMappingStmt": "insert", "AlterUserMappingStmt": "update",
+                                     "DropUserMappingStmt": "remove"}[node]
+                        absent = "skip" if code == "00000" else "42704"
+                        require(partial["status"] == plan["status"] == "valid" and
+                                plan["resolution"] == "conditional-user-mapping" and
+                                effect["server"] == "s" and effect["operation"] == operation and
+                                effect["missingRoleOrServer"] == absent and
+                                plan["obligations"] == [dict(field="foreignState", type="ForeignContract.State")] and
+                                "outputForeignState" not in partial and "catalogUnchanged" not in partial, (text, partial))
+                    elif source in ("CREATE FOREIGN TABLE f (n int) SERVER s",
+                                    "CREATE FOREIGN TABLE missing.f (n int) SERVER s"):
+                        target = ["missing", "f"] if code == "3F000" else ["f"]
+                        require(partial["staticContract"]["target"] == target and
+                                partial["staticContract"]["server"] == "s" and
+                                inspect_table(partial) == dict(kind="createForeignTable", owner="current-user",
+                                    arrayName="_f", builtinUsage=["int4"], options=[], postgresFdwOptions=True,
+                                    columns=[dict(name="n", notNull=False, defaultValue=None, options=[],
+                                                  type=dict(name="int4", modifier=-1, collation=None))]), partial)
+                    elif source == "CREATE FOREIGN TABLE f (n int PRIMARY KEY) SERVER s":
+                        require(code == "0A000" and decision(partial, FORBIDDEN) is None, (text, partial))
+                    elif source == "CREATE FOREIGN TABLE f () INHERITS (missing) SERVER s":
+                        require(code == "42P01" and decision(partial, PARENT) == ["missing"], (text, partial))
+                    elif node == "ImportForeignSchemaStmt":
+                        from check_foreign_server_lookup_cli import restore
+                        request = restore(partial, True)["staticContract"]
+                        require(code == "42704" and request["server"] == "s" and request["remote"] == "a"
+                                and request["target"] == ["missing"], (text, partial))
+                    elif node in {"CreateFdwStmt", "AlterFdwStmt"}:
+                        transition = partial["wrapperTransition"]
+                        require((transition["sqlstate"] or "00000") == code and
+                                partial["status"] == ("valid" if code == "00000" else "invalid") and
+                                bool(transition["before"]) == (node == "AlterFdwStmt") and
+                                (code == "00000" or transition["before"] == transition["after"]), (text, partial))
+                    else:
+                        require(partial["status"] == "unsupported", text)
                     expected = "valid" if code == "00000" else "invalid"
                     require(result["status"] == expected and
                             (expected == "valid" or result["diagnostic"]["code"] == "postgresql." + code), result)
                     results.append(probe(conn, approved, text, result, code))
                 require(results[0] == results[1], (node, source, results))
-    for sql in OUTSIDE:
-        require(typed(args.binary, sql)[0]["status"] == "unsupported", sql)
-    print(f"PASS: {len(CASES)} paired initial foreign commands and {len(OUTSIDE)} unresolved declaration controls")
+            declarations = [("CreateForeignTableStmt", q, typed(args.binary, q)[1]) for q in OUTSIDE]
+            require(reviewed(declarations) == DECLARATION_HASH, "changed foreign declaration controls")
+            rich = Path(tmp) / "variables.json"
+            rich.write_text('{"tables":[],"rawModeVariables":["v"]}')
+            for (_, sql, rendered), code in zip(declarations, (None, None, None, "22023", "42804"), strict=True):
+                for text in (sql, rendered):
+                    prior, _ = typed(args.binary, text, rich)
+                    require(prior["status"] == "unsupported" and prior["diagnostic"]["code"] == "foreign_table.catalog",
+                            (text, prior))
+                    doc, _ = typed(args.binary, text)
+                    if code is None:
+                        require(doc["status"] == "unsupported" and doc["diagnostic"] == prior["diagnostic"], doc)
+                        continue
+                    require(doc["status"] == "invalid" and doc["diagnostic"]["code"] == "postgresql." + code
+                            and doc["priorDiagnostic"] == prior["diagnostic"] and doc["externalConditions"]
+                            and doc["targetAnalysis"]["phase"] == "column-definition", doc)
+                    with conn.transaction(force_rollback=True):
+                        try:
+                            conn.execute(text)
+                        except psycopg.Error as error:
+                            require(error.sqlstate == code, (text, error.sqlstate))
+                        else:
+                            raise AssertionError(text)
+    print(f"PASS: {len(CASES)} paired initial foreign commands, 2 column errors and 3 unresolved declarations")
 
 
 if __name__ == "__main__":

@@ -94,6 +94,7 @@ def domain (cmd : WrittenDomain) : Option String :=
   | _ => none
 
 private def relationStep : RelationAlterStep → Option String
+  | .statistics (.numbered n) _ => if n == 0 || n > 32767 then some "22023" else none
   | .alterConstraint _ xs => attributes .alterForeignKey xs
   | .constraint (.foreignKey _ _ ref _ mode actions xs) =>
     if !ref.indirection.isEmpty then some "42601" else if mode == some .partialMatch then some "0A000" else referenceActions actions <|> attributes .foreignKey xs

@@ -1,0 +1,370 @@
+{
+  "1f28de81c73d547d6601c1d0ab60763c2e49abf259688594d3cf56fb994399d9": {
+    "canonical": "SELECT \"gcd\"(CAST(5 AS SMALLINT), CAST(1 AS SMALLINT));",
+    "explicit": [
+      "f837d2d1cd2a6f94fa481c67bd71136aced003e1425829a5e0c62c77caa71977",
+      "2219bb04951f83b2ff394110d2701aa0a1042b8eb6c8931c453d654c0a822b68"
+    ],
+    "fields": [],
+    "fresh": [
+      "c132b9eddb8eb2f6d643cec19cf6794b729774f19ccfc67deee34459a0f8fc77",
+      "2219bb04951f83b2ff394110d2701aa0a1042b8eb6c8931c453d654c0a822b68"
+    ],
+    "inventory": "catalog",
+    "result": [],
+    "sql": "SELECT gcd(5::smallint,1::smallint)",
+    "sqlstate": "42725"
+  },
+  "43033a8d90a3b375cfd9597542d0731d78de1a6227c5f38f5a5bb4147d41d2fe": {
+    "canonical": "SELECT \"pg_char_to_encoding\"(\"current_setting\"('server_encoding'));",
+    "explicit": [
+      "4092c01d032160db411e7e28a41b4d94dc7feeff9d11ec147fff1d42edbb9cc1",
+      "b5587fd320e9751aba333917f6ff29b31bdb11eff3ac2bd0765d8ada3df86ff8"
+    ],
+    "fields": [
+      [
+        "pg_char_to_encoding",
+        23
+      ]
+    ],
+    "fresh": [
+      "fc210dccdeb9898b777c0e98d90ac15a9f713844d497b0ef52c0295c90d6d317",
+      "b5587fd320e9751aba333917f6ff29b31bdb11eff3ac2bd0765d8ada3df86ff8"
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "int4",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT pg_char_to_encoding(current_setting('server_encoding'))",
+    "sqlstate": "00000"
+  },
+  "4ebf3e791ea18492bbe7e2f07e8b2a3c54ae7bdc08c148e76ea88f14417a437c": {
+    "canonical": "SELECT \"json_agg\"(\"json_build_object\"('schema', \"nspname\", 'name', \"collname\") ORDER BY CAST(1 AS TEXT) ASC) FROM (\"pg_collation\" INNER JOIN \"pg_namespace\" AS \"n\" ON (\"n\".\"oid\" = \"collnamespace\")) WHERE (\"collencoding\" IN ((-1), \"pg_char_to_encoding\"(\"current_setting\"('server_encoding'))));",
+    "explicit": [
+      "9883870101ad4556e9b88e303060e89737937dbd9f2921aa4732f8472301e2c7",
+      "af4026a82eba89f72c9d8fd2b7e2816044512bdf4b492834eedbfdeb044c3be8"
+    ],
+    "fields": [
+      [
+        "json_agg",
+        114
+      ]
+    ],
+    "fresh": [
+      "7f0fffe16b573c381fa018c015a3549a5cb89cc9bdbef965055d8b158457d99e",
+      "558b728a66d032edb9169bbc71a4657ba0c83d6b44c76ed1c14f9d3c9a9dfcd1"
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "json",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT json_agg(json_build_object('schema',nspname,'name',collname) ORDER BY 1::text)\n      FROM pg_collation JOIN pg_namespace n ON n.oid=collnamespace WHERE collencoding IN (-1,pg_char_to_encoding(current_setting('server_encoding')))",
+    "sqlstate": "00000"
+  },
+  "6500d4899c350eab67816799909b6df2b1da08e36c02e428ebc23fefa2632d27": {
+    "canonical": "SELECT \"pg_collation_for\"(\"current_setting\"(CURRENT_USER, TRUE)), \"pg_collation_for\"(\"current_setting\"(\"current_database\"(), TRUE)), \"pg_collation_for\"(\"current_setting\"('server_version'));",
+    "explicit": [
+      "93831844126df1c9334f4d78ed8150688747dc763018fb2bdfe8e75bdf9a67d6",
+      "0a6942f75084efe3e657e84c158b9cfbfa3dd075363a7e474332dd7fa726a7bb"
+    ],
+    "fields": [
+      [
+        "pg_collation_for",
+        25
+      ],
+      [
+        "pg_collation_for",
+        25
+      ],
+      [
+        "pg_collation_for",
+        25
+      ]
+    ],
+    "fresh": [
+      "6bbda3469edf15dfd2018790a172d9dee00249453d08dd34cdd50e8203778e8a",
+      "9a8dc83c2857e22f24818198c09788d7b6d6b60aec043ee5532fa423590cd8fb"
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "text",
+        -1,
+        "C"
+      ],
+      [
+        "text",
+        -1,
+        "C"
+      ],
+      [
+        "text",
+        -1,
+        "default"
+      ]
+    ],
+    "sql": "SELECT pg_collation_for(current_setting(current_user,true)),\n                    pg_collation_for(current_setting(current_database(),true)),\n                    pg_collation_for(current_setting('server_version'))",
+    "sqlstate": "00000"
+  },
+  "72fcfdcfb020e51c28377893ac522404731df26a0b338ee41ca4433d0e761f2e": {
+    "canonical": "SELECT \"jsonb_agg\"(\"jsonb_build_object\"('schema', \"nspname\", 'name', \"collname\")) FROM (\"pg_collation\" INNER JOIN \"pg_namespace\" ON (\"pg_namespace\".\"oid\" = \"collnamespace\")) WHERE (\"collencoding\" IN ((-1), \"pg_char_to_encoding\"(\"current_setting\"('server_encoding'))));",
+    "explicit": [
+      "2260dda8de0c3773cbe302696c3770dac0ebb528082de8484d91da093fee3159",
+      "f211b5b492457e05edff3211b6f99cff01faab5471d687c1e69ca56be6fec1ad"
+    ],
+    "fields": [
+      [
+        "jsonb_agg",
+        3802
+      ]
+    ],
+    "fresh": [
+      "27fa4b14d24cd238d9475f8ed8953a9b9e4d9a644609a2a1f4941442d6d5c70f",
+      "33960d07d97409caf2b573b22f4b2b2c3fdbb20a836d1f4b8c23530ba0b2fe49"
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "jsonb",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT jsonb_agg(jsonb_build_object('schema',nspname,'name',collname))\n        FROM pg_collation JOIN pg_namespace ON pg_namespace.oid=collnamespace\n        WHERE collencoding IN (-1,pg_char_to_encoding(current_setting('server_encoding')))",
+    "sqlstate": "00000"
+  },
+  "95effd92c7902fcf4a9b1e9888bc2c890fd9747cd2511b4795db76d3718811f8": {
+    "canonical": "SELECT \"current_schema\"(), \"quote_ident\"(\"current_schema\"()), (NOT EXISTS (SELECT  FROM \"pg_proc\" WHERE (\"pronamespace\" = CAST('public' AS \"regnamespace\")))), (NOT EXISTS (SELECT  FROM \"pg_type\" WHERE (\"typnamespace\" = CAST('public' AS \"regnamespace\")))), EXISTS (SELECT  FROM \"pg_proc\"), EXISTS (SELECT  FROM \"pg_aggregate\"), (NOT EXISTS (SELECT  FROM \"pg_depend\" WHERE ((\"classid\" = CAST('pg_amproc' AS \"regclass\")) AND (\"refclassid\" = CAST('pg_proc' AS \"regclass\"))))), (NOT EXISTS (SELECT  FROM \"pg_depend\" WHERE (((\"classid\" = CAST('pg_amproc' AS \"regclass\")) AND (\"refclassid\" = CAST('pg_opclass' AS \"regclass\"))) AND (\"deptype\" = 'i'))));",
+    "explicit": [
+      "f664ac884c11f65f52ca3d12bd7a4aaf234adbe0502125771a95d4bbfef2861c",
+      "1280753aa5f1722ff5308760b33d5fc368c09561d8036a729f437eaf9a14da39"
+    ],
+    "fields": [
+      [
+        "current_schema",
+        19
+      ],
+      [
+        "quote_ident",
+        25
+      ],
+      [
+        "?column?",
+        16
+      ],
+      [
+        "?column?",
+        16
+      ],
+      [
+        "exists",
+        16
+      ],
+      [
+        "exists",
+        16
+      ],
+      [
+        "?column?",
+        16
+      ],
+      [
+        "?column?",
+        16
+      ]
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "name",
+        -1,
+        "C"
+      ],
+      [
+        "text",
+        -1,
+        "C"
+      ],
+      [
+        "bool",
+        -1,
+        null
+      ],
+      [
+        "bool",
+        -1,
+        null
+      ],
+      [
+        "bool",
+        -1,
+        null
+      ],
+      [
+        "bool",
+        -1,
+        null
+      ],
+      [
+        "bool",
+        -1,
+        null
+      ],
+      [
+        "bool",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT current_schema(),quote_ident(current_schema()),\n                NOT EXISTS (SELECT FROM pg_proc WHERE pronamespace='public'::regnamespace),\n                NOT EXISTS (SELECT FROM pg_type WHERE typnamespace='public'::regnamespace),\n                EXISTS (SELECT FROM pg_proc), EXISTS (SELECT FROM pg_aggregate),\n                NOT EXISTS (SELECT FROM pg_depend WHERE classid='pg_amproc'::regclass\n                  AND refclassid='pg_proc'::regclass),\n                NOT EXISTS (SELECT FROM pg_depend WHERE classid='pg_amproc'::regclass\n                  AND refclassid='pg_opclass'::regclass AND deptype='i')",
+    "sqlstate": "00000"
+  },
+  "a02e9c68f279575eeb4388dc3149fef580f979be53613ef29727a3eee5b39a92": {
+    "canonical": "SELECT \"factorial\"(5);",
+    "explicit": [
+      "b3710947fea6c2c986ed95f2614a6786c990347a59422c129f71addc2687a5e1",
+      "3f9e1defc049df6a92fb36b494c670349e487a973a99ae0f60fffca0fa42ac6c"
+    ],
+    "fields": [
+      [
+        "factorial",
+        1700
+      ]
+    ],
+    "fresh": [
+      "9fae8f691768475f6ffd9a08d51bca86d359813e101f43e6db9e33f91d368262",
+      "3f9e1defc049df6a92fb36b494c670349e487a973a99ae0f60fffca0fa42ac6c"
+    ],
+    "inventory": "catalog",
+    "result": [
+      [
+        "numeric",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT factorial(5)",
+    "sqlstate": "00000"
+  },
+  "adb3f833538af53b5297b9fa362871d041661130b526d3976f6e33a0f292b85c": {
+    "canonical": "SELECT \"quote_ident\"(\"current_database\"());",
+    "explicit": [
+      "38427693d17b89dac80f87658ace363ddb93b71763baaa9c04558d0ec4d032d8",
+      "e15d6fdb6ae9e0ddb6ce2ec2f57eba9b66d0d1ac97786cdd1272efd9279e5e16"
+    ],
+    "fields": [
+      [
+        "quote_ident",
+        25
+      ]
+    ],
+    "fresh": [
+      "d7b8a2725de79b567eb2330d436d2664715fdaad117dd09f2a21b884717b5291",
+      "e15d6fdb6ae9e0ddb6ce2ec2f57eba9b66d0d1ac97786cdd1272efd9279e5e16"
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "text",
+        -1,
+        "C"
+      ]
+    ],
+    "sql": "SELECT quote_ident(current_database())",
+    "sqlstate": "00000"
+  },
+  "bb84f78bd8d355fbdb169cceb6ba895d44a3e03d365fc1493b732dabd6bfe87a": {
+    "canonical": "SELECT \"gcd\"(CAST(1 AS SMALLINT), CAST(1 AS INTEGER));",
+    "explicit": [
+      "6f8f66de7a3468ffca05057e3507e3ec701d84d2b0aedd3df8ebe27926c01dab",
+      "4b9fe03186445876ccdc8bfcbbdfd755db0675fcbc49341dc933f80151234ccb"
+    ],
+    "fields": [
+      [
+        "gcd",
+        23
+      ]
+    ],
+    "fresh": [
+      "1d607a3a96f78ecc7fcd88a43257454b7eb3c7e1b82b53154d71b19f6229f610",
+      "4b9fe03186445876ccdc8bfcbbdfd755db0675fcbc49341dc933f80151234ccb"
+    ],
+    "inventory": "catalog",
+    "result": [
+      [
+        "int4",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT gcd(CAST(1 AS SMALLINT), CAST(1 AS INTEGER))",
+    "sqlstate": "00000"
+  },
+  "cae6b8105bb43d2934f2dd73da5f7eaa4d5efed3117466416e4e8d7381d1ef96": {
+    "canonical": "SELECT \"json_agg\"(\"json_build_array\"(\"nspname\", \"collname\") ORDER BY \"nspname\" ASC, \"collname\" ASC) FROM (SELECT DISTINCT \"nspname\", \"collname\" FROM (\"pg_collation\" INNER JOIN \"pg_namespace\" ON (\"pg_namespace\".\"oid\" = \"collnamespace\")) WHERE (\"collencoding\" IN ((-1), \"pg_char_to_encoding\"(\"current_setting\"('server_encoding'))))) AS \"c\";",
+    "explicit": [
+      "9883870101ad4556e9b88e303060e89737937dbd9f2921aa4732f8472301e2c7",
+      "af4026a82eba89f72c9d8fd2b7e2816044512bdf4b492834eedbfdeb044c3be8"
+    ],
+    "fields": [
+      [
+        "json_agg",
+        114
+      ]
+    ],
+    "fresh": [
+      "7f0fffe16b573c381fa018c015a3549a5cb89cc9bdbef965055d8b158457d99e",
+      "558b728a66d032edb9169bbc71a4657ba0c83d6b44c76ed1c14f9d3c9a9dfcd1"
+    ],
+    "inventory": "literal",
+    "result": [
+      [
+        "json",
+        -1,
+        null
+      ]
+    ],
+    "sql": "SELECT json_agg(json_build_array(nspname,collname) ORDER BY nspname,collname)\n  FROM (SELECT DISTINCT nspname,collname FROM pg_collation JOIN pg_namespace ON pg_namespace.oid=collnamespace\n        WHERE collencoding IN (-1,pg_char_to_encoding(current_setting('server_encoding')))) c",
+    "sqlstate": "00000"
+  },
+  "d1b6371a6dc0ec5a177ea8fa1458ff5a3b8005b48b97f53acee45335c4189895": {
+    "canonical": "SELECT \"gcd\"(NULL, NULL);",
+    "explicit": [
+      "570ee64ba645a9c1868dc1e9551dcf861f248891870505dacd0dd994ec452f6d",
+      "2219bb04951f83b2ff394110d2701aa0a1042b8eb6c8931c453d654c0a822b68"
+    ],
+    "fields": [],
+    "fresh": [
+      "c132b9eddb8eb2f6d643cec19cf6794b729774f19ccfc67deee34459a0f8fc77",
+      "2219bb04951f83b2ff394110d2701aa0a1042b8eb6c8931c453d654c0a822b68"
+    ],
+    "inventory": "catalog",
+    "result": [],
+    "sql": "SELECT gcd(NULL, NULL)",
+    "sqlstate": "42725"
+  },
+  "ec0e71b4225ac96efa373a84925a5d282aa55af74be338b685b7fbc00ccafa8e": {
+    "canonical": "SELECT \"to_char\"(NULL, NULL);",
+    "explicit": [
+      "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f",
+      "2219bb04951f83b2ff394110d2701aa0a1042b8eb6c8931c453d654c0a822b68"
+    ],
+    "fields": [],
+    "fresh": [
+      "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f",
+      "2219bb04951f83b2ff394110d2701aa0a1042b8eb6c8931c453d654c0a822b68"
+    ],
+    "inventory": "catalog",
+    "result": [],
+    "sql": "SELECT to_char(NULL,NULL)",
+    "sqlstate": "42725"
+  }
+}

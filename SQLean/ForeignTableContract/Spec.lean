@@ -129,16 +129,28 @@ def exactType (t : FieldType) := match t.name with
     t.collation.any ["default","C","POSIX"].contains
   | _ => false
 
-def declared (s : State) (w : ForeignContract.Wrapper) (f : ForeignField DataType) : Option Column := do
+/-- The local descriptor is independent of server bindings and type privileges. -/
+def localType (f : ForeignField DataType) : Option FieldType := do
   let t ← TypeDefinitionContract.fieldType f.dataType
-  guard (s.builtinUsage.contains t.name && optionsValid s w true f.options && f.defaultValue.all (TypeDefinitionContract.fits t))
+  guard (f.defaultValue.all (TypeDefinitionContract.fits t))
   let coll ← match f.collation with
     | none => pure t.collation
     | some [n] | some ["pg_catalog",n] => do
       guard (t.collation.isSome && ["default","C","POSIX"].contains n)
       pure (some n)
     | _ => none
-  return ⟨f.name,{t with collation := coll},f.notNull,f.defaultValue,f.options⟩
+  return {t with collation := coll}
+
+def localColumn (f : ForeignField DataType) : Option Column :=
+  (localType f).map fun t => ⟨f.name,t,f.notNull,f.defaultValue,f.options⟩
+
+def usableColumn (s : State) (w : ForeignContract.Wrapper) (c : Column) : Bool :=
+  s.builtinUsage.contains c.type.name && optionsValid s w true c.options
+
+def declared (s : State) (w : ForeignContract.Wrapper) (f : ForeignField DataType) : Option Column := do
+  let c ← localColumn f
+  guard (usableColumn s w c)
+  return c
 
 def serverFor (f : ForeignContract.State) (name : Name) := f.servers.find? (·.name == name)
 def wrapperFor (f : ForeignContract.State) (srv : ForeignContract.Server) := f.wrappers.find? (·.name == srv.wrapper)
@@ -163,9 +175,9 @@ inductive DefinitionIssue where
   deriving Repr, BEq, Inhabited
 
 abbrev DefinitionResult (α : Type) := Except DefinitionIssue α
-private def requireDefinition (test : Bool) (code : String) : DefinitionResult Unit :=
+def requireDefinition (test : Bool) (code : String) : DefinitionResult Unit :=
   unless test do throw (.sql code)
-private def withinDefinition (test : Bool) : DefinitionResult Unit := unless test do throw .outside
+def withinDefinition (test : Bool) : DefinitionResult Unit := unless test do throw .outside
 
 def writtenDefinition : Cmd → Option ForeignTableDefinition
   | .define w => some w
@@ -191,7 +203,7 @@ def actionError (cmd : Cmd) : Option String := do
   | .error (.sql code) => some code
   | _ => none
 
-private def locate (s : State) (r : ForeignRelationName) (target : Bool) : DefinitionResult RelationName := do
+def locate (s : State) (r : ForeignRelationName) (target : Bool) : DefinitionResult RelationName := do
   let (ns,n) ← match r.path with
     | [n] => if target then pure (s.names.creationSchema,n) else do
         let some ns := s.names.searchPath.find? (fun ns => s.names.relations.contains (ns,n))
@@ -273,16 +285,41 @@ private def forbiddenRule (r : TableRule) : Bool := match r.clause with
   | .key .. | .references .. | .exclude .. => true
   | _ => false
 
-private def forbiddenElement : ForeignTableElement → Bool
+def forbiddenElement : ForeignTableElement → Bool
   | .table (.like ..) | .table (.key _) => true
   | .table (.column c rs) | .columnOptions c rs _ => c.primaryKey || c.unique || rs.any forbiddenRule
   | .table (.rule r) => forbiddenRule r
   | _ => false
 
-private def asSimpleFields (els : List ForeignTableElement) : DefinitionResult (List (ForeignField DataType)) :=
+def asSimpleFields (els : List ForeignTableElement) : DefinitionResult (List (ForeignField DataType)) :=
   els.mapM fun
     | .field f => pure f
     | _ => throw .outside
+
+/-- A bare inherited column in a partition declaration identifies a
+parent attribute. It adds no local column or constraint. -/
+def bareOverride (w : ForeignTableDefinition) : Option Name := do
+  let .partition _ _ := w.origin | none
+  let [.table (.overrideColumn n false [])] := w.elements | none
+  return n
+
+private def overridePresent (p : Parent) (n : Name) : DefinitionResult Unit :=
+  requireDefinition (p.columns.any (·.name == n)) "42703"
+
+private def checkParentColumn (w : ForeignTableDefinition) (p : Parent) : DefinitionResult Unit :=
+  match bareOverride w with
+  | none => pure ()
+  | some n => overridePresent p n
+
+/-- An existing target guarded by IF NOT EXISTS skips the edit entirely.
+For an unguarded collision, a missing inherited column can fail first. -/
+private def collision (s : State) (w : ForeignTableDefinition) : DefinitionResult State := do
+  if w.guarded then return s
+  if let some n := bareOverride w then
+    let .partition r _ := w.origin | throw .outside
+    let p ← parentFor s (← locate s r false)
+    overridePresent p n
+  throw (.sql "42P07")
 
 /-- Analysis checks raw grammar actions, namespace and existing target, written
 declarations and inheritance, then binds the server and validates options. -/
@@ -291,8 +328,7 @@ def define (fdw : ForeignContract.State) (s : State) (w : ForeignTableDefinition
   let (dest,n) ← locate s w.target true
   requireDefinition (s.names.createSchemas.contains dest) "42501"
   if s.names.relations.contains (dest,n) then
-    requireDefinition w.guarded "42P07"
-    return s
+    return ← collision s w
   withinDefinition (fresh s dest n)
   if w.elements.any forbiddenElement then throw (.sql "0A000")
   let parent ← match w.origin with
@@ -304,10 +340,11 @@ def define (fdw : ForeignContract.State) (s : State) (w : ForeignTableDefinition
     | .ordinary _ => throw .outside
     | .partition r bound => do
         let p ← parentFor s (← locate s r false)
+        checkParentColumn w p
         let description ← describeBound p bound
-        withinDefinition w.elements.isEmpty
+        withinDefinition (w.elements.isEmpty || (bareOverride w).isSome)
         pure (some (p,some description))
-  let fields ← asSimpleFields w.elements
+  let fields ← asSimpleFields (if (bareOverride w).isSome then [] else w.elements)
   let some server := serverFor fdw w.server | throw (.sql "42704")
   requireDefinition (serverUsage fdw server) "42501"
   let some wrapper := wrapperFor fdw server | throw .outside
@@ -405,5 +442,255 @@ theorem not_certified_of_actionError (err : actionError cmd = some code) :
     ¬ Nonempty (Certificate foreignState input cmd) := by
   rintro ⟨cert⟩
   simp [cert.grammarAction] at err
+
+/-- IF NOT EXISTS can skip bound transformation. A DEFAULT expression
+inside a datum list is distinct from the valid default partition. -/
+def markerConflict (w : ForeignTableDefinition) : Bool :=
+  !w.guarded && match w.origin with
+  | .partition _ (.listWithDefault xs) => xs.any Option.isNone
+  | .partition _ (.rangeWithDefault xs ys) => (xs ++ ys).any Option.isNone
+  | _ => false
+
+def impossible (cmd : Cmd) := (writtenDefinition cmd).any markerConflict
+
+private theorem boundValue {x : DefinitionResult α} {k : α → DefinitionResult β}
+    (h : (x >>= k) = .ok z) : ∃ y, x = .ok y ∧ k y = .ok z := by
+  cases x with
+  | error => contradiction
+  | ok v => exact ⟨v,rfl,h⟩
+
+private theorem validDeclaredOptions {fs : List (ForeignField DataType)}
+    (h : fs.mapM (declared s wrapper) = some cs) :
+    ∀ f ∈ fs, ForeignContract.optionsOK f.options = true := by
+  induction fs generalizing cs with
+  | nil => simp
+  | cons f fs ih =>
+    cases first : declared s wrapper f with
+    | none => simp [List.mapM_cons, first] at h
+    | some c =>
+      cases rest : fs.mapM (declared s wrapper) with
+      | none => simp [List.mapM_cons, first, rest] at h
+      | some tail =>
+        simp only [List.forall_mem_cons]
+        refine ⟨?_,ih rest⟩
+        cases localEq : localColumn f with
+        | none => simp [declared,localEq] at first
+        | some col =>
+          have eq : col.options = f.options := by
+            obtain ⟨_,_,rfl⟩ := Option.map_eq_some_iff.mp localEq
+            rfl
+          cases valid : usableColumn s wrapper col with
+          | false => simp [declared,localEq,guard,valid] at first; contradiction
+          | true =>
+            simp only [usableColumn,optionsValid,Bool.and_eq_true] at valid
+            exact eq ▸ valid.2.1
+
+/-- Only a guarded collision can bypass validation of the table and column
+options. A validator cannot legalize a malformed key. -/
+theorem options_of_definition (h : define f s w = .ok after) (create : w.guarded = false)
+    (ho : w.origin = .ordinary []) (plain : asSimpleFields w.elements = .ok fs) :
+    ForeignContract.optionsOK w.options = true ∧
+    ∀ field ∈ fs, ForeignContract.optionsOK field.options = true := by
+  unfold define at h
+  obtain ⟨_,_,h⟩ := boundValue h
+  obtain ⟨⟨dest,n⟩,_,h⟩ := boundValue h
+  obtain ⟨_,_,h⟩ := boundValue h
+  split at h
+  · simp only [collision,create,Bool.false_eq_true,ite_false,Bind.bind,Except.bind,
+      throw,throwThe,MonadExceptOf.throw] at h
+    repeat' first | contradiction | split at h
+  obtain ⟨_,_,h⟩ := boundValue h
+  by_cases forbid : w.elements.any forbiddenElement = true
+  · rw [ite_eq_left forbid] at h
+    contradiction
+  rw [ite_eq_right forbid] at h
+  have bare : bareOverride w = none := by simp [bareOverride,ho]
+  simp only [ho,bare,Option.isSome,Bool.false_eq_true,ite_false,plain] at h
+  obtain ⟨_,_,h⟩ := boundValue h
+  obtain ⟨fields,matched,h⟩ := boundValue h
+  cases Except.ok.inj matched
+  cases hs : serverFor f w.server with
+  | none => rw [hs] at h; contradiction
+  | some srv =>
+    rw [hs] at h
+    obtain ⟨_,_,h⟩ := boundValue h
+    cases hw : wrapperFor f srv with
+    | none => rw [hw] at h; contradiction
+    | some wrapper =>
+      rw [hw] at h
+      cases ok : optionsValid s wrapper false w.options with
+      | false =>
+        simp only [ok,Bool.not_false,ite_true,Bind.bind,Except.bind,throw,throwThe,MonadExceptOf.throw] at h
+        split at h <;> contradiction
+      | true =>
+        simp only [ok,Bool.not_true,Bool.false_eq_true,ite_false] at h
+        cases cols : fs.mapM (declared s wrapper) with
+        | none => rw [cols] at h; contradiction
+        | some cs => exact ⟨(Bool.and_eq_true _ _ |>.mp ok).1,validDeclaredOptions cols⟩
+
+private theorem admissibleBound (h : describeBound p bound = .ok description) :
+    (match bound with
+     | .listWithDefault xs => xs.any Option.isNone
+     | .rangeWithDefault xs ys => (xs ++ ys).any Option.isNone
+     | _ => false) = false := by
+  cases bound <;> try rfl
+  all_goals
+    simp only [describeBound, Bind.bind, Except.bind, throw, throwThe, MonadExceptOf.throw] at h
+    repeat' first | contradiction | split at h
+
+private theorem defined (h : define f s w = .ok after) : markerConflict w = false := by
+  unfold define at h
+  obtain ⟨_,_,h⟩ := boundValue h
+  obtain ⟨⟨dest,n⟩,_,h⟩ := boundValue h
+  obtain ⟨_,_,h⟩ := boundValue h
+  by_cases taken : s.names.relations.contains (dest,n) = true
+  · rw [ite_eq_left taken] at h
+    have allowed := h
+    unfold collision at allowed
+    cases hg : w.guarded
+    · rw [hg] at allowed
+      simp only [Bool.false_eq_true, ite_false, Bind.bind, Except.bind, throw, throwThe, MonadExceptOf.throw] at allowed
+      repeat' first | contradiction | split at allowed
+    · simp [markerConflict,hg]
+  rw [ite_eq_right taken] at h
+  obtain ⟨_,_,h⟩ := boundValue h
+  by_cases forbidden : w.elements.any forbiddenElement = true
+  · rw [ite_eq_left forbidden] at h
+    contradiction
+  rw [ite_eq_right forbidden] at h
+  cases ho : w.origin with
+  | ordinary => simp [markerConflict,ho]
+  | partition r b =>
+    rw [ho] at h
+    obtain ⟨_,_,parent⟩ := boundValue h
+    obtain ⟨_,_,parent⟩ := boundValue parent
+    obtain ⟨_,_,parent⟩ := boundValue parent
+    obtain ⟨_,desc,_⟩ := boundValue parent
+    have ok := admissibleBound desc
+    cases b <;> simp only [markerConflict,ho,Bool.and_false]
+    all_goals simp only at ok; rw [ok, Bool.and_false]
+
+theorem excludesMarkers (bad : impossible cmd = true) :
+    ¬ Nonempty (Certificate foreignState input cmd) := by
+  rintro ⟨c⟩
+  cases c.step with
+  | definition eq checked => simp [impossible,eq,defined checked] at bad
+  | importSchema => simp [impossible,writtenDefinition] at bad
+
+
+namespace Dependencies
+
+def parents (w : ForeignTableDefinition) : List ForeignRelationName :=
+  match w.origin with
+  | .ordinary ps => ps
+  | .partition p _ => [p]
+
+def forbidden (w : ForeignTableDefinition) : Bool := w.elements.any forbiddenElement
+
+/-- Only the creation namespace is relevant for an unqualified target.
+An unqualified parent instead follows the effective search path. -/
+def Present (s : State) (ref : ForeignRelationName) (creating : Bool) : Prop :=
+  match ref.path with
+  | [n] => ∃ ns ∈ (if creating then [s.names.creationSchema] else s.names.searchPath),
+      (ns,n) ∈ s.names.relations
+  | [ns,n] => (ns,n) ∈ s.names.relations
+  | _ => False
+
+private theorem located {id : RelationName} (hit : locate s ref creating = .ok id)
+    (occupied : creating = true → id ∈ s.names.relations) :
+    Present s ref creating := by
+  unfold Present
+  split
+  · rename_i n path
+    cases creating
+    · simp only [locate,path,Bool.false_eq_true,ite_false] at hit
+      split at hit
+      · rename_i ns found
+        exact ⟨ns,List.mem_of_find?_eq_some found,by simpa using List.find?_some found⟩
+      · contradiction
+    · simp only [locate,path,ite_true,Bind.bind,Except.bind,pure,Except.pure] at hit
+      have eq : (s.names.creationSchema,n) = id := by
+        repeat' first | contradiction | exact Except.ok.inj hit | split at hit
+      exact ⟨_,by simp,eq.symm ▸ occupied rfl⟩
+  · rename_i ns n path
+    cases creating
+    · by_cases h : (ns,n) ∈ s.names.relations
+      · exact h
+      have absent : s.names.relations.contains (ns,n) = false := by simpa using h
+      simp only [locate,path,absent,requireDefinition,Bind.bind,Except.bind,pure,Except.pure,
+        throw,throwThe,MonadExceptOf.throw] at hit
+      repeat' first | contradiction | split at hit
+    · simp only [locate,path,Bind.bind,Except.bind,pure,Except.pure] at hit
+      have eq : (ns,n) = id := by
+        repeat' first | contradiction | exact Except.ok.inj hit | split at hit
+      exact eq.symm ▸ occupied rfl
+  · simp only [locate] at hit
+    repeat' first | contradiction | split at hit
+
+/-- A guarded collision may skip both the grammar restrictions on local
+columns and parent lookup. Otherwise all listed parents must resolve. -/
+theorem necessary {s : State} {w : ForeignTableDefinition}
+    (ok : define f s w = .ok after) :
+    (w.guarded = true ∧ Present s w.target true) ∨
+    (forbidden w = false ∧ ∀ p ∈ parents w, Present s p false) := by
+  unfold define at ok
+  obtain ⟨_,_,ok⟩ := boundValue ok
+  obtain ⟨⟨dest,n⟩,target,ok⟩ := boundValue ok
+  obtain ⟨_,_,ok⟩ := boundValue ok
+  by_cases taken : s.names.relations.contains (dest,n) = true
+  · rw [ite_eq_left taken] at ok
+    left
+    refine ⟨?_,located target (fun _ => by simpa using taken)⟩
+    unfold collision at ok
+    cases hg : w.guarded
+    · rw [hg] at ok
+      simp only [Bool.false_eq_true,ite_false,Bind.bind,Except.bind,throw,throwThe,MonadExceptOf.throw] at ok
+      repeat' first | contradiction | split at ok
+    · rfl
+  rw [ite_eq_right taken] at ok
+  obtain ⟨_,_,ok⟩ := boundValue ok
+  by_cases blocked : w.elements.any forbiddenElement = true
+  · rw [ite_eq_left blocked] at ok
+    contradiction
+  rw [ite_eq_right blocked] at ok
+  refine .inr ⟨Bool.eq_false_iff.mpr blocked,?_⟩
+  intro p mem
+  cases ho : w.origin with
+  | ordinary xs =>
+    rw [ho] at ok
+    simp only [parents,ho] at mem
+    match xs with
+    | [] => contradiction
+    | [r] =>
+      obtain rfl := List.mem_singleton.mp mem
+      obtain ⟨_,found,_⟩ := boundValue ok
+      exact located found (by simp)
+    | _::_::_ => contradiction
+  | partition r bound =>
+    rw [ho] at ok
+    simp only [parents,ho,List.mem_singleton] at mem
+    subst p
+    obtain ⟨_,found,_⟩ := boundValue ok
+    exact located found (by simp)
+
+theorem excludes {cmd : Cmd} {s : State} (written : writtenDefinition cmd = some w)
+    (freshTarget : w.guarded = true → ¬ Present s w.target true)
+    (invalid : forbidden w = true ∨ ∃ p ∈ parents w, ¬ Present s p false) :
+    ¬ Nonempty (Certificate foreignState (some s) cmd) := by
+  rintro ⟨c⟩
+  have eq := Option.some.inj c.supplied
+  have step := c.step
+  rw [← eq] at step
+  cases step with
+  | importSchema => simp [writtenDefinition] at written
+  | definition h ok =>
+    cases Option.some.inj (h.symm.trans written)
+    rcases necessary ok with ⟨g,p⟩|⟨allowed,all⟩
+    · exact freshTarget g p
+    rcases invalid with bad|⟨p,mem,absent⟩
+    · rw [allowed] at bad; contradiction
+    exact absent (all p mem)
+
+end Dependencies
 
 end SQLean.ForeignTableContract

@@ -1,0 +1,82 @@
+{
+  "accepted": 5253,
+  "acceptedOverlap": 284,
+  "acceptedSha256": "a042a7b5461d58585a35d7fe0f8bdaf2dfe2acd6b6b6e652266781b4f0b158d3",
+  "binarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 5576,
+  "candidatesSha256": "3d0d90853c732c112c8b58b9c250cb9e60bd9cf906ff508de21b74f0cadb3e21",
+  "distinctPending": 0,
+  "driverSha256": "ff4f7b1692ded818071a9b4e8c22dd41fd0da41479a8548c93680642d502ae12",
+  "drivers": 245,
+  "indexSha256": "eb63a654a2926e54fbd02d4d57215e6f47fff07a16b9d7700bdaef1bf23f1159",
+  "initialOverlap": 284,
+  "nativeAndSyntax": {
+    "00000/typed": 5253,
+    "0A000/grammar-rejected": 4,
+    "0A000/typed": 23,
+    "0A000/typed-unavailable": 3,
+    "22023/typed": 3,
+    "42601/grammar-rejected": 243,
+    "42601/typed": 36,
+    "42710/typed": 4,
+    "42939/grammar-rejected": 3,
+    "42939/typed": 4
+  },
+  "pendingOverlap": 0,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+    "distinctResolved": 0,
+    "previousPending": 0,
+    "profiles": {
+      "explicit": {
+        "bodyResolved": {},
+        "diagnosticCorrections": [],
+        "resolved": {},
+        "sameVerdictChangedReport": [],
+        "unchanged": 5323
+      },
+      "fresh": {
+        "bodyResolved": {},
+        "diagnosticCorrections": [],
+        "resolved": {},
+        "sameVerdictChangedReport": [],
+        "unchanged": 5323
+      }
+    },
+    "resolvedOverlap": 0,
+    "stillDeferred": 0,
+    "typedIncludingNativeErrors": 5323
+  },
+  "profiles": {
+    "explicit": {
+      "bodies": {
+        "invalid": 35,
+        "valid": 46
+      },
+      "outer": {
+        "invalid": 3534,
+        "valid": 1719
+      },
+      "pending": {},
+      "pendingBodies": {},
+      "reportsSha256": "4b318814c59c47332744e83540edae81845f16adc9484895f35a2334d050bd7c"
+    },
+    "fresh": {
+      "bodies": {
+        "invalid": 36,
+        "valid": 55
+      },
+      "outer": {
+        "invalid": 4007,
+        "valid": 1246
+      },
+      "pending": {},
+      "pendingBodies": {},
+      "reportsSha256": "5f4839b98a7e7559de13b9915d5a5ade70680111552607e04dfa3980f3ce345c"
+    }
+  },
+  "resolvedIndexSha256": "5de7f4941dfbe75ff9f45dfd5cc815fe51f150b9dd6910b945b653536687b68a",
+  "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+}

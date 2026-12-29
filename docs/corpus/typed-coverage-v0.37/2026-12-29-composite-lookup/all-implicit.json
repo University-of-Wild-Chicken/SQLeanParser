@@ -1,0 +1,51 @@
+{
+  "batchSize": 256,
+  "batchesSha256": "6fdfb265b7776c524996fb3c2eebdcc26090ccd0069527277e6f6ca7236588c2",
+  "binarySha256": "8be8ba8f1f4232982c765a9e75edfa855ba3fbd0569271c339ff99bf508e7c02",
+  "contexts": 63856,
+  "differences": [],
+  "driverSha256": "837bb0c2ef756c0badf3fb3148244828c17ccb7398379821872da4fc40daac1a",
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "profiles": {
+    "implicit": {
+      "states": {
+        "00000": 31822,
+        "42725": 106
+      },
+      "transitions": {
+        "unsupported/invalid": 106,
+        "unsupported/valid": 31822
+      },
+      "winners": {
+        "pg_catalog": 31822
+      }
+    },
+    "publicFirst": {
+      "states": {
+        "00000": 31822,
+        "42725": 106
+      },
+      "transitions": {
+        "unsupported/invalid": 106,
+        "unsupported/valid": 31822
+      },
+      "winners": {
+        "public": 31822
+      }
+    }
+  },
+  "programs": 31928,
+  "serverVersion": 160015,
+  "vectorsSha256": "67756ff68da4e43f7c97b17b558b6d32ac62824dbfa1cda06a8afc4dfb1e2b8a",
+  "witnessesSha256": "e6b36aa87bfa6a844a9517043b8ba1184f6dd1a4ab4df6661f037c36fa2d92b4"
+}

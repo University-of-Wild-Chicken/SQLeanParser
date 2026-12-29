@@ -1,0 +1,157 @@
+{
+  "afterParserSha256": "f56533ce757e192bced76c832cbc151ded77c28fdadb833d5e379d46fd94e506",
+  "beforeParserSha256": "a17d90d081d84376550c695f5ec191b09f1877d92ded8e9d80bdc4c383587ba9",
+  "checks": {
+    "client_encoding": {
+      "after": {
+        "invalid": 88,
+        "unsupported": 0,
+        "valid": 1371
+      },
+      "baselineObservations": [
+        "Session encodings 352 {'00000': 338, '0A000': 4, '22023': 10} 0348713dfec7ec22c3bc9875697b685fe141f6fb467cf608f38e7080be5bc9b0",
+        "Client encodings 1459 {'00000': 1371, '0A000': 17, '22023': 71, 'changed': 1033} 55de3047893e8e04cf672e7c837c1fcc56f9358853117966aa72285dea7b275d"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1459,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Session encodings 352 {'00000': 338, '0A000': 4, '22023': 10} 0348713dfec7ec22c3bc9875697b685fe141f6fb467cf608f38e7080be5bc9b0",
+        "Client encodings 1459 {'00000': 1371, '0A000': 17, '22023': 71, 'changed': 1033} 55de3047893e8e04cf672e7c837c1fcc56f9358853117966aa72285dea7b275d"
+      ],
+      "catalogWrites": 1033,
+      "encodingNames": 42,
+      "persistentCommands": 1107,
+      "resolved": 1459,
+      "script": "scripts/check_client_encoding_cli.py",
+      "scriptSha256": "241687b941903628a70a3cb7083366e42baa141fa409cd4ebca3b965748c34ba",
+      "sessionCommands": 352,
+      "sessionStates": {
+        "00000": 338,
+        "0A000": 4,
+        "22023": 10
+      },
+      "sqlstates": {
+        "00000": 1371,
+        "0A000": 17,
+        "22023": 71
+      }
+    },
+    "plpgsql_dynamic_analysis": {
+      "after": {
+        "invalid": 60,
+        "unsupported": 0,
+        "valid": 272
+      },
+      "baselineObservations": [
+        "PL/pgSQL dynamic analysis 25 332 {('arms', 'invalid'): 60, ('arms', 'valid'): 36, ('catalog', 'valid'): 8, ('cursor', 'valid'): 84, ('discard', 'valid'): 144} guards 15 1a8a1c2c77546849086fa06555b719accdda0546e91d7ae43de8e5d872ad99d9"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 332,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL dynamic analysis 25 332 {('arms', 'invalid'): 60, ('arms', 'valid'): 36, ('catalog', 'valid'): 8, ('cursor', 'valid'): 84, ('discard', 'valid'): 144} guards 15 1a8a1c2c77546849086fa06555b719accdda0546e91d7ae43de8e5d872ad99d9"
+      ],
+      "declarations": 25,
+      "guards": 15,
+      "handlers": {
+        "arms": {
+          "invalid": 60,
+          "valid": 36
+        },
+        "catalog": {
+          "valid": 8
+        },
+        "cursor": {
+          "valid": 84
+        },
+        "discard": {
+          "valid": 144
+        }
+      },
+      "resolved": 332,
+      "script": "scripts/check_plpgsql_dynamic_analysis_cli.py",
+      "scriptSha256": "5543ce9c72c3efb385df16845012e845e9c59cae40a9db92e4d85e2258630811",
+      "upstreamDeclarations": 21
+    },
+    "polymorphic_named_ranges": {
+      "after": {
+        "invalid": 255,
+        "unsupported": 0,
+        "valid": 334
+      },
+      "baselineObservations": [
+        "Named range SQL calls 589 25 1 {'00000': 334, '22000': 99, '42601': 48, '42883': 48, '42P13': 60} b5ec320fb0376a92f6b3d93f6c349076ccb15a6417c6459babfe040b4e3795d6 d01fd3ff9ee0ddcd4289cad6939dea6fc602b7d004128aa23b16807d67c455a7"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 589,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Named range SQL calls 589 25 1 {'00000': 334, '22000': 99, '42601': 48, '42883': 48, '42P13': 60} b5ec320fb0376a92f6b3d93f6c349076ccb15a6417c6459babfe040b4e3795d6 d01fd3ff9ee0ddcd4289cad6939dea6fc602b7d004128aa23b16807d67c455a7"
+      ],
+      "declarations": 25,
+      "guards": 13,
+      "originalCaller": 1,
+      "resolved": 589,
+      "script": "scripts/check_polymorphic_named_ranges_cli.py",
+      "scriptSha256": "fd6c2493598c98d2ca5449de4725aea31ebfe427ea73729bf526ecde0fd77bee",
+      "sqlstates": {
+        "00000": 334,
+        "22000": 99,
+        "42601": 48,
+        "42883": 48,
+        "42P13": 60
+      },
+      "upstreamDeclarations": 18
+    },
+    "table_sources": {
+      "after": {
+        "invalid": 105,
+        "unsupported": 16,
+        "valid": 307
+      },
+      "baselineObservations": [
+        "CREATE TABLE sources 428 {'00000': 307, '42701': 20, 'held': 16, '42703': 10, '42P16': 2, '42501': 73} 515455d76751b00e9cba7f1d2638a083f87a45032b2974cd2867f32b56172d0d"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 428,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "CREATE TABLE sources 428 {'00000': 307, '42701': 20, 'held': 16, '42703': 10, '42P16': 2, '42501': 73} 515455d76751b00e9cba7f1d2638a083f87a45032b2974cd2867f32b56172d0d"
+      ],
+      "generatedRegistrations": 392,
+      "resolved": 412,
+      "script": "scripts/check_table_sources_cli.py",
+      "scriptSha256": "ae362d95a8dcf96987f5912dfb98945cb244506aaecf0fcd75302487fec9e416",
+      "separateBoundaryChecks": 5,
+      "sqlstates": {
+        "00000": 307,
+        "42501": 73,
+        "42701": 20,
+        "42703": 10,
+        "42P16": 2
+      },
+      "unchanged": 2
+    }
+  },
+  "countedChecks": [
+    "client_encoding",
+    "table_sources",
+    "polymorphic_named_ranges",
+    "plpgsql_dynamic_analysis"
+  ],
+  "netReduction": 2792,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 2792,
+  "scope": "Session and role effects use several projections. OF and LIKE use source and privilege evidence. SQL calls supply a range constructor and routine registry. PL/pgSQL invocations supply commands and observe handler outcomes. The table comparison includes 16 unresolved cases. Separate boundary controls are excluded.",
+  "unit": "One statement or invocation per supplied context. Source and canonical spellings count together."
+}

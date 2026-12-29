@@ -2,6 +2,8 @@
 
 The `sqlean-pg16-transaction-v0.1` profile accepts a typed transaction command and a declared session state. A successful derivation specifies the next transaction state, PostgreSQL command tag, empty result descriptor and empty parameter list. The state describes an explicit client transaction block on a PostgreSQL 16 primary, between standalone commands. [Independent judgment, checker and completeness proof](../SQLean/TransactionContract.lean)
 
+[Running transaction modes](running-transaction-modes.md) use this same block state for SET TRANSACTION and direct assignments to the three running characteristics. The mode checker accepts the transaction file on either assurance tier. For typed scripts use the same JSON object under `transactionState` in the schema.
+
 ## Commands and rendering
 
 The PostgreSQL parser supports the two `TransactionStmtLegacy` alternatives and the nine one-phase `TransactionStmt` alternatives in the pinned 16.15 grammar. It handles `BEGIN [WORK | TRANSACTION]` and `START TRANSACTION` with any ordered list of isolation level, read-only/read-write and deferrability modes. Modes can be repeated, comma-separated or adjacent. The four isolation levels retain distinct identities. `COMMIT`, `END`, `ROLLBACK` and `ABORT` support the optional transaction keyword and `AND [NO] CHAIN`. Savepoint commands include `SAVEPOINT`, `RELEASE [SAVEPOINT]` and `ROLLBACK [WORK | TRANSACTION] TO [SAVEPOINT]`. Names follow PostgreSQL's `ColId` rules, including case folding, quotation, Unicode escapes and UTF-8 clipping at 63 bytes. [Pinned grammar](../fixtures/postgresql_grammar/source/src/backend/parser/gram.y) · [Typed parser](../SQLean/TransactionParser.lean)

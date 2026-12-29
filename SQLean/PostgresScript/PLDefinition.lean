@@ -8,6 +8,13 @@ selected by pl_gram.y. SPI resolves names and SQL types later. -/
 namespace SQLean.PostgresScript.PLDefinition
 open Advanced PostgresGrammar
 
+/-- A block name is part of a PL/pgSQL cursor reference, independent of
+the SQL namespace used inside the cursor query. -/
+structure CursorRef where
+  label : Option Name
+  name : Name
+  deriving DecidableEq, BEq, Repr
+
 inductive Op where
   | skip | perform | call | execute | returnValue | returnVoid | returnNext | returnQuery | returnExecute | transaction
   | assertion (args : Nat)
@@ -29,11 +36,11 @@ inductive Op where
   | caseValue | caseArm | endCase
   | diagnostic (names : List Name) (area : Bool)
   | richRaise (arguments : Nat)
-  | boundCursor (name : Name) (looping : Bool) (arguments : List (Option Name))
+  | boundCursor (cursor : CursorRef) (looping : Bool) (arguments : List (Option Name))
   | openQuery (name : Name)
   | openDynamic (name : Name)
-  | moveCursor (name : Name)
-  | fetchCursor (name : Name) (targets : List Name) (multiple : Bool)
+  | moveCursor (cursor : CursorRef)
+  | fetchCursor (cursor : CursorRef) (targets : List Name) (multiple : Bool)
   | forEach (ns : List Name)
   | assignment (target : Name) (field : Bool)
   deriving DecidableEq, BEq, Repr
@@ -52,10 +59,25 @@ private def handlerOp (conditions : List PLCondition) : Op :=
 
 private def shadowForm : PLDeclaration → Option Op
   | .recordVar n => some (.shadow n true false)
-  | .cursor name _ _ [] => some (.localCursor name)
+  | .cursor name _ _ [] | .cursorStatement name _ (.mutationRows _) [] => some (.localCursor name)
   | .scalar d => do
     guard (d.type == ⟨.int, []⟩ && !d.constant && !d.notNull)
     return .shadow d.name false d.initializer.isSome
+  | _ => none
+
+private def writeOp : Option (Bool × List (Name × Option Name)) → Op
+  | none => .mutation
+  | some (_,targets) => if targets.any (·.2.isSome) then .fieldInto targets else .queryInto (targets.map Prod.fst)
+
+private def cursorAction? (ref : CursorRef) : PLCursorAction → Option Op
+  | .openCursor => some (.boundCursor ref false [])
+  | .openWith args => Op.boundCursor ref false <$> slots? args
+  | .closeCursor | .move _ => some (.moveCursor ref)
+  | .fetch motion targets => some (.fetchCursor ref targets (motion matches .many ..))
+  | _ => none
+
+private def Op.cursor? : Op → Option CursorRef
+  | .boundCursor ref .. | .moveCursor ref | .fetchCursor ref .. => some ref
   | _ => none
 
 mutual
@@ -100,24 +122,36 @@ def programForm : PLProgram → Option (List Op)
       (.loopStart (some (index,false)) :: (← programForm body)) ++ (.loopEnd :: (← programForm next))
   | .forQuery none targets _ body next | .forExplain none targets _ _ body next => do
     return [.forRows targets,.loopStart none] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
-  | .openQuery n _ _ next => (programForm next).map (.openQuery n :: ·)
+  | .forRows none targets (.mutationRows _) body next => do
+    guard (targets.all (·.2.isNone))
+    return [.forRows (targets.map Prod.fst),.loopStart none] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
+  | .openQuery n _ _ next | .openRows n _ (.mutationRows _) next => (programForm next).map (.openQuery n :: ·)
   | .openExecute n _ _ _ next => (programForm next).map (.openDynamic n :: ·)
   | .cursorAction n action next => do
-    let op : Op ← match action with
-      | .openCursor => some (.boundCursor n false [])
-      | .openWith args => Op.boundCursor n false <$> slots? args
-      | .closeCursor | .move _ => some (.moveCursor n)
-      | .fetch motion targets => some (.fetchCursor n targets (motion matches .many ..))
-      | _ => none
-    return op :: (← programForm next)
+    return (← cursorAction? ⟨none,n⟩ action) :: (← programForm next)
+  | .qualifiedCursor l n (.action action) next => do
+    return (← cursorAction? ⟨some l,n⟩ action) :: (← programForm next)
   | .forCursor none variableName n body next args => do
-    return [.boundCursor n true (← slots? args),.loopStart (some (variableName,true))] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
-  | .positioned _ _ next => (programForm next).map (.mutation :: ·)
+    return [.boundCursor ⟨none,n⟩ true (← slots? args),.loopStart (some (variableName,true))] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
+  | .forQualifiedCursor none variableName l n body next args => do
+    return [.boundCursor ⟨some l,n⟩ true (← slots? args),.loopStart (some (variableName,true))] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
+  | .positioned write _ next => (programForm next).map (writeOp write.clauses.into :: ·)
+  | .writeTree _ into next => (programForm next).map (writeOp into :: ·)
+  | .mutationRows _ dest next => do
+    let op : Op ← match dest with
+      | .qualifiedInto .. => none
+      | .returnRows => some .returnQuery
+      | .into _ names => some (.queryInto names)
+      | .intoFields _ targets => some (.fieldInto targets)
+      | .discard => some .mutation
+    (programForm next).map (op :: ·)
   | .forEach none target _ _ body next rest => do
     return [.forEach (target :: rest),.loopStart none] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
   | .forExecute none targets _ _ body next => do
     return [.forExecute targets,.loopStart none] ++ (← programForm body) ++ (.loopEnd :: (← programForm next))
   | .transfer _ none test next => (programForm next).map ((if test.isSome then .transferWhen else .transfer) :: ·)
+  | .assignPath t _ next =>
+    (programForm next).map (.assignment t.name (t.steps.head?.any (· matches .field _)) :: ·)
   | .assignSubscript n field _ _ next => (programForm next).map (.assignment n field.isSome :: ·)
   -- CREATE FUNCTION inside PL is raw SQL at compilation. The inner body is
   -- validated only if SPI later executes this utility statement.
@@ -241,16 +275,38 @@ private def variable? (token : SourcePiece) : Option Name :=
   else if loopKeyword token.token.lexeme then some token.token.lexeme.toLower
   else (TypedTokens.colId token).toOption
 
+/-- The independent PL parse enforces the PL reserved-word list. SQL
+tokenization may report other valid cursor names as SQL keywords. -/
+private def cursorName? (token : SourcePiece) : Option Name := do
+  if let some n := variable? token then return n
+  let keyword ← Generated.keyword token.token.lexeme.toLower
+  guard (keyword.symbol == token.token.kind)
+  return keyword.spelling
+
 private def names? (pieces : List SourcePiece) : Option (List Name) :=
   (pieces.splitOnP (·.token.lexeme == ",")).mapM fun
   | [token] => variable? token
   | _ => none
 
+/-- A WITH operand may include several nested INSERT INTO commands.
+Only a top-level INTO outside the INSERT or MERGE introducer can bind
+procedural variables. Preserve the original token offsets for redaction. -/
+private def withDestination : List SourcePiece → Nat → String → List SourcePiece
+  | [],_,_ => []
+  | t :: ts,depth,prev =>
+    let word := t.token.lexeme.toLower
+    if depth == 0 && word == "into" && !["insert","merge"].contains prev then t :: ts else
+    let depth := if ["(","["].contains word then depth + 1
+      else if [")","]"].contains word then depth - 1 else depth
+    withDestination ts depth word
+
 /-- Redact only PL/pgSQL's INTO destination before checking the SQL statement.
 INSERT INTO's relation remains part of its statement. -/
 private def intoStep? (stored : String) (head : SourcePiece) (args : List SourcePiece)
     (dynamic : Bool) : Option Step := do
-  let search := if ["insert","update","delete"].contains head.token.lexeme.toLower then
+  let word := head.token.lexeme.toLower
+  let search := if word == "with" then withDestination args 0 word
+    else if ["insert","update","delete"].contains word then
       args.dropWhile (·.token.lexeme.toLower != "returning") else args
   let into :: tail := search.dropWhile (·.token.lexeme.toLower != "into") | none
   let dest := if tail.head?.any (·.token.lexeme.toLower == "strict") then tail.drop 1 else tail
@@ -265,6 +321,9 @@ private def intoStep? (stored : String) (head : SourcePiece) (args : List Source
     ns := ns.push (← variable? target,fieldName)
     stop := endToken.token.endOffset
     let rest := if field then rest.drop 2 else rest
+    -- The compact operation does not encode a block-qualified record field.
+    -- Never splice its final component back into the SQL operand.
+    guard (!rest.head?.any (·.token.lexeme == "."))
     unless rest.head?.any (·.token.lexeme == ",") do break
     remaining := rest.drop 1
   guard (!ns.isEmpty)
@@ -279,8 +338,11 @@ private def intoStep? (stored : String) (head : SourcePiece) (args : List Source
 
 private def cursorStep? (stored : String) (name : SourcePiece) (args : List SourcePiece)
     (looping : Bool) : Option Step := do
-  let n ← variable? name
-  if args.isEmpty then return ⟨.boundCursor n looping [],""⟩
+  let (ref,args) ← if args.head?.any (·.token.lexeme == ".") then do
+      let field ← args[1]?
+      pure (CursorRef.mk (some (← cursorName? name)) (← cursorName? field),args.drop 2)
+    else pure (CursorRef.mk none (← cursorName? name),args)
+  if args.isEmpty then return ⟨.boundCursor ref looping [],""⟩
   let first :: rest := args | none
   if first.token.lexeme == "(" then
     let last ← rest.getLast?
@@ -297,13 +359,13 @@ private def cursorStep? (stored : String) (name : SourcePiece) (args : List Sour
       else
         names := names.push none
         values := values.push arg
-    return ⟨.boundCursor n looping names.toList,String.intercalate "," values.toList⟩
-  guard (!looping)
+    return ⟨.boundCursor ref looping names.toList,String.intercalate "," values.toList⟩
+  guard (!looping && ref.label.isNone)
   let pivot :: body := args.dropWhile (·.token.lexeme.toLower != "for") | none
   let dynamic := body.head?.any (·.token.lexeme.toLower == "execute")
   let start ← if dynamic then body.head? else some pivot
   let sql ← String.fromUTF8? (stored.toUTF8.extract start.token.endOffset (← body.getLast?).token.endOffset)
-  return ⟨if dynamic then .openDynamic n else .openQuery n,sql⟩
+  return ⟨if dynamic then .openDynamic ref.name else .openQuery ref.name,sql⟩
 
 private def loopHeader? (stored : String) (head : SourcePiece) (pre : List SourcePiece)
     (pivot : SourcePiece) : Option (List Step) := do
@@ -325,10 +387,28 @@ private def loopHeader? (stored : String) (head : SourcePiece) (pre : List Sourc
     if let some byTok := body.find? (fun p => p.token.startOffset > dots.token.endOffset && p.token.lexeme.toLower == "by") then
       return [⟨.rangeBound,low⟩,⟨.rangeBound,← between dots byTok⟩,⟨.rangeBound,← between byTok pivot⟩]
     return [⟨.rangeBound,low⟩,⟨.rangeBound,← between dots pivot⟩]
-  if (body.tail.isEmpty || body[1]?.any (·.token.lexeme == "(")) &&
+  if body[1]?.any (·.token.lexeme == ".") ||
+      (body.tail.isEmpty || body[1]?.any (·.token.lexeme == "(")) &&
       !["select","with","values","explain","table"].contains first.token.lexeme.toLower then
     return [← cursorStep? stored first body.tail true]
   return [⟨.forRows ns,← between kw pivot⟩]
+
+/-- The last datum precedes FETCH's INTO or the command terminator.
+Only the cursor slot in the SQL utility grammar needs translation.
+Keep all count expression bytes and the original qualifier separately. -/
+private def cursorTail? (stored : String) (head : SourcePiece) (args : List SourcePiece) :
+    Option (CursorRef × List SourcePiece × String) := do
+  let last :: rest := args.reverse | none
+  let n ← cursorName? last
+  let (label,start,rev) ← if rest.head?.any (·.token.lexeme == ".") then do
+      let blockName ← rest[1]?
+      pure (some (← cursorName? blockName),blockName,rest.drop 2)
+    else pure (none,last,rest)
+  let text ← String.fromUTF8? (stored.toUTF8.extract head.token.startOffset start.token.startOffset)
+  let spelling := if label.isSome || (TypedTokens.colId last).toOption.isNone then
+      "\"" ++ n.replace "\"" "\"\"" ++ "\""
+    else last.token.lexeme
+  return (⟨label,n⟩,rev.reverse,text ++ spelling)
 
 private def command? (stored : String) (head : SourcePiece) (args : List SourcePiece) : Option Step := do
   let word := head.token.lexeme.toLower
@@ -369,24 +449,26 @@ private def command? (stored : String) (head : SourcePiece) (args : List SourceP
     return ⟨.returnValue,sql⟩
   let command ← String.fromUTF8? (stored.toUTF8.extract head.token.startOffset last.token.endOffset)
   if word == "open" then return ← cursorStep? stored (← args.head?) args.tail false
-  if ["move","close"].contains word then return ⟨.moveCursor (← variable? last),command⟩
+  if ["move","close"].contains word then
+    let (ref,_,text) ← cursorTail? stored head args
+    return ⟨.moveCursor ref,text⟩
   if word == "fetch" then
     let pre := args.takeWhile (·.token.lexeme.toLower != "into")
-    let cursor ← pre.getLast?
+    let (ref,direction,fetch) ← cursorTail? stored head pre
     let ns ← names? (args.drop (pre.length + 1))
-    let fetch ← String.fromUTF8? (stored.toUTF8.extract head.token.startOffset cursor.token.endOffset)
-    let multiple := match pre.dropLast.map (·.token.lexeme.toLower) with
+    let multiple := match direction.map (·.token.lexeme.toLower) with
       | [] => false
       | dir :: rest =>
         if ["forward","backward"].contains dir then !rest.head?.any (["from","in"].contains ·)
         else !["next","prior","first","last","absolute","relative","from","in"].contains dir
-    return ⟨.fetchCursor (← variable? cursor) ns multiple,fetch⟩
+    return ⟨.fetchCursor ref ns multiple,fetch⟩
+  if word == "with" && (withDestination args 0 word).isEmpty then return ⟨.mutation,command⟩
   if ["select","with"].contains word then return ← intoStep? stored head args false
   if ["insert","update","delete"].contains word then
     if args.dropWhile (·.token.lexeme.toLower != "returning") |>.any (·.token.lexeme.toLower == "into") then
       return ← intoStep? stored head args false
     return ⟨.mutation,command⟩
-  if ["create","alter","drop","deallocate","truncate","set","reset","analyze","merge","lock","comment","refresh"].contains word then
+  if ["create","alter","drop","grant","revoke","deallocate","truncate","set","reset","analyze","merge","lock","comment","refresh"].contains word then
     return ⟨.utility,command⟩
   let target ← variable? head
   let field := args.head?.any (·.token.lexeme == ".")
@@ -395,11 +477,12 @@ private def command? (stored : String) (head : SourcePiece) (args : List SourceP
 
 private def nestedDecl? (stored : String) (tokens : List SourcePiece) : Option Step := do
   let name :: ty :: rest := tokens | none
-  let n ← variable? name
   if ty.token.lexeme.toLower == "cursor" then
+    let n ← cursorName? name
     let pivot ← rest.find? (fun p => ["for","is"].contains p.token.lexeme.toLower)
     let query ← String.fromUTF8? (stored.toUTF8.extract pivot.token.endOffset (← rest.getLast?).token.endOffset)
     return ⟨.localCursor n,query⟩
+  let n ← variable? name
   let record := ty.token.lexeme.toLower == "record"
   guard (record || ["int","integer"].contains ty.token.lexeme.toLower)
   if rest.isEmpty then return ⟨.shadow n record false,""⟩
@@ -533,17 +616,26 @@ structure RawDynamic (text : String) where
   split : dynamicArgs? text = some args
   checked : ∀ arg ∈ args, Nonempty (RawOperand .plpgsqlExpr arg)
 
-/-- FETCH and MOVE use the PL expression entry point for offsets.
-For instance, a parenthesized negative offset is not a SQL FETCH literal. -/
+/-- FETCH offsets and MOVE counts use the PL expression entry point.
+In this projection the last token names the cursor, so the preceding
+FROM or IN delimits the count even when a nested expression contains
+one of those keywords. A bare direction or ALL stays a utility command. -/
 def cursorOperand? (text : String) : Option (RawParseMode × String) := do
   let scanned ← (PostgresGrammar.lex text).toOption
-  let args := scanned.pieces.tail
-  if let dir :: rest := args then
-    if ["absolute","relative"].contains dir.token.lexeme.toLower then
-      let pivot ← rest.reverse[1]?
-      guard (["in","from"].contains pivot.token.lexeme.toLower)
-      let sql ← String.fromUTF8? (text.toUTF8.extract dir.token.endOffset pivot.token.startOffset)
-      return (.plpgsqlExpr,sql)
+  let head :: args := scanned.pieces | none
+  if ["move","fetch"].contains head.token.lexeme.toLower then
+    if let _ :: pivot :: rev := args.reverse then
+      if ["in","from"].contains pivot.token.lexeme.toLower then
+        let dir :: rest := rev.reverse | return (.default,text)
+        let word := dir.token.lexeme.toLower
+        if ["next","prior","first","last","all"].contains word then return (.default,text)
+        let directed := ["forward","backward"].contains word
+        if directed && (rest.isEmpty || rest.head?.any (·.token.lexeme.toLower == "all")) then
+          return (.default,text)
+        let offset := directed || ["absolute","relative"].contains word
+        let start := if offset then dir.token.endOffset else head.token.endOffset
+        let sql ← String.fromUTF8? (text.toUTF8.extract start pivot.token.startOffset)
+        return (.plpgsqlExpr,sql)
   return (.default,text)
 
 structure RawCursor (text : String) where
@@ -837,10 +929,10 @@ def CompileContext.writable (c : CompileContext) (step : Step) : Bool :=
   | .shadow .. | .localCursor _ => false
   | .diagnostic ns _ => ns.all (fun n => c.target n && !c.records.contains n)
   | .queryInto ns | .executeInto ns | .forRows ns | .forExecute ns | .forEach ns => c.destinations ns
-  | .boundCursor name _ args => (c.cursors.lookup name).any (fun fs => cursorSlots fs args)
+  | .boundCursor ref _ args => (c.cursors.lookup ref.name).any (fun fs => cursorSlots fs args)
   | .openQuery name | .openDynamic name => c.unbound.contains name
-  | .moveCursor name => c.unbound.contains name || (c.cursors.lookup name).isSome
-  | .fetchCursor name ns _ => (c.unbound.contains name || (c.cursors.lookup name).isSome) && c.destinations ns
+  | .moveCursor ref => c.unbound.contains ref.name || (c.cursors.lookup ref.name).isSome
+  | .fetchCursor ref ns _ => (c.unbound.contains ref.name || (c.cursors.lookup ref.name).isSome) && c.destinations ns
   | _ => true
 
 private def CompileContext.hide (ctx : CompileContext) (name : Name) (record cursor : Bool) : CompileContext :=
@@ -878,6 +970,18 @@ private def CompileContext.cursorError (ctx : CompileContext) (n : Name) : Strin
   if (ctx.cursors.lookup n).isSome || ctx.unbound.contains n then ""
   else if ctx.variables.contains n || ctx.records.contains n then "42804" else "42601"
 
+/-- The PL scanner resolves a visible datum before an unreserved
+keyword inside GET. Look at the first command, since the program tree
+erases the difference between GET and GET CURRENT. Comments or quoted
+identifiers cannot introduce a keyword here. -/
+def diagnosticKeywordsVisible (stored : String) (name : Name) : Bool := Id.run do
+  if name == "diagnostics" then return false
+  if name != "current" then return true
+  let .ok raw := PostgresGrammar.lex stored | return false
+  let _ :: command :: area :: _ := raw.pieces.dropWhile (·.token.lexeme.toLower != "begin")
+    | return true
+  return !(command.token.lexeme.toLower == "get" && area.token.lexeme.toLower == "current")
+
 /-- A nested declaration hides the previous writable binding until END.
 Bound cursor arguments and record-field visibility are also scope-local. -/
 def scopeError? (stored : String) (initial : CompileContext) (steps : List Step) : Option (Nat × String) := Id.run do
@@ -886,6 +990,10 @@ def scopeError? (stored : String) (initial : CompileContext) (steps : List Step)
   let mut pending := []
   let mut loops := 0
   for (step,i) in steps.zipIdx do
+    -- Only the outer declaration frame is available to this projection.
+    -- A record with the label's name would also change dotted lookup.
+    if let some l := step.op.cursor?.bind (·.label) then
+      if !frames.isEmpty || (ctx.fields.lookup l).isSome then return some (i,"")
     match step.op with
     | .shadow name .. | .localCursor name =>
       if pending.contains name then return some (i,"42601")
@@ -924,6 +1032,9 @@ def scopeError? (stored : String) (initial : CompileContext) (steps : List Step)
       frames := rest
     | _ =>
       if !pending.isEmpty then return some (i,"")
+      if let .diagnostic [name] true := step.op then
+        if i == 0 && (ctx.variables.contains name || ctx.records.contains name) &&
+            !diagnosticKeywordsVisible stored name then return some (i,"42601")
       if !ctx.writable step then
         let code := match step.op with
           | .assignment n field => ctx.targetError stored n field false
@@ -931,13 +1042,13 @@ def scopeError? (stored : String) (initial : CompileContext) (steps : List Step)
           | .fieldInto ns => ctx.destinationError stored ns
           | .queryInto ns | .executeInto ns | .forRows ns | .forExecute ns | .forEach ns =>
             ctx.destinationError stored (ns.map (·,none))
-          | .boundCursor n looping _ =>
-            if looping || (ctx.cursorError n).isEmpty then "42601" else ctx.cursorError n
+          | .boundCursor ref looping _ =>
+            if looping || (ctx.cursorError ref.name).isEmpty then "42601" else ctx.cursorError ref.name
           | .openQuery n | .openDynamic n =>
             if (ctx.cursors.lookup n).isSome then "42601" else ctx.cursorError n
-          | .moveCursor n => ctx.cursorError n
-          | .fetchCursor n targets _ =>
-            let error := ctx.cursorError n
+          | .moveCursor ref => ctx.cursorError ref.name
+          | .fetchCursor ref targets _ =>
+            let error := ctx.cursorError ref.name
             if error.isEmpty then ctx.destinationError stored (targets.map (·,none)) else error
           | _ => ""
         return some (i,code)
@@ -1028,9 +1139,12 @@ private def declarationTable? (c : CompileContext) (ns : Option Name) (table : N
 private def binding? (stored : String) (c : CompileContext) (decl : PLDeclaration)
     (tokens : List SourcePiece) : Option LocalBinding := do
   let first :: rest := tokens | none
-  if let .cursor name _ _ formals := decl then
+  let cursorForm := match decl with
+    | .cursor name _ _ formals | .cursorStatement name _ (.mutationRows _) formals => some (name,formals)
+    | _ => none
+  if let some (name,formals) := cursorForm then
     let names := formals.map Prod.fst
-    guard (variable? first == some name && names.eraseDups.length == names.length)
+    guard (cursorName? first == some name && names.eraseDups.length == names.length)
     guard (formals.all (fun f => (localRecord? c f.2).isSome))
     let pivot ← rest.find? (fun p => ["for","is"].contains p.token.lexeme.toLower)
     let query ← String.fromUTF8? (stored.toUTF8.extract pivot.token.endOffset (← rest.getLast?).token.endOffset)
@@ -1045,6 +1159,10 @@ private def binding? (stored : String) (c : CompileContext) (decl : PLDeclaratio
     | .typeRef name [target] constant notNull init none => do
       guard ((!notNull || init.isSome) && c.variables.contains target)
       pure (name,false,constant,init.isSome)
+    | .rowSpecified name ns table none constant required init => do
+      guard (!required || init.isSome)
+      let _ ← declarationTable? c ns table
+      pure (name,true,constant,init.isSome)
     | .rowType name ns table => do
       let _ ← declarationTable? c ns table
       pure (name,true,false,false)
@@ -1103,12 +1221,26 @@ def bindLocals? (stored : String) (start : CompileContext) (ds : List PLDeclarat
       constants := if b.constant then b.name :: c.constants else c.constants.erase b.name}
   return (c,defaults.toList)
 
+/-- Check the qualifier in both typed readings before using the simple
+name in the outer compiler frame. A parameter or an unrelated outer
+cursor with the same name cannot supply this binding. -/
+def cursorBindings (block : PLProgram) (ops : List Op) : Bool :=
+  ops.all fun op => match op.cursor? with
+  | some ⟨some l,n⟩ => match block.core with
+    | .namedBlock label ds _ .done =>
+      label == l && ds.any fun
+        | .cursor name .. | .cursorStatement name .. => n == name
+        | _ => false
+    | _ => false
+  | _ => true
+
 /-- The parser omits a plain top-level block marker but retains a block
 with exception handlers. In canonical SQL that handled block is a child
 of a new outer BEGIN. The inner markers must match in either spelling. -/
 def corresponds (block : PLProgram) (ops : List Op) : Prop :=
-  programForm (peel block).2 = some ops ∨
-    programForm (peel block).2 = some (.beginBlock :: (ops ++ [.endBlock]))
+  cursorBindings block ops = true ∧
+    (programForm (peel block).2 = some ops ∨
+      programForm (peel block).2 = some (.beginBlock :: (ops ++ [.endBlock])))
 
 instance (block : PLProgram) (ops : List Op) : Decidable (corresponds block ops) := by
   unfold corresponds
@@ -1165,7 +1297,7 @@ private def declarationError? (s : LanguageRoutineContract.State) (context : Com
       names := n :: names
       records := n :: records
       guard ((LanguageRoutineContract.typeOid s ⟨.named none "record",[]⟩ [2249]).toOption == some 2249)
-    | .rowType name ns n =>
+    | .rowType name ns n | .rowSpecified name ns n .. =>
       if names.contains name then return "42601"
       guard (absentRelation s ns n)
       return "42P01"
@@ -1185,7 +1317,8 @@ private def declarationError? (s : LanguageRoutineContract.State) (context : Com
   none
 
 private def missingRowType (s : LanguageRoutineContract.State) : PLProgram → Bool
-  | .declared (.rowType _ ns n :: _) _ _ => absentRelation s ns n
+  | .declared (.rowType _ ns n :: _) _ _
+  | .declared (.rowSpecified _ ns n .. :: _) _ _ => absentRelation s ns n
   | .branch _ yes no rest | .branchQuery _ yes no rest =>
     missingRowType s yes || missingRowType s no || missingRowType s rest
   | .intoRows _ _ _ next | .assign _ _ next => missingRowType s next

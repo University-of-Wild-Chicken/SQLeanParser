@@ -16,21 +16,37 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+import check_initial_control_bodies_cli as control
+from check_sql_polymorphic_projection_cli import check_body, family_body
 from check_assurance_cli import EXE, ROOT
-from check_invocation_supplements_cli import SOURCES, source
+from check_domain_production_pairs_cli import typed as typed_script
+from check_invocation_supplements_cli import ORIGINAL, SOURCES, source
 from check_polymorphic_source_calls import COMMIT, population
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance, definition
+from sql_family_context import invocation
 
 BASE = ROOT / "docs/corpus/typed-coverage-v0.37/sql-source-bodies.json"
+# These pins include the complete MAX partitions for the two packed bodies
+# and their controls. The upstream 90-declaration digest is unchanged.
 LEGACY = [
-    "1c5e5c4f7fa077c9d344568f508370111dfde2765b5bf63fc945a4fa19d11d70",
+    "2f8f5c1d37a5708238c12bbc014cd36f77e4a627f759aa138fcf7746e17ac583",
     "243ffbe1ba03b99c081410d1d15daac740b73d7ae3586161219ba3ee34ea59f9",
-    "edb6f493aaf720f361beb1dfe48c1d0c65afc01f76ea142d7d8418f352683bb8",
+    "a5d78caa3dc84f762ecddd44ce63b72a01addc28be4f0b834f8e427fcf6bd99b",
 ]
 NATIVE = "225d4615f43470bef241e51906a1c5ab4614813f1d13e05f8e938dc6d0c98445"
 EXPECTED = "9216b0d1a223501277101bd127700237471a65eaa9b6eda800f53e9df5a9c239"
+
+# Five controls gained separate creation and first-use judgments. The two
+# hashes below bind the full new replies for both spellings. Keep the older
+# compact, rich and concrete invocation replies independently pinned.
+SPECIALIZED = {10: "position", 11: "boolean", 13: "field", 14: "variadic", 16: "identity"}
+DEFAULT_BODIES = "54019c1d352f0ae97514fbbcd98bf7fd94c7180d5070aefa69895254909780bd"
+COMPACT_BODIES = "f4aa0b334dff0fa1bd41d9c91a337693f1ea838430edaec499fc68540b84230c"
+COMPACT_PRIOR = "29a930213ba8e0e3c227a96578caede382258be4c4f46d8f621c78c28d30d809"
+RICH_PRIOR = "d71e33f39ef4006742de32853a092d928e3a87d88ad69818c631228baa0230fe"
+INVOCATION_PRIOR = "4c3d2e3cd7634869ccf45ee7483c073c9b1a055657fb63b4339fb1defbe8ad40"
 
 # Both axes are resolved independently. Multiranges must be tied to the
 # same underlying range and subtype. These are resolved slot OIDs, never
@@ -72,13 +88,32 @@ def typed(binary, sql, path=None):
     return item
 
 
-def body_pair(binary, sql):
+def check_scope(doc, sql, scope, tier):
+    entry = scope in ("entry", "missing")
+    require(("familyContext" in doc) == (scope in ("family", "entry")) and
+            ("polymorphicEntry" in doc) == entry, ("changed SQL body coverage", sql, scope, doc))
+    if scope:
+        success, failure = ("valid", "invalid") if tier == "contract" else ("checked", "rejected")
+        require(doc["status"] == (failure if scope == "missing" else success), (scope, sql, doc))
+
+
+def body_pair(binary, sql, covered):
     left = typed(binary, sql)
     right = typed(binary, left["canonical"])
     require(left["ast"] == right["ast"] and left["canonical"] == right["canonical"], sql)
     evidence = []
     for item in (left, right):
-        body = item["static"].get("bodyAssurance", {})
+        judgment = item["static"].get("bodyAssurance", {})
+        check_scope(judgment, sql, covered, "contract")
+        body = invocation(judgment)
+        if covered:
+            if judgment.get("polymorphicEntry", {}).get("installation") == "supplied-schema":
+                require(item["static"]["status"] == "invalid" and
+                        item["static"]["diagnostic"]["code"] == "postgresql.3F000", sql)
+            else:
+                require(item["static"]["status"] == "valid", sql)
+            # Preserve the original public replies for the independent legacy hashes.
+            item["static"]["bodyAssurance"] = body
         proof = body.pop("staticContract", None)
         if proof is not None:
             require(item["definitionBody"]["stage"] == "polymorphic-raw-body" and
@@ -95,13 +130,20 @@ def body_pair(binary, sql):
     return legacy, evidence[0]
 
 
-def inspect(binary, sql, empty):
-    record, proof = body_pair(binary, sql)
+def inspect(binary, sql, empty, covered):
+    record, proof = body_pair(binary, sql, covered)
     require(proof, ("no polymorphic obligation", sql))
     for side, text in (("source", sql), ("printed", record["c"])):
         result = record[side]
         claim = assurance(binary, text, "contract")
         checked = assurance(binary, text, "checked")
+        for doc, tier in ((claim, "contract"), (checked, "checked")):
+            check_scope(doc, text, covered, tier)
+            if covered:
+                require(doc["invocationAssurance"]["staticContract"] == proof,
+                        ("direct stock body proof", text, doc))
+        claim_entry = claim.get("polymorphicEntry")
+        claim, checked = invocation(claim), invocation(checked)
         direct = dict(claim)
         creation = direct.pop("creationAssurance")
         require(result == dict(creation, bodyAssurance=direct), ("direct and script disagree", text))
@@ -109,24 +151,108 @@ def inspect(binary, sql, empty):
                 and "staticContract" not in checked and "staticContract" not in claim, text)
         supplied = [typed(binary, text, empty)["static"], assurance(binary, text, "contract", empty),
                     assurance(binary, text, "checked", empty)]
-        require(all(s["status"] == "unsupported" and "staticContract" not in s and
+        require(all("familyContext" not in doc for doc in supplied), ("inherited stock profile", text))
+        # Preserve the exact previous caller replies in the independent
+        # invocation field when the body accepts every admissible frame.
+        family = result["bodyAssurance"].get("polymorphicFamily", {})
+        if covered in ("entry", "missing"):
+            expected = dict(claim_entry, installation="assumed")
+            require(all(d["polymorphicEntry"] == expected for d in supplied), ("supplied entry", text))
+            supplied = [invocation(d) for d in supplied]
+        elif ops := family_body(family):
+            supplied = [check_body(doc, tier, ops) for doc, tier in
+                        zip(supplied, ("contract", "contract", "checked"), strict=True)]
+        # The supplied table list also exposes the declaration-level proof.
+        # Compare it before hashing the original response fields below.
+        for report in supplied:
+            require(report.pop("staticContract", None) == proof, ("supplied obligation", text, report))
+        require(all(s["status"] == "unsupported" and
                     s["diagnostic"] == claim["diagnostic"] for s in supplied), (text, supplied))
         record[side] = [result, claim, checked, *supplied]
     return record, proof
+
+
+def earlier_control(binary, sql, path, tag, result):
+    """Check the seven concrete alternatives before recovering the old obligation."""
+    body = result["bodyAssurance"]
+    if tag == "final-boolean":
+        # Only the final SELECT supplies the result. The separate stock
+        # routine replay invokes this definition at all seven types.
+        rule, error = tag, None
+        analysis = dict(bindings=[
+            dict(input=t, recordField=None, sqlstate="00000" if t in ("boolean", "text") else "42P13")
+            for t in control.TYPES
+        ])
+    else:
+        calls = [dict(sqlstate=error) for _, error in control.bindings(tag)]
+        rule, analysis, error = control.expected(tag, calls)
+    control.proof(result, "sql-creation", "sqlean-pg16-language-routines-v0.1")
+    control.proof(body, "sql-body", "sqlean-pg16-routine-body-v0.1", error)
+    require(body["controlBody"] == dict(rule=rule, analysis=analysis) and
+            body["priorDiagnostic"]["code"] == "routine_polymorphic_invocation", (sql, body))
+    control.tiers(binary, path, sql, result)
+    pending = dict(assurance=body["assurance"], evidence="none", status="unsupported",
+                   profile=body["profile"], diagnostic=body["priorDiagnostic"])
+    if path is not None or tag == "identity":
+        # A supplied table list and a configured function previously had a
+        # single unresolved judgment, with no separate registration report.
+        require(result["priorDiagnostic"] == pending["diagnostic"], (sql, result))
+        return pending
+    pending["stage"] = body["stage"]
+    if tag == "variadic":
+        family = body["polymorphicFamily"]
+        require(all(family[key] == value for key, value in analysis.items()), (sql, family))
+        pending["polymorphicFamily"] = family
+    return dict(result, bodyAssurance=pending)
+
+
+def control_boundaries(binary, empty, controls):
+    forms = [(i, record, side, record[key]) for side, key in (("source", "q"), ("printed", "c"))
+             for i, (record, _) in enumerate(controls)]
+    texts = [sql for _, _, _, sql in forms]
+    compact = [doc["static"] for doc in typed_script(binary, empty, texts, dict(tables=[]))]
+    default_reports, compact_reports, explicit = [], [], []
+    for j, (i, record, side, sql) in enumerate(forms):
+        if i == 12:
+            record[side] = earlier_control(binary, sql, None, "final-boolean", record[side])
+            compact[j] = earlier_control(binary, sql, empty, "final-boolean", compact[j])
+            continue
+        if i not in SPECIALIZED:
+            continue
+        tag = SPECIALIZED[i]
+        default_reports.append(record[side])
+        compact_reports.append(compact[j])
+        record[side] = earlier_control(binary, sql, None, tag, record[side])
+        compact[j] = earlier_control(binary, sql, empty, tag, compact[j])
+        explicit.extend((sql, dict(tables=[], **ctx)) for ctx, _ in control.bindings(tag))
+    require(digest(default_reports) == DEFAULT_BODIES and digest(compact_reports) == COMPACT_BODIES,
+            ("changed specialized replies", digest(default_reports), digest(compact_reports)))
+    require(digest(compact) == COMPACT_PRIOR, ("changed compact caller", digest(compact)))
+    supplied = empty.with_name("supplied.json")
+    rich = dict(tables=[dict(name="u", columns=[dict(name="x", type="int")])])
+    rich_rows = [doc["static"] for doc in typed_script(binary, supplied, texts, rich)]
+    contexts = dict(statementContexts=[ctx for _, ctx in explicit])
+    bound = [doc["static"] for doc in typed_script(binary, supplied, [sql for sql, _ in explicit], contexts)]
+    require(digest(rich_rows) == RICH_PRIOR and digest(bound) == INVOCATION_PRIOR,
+            ("changed supplied caller", digest(rich_rows), digest(bound)))
 
 
 def capture(binary, tmp):
     baseline = json.loads(BASE.read_text())
     require(baseline["postgresCommit"] == COMMIT, "changed source commit")
     selected = population(baseline, "sql")
-    reviewed = [source(*location) for name, location in SOURCES.items() if name != "temporary"]
+    reviewed = [(source(*location), "family" if name in ORIGINAL else "missing" if name == "missing" else "entry")
+                for name, location in SOURCES.items() if name != "temporary"]
     require(len(reviewed) == 12 and len(selected) == 90, "changed polymorphic cohort")
-    sqls = reviewed + [definition(row) for row in selected]
+    sqls = reviewed + [(definition(row), "family") for row in selected]
     empty = tmp / "empty.json"
     empty.write_text('{"tables":[]}')
     with ThreadPoolExecutor(max_workers=3) as pool:
-        samples = list(pool.map(lambda sql: inspect(binary, sql, empty), sqls))
-        controls = list(pool.map(lambda sql: body_pair(binary, sql), CONTROLS))
+        samples = list(pool.map(lambda case: inspect(binary, case[0], empty, case[1]), sqls))
+        # Controls also vary the default, index name, scan order and missing relation.
+        scopes = ["family"] * 6 + ["entry", "family", "entry", "missing"] + [None] * 8
+        controls = list(pool.map(lambda case: body_pair(binary, *case), zip(CONTROLS, scopes, strict=True)))
+    control_boundaries(binary, empty, controls)
     return validate(samples, controls)
 
 

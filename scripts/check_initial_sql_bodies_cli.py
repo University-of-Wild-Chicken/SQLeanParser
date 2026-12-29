@@ -134,13 +134,43 @@ def compare(pg, path):
                 for result in (doc, checked):
                     assert result["diagnostic"]["code"] == "postgresql." + expected
             # Open catalogs cannot inherit absent extension, role, or subscription facts.
-            # They also cannot inherit the bootstrap owner or implicit routine lookups.
+            # The framed projection has a separate derivation under stock overloads.
             for extra in (["--schema", str(path)], ["--max-depth", "1024"]):
                 prior = direct(sql, extra)
+                assert typed(sql, extra)["static"] == prior
+                if extra[0] == "--schema" and "public.setter()" in query:
+                    assert prior["status"] == "valid" and prior["stage"] == "sql-body" and prior["externalConditions"]
+                    assert prior["sqlInstallation"]["rule"] == "set-search-path"
+                    assert prior["settingPlan"][0]["action"] == dict(kind="identifier", name="s")
+                    assert "changedSettings" not in prior and "sessionCommands" not in prior
+                    verified = direct(sql, extra, level="checked")
+                    assert verified["status"] == "checked" and verified["settingPlan"] == prior["settingPlan"]
+                    continue
+                if extra[0] == "--schema" and "pg_temp.f(" in query:
+                    assert prior["status"] == "valid" and prior["stage"] == "sql-body", (sql, prior)
+                    assert prior["windowProjection"] is True and prior["externalConditions"]
+                    verified = direct(sql, extra, level="checked")
+                    assert verified["status"] == "checked" and verified["windowProjection"] is True
+                    continue
+                if extra[0] == "--schema" and "do_analyze()" in query:
+                    from check_catalog_maintenance_cli import body_request
+                    body_request(prior)
+                    verified = direct(sql, extra, level="checked")
+                    assert verified["status"] == "checked" and verified["catalogMaintenance"] == prior["catalogMaintenance"]
+                    continue
+                if extra[0] == "--schema" and "bodyLookup" in prior:
+                    assert prior["status"] == "invalid" and prior["diagnostic"]["code"] == "postgresql." + expected
+                    assert prior["stage"] == "sql-invocation" and prior["externalConditions"]
+                    assert prior["bodyLookup"]["registration"]["status"] == "valid"
+                    assert prior["staticContract"]["kind"] == "sql-installation"
+                    verified = direct(sql, extra, level="checked")
+                    assert verified["status"] == "rejected" and verified["bodyLookup"] == prior["bodyLookup"]
+                    continue
                 assert prior["status"] == "unsupported", (sql, prior)
                 assert prior["diagnostic"]["code"] in (
                     "routine_utility_execution", "maintenance.catalog", "window.declarations")
-                assert typed(sql, extra)["static"] == prior
+                if extra[0] == "--schema":
+                    assert prior["staticContract"]["kind"] == "sql-installation", prior
             if "pg_temp.f(" in query:
                 # The descriptor and frame expression are statically valid.
                 # A negative offset or NULL fails only for that invocation.
@@ -169,12 +199,50 @@ def body_result(sql, code):
         explicit = Path(dirname) / "empty.json"
         explicit.write_text('{"tables":[]}')
         prior = direct(sql, ["--schema", str(explicit)])
-        if code == "42P13":
+        if "CURRENT_USER" in sql.upper() and "SEARCH_PATH" in sql.upper():
+            assert prior["status"] == "valid" and prior["stage"] == "sql-body" and prior["externalConditions"]
+            assert prior["settingPlan"][0]["action"] == dict(kind="identifier", name="s")
+            assert "sessionCommands" not in prior and "changedSettings" not in prior
+        elif "ANALYZE " in sql.upper():
+            from check_catalog_maintenance_cli import catalog_request
+            catalog_request(prior, ("valid", None))
+            assert prior["stage"] == "sql-body" and prior["staticContract"]["rule"] == "analyze"
+            assert prior["catalogMaintenance"]["heap"]["oid"] == 1259
+            assert typed(sql, ["--schema", str(explicit)])["static"] == prior
+        elif code == "42P13":
             # Untyped NULL projects as text even outside the initial catalog.
             assert prior["status"] == "invalid" and prior["stage"] == "sql-body", (sql, prior)
             assert prior["diagnostic"]["code"] == "postgresql.42P13", prior
             assert (prior["projectedType"], prior["destinationType"]) == ("text", "integer"), prior
             assert typed(sql, ["--schema", str(explicit)])["static"] == prior
+        elif "bodyLookup" in prior:
+            assert prior["stage"] == "sql-invocation" and prior["externalConditions"]
+            assert prior["bodyLookup"]["registration"]["status"] == "valid"
+            assert prior["status"] == "invalid" and prior["diagnostic"]["code"] == "postgresql." + code
+        elif "snapshotObligation" in prior or "sessionCommands" in prior:
+            args = ["--schema", str(explicit)]
+            script = typed(sql, args)["static"]
+            rich = Path(dirname) / "variables.json"
+            rich.write_text('{"tables":[],"rawModeVariables":["v"]}')
+            before = direct(sql, ["--schema", str(rich)])
+            assert before["status"] == "unsupported" and before["evidence"] == "none", (sql, before)
+            if "sessionCommands" in prior:
+                assert before["diagnostic"]["code"] == "routine_utility_execution"
+                assert code == "42704" and prior["failedStatement"] == 2
+                assert prior["sessionCommands"] == [dict(command="SHOW", rows=[["4MB"]])]
+                assert script["status"] == "valid" and script["stage"] == "sql-creation"
+                assert script["registration"] == "stock-sql-validator"
+                invocation = script.pop("bodyAssurance")
+                assert prior == dict(invocation, creationAssurance=script)
+            else:
+                assert prior["snapshotObligation"] == before["diagnostic"]
+                assert prior == script
+            for tier, ok, bad in (("contract", "valid", "invalid"), ("checked", "checked", "rejected")):
+                result = direct(sql, args, level=tier)
+                assert result["stage"] == "sql-body" and result["externalConditions"]
+                assert result["status"] == (ok if code == "00000" else bad)
+                if code != "00000":
+                    assert result["diagnostic"]["code"] == "postgresql." + code
         else:
             assert prior["status"] == "unsupported", (sql, prior)
 

@@ -1,0 +1,373 @@
+{
+  "binarySha256": "f26687d9a81bd01000b76584b121e8e59709329dbf29c49732740b9f64b420f5",
+  "callsPerSpelling": 0,
+  "canonicalSha256": "3fdd90f598604bd049d5599564e11b6bee2bf39672518fd030e495ca59c116c8",
+  "driverSha256": "866cc480039b7394fdcea03bff1b263cc8a5226e27084a6af47268e979238ac2",
+  "helpers": {
+    "audit_scalar_catalog_casts.py": "9e3a907b04995cabb1227296f35f55060419a0c79067923bb361235634e69abd",
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_exact_builtins_cli.py": "84955b2407a606b9c4deeb104d1e4d0470a1c76f03bbe24fe0755a7e7529e32c",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "indexSha256": "e5587cdf9cc7f597c629dd64010d5e26c9e7f8410c32663f2f1cd12af05159f8",
+  "nativePerSpelling": {
+    "expressionObservationsSha256": "9eaa83ce41129afeca70e53da5c90515711309c7817e14359d2b67ad44f9c131",
+    "expressionRenderingsSha256": "d01ffdc9f9fa0e23dc443e1bcfa41f890c8f65f5cedaa5e238abea576eacd157",
+    "expressionStates": {
+      "00000": 6116,
+      "42725": 6
+    },
+    "expressions": 6122,
+    "plpgsqlExpressionStates": {
+      "00000": 12232,
+      "42725": 12
+    },
+    "registrationStatesSha256": "34fb20244d44241fc4cb7066b65a2695cb63ae33454bb5e7c27fdefc1eb688f4",
+    "registrations": {
+      "00000": 36708,
+      "42725": 24
+    }
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "priorLabelsSha256": "953f6fad75f9cecb5f02fb39525a9ba1aabf0be9e1c581130edba63d44407a6c",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "byForm": {
+          "plpgsql-function": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "plpgsql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-atomic-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-return": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-string": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          }
+        },
+        "byStage": {
+          "plpgsql-body": {
+            "function_signature->invalid": 6,
+            "function_signature->valid": 5276,
+            "pg_scalar_operands->invalid": 6,
+            "pg_scalar_operands->valid": 5626,
+            "valid->valid": 1330
+          },
+          "sql-definition": {
+            "function_signature->invalid": 12,
+            "function_signature->valid": 10552,
+            "pg_scalar_operands->invalid": 12,
+            "pg_scalar_operands->valid": 11252,
+            "valid->valid": 2660
+          }
+        },
+        "creationSha256": "ea9137522b21737ffc7908f3056836aabffc3ff8d6cf6f4d5ebed0034b9b43a5",
+        "decisions": {
+          "invalid": 36,
+          "valid": 36696
+        },
+        "labelsSha256": "92f613ebcbfb1d911840f5adb7b8765279016028b37f00e9254520a6a93d5824",
+        "priorSnapshotSha256": "077e128aaa6a04cd82626b38792ea80a3ef28d0ed49b98c6dee5cd36af033ac7",
+        "reportsSha256": "33cd1a98208a94335c0bee533f01ae16e7b68afff5ce7d658fd487ace370fa05",
+        "resolved": 32742,
+        "retained": 3990,
+        "retainedSha256": "cbe7bd6ba09771d0593aa7fce2a4568392271b9800a5c870ca8ba4a91820abe5",
+        "transitions": {
+          "function_signature->invalid": 18,
+          "function_signature->valid": 15828,
+          "pg_scalar_operands->invalid": 18,
+          "pg_scalar_operands->valid": 16878,
+          "valid->valid": 3990
+        },
+        "unsupportedReasons": {},
+        "unsupportedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "source": {
+        "byForm": {
+          "plpgsql-function": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "plpgsql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-atomic-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-return": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-string": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          }
+        },
+        "byStage": {
+          "plpgsql-body": {
+            "function_signature->invalid": 6,
+            "function_signature->valid": 5276,
+            "pg_scalar_operands->invalid": 6,
+            "pg_scalar_operands->valid": 5626,
+            "valid->valid": 1330
+          },
+          "sql-definition": {
+            "function_signature->invalid": 12,
+            "function_signature->valid": 10552,
+            "pg_scalar_operands->invalid": 12,
+            "pg_scalar_operands->valid": 11252,
+            "valid->valid": 2660
+          }
+        },
+        "creationSha256": "ea9137522b21737ffc7908f3056836aabffc3ff8d6cf6f4d5ebed0034b9b43a5",
+        "decisions": {
+          "invalid": 36,
+          "valid": 36696
+        },
+        "labelsSha256": "92f613ebcbfb1d911840f5adb7b8765279016028b37f00e9254520a6a93d5824",
+        "priorSnapshotSha256": "077e128aaa6a04cd82626b38792ea80a3ef28d0ed49b98c6dee5cd36af033ac7",
+        "reportsSha256": "33cd1a98208a94335c0bee533f01ae16e7b68afff5ce7d658fd487ace370fa05",
+        "resolved": 32742,
+        "retained": 3990,
+        "retainedSha256": "cbe7bd6ba09771d0593aa7fce2a4568392271b9800a5c870ca8ba4a91820abe5",
+        "transitions": {
+          "function_signature->invalid": 18,
+          "function_signature->valid": 15828,
+          "pg_scalar_operands->invalid": 18,
+          "pg_scalar_operands->valid": 16878,
+          "valid->valid": 3990
+        },
+        "unsupportedReasons": {},
+        "unsupportedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "byForm": {
+          "plpgsql-function": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "plpgsql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-atomic-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-return": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-string": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          }
+        },
+        "byStage": {
+          "plpgsql-body": {
+            "function_signature->invalid": 6,
+            "function_signature->valid": 5276,
+            "pg_scalar_operands->invalid": 6,
+            "pg_scalar_operands->valid": 5626,
+            "valid->valid": 1330
+          },
+          "sql-definition": {
+            "function_signature->invalid": 12,
+            "function_signature->valid": 10552,
+            "pg_scalar_operands->invalid": 12,
+            "pg_scalar_operands->valid": 11252,
+            "valid->valid": 2660
+          }
+        },
+        "creationSha256": "a36ea4da4a870dae873206853d1003ab44badbe2550fccde3dfe55879a50b4e1",
+        "decisions": {
+          "invalid": 36,
+          "valid": 36696
+        },
+        "labelsSha256": "92f613ebcbfb1d911840f5adb7b8765279016028b37f00e9254520a6a93d5824",
+        "priorSnapshotSha256": "74820f73244ee5f2a273e8de5045f4d228723787486517cee51c5c56a7a0cd99",
+        "reportsSha256": "c8643f708d54c3e29b6d125d41943e0d44f1483f820803e4f40780e94f749ad3",
+        "resolved": 32742,
+        "retained": 3990,
+        "retainedSha256": "cbe7bd6ba09771d0593aa7fce2a4568392271b9800a5c870ca8ba4a91820abe5",
+        "transitions": {
+          "function_signature->invalid": 18,
+          "function_signature->valid": 15828,
+          "pg_scalar_operands->invalid": 18,
+          "pg_scalar_operands->valid": 16878,
+          "valid->valid": 3990
+        },
+        "unsupportedReasons": {},
+        "unsupportedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "source": {
+        "byForm": {
+          "plpgsql-function": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "plpgsql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-atomic-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-procedure": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-return": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          },
+          "sql-string": {
+            "function_signature->invalid": 3,
+            "function_signature->valid": 2638,
+            "pg_scalar_operands->invalid": 3,
+            "pg_scalar_operands->valid": 2813,
+            "valid->valid": 665
+          }
+        },
+        "byStage": {
+          "plpgsql-body": {
+            "function_signature->invalid": 6,
+            "function_signature->valid": 5276,
+            "pg_scalar_operands->invalid": 6,
+            "pg_scalar_operands->valid": 5626,
+            "valid->valid": 1330
+          },
+          "sql-definition": {
+            "function_signature->invalid": 12,
+            "function_signature->valid": 10552,
+            "pg_scalar_operands->invalid": 12,
+            "pg_scalar_operands->valid": 11252,
+            "valid->valid": 2660
+          }
+        },
+        "creationSha256": "0e098fe2d9602bbe9426c00cd897022a549f3e41a92ff5c93ae96ca38b927d3e",
+        "decisions": {
+          "invalid": 36,
+          "valid": 36696
+        },
+        "labelsSha256": "92f613ebcbfb1d911840f5adb7b8765279016028b37f00e9254520a6a93d5824",
+        "priorSnapshotSha256": "6df68a0d069ae7496d6ffcec0ac6f86df272985a31f7d5c3298fad9111e52fcb",
+        "reportsSha256": "ebb7fb4573888dc0deba105ea64a75ee8a9d84551b2c2cfed1da387bd78fb0c1",
+        "resolved": 32742,
+        "retained": 3990,
+        "retainedSha256": "cbe7bd6ba09771d0593aa7fce2a4568392271b9800a5c870ca8ba4a91820abe5",
+        "transitions": {
+          "function_signature->invalid": 18,
+          "function_signature->valid": 15828,
+          "pg_scalar_operands->invalid": 18,
+          "pg_scalar_operands->valid": 16878,
+          "valid->valid": 3990
+        },
+        "unsupportedReasons": {},
+        "unsupportedSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    }
+  },
+  "programs": 36732,
+  "registrationsPerSpelling": 36732,
+  "serverVersion": 160015,
+  "sourcesSha256": "a99673ba6d19da14140ec35cba0d6e6fa5986e41452e8bae1dbfa64f81a57b92",
+  "syntaxSha256": "42e2762ee91382c85f7583801db63be5d9de4a78c2c33bf295d8ab4f4e0274ed"
+}

@@ -1,0 +1,842 @@
+{
+  "controls": 15,
+  "installations": {
+    "": "public",
+    "enum_test.": "supplied-schema",
+    "pg_catalog.": null,
+    "pg_forbidden.": null,
+    "pg_temp.": "temporary",
+    "public.": "public"
+  },
+  "pairs": [
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "bb358923bce69fdcf07e96128b8f32b229da5c78feecc8af5f8931afbc348124"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "1e4d1a86beb8781b9abe876cc0812bc214cd2bf1fc19e7322e7e7b1b7277cf49"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "099536800117223b3d517cd2af25c5950c0c04ed7eb8492d2bab24800740ddb2"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandSecondArgument": false,
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandSecondArgument": true,
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "0c7ed8e680bfce21f9b5745bc8052a162cb0e9e3702cfe2e01ddbf6ecaf99f85"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 1,
+      "sqlSha256": "285f98583cd0966b3e8a0f017ab482587f396b8a20238746307fd733bf4d02c1"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "42704",
+        "42704"
+      ],
+      "position": 0,
+      "sqlSha256": "c0e5f6ed700f745b98ef24e24523d7141d9d5da87de6d3faa3539196cf614054"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "f0f83164c2a9b933a44d4f6acf587d1a8f557bab201df3b1ad7564ef02c23b47"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        [
+          "00000",
+          []
+        ],
+        [
+          "00000",
+          []
+        ]
+      ],
+      "position": 0,
+      "sqlSha256": "3dc424bf4ade7c9d577d680fc76e21ba51d4900a5aadbca3f1116a2961756638"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "7c9ecc7541ff8246644d5228316ba4c6a84b6488a36b7fa3df9fbeaad012cd17"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "243e68c6e147c49331bc6155441b0be309d9d521524d18d99605199c30e99d80"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "29275d179105975dba44e21c7b1bb87f7d877473336c698df94ff5eb7cc58860"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "d22146b1680844bf851f22318c6f6ae46fb3869073ec90816a37e486ab72fdb6"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandSecondArgument": "(text, integer)",
+          "plpgsqlCommandText": "SELECT $2 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandSecondArgument": "(bigint)",
+          "plpgsqlCommandText": "SELECT $1 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "d50cb6ba590308ecb843f32044ccabc181b1cf38fe6acdeb86d85787aedf79bc"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000|integer",
+        "00000|integer"
+      ],
+      "position": 0,
+      "sqlSha256": "88d13b7c40c75651a102cf1dce84926a496d74d9788ffed43182f50db6bf506a"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "da581256c9758d647589c81a7c0aaaa5f4bf32821b359a7d80c21470bbc5c66c"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        [
+          "00000",
+          "a",
+          "integer",
+          "00000",
+          "29"
+        ],
+        [
+          "00000",
+          "a",
+          "integer",
+          "00000",
+          "11"
+        ]
+      ],
+      "position": 0,
+      "sqlSha256": "167471a4c55907bd2795d24abc3dad9322fc02706c3397c2a2bbf76556904e48"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        [
+          "00000",
+          "a",
+          "integer",
+          null,
+          "00000",
+          "29"
+        ],
+        [
+          "00000",
+          "a",
+          "integer",
+          null,
+          "00000",
+          "11"
+        ]
+      ],
+      "position": 0,
+      "sqlSha256": "9b609bb81eebb829b2c3d27759cea3e005ddeada8416dd7f3d403322e25b8bd2"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        [
+          "00000",
+          [
+            {
+              "collation": null,
+              "name": "a",
+              "nullable": true,
+              "type": "integer"
+            }
+          ],
+          "00000",
+          [
+            {
+              "a": 29
+            }
+          ]
+        ],
+        [
+          "00000",
+          [
+            {
+              "collation": null,
+              "name": "a",
+              "nullable": true,
+              "type": "integer"
+            }
+          ],
+          "00000",
+          [
+            {
+              "a": 11
+            }
+          ]
+        ]
+      ],
+      "position": 0,
+      "sqlSha256": "62384460768984929de54f0620d2db4e27bb16b1dc545dab03c2cda055046368"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "d77f04963d3f3d519240f81564ad01c890b05036db228ba804f101bab70abff6"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "f236f582ff7278d00c92ec28e45f20a1f836678f14591aefa852439918c74dbf"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "9dfadfc7ff6c5a956a29be6450221d4ec24ebd43bf5348e7927806e930772c9d"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "ce5f9966ac11e49a968e79e772f85830a7bcbba6f7c0a70d346a3c5c61324513"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "979654ec18b91c056e91606f28492fe4ddd9fbb163f9e0aaf469c6233d39a10c"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "261e677c1f4ffeee438b5ad44e075dfebb7621291475290de722ab6577c21114"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandSecondArgument": false,
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandSecondArgument": true,
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "352eeb5cbd5c8ad7e2214be1d2f57d4e00d54ebd968322e64fafaa0a89a193e1"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "9300ce66aece8d7d40561753f6e6bf99aaa8f40645257f68baf1b1b6808fee4d"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "4cf0921084c13c89b2ed51125c3d277673ed1978da9c7aed8496f717007a7e0f"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT true AS ok, 29 AS n",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT true AS ok, 11 AS n",
+          "tables": []
+        }
+      ],
+      "native": [
+        {
+          "rows": [
+            {
+              "n": 29,
+              "ok": true
+            }
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "rows": [
+            {
+              "n": 11,
+              "ok": true
+            }
+          ],
+          "sqlstate": "00000"
+        }
+      ],
+      "position": 0,
+      "sqlSha256": "f32927349b9b01bce60a458cdcc3755790d1cd26d4cbcd013ced60040a522c9a"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        },
+        {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        }
+      ],
+      "position": 0,
+      "sqlSha256": "6b253dcb81a96c7fc832623f9da5092befe8868d8de359ebd0cfee3d6cf17065"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "8a960ad7330e8d24b63ddd777d93c0903c4f1a2de84b7b2e29edb831c496f0f9"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "7a4c0d678a7055bce115efd0e5d1ff14f63835d0bbb254b14a095d7d37023abe"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "0fd649fc2ac3ae6e4d2a620f5f62a129c4f4dcc7fda478b6db7ae5b3a106848b"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT true AS ok, 29 AS n",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT true AS ok, 11 AS n",
+          "tables": []
+        }
+      ],
+      "native": [
+        {
+          "rows": [
+            {
+              "n": 29,
+              "ok": true
+            }
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "rows": [
+            {
+              "n": 11,
+              "ok": true
+            }
+          ],
+          "sqlstate": "00000"
+        }
+      ],
+      "position": 0,
+      "sqlSha256": "cee36a750aac1ffa102ba790703a547dd2b85be724d7e869e3fdf1da8ecba657"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 AS a",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        },
+        {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        }
+      ],
+      "position": 0,
+      "sqlSha256": "ef30ea3ed6e3be8ba07ee681dee8e393b94c68ab84c69adbfb8582827d809ac8"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 6 AS id, 29 AS val",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 6 AS id, 11 AS val",
+          "plpgsqlInitialCatalog": true,
+          "tables": []
+        }
+      ],
+      "native": [
+        [
+          "00000",
+          "val",
+          "integer",
+          null,
+          "00000",
+          [
+            29
+          ]
+        ],
+        [
+          "00000",
+          "val",
+          "integer",
+          null,
+          "00000",
+          [
+            11
+          ]
+        ]
+      ],
+      "position": 0,
+      "sqlSha256": "7e0f5cf1da53c5fc5a5e028a5043861688c68a8b840274d0268dace7b27bbba7"
+    },
+    {
+      "bindings": [
+        {
+          "plpgsqlCommandText": "SELECT 29 + 2 AS x",
+          "tables": []
+        },
+        {
+          "plpgsqlCommandText": "SELECT 11 + 2 AS x",
+          "tables": []
+        }
+      ],
+      "native": [
+        "00000",
+        "00000"
+      ],
+      "position": 0,
+      "sqlSha256": "7d70a52fd07e8143afbb0cfafc3c49a5605c50e89d03abb7b5149d3549689d1d"
+    }
+  ],
+  "parserSha256": "4451b942eb37ddbd7ed80f6f1bfc08b802bdca1cd1cdee218655bb6232bfe74b",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "rules": {
+    "discard": 17,
+    "jsonb-capture": 2,
+    "prepare": 10,
+    "stock-probe": 2,
+    "view": 5
+  },
+  "serverVersion": 160015
+}

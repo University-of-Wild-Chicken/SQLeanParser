@@ -1,0 +1,64 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 58,
+  "transitions": [
+   [
+    "index_environment",
+    "invalid",
+    28
+   ],
+   [
+    "ddl_shape",
+    "invalid",
+    7
+   ],
+   [
+    "statistics.catalog",
+    "invalid",
+    9
+   ],
+   [
+    "index_definition.context",
+    "invalid",
+    14
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 58,
+  "transitions": [
+   [
+    "index_environment",
+    "invalid",
+    28
+   ],
+   [
+    "ddl_shape",
+    "invalid",
+    7
+   ],
+   [
+    "statistics.catalog",
+    "invalid",
+    9
+   ],
+   [
+    "index_definition.context",
+    "invalid",
+    14
+   ]
+  ],
+  "diagnostics": []
+ }
+}

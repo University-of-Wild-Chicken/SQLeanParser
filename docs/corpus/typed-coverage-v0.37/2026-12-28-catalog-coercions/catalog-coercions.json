@@ -1,0 +1,110 @@
+{
+  "argumentVectors": 14848,
+  "binarySha256": "f26687d9a81bd01000b76584b121e8e59709329dbf29c49732740b9f64b420f5",
+  "driverSha256": "664770dfae4a02491f59d81b5fbe72e9bdf9790e78a25147a9ece11cfe47f23d",
+  "fixtureSha256": "bf033b863f7a4bd7c7ebffc29fa16d98c205c0d9cfa0becabd5e2e484c70b63d",
+  "inventorySha256": "831820d7a14c8d4d15877cb19856c451f76f8e7a9aaca5460203020f22864f71",
+  "names": 760,
+  "native": {
+    "00000": 29662,
+    "42725": 10
+  },
+  "nativeSha256": "dfb51277dc010e25ec2ebdce135c38e14fade58bd66483921f5bb33ab75ac939",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "counts": {
+          "invalid": 10,
+          "valid": 29662
+        },
+        "priorCounts": {
+          "invalid": 2,
+          "unsupported": 22413,
+          "valid": 7257
+        },
+        "priorReportsSha256": "b0dd84880b922188c70bc9625c136196b9e22d35a7b6462c22628d8894eecab4",
+        "reportsSha256": "47bffbe72693a3f3fc2d2de0948eeefa586e809df2e1c440d880f7a1a92c4cfd",
+        "transitions": {
+          "function_signature->invalid": 3,
+          "function_signature->valid": 8851,
+          "pg_scalar_operands->invalid": 5,
+          "pg_scalar_operands->valid": 13554,
+          "retained/invalid": 2,
+          "retained/valid": 7257
+        }
+      },
+      "source": {
+        "counts": {
+          "invalid": 10,
+          "valid": 29662
+        },
+        "priorCounts": {
+          "invalid": 2,
+          "unsupported": 22413,
+          "valid": 7257
+        },
+        "priorReportsSha256": "b0dd84880b922188c70bc9625c136196b9e22d35a7b6462c22628d8894eecab4",
+        "reportsSha256": "47bffbe72693a3f3fc2d2de0948eeefa586e809df2e1c440d880f7a1a92c4cfd",
+        "transitions": {
+          "function_signature->invalid": 3,
+          "function_signature->valid": 8851,
+          "pg_scalar_operands->invalid": 5,
+          "pg_scalar_operands->valid": 13554,
+          "retained/invalid": 2,
+          "retained/valid": 7257
+        }
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "counts": {
+          "invalid": 10,
+          "valid": 29662
+        },
+        "priorCounts": {
+          "invalid": 2,
+          "unsupported": 23008,
+          "valid": 6662
+        },
+        "priorReportsSha256": "11535351dff94215c219897292fcef6b2d9e9a4a6538d985bcabba27f1f20763",
+        "reportsSha256": "47bffbe72693a3f3fc2d2de0948eeefa586e809df2e1c440d880f7a1a92c4cfd",
+        "transitions": {
+          "function_signature->invalid": 3,
+          "function_signature->valid": 9446,
+          "pg_scalar_operands->invalid": 5,
+          "pg_scalar_operands->valid": 13554,
+          "retained/invalid": 2,
+          "retained/valid": 6662
+        }
+      },
+      "source": {
+        "counts": {
+          "invalid": 10,
+          "valid": 29662
+        },
+        "priorCounts": {
+          "invalid": 2,
+          "unsupported": 23008,
+          "valid": 6662
+        },
+        "priorReportsSha256": "11535351dff94215c219897292fcef6b2d9e9a4a6538d985bcabba27f1f20763",
+        "reportsSha256": "47bffbe72693a3f3fc2d2de0948eeefa586e809df2e1c440d880f7a1a92c4cfd",
+        "transitions": {
+          "function_signature->invalid": 3,
+          "function_signature->valid": 9446,
+          "pg_scalar_operands->invalid": 5,
+          "pg_scalar_operands->valid": 13554,
+          "retained/invalid": 2,
+          "retained/valid": 6662
+        }
+      }
+    }
+  },
+  "programs": 29672,
+  "serverVersion": 160015,
+  "signatures": 893,
+  "sourcesSha256": "8ee2c8a273eef1de223770ed32a9b3b567d25bcc548c7f684bac128f622e87a8",
+  "syntaxSha256": "1519a26b7c37b9dda4d7d308575a2ed35209fb0b7449bfc931e30c3c1af27029"
+}

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_postgresql_cli import connection, sql_literal
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -59,7 +59,8 @@ def sources():
     return out
 
 
-def verify(path, sql, schema, expected):
+def verify(path, sql, schema, expected, field="resolvedLocal"):
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text(json.dumps(schema))
     inline = sql.lstrip().lower().startswith("do ")
     args = ["--schema", str(path)]
@@ -68,17 +69,28 @@ def verify(path, sql, schema, expected):
         doc = json.loads(result.stdout)
         state = expected and expected.get("sqlstate")
         want = "unsupported" if expected is None else invalid if state else valid
-        assert (result.returncode, doc["status"]) == (EXIT_CODES[want], want), (sql, schema, want, doc)
+        assert result.returncode == EXIT_CODES[doc["status"]]
+        if "bodyContext" in doc:
+            from plpgsql_body_context import symbolic_body
+            assert expected is None and schema == {"tables": []}
+            ctx = doc["bodyContext"]
+            assert (ctx["site"], ctx["kind"]) in {("compilation", "local-type"), ("call", "type-resolution")}
+            assert doc["status"] == invalid
+            assert symbolic_body(doc)["status"] == want
+        else:
+            assert doc["status"] == want, (sql, schema, want, doc)
         if not inline:
             creation = doc.pop("creationAssurance")
-            assert doc["stage"] == "plpgsql-body" and creation["status"] == "unsupported"
+            check_registration(EXE, schema, sql, creation)
+            assert doc["stage"] == "plpgsql-body"
         if expected is None:
-            assert "resolvedLocal" not in doc
+            assert "resolvedLocal" not in doc and "compositeInto" not in doc
         else:
             if state:
                 assert doc["diagnostic"]["code"] == "postgresql." + state
             assert doc["externalConditions"]
-            assert doc["resolvedLocal"] == expected, doc
+            fact = doc[field]["resolvedLocal"] if field == "inlineType" else doc[field]
+            assert fact == expected, doc
         if level == "contract":
             body = doc
             if not inline:
@@ -88,7 +100,8 @@ def verify(path, sql, schema, expected):
     item = entry["static"]
     if inline:
         compilation = item.pop("inlineCompilation")
-        assert compilation["stage"] == "plpgsql-inline-compilation" and compilation["status"] == "unsupported"
+        assert compilation["stage"] == "plpgsql-inline-compilation" and compilation["status"] == (
+            "valid" if field == "inlineType" else "unsupported")
         assert item == body, entry
     else:
         assert item == {**registration, "bodyAssurance": body}, entry
@@ -179,11 +192,34 @@ def positive_checks(pg, path, src):
         image = domain([name], 1007 if array else 23, checks=[helper])
         compare(pg, path, src[line], setup, image, "positive-check",
                 error="23514" if failed else None, failed=failed)
+        relaxed = helper.replace("val > 0", "val >= 0")
+        if not array:
+            assert relaxed != helper
+            compare(pg, path, src[line], setup.replace(helper, relaxed),
+                    domain([name], 23, checks=[relaxed]), "integer-checks")
+
+
+# Explicit compact entry checks use a two-field strict composite and
+# nullable positive domains. The supplied-binding controls vary both.
+INLINE_TYPES = {
+    387: ("hstore-read", None, None),
+    2686: ("record-into", "42804", 2),
+    2696: ("record-into", "42804", 1),
+    4350: ("positive-check", None, None),
+    4357: ("positive-check", "23514", 2),
+    4372: ("positive-check", None, None),
+    4380: ("positive-check", "23514", 2),
+}
 
 
 def guards(path, src):
     for line, text in src.items():
-        if line not in (4344, 4366):
+        if line in INLINE_TYPES:
+            rule, code, failed = INLINE_TYPES[line]
+            name = "test_01" if line in (2686, 2696) else "plpgsql_arr_domain" if line >= 4372 else "plpgsql_domain"
+            verify(path, text, {"tables": []}, dict(stage="inline-entry", type=name, rule=rule,
+                                                    sqlstate=code, value=None, failedWrite=failed), "inlineType")
+        elif line not in (4344, 4366):
             verify(path, text, {"tables": []}, None)
     correct = domain(["mynums"], 1231, 4*65536+6)
     for extra in [{"notNull": True}, {"layers": ["other"]}, {"checks": ["false"]},
@@ -192,8 +228,14 @@ def guards(path, src):
                                "plpgsqlLocalBinding": {**correct, **extra}}, None)
     verify(path, src[666], {"tables": [], "routineInvocationArguments": ["1.235"],
                             "plpgsqlLocalBinding": correct}, None)
-    verify(path, src[2686], {"tables": [], "plpgsqlLocalBinding": composite("test_01", [23, 25])}, None)
-    altered = src[4344].replace("val > 0", "val >= 0")
+    mixed = composite("test_01", [23, 25])
+    verify(path, src[2686], {"tables": [], "plpgsqlLocalBinding": mixed},
+           dict(type="test_01", numbering="physical", liveAttributes=[1, 2], strictMultiAssignment=False,
+                assignments=[dict(found=True, values=[1, "2"])] * 2,
+                failedWrite=None, failedAttribute=None, sqlstate=None), "compositeInto")
+    verify(path, src[2686], {"tables": [], "plpgsqlLocalBinding": dict(mixed, typmods=[-1])}, None)
+    altered = src[4344].replace("val > 0", "val + 1 > 0")
+    assert altered != src[4344]
     verify(path, src[4357], {"tables": [], "plpgsqlLocalBinding":
                              domain(["plpgsql_domain"], 23, checks=[altered])}, None)
 

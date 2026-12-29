@@ -9,6 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from check_assurance_cli import EXE
+from check_closed_alter_cli import WITNESS, generated
 from check_domain_production_pairs_cli import typed
 from check_initial_database_transitions_cli import local_cluster
 from check_postgresql_grammar_cli import require
@@ -124,24 +125,64 @@ FIXTURES = 'a8925e4eb90cf5acad2c5eb20ea10ee60af77b9f5d8cc673f3cc5e1240badc86'
 EXTRA = '59dc65e7273b387360246162465f1d57c60f452dbfd88123dac61629572f228c'
 
 
+# The first group cannot succeed for any registered relation kind. The
+# second group can succeed only by skipping an absent IF EXISTS target.
+EXCLUDED = {36,237,239,243,700,712,716,722,723,796,886,890,1392,1393,1395,1396}
+ABSENT_ONLY = {231,238,240,244,702,714,718,724,725}
+KINDS = '11ecdf325ec67c4bf1beb4b8f6aac86ac0788a87ee46cb456d9f022c1ebd7caa'
+
+
+def requirement(binary,path,i,sql,answer):
+    blocked = i in EXCLUDED
+    status = 'invalid' if blocked else 'unsupported'
+    diagnostic = 'relation_settings.impossible' if blocked else 'relation_settings.catalog'
+    resolution = ('catalog-independent-refutation' if blocked else
+                  'absence-only' if i in ABSENT_ONLY else 'lookup')
+    contract = answer['staticContract']
+    require(answer['status']==status==contract['status'] and answer['profile']==PROFILE and
+            answer['diagnostic']['code']==diagnostic and answer['evidence']=='none' and
+            answer.get('refutation')==('relation-settings' if blocked else None) and
+            'outputRelationSettings' not in answer and contract['kind']=='relation-setting-prerequisites' and
+            contract['resolution']==resolution and contract['stage']=='catalog-check' and
+            contract['name']=='witness_1' and contract['ifExists']==('IF EXISTS' in sql) and
+            bool(contract['eligibleKinds'])==(resolution=='lookup') and contract['conditions'] and
+            contract['obligations']==[{'field':'relationSettings','type':'RelationSettingsContract.State'}],
+            (i,sql,answer))
+    if i in {36,225,226,231,736,795,796,886,890}:
+        run = subprocess.run([binary,'--assurance','checked','--schema',path],input=sql,
+                             text=True,capture_output=True,timeout=30)
+        checked = json.loads(run.stdout)
+        require(run.returncode==(1 if blocked else 3) and
+                checked['status']==('rejected' if blocked else 'unsupported') and
+                checked['diagnostic']['code']==diagnostic and checked['staticContract']==contract and
+                'outputRelationSettings' not in checked, (i,sql,checked))
+    return contract
+
+
 def reviewed(binary,path):
     require(digest([PROJECTION,CATALOGS,LINKS,OTHER_HEAP])==FIXTURES, 'settings fixture changed')
     inputs = probes()+probes(True)
     ids = [i for a,b in RANGES for i in range(a,b+1)]
     require(len(set(ids))==len(ids)==98 and all(inputs[i]['mode']=='default' for i in ids),ids)
     texts = [inputs[i]['sql'] for i in ids]
-    source = typed(binary,path,texts,{'tables':[]})
+    source = typed(binary,path,texts,WITNESS)
     pairs = [(i,sql,x['canonical']) for i,sql,x in zip(ids,texts,source,strict=True)]
     require(digest(pairs)==REVIEWED, ('unreviewed settings',digest(pairs)))
-    printed = typed(binary,path,[c for _,_,c in pairs],{'tables':[]})
+    printed = typed(binary,path,[c for _,_,c in pairs],WITNESS)
+    contracts = {}
     for (i,sql,c),a,b in zip(pairs,source,printed,strict=True):
-        require(a['ast']==b['ast'] and a['canonical']==b['canonical'] and a['static']==b['static'] and
-                a['static']['status']=='unsupported' and a['static']['diagnostic']['code']=='relation_settings.catalog'
-                and 'outputRelationSettings' not in a['static'], (i,sql,a['static']))
+        require(a['ast']==b['ast'] and a['canonical']==b['canonical'] and a['static']==b['static'],
+                (i,sql,a['static']))
+        contracts[i] = requirement(binary,path,i,sql,a['static'])
+        requirement(binary,path,i,c,b['static'])
+    require(EXCLUDED | ABSENT_ONLY <= contracts.keys() and
+            digest([(i,r['eligibleKinds'],r['actions']) for i,r in contracts.items()])==KINDS,
+            'relation setting requirements changed')
+    generated(binary,path,pairs,source,69,{226,688,689})
     extra = typed(binary,path,[s for s,_,_ in CONTROLS],{'tables':[]})
     controls = [(i,s,x['canonical']) for i,((s,_,_),x) in enumerate(zip(CONTROLS,extra,strict=True))]
     require(digest(controls)==EXTRA, ('unreviewed settings controls',digest(controls)))
-    return pairs,controls
+    return pairs,controls,contracts
 
 
 def compare(answer, observed, schema, case, checked=False):
@@ -246,7 +287,7 @@ def main():
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/'schema.json'
-        pairs,controls = reviewed(args.binary,path)
+        pairs,controls,contracts = reviewed(args.binary,path)
         totals = Counter()
         with local_cluster(args.local_bin) as db:
             for name,setup in CATALOGS.items():
@@ -258,6 +299,14 @@ def main():
                     for i,sql,canonical in pairs:
                         outcome = observe(db,sql)
                         require(outcome==observe(db,canonical),(name,i,sql))
+                        success = outcome[0]=='00000'
+                        if i in EXCLUDED:
+                            require(not success, (name,i,sql))
+                        if i in ABSENT_ONLY:
+                            require(success==(name=='absent'), (name,i,sql,outcome[0]))
+                        if success and name!='absent':
+                            row, = [r for r in schema['relationSettings']['relations'] if r['name']=='witness_1']
+                            require(row['kind'] in contracts[i]['eligibleKinds'], (name,i,sql,row['kind']))
                         observations[i] = outcome
                     require(digest([(i,x[0]) for i,x in observations.items()])==RESULTS[name],
                             ('settings first errors',name))

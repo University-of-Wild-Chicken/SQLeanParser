@@ -350,6 +350,12 @@ SPACE_CASES = [
     *(("AlterTableMoveAllStmt", f"ALTER {kind} ALL IN TABLESPACE extra_space SET TABLESPACE pg_default NOWAIT",
        "42704") for kind in ("TABLE", "INDEX", "MATERIALIZED VIEW")),
 ]
+SPACE_DEFECTS = {
+    "CREATE TABLESPACE extra_space LOCATION '' WITH (unknown_param = true)": "tablespace.option_shape",
+    "CREATE TABLESPACE pg_control LOCATION 'relative'": "tablespace.relative_location",
+    "ALTER TABLESPACE extra_space RESET (seq_page_cost = 5)": "tablespace.option_shape",
+    "ALTER TABLESPACE extra_space SET (unknown_param = true)": "tablespace.option_shape",
+}
 SPACE_CONTROLS = "a5baf002f9173173759ae437bf492789da5769fe572a1522848848ac5c0dfa26"
 # The original package, collation, role and path controls now have
 # individual decisions in check_initial_utility_environment_cli.py.
@@ -406,15 +412,100 @@ def main():
                                   input="DROP TABLESPACE extra_space", capture_output=True, text=True, timeout=30)
         require(explicit.returncode == 3 and json.loads(explicit.stdout)["profile"] == "sqlean-pg16-tablespace-ddl-v0.1",
                 "explicit tablespace context was replaced by initial state")
+        from check_initial_objects_cli import record_binding, check_bindings
+        bindings = {}
         for (_, q, c), (_, _, expected) in zip(pairs, CASES + SPACE_CASES + controls, strict=True):
             results = []
             for text in (q, c):
                 model, rendered = typed(args.binary, text)
-                require(rendered == c and typed(args.binary, text, schema)[0]["status"] == "unsupported", text)
+                explicit = typed(args.binary, text, schema)[0]
+                require(rendered == c, text)
+                if q in SPACE_DEFECTS:
+                    require(explicit["status"] == "invalid" and explicit["diagnostic"]["code"] == SPACE_DEFECTS[q]
+                            and explicit["refutation"] == "tablespace-declaration"
+                            and explicit["staticContract"]["kind"] == "tablespace-prerequisites"
+                            and "outputCatalog" not in explicit, (text, explicit))
+                elif q.startswith("CREATE EXTENSION ") and expected == "42601":
+                    require(explicit["status"] == "invalid" and
+                            explicit["diagnostic"]["code"] == "extension.option_conflict" and
+                            explicit["refutation"] == "extension-declaration" and
+                            explicit["staticContract"]["resolution"] == "declaration-refutation", (text, explicit))
+                elif (q.startswith("CREATE EXTENSION ") and "plpgsql" not in q) or q.startswith("ALTER SYSTEM "):
+                    require("initialAdministration" not in explicit and explicit["status"] == model["status"] and
+                            explicit["profile"] != PROFILE and explicit["externalConditions"], (text, explicit))
+                    if q.startswith("CREATE EXTENSION "):
+                        plan = explicit["packageAction"]
+                        require(plan["before"] == [] and plan["after"] ==
+                                model.get("initialAdministration", {}).get("extension", {}).get("installed", []),
+                                (text, plan, model))
+                    else:
+                        write = explicit["fileAction"]["write"]
+                        effect = model.get("initialAdministration", {}).get("configuration")
+                        require((write is None and effect is None) or
+                                (write and effect and write["append"] == effect["entries"]), (text, explicit))
+                    if expected != "00000":
+                        require(explicit["diagnostic"]["code"] == "postgresql." + expected, (text, explicit))
+                elif "clusterLookup" in explicit:
+                    from check_cluster_lookup_cli import restore
+                    require(restore(explicit, expected)["status"] == "unsupported" and
+                            explicit["clusterLookup"]["effect"] == model.get("initialAdministration"), text)
+                elif " ALL IN TABLESPACE extra_space " in q:
+                    from check_maintenance_lookup_cli import inspect
+                    inspect(explicit, dict(kind="tablespace", state=expected))
+                    require(explicit["status"] == "invalid" and explicit["externalConditions"] and
+                            explicit["diagnostic"]["code"] == "postgresql." + expected, text)
+                elif "routineAttributes" in explicit:
+                    from check_routine_attributes_cli import inspect, observe
+                    doc = json.loads(subprocess.run([args.binary, "--postgres-typed"], input=text, text=True,
+                                                    capture_output=True, check=True).stdout)["statements"][0]
+                    inspect(explicit, observe(conn, doc["ast"], text))
+                elif q.startswith(("VACUUM ", "REINDEX ")):
+                    require(explicit["status"] == model["status"] and explicit["externalConditions"] and
+                            "initialAdministration" not in explicit and
+                            (explicit["catalogMaintenance"]["sqlstate"] or "00000") == expected, (text, explicit))
+                    if expected != "00000":
+                        require(explicit["diagnostic"]["code"] == "postgresql." + expected, (text, explicit))
+                elif q.startswith("CREATE TYPE ") and (" AS RANGE " in q or " AS (" in q):
+                    from check_type_transitions_cli import stock_report
+                    stored = model["initialAdministration"]["typeCreation"]["created"] if expected == "00000" else None
+                    stock_report(explicit, expected, stored)
+                elif q.startswith(("CREATE TYPE control_shell", "ALTER TYPE control_shell")):
+                    from check_standalone_definitions_cli import inspect
+                    effect = None
+                    if expected == "00000":
+                        shell = model["initialAdministration"]["typeCreation"]["created"]["shell"]
+                        effect = dict(shell=dict(shell, schema="public", owner="sqlean_test", defined=False, kind="p"))
+                    inspect(explicit, dict(state=expected, effect=effect))
+                elif q.startswith("CREATE COLLATION "):
+                    record_binding(bindings, q, explicit, expected)
+                elif q == "CREATE EXTENSION IF NOT EXISTS plpgsql":
+                    prior, plan = explicit["priorDiagnostic"], explicit["staticContract"]
+                    assumptions = explicit["externalConditions"]
+                    require(expected == "00000" and prior["code"] == "extension.catalog" and
+                            plan["kind"] == "extension-prerequisites" and plan["guarded"] and
+                            plan["name"] == "plpgsql" and plan["status"] == "unsupported" and
+                            assumptions and set(assumptions) <= set(model["externalConditions"]) and
+                            explicit == dict(model, priorDiagnostic=prior, staticContract=plan,
+                                             externalConditions=assumptions,
+                                             contextSession=dict(rule="installed-extension", sqlstate=None)),
+                            (text, explicit))
+                elif q.startswith(("ALTER EXTENSION ", "CREATE EXTENSION ")) and expected in ("42704", "42710"):
+                    prior = explicit["priorDiagnostic"]
+                    plan = explicit["staticContract"]
+                    operation = "update" if q.startswith("ALTER ") else "create"
+                    require(prior["code"] == "extension.catalog" and plan["kind"] == "extension-prerequisites"
+                            and plan["name"] == q.split()[2] and plan["operation"] == operation
+                            and plan["status"] == "unsupported" and plan["conditions"] and plan["obligations"]
+                            and explicit == dict(model, priorDiagnostic=prior, staticContract=plan,
+                                                 standaloneDDL=dict(rule="administration", sqlstate=expected)),
+                            (text, explicit))
+                else:
+                    require(explicit["status"] == "unsupported", (text, explicit))
                 if model.get("initialAdministration") == {"extension": {"installed": []}}:
                     require(model.get("catalogUnchanged") is True, "expected existing extension no-op")
                 results.append(probe(conn, approved, text, model, expected))
             require(results[0] == results[1], q)
+        check_bindings(bindings, 3, "5301970b624d5c77d9efb72cef7460aae9c4b6a21585e05f40ffb15a1c9b5585")
         check_initial(conn)
     from check_initial_type_inputs_cli import EXPECTED, check_control
     from check_initial_database_options_cli import EXPECTED as option_states

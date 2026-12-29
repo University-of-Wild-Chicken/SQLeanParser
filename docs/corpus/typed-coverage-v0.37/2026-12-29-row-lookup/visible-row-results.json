@@ -1,0 +1,1359 @@
+{
+  "assuranceChecks": 1200,
+  "binarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "contexts": 200,
+  "deferred": 0,
+  "definitions": [],
+  "driverSha256": "a604bec6ae7f18fd83441d19a516ab804366cc5e55eb4719beed2fd80105328a",
+  "missingRegistry": {
+    "contexts": 100,
+    "retained": {
+      "unsupported": 92,
+      "valid": 8
+    }
+  },
+  "nativeChecks": 400,
+  "nativeSha256": "4293a8d9e0576fdde58daad79f892e0cddffd04628332edd28158883f713a039",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "priorDeferred": 191,
+  "priorReportsSha256": "ef26e5c802f8ac37fef2b6608ca72975626045c03cd13e87773cb5f5f94795f0",
+  "profiles": {
+    "implicit-table": {
+      "reportsSha256": "c01d405b1543c04bf3e9832d2e0f90ed954fdb08f1db36109f03c3ba0d239cad",
+      "transitions": {
+        "unsupported/00000": 31,
+        "unsupported/42703": 3,
+        "unsupported/42809": 9,
+        "valid/00000": 7
+      }
+    },
+    "implicit-values": {
+      "reportsSha256": "43affef5b3bb2aebf252a8df0778102d3364407e94d5cba157f39665c61bc3f5",
+      "transitions": {
+        "unsupported/00000": 31,
+        "unsupported/42703": 9,
+        "unsupported/42809": 9,
+        "valid/00000": 1
+      }
+    },
+    "publicFirst-table": {
+      "reportsSha256": "2f72457086e63ebe97aa8f89e0a24ea2b2feecd7f27d34df8d45ea952c1bc748",
+      "transitions": {
+        "unsupported/00000": 38,
+        "unsupported/42703": 3,
+        "unsupported/42809": 9
+      }
+    },
+    "publicFirst-values": {
+      "reportsSha256": "43affef5b3bb2aebf252a8df0778102d3364407e94d5cba157f39665c61bc3f5",
+      "transitions": {
+        "unsupported/00000": 31,
+        "unsupported/42703": 9,
+        "unsupported/42809": 9,
+        "valid/00000": 1
+      }
+    }
+  },
+  "programs": 100,
+  "reportsSha256": "70235dfd97b3ac8dcac8214aab11869a9b9f789c985c0b9aa15cb6354ae40472",
+  "resolvedInvalid": 60,
+  "resolvedStates": {
+    "00000": 131,
+    "42703": 24,
+    "42809": 36
+  },
+  "resolvedValid": 131,
+  "results": {
+    "table": {
+      "abs": {
+        "sqlstate": "42703"
+      },
+      "any_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "any_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2295,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "any_value": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "any_value",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 6291,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "anycompatible_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 5077,
+          "kind": "function",
+          "name": "anycompatible_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 5087,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "anycompatiblenonarray_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 5079,
+          "kind": "function",
+          "name": "anycompatiblenonarray_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 5093,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "anyelement_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "anyelement_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2313,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "anynonarray_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2776,
+          "kind": "function",
+          "name": "anynonarray_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2778,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "array_agg": {
+        "collation": null,
+        "field": {
+          "inputOid": 2776,
+          "kind": "aggregate",
+          "name": "array_agg",
+          "qualifier": "m",
+          "resultOid": 2277,
+          "stockOid": 2335,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"[]",
+        "typeIdentity": {
+          "array": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "cmax": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "cid",
+        "typeOid": 29
+      },
+      "cmin": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "cid",
+        "typeOid": 29
+      },
+      "concat": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "concat",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 3058,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "count": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "ctid": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "tid",
+        "typeOid": 27
+      },
+      "cume_dist": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "cume_dist",
+          "qualifier": "m",
+          "resultOid": 701,
+          "stockOid": 3990,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "dense_rank": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "dense_rank",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 3992,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "first_value": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "first_value",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3112,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "hash_record": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "hash_record",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 6192,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "json_agg": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "json_agg",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3175,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "json_agg_strict": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "json_agg_strict",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 6276,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "json_build_array": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "json_build_array",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3198,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "json_build_object": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "json_build_object",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3200,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "jsonb_agg": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "jsonb_agg",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3267,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "jsonb_agg_strict": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "jsonb_agg_strict",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 6284,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "jsonb_build_array": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "jsonb_build_array",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3271,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "jsonb_build_object": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "jsonb_build_object",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3273,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "lag": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "lag",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3106,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "last_value": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "last_value",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3113,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "lead": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "lead",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3109,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "lower": {
+        "sqlstate": "42703"
+      },
+      "mode": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "ordered",
+          "name": "mode",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3984,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "num_nonnulls": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "num_nonnulls",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 440,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "num_nulls": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "num_nulls",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 438,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "percent_rank": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "percent_rank",
+          "qualifier": "m",
+          "resultOid": 701,
+          "stockOid": 3988,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "pg_collation_for": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_collation_for",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 3162,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "pg_column_compression": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_column_compression",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 2121,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "pg_column_size": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_column_size",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 1269,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "pg_typeof": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_typeof",
+          "qualifier": "m",
+          "resultOid": 2206,
+          "stockOid": 1619,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "quote_literal": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "quote_literal",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 1285,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "quote_nullable": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "quote_nullable",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 1290,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "rank": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "rank",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 3986,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "record_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "record_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2291,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "record_send": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "record_send",
+          "qualifier": "m",
+          "resultOid": 17,
+          "stockOid": 2403,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bytea",
+        "typeOid": 17
+      },
+      "row_to_json": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "row_to_json",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3155,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "sum": {
+        "sqlstate": "42703"
+      },
+      "tableoid": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "oid",
+        "typeOid": 26
+      },
+      "to_json": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "to_json",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3176,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "to_jsonb": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "to_jsonb",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3787,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "whole": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "xmax": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "xid",
+        "typeOid": 28
+      },
+      "xmin": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "xid",
+        "typeOid": 28
+      }
+    },
+    "values": {
+      "abs": {
+        "sqlstate": "42703"
+      },
+      "any_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "any_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2295,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "any_value": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "any_value",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 6291,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "record",
+        "typeOid": 2249
+      },
+      "anycompatible_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 5077,
+          "kind": "function",
+          "name": "anycompatible_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 5087,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "anycompatiblenonarray_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 5079,
+          "kind": "function",
+          "name": "anycompatiblenonarray_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 5093,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "anyelement_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "anyelement_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2313,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "anynonarray_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2776,
+          "kind": "function",
+          "name": "anynonarray_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2778,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "array_agg": {
+        "collation": null,
+        "field": {
+          "inputOid": 2776,
+          "kind": "aggregate",
+          "name": "array_agg",
+          "qualifier": "m",
+          "resultOid": 2277,
+          "stockOid": 2335,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "record[]",
+        "typeOid": 2287
+      },
+      "cmax": {
+        "sqlstate": "42703"
+      },
+      "cmin": {
+        "sqlstate": "42703"
+      },
+      "concat": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "concat",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 3058,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "count": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "ctid": {
+        "sqlstate": "42703"
+      },
+      "cume_dist": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "cume_dist",
+          "qualifier": "m",
+          "resultOid": 701,
+          "stockOid": 3990,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "dense_rank": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "dense_rank",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 3992,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "first_value": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "first_value",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3112,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "hash_record": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "hash_record",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 6192,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "json_agg": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "json_agg",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3175,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "json_agg_strict": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "json_agg_strict",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 6276,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "json_build_array": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "json_build_array",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3198,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "json_build_object": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "json_build_object",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3200,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "jsonb_agg": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "jsonb_agg",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3267,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "jsonb_agg_strict": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "aggregate",
+          "name": "jsonb_agg_strict",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 6284,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "jsonb_build_array": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "jsonb_build_array",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3271,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "jsonb_build_object": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "jsonb_build_object",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3273,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "lag": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "lag",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3106,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "last_value": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "last_value",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3113,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "lead": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "window",
+          "name": "lead",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3109,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "lower": {
+        "sqlstate": "42703"
+      },
+      "mode": {
+        "field": {
+          "inputOid": 2283,
+          "kind": "ordered",
+          "name": "mode",
+          "qualifier": "m",
+          "resultOid": 2283,
+          "stockOid": 3984,
+          "variadic": false
+        },
+        "sqlstate": "42809"
+      },
+      "num_nonnulls": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "num_nonnulls",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 440,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "num_nulls": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "num_nulls",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 438,
+          "variadic": true
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "percent_rank": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "percent_rank",
+          "qualifier": "m",
+          "resultOid": 701,
+          "stockOid": 3988,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "pg_collation_for": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_collation_for",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 3162,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "pg_column_compression": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_column_compression",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 2121,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "pg_column_size": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_column_size",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 1269,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "pg_typeof": {
+        "collation": null,
+        "field": {
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_typeof",
+          "qualifier": "m",
+          "resultOid": 2206,
+          "stockOid": 1619,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "quote_literal": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "quote_literal",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 1285,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "quote_nullable": {
+        "collation": "default",
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "quote_nullable",
+          "qualifier": "m",
+          "resultOid": 25,
+          "stockOid": 1290,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "rank": {
+        "field": {
+          "inputOid": 2276,
+          "kind": "hypothetical",
+          "name": "rank",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 3986,
+          "variadic": true
+        },
+        "sqlstate": "42809"
+      },
+      "record_out": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "record_out",
+          "qualifier": "m",
+          "resultOid": 2275,
+          "stockOid": 2291,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "record_send": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "record_send",
+          "qualifier": "m",
+          "resultOid": 17,
+          "stockOid": 2403,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bytea",
+        "typeOid": 17
+      },
+      "row_to_json": {
+        "collation": null,
+        "field": {
+          "inputOid": 2249,
+          "kind": "function",
+          "name": "row_to_json",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3155,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "sum": {
+        "sqlstate": "42703"
+      },
+      "tableoid": {
+        "sqlstate": "42703"
+      },
+      "to_json": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "to_json",
+          "qualifier": "m",
+          "resultOid": 114,
+          "stockOid": 3176,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "to_jsonb": {
+        "collation": null,
+        "field": {
+          "inputOid": 2283,
+          "kind": "function",
+          "name": "to_jsonb",
+          "qualifier": "m",
+          "resultOid": 3802,
+          "stockOid": 3787,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "whole": {
+        "collation": null,
+        "sqlstate": "00000",
+        "type": "record",
+        "typeOid": 2249
+      },
+      "xmax": {
+        "sqlstate": "42703"
+      },
+      "xmin": {
+        "sqlstate": "42703"
+      }
+    }
+  },
+  "retainedValid": 9,
+  "searchPaths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "serverVersion": 160015,
+  "sourcesSha256": "242677023af6d36dd85ae56ec5d58615ec46f7dddf23289c306142cae9fa9eea",
+  "syntaxSha256": {
+    "table": "2f8d13a490875b78838ccd6b52ebcb944e3d28b8a1833dbafbd737f62bf69b9b",
+    "values": "c8bee74af25059bfc40c479638e921f08b761cdeb892ae1c270f309bb5f5bc3e"
+  },
+  "table": {
+    "columns": [
+      {
+        "name": "i",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "flag",
+        "nullable": true,
+        "type": "boolean"
+      },
+      {
+        "name": "label",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "name": "n",
+        "nullable": true,
+        "type": "smallint"
+      }
+    ],
+    "exposeUnqualified": true,
+    "name": "measurements",
+    "schema": "public"
+  },
+  "typedChecks": 600
+}

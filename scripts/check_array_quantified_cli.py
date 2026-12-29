@@ -102,7 +102,8 @@ def boundaries():
     for sql in query_operands:
         report = assert_report(["--assurance", "contract", sql], "invalid", "contract")
         assert report["diagnostic"]["code"] == "quantified_subquery_signature", report
-    assert_report(["--assurance", "checked", "SELECT 1 = ANY(ARRAY[1])"], "rejected", "checked")
+    assert_report(["--assurance", "checked", "SELECT 1 = ANY(ARRAY[1])"],
+                  "checked", "checked", (("?column?", "bool", True),))
     return len(invalid) + len(query_operands) + 2
 
 

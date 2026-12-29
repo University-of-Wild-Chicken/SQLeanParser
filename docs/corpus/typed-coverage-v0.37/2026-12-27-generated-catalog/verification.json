@@ -1,0 +1,941 @@
+{
+  "additionalPairs": {
+    "boundary": "Adjacent reductions at zero-based RHS positions. Includes raw action rejections. Does not establish general parser equivalence.",
+    "candidatePairs": 24266,
+    "exclusions": {
+      "lr": 3258,
+      "notLookahead": 8,
+      "withLookahead": 15
+    },
+    "nativeAcceptedPairs": 19624,
+    "observedOnlyOnRejections": 1361,
+    "originalObserved": 20892,
+    "pairSetSha256": "9d2b764ca5312415db4f5c53f5e1f58ba293bfa9818f06de7122f7e6a87ab52a",
+    "quantifiedPrecedence": {
+      "families": {
+        "arithmetic": 216,
+        "control": 24,
+        "nested": 18
+      },
+      "left": 168,
+      "right": 90,
+      "sha256": "e0b31b3485add2cd780d72aab2c4611a9ef59ceb4e09f62307aac9e01172e3de",
+      "statements": 774,
+      "triples": 258,
+      "typed": 774,
+      "unavailable": 0
+    },
+    "supplement": {
+      "accepted": 93,
+      "failures": [],
+      "static": {
+        "invalid": 93
+      },
+      "typed": 93
+    },
+    "witnessedPairs": 20985
+  },
+  "afterCleanup": {
+    "initialSmokeChecks": 252,
+    "leanIntermediatesRemaining": 0,
+    "pairedScriptChecks": {
+      "invalid": 240,
+      "valid": 25
+    },
+    "pairedTypeChecks": {
+      "invalid": 346,
+      "valid": 3
+    },
+    "verifiedExecutableHashes": true
+  },
+  "artifacts": {
+    "candidate-fresh.json": "15f2ba01a240961e3f2cf5fe907683e649b0f1b2047337318b7711974bfc0df9",
+    "definition-lookup.json": "f1dbf758dccf1a4b1b6c3391c3bbe82b3f4f3a77caef286c4c825c05e0174100",
+    "generated-scripts.json": "4dabd6a79ec928b35c9a4514e8ac2cdf6ed9ee47c79c116a93d1141587486310",
+    "generated-types.json": "0abd13c92c1ad092729becf764d9983632c3468e4174585d2971af01123ca19d",
+    "offcases.json": "4c68316ca824fc880531546763118fb9cb54df7912b02071885b8aa37179fbcc",
+    "production-pairs.json": "5c1b1378ef8fb4c1b09e4809d7c29f0b8518d6f714864b741ad7be7b4efdd610",
+    "remaining-plpgsql.tsv": "aabc76b3c10ea0352d5ceb93328761dc62d2afa99e6b1bfed0cef01639b7c5bc",
+    "remaining-raw.tsv": "b3db3116f7b893a118e5ce49be3d3d464a69363b23810cb00d3a84375c72b7a8",
+    "rename-audit.json": "d04bca9395d7291caa16fd981335f7c4f30b1577582d54a768010d99d7648330",
+    "role-routine-lookup.json": "76487c2d719485c51581b5fbabb5937709b962868faa36771a10d205a6f7de83",
+    "stock-addresses.json": "fa855f65559f10553a322f8106f26099eb38d47f83a63a63f1857bea5dea2595",
+    "supplied-probes.json": "28620b696550d9004885a2bfde1476e780d6e3ab9a4f6c18f41e2468dc9076a5",
+    "supplied-statements.json": "5edeba94ca5992d89fd91b836f19cbf83c638bae69f2cc4705d8671ffcc58d28"
+  },
+  "baseCommit": "3bbe0db7c04d7245bc054ce6845bfcbe59321ef2",
+  "createStmt": {
+    "invalid": 1544,
+    "valid": 1970
+  },
+  "executables": {
+    "sqlean": "1d1bb8aa7d320f11dc33eae10bd3b438b37941b71fa21bb269a6b9d30ec943d3",
+    "sqlean_pg_grammar": "e110a618f5d88e0b0bf871d0181143f675a9ec63af6d6ed31e2d6ba9b4d01324",
+    "sqlean_scope_tests": "a797614a82960a6ec1565318b6b0470c3793d82f55d79fa5d5a507cc0c1fc151",
+    "sqlean_tests": "075ee69762c942c69266f5dd401d633d045c026e04d51518945a0dfc68ff4dcd"
+  },
+  "fixtureChecks": 89,
+  "focusedIntegrationTests": {
+    "check_address_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "b2dc5c40f53e984e6e973b586029c8ad066e7a5218d87ebe212ca9cd67b0feaf"
+    },
+    "check_address_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "09aa31f5edfc4deb8e336c56bb93b85c5074f1f4b7ed56d41f98265311a4f7f5"
+    },
+    "check_address_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "2259a9225478809903688ad1b462bd89fc5700e25ad79ac641fc485b088b7583"
+    },
+    "check_body_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "43e38d9900927aabafa7d4332823940893acccb5597c44e8ce17dc4988ce533c"
+    },
+    "check_call_inputs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e70899d5a7567886ff36d52f61c0fea1b9006db17866e47e6b815a516821bd59"
+    },
+    "check_call_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "46f3886f1fa23e7a716b307b22bb85ed472fe70e02f2342f71a77e69eb2d2e2f"
+    },
+    "check_catalog_objects_cli": {
+      "exitCode": 0,
+      "sourceSha256": "9925acd0c746a7056902c0e5ba92c38e9ae5ee3fdf00b4664436e457df081f2b"
+    },
+    "check_closed_object_targets_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f9948e6c457228c13d8778941f8f387ee5e60b4bc694b6967c4dd03a07db4e2d"
+    },
+    "check_cluster_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "de07b6e905190a7a6e5cf675f3faa9610eaa56b4206ce08d73d1d6252278af59"
+    },
+    "check_collation_bindings_cli": {
+      "exitCode": 0,
+      "sourceSha256": "8b96274ebb6a174377ae3d775ba33acd44f2b1567ef12290ac2067f206132d89"
+    },
+    "check_collation_registration_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "09bb7050e6b60b8bf0c92197c0aa1c2e5c2e17c76a06f981262364571b9e541f"
+    },
+    "check_comment_registration_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "b3da3b08551e0cbbfa9cd7796e9cb10b336e186d57c29292fde92c325fcf1432"
+    },
+    "check_conversion_comments_cli": {
+      "exitCode": 0,
+      "sourceSha256": "eafb7326a26a7c623e5cb2cad7d45a0a3c0202b236095d4243699fe48bf5911b"
+    },
+    "check_conversion_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "d78af98b27516742ee8f09bd95093df4170430e03717ddb8a8cae8a2852a532f"
+    },
+    "check_copy_requirements_cli": {
+      "exitCode": 0,
+      "sourceSha256": "9205f33d4db913f6878787d72b346f34583e83ef15293c57b2d95b0eb9bb6b96"
+    },
+    "check_create_table_initial_cli": {
+      "exitCode": 0,
+      "sourceSha256": "22adc2f7ea1359120722d6c66c4d256d6a48f1bd8e9408e56a9a92136834e4ee"
+    },
+    "check_create_table_vendored_contract_cli": {
+      "exitCode": 0,
+      "sourceSha256": "8eb966d2408711836e7011fe160afec22c75fe974f36b1c7ad8fbea1d8aa0781"
+    },
+    "check_creation_shape_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f817be9a6554ffd9c4cdd2faecec48474096d43425bb8cd7f7ec4526ca5f83c4"
+    },
+    "check_cursor_declaration_cli": {
+      "exitCode": 0,
+      "sourceSha256": "c6279e5db6b0f60ecf5b8017dcbcdc9f7c5ad20b604734f016d7ef63cd1332db"
+    },
+    "check_database_role_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "c698990f0e39d9479b4ced37264afe1b134dbf45c3df9bf1dfa014251b9aad76"
+    },
+    "check_definition_lookup_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 1,
+          "sourceSha256": "c600a9acee06066bdf7e71acceceee386bab4750b77c55922a1304fcae7c51f1"
+        }
+      ],
+      "sourceSha256": "70a7d36a84c44169d87fd06d07349c29a13c5f4c2506b0ffad7bd97b4b386dad"
+    },
+    "check_drop_authority_cli": {
+      "exitCode": 0,
+      "sourceSha256": "cc191503c31bbcb6016f067a459368b6ccfeaadccf477330f289856857a808af"
+    },
+    "check_drop_graph_reuse_cli": {
+      "exitCode": 0,
+      "sourceSha256": "6698594095113fe9f7ed1c9c39438a99c8ac26695c1050e24ad026d8de5b6427"
+    },
+    "check_drop_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "8bc4121b6a5eeaefa199270401959cc0a311ac92a65e3bd7812f3c144f0da8ce"
+    },
+    "check_expression_resolution_cli": {
+      "exitCode": 0,
+      "sourceSha256": "81dc150a977830d27e726d8009b5616d2f0d07d46215b44bf642a5dddbde9d9a"
+    },
+    "check_extension_addresses_cli": {
+      "exitCode": 0,
+      "sourceSha256": "ab4122f94b2ab8f12d61204860af1ab385dfd50a5d8647dba441d81414bce979"
+    },
+    "check_foreign_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "587d0b9bd214ec91c01b0c757e3c752bb50a787934ae986b963845eae2bb8f9e"
+    },
+    "check_foreign_server_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "faa3dc3af071932b5a95c94d015266494612d6364aeb8c71b4a3472b85f7677d"
+    },
+    "check_foreign_tables_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f7fd27390d14bc471f8b564a031c75c8c8ebc8af48c78c70b4815e634c229681"
+    },
+    "check_fresh_static_replay": {
+      "exitCode": 0,
+      "sourceSha256": "e23b717470962ece224dd54e2a418aaef05a644f7c30678900fbe622d60ad00e"
+    },
+    "check_handler_registration_cli": {
+      "exitCode": 0,
+      "sourceSha256": "2f30378dff03c6dfe87d8d90fbe6c63a165fa630d91f8775417214ea8238ef2c"
+    },
+    "check_initial_access_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3521006c01f83560d27bf4a7f930d85009d705684ba0db5f4b40194743e43300"
+    },
+    "check_initial_administration_cli": {
+      "exitCode": 0,
+      "sourceSha256": "bdaafb4f9b9ba2009f2a326d196df8e6fe88df9d491a53672bc90d51ce43dc74"
+    },
+    "check_initial_call_arguments_cli": {
+      "exitCode": 0,
+      "sourceSha256": "d5db6c06a5d71b98b48564d57c63765ce72bbe93fe0a0e36926a6fbb3bd1d55c"
+    },
+    "check_initial_call_resolution_cli": {
+      "exitCode": 0,
+      "sourceSha256": "a7417a453eb6b4b081b592ff26255b29686555ba1396b4f6a469a5602699d64f"
+    },
+    "check_initial_catalog_cli": {
+      "exitCode": 0,
+      "sourceSha256": "323947f82c2bd5e6eed9a6c2543908038f2980f2cb2a32336c19b8c5718ef13a"
+    },
+    "check_initial_catalog_scopes_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f29824c60711ca3d787bcd78b8dee166d5e30447b5f2f4a494497babbba8700c"
+    },
+    "check_initial_definitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "ea5e60073e58a9ea2e7acd868d62f0c12205968c8a84e673530347693cc1f3e0"
+    },
+    "check_initial_foreign_cli": {
+      "exitCode": 0,
+      "sourceSha256": "4bad8f136c0520db8892264cbae6247f06b79a8e353eaf48eeb16659aa208280"
+    },
+    "check_initial_grammar_contexts_cli": {
+      "exitCode": 0,
+      "sourceSha256": "19612cc800a4d6abcd41a07acaf2f9cb700c52aa725cb0e22edd020cc0090426"
+    },
+    "check_initial_object_alterations_cli": {
+      "exitCode": 0,
+      "sourceSha256": "c8ec7c262cb0ab86b96907fbb9158ccc5addacdd48dad991ef60f3d14215c4a6"
+    },
+    "check_initial_objects_cli": {
+      "exitCode": 0,
+      "sourceSha256": "0905a963f9810804b30f0d18f28caa9224d7cbc9bac445b552dd8d075a5d32b9"
+    },
+    "check_initial_ownership_cli": {
+      "exitCode": 0,
+      "sourceSha256": "19021dfff06d01f63151d6945601831d7c745767e8dd66d45d278596616ac4ad"
+    },
+    "check_initial_privilege_controls_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 1,
+          "sourceSha256": "85b767ba66a33a43ac793fc629bacfa3335be45da9ebd18ee04b90d3f330b446"
+        }
+      ],
+      "sourceSha256": "72e55debb6bee6c6b056485116986510662f13c6c2a1dfafaeca7f50ad2e2615"
+    },
+    "check_initial_raw_types_cli": {
+      "exitCode": 0,
+      "sourceSha256": "5aa62db58a56f4cb218c4ca65a366081f79cd4047120dee6fd46396d56bbc006"
+    },
+    "check_initial_roles_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3c78712210251c0a2f2d38380ea4bc95a794b8c8765f32091a2d8e6380e6075e"
+    },
+    "check_initial_session_cli": {
+      "exitCode": 0,
+      "sourceSha256": "0403ba7198814e2751c4179b6d9229fa90058b33759cb7bb3f747ded066a1ff5"
+    },
+    "check_initial_sql_definitions_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 1,
+          "sourceSha256": "934e19564c69c88c6a4cb9d40a5d032e7a14659b28c70a4d114ed77512f9bb8e"
+        }
+      ],
+      "sourceSha256": "4f0f74b53a7acd4b0dbf095e4a2c481e0a889c2ed054782d9218b7d970aea953"
+    },
+    "check_initial_stock_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "2d2f8eb944756b02d67888e05340f8fe4f9313952527a737687d95c61484caf7"
+    },
+    "check_initial_table_inputs_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 1,
+          "sourceSha256": "1b3fb31ada5459cd02eaedbe4fc9ad93a66b5a608d98d9e7738f3ea17c88a220"
+        }
+      ],
+      "sourceSha256": "209b23587a24e7a95eab59d76828a64bee32dfb5579ceed6e87114c02fb891c1"
+    },
+    "check_isolated_registrations_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 1,
+          "sourceSha256": "fcffbd767b40518fe3589a2e0c8882e8aa66ae15b200e028597148bec95b1572"
+        }
+      ],
+      "sourceSha256": "1390bf3fcc848504d2c3de91a81db1e6a02d35c8bbfec0fb8f55d22e08860eca"
+    },
+    "check_maintenance_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "edcb4a4787483f72aa8b69bcac2fe2da4a81ea47a9409aadb7e4a0768ad6b4e1"
+    },
+    "check_mapping_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "aea7711f09026b35b935747f62aa4a940be6b5518cb39a1f12af0da8444c46fa"
+    },
+    "check_membership_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e287a943b060b3bd8c0dc0aae2fdfe72e1233c2d33b489f5000fd334b34ece37"
+    },
+    "check_object_dependencies_cli": {
+      "exitCode": 0,
+      "sourceSha256": "602c73a53e682731f6c3732896b54fa32a21581001c321d443eca2fa1831282a"
+    },
+    "check_object_drop_catalog_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3761bf93d68a7203e3754d41735e6be70449c2d9f59a64110e6d5d97eaa201a0"
+    },
+    "check_object_owner_cli": {
+      "exitCode": 0,
+      "sourceSha256": "752cc2ace4418aa5c78af6b6cdfcc1a459b587c5d67b32aef9c522ac38ed3384"
+    },
+    "check_object_paths_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3642a9710c2dda8f9195bc2c0c91c0d2a4cc011f2ab25cf37690d6412f80aec3"
+    },
+    "check_object_prerequisites_cli": {
+      "exitCode": 0,
+      "sourceSha256": "1c088fbaa8b773eaf73c93129e142fd32e2ec35877dc359aef8bce8c7a781db7"
+    },
+    "check_object_removal_effects_cli": {
+      "exitCode": 0,
+      "sourceSha256": "7ee6bc7206c61166d6d516cd919a108db697a1ebcbfa3e7bd85d5ddc487ae261"
+    },
+    "check_object_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "5ab6f0c8a4af41912fa37ab10197ce040d760d6c71363273488abaac1cf37f43"
+    },
+    "check_object_visibility_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f024050d36cb1ce58c43eeda5248a562e682cddb55695dbd8793fcb5f91acab9"
+    },
+    "check_operator_drop_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f2312f164f3a762afef8c4e5e67ea3924c4917931c087c7c0b8882b5eeca36e1"
+    },
+    "check_operator_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e226e14cee8bc3d96a29a64175eb06da006561451e38bd3021dbeb466d7d99e2"
+    },
+    "check_owner_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "4219012bc1e4ec2f8b3ce7fc5d386018ee9b43fb321bd4a91bc3348e8fbaa726"
+    },
+    "check_owner_type_names_cli": {
+      "exitCode": 0,
+      "sourceSha256": "691bbf54b71bd609bd3ec2159c3d877c0b24129b64f4a475ec0cc69346198e59"
+    },
+    "check_partition_elements_cli": {
+      "exitCode": 0,
+      "sourceSha256": "31772e84a47a1bcc0d4b4f06f447e10e0f18e386147aeee331d5a6662dc60e85"
+    },
+    "check_plpgsql_catalog_bodies_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f56dd1f71171e2fa858c12c80d8c176697c6b90fefad60d02d359cf0a220961e"
+    },
+    "check_plpgsql_catalog_commands_cli": {
+      "exitCode": 0,
+      "sourceSha256": "d3b7fec3a2810ad21df90596919048a704bef8ff1467b2be5f9be78d349fe877"
+    },
+    "check_plpgsql_routine_comment_cli": {
+      "exitCode": 0,
+      "sourceSha256": "5c301ce1726bc83c799cf156fae71a83db7b1ddfd1b8f56e3aaa0c51d01825a8"
+    },
+    "check_plpgsql_server_commands_cli": {
+      "exitCode": 0,
+      "sourceSha256": "ee56ca8804d359c28add61564b33308e9e0dc26ac44cb72fbb87ff69aa670d24"
+    },
+    "check_plpgsql_source_bodies": {
+      "exitCode": 0,
+      "sourceSha256": "9666f491026b9bd552efd19c3171bc8fc10959d806de2ab19b30e2cf9f9c1f8b"
+    },
+    "check_postgresql_grammar_modes_cli": {
+      "exitCode": 0,
+      "sourceSha256": "401089af3998d0974a8b97fc6f3b07142fbabf664d5e59a0b971a08a4cc73b46"
+    },
+    "check_postgresql_module_functions": {
+      "exitCode": 0,
+      "sourceSha256": "0e10124c80dd01982261e49563e28c0c7ee549baf84179f2a5902613c820c926"
+    },
+    "check_postgresql_pair_boundary": {
+      "exitCode": 0,
+      "sourceSha256": "19c7a211a6e0ec349906c4bfac4a8acc3b3b8775a3c9135b6235e9fc8889f3a0"
+    },
+    "check_postgresql_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "787089408921d445c8b40d8f98822ceaae08c36e801fa236bd36d5d98414be79"
+    },
+    "check_postgresql_static_progress": {
+      "exitCode": 0,
+      "sourceSha256": "39c91dcdf26287f971166fddecd8f0557ed7a0afb96db86456c4131b6134e80d"
+    },
+    "check_privilege_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3f4314b94348b4849c239b66061355acb2eab5748919169b93ae06a669632c32"
+    },
+    "check_procedure_call_cli": {
+      "exitCode": 0,
+      "sourceSha256": "0777da1b8a9343e0edc898e55e21587199b1975e4c4eb7f25dd2b71abbc1dda5"
+    },
+    "check_procedure_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "24f00463cd3cfba85c9090cbcd84a5455c67b750ea72d5ee216dbb2df06dfa0d"
+    },
+    "check_raw_type_bindings_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e0cee9660e12a1b618983fe7bdc72d0c321160c7e0b72b23566850585d4454be"
+    },
+    "check_removal_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "657fe7a8e2e23b4c4f63eed420307fa7d92bf449c0897c1afcba3ee12b213fe6"
+    },
+    "check_role_ddl_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e93cae7c316f8c0c7e1aa38f1c16912ac04ac8fe7d2adcd1532aca2dc583bcbe"
+    },
+    "check_role_prerequisites_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 0,
+          "sourceSha256": "ad3e15f1119e5df29a8c6e7f4c940dad520c4983d5341af750f4bfe86263864e"
+        }
+      ],
+      "sourceSha256": "40442ea0faa7f8ca6c0ce07b5bed6dfd87d8d47e97c77a07808c9d624ca7b221"
+    },
+    "check_role_routine_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "1b7415ca9ff6b322b8fa3f4bfc0887d3574d5d0438eab2ecd181a2fc9af9dd89"
+    },
+    "check_role_session_access_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f45eac4709223c0e5d2c13e57d8cd48dc8ab9f198c028519043f526dbb608c99"
+    },
+    "check_role_settings_cli": {
+      "exitCode": 0,
+      "sourceSha256": "5a74e53b7142d09bbf1d2ae64fbee532f464f430c8d5787bd3a663b7d8b8a101"
+    },
+    "check_role_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "a2d0198ae7d23882dfb6154250752dffd8dc1a5c22d1183b6bf94a2fe3a11dd7"
+    },
+    "check_routine_attributes_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e538f52be37b95f150d8ccf4d1a7ad94983e0b639c03315c4c45dbefd1362b56"
+    },
+    "check_routine_drop_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "4273d99a55636c3d20938367aad65dce989003af4908ab447f19c19d7dc0f734"
+    },
+    "check_routine_drop_registry_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3743777aab43eff7dc73947c5c6a089532dddafa8295fede7487615ccf8429c4"
+    },
+    "check_routine_properties_cli": {
+      "exitCode": 0,
+      "sourceSha256": "4a045cebb813f41d6acc909ec4044e6df3b07c5833bc373b9d53e5c5b86e5ee0"
+    },
+    "check_routine_removal_effects_cli": {
+      "exitCode": 0,
+      "sourceSha256": "a5f34d7b7f1e433a59c1de295679d4a1a3a6b283bf8299cf68793e0c9ee8cd10"
+    },
+    "check_routine_signature_types_cli": {
+      "exitCode": 0,
+      "previousAttempts": [
+        {
+          "exitCode": 1,
+          "sourceSha256": "8c897e4b5b3a2f588d3fe572b30e050b1595348cab12bcc43be3e554bb2b70b4"
+        }
+      ],
+      "sourceSha256": "a34b7ac237785f17650e09b3b678f05698ba9730eb08c97db5d73cb318210905"
+    },
+    "check_schema_materialization_cli": {
+      "exitCode": 0,
+      "sourceSha256": "02b6e9140395fbd8ac1cda061f41613e635fc9bac839a05daf95b7e60abe551e"
+    },
+    "check_search_bindings_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e75e76df68aa3c046d9ee81297b061d523f6993f02ad2f5937d1acffcd71bfa7"
+    },
+    "check_security_label_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3ce76b2e2a6f4be02603e029a6833b37c418a90230d195ecda6c5c8c8c5f7b16"
+    },
+    "check_security_label_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "20588622d81277fcc891821de0d976d4daf7b1b5c986d2c0d78c89f0f806a423"
+    },
+    "check_server_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f7dc8d6bbfb7b8ba2e390478b9ac0db33a6ddeee25055b2024159eb06b14dbd2"
+    },
+    "check_session_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "d814489e8e1b2cc868878c1be44b9860b22edd0b58f2f30bafb36cc2afda59fb"
+    },
+    "check_session_guc_cli": {
+      "exitCode": 0,
+      "sourceSha256": "14412b0bd2d2260a29b8ba8b01d7c794a1b1e67d29473d26f39baf235baef530"
+    },
+    "check_session_lookup_cli": {
+      "exitCode": 0,
+      "sourceSha256": "06f32f5de9d9d418bc208199dd8182745f88d502434952936dbb77862c804758"
+    },
+    "check_session_role_resolution_cli": {
+      "exitCode": 0,
+      "sourceSha256": "64a00f237d6349ccb4f07a062019fa96c64af8afe392d5e4089e56836f7e0dff"
+    },
+    "check_setting_prerequisites_cli": {
+      "exitCode": 0,
+      "sourceSha256": "c469a0710d6f2c0a56bfd0940bedfc211622842e39a6d0b37339de5d721d931f"
+    },
+    "check_sql_additional_invocations_cli": {
+      "exitCode": 0,
+      "sourceSha256": "4f2e2afbaa1e610f89d2b435d7c09567adefa33ea9a39d60faae77e4bf849cb7"
+    },
+    "check_sql_source_bodies": {
+      "exitCode": 0,
+      "sourceSha256": "a7e8a837dd5db40037062082423927d0711af5fc59ecb5adbbb0b1b3bcd08e09"
+    },
+    "check_standalone_definitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "bf63aba28cb89d3e18555df82ffc30b91dc47e8b6985b1031b4b6f3d43777b2c"
+    },
+    "check_standalone_placement_cli": {
+      "exitCode": 0,
+      "sourceSha256": "cfc32a810a6f162c409ee73e9a39fc865578dd9ae0dac5d707e9e3428a2d0e46"
+    },
+    "check_stock_addresses_cli": {
+      "exitCode": 0,
+      "sourceSha256": "7c1c917401ac094d49d1112028f0126764bffb004834cd81af7a66a7d65c5742"
+    },
+    "check_supplied_analysis_cli": {
+      "exitCode": 0,
+      "sourceSha256": "e258c4127133bba55822239ce05b5fbddf39082a9a496c217b1a97b08a79efce"
+    },
+    "check_supplied_catalog_checks_cli": {
+      "exitCode": 0,
+      "sourceSha256": "20d07cf20cac5eea4860266bfb1ee8ff0a267f64c337b3e611cbad8616d4af47"
+    },
+    "check_supplied_table_declarations_cli": {
+      "exitCode": 0,
+      "sourceSha256": "739750e924f7f26c19662523f0fd8e59e7b3cf3a3ec45fc111d9bc6c67df1969"
+    },
+    "check_supplied_utility_cli": {
+      "exitCode": 0,
+      "sourceSha256": "5ef0efff802a26a44584eae7d771ea63764d21d59db86b1a3a90afd5a13a28f5"
+    },
+    "check_system_protection_cli": {
+      "exitCode": 0,
+      "sourceSha256": "86e87a6f463b6d2733586cd60e10f417b40d3d9b86b53fc50cb4d7951df7afa2"
+    },
+    "check_system_type_names_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3016928c1b5cdd96547235bcb5d6130019e3391c19f6207943838c36627dc995"
+    },
+    "check_table_constraint_indexes_cli": {
+      "exitCode": 0,
+      "sourceSha256": "8a58a49f5d0e0418967486a84d6c0da7574cc367dc3807427a38d15d6c2d00df"
+    },
+    "check_table_copy_effects_cli": {
+      "exitCode": 0,
+      "sourceSha256": "c0e1a969227186755a015fc8a69cbacb54b9861b5d12598b4755df552ef8d22b"
+    },
+    "check_table_creation_prerequisites_cli": {
+      "exitCode": 0,
+      "sourceSha256": "1f1b619477d672a6a7f1c01a80ca0ea8b6bfd93cca347aca5510e99ad3dea5d2"
+    },
+    "check_table_ddl_cli": {
+      "exitCode": 0,
+      "sourceSha256": "40f9552ee0e86962d6917186406d9879b6d73f8601ccdaf6279efe65eab2c8d2"
+    },
+    "check_table_declaration_actions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "a7ab1866ed1de63947359897fc0e8b035af4578b21aceefc786e47c0e1d62b17"
+    },
+    "check_table_declaration_defects_cli": {
+      "exitCode": 0,
+      "sourceSha256": "4e7ff77d962abb89e6a2683aa2d15bb8f89c900fb3e7c6a78305f1da57b402c7"
+    },
+    "check_table_foreign_keys_cli": {
+      "exitCode": 0,
+      "sourceSha256": "bd1cee3aa8eb61ada2eb783fea06a202dc4a3192aee05e20bcf5b76ed2d29ea8"
+    },
+    "check_table_parents_cli": {
+      "exitCode": 0,
+      "sourceSha256": "c49c6c59619355ea140b08b0d8a136a56558289b03b92517776df5c0b1a98424"
+    },
+    "check_table_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "b10690763087e53a3615a87cfb6a6c19e2e1f2665d51b0373f6f474bff31ff1a"
+    },
+    "check_table_shape_failures_cli": {
+      "exitCode": 0,
+      "sourceSha256": "dbef44020dc6933fd5e748a38fadf8794170acf7621a0e9eb309b542280ab9d6"
+    },
+    "check_table_shape_obligations_cli": {
+      "exitCode": 0,
+      "sourceSha256": "628ce2d1dbb8a730030a19d58830090ec13eebe1f1aab5e302b665fbb7e8ff84"
+    },
+    "check_table_sources_cli": {
+      "exitCode": 0,
+      "sourceSha256": "ae362d95a8dcf96987f5912dfb98945cb244506aaecf0fcd75302487fec9e416"
+    },
+    "check_tablespace_production_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "515c0753e7962cf657ff3cc479b8ccc93cd722711faa265339a2f369bd84ac3d"
+    },
+    "check_tablespaces_cli": {
+      "exitCode": 0,
+      "sourceSha256": "bb87f06e88076406a8317f969f93e05aba46a6b71bec67aa98dbb5e647198f4b"
+    },
+    "check_text_search_cli": {
+      "exitCode": 0,
+      "sourceSha256": "7b3c75870934548cb0524d6ea4377939d66203b15da26bf98064f47b827986c2"
+    },
+    "check_text_search_pairs_cli": {
+      "exitCode": 0,
+      "sourceSha256": "b932b989ddbc6506fb2ff7c0003f89f8df00bb90cc145be9c998c2d7219a4110"
+    },
+    "check_type_paths_cli": {
+      "exitCode": 0,
+      "sourceSha256": "71cec966f591fa67fcd81849119671f1f48d4e01e92872944d4435620e506b39"
+    },
+    "check_typed_production_incidence_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f54d470e00f1036c965d1dcbf3688b69ccbb5a357dbc852dcd592eaded53ccfd"
+    },
+    "check_typed_raw_modes_cli": {
+      "exitCode": 0,
+      "sourceSha256": "f863a025a4665709ea8efdb7954f81a129e345f1c4861c8d63b10efa2c772c89"
+    },
+    "check_vendored_postgresql_cli": {
+      "exitCode": 0,
+      "sourceSha256": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3"
+    },
+    "check_wrapper_transitions_cli": {
+      "exitCode": 0,
+      "sourceSha256": "707f8018efeb2d81b0930aa1007d911858052e6b56523bb74e945443e3c4c184"
+    },
+    "check_written_type_modifiers_cli": {
+      "exitCode": 0,
+      "sourceSha256": "3b60640410fe48699af9379a871183a149ce741fe0864e3997e0b875b58785b2"
+    }
+  },
+  "freshReplaySha256": "85852d19060a2eee0b5b54376cae08d1369b942efc6ed2687e62a88511401e49",
+  "generatedSqlstates": {
+    "00000": 25,
+    "0LP01": 1,
+    "22023": 35,
+    "2BP01": 3,
+    "3D000": 4,
+    "3F000": 11,
+    "42704": 139,
+    "42725": 2,
+    "42809": 3,
+    "42883": 22,
+    "42P01": 17,
+    "42P16": 3
+  },
+  "incidence": {
+    "augmented": {
+      "adjacentPositiveControls": 6,
+      "checkedVendoredNativeResults": 37807,
+      "isolatedNegativeControls": 9,
+      "nativeAcceptedTypedProductions": 3273,
+      "vendoredAdditionalProductions": 67,
+      "vendoredNativeAcceptedTyped": 37385,
+      "vendoredProductions": 2273
+    },
+    "nativeAcceptedStaticProductionCounts": {
+      "commandLineDefault": {
+        "emptyScript": 5,
+        "inconclusive": 0,
+        "invalid": 1539,
+        "mixed": 0,
+        "unsupported": 1398,
+        "valid": 597
+      },
+      "explicitEmpty": {
+        "emptyScript": 5,
+        "inconclusive": 0,
+        "invalid": 2627,
+        "mixed": 0,
+        "unsupported": 0,
+        "valid": 911
+      }
+    },
+    "productionCounts": {
+      "grammar": 3283,
+      "nativeAcceptedTyped": 3200,
+      "nativeRejectedByAction": 156,
+      "nativeRejectedTyped": 144
+    },
+    "sourceProductions": 3284,
+    "sourceReachableProductions": 3283,
+    "witnessCount": 2581
+  },
+  "independentStaticReplayIdentical": true,
+  "leanBuildJobs": 2953,
+  "leanInputSha256": "18ac6a8339d559d78e0a34dbc05f36eedae05eda7fd84c707d16301c88dae6b4",
+  "leanTests": [
+    "sqlean_tests",
+    "sqlean_scope_tests"
+  ],
+  "leanTrust": "passed",
+  "localWorkingTree": true,
+  "overlapWithGenerated": {
+    "witness/default": 43,
+    "witness/type-name": 338
+  },
+  "priorParserSha256": "aad5966d2ea1cd778c87b1e0113b206a3f1a909943c13cff81c84ca9a66cd843",
+  "productionPairs": {
+    "acceptedStatic": {
+      "default": {
+        "emptyScript": 3,
+        "invalid": 4393,
+        "valid": 1811
+      },
+      "plpgsql-assign1": {
+        "invalid": 6
+      },
+      "plpgsql-assign2": {
+        "invalid": 1
+      },
+      "plpgsql-assign3": {
+        "invalid": 1
+      },
+      "plpgsql-expr": {
+        "invalid": 9633,
+        "valid": 143
+      },
+      "type-name": {
+        "invalid": 356,
+        "valid": 106
+      }
+    },
+    "byMode": {
+      "default": {
+        "nativeAcceptedTyped": 6207,
+        "nativeRejectedByAction": 344,
+        "nativeRejectedTyped": 381
+      },
+      "plpgsql-assign1": {
+        "nativeAcceptedTyped": 6
+      },
+      "plpgsql-assign2": {
+        "nativeAcceptedTyped": 1
+      },
+      "plpgsql-assign3": {
+        "nativeAcceptedTyped": 1
+      },
+      "plpgsql-expr": {
+        "nativeAcceptedTyped": 9776,
+        "nativeRejectedByAction": 525,
+        "syntaxRejected": 726
+      },
+      "type-name": {
+        "nativeAcceptedTyped": 462
+      }
+    },
+    "initialStatic": {
+      "default": {
+        "emptyScript": 3,
+        "invalid": 5255,
+        "valid": 949
+      },
+      "type-name": {
+        "invalid": 356,
+        "valid": 106
+      }
+    },
+    "inputs": 18429,
+    "outcomesSha256": "d3604c4367a6c886a90e763f09e4f19175ec6ff1e5b77fe8889954ef3eb5fd61",
+    "targetEdges": 24266
+  },
+  "pythonUnitTests": 1577,
+  "routineBodyChecks": {
+    "plpgsql": {
+      "changedInvocations": {},
+      "changedRegistrations": 0,
+      "compact": {
+        "invalid": 172,
+        "unsupported": 181,
+        "valid": 232
+      },
+      "compactVsInitial": {
+        "invalid/invalid": 163,
+        "invalid/unsupported": 5,
+        "invalid/valid": 4,
+        "unsupported/invalid": 58,
+        "unsupported/unsupported": 40,
+        "unsupported/valid": 83,
+        "valid/invalid": 5,
+        "valid/unsupported": 3,
+        "valid/valid": 224
+      },
+      "definitions": 585,
+      "initial": {
+        "canonical/invalid": 226,
+        "canonical/unsupported": 48,
+        "canonical/valid": 311,
+        "source/invalid": 226,
+        "source/unsupported": 48,
+        "source/valid": 311
+      },
+      "reportSha256": "e63543365fad91e15d2c7cfb85a59138225c8b5f9682e59f8a4c13cbdabe9e64"
+    },
+    "sql": {
+      "compact": {
+        "changed": [],
+        "current": {
+          "invalid": 143,
+          "valid": 291
+        },
+        "earlier": {
+          "invalid": 143,
+          "valid": 291
+        },
+        "rowsSha256": "9cbc620cf32e0d2cb44131cd8a4c69e858aec1693e953d287e66c1804c749045"
+      },
+      "definitions": 434,
+      "initial": {
+        "invalid": 181,
+        "unsupported": 90,
+        "valid": 163
+      },
+      "reportSha256": "cfa64a369d5d55f19d2089a0afd16f9e4ad1fac1712a960087ac8dfaa9de75be"
+    }
+  },
+  "staticProgress": {
+    "comparison": {
+      "parserSha256": "5f76d840a8076ccbe9042b7da845eb5b7788a53855832e0285f2637730490662",
+      "registrySha256": "0ab08f5dd8f78517682bbff23e664936b5b784704f3c73e40ab7c906e5125073",
+      "sourceReportSha256": "71a08618af1e87fc59e4679b0f07a4f8e6fa1d0635fb95a1e82fc72718f25a55",
+      "transitions": {
+        "invalid/invalid": 12507,
+        "invalid/valid": 321,
+        "unsupported/invalid": 15307,
+        "unsupported/valid": 5707,
+        "valid/invalid": 1,
+        "valid/valid": 3542
+      }
+    },
+    "inputs": 21247,
+    "parserSha256": "1d1bb8aa7d320f11dc33eae10bd3b438b37941b71fa21bb269a6b9d30ec943d3",
+    "plpgsqlReportSha256": "e63543365fad91e15d2c7cfb85a59138225c8b5f9682e59f8a4c13cbdabe9e64",
+    "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+    "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "reportSha256": "fda237dca60da8bf97bec2235b6d39f88bba2a3971b9a23a86d80bc0621eab29",
+    "serverVersion": 160015,
+    "sqlReportSha256": "cfa64a369d5d55f19d2089a0afd16f9e4ad1fac1712a960087ac8dfaa9de75be",
+    "vendoredReportSha256": "76672f1b26509627d906824a9038bdff272c06a0143b936f9f92af5f3745f916"
+  },
+  "supportingFileSha256": {
+    ".github/workflows/ci.yml": "e0e6fa27d174f68a56f0ce7a7d6bcce97d98e48b0a40121b4edf0bbb701892b0",
+    "scripts/audit_supplied_probes.py": "82ba41a1acf8557cf59f6a4f183b4e0fd6545f0e4b0feb6e5d80a9237bf90ad7",
+    "scripts/audit_supplied_statements.py": "bd695b3da2172b0dd04d9495efb4014d96c5589af20975bbca5d9b4fa01ad788",
+    "scripts/check_typed_raw_modes_cli.py": "f863a025a4665709ea8efdb7954f81a129e345f1c4861c8d63b10efa2c772c89",
+    "scripts/transition_replay.py": "06314a2b071fed5c827816dfae38f47b9b08a83b1768a339cffaa46a800d79c5"
+  },
+  "tableFunctionComparison": {
+    "descriptorMatches": 1776,
+    "emptyCatalog": {
+      "invalid": 888
+    },
+    "inputs": {
+      "check_estimated_rows": 155,
+      "test_predtest": 74,
+      "test_regex": 659
+    },
+    "parserSha256": "1d1bb8aa7d320f11dc33eae10bd3b438b37941b71fa21bb269a6b9d30ec943d3",
+    "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+    "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "serverVersion": 160015,
+    "sources": {
+      "test_predtest--1.0.sql": "e0623f6f9321318f9b106a478f95783420daa8a0ccc975e393654c7b1226269d",
+      "test_predtest.c": "81284ab96cc235f6198e30327830271d492a7bed0301495f9a79d4f422b19536",
+      "test_regex--1.0.sql": "adc41f4cc11a4d7168e18618e4ecc8723a5860554f7a796b239ca0c5c18a99e7",
+      "test_regex.c": "66dba72266f1239b453502f6655b8f547ee9b31131afcc9674bd1660bca051a5"
+    },
+    "vendoredReportSha256": "76672f1b26509627d906824a9038bdff272c06a0143b936f9f92af5f3745f916"
+  },
+  "uniqueNewDecisionsByMode": {
+    "default/invalid": 479,
+    "default/valid": 52,
+    "type-name/invalid": 346,
+    "type-name/valid": 3
+  },
+  "upstream": {
+    "acceptedGaps": 0,
+    "canonicalDifferences": 0,
+    "comparedCanonicalRawTrees": 37385,
+    "distinctSql": 37807,
+    "equalCanonicalRawTrees": 34147,
+    "nativeAcceptedEmptyCatalogContracts": {
+      "invalid": 27815,
+      "valid": 9570
+    },
+    "nativeVersion": "160015|16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "outcomes": {
+      "accepted/typed": 37385,
+      "rejected/grammar-rejected": 393,
+      "rejected/typed": 29
+    },
+    "sha256": {
+      "binary": "1d1bb8aa7d320f11dc33eae10bd3b438b37941b71fa21bb269a6b9d30ec943d3",
+      "driver": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3",
+      "native_bridge": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+      "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+      "source_manifest": "55f4a07fb9318e46ff34f722e53e147145418e3d4eb528dfd1fcc09b7dfbb399",
+      "tree_classifier": "2d18f667e43447971021850d63691b79abde19d38e1f5ae6908ed2c69dafc22a"
+    },
+    "sourceCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+    "unmatchedRawRejectionContracts": 0
+  }
+}

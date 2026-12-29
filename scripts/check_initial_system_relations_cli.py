@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from application_system_catalog import pg_system_metadata
 from audit_application_contracts import observe, same_type
 from check_assurance_cli import EXE, ROOT
+from check_initial_standalone_calls_cli import compare as compare_call
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 
@@ -127,13 +128,57 @@ def typed(binary, queries, schema=None):
 
 
 def compare(conn, cache, binary, queries, explicit, profile=PROFILE):
+    from check_catalog_projection_cli import PROFILE as PROJECTION, inspect
     originals = typed(binary, queries)
     rendered = typed(binary, [canonical for _, canonical in originals])
     with_schema = typed(binary, queries, explicit)
     for query, (result, canonical), (reply, _), (bound, _) in zip(
             queries, originals, rendered, with_schema, strict=True):
         require(reply == result and reply['status'] == 'valid' and reply['profile'] == profile, (query, result, reply))
-        require(bound['status'] != 'valid', ('explicit catalog reached bootstrap', query))
+        if query in STOCK_PROJECTIONS:
+            # A supplied environment must use the separate stock-signature
+            # rule. Its result columns conservatively permit null values.
+            require(bound['profile'] == 'sqlean-pg16-select-obligations-v0.1' and
+                    bound['status'] == 'valid' and bound['evidence'] == 'declarative-derivation' and
+                    bound.get('procedureOid') == STOCK_PROJECTIONS[query] and
+                    bound['catalogUnchanged'] is True and bound['externalConditions'] and
+                    bound['outputColumns'] == [dict(c, nullable=True) for c in reply['outputColumns']] and
+                    bound['outputCollations'] == reply['outputCollations'], (query, bound, reply))
+            require(typed(binary, [canonical], explicit) == [(bound, canonical)], (query, bound))
+        elif query in (LOOKUP_RESULTS[0], CATALOG_RESULTS[3]):
+            rule = 'checked-inputs' if query == LOOKUP_RESULTS[0] else 'catalog-columns'
+            require(bound['status'] == 'valid' and bound['externalConditions'] and bound['catalogUnchanged'] and
+                    bound['tableSourceLookup'] == dict(name=None, priorReason='table_function_descriptor',
+                                                       rule=rule, sqlstate=None) and
+                    bound['outputColumns'] == reply['outputColumns'] and
+                    bound['outputCollations'] == reply['outputCollations'] and
+                    typed(binary, [canonical], explicit) == [(bound, canonical)], (query, bound, reply))
+        elif query == LOOKUP_RESULTS[3]:
+            require(bound['status'] == 'valid' and bound['catalogUnchanged'] and bound['externalConditions']
+                    and bound['expressionResolution']['rule'] == 'lookup-inputs'
+                    and bound['outputColumns'] == reply['outputColumns']
+                    and bound['outputCollations'] == reply['outputCollations']
+                    and typed(binary, [canonical], explicit) == [(bound, canonical)], (query, bound, reply))
+        elif 'systemSource' in bound:
+            from check_system_sources_cli import descriptor
+            require(bound['status'] == 'valid' and bound['catalogUnchanged'] and bound['externalConditions'] and
+                    bound['systemSource']['relations'] and bound['systemSource']['sqlstate'] is None and
+                    all(bound.get(k) == reply.get(k) for k in ('outputColumns', 'outputCollations', 'sqlOutputTypes')) and
+                    typed(binary, [canonical], explicit) == [(bound, canonical)], (query, bound, reply))
+            for r in bound['systemSource']['relations']:
+                descriptor(conn, r)
+        elif 'standaloneCalls' in bound:
+            compare_call(bound, observe(conn, query, cache))
+            require(bound['outputColumns'] == reply['outputColumns']
+                    and bound['outputCollations'] == reply['outputCollations']
+                    and typed(binary, [canonical], explicit) == [(bound, canonical)], (query, bound, reply))
+        elif bound['profile'] == PROJECTION:
+            inspect(bound)
+            require(bound['outputColumns'] == reply['outputColumns'] and
+                    bound['outputCollations'] == reply['outputCollations'] and
+                    typed(binary, [canonical], explicit) == [(bound, canonical)], (query, bound, reply))
+        else:
+            require(bound['status'] != 'valid', ('explicit catalog reached bootstrap', query))
         for sql in (query, canonical):
             native = observe(conn, sql, cache)
             require(native['status'] == 'described' and not native['parameters'], (sql, native))
@@ -232,6 +277,13 @@ CATALOG_RESULTS = [
     "proname name,proowner oid,procost float,pronargs int,args text)) "
     "SELECT * FROM z EXCEPT SELECT * FROM x",
 ]
+
+STOCK_PROJECTIONS = {
+    LOOKUP_RESULTS[1]: 3808,   # pg_get_function_arg_default
+    LOOKUP_RESULTS[2]: 3776,   # pg_stat_reset_single_table_counters
+    CATALOG_RESULTS[0]: None,  # tid literals
+    CATALOG_RESULTS[1]: 2854,  # pg_my_temp_schema
+}
 
 CATALOG_REJECTIONS = [
     ('select makeaclitem(\'absent"role\'::regrole, \'sqlean_test\'::regrole,\'SELECT\',true)', '42704'),
@@ -411,7 +463,41 @@ def registry_controls(conn, cache, binary, explicit):
         diagnostic = result.get('diagnostic', {}).get('code')
         if (sql, code) in REJECTIONS + CATALOG_REJECTIONS:
             require(result['status'] == 'invalid' and diagnostic == 'postgresql.' + code, (sql, result))
-            require(bound.get('diagnostic', {}).get('code') != diagnostic, (sql, bound))
+            if sql in (REJECTIONS[0][0], REJECTIONS[3][0]):
+                require(bound['status'] == 'invalid' and bound['diagnostic']['code'] == diagnostic and
+                        bound['systemSource']['rule'] == 'binding' and bound['externalConditions'] and
+                        typed(binary, [canonical], explicit) == [(bound, canonical)], (sql, bound))
+            elif sql in {CATALOG_REJECTIONS[i][0] for i in (1, 2, 3, 4, 7, 8, 10, 12, 13, 15, 17)}:
+                require(bound['status'] == 'invalid' and bound['diagnostic']['code'] == diagnostic
+                        and bound['expressionResolution']['sqlstate'] == code and bound['externalConditions']
+                        and typed(binary, [canonical], explicit) == [(bound, canonical)], (sql, bound))
+            elif 'standaloneCalls' in bound:
+                compare_call(bound, observed)
+                require(bound['diagnostic']['code'] == diagnostic and
+                        typed(binary, [canonical], explicit) == [(bound, canonical)], (sql, bound))
+            elif sql == CATALOG_REJECTIONS[0][0]:
+                # An unquoted embedded double quote is part of the role
+                # spelling here. Only a complete role inventory rules it out.
+                from check_stock_query_analysis_cli import compare as compare_query
+                compare_query(bound, 'cast_type', dict(occurrence=sql, sqlstate=code, fields=[]))
+                require(bound['queryAnalysis']['rule'] == 'registry-input' and
+                        typed(binary, [canonical], explicit) == [(bound, canonical)], (sql, bound))
+                richer = explicit.with_name('richer.json')
+                richer.write_text('{"tables":[],"rawModeVariables":["v"]}')
+                for fallback, _ in typed(binary, [sql, canonical], richer):
+                    require(fallback['status'] == 'unsupported' and 'queryAnalysis' not in fallback
+                            and fallback['diagnostic'] == bound['priorDiagnostic'], fallback)
+            elif sql == CATALOG_REJECTIONS[6][0]:
+                require(bound['status'] == 'invalid' and bound['diagnostic']['code'] == diagnostic and
+                        bound['querySource'] == dict(lookup='relation', name='gist_tbl',
+                                                    priorReason='function_signature', sqlstate='42P01') and
+                        typed(binary, [canonical], explicit) == [(bound, canonical)], (sql, bound))
+            elif sql in (CATALOG_REJECTIONS[9][0], CATALOG_REJECTIONS[11][0]):
+                require(bound['status'] == 'invalid' and bound['diagnostic']['code'] == diagnostic and
+                        bound['profile'] == 'sqlean-pg16-type-bindings-v0.1' and bound['externalConditions'] and
+                        typed(binary, [canonical], explicit) == [(bound, canonical)], (sql, bound))
+            else:
+                require(bound.get('diagnostic', {}).get('code') != diagnostic, (sql, bound))
         elif sql == MISSING_POINT_COORDINATE:
             # The input VALUES row has no namespace for no_column. The
             # aggregate checker rejects it before reaching the absent table.
@@ -443,7 +529,8 @@ def main():
             observed = descriptors(conn)
             source = MODULE.read_text()
             info, domains = information_descriptors(conn)
-            embedded = source[source.index('private def part0'):source.index('\n\nprivate def info0')]
+            inventory = (ROOT / 'SQLean/PgCatalogContract/StockFields.lean').read_text()
+            embedded = inventory[inventory.index('private def part0'):inventory.index('\n\nend SQLean.InitialCatalog.SystemRelations')]
             require(render(observed) == embedded, 'system relation descriptor mismatch')
             info_text = source[source.index('private def info0'):source.index('\n\nprivate def Descriptor.table')]
             require(render(info, 'info', 'informationViews') == info_text, 'information_schema descriptor mismatch')

@@ -155,4 +155,12 @@ structure Certificate (schema : Option SchemaContract.Context) (roles : Option R
   after : State
   transition : Transition before ctx actor cmd address after
   output : after.legal ctx = true
+
+theorem noAddress {cmd : CommentOn} {schema roles inventory} (failed : split cmd = none) :
+    ¬ Nonempty (Certificate schema roles inventory cmd) := by
+  rintro ⟨⟨_,_,_,_,_,_,_,_,_,_,step,_⟩⟩
+  cases step with
+  | write parsed _ _ _ _ _ _ _ _ => rw [failed] at parsed; contradiction
+  | missingDatabase _ parsed _ _ => rw [failed] at parsed; contradiction
+
 end SQLean.CommentContract

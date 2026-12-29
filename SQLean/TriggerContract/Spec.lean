@@ -81,7 +81,7 @@ def actionError (c : TriggerDefinition) : Option String :=
   | .error .feature => some "0A000"
   | _ => none
 
-def targets (s : State) (c : TriggerDefinition) : Except Error (Target × Option Target) := do
+private def targetObjects (s : State) (c : TriggerDefinition) : Except Error (Target × Option Target) := do
   let t ← resolve s c.relation
   let instead := c.timing == .insteadOf
   let trunc := c.events.contains .truncate
@@ -94,17 +94,122 @@ def targets (s : State) (c : TriggerDefinition) : Except Error (Target × Option
   if t.systemProtected then throw .privilege
   let ref ← c.fromRelation.mapM (resolve s)
   unless t.privilege && ref.all (·.privilege) do throw .privilege
-  if (trunc && c.rowLevel) || (instead && (!c.rowLevel || c.condition.isSome || !(columnNames c).isEmpty)) then throw .feature
-  for x in c.transitions do
-    unless x.table do throw .feature
-    if ["v","f"].contains t.kind then throw .kind
-    if t.child && c.rowLevel then throw .feature
-    unless c.timing == .after do throw .definition
-    if trunc || c.events.length != 1 || !(columnNames c).isEmpty then throw .feature
-    if x.old && c.events.contains .insert || !x.old && c.events.contains .delete then throw .definition
-  unless (c.transitions.map (·.name)).Nodup && (c.transitions.map (·.old)).Nodup do throw .definition
-  if t.hasPartitions && c.rowLevel then throw .outside
   return (t,ref)
+
+def incompatibleTiming (c : TriggerDefinition) : Bool :=
+  (c.events.contains .truncate && c.rowLevel) ||
+    (c.timing == .insteadOf && (!c.rowLevel || c.condition.isSome || !(columnNames c).isEmpty))
+
+/-- Check the target-specific restrictions in PostgreSQL order before
+enforcing event, timing and UPDATE OF restrictions on each transition table. -/
+def transitionRules (c : TriggerDefinition) (x : TriggerTransition) : Option Error := Id.run do
+  if c.timing != .after then return some .definition
+  if c.events.contains .truncate || c.events.length != 1 || !(columnNames c).isEmpty then return some .feature
+  if x.old && c.events.contains .insert || !x.old && c.events.contains .delete then return some .definition
+  return none
+
+private def checkTransitions (c : TriggerDefinition) (t : Target) : List TriggerTransition → Option Error
+  | [] => none
+  | x :: xs =>
+    if !x.table then some .feature
+    else if ["v","f"].contains t.kind then some .kind
+    else if t.child && c.rowLevel then some .feature
+    else match transitionRules c x with
+      | some e => some e
+      | none => checkTransitions c t xs
+
+def badTransition (c : TriggerDefinition) (x : TriggerTransition) : Bool :=
+  !x.table || (transitionRules c x).isSome
+
+def uniqueTransitions (c : TriggerDefinition) : Bool :=
+  (c.transitions.map (·.name)).Nodup && (c.transitions.map (·.old)).Nodup
+
+def targets (s : State) (c : TriggerDefinition) : Except Error (Target × Option Target) :=
+  match targetObjects s c with
+  | .error e => .error e
+  | .ok (t,ref) =>
+    if incompatibleTiming c then .error .feature
+    else match checkTransitions c t c.transitions with
+      | some e => .error e
+      | none =>
+        if !uniqueTransitions c then .error .definition
+        else if t.hasPartitions && c.rowLevel then .error .outside
+        else .ok (t,ref)
+
+/-- Both the firing relation and any relation named in FROM have to resolve. -/
+inductive RequiredTarget (c : TriggerDefinition) : ConstraintRef → Prop where
+  | firing : RequiredTarget c c.relation
+  | referenced : c.fromRelation = some r → RequiredTarget c r
+
+private theorem requiredResolution {s c pair r} (ok : targets s c = .ok pair)
+    (req : RequiredTarget c r) : ∃ t, resolve s r = .ok t := by
+  cases step : targetObjects s c with
+  | error _ => simp [targets,step] at ok
+  | ok p =>
+    cases first : resolve s c.relation with
+    | error _ => simp [targetObjects,first,Bind.bind,Except.bind] at step
+    | ok t =>
+      cases req with
+      | firing => exact ⟨t,first⟩
+      | referenced present =>
+        cases other : resolve s r with
+        | ok ref => exact ⟨ref,rfl⟩
+        | error e =>
+          have miss : c.fromRelation.mapM (resolve s) = .error e := by
+            simp [present,Option.mapM,other]
+            rfl
+          simp [targetObjects,first,miss,Bind.bind,Except.bind] at step
+          split at step <;> repeat' first | contradiction | split at step
+
+theorem requiredTarget {s c pair r} (ok : targets s c = .ok pair)
+    (req : RequiredTarget c r) :
+    ∃ t ∈ s.targets, t.name = r.name ∧ t.schema ∈ (r.schema.map List.singleton).getD s.searchPath := by
+  obtain ⟨t,found⟩ := requiredResolution ok req
+  unfold resolve at found
+  split at found
+  · dsimp only at found
+    split at found
+    · rename_i hit
+      obtain ⟨_,ns,_,visible,selected,_⟩ := List.findSome?_eq_some_iff.mp hit
+      have matchKey := List.find?_some selected
+      simp only [Bool.and_eq_true,beq_iff_eq] at matchKey
+      exact ⟨_,List.mem_of_find?_eq_some selected,matchKey.2,by simp [matchKey.1,visible]⟩
+    · contradiction
+  · contradiction
+
+private theorem checkedTransitions {c t xs} (h : checkTransitions c t xs = none) :
+    xs.any (badTransition c) = false := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [checkTransitions] at h
+    split at h
+    · contradiction
+    rename_i table
+    split at h
+    · contradiction
+    split at h
+    · contradiction
+    split at h
+    · contradiction
+    rename_i eligible
+    simp [badTransition,table,eligible,ih h]
+
+theorem targetRules {s c out} (h : targets s c = .ok out) :
+    incompatibleTiming c = false ∧ c.transitions.any (badTransition c) = false ∧ uniqueTransitions c = true := by
+  unfold targets at h
+  split at h
+  · contradiction
+  split at h
+  · contradiction
+  rename_i timing
+  split at h
+  · contradiction
+  rename_i aliases
+  split at h
+  · contradiction
+  rename_i unique
+  exact ⟨by simpa using timing,checkedTransitions aliases,by simpa using unique⟩
 
 def qualifiedRows (cols : List OutputColumn) := (Scope.ofOutput "old" cols).append (Scope.ofOutput "new" cols)
 
@@ -149,7 +254,7 @@ structure Descriptor where
   replaced : Bool
   deriving Repr, BEq, Inhabited
 
-def install (s : State) (c : TriggerDefinition) (t : Target) (ref : Option Target) : Except Error Descriptor := do
+private def resolveHandler (s : State) (c : TriggerDefinition) (t : Target) (ref : Option Target) : Except Error Descriptor := do
   let r := c.function
   unless s.closedFunctions.contains r.name && r.database.all (· == s.database) && r.schema.all s.usableSchemas.contains do throw .outside
   let path := (r.schema.map List.singleton).getD s.searchPath
@@ -167,13 +272,31 @@ def install (s : State) (c : TriggerDefinition) (t : Target) (ref : Option Targe
   let cols ← ns.mapM (fun n => do
     let some i := t.attributes.idxOf? (some n) | throw Error.column
     return i+1)
-  unless cols.Nodup do throw .duplicateColumn
   let timing := match c.timing with | .before => 2 | .after => 0 | .insteadOf => 64
   let deferred := c.attributes.contains (.initiallyDeferred true)
   return ⟨t.schema,t.name,c.name,f.oid,(c.events.map eventBit).sum + timing + c.rowLevel.toNat,cols,c.arguments,
     (c.transitions.find? (·.old)).map (·.name),(c.transitions.find? (!·.old)).map (·.name),
     ref.map (fun x => (x.schema,x.name)),c.constraint,deferred || c.attributes.contains (.deferrable true),deferred,
     c.condition.isSome,prior.isSome⟩
+
+/-- Lookup failures precede the duplicate-column check. A successful
+installation requires distinct source names and physical attribute numbers. -/
+def install (s : State) (c : TriggerDefinition) (t : Target) (ref : Option Target) : Except Error Descriptor :=
+  match resolveHandler s c t ref with
+  | .error e => .error e
+  | .ok d =>
+    if (columnNames c).Nodup ∧ d.attributes.Nodup then .ok d
+    else .error .duplicateColumn
+
+theorem distinctColumns {s c t ref d} (h : install s c t ref = .ok d) :
+    (columnNames c).Nodup := by
+  unfold install at h
+  split at h
+  · contradiction
+  split at h
+  · rename_i ok
+    exact ok.1
+  · contradiction
 
 structure Certificate (p : Profile) (ts : Catalog) (state : Option State) (c : TriggerDefinition) where
   inventory : State
@@ -189,6 +312,18 @@ structure Certificate (p : Profile) (ts : Catalog) (state : Option State) (c : T
   source : SourceValid p ts [] [] (some (.table target.name none [] (some target.schema))) scope []
   predicate : WhenValid p c target scope.output c.condition
   installed : install inventory c target referenced = .ok descriptor
+
+/-- The target inventory of a registration must agree with the catalog used
+to type its expressions, including any referenced relation. -/
+theorem Certificate.requiredTable {p ts state c r} (cert : Certificate p ts state c)
+    (req : RequiredTarget c r) : ∃ t ∈ ts, t.name = r.name := by
+  obtain ⟨obj,mem,named,_⟩ := requiredTarget cert.checkedTargets req
+  have ok := cert.consistent
+  simp only [legal,Bool.and_eq_true] at ok
+  have linked := List.all_eq_true.mp ok.1.1.1.1.1.2 obj mem
+  obtain ⟨t,found,info⟩ := List.any_eq_true.mp (Bool.and_eq_true_iff.mp linked).2
+  simp only [Bool.and_eq_true,beq_iff_eq] at info
+  exact ⟨t,found,info.1.1.trans named⟩
 
 theorem not_certified_of_actionError (err : actionError c = some code) : ¬ Nonempty (Certificate p ts s c) := by
   rintro ⟨cert⟩

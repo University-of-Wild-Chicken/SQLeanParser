@@ -1,0 +1,32 @@
+{
+  "contexts": 203136,
+  "declarationsAndSourcesSha256": "8f3b340458c4dceeb00ec4f92beb62f61dea71e253eafbca53cfdc98cfdadc38",
+  "distinctSources": 101566,
+  "eligiblePairs": 99886,
+  "inputContexts": 101568,
+  "occurrencesPerPath": 205147,
+  "pairsSha256": "5027332625a552524a5ec561f70e4455c9bf0d4e3ba701a3249030c3aa8a1332",
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "programs": {
+    "queries": 55,
+    "tables": 58,
+    "trees": 101315,
+    "wrappers": 140
+  },
+  "rootTypeChanges": 100770,
+  "shapes": {
+    "child": 305,
+    "deep": 715,
+    "pair": 97965,
+    "siblings": 714,
+    "slot": 1616
+  }
+}

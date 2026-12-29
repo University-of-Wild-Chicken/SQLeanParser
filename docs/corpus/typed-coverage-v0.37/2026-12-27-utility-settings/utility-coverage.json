@@ -1,0 +1,56 @@
+{
+  "binarySha256": "ade618e7cf3d2a2baddfe13dfe0240fca7b2691852738d3aad1954a840504ddc",
+  "distinct": 169,
+  "distinctResolved": 77,
+  "groupSizes": {
+    "boundary": 4,
+    "destination": 13,
+    "extension": 4,
+    "local": 34,
+    "namespace": 18,
+    "offline": 18,
+    "rounding": 28,
+    "search": 47,
+    "state": 13,
+    "transfer": 10
+  },
+  "indexSha256": "7520917df5499dff990be1928c874d65ad9f97e0cb910579df8b184bf10d0f57",
+  "priorBinarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "profiles": {
+    "explicit": {
+      "after": {
+        "invalid": 85,
+        "unsupported": 4,
+        "valid": 80
+      },
+      "before": {
+        "invalid": 60,
+        "unsupported": 81,
+        "valid": 28
+      },
+      "resolved": {
+        "invalid": 25,
+        "valid": 52
+      },
+      "unchanged": 92
+    },
+    "fresh": {
+      "after": {
+        "invalid": 86,
+        "unsupported": 4,
+        "valid": 79
+      },
+      "before": {
+        "invalid": 84,
+        "unsupported": 32,
+        "valid": 53
+      },
+      "resolved": {
+        "invalid": 2,
+        "valid": 26
+      },
+      "unchanged": 141
+    }
+  },
+  "syntaxSha256": "613b54cf3c0d15cc0f70e3e30cedddd6179e2cbf03ce0a7d09cef5a30ed6588f"
+}

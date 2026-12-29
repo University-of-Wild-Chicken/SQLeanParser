@@ -12,9 +12,13 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from audit_application_contracts import observe, same_type
+from audit_initial_catalog_inputs import TSQUERY_INPUTS
 from check_assurance_cli import EXE, EXIT_CODES
 from check_initial_expressions_cli import typed
 from check_initial_functions_cli import MODULE, render, signatures
+from check_initial_standalone_calls_cli import (
+    JSON_CALLS, TO_CHAR_CALLS, check_direct_json, check_direct_to_char, check_tsquery, compare as compare_call,
+)
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require, strict_json
 
@@ -176,8 +180,9 @@ def stock(conn):
     return len(inventory)
 
 
-def direct(binary, tier, sql):
-    result = subprocess.run([binary, "--assurance", tier], input=sql, text=True,
+def direct(binary, tier, sql, schema=None):
+    extra = ["--schema", schema] if schema else []
+    result = subprocess.run([binary, "--assurance", tier, *extra], input=sql, text=True,
                             capture_output=True, timeout=30)
     report = strict_json(result.stdout)
     require(not result.stderr and result.returncode == EXIT_CODES[report["status"]], (sql, result))
@@ -211,6 +216,11 @@ def check(conn, binary, explicit):
     explicit.write_text('{"tables":[]}')
     cache = {}
     observed = []
+    inquiry_rejections = 0
+    notation_rejections = 0
+    literal_rejections = 0
+    json_rejections = 0
+    format_rejections = 0
     for sql, code in cases:
         first, canonical = typed(binary, sql)
         pair = []
@@ -223,12 +233,75 @@ def check(conn, binary, explicit):
             current, again = typed(binary, text)
             require(current == first and again == canonical, (sql, canonical, first, current))
             pair.append(native)
+            if sql in JSON_CALLS:
+                supplied, rerendered = typed(binary, text, explicit)
+                require(current == supplied and rerendered == canonical, (text, current, supplied))
+                for schema in (None, explicit):
+                    check_direct_json(current, native, direct(binary, "contract", text, schema),
+                                      direct(binary, "checked", text, schema))
+                if (sql, code) in controls:
+                    require(code == "42804", (sql, code))
+                    json_rejections += 1
+                continue
             if (sql, code) in OTHER:
                 require(current["profile"] != PROFILE, (text, current))
+                if sql == "SELECT absent.pg_current_wal_lsn(1)":
+                    # The missing namespace rules out both binding alternatives.
+                    for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+                        report = direct(binary, tier, text, explicit)
+                        proof = report["expressionResolution"]
+                        require(report["status"] == status and report["externalConditions"] and
+                                report["diagnostic"]["code"] == "postgresql." + native["sqlstate"] and
+                                proof["rule"] == "schema" and proof["name"] == "absent" and
+                                proof["priorDiagnostic"]["code"] == "function_signature" and
+                                report["staticContract"]["path"] == ["absent", "pg_current_wal_lsn"],
+                                (text, report))
                 continue
-            optout, rerendered = typed(binary, text, explicit)
-            require(optout["profile"] != PROFILE and optout["status"] == "unsupported" and
-                    rerendered == canonical, (text, optout))
+            supplied, rerendered = typed(binary, text, explicit)
+            require(supplied["profile"] != PROFILE and rerendered == canonical, (text, supplied))
+            if sql in TO_CHAR_CALLS:
+                require(current == supplied and code == "42725", (text, current, supplied))
+                for schema in (None, explicit):
+                    check_direct_to_char(sql, current, native, direct(binary, "contract", text, schema),
+                                         direct(binary, "checked", text, schema))
+                format_rejections += 1
+                continue
+            if sql in TSQUERY_INPUTS:
+                # The literal conversion itself rejects both spellings with
+                # the native SQLSTATE, independent of stock call assumptions.
+                require(current == supplied, (text, current, supplied))
+                for schema in (None, explicit):
+                    check_tsquery(sql, current, native, direct(binary, "contract", text, schema),
+                                  direct(binary, "checked", text, schema))
+                literal_rejections += 1
+                continue
+            if sql == "SELECT has_parameter_privilege(123,'set')":
+                # The two-argument form requires a text parameter name.
+                # The stock overloads alone rule out the integer argument.
+                require(native == {"status": "prepare_error", "sqlstate": "42883"}, native)
+                for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+                    report = direct(binary, tier, text, explicit)
+                    require(report["profile"] == "sqlean-pg16-privilege-inquiry-v0.1" and
+                            report["status"] == status and report["externalConditions"] and
+                            report["diagnostic"]["code"] == "postgresql." + native["sqlstate"] and
+                            "procedureOid" not in report and (tier != "contract" or supplied == report),
+                            (text, report))
+                inquiry_rejections += 1
+            elif sql == "SELECT * FROM missing_fn(x := missing, x := 1)":
+                # The missing column fails first on the fresh database.
+                # Repeating x independently rules out any successful binding.
+                require(native == {"status": "prepare_error", "sqlstate": "42703"}, native)
+                for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+                    report = direct(binary, tier, text, explicit)
+                    require(report["profile"] == "sqlean-pg16-stock-call-inputs-v0.1" and
+                            report["status"] == status and report["evidence"] == "none" and
+                            report["diagnostic"]["code"] == "select.range_argument_order" and
+                            report["refutation"] == "range-argument-order" and
+                            (tier != "contract" or report == supplied), (text, report))
+                notation_rejections += 1
+            else:
+                compare_call(supplied, native)
+                require(supplied["standaloneCalls"]["rule"] == "overload", (text, supplied))
             for tier in ("contract", "checked"):
                 answer = direct(binary, tier, text)
                 if tier == "contract":
@@ -237,10 +310,19 @@ def check(conn, binary, explicit):
         require(pair[0] == pair[1], (sql, canonical, pair))
         observed.append((sql, canonical, pair[0]))
     require(digest(observed) == OBSERVED_SHA256, ("Canonical or native facts changed", digest(observed)))
+    require(inquiry_rejections == notation_rejections == 2, (inquiry_rejections, notation_rejections))
+    require(literal_rejections == 2 * len(TSQUERY_INPUTS), literal_rejections)
+    require(json_rejections == 4, json_rejections)
+    require(format_rejections == 2 * len(TO_CHAR_CALLS) == 4, format_rejections)
     valid = sum(code == "00000" for _, code in controls)
     return dict(inputs=len(CONTROLS), variants=len(VARIANTS), guards=len(OTHER), valid=valid,
                 invalid=len(controls) - valid, native_spellings=len(observed) * 2,
-                explicit_optouts=len(controls) * 2, observed_sha256=digest(observed))
+                conditional_calls=(len(controls) * 2 - inquiry_rejections - notation_rejections
+                                   - literal_rejections - json_rejections - format_rejections),
+                literal_rejections=literal_rejections, direct_json_rejections=json_rejections,
+                direct_to_char_rejections=format_rejections,
+                explicit_notation_rejections=notation_rejections,
+                explicit_inquiry_rejections=inquiry_rejections, observed_sha256=digest(observed))
 
 
 def main():

@@ -105,16 +105,32 @@ def cli(binary, tmp, sql, rule, reason, creation, outcome):
         for prior, executable in ((old, False), (assurance(binary, sql, "checked", empty), True)):
             status(prior, outcome, executable)
             require(prior["controlRule"] == rule and prior["entryFlow"]["unboundDiagnostic"]["code"] == reason
-                    and prior["creationAssurance"]["status"] == "unsupported", (sql, prior))
+                    and prior["creationAssurance"]["status"] == ("checked" if executable else "valid"),
+                    (sql, prior))
+            if rule != "assignment-input":
+                require(prior["creationAssurance"]["standaloneRoutine"]["rule"] == "pl-validator", prior)
+            if rule == "assignment-input":
+                from check_plpgsql_creation_actions_cli import inspect_creation
+                require(inspect_creation(prior["creationAssurance"]) ==
+                        dict(name="f", args=[], schema="public", kind="f", result=23, set=False), prior)
     else:
-        require(old["status"] == "unsupported" and old["diagnostic"]["code"] == reason
-                and "entryFlow" not in old, ("explicit binding replaced", sql, old))
+        for prior, executable in ((old, False), (assurance(binary, sql, "checked", empty), True)):
+            status(prior["creationAssurance"], creation, executable)
+            status(prior, outcome or "00000", executable)
+            entry = prior["standaloneEntry"]
+            require(prior["priorDiagnostic"]["code"] == reason and "entryFlow" not in prior
+                    and entry["rule"] == ("return-null" if rule == "missing-array" else rule)
+                    and entry == old["standaloneEntry"], ("separate entry", sql, prior))
     script = typed(binary, sql)["static"]
     direct = assurance(binary, sql, "contract")
     checked = assurance(binary, sql, "checked")
     stored = dict(script["bodyAssurance"])
     if rule == "missing-array":
-        contract = stored.pop("staticContract")
+        from plpgsql_signature_context import signature_caller
+        require(stored["signatureEntry"] == direct["signatureEntry"] == checked["signatureEntry"]
+                and "signatureEntry" not in old, ("unexpected signature context", sql))
+        stored, direct, checked = map(signature_caller, (stored, direct, checked))
+        contract = stored["staticContract"]
         require(contract["kind"] == contract["stage"] == "signature" and
                 contract["registration"] == {"status": "invalid", "sqlstate": "42704"} and
                 contract["invocation"] == "unresolved" and contract["obligations"] and
@@ -133,10 +149,10 @@ def cli(binary, tmp, sql, rule, reason, creation, outcome):
         fact = direct["independentBody"]
         require(fact["rule"] == rule and fact["stage"] == "signature" and fact["sqlstate"] == "42704"
                 and fact == checked["independentBody"] and fact["conditions"] and fact["scope"] and "entryFlow" not in direct
-                and direct["diagnostic"] == old["diagnostic"], ("signature bypass", sql, direct))
+                and direct["diagnostic"] == old["priorDiagnostic"], ("signature bypass", sql, direct))
         return
     fact = direct["entryFlow"]
-    unbound = old["entryFlow"]["unboundDiagnostic"] if fixed else old["diagnostic"]
+    unbound = old["entryFlow"]["unboundDiagnostic"] if fixed else old["priorDiagnostic"]
     require(fact == checked["entryFlow"] and fact["rule"] == rule and fact["unboundDiagnostic"] == unbound
             and fact["condition"] in direct["externalConditions"]
             and fact["stage"] == ("compilation" if rule == "alias-shadow" else "first-use")
@@ -145,7 +161,8 @@ def cli(binary, tmp, sql, rule, reason, creation, outcome):
         path = tmp / "caller.json"
         path.write_text(json.dumps(schema))
         supplied = assurance(binary, sql, "contract", path)
-        require(supplied["status"] == "valid" and "entryFlow" not in supplied, ("caller", sql, supplied))
+        require(supplied["status"] == "valid" and "entryFlow" not in supplied
+                and "standaloneEntry" not in supplied, ("caller", sql, supplied))
         if rule == "enum-output":
             path.write_text('{"tables":[],"routineInvocationTypes":["int"]}')
             bad = assurance(binary, sql, "contract", path)

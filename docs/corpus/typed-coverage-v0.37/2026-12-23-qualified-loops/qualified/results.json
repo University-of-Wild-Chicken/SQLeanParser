@@ -1,0 +1,3557 @@
+{
+  "binaries": {
+    "first": "9c534c3fbb282576e7e255fe0838e66e80d004c2c8c180ddee72b7bcd199e1ea",
+    "prior": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+  },
+  "call": "SELECT * FROM next_probe()",
+  "cases": [
+    {
+      "first": {
+        "astSha256": "51c52bc62f906c4f5599b6897a87f369d09be9dee292b82cb26d86c49867fd0d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "96b157a734bf90f506b28bdd0747b7bb143447cb46797e2ff1f6f932f2bf74ed",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "ef7271e9469434566c61089b40f1d8cea0a7c835d58d6bb5246fa9ab0cc7b950",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "51c52bc62f906c4f5599b6897a87f369d09be9dee292b82cb26d86c49867fd0d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "96b157a734bf90f506b28bdd0747b7bb143447cb46797e2ff1f6f932f2bf74ed",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "ef7271e9469434566c61089b40f1d8cea0a7c835d58d6bb5246fa9ab0cc7b950",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "qualified": false,
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN <<emit_loop>> FOR r IN cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "d912da14b60b4617cc367ea3ba84b00477f8c36727dd5291d3b5d89d75ff9050",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"src\".\"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b129a12f0030d46ef18a5225c32e0a0b8fe2c50f5a5e9a1de492af090317a971",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "8ffed00964dea82373e272b38f7479bd1f46c5c8a7a44032d499431394c094ba",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 238 }\n  { position := { offset := 236, line := 1, column := 237 }, message := \"in PL/pgSQL routine body: 1:92: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "8ffed00964dea82373e272b38f7479bd1f46c5c8a7a44032d499431394c094ba",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN <<emit_loop>> FOR r IN src.cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "644a8ea888c22c87a5994371a0cd17314a2bd1d11f864c8436abb44d980a44b7",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "896c2a77031837044835519bb46671dcb7c34ebddc2a33df5e59e14e6873ae3c",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "aa7159440b0ee80ea84aca67fb6649cd581dd354ae9494b0a3492afb336eac8f",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "644a8ea888c22c87a5994371a0cd17314a2bd1d11f864c8436abb44d980a44b7",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "896c2a77031837044835519bb46671dcb7c34ebddc2a33df5e59e14e6873ae3c",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "aa7159440b0ee80ea84aca67fb6649cd581dd354ae9494b0a3492afb336eac8f",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "qualified": false,
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN OPEN cur; FETCH cur INTO vx,vy; CLOSE cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "5957993b2e22cb19ad69a8281a3d332a80c6592729c517698a3ab052af492ffd",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "5bc9f3233b1a8e6e3aa61c23c37ce4ea5ce6d37fd5b6a09619b85ed1b8cba13e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "3ed9b2111f5fdf62e2d3e2f52278e7285782cc14b41896c345a87300072cef67",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "5957993b2e22cb19ad69a8281a3d332a80c6592729c517698a3ab052af492ffd",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "5bc9f3233b1a8e6e3aa61c23c37ce4ea5ce6d37fd5b6a09619b85ed1b8cba13e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "3ed9b2111f5fdf62e2d3e2f52278e7285782cc14b41896c345a87300072cef67",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "qualified": true,
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN OPEN src.cur; FETCH src.cur INTO vx,vy; CLOSE src.cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "f58d2b1640c158bc1e8d43d98af36f3c6f956151c34da847063d3d418dffbcaf",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN SELECT 2 AS \"x\", 3 AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2ba7f4f891d34e673c9b3ed0779d2a8557a77e0738a0e71eaa7b332edee4d7b2",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6f2080be45bb886f8827c58c65bf797bbf817e4263ae9874f893720e6791b9be",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "f58d2b1640c158bc1e8d43d98af36f3c6f956151c34da847063d3d418dffbcaf",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN SELECT 2 AS \"x\", 3 AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2ba7f4f891d34e673c9b3ed0779d2a8557a77e0738a0e71eaa7b332edee4d7b2",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6f2080be45bb886f8827c58c65bf797bbf817e4263ae9874f893720e6791b9be",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "qualified": false,
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR r.x,r.y IN SELECT 2 AS x,3 AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "75957bbe13f16247a9b6d6620e3d08b11f8e91a2b0306a0318db6ba00c928750",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"src\".\"r\".\"x\", \"src\".\"r\".\"y\" IN SELECT 2 AS \"x\", 3 AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "7a4f59be4e9fdffc4be1a72e6b70f391f95a8058bc76c55ae7fca2ab082b6a35",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6b1531d7aea108c01d5c2745db3197503142c41b86162f0a703b1824da93984c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 267 }\n  { position := { offset := 265, line := 1, column := 266 }, message := \"in PL/pgSQL routine body: 1:86: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "6b1531d7aea108c01d5c2745db3197503142c41b86162f0a703b1824da93984c",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR src.r.x,src.r.y IN SELECT 2 AS x,3 AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "81ec9d99c7948438c9dcfc2f5d79af24d7bb7a5f6a570a30d734058e749c8b51",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "9997712bbaed98c8770a1fc3c34bf82994c2dff0875198bf5a8e89eb07752a70",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "ee22e55d6081459bc01fa7f4d5b70669f705471c7b059d08fe89b4eb37eba28c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "81ec9d99c7948438c9dcfc2f5d79af24d7bb7a5f6a570a30d734058e749c8b51",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "9997712bbaed98c8770a1fc3c34bf82994c2dff0875198bf5a8e89eb07752a70",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "ee22e55d6081459bc01fa7f4d5b70669f705471c7b059d08fe89b4eb37eba28c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "qualified": false,
+      "source": "wholeUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y; BEGIN <<emit_loop>> FOR r IN cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "81e4e6c567ddddd0ae9956145b202762c3cf57c51bf6c978106ca48b667f7a41",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"src\".\"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "3957fb676b665ea3f6e61c93cb5f0415b379fa2ad9c694b1b5ae71a76eb42aef",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "cdfcffb10bd30f5aa3c646cbc91876035716a52fd0db8299bb7b95b5f7742352",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 298 }\n  { position := { offset := 296, line := 1, column := 297 }, message := \"in PL/pgSQL routine body: 1:152: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "cdfcffb10bd30f5aa3c646cbc91876035716a52fd0db8299bb7b95b5f7742352",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "wholeUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y; BEGIN <<emit_loop>> FOR r IN src.cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "b0026f05535bd3c4d766688d122c692d024f3b2a698bb8ab2894a96d9c2e27f1",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ec73f8ca035da6cf35e7ee787f1381c897f0813dd1069cf79c70a7abf4fd754f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "66d8cb2b5a6fa11a77e1a0506c4f399e2434c2db0e70ab529b065ecfd6551d14",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "b0026f05535bd3c4d766688d122c692d024f3b2a698bb8ab2894a96d9c2e27f1",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ec73f8ca035da6cf35e7ee787f1381c897f0813dd1069cf79c70a7abf4fd754f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "66d8cb2b5a6fa11a77e1a0506c4f399e2434c2db0e70ab529b065ecfd6551d14",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "qualified": false,
+      "source": "wholeUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y; BEGIN OPEN cur; FETCH cur INTO vx,vy; CLOSE cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "7362177edf480b0c40272b85c1e316fb9cd19498c50094b20c8a1c315ea45a2d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "6537b8e486d80f7950d1b738931e5964fe347ecc91ae305fe541df76fbaab902",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "5bbdf0f43b055ede18ce96efffbac91e394367d72b864fb41a5cfe829bf03bd3",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "7362177edf480b0c40272b85c1e316fb9cd19498c50094b20c8a1c315ea45a2d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "6537b8e486d80f7950d1b738931e5964fe347ecc91ae305fe541df76fbaab902",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "5bbdf0f43b055ede18ce96efffbac91e394367d72b864fb41a5cfe829bf03bd3",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "qualified": true,
+      "source": "wholeUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y; BEGIN OPEN src.cur; FETCH src.cur INTO vx,vy; CLOSE src.cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "6544b230fd94902471fcc8e25b2c1f7002115c5bafcfebf41738ef6b2ae3d053",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "23dd8e9dc4e3e1f37541d6191c767050bcd62e05eb400310bbb6b385a279e486",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "90e0e63d92a6fe89c227f321e5a87cc0abf82a48c4a89caa516c857f73dbbdf1",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "6544b230fd94902471fcc8e25b2c1f7002115c5bafcfebf41738ef6b2ae3d053",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "23dd8e9dc4e3e1f37541d6191c767050bcd62e05eb400310bbb6b385a279e486",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "90e0e63d92a6fe89c227f321e5a87cc0abf82a48c4a89caa516c857f73dbbdf1",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "qualified": false,
+      "source": "wholeUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR r.x,r.y IN UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "7f0b54a397e3ad3f75f0927a044ccca61302134020892ada5c28dfc31c21ea4d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"src\".\"r\".\"x\", \"src\".\"r\".\"y\" IN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "cfefe7500c077ef4141f13b62d1ea046c6f909c63318962961b29c22f8cc810e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "59beed68cdd74ee1668765dd4fb75a75902337eb1949bc39e4c9f9b626b00cb0",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 327 }\n  { position := { offset := 325, line := 1, column := 326 }, message := \"in PL/pgSQL routine body: 1:86: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "59beed68cdd74ee1668765dd4fb75a75902337eb1949bc39e4c9f9b626b00cb0",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "wholeUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR src.r.x,src.r.y IN UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "8089c1dcca3039ae9ef0beae1f0811771670ea6de0b6551d4c8fe1d8bf256d8e",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "c43ca75a27da0e2ef738336014fb02fc7aadbd395e0cd107d642505ed47c65e8",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6211737874beab2aa1c61aa459bd2d840219d3ce4fb921906b4560e776307cd5",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "8089c1dcca3039ae9ef0beae1f0811771670ea6de0b6551d4c8fe1d8bf256d8e",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "c43ca75a27da0e2ef738336014fb02fc7aadbd395e0cd107d642505ed47c65e8",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6211737874beab2aa1c61aa459bd2d840219d3ce4fb921906b4560e776307cd5",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "qualified": false,
+      "source": "groupedUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y; BEGIN <<emit_loop>> FOR r IN cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "0b0a404a75463e374ebe86e0e3b4e7d11a58e24e8995f5e7585dd49c0e552475",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"src\".\"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "7bb0d9736d949ada69b3103133eef69b950e8a9ee3eaf8a19d435dba8b7c4a86",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "187d906df5ed1cbe8c7ab3e755331c31fd385c0aae73c16287ea6ff9e62b9ee0",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 293 }\n  { position := { offset := 291, line := 1, column := 292 }, message := \"in PL/pgSQL routine body: 1:147: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "187d906df5ed1cbe8c7ab3e755331c31fd385c0aae73c16287ea6ff9e62b9ee0",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "groupedUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y; BEGIN <<emit_loop>> FOR r IN src.cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "c112828ec3fe15df3c80a5a259b6ab4971252b28fae9451d9e637a016b26ea9d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "a6fc6fd44d5392fbdb60992d1cc553e7206e45427f0ec08435dc264077374fb3",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "deda9d9bd5d7dcf55ae73cfbbbeb92d5f04ac94b26c9866a82836d2866ef1394",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "c112828ec3fe15df3c80a5a259b6ab4971252b28fae9451d9e637a016b26ea9d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "a6fc6fd44d5392fbdb60992d1cc553e7206e45427f0ec08435dc264077374fb3",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "deda9d9bd5d7dcf55ae73cfbbbeb92d5f04ac94b26c9866a82836d2866ef1394",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "qualified": false,
+      "source": "groupedUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y; BEGIN OPEN cur; FETCH cur INTO vx,vy; CLOSE cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "b26e425c2c63b3515bd124028e9e04fa70af4d7390eaf0920f4dd9e3a1e9ace1",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "171bfd7a172409797025c8239ef8ef1905da98808b4108f1c3928b0463b2f514",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "28de89e1a01b9a7efa12dbb846281f2a0d22717e28f03f690e0efc2f88e861cb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "b26e425c2c63b3515bd124028e9e04fa70af4d7390eaf0920f4dd9e3a1e9ace1",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "171bfd7a172409797025c8239ef8ef1905da98808b4108f1c3928b0463b2f514",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "28de89e1a01b9a7efa12dbb846281f2a0d22717e28f03f690e0efc2f88e861cb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "qualified": true,
+      "source": "groupedUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y; BEGIN OPEN src.cur; FETCH src.cur INTO vx,vy; CLOSE src.cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "472474a7aba20053004b87c3dc9773c38e46b595b6f5d3a62b528a3042d3e6ac",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ec0a1785deccea9fa30bbd4fe6fc2b27c814843e0af99c0e8169f6b855ff783b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "105235592cfbc279feab712c15f8e18458c1c1845c8b991fdac872676a9abf29",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "472474a7aba20053004b87c3dc9773c38e46b595b6f5d3a62b528a3042d3e6ac",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ec0a1785deccea9fa30bbd4fe6fc2b27c814843e0af99c0e8169f6b855ff783b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "105235592cfbc279feab712c15f8e18458c1c1845c8b991fdac872676a9abf29",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "qualified": false,
+      "source": "groupedUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR r.x,r.y IN UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "7a7c0171510d6cd0c7d8d4d3e70a57f6492186f2b541e09a847ae929b9f1f627",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"src\".\"r\".\"x\", \"src\".\"r\".\"y\" IN UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ed3e208c21fafb73c8a35afe690462543af0cbd4fe4082c4965ff3ce21a89aa2",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "1f3c191d8b4f2c4606a9930bfe8096fd526fa26f5645a1c2f4f73e32c0e27fba",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 322 }\n  { position := { offset := 320, line := 1, column := 321 }, message := \"in PL/pgSQL routine body: 1:86: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "1f3c191d8b4f2c4606a9930bfe8096fd526fa26f5645a1c2f4f73e32c0e27fba",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "groupedUpdate",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR src.r.x,src.r.y IN UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "60c2e62e3ba07a53cda4c851e56871996b55f8440bb3bd2a286665a59cf44d9e",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "0a8f09d6ced9afa3b783d17cf634e602165c4d3048f9c0a8a66d8cd49ef1b438",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "c5048a89274ed02693169fd92c440ca1eb5a2c979b83685348f1771ffd30b0ff",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "60c2e62e3ba07a53cda4c851e56871996b55f8440bb3bd2a286665a59cf44d9e",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "0a8f09d6ced9afa3b783d17cf634e602165c4d3048f9c0a8a66d8cd49ef1b438",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "c5048a89274ed02693169fd92c440ca1eb5a2c979b83685348f1771ffd30b0ff",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "qualified": false,
+      "source": "fieldUpsert",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y; BEGIN <<emit_loop>> FOR r IN cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "69b4616572a3c94661d2a9ecd81174ea726c8950495f0cecc0cba0b0677d851d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN <<\"emit_loop\">> FOR \"r\" IN \"src\".\"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "626d11651114350d66f0b324db6fe2372ee0321b3788250ad5f5bcb418141668",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "0469d510b4093644e93335a292876eea944711b11b09a180e9eec1be73785d81",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 327 }\n  { position := { offset := 325, line := 1, column := 326 }, message := \"in PL/pgSQL routine body: 1:181: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "0469d510b4093644e93335a292876eea944711b11b09a180e9eec1be73785d81",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "fieldUpsert",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y; BEGIN <<emit_loop>> FOR r IN src.cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "cursorFor"
+    },
+    {
+      "first": {
+        "astSha256": "50d046233ee65165d8de69418b0e05e6547339fc430a00b2c02383ec91872839",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "402747f3b5996ba68788c8a92902088933935b12e3d2aec5d45115b14332ba7b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6cffb661ac66bb9aa9566b827668134fa39bed577d5f893401be419312ebc803",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "50d046233ee65165d8de69418b0e05e6547339fc430a00b2c02383ec91872839",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"cur\"; FETCH NEXT FROM \"cur\" INTO \"vx\", \"vy\"; CLOSE \"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "402747f3b5996ba68788c8a92902088933935b12e3d2aec5d45115b14332ba7b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "6cffb661ac66bb9aa9566b827668134fa39bed577d5f893401be419312ebc803",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "cursorAction"
+      },
+      "qualified": false,
+      "source": "fieldUpsert",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y; BEGIN OPEN cur; FETCH cur INTO vx,vy; CLOSE cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "4ee55b7881f96efb7cc9da97aa7dcce44de36f4acceee5c77560ece41c36e927",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ee51831574ef36977cdb81c9aa47974040e7bb5ccbb5884fb9da39d047df2ba7",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "602213488512d78dc035ee3b08552b2b0b76e15ba7dc5d5b2c690075913e4ccb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "4ee55b7881f96efb7cc9da97aa7dcce44de36f4acceee5c77560ece41c36e927",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; BEGIN OPEN \"src\".\"cur\"; FETCH NEXT FROM \"src\".\"cur\" INTO \"vx\", \"vy\"; CLOSE \"src\".\"cur\"; RETURN NEXT; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ee51831574ef36977cdb81c9aa47974040e7bb5ccbb5884fb9da39d047df2ba7",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "602213488512d78dc035ee3b08552b2b0b76e15ba7dc5d5b2c690075913e4ccb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "qualifiedCursor"
+      },
+      "qualified": true,
+      "source": "fieldUpsert",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y; BEGIN OPEN src.cur; FETCH src.cur INTO vx,vy; CLOSE src.cur; RETURN NEXT; END src $$",
+      "wrapper": "cursorFetch"
+    },
+    {
+      "first": {
+        "astSha256": "fb4cd5f4c52abfd9046fee308b21581606e391d457872af0cd74677e9cd37f7a",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "6e1cd942c6b611f0e22833d55f64655f23597cf58509b34313b213678d3c7aaf",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "0e81168798e8da51d86c26c91d7c5cc13472f22623d0fa769d0b08c6998a5f1e",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "fb4cd5f4c52abfd9046fee308b21581606e391d457872af0cd74677e9cd37f7a",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"r\".\"x\", \"r\".\"y\" IN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "6e1cd942c6b611f0e22833d55f64655f23597cf58509b34313b213678d3c7aaf",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "0e81168798e8da51d86c26c91d7c5cc13472f22623d0fa769d0b08c6998a5f1e",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "qualified": false,
+      "source": "fieldUpsert",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR r.x,r.y IN INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "first": {
+        "astSha256": "16b5197ab0d11a14052a908950b7d8d92e319366be3dd35bcd6a4c54e020827d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; <<\"emit_loop\">> FOR \"src\".\"r\".\"x\", \"src\".\"r\".\"y\" IN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "8cfa416f1d2408e4b9d2ff8cb11cebd32bb04050fc09c0867351b9ddd3e725ab",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              2,
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "20f99e0a48ae23c3cd766e1ecd2649fc351f46fa5019c0e1a49de91b6d5eb9f1",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "original",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            2,
+            3,
+            1,
+            1
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 356 }\n  { position := { offset := 354, line := 1, column := 355 }, message := \"in PL/pgSQL routine body: 1:86: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "20f99e0a48ae23c3cd766e1ecd2649fc351f46fa5019c0e1a49de91b6d5eb9f1",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "qualified": true,
+      "source": "fieldUpsert",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; <<emit_loop>> FOR src.r.x,src.r.y IN INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP emit_loop; END src $$",
+      "wrapper": "fieldFor"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "6095f9dba45432a67c5641c929b204e1000301403945846a1743e4da759be33d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR(\"v\" INTEGER) FOR SELECT \"v\" AS \"x\", (\"v\" + 1) AS \"y\"; BEGIN FOR \"r\" IN \"cur\"(2) LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "f89df2f7ee48d6520c00a059e30dff1952e0f4456bc84b8b7f690786085bd108",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "be31bc20a56df661d30540244c36b9155055a6b7da0230741dd2e159772a02fa",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "6095f9dba45432a67c5641c929b204e1000301403945846a1743e4da759be33d",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR(\"v\" INTEGER) FOR SELECT \"v\" AS \"x\", (\"v\" + 1) AS \"y\"; BEGIN FOR \"r\" IN \"cur\"(2) LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "f89df2f7ee48d6520c00a059e30dff1952e0f4456bc84b8b7f690786085bd108",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "be31bc20a56df661d30540244c36b9155055a6b7da0230741dd2e159772a02fa",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR (v int) FOR SELECT v AS x,v+1 AS y; BEGIN FOR r IN cur(2) LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "cursorArgument"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "f5cfa64df0e7fd235d32861b8e51116819fb2a3f446743ec09682261200c9809",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR(\"v\" INTEGER) FOR SELECT \"v\" AS \"x\", (\"v\" + 1) AS \"y\"; BEGIN FOR \"r\" IN \"src\".\"cur\"(2) LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2cfcd8c816c2af5cb3fb3a4a0a7d0dc54f853743b425e1117734c3a03c5bb689",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "83ee90aa1c9b3d00172bbf1ebaea9c55da248e843b11da2d135585b434be74b5",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 227 }\n  { position := { offset := 225, line := 1, column := 226 }, message := \"in PL/pgSQL routine body: 1:91: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "83ee90aa1c9b3d00172bbf1ebaea9c55da248e843b11da2d135585b434be74b5",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR (v int) FOR SELECT v AS x,v+1 AS y; BEGIN FOR r IN src.cur(2) LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "qualifiedArgument"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "55c01263d61176d148bb3ea7f27a462302ad7a2db82474d239913341bdf4c397",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR(\"v\" INTEGER) FOR SELECT \"v\" AS \"x\", (\"v\" + 1) AS \"y\"; BEGIN FOR \"r\" IN \"src\".\"cur\"(\"v\" := 2) LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "0e9902999b26c618fdabf5d80e5e9cb683f32ebc3576a3d89c739abbdd28059e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "7909acfc1467477c1bd408bd685d1c15dac47eb3a633b8e8c5ccbec3535aec5b",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 230 }\n  { position := { offset := 228, line := 1, column := 229 }, message := \"in PL/pgSQL routine body: 1:94: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "7909acfc1467477c1bd408bd685d1c15dac47eb3a633b8e8c5ccbec3535aec5b",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR (v int) FOR SELECT v AS x,v+1 AS y; BEGIN FOR r IN src.cur(v:=2) LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "namedArgument"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "25947b2149499a2a146addf40e8a3595ed452c0b4f076fa2581300181f0724ec",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"src.cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN FOR \"r\" IN \"src.cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "d14d689e03a2bcf44263981937fdf826a6c5623a0813606fe87bfbc4ac688953",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "72a703158b5841d987c9416622f07f9e99574d735cf666680436d86f93f7fd20",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "25947b2149499a2a146addf40e8a3595ed452c0b4f076fa2581300181f0724ec",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"src.cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN FOR \"r\" IN \"src.cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "d14d689e03a2bcf44263981937fdf826a6c5623a0813606fe87bfbc4ac688953",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "72a703158b5841d987c9416622f07f9e99574d735cf666680436d86f93f7fd20",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE \"src.cur\" CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN FOR r IN \"src.cur\" LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "dottedName"
+    },
+    {
+      "expected": [
+        8,
+        9
+      ],
+      "first": {
+        "astSha256": "488260f3bbe281049d4561b014f35025678d18eb8bef7a91b83e7d05d47f1c28",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN DECLARE \"cur\" CURSOR FOR SELECT 8 AS \"x\", 9 AS \"y\"; BEGIN FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "501fba0f41c48bfce938f85fec316e32bd582e53fdd1586a8b8629d7caf382b7",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              8,
+              9
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "88f425a23bc3149e76f2569193e4c290b9dfe88c3ce3f3d5e5e46baccee068b7",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            8,
+            9
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "488260f3bbe281049d4561b014f35025678d18eb8bef7a91b83e7d05d47f1c28",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN DECLARE \"cur\" CURSOR FOR SELECT 8 AS \"x\", 9 AS \"y\"; BEGIN FOR \"r\" IN \"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "501fba0f41c48bfce938f85fec316e32bd582e53fdd1586a8b8629d7caf382b7",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              8,
+              9
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "88f425a23bc3149e76f2569193e4c290b9dfe88c3ce3f3d5e5e46baccee068b7",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forCursor"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN DECLARE cur CURSOR FOR SELECT 8 AS x,9 AS y; BEGIN FOR r IN cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END; END src $$",
+      "wrapper": "shadowInner"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "2b005032a046d161ccb497ac04112293a5a06c892c7568c4274c5248b1569711",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"cur\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN DECLARE \"cur\" CURSOR FOR SELECT 8 AS \"x\", 9 AS \"y\"; BEGIN FOR \"r\" IN \"src\".\"cur\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "dcee34cc79cc745de919060d3b20f2e50f0e604246769d99f34da8f26fb4203b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "11f096ef85df879768b4e37144f1aa81d1e9a07bc2e6a3a929d085972f17b654",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 270 }\n  { position := { offset := 268, line := 1, column := 269 }, message := \"in PL/pgSQL routine body: 1:129: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "11f096ef85df879768b4e37144f1aa81d1e9a07bc2e6a3a929d085972f17b654",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE cur CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN DECLARE cur CURSOR FOR SELECT 8 AS x,9 AS y; BEGIN FOR r IN src.cur LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END; END src $$",
+      "wrapper": "shadowOuter"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "6a15c5c516b17d531899452feef49d7b1c97391d7aff62b068285322557a1c25",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; FOR \"src\".\"r\".\"x\", \"vy\" IN SELECT 2, 3 LOOP \"vx\" := \"r\".\"x\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "8bbbd05382ce8629afa4f7e478dbea5efd75fa0e61c3215cedb1426130f24008",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "aac0eef9cdf679a25902332f958ffe52c132e99c846fd84744bdeda6a65c6e76",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 219 }\n  { position := { offset := 217, line := 1, column := 218 }, message := \"in PL/pgSQL routine body: 1:72: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "aac0eef9cdf679a25902332f958ffe52c132e99c846fd84744bdeda6a65c6e76",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; FOR src.r.x,vy IN SELECT 2,3 LOOP vx:=r.x; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "mixedFirst"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "191b3a5d583147a997a6ebe2b8da82dbd782e1b28e324f47d572d435bf46e62c",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; FOR \"vx\", \"src\".\"r\".\"y\" IN SELECT 2, 3 LOOP \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "3717c945041e6c1b3db09551ae102047b2e66067ffea70a3074823b6fe3d2c3c",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "62a00f1a776f2b542a8a3b007fb81d26cfd03fba107cd5f0f717261dd5567e6e",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 219 }\n  { position := { offset := 217, line := 1, column := 218 }, message := \"in PL/pgSQL routine body: 1:75: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "62a00f1a776f2b542a8a3b007fb81d26cfd03fba107cd5f0f717261dd5567e6e",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; FOR vx,src.r.y IN SELECT 2,3 LOOP vy:=r.y; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "mixedLast"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "62cf6a73947ec2145f9dc32de871e9ae51d591543e072659567f111afd672f49",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; FOR \"src\".\"r\".\"x\", \"r\".\"y\" IN SELECT 2, 3 LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "da10c002fc57d2015d6ce0a8962f616872172977ff99d028658cb96cd0c9c17f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "a34fa3d446eea90a9ddcb76aa0fa66c0bb59c968f43c98afa8398c498c285547",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 229 }\n  { position := { offset := 227, line := 1, column := 228 }, message := \"in PL/pgSQL routine body: 1:72: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "a34fa3d446eea90a9ddcb76aa0fa66c0bb59c968f43c98afa8398c498c285547",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; FOR src.r.x,r.y IN SELECT 2,3 LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "mixedFields"
+    },
+    {
+      "expected": [
+        0,
+        0
+      ],
+      "first": {
+        "astSha256": "b3021fafa28c6cf56a09f20111f0a559f035a932103463b85fec1d00dced0732",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; DECLARE \"r\" RECORD; BEGIN SELECT 8 AS \"x\", 9 AS \"y\" INTO \"r\"; FOR \"r\".\"x\", \"r\".\"y\" IN SELECT 2, 3 LOOP \"vx\" := \"src\".\"r\".\"x\"; \"vy\" := \"src\".\"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1968884dd0a1120533fd339018b0e431845ad8b7f62ffcbcec6bb448448024e0",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              0,
+              0
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "5d513751a6a0271a77563fbd5fe8c6b5747166fad6534c27bc6b6136153d5268",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            0,
+            0
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "b3021fafa28c6cf56a09f20111f0a559f035a932103463b85fec1d00dced0732",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; DECLARE \"r\" RECORD; BEGIN SELECT 8 AS \"x\", 9 AS \"y\" INTO \"r\"; FOR \"r\".\"x\", \"r\".\"y\" IN SELECT 2, 3 LOOP \"vx\" := \"src\".\"r\".\"x\"; \"vy\" := \"src\".\"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1968884dd0a1120533fd339018b0e431845ad8b7f62ffcbcec6bb448448024e0",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              0,
+              0
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "5d513751a6a0271a77563fbd5fe8c6b5747166fad6534c27bc6b6136153d5268",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; DECLARE r record; BEGIN SELECT 8 AS x,9 AS y INTO r; FOR r.x,r.y IN SELECT 2,3 LOOP vx:=src.r.x; vy:=src.r.y; RETURN NEXT; END LOOP; END; END src $$",
+      "wrapper": "innerFieldWrite"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "292ba08cbb4a9f157a7526cc5c844f0772344a14f16ba2a759117e28ccbe5385",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; DECLARE \"r\" RECORD; BEGIN SELECT 8 AS \"x\", 9 AS \"y\" INTO \"r\"; FOR \"src\".\"r\".\"x\", \"src\".\"r\".\"y\" IN SELECT 2, 3 LOOP \"vx\" := \"src\".\"r\".\"x\"; \"vy\" := \"src\".\"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1a6ab7ed8236dac917801d5b6fa2df513c9a16a720dfe7bb32074e247c40c50f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "bb4b5e5b578f066a9bb93034ec22a2b0ceefd06e50bd60e88cf00c66b99c2b96",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 299 }\n  { position := { offset := 297, line := 1, column := 298 }, message := \"in PL/pgSQL routine body: 1:125: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "bb4b5e5b578f066a9bb93034ec22a2b0ceefd06e50bd60e88cf00c66b99c2b96",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; DECLARE r record; BEGIN SELECT 8 AS x,9 AS y INTO r; FOR src.r.x,src.r.y IN SELECT 2,3 LOOP vx:=src.r.x; vy:=src.r.y; RETURN NEXT; END LOOP; END; END src $$",
+      "wrapper": "outerFieldWrite"
+    },
+    {
+      "expected": [
+        8,
+        9
+      ],
+      "first": {
+        "astSha256": "7baab6e8f266801a445dedd4f67113b42414254e7f9966fbf50af3e095df3036",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; DECLARE \"r\" RECORD; BEGIN SELECT 8 AS \"x\", 9 AS \"y\" INTO \"r\"; FOR \"src\".\"r\".\"x\", \"src\".\"r\".\"y\" IN SELECT 2, 3 LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "12491ed80816c7aef7035cf4cb657a27c1a9aaad09502594c8b615449edcf8f0",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              8,
+              9
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "1fb0d2dcbb694946b4e28fa4311ba7a801ef12e0567808b956b42807880c27ce",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedRows"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            8,
+            9
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 291 }\n  { position := { offset := 289, line := 1, column := 290 }, message := \"in PL/pgSQL routine body: 1:125: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "1fb0d2dcbb694946b4e28fa4311ba7a801ef12e0567808b956b42807880c27ce",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; DECLARE r record; BEGIN SELECT 8 AS x,9 AS y INTO r; FOR src.r.x,src.r.y IN SELECT 2,3 LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END; END src $$",
+      "wrapper": "innerFieldRead"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "f8b8259311800389249dce11f47bc9d551426f54e9f759619f6cb64f5a54fc5e",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; FOREACH \"r\".\"x\" IN ARRAY ARRAY[2] LOOP \"vx\" := \"r\".\"x\"; \"vy\" := 3; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "209b0af8ae9a4196765be8dda4d4f725ae5de6ffad7d665bf150574d1a8338c7",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "3878cfdfa2ab7879e168784b546b1e596b84be9b686d826770a07eea5e40eabb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forEachTargets"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "f8b8259311800389249dce11f47bc9d551426f54e9f759619f6cb64f5a54fc5e",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; FOREACH \"r\".\"x\" IN ARRAY ARRAY[2] LOOP \"vx\" := \"r\".\"x\"; \"vy\" := 3; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "209b0af8ae9a4196765be8dda4d4f725ae5de6ffad7d665bf150574d1a8338c7",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "3878cfdfa2ab7879e168784b546b1e596b84be9b686d826770a07eea5e40eabb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forEachTargets"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; FOREACH r.x IN ARRAY ARRAY[2] LOOP vx:=r.x; vy:=3; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "array"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "d291bc420017afb78f759d8f9d741a2ed503fdc51cb60481a634bd467e940822",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"r\" RECORD; BEGIN SELECT 0 AS \"x\", 0 AS \"y\" INTO \"r\"; FOREACH \"src\".\"r\".\"x\" IN ARRAY ARRAY[2] LOOP \"vx\" := \"r\".\"x\"; \"vy\" := 3; RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "e8896b5602a0932bf9ae731b84b0fab8d07ed08feb9ae224aa2e8caacd0db201",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "366b87d3412fb2920fe3dbee3ccfcf6e55eb1a80c885a25ee05d5fd847d3f2a5",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedEach"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 231 }\n  { position := { offset := 229, line := 1, column := 230 }, message := \"in PL/pgSQL routine body: 1:76: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "366b87d3412fb2920fe3dbee3ccfcf6e55eb1a80c885a25ee05d5fd847d3f2a5",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE r record; BEGIN SELECT 0 AS x,0 AS y INTO r; FOREACH src.r.x IN ARRAY ARRAY[2] LOOP vx:=r.x; vy:=3; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "qualifiedArray"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "618d3d0f20243a6d274b4473939bf2c5efc9b81fe6d79d420d1c3958283c56a0",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"lo\" INTEGER := 2; \"hi\" INTEGER := 2; BEGIN FOR \"i\" IN \"src\".\"lo\" .. \"src\".\"hi\" LOOP \"vx\" := \"i\"; \"vy\" := (\"i\" + 1); RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "e9673d919b99588ea1ddbc117d128bd7403988709517e658587b24d3b95ab713",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "7c2c90b2f41232bd1e058bb193bac898c2470123440e348a23abeaf886f96396",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRange"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "astSha256": "618d3d0f20243a6d274b4473939bf2c5efc9b81fe6d79d420d1c3958283c56a0",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"lo\" INTEGER := 2; \"hi\" INTEGER := 2; BEGIN FOR \"i\" IN \"src\".\"lo\" .. \"src\".\"hi\" LOOP \"vx\" := \"i\"; \"vy\" := (\"i\" + 1); RETURN NEXT; END LOOP; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "e9673d919b99588ea1ddbc117d128bd7403988709517e658587b24d3b95ab713",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "7c2c90b2f41232bd1e058bb193bac898c2470123440e348a23abeaf886f96396",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRange"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<src>> DECLARE lo int:=2; hi int:=2; BEGIN FOR i IN src.lo .. src.hi LOOP vx:=i; vy:=i+1; RETURN NEXT; END LOOP; END src $$",
+      "wrapper": "qualifiedRange"
+    },
+    {
+      "expected": [
+        2,
+        3
+      ],
+      "first": {
+        "astSha256": "7e19b4cd1e4c5d73381179f97d772a28a12ec73d9ed0db838c72a3e5c5e48fda",
+        "canonical": "CREATE FUNCTION \"next_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"A.B\">> DECLARE \"C.Q\" CURSOR FOR SELECT 2 AS \"x\", 3 AS \"y\"; BEGIN FOR \"r\" IN \"A.B\".\"C.Q\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END \"A.B\"; END';",
+        "canonicalRaw": {
+          "sha256": "5e3a76de689fbc8a1693e76550db1cc3a3eff500c1f6b70b03f44dc7547959f4",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rollback": true,
+          "stored": [
+            [
+              1,
+              null,
+              null,
+              null,
+              null
+            ]
+          ]
+        },
+        "raw": {
+          "sha256": "ec64cfc46a37e812988af4cffa14b806ab41f42064627bda4d52ba7f4206eb44",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQualifiedCursor"
+      },
+      "group": "adjacent",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            2,
+            3
+          ]
+        ],
+        "rollback": true,
+        "stored": [
+          [
+            1,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 224 }\n  { position := { offset := 222, line := 1, column := 223 }, message := \"in PL/pgSQL routine body: 1:86: expected ..\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "ec64cfc46a37e812988af4cffa14b806ab41f42064627bda4d52ba7f4206eb44",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "source": "read",
+      "sql": "CREATE FUNCTION next_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ <<\"A.B\">> DECLARE \"C.Q\" CURSOR FOR SELECT 2 AS x,3 AS y; BEGIN FOR r IN \"A.B\".\"C.Q\" LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END \"A.B\" $$",
+      "wrapper": "quotedBlock"
+    }
+  ],
+  "counts": {
+    "adjacent": {
+      "first": 16,
+      "native": 16,
+      "prior": 6,
+      "raw": 16
+    },
+    "original": {
+      "first": 24,
+      "native": 24,
+      "prior": 16,
+      "raw": 24
+    }
+  },
+  "initial": [
+    [
+      1,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  "pins": {
+    "first": "7f0ffc24a8fdcb3e17d08b93799b17445d327bf8ac857e0852e5f57c3d204f9a",
+    "prior": "a1fe897fe79b177959697f497e993844c8ee315564bf9ef1848bb9a979fa3e31"
+  },
+  "postgres": 160015,
+  "previousReportSha256": "d50e631b30b01067cd6ab140bd187ff12bf4e3f7b3e17f61fefd05c8473926da",
+  "queries": {
+    "fieldUpsert": "INSERT INTO dst(id) VALUES(1) ON CONFLICT(id) DO UPDATE SET c.x=2,a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y",
+    "groupedUpdate": "UPDATE dst SET (c.x,a[1].x)=(SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y",
+    "read": "SELECT 2 AS x,3 AS y",
+    "wholeUpdate": "UPDATE dst SET c=ROW(2),a=ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y"
+  },
+  "setup": [
+    "CREATE ROLE probe_runner NOLOGIN",
+    "CREATE SCHEMA typed_probe AUTHORIZATION probe_runner",
+    "SET LOCAL ROLE probe_runner",
+    "SET LOCAL search_path = typed_probe, pg_catalog",
+    "CREATE TYPE cell AS (x int)",
+    "CREATE TABLE dst(id int PRIMARY KEY, c cell, a cell[])",
+    "INSERT INTO dst(id) VALUES (1)"
+  ],
+  "sourceSha256": "8c383cfa2804faf84f35a6fa90b6dae31faf31911f7f547621ef95e09309854b",
+  "standalone": {
+    "fieldUpsert": {
+      "astSha256": "f909b3df4196a3ec115f2b4c036bffdca43cc25de16a36d54061ef8d709b02ef",
+      "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+      "raw": {
+        "sha256": "99604fe9dab7f885614bdb9666d2368f0d90e12e18670aa252ab7d69c8e23c7a",
+        "status": "grammar-accepted"
+      },
+      "roundTrip": true,
+      "status": "typed"
+    },
+    "groupedUpdate": {
+      "astSha256": "c62c327ae3e223ce0d2252e0977604c1a0fe95cb7d14c2c3397563a1bf8ae723",
+      "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+      "raw": {
+        "sha256": "5ee81f39a706a04f53dc82fae9a9f901a40bcbec851cfbcd45f956673b0dcf60",
+        "status": "grammar-accepted"
+      },
+      "roundTrip": true,
+      "status": "typed"
+    },
+    "read": {
+      "astSha256": "411c5df9b29c7da70bdcab2568340b43ab87e0ed8c9e60a3131bada9695f4888",
+      "canonical": "SELECT 2 AS \"x\", 3 AS \"y\";",
+      "raw": {
+        "sha256": "1dde3850199b1c031b95efc81434410d957cee3ef076862f627ca989aa5c1922",
+        "status": "grammar-accepted"
+      },
+      "roundTrip": true,
+      "status": "typed"
+    },
+    "wholeUpdate": {
+      "astSha256": "4b7f8fc0b91e2fa152f5d8ac6067623820f4b3b4c5dba575331b659bf2d8a633",
+      "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+      "raw": {
+        "sha256": "05b4447e858c77cf037be62044684cb9143cc17106f682189fd8e9cd074764d2",
+        "status": "grammar-accepted"
+      },
+      "roundTrip": true,
+      "status": "typed"
+    }
+  },
+  "store": "SELECT id,(c).x,(a[1]).x,array_lower(a,1),array_upper(a,1) FROM dst"
+}

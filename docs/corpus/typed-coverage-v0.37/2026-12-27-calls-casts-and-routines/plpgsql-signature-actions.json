@@ -1,0 +1,4161 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 23,
+    "valid": 46
+  },
+  "nativeSha256": "91e30e526fb278816d2b40586b9a104848e0d3e3d9613601c7f8981c40551297",
+  "pairSha256": "297a6968142397a1546401dcb01fc16477535141d0e47cefaa3942ce8f2181d2",
+  "parserSha256": "2ca1b15811d479852c0a997b73674acf5099d3ab2ab774449f87ac124cec8a9c",
+  "postgres": 160015,
+  "records": [
+    {
+      "bodySha256": "dc2e1c1bb2fe79d41627f78e41f2585f1f5cf3f1ce2655aa43e47e043d631ab8",
+      "canonical": "CREATE FUNCTION \"ad_eq\"(\"arrdomain\", \"arrdomain\") RETURNS BOOLEAN LANGUAGE plpgsql AS 'BEGIN RETURN \"array_eq\"($1, $2); END';",
+      "index": 3321,
+      "native": {
+        "args": [
+          {
+            "name": "arrdomain",
+            "schema": "public"
+          },
+          {
+            "name": "arrdomain",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "ad_eq",
+        "result": 16,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION ad_eq(arrdomain, arrdomain) returns boolean as\n  'begin return array_eq($1, $2); end' language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "arrdomain",
+                "schema": "public"
+              },
+              {
+                "name": "arrdomain",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "ad_eq",
+            "result": 16,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "ad_eq",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "arrdomain",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "5547b6a40b4c3c075ce41c2eb2622bbcea119ecdac210c111c745337265bae52",
+      "canonical": "CREATE FUNCTION \"addr_nsp\".\"trig\"() RETURNS \"trigger\" LANGUAGE plpgsql AS 'BEGIN END';",
+      "index": 3322,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "trig",
+        "result": 2279,
+        "schema": "addr_nsp",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION addr_nsp.trig() RETURNS TRIGGER LANGUAGE plpgsql AS $$ BEGIN END; $$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "trig",
+            "result": 2279,
+            "schema": "addr_nsp",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "trig",
+          "schema": "addr_nsp",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.3F000",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.3F000"
+    },
+    {
+      "bodySha256": "48c61c9edea65f4ba889717cdfdd608e3f72f04affcebd089260d4dbab74b4c6",
+      "canonical": "CREATE FUNCTION \"echo_me\"(\"rainbow\") RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN RETURN (CAST($1 AS TEXT) || ''wtf''); END';",
+      "index": 3384,
+      "native": {
+        "args": [
+          {
+            "name": "rainbow",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "echo_me",
+        "result": 25,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION echo_me(rainbow) RETURNS text AS $$\nBEGIN\nRETURN $1::text || 'wtf';\nEND\n$$ LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "rainbow",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "echo_me",
+            "result": 25,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "echo_me",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "rainbow",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "87baeb72e554d9bec5f961901c63ad6f7139ad04e8393dbaaff088a1d93246d6",
+      "canonical": "CREATE FUNCTION \"fkpart11\".\"print_row\"() RETURNS \"trigger\" LANGUAGE plpgsql AS 'BEGIN RAISE NOTICE ''TABLE: %, OP: %, OLD: %, NEW: %'', \"tg_relname\", \"tg_op\", \"old\", \"new\"; RETURN NULL; END';",
+      "index": 3407,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "print_row",
+        "result": 2279,
+        "schema": "fkpart11",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION fkpart11.print_row () RETURNS TRIGGER LANGUAGE plpgsql AS $$\n  BEGIN\n    RAISE NOTICE 'TABLE: %, OP: %, OLD: %, NEW: %', TG_RELNAME, TG_OP, OLD, NEW;\n    RETURN NULL;\n  END;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "print_row",
+            "result": 2279,
+            "schema": "fkpart11",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "print_row",
+          "schema": "fkpart11",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.3F000",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.3F000"
+    },
+    {
+      "bodySha256": "3fced9afd1d16a49acaa826bf41578d057ba29ffb032ee31a93ef46fdef7cddc",
+      "canonical": "CREATE FUNCTION \"fx\"(\"x\" \"wslot\") RETURNS void LANGUAGE plpgsql AS 'BEGIN GET DIAGNOSTICS \"x\" = ROW_COUNT; RETURN; END';",
+      "index": 3472,
+      "native": {
+        "args": [
+          {
+            "name": "wslot",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "fx",
+        "result": 2278,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION fx(x WSlot) RETURNS void AS $$\nBEGIN\n  GET DIAGNOSTICS x = ROW_COUNT;\n  RETURN;\nEND; $$ LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "wslot",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "fx",
+            "result": 2278,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "fx",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "wslot",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "d7f113af3da0ff2768b595c77777c734a4153312e399a6e40990f7d7e57378ee",
+      "canonical": "CREATE FUNCTION \"getrngfunc9\"(INTEGER) RETURNS \"rngfunc\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"rngfunctup\" \"rngfunc\"%ROWTYPE; BEGIN SELECT * FROM \"rngfunc\" WHERE (\"rngfuncid\" = $1) INTO \"rngfunctup\"; RETURN \"rngfunctup\"; END; END';",
+      "index": 3484,
+      "native": "postgresql.42P01",
+      "sql": "CREATE FUNCTION getrngfunc9(int) RETURNS rngfunc AS 'DECLARE rngfunctup rngfunc%ROWTYPE; BEGIN SELECT * into rngfunctup FROM rngfunc WHERE rngfuncid = $1; RETURN rngfunctup; END;' LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The PL/pgSQL declaration violates a compiler rule"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "getrngfunc9",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "rngfunc",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "35b3c2b99912b77ad271acfa79acdd972ab938ab31097c6e2a412744f27935a9",
+      "canonical": "CREATE FUNCTION \"make_ad\"(INTEGER, INTEGER) RETURNS \"arrdomain\" VOLATILE LANGUAGE plpgsql AS 'BEGIN DECLARE \"x\" \"arrdomain\"; BEGIN \"x\" := ARRAY[$1, $2]; RETURN \"x\"; END; END';",
+      "index": 3517,
+      "native": {
+        "args": [
+          23,
+          23
+        ],
+        "kind": "f",
+        "name": "make_ad",
+        "result": {
+          "name": "arrdomain",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION make_ad(int,int) returns arrdomain as\n  'declare x arrdomain;\n   begin\n     x := array[$1,$2];\n     return x;\n   end' language plpgsql volatile;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23,
+              23
+            ],
+            "kind": "f",
+            "name": "make_ad",
+            "result": {
+              "name": "arrdomain",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "make_ad",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 1007,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "arrdomain",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "2d243c2d60f50472fbfb5c095bbb939ad191fa64c17657160bad83c5e8cf8d1b",
+      "canonical": "CREATE FUNCTION \"regress_seg_schema\".\"exfun\"(\"i\" INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN CREATE EXTENSION \"seg\" VERSION ''1.2''; CREATE FUNCTION \"regress_seg_schema\".\"compare\"(\"oid\", \"regclass\") RETURNS BOOLEAN LANGUAGE plpgsql AS ''BEGIN RAISE EXCEPTION ''''overloaded compare() called by %'''', CURRENT_USER; END''; CREATE OPERATOR = (\"leftarg\" = \"oid\", \"rightarg\" = \"regclass\", \"procedure\" = \"regress_seg_schema\".\"compare\"); ALTER EXTENSION \"seg\" UPDATE TO ''1.3''; RETURN \"i\"; END';",
+      "index": 3579,
+      "native": {
+        "args": [
+          23
+        ],
+        "kind": "f",
+        "name": "exfun",
+        "result": 23,
+        "schema": "regress_seg_schema",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION regress_seg_schema.exfun(i int) RETURNS int AS $$\nBEGIN\n  CREATE EXTENSION seg VERSION '1.2';\n\n  CREATE FUNCTION regress_seg_schema.compare(oid, regclass) RETURNS boolean AS\n  'BEGIN RAISE EXCEPTION ''overloaded compare() called by %'', current_user; END;' LANGUAGE plpgsql;\n\n  CREATE OPERATOR = (LEFTARG = oid, RIGHTARG = regclass, PROCEDURE = regress_seg_schema.compare);\n\n  ALTER EXTENSION seg UPDATE TO '1.3';\n\n  RETURN i;\nEND; $$ LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23
+            ],
+            "kind": "f",
+            "name": "exfun",
+            "result": 23,
+            "schema": "regress_seg_schema",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "exfun",
+          "schema": "regress_seg_schema",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.3F000",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.3F000"
+    },
+    {
+      "bodySha256": "b294fbabb318881666ad575bdaa0f09e92ca8f4d2752c7e4179cd84775f7e156",
+      "canonical": "CREATE FUNCTION \"rngfunc_mat\"(INTEGER, INTEGER) RETURNS SETOF \"rngfunc_rescan_t\" LANGUAGE plpgsql AS 'BEGIN FOR \"i\" IN $1 .. $2 LOOP RETURN NEXT ROW(\"i\", \"nextval\"(''rngfunc_rescan_seq2'')); END LOOP; END';",
+      "index": 3588,
+      "native": {
+        "args": [
+          23,
+          23
+        ],
+        "kind": "f",
+        "name": "rngfunc_mat",
+        "result": {
+          "name": "rngfunc_rescan_t",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "CREATE FUNCTION rngfunc_mat(int,int) RETURNS setof rngfunc_rescan_t AS 'begin for i in $1..$2 loop return next (i, nextval(''rngfunc_rescan_seq2'')); end loop; end;' LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23,
+              23
+            ],
+            "kind": "f",
+            "name": "rngfunc_mat",
+            "result": {
+              "name": "rngfunc_rescan_t",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": false,
+          "routine": "rngfunc_mat",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "rngfunc_rescan_t",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "016cc3dc73e61183ecacbdc16c0e6951b57f41b5a1038fc9179e4afcceb3ea0a",
+      "canonical": "CREATE FUNCTION \"volfoo\"(TEXT) RETURNS \"foodomain\" VOLATILE LANGUAGE plpgsql AS 'BEGIN RETURN CAST($1 AS \"foodomain\"); END';",
+      "index": 3725,
+      "native": {
+        "args": [
+          25
+        ],
+        "kind": "f",
+        "name": "volfoo",
+        "result": {
+          "name": "foodomain",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "CREATE FUNCTION volfoo(text) returns foodomain as\n  'begin return $1::foodomain; end' language plpgsql volatile;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              25
+            ],
+            "kind": "f",
+            "name": "volfoo",
+            "result": {
+              "name": "foodomain",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "volfoo",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "foodomain",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "6a73ab52ab2bd91648eb236d7553131894c03806836fe8198416640d1fafd0d2",
+      "canonical": "CREATE OR REPLACE FUNCTION \"S 1\".\"f_brtrig\"() RETURNS \"trigger\" LANGUAGE plpgsql AS 'BEGIN \"new\".\"c3\" := (\"new\".\"c3\" || ''_trig_update''); RETURN \"new\"; END';",
+      "index": 4194,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "f_brtrig",
+        "result": 2279,
+        "schema": "S 1",
+        "set": false
+      },
+      "sql": "CREATE OR REPLACE FUNCTION \"S 1\".F_BRTRIG() RETURNS trigger AS $$\nBEGIN\n    NEW.c3 = NEW.c3 || '_trig_update';\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "f_brtrig",
+            "result": 2279,
+            "schema": "S 1",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "f_brtrig",
+          "schema": "S 1",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.3F000",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.3F000"
+    },
+    {
+      "bodySha256": "0b349a660f1a6180f72ad271cf0a3616f6c164ec01c4209b5e5b3a01d6a68298",
+      "canonical": "CREATE OR REPLACE FUNCTION \"func_int_custom\"(\"p_value\" \"int_custom\") RETURNS \"int_custom\" LANGUAGE plpgsql AS 'BEGIN RETURN \"p_value\"; END';",
+      "index": 4210,
+      "native": {
+        "args": [
+          {
+            "name": "int_custom",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "func_int_custom",
+        "result": {
+          "name": "int_custom",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "CREATE OR REPLACE FUNCTION func_int_custom (p_value int_custom)\n  RETURNS int_custom LANGUAGE plpgsql AS $$\n  BEGIN\n    RETURN p_value;\n  END; $$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "int_custom",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "func_int_custom",
+            "result": {
+              "name": "int_custom",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "func_int_custom",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "int_custom",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "20b8545073ea7dc6645f6ca79ab04e4533e854700a5fa54aed2a9b77545f3e9e",
+      "canonical": "CREATE OR REPLACE FUNCTION \"get_from_partitioned_table\"(\"partitioned_table\".\"a\"%TYPE) RETURNS \"partitioned_table\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"a_val\" \"partitioned_table\".\"a\"%TYPE; \"result\" \"partitioned_table\"%ROWTYPE; BEGIN \"a_val\" := $1; SELECT * FROM \"partitioned_table\" WHERE (\"a\" = \"a_val\") INTO \"result\"; RETURN \"result\"; END; END';",
+      "index": 4213,
+      "native": "postgresql.42P01",
+      "sql": "CREATE OR REPLACE FUNCTION get_from_partitioned_table(partitioned_table.a%type)\nRETURNS partitioned_table AS $$\nDECLARE\n    a_val partitioned_table.a%TYPE;\n    result partitioned_table%ROWTYPE;\nBEGIN\n    a_val := $1;\n    SELECT * INTO result FROM partitioned_table WHERE a = a_val;\n    RETURN result;\nEND; $$ LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": true,
+          "routine": "get_from_partitioned_table",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P01",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P01"
+    },
+    {
+      "bodySha256": "7acf186e65d9d0e812740c8bf7f754fc90b8fd48d8251e7b539b5050c02e6d90",
+      "canonical": "CREATE OR REPLACE FUNCTION \"leakproof\"(\"anyelement\") RETURNS BOOLEAN STRICT IMMUTABLE LEAKPROOF LANGUAGE plpgsql AS 'BEGIN RETURN TRUE; END';",
+      "index": 4215,
+      "native": "postgresql.42501",
+      "sql": "CREATE OR REPLACE FUNCTION leakproof(anyelement)\nRETURNS boolean AS\n$$\nBEGIN\n  RETURN true;\nEND;\n$$\nLANGUAGE plpgsql STRICT IMMUTABLE LEAKPROOF;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": true,
+          "routine": "leakproof",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42501",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42501"
+    },
+    {
+      "bodySha256": "20b8545073ea7dc6645f6ca79ab04e4533e854700a5fa54aed2a9b77545f3e9e",
+      "canonical": "CREATE OR REPLACE FUNCTION \"list_partitioned_table\"() RETURNS SETOF \"partitioned_table\".\"a\"%TYPE LANGUAGE plpgsql AS 'BEGIN DECLARE \"row\" \"partitioned_table\"%ROWTYPE; \"a_val\" \"partitioned_table\".\"a\"%TYPE; BEGIN FOR \"row\" IN SELECT * FROM \"partitioned_table\" ORDER BY \"a\" ASC LOOP \"a_val\" := \"row\".\"a\"; RETURN NEXT \"a_val\"; END LOOP; RETURN; END; END';",
+      "index": 4216,
+      "native": "postgresql.42P01",
+      "sql": "CREATE OR REPLACE FUNCTION list_partitioned_table()\nRETURNS SETOF partitioned_table.a%TYPE AS $$\nDECLARE\n    row partitioned_table%ROWTYPE;\n    a_val partitioned_table.a%TYPE;\nBEGIN\n    FOR row IN SELECT * FROM partitioned_table ORDER BY a LOOP\n        a_val := row.a;\n        RETURN NEXT a_val;\n    END LOOP;\n    RETURN;\nEND; $$ LANGUAGE plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": true,
+          "routine": "list_partitioned_table",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P01",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P01"
+    },
+    {
+      "bodySha256": "c3c9aae4ab95d5a770b0cea234a44553f084c8fec6b3bfd7b1712d7548415a90",
+      "canonical": "CREATE OR REPLACE FUNCTION \"schema_two\".\"add\"(INTEGER, INTEGER) RETURNS INTEGER CALLED ON NULL INPUT LANGUAGE plpgsql AS 'BEGIN RETURN (COALESCE($1, 0) + COALESCE($2, 0)); END';",
+      "index": 4231,
+      "native": {
+        "args": [
+          23,
+          23
+        ],
+        "kind": "f",
+        "name": "add",
+        "result": 23,
+        "schema": "schema_two",
+        "set": false
+      },
+      "sql": "CREATE OR REPLACE FUNCTION schema_two.add(int, int) RETURNS int LANGUAGE plpgsql\n  CALLED ON NULL INPUT\n  AS $$ BEGIN RETURN coalesce($1,0) + coalesce($2,0); END; $$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23,
+              23
+            ],
+            "kind": "f",
+            "name": "add",
+            "result": 23,
+            "schema": "schema_two",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "add",
+          "schema": "schema_two",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.3F000",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.3F000"
+    },
+    {
+      "bodySha256": "c168592cf471e65b70335aa69f46825d359eb07bbc215621c866e609fd17cbbf",
+      "canonical": "CREATE FUNCTION \"avg_finalfn\"(\"state\" \"avg_state\") RETURNS \"int4\" LANGUAGE plpgsql AS 'BEGIN IF (\"state\" IS NULL) THEN RETURN NULL; ELSE RETURN (\"state\".\"total\" / \"state\".\"count\"); END IF; END';",
+      "index": 26303,
+      "native": {
+        "args": [
+          {
+            "name": "avg_state",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "avg_finalfn",
+        "result": 23,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function avg_finalfn(state avg_state) returns int4 as\n$$\nbegin\n\tif state is null then\n\t\treturn NULL;\n\telse\n\t\treturn state.total / state.count;\n\tend if;\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "avg_state",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "avg_finalfn",
+            "result": 23,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "avg_finalfn",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "avg_state",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "9c3abcdfe79f02e86b90a67bc99294a1d7980f7a285231ec095d13819b3ea75a",
+      "canonical": "CREATE FUNCTION \"bad_sql1\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"a\" INTEGER; BEGIN \"a\" := 5; Johnny Yuma; \"a\" := 10; RETURN \"a\"; END; END';",
+      "index": 26304,
+      "native": "postgresql.42601",
+      "sql": "create function bad_sql1() returns int as $$\ndeclare a int;\nbegin\n    a := 5;\n    Johnny Yuma;\n    a := 10;\n    return a;\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Embedded SQL has no PostgreSQL grammar derivation"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "bad_sql1",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "9c3abcdfe79f02e86b90a67bc99294a1d7980f7a285231ec095d13819b3ea75a",
+      "canonical": "CREATE FUNCTION \"bad_sql2\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN select I fought the law, the law won LOOP RAISE NOTICE ''in loop''; END LOOP; RETURN 5; END; END';",
+      "index": 26305,
+      "native": "postgresql.42601",
+      "sql": "create function bad_sql2() returns int as $$\ndeclare r record;\nbegin\n    for r in select I fought the law, the law won LOOP\n        raise notice 'in loop';\n    end loop;\n    return 5;\nend;$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Embedded SQL has no PostgreSQL grammar derivation"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "bad_sql2",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "af04ef72da96e599c18f33550b64685a131ffe7030c3a136aabe7826959ace51",
+      "canonical": "CREATE FUNCTION \"check_con_function\"(\"check_con_tbl\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN RAISE NOTICE ''input = %'', \"row_to_json\"($1); RETURN (($1).\"f1\" > 0); END';",
+      "index": 26320,
+      "native": {
+        "args": [
+          {
+            "name": "check_con_tbl",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "check_con_function",
+        "result": 16,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function check_con_function(check_con_tbl) returns bool as $$\nbegin\n  raise notice 'input = %', row_to_json($1);\n  return $1.f1 > 0;\nend $$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "check_con_tbl",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "check_con_function",
+            "result": 16,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "check_con_function",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "check_con_tbl",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "8fe491531bf9642f8450533f37c3214f65441d07a713779ecb9b6c75de9f1e12",
+      "canonical": "CREATE FUNCTION \"conflict_test\"() RETURNS SETOF \"int8_tbl\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; \"q1\" BIGINT := 42; BEGIN FOR \"r\" IN SELECT \"q1\", \"q2\" FROM \"int8_tbl\" LOOP RETURN NEXT \"r\"; END LOOP; END; END';",
+      "index": 26326,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "conflict_test",
+        "result": {
+          "name": "int8_tbl",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create function conflict_test() returns setof int8_tbl as $$\ndeclare r record;\n  q1 bigint := 42;\nbegin\n  for r in select q1,q2 from int8_tbl loop\n    return next r;\n  end loop;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "conflict_test",
+            "result": {
+              "name": "int8_tbl",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": false,
+          "routine": "conflict_test",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "int8_tbl",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "5f9efa0d01eea4fb67366e17ec5262e731faf25f4c6efd52055606727370d937",
+      "canonical": "CREATE FUNCTION \"dom_check\"(INTEGER) RETURNS \"di\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN DECLARE \"d\" \"di\"; BEGIN \"d\" := CAST($1 AS \"di\"); RETURN \"d\"; END; END';",
+      "index": 26356,
+      "native": {
+        "args": [
+          23
+        ],
+        "kind": "f",
+        "name": "dom_check",
+        "result": {
+          "name": "di",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function dom_check(int) returns di as $$\ndeclare d di;\nbegin\n  d := $1::di;\n  return d;\nend\n$$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23
+            ],
+            "kind": "f",
+            "name": "dom_check",
+            "result": {
+              "name": "di",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "dom_check",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "di",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "39e1a577270fd01d2ad0be34e72aa0452ec57c51dff9481db9003a5535bca8f0",
+      "canonical": "CREATE FUNCTION \"doubledecrement\"(\"p1\" \"pos_int\") RETURNS \"pos_int\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"v\" \"pos_int\"; BEGIN RETURN \"p1\"; END; END';",
+      "index": 26357,
+      "native": {
+        "args": [
+          {
+            "name": "pos_int",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "doubledecrement",
+        "result": {
+          "name": "pos_int",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function doubledecrement(p1 pos_int) returns pos_int as $$\ndeclare v pos_int;\nbegin\n    return p1;\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "pos_int",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "doubledecrement",
+            "result": {
+              "name": "pos_int",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "doubledecrement",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "pos_int",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "ca1ef23a7e2ce8fa2cde77ad39200f433e21242aed0907796f79b7e4babeb817",
+      "canonical": "CREATE FUNCTION \"f1\"(\"i\" INTEGER, OUT \"j\" INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN (\"i\" + 1); END';",
+      "index": 26384,
+      "native": "postgresql.42804",
+      "sql": "create function f1(in i int, out j int) returns int as $$\nbegin\n  return i+1;\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The PL/pgSQL validator rejects this RETURN form"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "f1",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42804",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42804"
+    },
+    {
+      "bodySha256": "c6106b6c5b28ebbb6a46924c5665ae463c6ba67f38029e8d15bb7373114610a4",
+      "canonical": "CREATE FUNCTION \"f1\"(\"x\" \"anycompatible\") RETURNS \"anycompatiblerange\" LANGUAGE plpgsql AS 'BEGIN RETURN ARRAY[(\"x\" + 1), (\"x\" + 2)]; END';",
+      "index": 26390,
+      "native": "postgresql.42P13",
+      "sql": "create function f1(x anycompatible) returns anycompatiblerange as $$\nbegin\n  return array[x + 1, x + 2];\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "f1",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P13",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P13"
+    },
+    {
+      "bodySha256": "c6106b6c5b28ebbb6a46924c5665ae463c6ba67f38029e8d15bb7373114610a4",
+      "canonical": "CREATE FUNCTION \"f1\"(\"x\" \"anyelement\") RETURNS \"anyrange\" LANGUAGE plpgsql AS 'BEGIN RETURN ARRAY[(\"x\" + 1), (\"x\" + 2)]; END';",
+      "index": 26396,
+      "native": "postgresql.42P13",
+      "sql": "create function f1(x anyelement) returns anyrange as $$\nbegin\n  return array[x + 1, x + 2];\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "f1",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P13",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P13"
+    },
+    {
+      "bodySha256": "7ae8c3e2bed8bc6beb19bffbeac245ec42335faeef46e50c041cfaf3141e741c",
+      "canonical": "CREATE FUNCTION \"missing_return_expr\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN; END';",
+      "index": 26440,
+      "native": "postgresql.42601",
+      "sql": "create function missing_return_expr() returns int as $$\nbegin\n    return ;\nend;$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "The PL/pgSQL validator rejects this RETURN form"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "missing_return_expr",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "d842d0188edcdcb9dfc17f1c581d3c90a6b8ce35a7bad46a251591e7471c134e",
+      "canonical": "CREATE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';",
+      "index": 26459,
+      "native": {
+        "args": [
+          {
+            "name": "myint",
+            "schema": "public"
+          },
+          {
+            "name": "myint",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "myinteq",
+        "result": 16,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "myint",
+                "schema": "public"
+              },
+              {
+                "name": "myint",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "myinteq",
+            "result": 16,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "myinteq",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "myint",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "2238e1da3a618c6fc2869ece7d7aa3e831bce492089562b03d6efa72b3a78074",
+      "canonical": "CREATE FUNCTION \"myintne\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN RETURN (NOT \"myinteq\"($1, $2)); END';",
+      "index": 26462,
+      "native": {
+        "args": [
+          {
+            "name": "myint",
+            "schema": "public"
+          },
+          {
+            "name": "myint",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "myintne",
+        "result": 16,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function myintne(myint, myint) returns bool as $$\nbegin\n  return not myinteq($1, $2);\nend;\n$$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "myint",
+                "schema": "public"
+              },
+              {
+                "name": "myint",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "myintne",
+            "result": 16,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "myintne",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "myint",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "b9c67b7adb73b41eb638b98c3f01b8dd8400cc08621e366ccfa4a1539b346270",
+      "canonical": "CREATE FUNCTION \"namedparmcursor_test3\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"c1\" CURSOR(\"param1\" INTEGER, \"param2\" INTEGER) FOR SELECT * FROM \"rc_test\" WHERE ((\"a\" > \"param1\") AND (\"b\" > \"param2\")); BEGIN OPEN \"c1\"(\"param2\" := 20, 21); END; END';",
+      "index": 26467,
+      "native": "postgresql.42601",
+      "sql": "create function namedparmcursor_test3() returns void as $$\ndeclare\n    c1 cursor (param1 int, param2 int) for select * from rc_test where a > param1 and b > param2;\nbegin\n    open c1(param2 := 20, 21);\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Invalid PL/pgSQL destination or cursor"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "namedparmcursor_test3",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "b9c67b7adb73b41eb638b98c3f01b8dd8400cc08621e366ccfa4a1539b346270",
+      "canonical": "CREATE FUNCTION \"namedparmcursor_test4\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"c1\" CURSOR(\"param1\" INTEGER, \"param2\" INTEGER) FOR SELECT * FROM \"rc_test\" WHERE ((\"a\" > \"param1\") AND (\"b\" > \"param2\")); BEGIN OPEN \"c1\"(20, \"param1\" := 21); END; END';",
+      "index": 26468,
+      "native": "postgresql.42601",
+      "sql": "create function namedparmcursor_test4() returns void as $$\ndeclare\n    c1 cursor (param1 int, param2 int) for select * from rc_test where a > param1 and b > param2;\nbegin\n    open c1(20, param1 := 21);\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Invalid PL/pgSQL destination or cursor"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "namedparmcursor_test4",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "bebaef7c882191d20e99f3d496ef1b84e883c0ca0fa2b770ac666612a11da188",
+      "canonical": "CREATE FUNCTION \"namedparmcursor_test5\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"c1\" CURSOR(\"p1\" INTEGER, \"p2\" INTEGER) FOR SELECT * FROM \"tenk1\" WHERE ((\"thousand\" = \"p1\") AND (\"tenthous\" = \"p2\")); BEGIN OPEN \"c1\"(\"p2\" := 77, \"p2\" := 42); END; END';",
+      "index": 26469,
+      "native": "postgresql.42601",
+      "sql": "create function namedparmcursor_test5() returns void as $$\ndeclare\n  c1 cursor (p1 int, p2 int) for\n    select * from tenk1 where thousand = p1 and tenthous = p2;\nbegin\n  open c1 (p2 := 77, p2 := 42);\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Invalid PL/pgSQL destination or cursor"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "namedparmcursor_test5",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "bebaef7c882191d20e99f3d496ef1b84e883c0ca0fa2b770ac666612a11da188",
+      "canonical": "CREATE FUNCTION \"namedparmcursor_test6\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"c1\" CURSOR(\"p1\" INTEGER, \"p2\" INTEGER) FOR SELECT * FROM \"tenk1\" WHERE ((\"thousand\" = \"p1\") AND (\"tenthous\" = \"p2\")); BEGIN OPEN \"c1\"(\"p2\" := 77); END; END';",
+      "index": 26470,
+      "native": "postgresql.42601",
+      "sql": "create function namedparmcursor_test6() returns void as $$\ndeclare\n  c1 cursor (p1 int, p2 int) for\n    select * from tenk1 where thousand = p1 and tenthous = p2;\nbegin\n  open c1 (p2 := 77);\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Invalid PL/pgSQL destination or cursor"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "namedparmcursor_test6",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "ab15e27fb5d62175f69341285b5ba78fa41888cef164181a46680e97327fb9b4",
+      "canonical": "CREATE FUNCTION \"raise_test1\"(INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RAISE NOTICE ''This message has too many parameters!'', $1; RETURN $1; END';",
+      "index": 26526,
+      "native": "postgresql.42601",
+      "sql": "create function raise_test1(int) returns int as $$\nbegin\n    raise notice 'This message has too many parameters!', $1;\n    return $1;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "RAISE argument count differs from its format string"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "raise_test1",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "ab15e27fb5d62175f69341285b5ba78fa41888cef164181a46680e97327fb9b4",
+      "canonical": "CREATE FUNCTION \"raise_test2\"(INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RAISE NOTICE ''This message has too few parameters: %, %, %'', $1, $1; RETURN $1; END';",
+      "index": 26527,
+      "native": "postgresql.42601",
+      "sql": "create function raise_test2(int) returns int as $$\nbegin\n    raise notice 'This message has too few parameters: %, %, %', $1, $1;\n    return $1;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "RAISE argument count differs from its format string"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "raise_test2",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "ca27747703ad43634b37340aec417f7ef5d433fbc7cde075e143ff2f7343106c",
+      "canonical": "CREATE FUNCTION \"sum_finalfn\"(\"state\" \"avg_state\") RETURNS \"int4\" LANGUAGE plpgsql AS 'BEGIN IF (\"state\" IS NULL) THEN RETURN NULL; ELSE RETURN \"state\".\"total\"; END IF; END';",
+      "index": 26568,
+      "native": {
+        "args": [
+          {
+            "name": "avg_state",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "sum_finalfn",
+        "result": 23,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function sum_finalfn(state avg_state) returns int4 as\n$$\nbegin\n\tif state is null then\n\t\treturn NULL;\n\telse\n\t\treturn state.total;\n\tend if;\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "avg_state",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "sum_finalfn",
+            "result": 23,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "sum_finalfn",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "avg_state",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "63432c20c3a6703e3e73c28f8d0a2cd224e6584d6134b1cb143ca5bbe0e559c4",
+      "canonical": "CREATE FUNCTION \"test_event_trigger_arg\"(\"name\" TEXT) RETURNS \"event_trigger\" LANGUAGE plpgsql AS 'BEGIN RETURN 1; END';",
+      "index": 26573,
+      "native": "postgresql.42P13",
+      "sql": "create function test_event_trigger_arg(name text)\nreturns event_trigger as $$ BEGIN RETURN 1; END $$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "test_event_trigger_arg",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P13",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P13"
+    },
+    {
+      "bodySha256": "e4724e13678e102266b7dd79b0c9f05af359b48cb4cf7f88ca6433f64b8c57dc",
+      "canonical": "CREATE FUNCTION \"test_table_func_rec\"() RETURNS SETOF \"found_test_tbl\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"rec\" RECORD; BEGIN FOR \"rec\" IN SELECT * FROM \"found_test_tbl\" LOOP RETURN NEXT \"rec\"; END LOOP; RETURN; END; END';",
+      "index": 26580,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "test_table_func_rec",
+        "result": {
+          "name": "found_test_tbl",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create function test_table_func_rec() returns setof found_test_tbl as '\nDECLARE\n\trec RECORD;\nBEGIN\n\tFOR rec IN select * from found_test_tbl LOOP\n\t\tRETURN NEXT rec;\n\tEND LOOP;\n\tRETURN;\nEND;' language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "test_table_func_rec",
+            "result": {
+              "name": "found_test_tbl",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": false,
+          "routine": "test_table_func_rec",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "found_test_tbl",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "e4724e13678e102266b7dd79b0c9f05af359b48cb4cf7f88ca6433f64b8c57dc",
+      "canonical": "CREATE FUNCTION \"test_table_func_row\"() RETURNS SETOF \"found_test_tbl\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"row\" \"found_test_tbl\"%ROWTYPE; BEGIN FOR \"row\" IN SELECT * FROM \"found_test_tbl\" LOOP RETURN NEXT \"row\"; END LOOP; RETURN; END; END';",
+      "index": 26581,
+      "native": "postgresql.42P01",
+      "sql": "create function test_table_func_row() returns setof found_test_tbl as '\nDECLARE\n\trow found_test_tbl%ROWTYPE;\nBEGIN\n\tFOR row IN select * from found_test_tbl LOOP\n\t\tRETURN NEXT row;\n\tEND LOOP;\n\tRETURN;\nEND;' language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The PL/pgSQL declaration violates a compiler rule"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "test_table_func_row",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "found_test_tbl",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "c8910f7b31621f249035d0b1f8b02136f99c03b34a3d0ca9ec7f6d959b6d4c31",
+      "canonical": "CREATE FUNCTION \"testoa\"(\"x1\" INTEGER, \"x2\" INTEGER, \"x3\" INTEGER) RETURNS \"orderedarray\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"res\" \"orderedarray\"; BEGIN \"res\" := ARRAY[\"x1\", \"x2\"]; \"res\"[2] := \"x3\"; RETURN \"res\"; END; END';",
+      "index": 26582,
+      "native": {
+        "args": [
+          23,
+          23,
+          23
+        ],
+        "kind": "f",
+        "name": "testoa",
+        "result": {
+          "name": "orderedarray",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create function testoa(x1 int, x2 int, x3 int) returns orderedarray\nlanguage plpgsql as $$\ndeclare res orderedarray;\nbegin\n  res := array[x1, x2];\n  res[2] := x3;\n  return res;\nend$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23,
+              23,
+              23
+            ],
+            "kind": "f",
+            "name": "testoa",
+            "result": {
+              "name": "orderedarray",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": false,
+          "routine": "testoa",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 1007,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "orderedarray",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "a3e4222e0173f859adc84a88b8cfdc562c586439088903521d1a9fef4a79b5c1",
+      "canonical": "CREATE FUNCTION \"tg_hslot_biu\"() RETURNS \"trigger\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"sname\" TEXT; \"xname\" \"hslot\".\"slotname\"%TYPE; \"hubrec\" RECORD; BEGIN SELECT * FROM \"hub\" WHERE (\"name\" = \"new\".\"hubname\") INTO \"hubrec\"; IF (NOT \"found\") THEN RAISE EXCEPTION ''no manual manipulation of HSlot''; END IF; IF ((\"new\".\"slotno\" < 1) OR (\"new\".\"slotno\" > \"hubrec\".\"nslots\")) THEN RAISE EXCEPTION ''no manual manipulation of HSlot''; END IF; IF ((\"tg_op\" = ''UPDATE'') AND (\"new\".\"hubname\" <> \"old\".\"hubname\")) THEN IF (COUNT(*) > 0) FROM \"hub\" WHERE (\"name\" = \"old\".\"hubname\") THEN RAISE EXCEPTION ''no manual manipulation of HSlot''; END IF; END IF; \"sname\" := (''HS.'' || \"pg_catalog\".\"btrim\"(\"new\".\"hubname\")); \"sname\" := (\"sname\" || ''.''); \"sname\" := (\"sname\" || CAST(\"new\".\"slotno\" AS TEXT)); IF (\"length\"(\"sname\") > 20) THEN RAISE EXCEPTION ''HSlot slotname \"%\" too long (20 char max)'', \"sname\"; END IF; \"new\".\"slotname\" := \"sname\"; RETURN \"new\"; END; END';",
+      "index": 26601,
+      "native": "postgresql.42601",
+      "sql": "create function tg_hslot_biu() returns trigger as '\ndeclare\n    sname\ttext;\n    xname\tHSlot.slotname%TYPE;\n    hubrec\trecord;\nbegin\n    select into hubrec * from Hub where name = new.hubname;\n    if not found then\n        raise exception ''no manual manipulation of HSlot'';\n    end if;\n    if new.slotno < 1 or new.slotno > hubrec.nslots then\n        raise exception ''no manual manipulation of HSlot'';\n    end if;\n    if tg_op = ''UPDATE'' and new.hubname != old.hubname then\n\tif count(*) > 0 from Hub where name = old.hubname then\n\t    raise exception ''no manual manipulation of HSlot'';\n\tend if;\n    end if;\n    sname := ''HS.'' || trim(new.hubname);\n    sname := sname || ''.'';\n    sname := sname || new.slotno::text;\n    if length(sname) > 20 then\n        raise exception ''HSlot slotname \"%\" too long (20 char max)'', sname;\n    end if;\n    new.slotname := sname;\n    return new;\nend;\n' language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "The PL/pgSQL declaration violates a compiler rule"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "tg_hslot_biu",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "0507c064ad844606aec3150da0efaa0fdf120e728f7e9b4e0fcda91802c852e8",
+      "canonical": "CREATE FUNCTION \"tt14f\"() RETURNS SETOF \"tt14t\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"rec1\" RECORD; BEGIN FOR \"rec1\" IN SELECT * FROM \"tt14t\" LOOP RETURN NEXT \"rec1\"; END LOOP; END; END';",
+      "index": 26626,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "tt14f",
+        "result": {
+          "name": "tt14t",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create function tt14f() returns setof tt14t as\n$$\ndeclare\n    rec1 record;\nbegin\n    for rec1 in select * from tt14t\n    loop\n        return next rec1;\n    end loop;\nend;\n$$\nlanguage plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "tt14f",
+            "result": {
+              "name": "tt14t",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": false,
+          "routine": "tt14f",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "tt14t",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "ca1ef23a7e2ce8fa2cde77ad39200f433e21242aed0907796f79b7e4babeb817",
+      "canonical": "CREATE FUNCTION \"void_return_expr\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN RETURN 5; END';",
+      "index": 26634,
+      "native": "postgresql.42804",
+      "sql": "create function void_return_expr() returns void as $$\nbegin\n    return 5;\nend;$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The PL/pgSQL validator rejects this RETURN form"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "void_return_expr",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42804",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42804"
+    },
+    {
+      "bodySha256": "b92acdc442de12d76cf7a4dc38e6129e3245cab6e62165c2f73710280dc84e4b",
+      "canonical": "CREATE FUNCTION \"wslot_slotlink_view\"(\"bpchar\") RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"rec\" RECORD; \"sltype\" CHAR(2); \"retval\" TEXT; BEGIN SELECT * FROM \"wslot\" WHERE (\"slotname\" = $1) INTO \"rec\"; IF (NOT \"found\") THEN RETURN ''''; END IF; IF (\"rec\".\"slotlink\" = '''') THEN RETURN ''-''; END IF; \"sltype\" := \"substr\"(\"rec\".\"slotlink\", 1, 2); IF (\"sltype\" = ''PH'') THEN SELECT * FROM \"phone\" WHERE (\"slotname\" = \"rec\".\"slotlink\") INTO \"rec\"; \"retval\" := (''Phone '' || \"pg_catalog\".\"btrim\"(\"rec\".\"slotname\")); IF (\"rec\".\"comment\" <> '''') THEN \"retval\" := (\"retval\" || '' (''); \"retval\" := (\"retval\" || \"rec\".\"comment\"); \"retval\" := (\"retval\" || '')''); END IF; RETURN \"retval\"; END IF; IF (\"sltype\" = ''IF'') THEN DECLARE \"syrow\" \"system\"%ROWTYPE; \"ifrow\" \"iface\"%ROWTYPE; BEGIN SELECT * FROM \"iface\" WHERE (\"slotname\" = \"rec\".\"slotlink\") INTO \"ifrow\"; SELECT * FROM \"system\" WHERE (\"name\" = \"ifrow\".\"sysname\") INTO \"syrow\"; \"retval\" := (\"syrow\".\"name\" || '' IF ''); \"retval\" := (\"retval\" || \"ifrow\".\"ifname\"); IF (\"syrow\".\"comment\" <> '''') THEN \"retval\" := (\"retval\" || '' (''); \"retval\" := (\"retval\" || \"syrow\".\"comment\"); \"retval\" := (\"retval\" || '')''); END IF; RETURN \"retval\"; END; END IF; RETURN \"rec\".\"slotlink\"; END; END';",
+      "index": 26635,
+      "native": "postgresql.42P01",
+      "sql": "create function wslot_slotlink_view(bpchar)\nreturns text as '\ndeclare\n    rec\t\trecord;\n    sltype\tchar(2);\n    retval\ttext;\nbegin\n    select into rec * from WSlot where slotname = $1;\n    if not found then\n        return '''';\n    end if;\n    if rec.slotlink = '''' then\n        return ''-'';\n    end if;\n    sltype := substr(rec.slotlink, 1, 2);\n    if sltype = ''PH'' then\n        select into rec * from PHone where slotname = rec.slotlink;\n\tretval := ''Phone '' || trim(rec.slotname);\n\tif rec.comment != '''' then\n\t    retval := retval || '' ('';\n\t    retval := retval || rec.comment;\n\t    retval := retval || '')'';\n\tend if;\n\treturn retval;\n    end if;\n    if sltype = ''IF'' then\n\tdeclare\n\t    syrow\tSystem%RowType;\n\t    ifrow\tIFace%ROWTYPE;\n        begin\n\t    select into ifrow * from IFace where slotname = rec.slotlink;\n\t    select into syrow * from System where name = ifrow.sysname;\n\t    retval := syrow.name || '' IF '';\n\t    retval := retval || ifrow.ifname;\n\t    if syrow.comment != '''' then\n\t        retval := retval || '' ('';\n\t\tretval := retval || syrow.comment;\n\t\tretval := retval || '')'';\n\t    end if;\n\t    return retval;\n\tend;\n    end if;\n    return rec.slotlink;\nend;\n' language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "PL/pgSQL %ROWTYPE relation does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": false,
+          "routine": "wslot_slotlink_view",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P01",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P01"
+    },
+    {
+      "bodySha256": "f6b8131f972f1169cb8c86f7ce67080ec61506eda52060af3787bdd378ab9057",
+      "canonical": "CREATE OR REPLACE FUNCTION \"array_elem_check\"(INTEGER) RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"x\" \"orderedpair\" := ''{1,2}''; BEGIN \"x\"[2] := $1; RETURN (\"x\")[2]; END; END';",
+      "index": 26897,
+      "native": {
+        "args": [
+          23
+        ],
+        "kind": "f",
+        "name": "array_elem_check",
+        "result": 23,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function array_elem_check(int) returns int as $$\ndeclare\n  x orderedpair := '{1,2}';\nbegin\n  x[2] := $1;\n  return x[2];\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23
+            ],
+            "kind": "f",
+            "name": "array_elem_check",
+            "result": 23,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "array_elem_check",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 1007,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "orderedpair",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "2d47e80a0a7259c8c8efc3802bab2cd7d22317bce5d28a7412a4f7bee728f922",
+      "canonical": "CREATE OR REPLACE FUNCTION \"array_elem_check\"(NUMERIC) RETURNS NUMERIC LANGUAGE plpgsql AS 'BEGIN DECLARE \"x\" \"mynums2\"; BEGIN \"x\"[1] := $1; RETURN (\"x\")[1]; END; END';",
+      "index": 26898,
+      "native": {
+        "args": [
+          1700
+        ],
+        "kind": "f",
+        "name": "array_elem_check",
+        "result": 1700,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function array_elem_check(numeric) returns numeric as $$\ndeclare\n  x mynums2;\nbegin\n  x[1] := $1;\n  return x[1];\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              1700
+            ],
+            "kind": "f",
+            "name": "array_elem_check",
+            "result": 1700,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "array_elem_check",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 1007,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "mynums2",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "1e68c0229b2687e900791b36cd231401d4e514eb753c0f7be3ff2d9afb825084",
+      "canonical": "CREATE OR REPLACE FUNCTION \"array_elem_check\"(NUMERIC) RETURNS NUMERIC LANGUAGE plpgsql AS 'BEGIN DECLARE \"x\" \"mynums\"; BEGIN \"x\"[1] := $1; RETURN (\"x\")[1]; END; END';",
+      "index": 26899,
+      "native": {
+        "args": [
+          1700
+        ],
+        "kind": "f",
+        "name": "array_elem_check",
+        "result": 1700,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function array_elem_check(numeric) returns numeric as $$\ndeclare\n  x mynums;\nbegin\n  x[1] := $1;\n  return x[1];\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              1700
+            ],
+            "kind": "f",
+            "name": "array_elem_check",
+            "result": 1700,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "array_elem_check",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 1007,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "mynums",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "254bc435184c70fd84b337a9055d62a606e650968d29602864cbe35acdcdb62c",
+      "canonical": "CREATE OR REPLACE FUNCTION \"avg_transfn\"(\"state\" \"avg_state\", \"n\" INTEGER) RETURNS \"avg_state\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"new_state\" \"avg_state\"; BEGIN RAISE NOTICE ''avg_transfn called with %'', \"n\"; IF (\"state\" IS NULL) THEN IF (\"n\" IS NOT NULL) THEN \"new_state\".\"total\" := \"n\"; \"new_state\".\"count\" := 1; RETURN \"new_state\"; END IF; RETURN NULL; ELSE IF (\"n\" IS NOT NULL) THEN \"state\".\"total\" := (\"state\".\"total\" + \"n\"); \"state\".\"count\" := (\"state\".\"count\" + 1); RETURN \"state\"; END IF; END IF; RETURN NULL; END; END';",
+      "index": 26902,
+      "native": {
+        "args": [
+          {
+            "name": "avg_state",
+            "schema": "public"
+          },
+          23
+        ],
+        "kind": "f",
+        "name": "avg_transfn",
+        "result": {
+          "name": "avg_state",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function avg_transfn(state avg_state, n int) returns avg_state as\n$$\ndeclare new_state avg_state;\nbegin\n\traise notice 'avg_transfn called with %', n;\n\tif state is null then\n\t\tif n is not null then\n\t\t\tnew_state.total := n;\n\t\t\tnew_state.count := 1;\n\t\t\treturn new_state;\n\t\tend if;\n\t\treturn null;\n\telsif n is not null then\n\t\tstate.total := state.total + n;\n\t\tstate.count := state.count + 1;\n\t\treturn state;\n\tend if;\n\n\treturn null;\nend\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "avg_state",
+                "schema": "public"
+              },
+              23
+            ],
+            "kind": "f",
+            "name": "avg_transfn",
+            "result": {
+              "name": "avg_state",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "avg_transfn",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "fields": [
+                  {
+                    "name": "total",
+                    "oid": 23
+                  },
+                  {
+                    "name": "count",
+                    "oid": 23
+                  }
+                ],
+                "kind": "composite"
+              },
+              "name": "avg_state",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "a50a9e0b1e034a22ec1f53c19bbf86cbd5b26d15a58cc4152b028c8c8773d8c8",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN RETURN CAST(ROW(1, ''hello'') AS \"compostype\"); END';",
+      "index": 26906,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\nbegin\n  return (1, 'hello')::compostype;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "a50a9e0b1e034a22ec1f53c19bbf86cbd5b26d15a58cc4152b028c8c8773d8c8",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW(1, ''hello''); END';",
+      "index": 26907,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\nbegin\n  return (1, 'hello');\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "a50a9e0b1e034a22ec1f53c19bbf86cbd5b26d15a58cc4152b028c8c8773d8c8",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW(1, CAST(''hello'' AS VARCHAR)); END';",
+      "index": 26908,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\nbegin\n  return (1, 'hello'::varchar);\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "37a4ec974bc8dc57669049b0bbc052a0e7bfa01dda15d2e51e787a778286e38d",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN RETURN (1 + 1); END';",
+      "index": 26909,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\nbegin\n  return 1 + 1;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "a50a9e0b1e034a22ec1f53c19bbf86cbd5b26d15a58cc4152b028c8c8773d8c8",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"v\" \"compostype\"; BEGIN \"v\" := ROW(1, ''hello''); RETURN \"v\"; END; END';",
+      "index": 26910,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\ndeclare\n  v compostype;\nbegin\n  v := (1, 'hello');\n  return v;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "a50a9e0b1e034a22ec1f53c19bbf86cbd5b26d15a58cc4152b028c8c8773d8c8",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"v\" RECORD; BEGIN \"v\" := ROW(1, CAST(''hello'' AS VARCHAR)); RETURN \"v\"; END; END';",
+      "index": 26911,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\ndeclare\n  v record;\nbegin\n  v := (1, 'hello'::varchar);\n  return v;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "37a4ec974bc8dc57669049b0bbc052a0e7bfa01dda15d2e51e787a778286e38d",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS \"compostype\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"x\" INTEGER := 42; BEGIN RETURN \"x\"; END; END';",
+      "index": 26912,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns compostype as $$\ndeclare x int := 42;\nbegin\n  return x;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "1bb32ae59142ac961cfb53330ccf4f4579056951f636282edf33c36aef97c99f",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"v\" \"compostype\"; BEGIN \"v\" := ROW(1, ''hello''); RETURN \"v\"; END; END';",
+      "index": 26914,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": 23,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function compos() returns int as $$\ndeclare\n  v compostype;\nbegin\n  v := (1, 'hello');\n  return v;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": 23,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "8c367d631ff15452a761aa655af9594fe6b9832e9cdab20ea155e6871221ad65",
+      "canonical": "CREATE OR REPLACE FUNCTION \"compos\"() RETURNS SETOF \"compostype\" LANGUAGE plpgsql AS 'BEGIN FOR \"i\" IN 1 .. 3 LOOP RETURN NEXT ROW(1, CAST(''hello'' AS VARCHAR)); END LOOP; RETURN NEXT CAST(NULL AS \"compostype\"); RETURN NEXT CAST(ROW(2, ''goodbye'') AS \"compostype\"); END';",
+      "index": 26915,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "compos",
+        "result": {
+          "name": "compostype",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create or replace function compos() returns setof compostype as $$\nbegin\n  for i in 1..3\n  loop\n    return next (1, 'hello'::varchar);\n  end loop;\n  return next null::compostype;\n  return next (2, 'goodbye')::compostype;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "compos",
+            "result": {
+              "name": "compostype",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": true,
+          "routine": "compos",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "compostype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "8fe491531bf9642f8450533f37c3214f65441d07a713779ecb9b6c75de9f1e12",
+      "canonical": "CREATE OR REPLACE FUNCTION \"conflict_test\"() RETURNS SETOF \"int8_tbl\" LANGUAGE plpgsql AS '#variable_conflict use_column\nBEGIN DECLARE \"r\" RECORD; \"q1\" BIGINT := 42; BEGIN FOR \"r\" IN SELECT \"q1\", \"q2\" FROM \"int8_tbl\" LOOP RETURN NEXT \"r\"; END LOOP; END; END';",
+      "index": 26918,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "conflict_test",
+        "result": {
+          "name": "int8_tbl",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create or replace function conflict_test() returns setof int8_tbl as $$\n#variable_conflict use_column\ndeclare r record;\n  q1 bigint := 42;\nbegin\n  for r in select q1,q2 from int8_tbl loop\n    return next r;\n  end loop;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "conflict_test",
+            "result": {
+              "name": "int8_tbl",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": true,
+          "routine": "conflict_test",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "int8_tbl",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "8fe491531bf9642f8450533f37c3214f65441d07a713779ecb9b6c75de9f1e12",
+      "canonical": "CREATE OR REPLACE FUNCTION \"conflict_test\"() RETURNS SETOF \"int8_tbl\" LANGUAGE plpgsql AS '#variable_conflict use_variable\nBEGIN DECLARE \"r\" RECORD; \"q1\" BIGINT := 42; BEGIN FOR \"r\" IN SELECT \"q1\", \"q2\" FROM \"int8_tbl\" LOOP RETURN NEXT \"r\"; END LOOP; END; END';",
+      "index": 26919,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "conflict_test",
+        "result": {
+          "name": "int8_tbl",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create or replace function conflict_test() returns setof int8_tbl as $$\n#variable_conflict use_variable\ndeclare r record;\n  q1 bigint := 42;\nbegin\n  for r in select q1,q2 from int8_tbl loop\n    return next r;\n  end loop;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "conflict_test",
+            "result": {
+              "name": "int8_tbl",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": true,
+          "routine": "conflict_test",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "int8_tbl",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "5f9efa0d01eea4fb67366e17ec5262e731faf25f4c6efd52055606727370d937",
+      "canonical": "CREATE OR REPLACE FUNCTION \"dom_check\"(INTEGER) RETURNS \"di\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN DECLARE \"d\" \"di\"; BEGIN \"d\" := $1; RETURN \"d\"; END; END';",
+      "index": 26925,
+      "native": {
+        "args": [
+          23
+        ],
+        "kind": "f",
+        "name": "dom_check",
+        "result": {
+          "name": "di",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function dom_check(int) returns di as $$\ndeclare d di;\nbegin\n  d := $1;\n  return d;\nend\n$$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23
+            ],
+            "kind": "f",
+            "name": "dom_check",
+            "result": {
+              "name": "di",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "dom_check",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "di",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "d9eb64fb6019e652b5f88846e8a38933934b5a3cd068f798f6af585006988c76",
+      "canonical": "CREATE OR REPLACE FUNCTION \"doubledecrement\"(\"p1\" \"pos_int\") RETURNS \"pos_int\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"v\" \"pos_int\" := 0; BEGIN RETURN \"p1\"; END; END';",
+      "index": 26927,
+      "native": {
+        "args": [
+          {
+            "name": "pos_int",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "doubledecrement",
+        "result": {
+          "name": "pos_int",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function doubledecrement(p1 pos_int) returns pos_int as $$\ndeclare v pos_int := 0;\nbegin\n    return p1;\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "pos_int",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "doubledecrement",
+            "result": {
+              "name": "pos_int",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "doubledecrement",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "pos_int",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "675e53cc62d8e2ad6d9be44ad83ab4fc2d7c2450fab919621d5001db802776b1",
+      "canonical": "CREATE OR REPLACE FUNCTION \"doubledecrement\"(\"p1\" \"pos_int\") RETURNS \"pos_int\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"v\" \"pos_int\" := 1; BEGIN \"v\" := (\"p1\" - 1); RETURN (\"v\" - 1); END; END';",
+      "index": 26928,
+      "native": {
+        "args": [
+          {
+            "name": "pos_int",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "doubledecrement",
+        "result": {
+          "name": "pos_int",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function doubledecrement(p1 pos_int) returns pos_int as $$\ndeclare v pos_int := 1;\nbegin\n    v := p1 - 1;\n    return v - 1;\nend$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "pos_int",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "doubledecrement",
+            "result": {
+              "name": "pos_int",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "doubledecrement",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "pos_int",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "222ca4de1dc3d6f517ca4e71f509d93e05f07b5ffbd10142772bd25fe0fef31b",
+      "canonical": "CREATE OR REPLACE FUNCTION \"execute_into_test\"(VARCHAR) RETURNS \"record\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"_r\" RECORD; \"_rt\" \"eifoo\"%ROWTYPE; \"_v\" \"eitype\"; \"i\" INTEGER; \"j\" INTEGER; \"k\" INTEGER; BEGIN EXECUTE ((''insert into '' || $1) || '' values(10,15)''); EXECUTE ''SELECT (\"row\").* FROM (SELECT CAST(ROW(10, 1) AS \"eifoo\")) AS \"s\"'' INTO \"_r\"; RAISE NOTICE ''% %'', \"_r\".\"i\", \"_r\".\"y\"; EXECUTE ((''select * from '' || $1) || '' limit 1'') INTO \"_rt\"; RAISE NOTICE ''% %'', \"_rt\".\"i\", \"_rt\".\"y\"; EXECUTE ((''select *, 20 from '' || $1) || '' limit 1'') INTO \"i\", \"j\", \"k\"; RAISE NOTICE ''% % %'', \"i\", \"j\", \"k\"; EXECUTE ''SELECT 1, 2'' INTO \"_v\"; RETURN \"_v\"; END; END';",
+      "index": 26936,
+      "native": "postgresql.42P01",
+      "sql": "create or replace function execute_into_test(varchar) returns record as $$\ndeclare\n    _r record;\n    _rt eifoo%rowtype;\n    _v eitype;\n    i int;\n    j int;\n    k int;\nbegin\n    execute 'insert into '||$1||' values(10,15)';\n    execute 'select (row).* from (select row(10,1)::eifoo) s' into _r;\n    raise notice '% %', _r.i, _r.y;\n    execute 'select * from '||$1||' limit 1' into _rt;\n    raise notice '% %', _rt.i, _rt.y;\n    execute 'select *, 20 from '||$1||' limit 1' into i, j, k;\n    raise notice '% % %', i, j, k;\n    execute 'select 1,2' into _v;\n    return _v;\nend; $$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The PL/pgSQL declaration violates a compiler rule"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": true,
+          "routine": "execute_into_test",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42P01",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "eitype",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42P01"
+    },
+    {
+      "bodySha256": "c3793cc2933632248830317c34f432bfb136b4c92b32166d371455a46f2e4419",
+      "canonical": "CREATE OR REPLACE FUNCTION \"forc_bad\"() RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" \"refcursor\"; BEGIN FOR \"r\" IN \"c\" LOOP RAISE NOTICE ''%'', \"r\".\"i\"; END LOOP; END; END';",
+      "index": 26946,
+      "native": "postgresql.42601",
+      "sql": "create or replace function forc_bad() returns void as $$\ndeclare\n  c refcursor;\nbegin\n  for r in c loop\n    raise notice '%', r.i;\n  end loop;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "Invalid PL/pgSQL destination or cursor"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": null,
+          "replaceRequested": true,
+          "routine": "forc_bad",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42601",
+          "types": []
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "invalid"
+      },
+      "stock": "postgresql.42601"
+    },
+    {
+      "bodySha256": "c947a4973a0645a8410cbcdfb90fc6ccc7d45abbfd4f50d4d766ccd57170f9b1",
+      "canonical": "CREATE OR REPLACE FUNCTION \"foreach_test\"(\"anyarray\") RETURNS void LANGUAGE plpgsql AS 'BEGIN DECLARE \"x\" \"xy_tuple\"[]; BEGIN FOREACH \"x\" SLICE 1 IN ARRAY $1 LOOP RAISE NOTICE ''%'', \"x\"; END LOOP; END; END';",
+      "index": 26952,
+      "native": {
+        "args": [
+          2277
+        ],
+        "kind": "f",
+        "name": "foreach_test",
+        "result": 2278,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function foreach_test(anyarray)\nreturns void as $$\ndeclare x xy_tuple[];\nbegin\n  foreach x slice 1 in array $1\n  loop\n    raise notice '%', x;\n  end loop;\n  end;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              2277
+            ],
+            "kind": "f",
+            "name": "foreach_test",
+            "result": 2278,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "foreach_test",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "xy_tuple",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "163832c6685e2687fea10f593b265a6b2fa88409891c25f5d90b6582eea49dad",
+      "canonical": "CREATE OR REPLACE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN FALSE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';",
+      "index": 26969,
+      "native": {
+        "args": [
+          {
+            "name": "myint",
+            "schema": "public"
+          },
+          {
+            "name": "myint",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "myinteq",
+        "result": 16,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return false;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "myint",
+                "schema": "public"
+              },
+              {
+                "name": "myint",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "myinteq",
+            "result": 16,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "myinteq",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "myint",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "7dacd0a611d6473a45b6e1cc3bab984b539633dd3d3457b46e0d6bd47e915ff5",
+      "canonical": "CREATE OR REPLACE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN FALSE; ELSE RETURN (COALESCE(CAST($1 AS INTEGER), 0) = COALESCE(CAST($2 AS INTEGER), 0)); END IF; END';",
+      "index": 26970,
+      "native": {
+        "args": [
+          {
+            "name": "myint",
+            "schema": "public"
+          },
+          {
+            "name": "myint",
+            "schema": "public"
+          }
+        ],
+        "kind": "f",
+        "name": "myinteq",
+        "result": 16,
+        "schema": "public",
+        "set": false
+      },
+      "sql": "create or replace function myinteq(myint, myint) returns bool as $$\nbegin\n  if $1 is null and $2 is null then\n    return false;\n  else\n    return coalesce($1::int,0) = coalesce($2::int, 0);\n  end if;\nend;\n$$ language plpgsql immutable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              {
+                "name": "myint",
+                "schema": "public"
+              },
+              {
+                "name": "myint",
+                "schema": "public"
+              }
+            ],
+            "kind": "f",
+            "name": "myinteq",
+            "result": 16,
+            "schema": "public",
+            "set": false
+          },
+          "replaceRequested": true,
+          "routine": "myinteq",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "myint",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "3c3398e408de8eb2936abc1254950f31e312e97cb5d5cacfbe8832f8e0814824",
+      "canonical": "CREATE OR REPLACE FUNCTION \"ret_query2\"(\"lim\" INTEGER) RETURNS SETOF \"record_type\" LANGUAGE plpgsql AS 'BEGIN RETURN QUERY SELECT \"fipshash\"(CAST(\"s\".\"x\" AS TEXT)), \"s\".\"x\", (\"s\".\"x\" > 0) FROM \"generate_series\"((-8), \"lim\") AS \"s\"(\"x\") WHERE ((\"s\".\"x\" % 2) = 0); END';",
+      "index": 26995,
+      "native": {
+        "args": [
+          23
+        ],
+        "kind": "f",
+        "name": "ret_query2",
+        "result": {
+          "name": "record_type",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create or replace function ret_query2(lim int) returns setof record_type as $$\nbegin\n    return query select fipshash(s.x::text), s.x, s.x > 0\n                 from generate_series(-8, lim) s (x) where s.x % 2 = 0;\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [
+              23
+            ],
+            "kind": "f",
+            "name": "ret_query2",
+            "result": {
+              "name": "record_type",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": true,
+          "routine": "ret_query2",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "record_type",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    },
+    {
+      "bodySha256": "fbfb71e3537edc53d439b7babcba7ee0102c0631c5ac5bbb81dc3ca534693174",
+      "canonical": "CREATE OR REPLACE FUNCTION \"returnqueryf\"() RETURNS SETOF \"tabwithcols\" LANGUAGE plpgsql AS 'BEGIN RETURN QUERY SELECT * FROM \"tabwithcols\"; RETURN QUERY EXECUTE ''SELECT * FROM \"tabwithcols\"''; END';",
+      "index": 26997,
+      "native": {
+        "args": [],
+        "kind": "f",
+        "name": "returnqueryf",
+        "result": {
+          "name": "tabwithcols",
+          "schema": "public"
+        },
+        "schema": "public",
+        "set": true
+      },
+      "sql": "create or replace function returnqueryf()\nreturns setof tabwithcols as $$\nbegin\n  return query select * from tabwithcols;\n  return query execute 'select * from tabwithcols';\nend;\n$$ language plpgsql;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Supply the displayed application schema and type descriptors, default type grants, ordinary role, trusted PL/pgSQL and stock PostgreSQL 16.15 settings and validator. The public path has implicit pg_catalog.",
+          "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
+          "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "plpgsqlSignatureAction": {
+          "checkFunctionBodies": true,
+          "kind": "plpgsql-signature-validator",
+          "owner": "current-user",
+          "registration": {
+            "args": [],
+            "kind": "f",
+            "name": "returnqueryf",
+            "result": {
+              "name": "tabwithcols",
+              "schema": "public"
+            },
+            "schema": "public",
+            "set": true
+          },
+          "replaceRequested": true,
+          "routine": "returnqueryf",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockDiagnostic": "postgresql.42704",
+          "types": [
+            {
+              "layout": {
+                "baseOid": 23,
+                "constraints": [],
+                "kind": "domain"
+              },
+              "name": "tabwithcols",
+              "schema": "public"
+            }
+          ]
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "stock": "postgresql.42704"
+    }
+  ],
+  "treeSha256": "bd1e991aa19aebcff26db787ee604ae01212ca1e1a64c1992b4509c979294b6d"
+}

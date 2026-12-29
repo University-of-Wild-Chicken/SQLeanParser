@@ -9,6 +9,10 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+import check_materialization_transitions_cli as transitions
+import check_definition_lookup_cli as lookup
+import check_schema_materialization_cli as destinations_check
+import check_prepared_projection_cli as prepared
 from check_assurance_cli import EXE
 from check_create_population_cli import PHYSICAL, compare as compare_heap, relation_sql
 from check_domain_production_pairs_cli import typed
@@ -17,6 +21,8 @@ from check_postgresql_grammar_cli import require
 from check_postgresql_production_pairs_cli import probes
 import check_relation_production_pairs_cli as alter
 from table_creation_catalog import NAMESPACE_SQL
+from check_table_shape_obligations_cli import GENERATED as ISOLATED, generated
+from check_standalone_placement_cli import GENERATED as PLACEMENT, generated as placed
 
 
 # IDs from the pinned grammar, including the original and parser-rendered
@@ -37,6 +43,20 @@ STATES = {
     'other': '499ada4110b2dd372e5805063a60ebe8afac226edf306ad15bee8a43fd0d7507',
 }
 EMPTY = {'tables': [], 'rawModeVariables': []}
+# These compact declarations have no possible successful registration
+# under the stock heap option inventory. First errors remain contextual.
+DECLARATIONS = {
+    'ddl.check_default': (1365, 1368, 1369, 1371, 1372, 1374),
+    'ddl.bound_default': (1149, 1150, 1151, 1152, 1153),
+    'ddl.repeated_parent': (1819,),
+    'ddl.repeated_override': (1363, 1370),
+    'ddl.temporary_parent': (*range(1323, 1329), 1337, 1338, 1339),
+    'ddl.heap_option': (1263, 1299, 1335),
+}
+# These can succeed only when the supplied table list changes. Unlike
+# DECLARATIONS, the parent failures are specific to the empty table list.
+PARENT_REFUTED = {313, 1260, 1329, 1332, 1334, 1336, 1340}
+REFUTED = {i: reason for reason, ids in DECLARATIONS.items() for i in ids}
 
 
 def digest(rows):
@@ -248,7 +268,21 @@ def replay(binary, path, pairs, contexts, outcomes):
                     compare(json.loads(run.stdout),outcomes[i],(i,text),key,state,True)
 
 
-def namespace_only(binary, path, pairs, supplied, outcomes, absent):
+# These cells previously required physical placement information. Keep the
+# original decision digests below and independently pin the added judgments
+# with their native SQLSTATE and the scope of each refutation.
+REGISTRATIONS = {
+    'absent': '7814f047800b055cabcae63b7dee213f4d95cc69c5b5e3b6cda167c434560849',
+    'present': 'e46f082a2d710617ba53d3e5f4ab13e3a82cd68cda3b84685e53fad438febad1',
+    'other': '150af0ae50993e0653470fa6f391508f6b9031b97edc7ed41a9c8454d57559ed',
+}
+
+
+def namespace_only(binary, path, pairs, supplied, outcomes, label):
+    from check_creation_lookup_cli import compare as registration
+
+    absent = label == 'absent'
+    added = []
     state = {k:v for k,v in supplied.items() if k!='tableStorage'}
     selected = [row for row in pairs if family(row[1])=='create']
     left = typed(binary,path,[s for _,s,_ in selected],state)
@@ -262,8 +296,18 @@ def namespace_only(binary, path, pairs, supplied, outcomes, absent):
         if model['status']=='unsupported':
             require('outputCatalog' not in model,i)
             continue
+        code, result = outcomes[i]
+        # Without tableStorage an ordinary table can still be registered.
+        # Compare its complete logical namespace, columns and persistence.
+        if (model.get('refutation') == 'table-registration' or
+                (code == '00000' and not model['catalogUnchanged']) or
+                (not absent and i in (1257, 1264))):
+            verdict = registration(model, state, (code, result, []), (label, i))
+            if code == '00000':
+                require(verdict == 'created' and absent, ('namespace creation', label, i))
+            added.append([i, code, model.get('refutation', 'created'), model.get('diagnostic', {}).get('code')])
+            continue
         decisions.append(i)
-        code = outcomes[i][0]
         if code=='00000':
             require(model['status']=='valid' and model['catalogUnchanged'] and
                     model['outputCatalog']['tableNamespace']==state['tableNamespace'] and
@@ -271,6 +315,8 @@ def namespace_only(binary, path, pairs, supplied, outcomes, absent):
         else:
             require(model['status']=='invalid' and model['diagnostic']['code']=='postgresql.'+code and
                     'outputCatalog' not in model, ('namespace error',i,code,model.get('diagnostic')))
+    require(len(added) == (8 if absent else 51) and digest(added) == REGISTRATIONS[label],
+            ('namespace registrations', label, added))
     # No allocation, storage method or temporary-schema premise is silently
     # inferred. The supported decision set is pinned separately from errors.
     expected = ('a1172533c3d084786525ac94fdb375567c580e310fddd5e01d2a3fcd38ddfeed' if absent else
@@ -294,12 +340,35 @@ def fresh(binary, path, pairs, outcomes):
                     ('fresh first error',i,s,code,model.get('diagnostic')))
 
 
+def stock_guards(binary, path, db):
+    from check_system_protection_cli import confirm
+    texts = ['ALTER TABLE pg_class ALTER relname SET NOT NULL', 'DROP TABLE IF EXISTS pg_class CASCADE']
+    stock = typed(binary,path,texts,EMPTY)
+    forms = [x['canonical'] for x in stock]
+    prior = confirm(stock[0]['static'])
+    drop = stock[1]['static']
+    require(prior['status']=='unsupported' and prior['diagnostic']['code']=='ddl_shape' and
+            drop['status']=='invalid' and drop['diagnostic']['code']=='postgresql.42501' and
+            drop['profile']=='sqlean-pg16-initial-administration-v0.1' and drop['externalConditions'] and
+            drop['snapshotObligation']==prior['diagnostic'] and drop['evidence']=='none' and
+            'outputCatalog' not in drop, ('stock drop protection',drop))
+    rich = dict(EMPTY,rawModeVariables=['bound'])
+    for state,left in [(EMPTY,stock), (rich,typed(binary,path,texts,rich))]:
+        right = typed(binary,path,forms,state)
+        for sql,form,a,b in zip(texts,forms,left,right,strict=True):
+            require(a['ast']==b['ast'] and a['canonical']==form==b['canonical'] and a['static']==b['static'],
+                    ('stock guard rendering',sql))
+            if state==EMPTY:
+                for text in (sql,form):
+                    require(observe(db,family(sql),text)==('42501',None), ('stock protection',text))
+            else:
+                # In a caller-supplied environment neither command can assume the stock inventory.
+                require(a['static']==prior, ('stock protection escaped profile',sql,a['static']))
+
+
 def guards(binary, path, pairs, contexts):
     # Explicit omissions must not be interpreted as complete empty inventories.
     texts = {i:s for i,s,_ in pairs}
-    stock = typed(binary,path,['ALTER TABLE pg_class ALTER relname SET NOT NULL',
-                              'DROP TABLE IF EXISTS pg_class CASCADE'], EMPTY)
-    require(all(x['static']['status']=='unsupported' for x in stock),'implicit stock lookup under explicit empty tables')
     for key,i,edit in [
         ('alter',730,lambda s:s['relationAlterState'].update(closedNames=[])),
         ('alter',732,lambda s:s['relationAlterState']['relationships'].pop('environment')),
@@ -410,6 +479,8 @@ def main():
             with local_cluster(args.local_bin) as db, db.transaction(force_rollback=True):
                 if setup:
                     db.execute(setup)
+                if label=='absent':
+                    stock_guards(args.binary,path,db)
                 contexts = snapshots(db)
                 outcomes = {}
                 for i,sql,canonical in pairs:
@@ -421,7 +492,7 @@ def main():
                         ('native first errors',label))
                 counts[label] = dict(sorted(Counter(x[0] for x in outcomes.values()).items()))
                 replay(args.binary,path,pairs,contexts,outcomes)
-                namespace_only(args.binary,path,pairs,contexts['create'],outcomes,label=='absent')
+                namespace_only(args.binary,path,pairs,contexts['create'],outcomes,label)
                 if label=='present':
                     controls(args.binary,path,db,contexts['create'])
                     sequence(args.binary,path,db,pairs,contexts,outcomes)
@@ -433,6 +504,61 @@ def main():
                         if key=='alter' or i in (1265,1266,1267,1283,1284,1285,2019,2023):
                             require(bare[i]['status']=='invalid' and bare[i]['diagnostic']['code']=='postgresql.'+outcomes[i][0],
                                     (i,bare[i]['status'],bare[i].get('diagnostic')))
+                        elif i in (2011,2013,2015,2016,2017,2028,2030):
+                            reason = 'aliases' if i in (2011,2028) else 'heap-flag' if i in (2013,2030) else 'on-commit'
+                            require(bare[i]['status']=='invalid' and bare[i]['diagnostic']['code']=='destination.'+reason
+                                    and bare[i]['refutation']=='query-destination'
+                                    and bare[i]['staticContract']['resolution']==reason
+                                    and outcomes[i][0]!='00000', (i,bare[i]))
+                        elif i in (113,2032,2034,2035):
+                            plan = bare[i]['staticContract']
+                            require(sql.startswith('REFRESH ') and outcomes[i][0]=='42P01'
+                                    and bare[i]['status']==plan['status']=='invalid'
+                                    and bare[i]['diagnostic']['code']==plan['obstruction']=='destination.missing_relation'
+                                    and bare[i]['refutation']=='closed-destination-relation'
+                                    and plan['operation']=='refresh' and plan['resolution']=='closed-relations'
+                                    and plan['missingRelation']==plan['target']==['witness_1']
+                                    and not plan['obligations'], (i,bare[i]))
+                        elif i in prepared.GENERATED:
+                            cert = bare[i]['preparedProjection']
+                            require(bare[i]['status'] == 'valid' and bare[i]['externalConditions'] and
+                                    cert['sqlstate'] is None and cert['run'] == (i not in (4899, 4900)) and
+                                    bare[i]['catalogUnchanged'] != cert['run'], (i, bare[i]))
+                            if cert['run']:
+                                require(cert['placement'] and len(cert['after']['stores']) == 1, cert)
+                            else:
+                                require(cert['placement'] is None and cert['after'] is None, cert)
+                        elif i in transitions.EMPTY_PROJECTIONS:
+                            require(outcomes[i][0] == "00000", (i, outcomes[i]))
+                            transitions.empty_projection(bare[i])
+                        elif i in REFUTED:
+                            require(bare[i]['status']=='invalid' and bare[i]['diagnostic']['code']==REFUTED[i] and
+                                    bare[i]['refutation']=='table-declaration' and outcomes[i][0]!='00000', (i,bare[i]))
+                        elif i in PARENT_REFUTED:
+                            require(bare[i]['status']=='invalid' and bare[i]['diagnostic']['code']=='ddl.parent_table'
+                                    and bare[i]['refutation']=='table-parent' and outcomes[i][0]!='00000', (i,bare[i]))
+                        elif i == PLACEMENT:
+                            placed(bare[i])
+                            state, (heaps_after, _) = outcomes[i]
+                            require(state == '00000' and len(heaps_after) == 1 and
+                                    heaps_after[0]['columns'] == [] and
+                                    heaps_after[0]['persistence'] == bare[i]['tableRegistration']['persistence'],
+                                    (i, outcomes[i]))
+                        elif i in ISOLATED:
+                            generated(i, bare[i])
+                            state, (heaps_after, _) = outcomes[i]
+                            require(state == '00000' and len(heaps_after) == 1 and
+                                    heaps_after[0]['columns'] == [] and
+                                    heaps_after[0]['persistence'] == bare[i]['isolatedHeap']['persistence'],
+                                    (i, outcomes[i]))
+                        elif i in lookup.TABLES:
+                            require(lookup.reviewed(i,bare[i])['status']=='unsupported' and
+                                    (bare[i]['definitionLookup']['sqlstate'] or '00000')==outcomes[i][0], (i,bare[i]))
+                        elif i in destinations_check.DESTINATIONS:
+                            require(destinations_check.original(i,bare[i])['status']=='unsupported',i)
+                        elif 'tableDeclarationAction' in bare[i]:
+                            from check_table_declaration_actions_cli import legacy_control
+                            assert legacy_control(bare[i])['status'] == 'unsupported'
                         elif key=='drop':
                             compare(bare[i],outcomes[i],(i,sql),key,EMPTY)
                         else:

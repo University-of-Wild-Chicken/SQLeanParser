@@ -1,0 +1,1218 @@
+{
+  "binaries": {
+    "first": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215",
+    "prior": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+  },
+  "call": "SELECT * FROM loop_probe()",
+  "cases": [
+    {
+      "command": "select",
+      "cte": false,
+      "first": {
+        "astSha256": "411c5df9b29c7da70bdcab2568340b43ab87e0ed8c9e60a3131bada9695f4888",
+        "canonical": "SELECT 2 AS \"x\", 3 AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "query"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "411c5df9b29c7da70bdcab2568340b43ab87e0ed8c9e60a3131bada9695f4888",
+        "canonical": "SELECT 2 AS \"x\", 3 AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "query"
+      },
+      "sql": "SELECT 2 AS x,3 AS y",
+      "target": null,
+      "wrapper": "direct"
+    },
+    {
+      "command": "select",
+      "cte": false,
+      "first": {
+        "astSha256": "7ac92ecf5501d6983f4f57ed615b4a635ee80a9dfe29036573cec59d71512ac2",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY SELECT 2 AS \"x\", 3 AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "returnRows"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "7ac92ecf5501d6983f4f57ed615b4a635ee80a9dfe29036573cec59d71512ac2",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY SELECT 2 AS \"x\", 3 AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "returnRows"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY SELECT 2 AS x,3 AS y; END $$",
+      "target": null,
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "select",
+      "cte": false,
+      "first": {
+        "astSha256": "b1f31b94f711d6fdee3d3de6dcad976c75eedfe9ecfed895ce6fd99c213b9561",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN SELECT 2 AS \"x\", 3 AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQuery"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "b1f31b94f711d6fdee3d3de6dcad976c75eedfe9ecfed895ce6fd99c213b9561",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN SELECT 2 AS \"x\", 3 AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQuery"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN SELECT 2 AS x,3 AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": null,
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "select",
+      "cte": true,
+      "first": {
+        "astSha256": "b288a424b4c9fa4fe8cae385cf07fb92b7db0047b81b29d2dd4261f229fe365c",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (SELECT 2 AS \"x\", 3 AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "query"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "b288a424b4c9fa4fe8cae385cf07fb92b7db0047b81b29d2dd4261f229fe365c",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (SELECT 2 AS \"x\", 3 AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "query"
+      },
+      "sql": "WITH changed(u,v) AS (SELECT 2 AS x,3 AS y) SELECT u AS x,v AS y FROM changed",
+      "target": null,
+      "wrapper": "direct"
+    },
+    {
+      "command": "select",
+      "cte": true,
+      "first": {
+        "astSha256": "0ae2c82c7007a947e57e75f5765714ca236978989e3f705e70fb15eda30689f3",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\"(\"u\", \"v\") AS (SELECT 2 AS \"x\", 3 AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "returnRows"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "0ae2c82c7007a947e57e75f5765714ca236978989e3f705e70fb15eda30689f3",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\"(\"u\", \"v\") AS (SELECT 2 AS \"x\", 3 AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "returnRows"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (SELECT 2 AS x,3 AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": null,
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "select",
+      "cte": true,
+      "first": {
+        "astSha256": "824a015002d61fd4f8826d39735afe1503bb50095df8565b5ccd76085ea5420d",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN WITH \"changed\"(\"u\", \"v\") AS (SELECT 2 AS \"x\", 3 AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQuery"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "824a015002d61fd4f8826d39735afe1503bb50095df8565b5ccd76085ea5420d",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN WITH \"changed\"(\"u\", \"v\") AS (SELECT 2 AS \"x\", 3 AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forQuery"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (SELECT 2 AS x,3 AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": null,
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "4b7f8fc0b91e2fa152f5d8ac6067623820f4b3b4c5dba575331b659bf2d8a633",
+        "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "update"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "4b7f8fc0b91e2fa152f5d8ac6067623820f4b3b4c5dba575331b659bf2d8a633",
+        "canonical": "UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "update"
+      },
+      "sql": "UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "wholeColumns",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "12c1704164a884f05819398dc4fecffd070de2c0fd3035ad0e2f278aa6468e20",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 194 }\n  { position := { offset := 192, line := 1, column := 193 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "wholeColumns",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "7a3ac6391ef2d1e484ddeb1108ccd66e9f9d32b1af0bfbe4aa23314b1fb33be8",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "7a3ac6391ef2d1e484ddeb1108ccd66e9f9d32b1af0bfbe4aa23314b1fb33be8",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "wholeColumns",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "4a076c1e4851c13b729944e569f49492028c9b068c354508d61fca14a72aff85",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "withStatement"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "4a076c1e4851c13b729944e569f49492028c9b068c354508d61fca14a72aff85",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "withStatement"
+      },
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "wholeColumns",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "05589dd839cfdbe9a2c31e67ce4043cc49cb114b9bdc1dc595236876837e64db",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 251 }\n  { position := { offset := 249, line := 1, column := 250 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "wholeColumns",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "5b162f9dd617962a8d4a4e7dbaebab4f1f706c03409670c19485d57be9c6e5ce",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "5b162f9dd617962a8d4a4e7dbaebab4f1f706c03409670c19485d57be9c6e5ce",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN WITH \"changed\"(\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (UPDATE dst SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "wholeColumns",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "60871cb09c3ad62177cf7f9cb3a4b0185a41ab1b4cf95510b8edf1d2dbd09e10",
+        "canonical": "UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "60871cb09c3ad62177cf7f9cb3a4b0185a41ab1b4cf95510b8edf1d2dbd09e10",
+        "canonical": "UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "separateFields",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "18b0d41d888b123864c2b2038b318c5aa6e0755fd183e8ccccf2185b4f6f1398",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 174 }\n  { position := { offset := 172, line := 1, column := 173 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "separateFields",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 233 }\n  { position := { offset := 231, line := 1, column := 232 }, message := \"in PL/pgSQL routine body: 1:51: expected =\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 233 }\n  { position := { offset := 231, line := 1, column := 232 }, message := \"in PL/pgSQL routine body: 1:51: expected =\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "separateFields",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "05d072b77eedfc5de9ac70362d0f47b3b7094062a38f765757a2f36f8a9bc8bb",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "05d072b77eedfc5de9ac70362d0f47b3b7094062a38f765757a2f36f8a9bc8bb",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "separateFields",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "6568332f71d3462aa89ac6bf8b3ac3da51e6e981324e231f52a8f2bccf31b842",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 231 }\n  { position := { offset := 229, line := 1, column := 230 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "separateFields",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 290 }\n  { position := { offset := 288, line := 1, column := 289 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 290 }\n  { position := { offset := 288, line := 1, column := 289 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (UPDATE dst SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "separateFields",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "aeb35cf07035ee6ffa54180d4abe7d3f66edfedb8a2dbbccf3da0cc3fd23e4bd",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "aeb35cf07035ee6ffa54180d4abe7d3f66edfedb8a2dbbccf3da0cc3fd23e4bd",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "groupRow",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "67e743fe9ab8ec2867629dc24e969699c7e035a7c44a8b3024aa783dc8695944",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 182 }\n  { position := { offset := 180, line := 1, column := 181 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "groupRow",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 241 }\n  { position := { offset := 239, line := 1, column := 240 },\n    message := \"in PL/pgSQL routine body: 1:51: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 241 }\n  { position := { offset := 239, line := 1, column := 240 },\n    message := \"in PL/pgSQL routine body: 1:51: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupRow",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "9ef23b668350d6fd33a4dcfaa657ab5ad7050e102d0ec5a794cd858f97fa6f11",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "9ef23b668350d6fd33a4dcfaa657ab5ad7050e102d0ec5a794cd858f97fa6f11",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "groupRow",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "5a0404ddb1247201efe85f51da14730d500ff55e31a726e8d3dc2a1937e7b1b8",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 239 }\n  { position := { offset := 237, line := 1, column := 238 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "groupRow",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 298 }\n  { position := { offset := 296, line := 1, column := 297 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 298 }\n  { position := { offset := 296, line := 1, column := 297 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupRow",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "c62c327ae3e223ce0d2252e0977604c1a0fe95cb7d14c2c3397563a1bf8ae723",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "c62c327ae3e223ce0d2252e0977604c1a0fe95cb7d14c2c3397563a1bf8ae723",
+        "canonical": "UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "groupSelect",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "astSha256": "7026d9adb74bcb52d682c2bd97597e97de572ec0ea3177991fba1ec756192bf5",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 186 }\n  { position := { offset := 184, line := 1, column := 185 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "groupSelect",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": false,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 245 }\n  { position := { offset := 243, line := 1, column := 244 },\n    message := \"in PL/pgSQL routine body: 1:51: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 245 }\n  { position := { offset := 243, line := 1, column := 244 },\n    message := \"in PL/pgSQL routine body: 1:51: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupSelect",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "70f0120142596a826e92272e3b6c2b9edaee201c9d8902bbb2295d1ab42b5b7c",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "70f0120142596a826e92272e3b6c2b9edaee201c9d8902bbb2295d1ab42b5b7c",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "groupSelect",
+      "wrapper": "direct"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "astSha256": "82f9c628b677e14a444c0c2c3147dcfa6210eabe8c5191adf3e1d23fc2995101",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (UPDATE \"dst\" SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 243 }\n  { position := { offset := 241, line := 1, column := 242 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "groupSelect",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "update",
+      "cte": true,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 302 }\n  { position := { offset := 300, line := 1, column := 301 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 302 }\n  { position := { offset := 300, line := 1, column := 301 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (UPDATE dst SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupSelect",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "1db3ed8292f1777ecff82be08f3f6da08308ef5552a99290e05b096169d7a437",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "insert"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "1db3ed8292f1777ecff82be08f3f6da08308ef5552a99290e05b096169d7a437",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "insert"
+      },
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "wholeColumns",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "3b47ff2fd8282564f547dd94e7578836e9457989c7d11be9fb2179468a0fce51",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 240 }\n  { position := { offset := 238, line := 1, column := 239 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "wholeColumns",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "638d2452217fb96854d23bd591775c7429217430531e919f7ab8ef3b31242b7f",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "638d2452217fb96854d23bd591775c7429217430531e919f7ab8ef3b31242b7f",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "wholeColumns",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "2e5027983d2ba4b1565d0b02ba71009b80b9ea44adfcca164b0eb148fac94bcc",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "withStatement"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "2e5027983d2ba4b1565d0b02ba71009b80b9ea44adfcca164b0eb148fac94bcc",
+        "canonical": "WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "withStatement"
+      },
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "wholeColumns",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "6689af1f0e67f1df20924a28b4c7e630eacd827c89bbbdd667c9854f6c5e04dc",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 297 }\n  { position := { offset := 295, line := 1, column := 296 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "wholeColumns",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "f00a91fdf81760c53429c968972de324906b0366dfa8b13dd428c4e9828d884e",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "f00a91fdf81760c53429c968972de324906b0366dfa8b13dd428c4e9828d884e",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN WITH \"changed\"(\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\" = ROW(2), \"a\" = ARRAY[CAST(ROW(3) AS \"cell\")] RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\" LOOP \"vx\" := \"r\".\"x\"; \"vy\" := \"r\".\"y\"; RETURN NEXT; END LOOP; END; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "forRows"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c = ROW(2), a = ARRAY[ROW(3)::cell] RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "wholeColumns",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "f909b3df4196a3ec115f2b4c036bffdca43cc25de16a36d54061ef8d709b02ef",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "f909b3df4196a3ec115f2b4c036bffdca43cc25de16a36d54061ef8d709b02ef",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "separateFields",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "ad0ed7f491760e97b3759f176d97dff65b3ab74276bfd4802707b00908cc422c",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 220 }\n  { position := { offset := 218, line := 1, column := 219 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "separateFields",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 279 }\n  { position := { offset := 277, line := 1, column := 278 }, message := \"in PL/pgSQL routine body: 1:97: expected =\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 279 }\n  { position := { offset := 277, line := 1, column := 278 }, message := \"in PL/pgSQL routine body: 1:97: expected =\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "separateFields",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "e7b3029795bd88fe3f9c9ea7239744c2ddeb36ed0bce7a8d42b3c875423f1254",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "e7b3029795bd88fe3f9c9ea7239744c2ddeb36ed0bce7a8d42b3c875423f1254",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "separateFields",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "aa1390ff2a4baa5602b1687da16c12cae1503b2ca483a506ec4122f127ab7bfb",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET \"c\".\"x\" = 2, \"a\"[1].\"x\" = 3 RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 277 }\n  { position := { offset := 275, line := 1, column := 276 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "separateFields",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 336 }\n  { position := { offset := 334, line := 1, column := 335 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 336 }\n  { position := { offset := 334, line := 1, column := 335 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET c.x=2, a[1].x=3 RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "separateFields",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "e0fdaf04336ca25fc943f5385ba9181b3458485e7790a5069d952da2b5235528",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "e0fdaf04336ca25fc943f5385ba9181b3458485e7790a5069d952da2b5235528",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "groupRow",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "4a41c62f30f7236e1f29c8ff0ea0b45df51280ce9e6e76996ddb8571fd1376bf",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 228 }\n  { position := { offset := 226, line := 1, column := 227 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "groupRow",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 287 }\n  { position := { offset := 285, line := 1, column := 286 },\n    message := \"in PL/pgSQL routine body: 1:97: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 287 }\n  { position := { offset := 285, line := 1, column := 286 },\n    message := \"in PL/pgSQL routine body: 1:97: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupRow",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "8d543d1ac3169941ab017698345b5aa9654c6efbc618fbd5344c25b21887275a",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "8d543d1ac3169941ab017698345b5aa9654c6efbc618fbd5344c25b21887275a",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "groupRow",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "0bbbaca2e1e25c02c119e369c11308c810d2734c755f840085090ee22130db2b",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = ROW(2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 285 }\n  { position := { offset := 283, line := 1, column := 284 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "groupRow",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 344 }\n  { position := { offset := 342, line := 1, column := 343 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 344 }\n  { position := { offset := 342, line := 1, column := 343 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = ROW(2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupRow",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "7b65c15e2aa4d8802631d695d92ebc27f618aca035d8d9ede3cf5caa61ad3280",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "7b65c15e2aa4d8802631d695d92ebc27f618aca035d8d9ede3cf5caa61ad3280",
+        "canonical": "INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y",
+      "target": "groupSelect",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "astSha256": "d69001addbf79d64772bd43454a89318effdcbc188e524446b8e281d0b7927b7",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 232 }\n  { position := { offset := 230, line := 1, column := 231 },\n    message := \"in PL/pgSQL routine body: 1:21: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y; END $$",
+      "target": "groupSelect",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": false,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 291 }\n  { position := { offset := 289, line := 1, column := 290 },\n    message := \"in PL/pgSQL routine body: 1:97: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 291 }\n  { position := { offset := 289, line := 1, column := 290 },\n    message := \"in PL/pgSQL routine body: 1:97: expected identifier\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupSelect",
+      "wrapper": "recordFor"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "d1e9c95139da950dd74c78c7c82caa912e1af7b87f8e301e38056594ba40c0e1",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "native": "00000",
+      "prior": {
+        "astSha256": "d1e9c95139da950dd74c78c7c82caa912e1af7b87f8e301e38056594ba40c0e1",
+        "canonical": "WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\";",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationTree"
+      },
+      "sql": "WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed",
+      "target": "groupSelect",
+      "wrapper": "direct"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "astSha256": "948ff1fe250bd3e5adc2bdaa44351ae148908890446af051cdb4172c413a16bf",
+        "canonical": "CREATE FUNCTION \"loop_probe\"() RETURNS TABLE (\"vx\" INTEGER, \"vy\" INTEGER) LANGUAGE plpgsql AS 'BEGIN RETURN QUERY WITH \"changed\" (\"u\", \"v\") AS (INSERT INTO \"dst\" (\"id\") VALUES (1) ON CONFLICT (\"id\") DO UPDATE SET (\"c\".\"x\", \"a\"[1].\"x\") = (SELECT 2, 3) RETURNING (\"c\").\"x\" AS \"x\", ((\"a\")[1]).\"x\" AS \"y\") SELECT \"u\" AS \"x\", \"v\" AS \"y\" FROM \"changed\"; END';",
+        "nativeCanonical": "00000",
+        "roundTrip": true,
+        "status": "typed",
+        "tag": "mutationRows"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 289 }\n  { position := { offset := 287, line := 1, column := 288 },\n    message := \"in PL/pgSQL routine body: 1:43: expected select\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed; END $$",
+      "target": "groupSelect",
+      "wrapper": "returnQuery"
+    },
+    {
+      "command": "upsert",
+      "cte": true,
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 348 }\n  { position := { offset := 346, line := 1, column := 347 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "native": "00000",
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 348 }\n  { position := { offset := 346, line := 1, column := 347 },\n    message := \"in PL/pgSQL routine body: 1:35: reserved keyword cannot head a PostgreSQL name expression\" }",
+        "exit": 3,
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION loop_probe() RETURNS TABLE (vx int,vy int) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN WITH changed(u,v) AS (INSERT INTO dst(id) VALUES (1) ON CONFLICT(id) DO UPDATE SET (c.x,a[1].x) = (SELECT 2,3) RETURNING (c).x AS x,(a[1]).x AS y) SELECT u AS x,v AS y FROM changed LOOP vx:=r.x; vy:=r.y; RETURN NEXT; END LOOP; END $$",
+      "target": "groupSelect",
+      "wrapper": "recordFor"
+    }
+  ],
+  "counts": {
+    "direct": {
+      "first": 18,
+      "native": 18,
+      "prior": 18
+    },
+    "recordFor": {
+      "first": 6,
+      "native": 18,
+      "prior": 6
+    },
+    "returnQuery": {
+      "first": 18,
+      "native": 18,
+      "prior": 2
+    }
+  },
+  "pins": {
+    "first": "9019922f9a06dcfff4547bf0b316e7c875385e9b5170d14d65d278133112a9d5",
+    "prior": "c4ff95b22e4a957e40a7e799e0a2a2c65f70b1e79edf4214d455b178de1c1aaa",
+    "source": "30fa50de54cca7feb5ca23290fbd122316d300530a17e4a22bddc2c6dea5d061"
+  },
+  "postgres": 160015,
+  "setup": [
+    "CREATE ROLE probe_runner NOLOGIN",
+    "CREATE SCHEMA typed_probe AUTHORIZATION probe_runner",
+    "SET LOCAL ROLE probe_runner",
+    "SET LOCAL search_path = typed_probe, pg_catalog",
+    "CREATE TYPE cell AS (x int)",
+    "CREATE TABLE dst(id int PRIMARY KEY, c cell, a cell[])",
+    "INSERT INTO dst(id) VALUES (1)"
+  ],
+  "store": "SELECT id,(c).x,(a[1]).x,array_lower(a,1),array_upper(a,1) FROM dst"
+}

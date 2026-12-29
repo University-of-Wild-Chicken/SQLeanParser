@@ -1,0 +1,10 @@
+{
+  "tables": [],
+  "routineRegistry": {
+    "searchPath": ["public"],
+    "definitions": [
+      "CREATE FUNCTION public.jsonb_delete(jsonb, text[]) RETURNS integer LANGUAGE SQL AS $$SELECT 99$$",
+      "CREATE FUNCTION public.jsonb_delete(jsonb, VARIADIC varchar[]) RETURNS integer LANGUAGE SQL AS $$SELECT 99$$"
+    ]
+  }
+}

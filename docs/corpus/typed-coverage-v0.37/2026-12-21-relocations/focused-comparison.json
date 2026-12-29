@@ -1,0 +1,264 @@
+{
+  "afterParserSha256": "bee3e460cd47e855396e9cd9b43bcfff6bc2bcf7ae68e67259f48596d1f59177",
+  "beforeParserSha256": "24473c417ee01d808e03744d44ed8809f58e35ff39cba37161e2b6b851e43e6e",
+  "checks": {
+    "address_lookup": {
+      "after": {
+        "invalid": 520,
+        "unsupported": 194,
+        "valid": 294
+      },
+      "baselineObservations": [
+        "Passed 1,008 supplied contexts for 260 generated pairs on PostgreSQL 16.15 (285 valid, 519 invalid, 204 unsupported), plus description changes and inventory guards."
+      ],
+      "before": {
+        "invalid": 519,
+        "unsupported": 204,
+        "valid": 285
+      },
+      "candidateObservations": [
+        "Passed 1,008 supplied contexts for 260 generated pairs on PostgreSQL 16.15 (294 valid, 520 invalid, 194 unsupported), plus description changes and inventory guards."
+      ],
+      "priorScriptSha256": "738ac619636f8e3d0bc084cb0f4bf3479c00ecb2ba124f433d65f9d14c8fb4e8",
+      "resolved": 10,
+      "script": "scripts/check_address_lookup_cli.py",
+      "scriptSha256": "4406b60f13361d05984604012958e3764d2d869dbe7452b0d2a9b2cd6c0627fc"
+    },
+    "partial_moves": {
+      "after": {
+        "invalid": 1328,
+        "unsupported": 40,
+        "valid": 102
+      },
+      "baselineObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 1,290 refused and 138 deferred."
+      ],
+      "before": {
+        "invalid": 1290,
+        "unsupported": 138,
+        "valid": 42
+      },
+      "candidateObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 60 moved, 1,328 refused and 40 deferred."
+      ],
+      "priorScriptSha256": "6307e6bf331a3a9b23ddb4c358f91d4bd1181ffd6c27c8c310f2c492c18e36f1",
+      "resolved": 98,
+      "script": "scripts/check_partial_moves_cli.py",
+      "scriptSha256": "08dfcd6a1965e375c0057c9a127cde7f9cc7a9f88917142ef0ee7a6e3b2deec3"
+    },
+    "plpgsql_stream_transfer": {
+      "after": {
+        "invalid": 552,
+        "unsupported": 0,
+        "valid": 204
+      },
+      "baselineObservations": [
+        "PL/pgSQL stream transfers 756 {('sequence', '00000'): 60, ('sequence', '22004'): 120, ('sequence', '2200H'): 24, ('sequence', '42804'): 48, ('sequence', '42809'): 24, ('sequence', '42P01'): 24, ('series-map', '00000'): 144, ('series-map', '42725'): 18, ('series-map', '42804'): 240, ('series-map', '42883'): 54} 50abd77c924ed6208aeef602e9b6609fb45e0a637ecf984066a134d576e1efc9 454aef893234874a588264b525f102fd35514ce626cd72b25ec255813a63dacf"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 756,
+        "valid": 0
+      },
+      "byStage": [
+        {
+          "cases": 60,
+          "sqlstate": "00000",
+          "stage": "sequence"
+        },
+        {
+          "cases": 120,
+          "sqlstate": "22004",
+          "stage": "sequence"
+        },
+        {
+          "cases": 24,
+          "sqlstate": "2200H",
+          "stage": "sequence"
+        },
+        {
+          "cases": 48,
+          "sqlstate": "42804",
+          "stage": "sequence"
+        },
+        {
+          "cases": 24,
+          "sqlstate": "42809",
+          "stage": "sequence"
+        },
+        {
+          "cases": 24,
+          "sqlstate": "42P01",
+          "stage": "sequence"
+        },
+        {
+          "cases": 144,
+          "sqlstate": "00000",
+          "stage": "series-map"
+        },
+        {
+          "cases": 18,
+          "sqlstate": "42725",
+          "stage": "series-map"
+        },
+        {
+          "cases": 240,
+          "sqlstate": "42804",
+          "stage": "series-map"
+        },
+        {
+          "cases": 54,
+          "sqlstate": "42883",
+          "stage": "series-map"
+        }
+      ],
+      "candidateObservations": [
+        "PL/pgSQL stream transfers 756 {('sequence', '00000'): 60, ('sequence', '22004'): 120, ('sequence', '2200H'): 24, ('sequence', '42804'): 48, ('sequence', '42809'): 24, ('sequence', '42P01'): 24, ('series-map', '00000'): 144, ('series-map', '42725'): 18, ('series-map', '42804'): 240, ('series-map', '42883'): 54} 50abd77c924ed6208aeef602e9b6609fb45e0a637ecf984066a134d576e1efc9 454aef893234874a588264b525f102fd35514ce626cd72b25ec255813a63dacf"
+      ],
+      "native": {
+        "00000": 204,
+        "22004": 120,
+        "2200H": 24,
+        "42725": 18,
+        "42804": 288,
+        "42809": 24,
+        "42883": 54,
+        "42P01": 24
+      },
+      "resolved": 756,
+      "script": "scripts/check_plpgsql_stream_transfer_cli.py",
+      "scriptSha256": "c0ed611d1da3f26d7dda4acf459e4989c2bc76202ea6db28029cf40e95bb510f"
+    },
+    "polymorphic_predicates": {
+      "after": {
+        "invalid": 1131,
+        "unsupported": 0,
+        "valid": 541
+      },
+      "baselineObservations": [
+        "Range predicates 1672 {'sql': {'00000': 425, '42702': 80, '42703': 161, '42804': 318, '42883': 80, '42P01': 160, '42P10': 80}, 'plpgsql': {'00000': 89, '22003': 2, '42702': 17, '42703': 38, '42804': 66, '42883': 19, '42P01': 34, '42P10': 17}, 'record': {'00000': 27, '42701': 12, '42702': 12, '42703': 12, '42804': 13, '42P13': 10}} c6ae25d682695ec447c948a7975d4b103d219f448dbeca850bfff6228faf8885"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1672,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 89,
+          "22003": 2,
+          "42702": 17,
+          "42703": 38,
+          "42804": 66,
+          "42883": 19,
+          "42P01": 34,
+          "42P10": 17
+        },
+        "record": {
+          "00000": 27,
+          "42701": 12,
+          "42702": 12,
+          "42703": 12,
+          "42804": 13,
+          "42P13": 10
+        },
+        "sql": {
+          "00000": 425,
+          "42702": 80,
+          "42703": 161,
+          "42804": 318,
+          "42883": 80,
+          "42P01": 160,
+          "42P10": 80
+        }
+      },
+      "candidateObservations": [
+        "Range predicates 1672 {'sql': {'00000': 425, '42702': 80, '42703': 161, '42804': 318, '42883': 80, '42P01': 160, '42P10': 80}, 'plpgsql': {'00000': 89, '22003': 2, '42702': 17, '42703': 38, '42804': 66, '42883': 19, '42P01': 34, '42P10': 17}, 'record': {'00000': 27, '42701': 12, '42702': 12, '42703': 12, '42804': 13, '42P13': 10}} c6ae25d682695ec447c948a7975d4b103d219f448dbeca850bfff6228faf8885"
+      ],
+      "native": {
+        "00000": 541,
+        "22003": 2,
+        "42701": 12,
+        "42702": 109,
+        "42703": 211,
+        "42804": 397,
+        "42883": 99,
+        "42P01": 194,
+        "42P10": 97,
+        "42P13": 10
+      },
+      "resolved": 1672,
+      "script": "scripts/check_polymorphic_predicates_cli.py",
+      "scriptSha256": "f1c21d20b6f3ad3a32d9bff60707fe6f2c11b48ae3fc21154cef69de167a3acc"
+    },
+    "privilege_scope": {
+      "after": {
+        "invalid": 369,
+        "unsupported": 0,
+        "valid": 438
+      },
+      "baselineObservations": [
+        "Privilege scope 807 {'00000': 438, '0LP01': 72, '42501': 222, '42703': 21, '42809': 54} 384"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 807,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Privilege scope 807 {'00000': 438, '0LP01': 72, '42501': 222, '42703': 21, '42809': 54} 384"
+      ],
+      "native": {
+        "00000": 438,
+        "0LP01": 72,
+        "42501": 222,
+        "42703": 21,
+        "42809": 54
+      },
+      "resolved": 807,
+      "script": "scripts/check_privilege_scope_cli.py",
+      "scriptSha256": "05a2f5be5b956e5b51e856918636e8cd94075053171b0ba78c0fcd829378ae68"
+    },
+    "schema_relocation": {
+      "after": {
+        "invalid": 139,
+        "unsupported": 0,
+        "valid": 148
+      },
+      "baselineObservations": [
+        "Namespace relocations 287 {'00000': 148, '42501': 54, '42710': 33, '42723': 18, '42809': 6, '42883': 28} 93345e5c2911fd91992e9ca6784511cfb15f34f5d8b88f2705114824f4565a4e"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 287,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Namespace relocations 287 {'00000': 148, '42501': 54, '42710': 33, '42723': 18, '42809': 6, '42883': 28} 93345e5c2911fd91992e9ca6784511cfb15f34f5d8b88f2705114824f4565a4e"
+      ],
+      "native": {
+        "00000": 148,
+        "42501": 54,
+        "42710": 33,
+        "42723": 18,
+        "42809": 6,
+        "42883": 28
+      },
+      "resolved": 287,
+      "script": "scripts/check_schema_relocation_cli.py",
+      "scriptSha256": "ea941beb1e1323b19ddec8669a0f2043aafd8a98cf4cb0753e4f5ca0ba89a24a"
+    }
+  },
+  "countedChecks": [
+    "schema_relocation",
+    "privilege_scope",
+    "polymorphic_predicates",
+    "plpgsql_stream_transfer"
+  ],
+  "netReduction": 3522,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 3522,
+  "scope": "The four new comparisons contribute to the total. The prior schema move and address comparisons are shown separately because cases recur.",
+  "unit": "One invocation or statement per supplied context in each comparison. Source and canonical spellings count together."
+}

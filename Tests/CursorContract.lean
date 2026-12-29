@@ -1,4 +1,4 @@
-import SQLean.CursorContract.Checker
+import SQLean.StatementContract
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
 import Tests.Support
@@ -53,12 +53,23 @@ def cursorContractTests : IO Unit := do
   let _ ← step forward "FETCH 0 c"
   let (advanced, _) ← step forward "FETCH FIRST c"
   let _ ← step advanced "MOVE BACKWARD 0 c"
-  let cases := [(idle, "DECLARE x CURSOR FOR SELECT 1", "cursor_transaction"),
+  SQLean.Tests.assert (advanced.cursors.head?.any (·.rowNumber == some 1)) "FETCH FIRST on VALUES"
+  let (second, _) ← step advanced "FETCH ABSOLUTE 2 c"
+  SQLean.Tests.assert (second.cursors.head?.any (·.rowNumber == some 2)) "forward absolute movement"
+  let (past, _) ← step second "FETCH ABSOLUTE 3 c"
+  SQLean.Tests.assert (past.cursors.head?.any (·.position == .after)) "past result"
+  let _ ← step past "FETCH ABSOLUTE 4 c"
+  let (empty, _) ← step active "DECLARE e NO SCROLL CURSOR FOR SELECT 1 WHERE FALSE"
+  let (atEnd, _) ← step empty "FETCH NEXT e"
+  let _ ← step atEnd "FETCH ABSOLUTE 2 e"
+  let cases := [(second, "FETCH ABSOLUTE 2 c", "cursor_no_scroll"),
+    (past, "FETCH ABSOLUTE 3 c", "cursor_no_scroll"),
+    (atEnd, "FETCH ABSOLUTE 1 e", "cursor_no_scroll"), (idle, "DECLARE x CURSOR FOR SELECT 1", "cursor_transaction"),
     (active, "DECLARE x ASENSITIVE INSENSITIVE CURSOR FOR SELECT 1", "cursor_options"),
     (active, "DECLARE x NO SCROLL SCROLL CURSOR FOR SELECT 1", "cursor_options"),
     (opened, sql, "cursor_duplicate"), (closed, "FETCH cur", "cursor_missing"), (closed, "CLOSE cur", "cursor_missing"),
     (forward, "FETCH BACKWARD 0 c", "cursor_no_scroll"), (forward, "FETCH LAST c", "cursor_no_scroll"),
-    (advanced, "FETCH 0 c", "cursor_scroll_evidence"),
+    (advanced, "FETCH 0 c", "cursor_no_scroll"),
     ({forward with transaction := .failed}, "CLOSE ALL", "cursor_failed_transaction")]
   for (s, text, code) in cases do
     let c ← cursor text
@@ -67,6 +78,26 @@ def cursorContractTests : IO Unit := do
     | _ => throw (IO.userError text)
   for text in [sql,"FETCH NEXT FROM cur","MOVE FORWARD 1 IN cur","CLOSE ALL"] do
     expectError text (Advanced.parseSQLite text)
+  let inventory : Portals.Inventory := ⟨true,false,[⟨"c",false⟩]⟩
+  let ctx : StatementContract.Context := {cursorPortals := some inventory}
+  for text in ["CLOSE c","MOVE NEXT c","FETCH RELATIVE 1 c"] do
+    let _ ← expectOk text ((StatementContract.parsePostgreSQL ctx text).mapError reprStr)
+  for text in ["FETCH PRIOR c","FETCH FIRST c","CLOSE missing"] do
+    expectError text (StatementContract.parsePostgreSQL ctx text)
+  let _ ← expectOk "universal close" ((StatementContract.parsePostgreSQL {} "CLOSE ALL").mapError reprStr)
+  expectError "failed transaction" (StatementContract.parsePostgreSQL {transactionState := .failed {}} "CLOSE ALL")
+  let control : TransactionControlContract.State := ⟨.failed,"postgres",[],[],[],[],[],[]⟩
+  expectError "aborted control" (StatementContract.parsePostgreSQL {transactionControl := some control} "CLOSE ALL")
+  let ordinary := "DECLARE c CURSOR FOR SELECT count(*)"
+  let missing : StatementContract.Context := {}
+  let registered := {missing with transactionControl := some {control with transaction := .idle}}
+  match StatementContract.parsePostgreSQL registered ordinary with
+  | .error (.typed (.contract (.invalid d))) => SQLean.Tests.assert (d.code == "postgresql.25P01") ordinary
+  | _ => throw (IO.userError "idle cursor without a transaction")
+  for (input, text) in [(missing, ordinary), (registered, "DECLARE c CURSOR WITH HOLD FOR SELECT 1")] do
+    match StatementContract.parsePostgreSQL input text with
+    | .error (.typed (.contract (.unsupported _))) => pure ()
+    | _ => throw (IO.userError text)
   expectError "missing cursor state" (CursorContract.check .basicV37 [] [] none cmd)
   return ()
 

@@ -1,0 +1,275 @@
+{
+  "aliasChecks": 24,
+  "aliasControls": 6,
+  "assuranceChecks": 992,
+  "binarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+  "corrections": [
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-12-32 1230-05:30'::date AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-13-1 123456-05:30'::date AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-01-00T123456-12:34'::date AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '0 jan 24'::date AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '0 jan 24 BC'::date AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-12-32 1230-05:30'::timestamp AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-13-1 123456-05:30'::timestamp AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-01-00T123456-12:34'::timestamp AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '0 jan 24'::timestamp AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '0 jan 24 BC'::timestamp AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-12-32 1230-05:30'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-13-1 123456-05:30'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '2024-01-00T123456-12:34'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '0 jan 24'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22007",
+      "before": "22008",
+      "sql": "SELECT '0 jan 24 BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59.9999999Z'::timestamp AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59.9999999Z BC'::timestamp AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59.9999999 UTC'::timestamp AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59.9999999 UTC BC'::timestamp AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59.9999999-00:01'::timestamp AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59.9999999-00:01 BC'::timestamp AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 24:00:00Z'::timestamp AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 24:00:00Z BC'::timestamp AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 24:00:00 UTC'::timestamp AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 24:00:00 UTC BC'::timestamp AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 24:00:00-00:01'::timestamp AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 24:00:00-00:01 BC'::timestamp AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59.9999999Z'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59.9999999Z BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59.9999999 UTC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59.9999999 UTC BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59.9999999-00:01'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59.9999999-00:01 BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 24:00:00Z'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 24:00:00Z BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 24:00:00 UTC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 24:00:00 UTC BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 24:00:00-00:01'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 24:00:00-00:01 BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '294277/1/1 00:00:00+01'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '01/01/294277 00:00:00+01'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '294277-1-1 00:00:00+01'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '11/23/4714 23:59:59-00:01 BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22008",
+      "sql": "SELECT '4714/11/23 23:59:59-00:01 BC'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '12/31/294276 23:59:59-00:01'::timestamp with time zone AS v"
+    },
+    {
+      "after": "22008",
+      "before": "00000",
+      "sql": "SELECT '11/24/4714 00:00:00+01 BC'::timestamp with time zone AS v"
+    }
+  ],
+  "driverSha256": "89eca358a4a379ca7c90444d5c6652f9c298875373d338da22079edd2c17dfe1",
+  "executableSha256": "62434aed270c3590bd895f8f780ee74a67e24495b8b62919cc442f8cee87065f",
+  "helperSha256": "f95496d9fb7c2f4c2fc385bc5721c529c0e44f4e5be21eee9f8f0ee5a65996da",
+  "nativeParseAttempts": 1640,
+  "nativeSha256": "d953acbc47300d043ff5b7022dea8c9e5e4f2389204f1e27935b666a393b61ab",
+  "pairs": 820,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+  "priorReportsSha256": "b165bc4156ee1b4a27c49cd03a028a80490370103bdcd0e3a8020ca58143d75c",
+  "reportsSha256": "859da892bbd51ea6899abd3305eb00793984065c7902419313c16507912afd86",
+  "serverVersion": 160015,
+  "sourcesSha256": "207713eb5525b1d1b4ae109f592c3c4e6effaab3eb1f9d2801e9b310a0bb7c76",
+  "states": {
+    "date/00000": 135,
+    "date/22007": 51,
+    "date/22008": 60,
+    "date/22009": 14,
+    "date/22023": 3,
+    "timestamp/00000": 132,
+    "timestamp/22007": 51,
+    "timestamp/22008": 75,
+    "timestamp/22009": 14,
+    "timestamp/22023": 3,
+    "timestamptz/00000": 137,
+    "timestamptz/22007": 51,
+    "timestamptz/22008": 77,
+    "timestamptz/22009": 14,
+    "timestamptz/22023": 3
+  },
+  "transitionsPerProfile": {
+    "00000/22008": 14,
+    "22008/00000": 17,
+    "22008/22007": 15,
+    "unchanged": 132,
+    "unsupported/invalid": 311,
+    "unsupported/valid": 331
+  }
+}

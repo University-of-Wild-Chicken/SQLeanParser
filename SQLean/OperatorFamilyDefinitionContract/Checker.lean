@@ -9,6 +9,21 @@ open Advanced SelectContract
 open Lean (FromJson ToJson Json fromJson? toJson)
 deriving instance FromJson, ToJson for Method, Operator, Family, ClassRow, Member, State
 
+deriving instance FromJson, ToJson for NamespaceInventory, Access
+
+/-- The compact lookup profile only applies by itself. A full or legacy
+operator family inventory retains its original interpretation. -/
+def accessOnly (doc : Json) : Bool :=
+  (doc.getObjVal? "operatorFamilyAccess").isOk &&
+    ["operatorFamilyDefinitionState","operatorFamilyState","conversionState"].all
+      (fun key => (doc.getObjVal? key).isOk == false)
+
+def readAccess (doc : Json) : Except String Access := do
+  let obj ← doc.getObjVal? "operatorFamilyAccess"
+  let a : Access ← fromJson? obj
+  unless toJson a == obj do throw "Unexpected or missing operator family lookup fields"
+  return a
+
 def decode (source : String) : Except String (Option State) := do
   let doc ← (← Json.parse source).getObj?
   let some j := doc.get? "operatorFamilyDefinitionState" | return none

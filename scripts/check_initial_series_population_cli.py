@@ -12,6 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from audit_application_contracts import observe
+import check_materialization_transitions_cli as transitions
 from check_assurance_cli import EXE
 from check_initial_catalog_select_cli import direct
 from check_initial_expressions_cli import typed
@@ -125,7 +126,14 @@ def check(conn, binary, explicit):
             reply, replay = typed(binary, text)
             require(reply == result and replay == canonical, (text, reply, result))
             snapshot, normalized = typed(binary, text, explicit)
+            if index < 16:
+                from check_initial_standalone_destinations_cli import confirm
+                snapshot = confirm(snapshot, result)
+            if index in (16, 17, 18):
+                snapshot = transitions.confirm(snapshot, "00000")
             require(snapshot["status"] == "unsupported" and normalized == canonical and
+                    snapshot["staticContract"]["kind"] == "destination-prerequisites" and
+                    snapshot["staticContract"]["obligations"] and
                     "symbolicPopulation" not in snapshot, (text, snapshot))
             snapshots.append(snapshot)
             if index < len(CASES):
@@ -163,7 +171,10 @@ def check(conn, binary, explicit):
         require(obs[0] == obs[1], (sql, canonical, obs))
         records.append([sql, canonical, obs[0]])
     require(digest(records) == "e2b21adcac215669457cd3218d510b0d11b14e9cde6010087950d40d67bac927", ("PostgreSQL observations changed", digest(records)))
-    require(digest(snapshots) == "758073cec45e36d14fa85a213bf52264f3d8f700522ef136cdeabb3a9514331a",
+    earlier = [{k: v for k, v in s.items() if k != "staticContract"} for s in snapshots]
+    require(digest(earlier) == "758073cec45e36d14fa85a213bf52264f3d8f700522ef136cdeabb3a9514331a",
+            ("Supplied schema judgments changed", digest(earlier)))
+    require(digest(snapshots) == "82be8d03b23b0550da6e5319dcedd31fb8272aa8f58981e1bef8da2daa4bca58",
             ("Supplied schema behavior changed", digest(snapshots)))
     require(digest(evidence) == "cc8cd4e2cd53135a09a8594a2048dd7b138cebe8c22b07496b8d17033202c863",
             ("Symbolic terms changed", digest(evidence)))

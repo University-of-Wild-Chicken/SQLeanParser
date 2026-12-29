@@ -1,0 +1,672 @@
+{
+  "binarySha256": "ade618e7cf3d2a2baddfe13dfe0240fca7b2691852738d3aad1954a840504ddc",
+  "counts": {
+    "invalid": 43,
+    "valid": 23
+  },
+  "pairsSha256": "f6db132b1701fa49eee974b656d7be0c1c57c3800dde652b2c15fab36c0292b4",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "0016a57b2da89d8a847ad650fdb7928c6dece5081e7d59cb2f0cdecbf3a119e2",
+      "compact": "valid",
+      "compactSha256": "1f2e785f3bdea2c09888ecce65462491a6d9f9c89745f9f50ac2145e95790de9",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "b29c5974e477f8051fd818e0d1dc553b34f269b3cedae8a91dc0261c0997eac2"
+    },
+    {
+      "canonicalSha256": "66c7d231e7d706d21d3b0754c3eb0ac18ec1a3deada61cb036a3974ef5b43040",
+      "compact": "valid",
+      "compactSha256": "0cfe8ba74bdcd151be160183cdd411c0f136be72d37d04e9d5edcc2ed0096d96",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "36fc555f89c1c63d9f794011587277e5ff8ee45fdadd5e41dd904c6f30cca7e7"
+    },
+    {
+      "canonicalSha256": "05755713383190d1c73487d2ef062a3479777ad706cd23fec28ed79215507fe6",
+      "compact": "valid",
+      "compactSha256": "47d0b9f0fd376cb9cd2c990a9804163022e077ba19102f96ccdeb0b800cddbb9",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "5e1a71b547a47d12882ca20fc02ffe1a25911f643db2e92659b249005a3760c7"
+    },
+    {
+      "canonicalSha256": "0c66790d9b4fb99fbba5484e9a2a491fbdb41a9833f1073c98a1558cf79aa014",
+      "compact": "invalid",
+      "compactSha256": "923a7996b3b5f0c8486cc5dde0054470c9bd55c0344246cf43c1843afc9fb1d4",
+      "diagnostic": "postgresql.3F000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "3F000",
+      "sqlSha256": "2d4d767163a03da99c34905b8ec7ce8f24f2e546832de4491b882466a3c1b6dd"
+    },
+    {
+      "canonicalSha256": "0ae8d26fa040782f7f076c44d30863eb3847818d3f6f70c6b36c0373bef3bbee",
+      "compact": "invalid",
+      "compactSha256": "859b6f6d6a4632e0e5a867656bb0d78b4d6352d080a787bbc462e0c2a571ec12",
+      "diagnostic": "postgresql.XX000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "XX000",
+      "sqlSha256": "7524aae057e1b1e16f38ec1e77d92a1fcbc235af5b15f6ace01eab19a25f8dce"
+    },
+    {
+      "canonicalSha256": "13a54563872b45c0245e6a9c218ca78fe163be41bcc26da6f61131eaaa460dbb",
+      "compact": "valid",
+      "compactSha256": "e74c81a3b539335cce3d45435f44e6ffcae4f2e68180f65aa9e954e459585d06",
+      "diagnostic": null,
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "3F000",
+      "sqlSha256": "c2dae498a5e1f33cd08a390a9c47620a5b3c706885acd5d98f4f6383a0ce8ec0"
+    },
+    {
+      "canonicalSha256": "6b89cdbc0bc0bd37fe07219a7ec3ffd920293418a72ce159944154e243033127",
+      "compact": "invalid",
+      "compactSha256": "658e1d36c6af5f29537857a1915048a752c645f698babbb1b5f5955ddbbb25ef",
+      "diagnostic": "postgresql.42601",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42601",
+      "sqlSha256": "766925f698fd00ff000a62cdb5c3ecbf2b3f3a66c82795eb153a224e62306bfc"
+    },
+    {
+      "canonicalSha256": "53a338a88dd3b0a9acf174af9c74b227aefb8fabfc9d2b78acde98cf6de025ae",
+      "compact": "valid",
+      "compactSha256": "34b709f5a51f44f732f5364058c5b3e0999b07b799fc364b5799cb100d306c3c",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "291c93211f4840d0d8cbe954962bf0eeda1744cdd9d63144a534aa243f956f16"
+    },
+    {
+      "canonicalSha256": "4900d5559891de599860eeca04bc21774acdc9a2eb0113a805f976e514197c31",
+      "compact": "invalid",
+      "compactSha256": "cc63d91d65f21bdc2fa419af4b7f4a7639773cd161dbbf5888c5f282f1a04717",
+      "diagnostic": "postgresql.42704",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42704",
+      "sqlSha256": "e7be3d0565c273b8d10482a0550e9fe9a2d967425385c696981b48e6bbb1e6e9"
+    },
+    {
+      "canonicalSha256": "627ba4dd8147c7dbf88b9379a146d5aadc21baadb64d8f7d5584eb8d8e961946",
+      "compact": "valid",
+      "compactSha256": "c9604fe64d2ce89c21a8a2a1cbff226043dbf6ec8c42c2c9bb1251996d2d06b5",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "b89de40e87749ff2e4d77f18719053fef4624552816d56c886ba5e313bb2c862"
+    },
+    {
+      "canonicalSha256": "3881b56390d0a87894bb6eb970c1dd1126d2b49f302d238a82feabba77e25f21",
+      "compact": "valid",
+      "compactSha256": "b624a5caed15072ea0b77ccb2cd7700a3e8ad4bfd8d4c0fbdb88d494bc7d3743",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "e8993d72b85027a9fd54cdf0a1028c109aa65a3768f9eeef246dc8003737cdda"
+    },
+    {
+      "canonicalSha256": "db6bd017c5f555f05c7768664e7007822af7b597baa269769baf97631da93102",
+      "compact": "invalid",
+      "compactSha256": "af77dd87d5044c062c01eef8208a2fbe77e171d6226b5486827018db5bbbcdb8",
+      "diagnostic": "postgresql.55000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "55000",
+      "sqlSha256": "c1e8261f777ad129a41bbab4433c3118067ab8b7a967f3fc5d5ac74308a17159"
+    },
+    {
+      "canonicalSha256": "c1663038724d7e664cb7b02fbd87d631e74ed4587e46e2eb9cbfceb5b12e6fa9",
+      "compact": "invalid",
+      "compactSha256": "49cb7a4ed03bdcc0d6bf896a588f7ab42924188c3e94f79bf92650d1e1aab920",
+      "diagnostic": "postgresql.F0000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "F0000",
+      "sqlSha256": "8219f7192fe3740ea29df54bce28526a1cf9022e1a972f44330719d293ff838b"
+    },
+    {
+      "canonicalSha256": "f9990db43bef40157c117d71029691d27c42f10f5a453f4cce1b033cc6a4f00e",
+      "compact": "invalid",
+      "compactSha256": "eb25cfff937541fc65517ad9fdcefd92c8a82bd6d79e3d8505d16a9c953a748e",
+      "diagnostic": "postgresql.42710",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42710",
+      "sqlSha256": "c3c5d9175259db514ffacf24e95996a423dec123fefdb9c76069d582802a2779"
+    },
+    {
+      "canonicalSha256": "e9998a4707617e59e0d3a2e5fef49336cd89c7af93af6da428afd6cc69abb82b",
+      "compact": "valid",
+      "compactSha256": "e23ece925652f6b80ddc1e74f312fd4b8fcdb3b9ab177f9d1220919ac9d54090",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "e62b41660be1b33674b3b3dd39374321a9fdd465e8fd4e681e0834016a203c51"
+    },
+    {
+      "canonicalSha256": "da0a8afbc635e7b745f4145991464e30a3a8fcb1df160c8730d3c48853f2af16",
+      "compact": "valid",
+      "compactSha256": "49b52d463ce0ae20f9dbbc3504e03b103c21b36fe9284865880e66a0ea82c2e0",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "5ace23f55c72631ea07e050ca606530fb644e59ed91aad8b0fc101def3d441d0"
+    },
+    {
+      "canonicalSha256": "1198c203867b2b82df3b2370edd58cfaec6b976aa31f5c5fd4a0f15796977e5e",
+      "compact": "invalid",
+      "compactSha256": "fd4a6850576d75a5634e605b90665a8e63b4eaffd5d1c81f0b2741fb57af0157",
+      "diagnostic": "postgresql.3F000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "3F000",
+      "sqlSha256": "55577c5491d15aa33b865c8ab1447d256788d01f04e2093488ee60a139c0c981"
+    },
+    {
+      "canonicalSha256": "3d6a9ab228e7300897dd7ceacbf27753bb9042a75972cee7d8793c9f475be1a2",
+      "compact": "invalid",
+      "compactSha256": "c7291efe038bcbcd7997ae88223b87e0062e7ef5a95cfa1aaa010459ddd11617",
+      "diagnostic": "postgresql.22007",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "22007",
+      "sqlSha256": "b32ec228f0b5990ca2f0b21147a2f8b153d8cb92f36ef44eb6c4838786772f25"
+    },
+    {
+      "canonicalSha256": "46c5b8644c98db8007e243c0091bb5853a6d9cf22ed86e2b2d36079a4327b1ab",
+      "compact": "valid",
+      "compactSha256": "8c4f1cb1f289bf7350c8c4cf4c36de70706374c7bce5f6791e9c65f39f3fe95c",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "5cc909de3a3064c4a97eba039d7dd1cf76aa7b2fe2cac49a341a7607e978f074"
+    },
+    {
+      "canonicalSha256": "694766b364e95e8d03deee45e0135d27055d8532f84a70f0c5f07ffd27a0d513",
+      "compact": "valid",
+      "compactSha256": "2e4b746cad85f68ecdb1b617ab36b1846d40787c0e0d414c8b6074f1dbe00d4c",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "7560f73b185484b8a4b505f918b3502593400a547676ffba9b092d4cdf31d4fc"
+    },
+    {
+      "canonicalSha256": "3929d36cef571eb2da7b357ff54dbb40a377e48331e3548aaab613b5c5914c3d",
+      "compact": "invalid",
+      "compactSha256": "e78f41c97957e5bbbe6a6512ed546e172a05b2c72d8929d1144761637a3c3437",
+      "diagnostic": "postgresql.42601",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42601",
+      "sqlSha256": "df143838547d666c678fe6917a6b5a62c0373d1a43c18fecd0824ff0d820170b"
+    },
+    {
+      "canonicalSha256": "c9fe7b61d395fa654800748ebffbb794b367c0174ebf45536e79e2c76b80f136",
+      "compact": "invalid",
+      "compactSha256": "e78f41c97957e5bbbe6a6512ed546e172a05b2c72d8929d1144761637a3c3437",
+      "diagnostic": "postgresql.42601",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42601",
+      "sqlSha256": "ed5982d36b5473284e719ee90baaec27b4c81cf9355cee7fd6bf52a45f36344c"
+    },
+    {
+      "canonicalSha256": "d29eac42695ec7eede967dd184f6b83cd5c9cffaeebbf82d743c8016ae1f1aea",
+      "compact": "invalid",
+      "compactSha256": "f9e78ae84409c4ab4583aee722b16cc66dc7969676b8fca83a3af718699cfd55",
+      "diagnostic": "postgresql.3F000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "3F000",
+      "sqlSha256": "5d4a696da484729cd91bcc78b719b480b77420e3ec77298f91e6f51b558e8f22"
+    },
+    {
+      "canonicalSha256": "9c91f894b6a665c6c93eb0604cfa332c627208d4c68dc7fd790e61d465b1bb73",
+      "compact": "invalid",
+      "compactSha256": "bb51ce5012b44ac3ee980dd0875c07a028697223998b377a4c512a3c8da869df",
+      "diagnostic": "select.missing_with_target",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42P19",
+      "sqlSha256": "fd290f9628213f602f67d62bb881ec6c6f3607dd51f21736395a84ff12a68308"
+    },
+    {
+      "canonicalSha256": "67478d17969ba3d018d3d5db592c89b34e5134f5916f7472667e4277ee11ff2f",
+      "compact": "invalid",
+      "compactSha256": "01d8e5496b460aa9ce2c8f59ed9346a0369a4c3246db96bf56da443ca38c0df1",
+      "diagnostic": "postgresql.F0000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "F0000",
+      "sqlSha256": "31dc79f4b1a50612f9a8ceecbf3509d296d7223b8549102352efc5e1f124ee2a"
+    },
+    {
+      "canonicalSha256": "de99252bd5f2db82032e1be3759b8e9c009be981eade59ae0a6c51d83c2bbaf3",
+      "compact": "valid",
+      "compactSha256": "5656ebd21423bfbd1a51ccc6540f580b8a57e21126847b7d31c158f4056df6ef",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "2adc41e979ca08438f246fcaa7fa44527f9ed7e0dd21aad2720d91f5cd2eeedb"
+    },
+    {
+      "canonicalSha256": "9c99d41428250f3939a9b4ff23e7718327429ee62fdbab5886923d7f8d5ea1ec",
+      "compact": "invalid",
+      "compactSha256": "e78f41c97957e5bbbe6a6512ed546e172a05b2c72d8929d1144761637a3c3437",
+      "diagnostic": "postgresql.42601",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42601",
+      "sqlSha256": "17c7f2aa5dc7731e4159189cc028f1a735809e450552bef6c96793eed4e01833"
+    },
+    {
+      "canonicalSha256": "99cb005c5c5c14b31bb6861610a220b612853501da42cb5542ae7d59ec0ab732",
+      "compact": "invalid",
+      "compactSha256": "2722811e11ea29a82f384140598422b3b4ba2158c6a3ca82f99aceb14d36beed",
+      "diagnostic": "postgresql.55000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "55000",
+      "sqlSha256": "997f7cd63297aa6395fe8c954e3f56c34d8c7a728881ff14c48e0e27e1381c71"
+    },
+    {
+      "canonicalSha256": "7ef6a109057397b7ad4dfe5dd7075b731f25529362d2aa167ce07602f88bd8eb",
+      "compact": "valid",
+      "compactSha256": "451409541abeb88645eadaa99c65cc837f2ba2bdfdc1e9692b99f14d40b3ab5b",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "e6e0466cc55e3d65538f36d113877a12aaf86b5ceca60d9b2b4a8f9c94c24b6f"
+    },
+    {
+      "canonicalSha256": "5726ba383fd57b511ee3b563a29243a154bbf91a3a2bfb88d3998e71a4dfb0c7",
+      "compact": "valid",
+      "compactSha256": "c0e5a191b743d498b5be705af32db78ec7b64b681b24f200e26553cd03e15913",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "549e0dc310f45546dc416f8728f82b5169241712496c8835b6d0b1962e4afc06"
+    },
+    {
+      "canonicalSha256": "31d87a252b37981007a3a2e3d2df0da35332ebc4f41fd544daa0387c3bb2d125",
+      "compact": "valid",
+      "compactSha256": "89dd188b484576e5524a2820eae9ef0518fedb77d3028d17e539bfc0e4989e15",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "LOCAL",
+      "reference": "00000",
+      "sqlSha256": "173c3a6900c43d11cda1ec49836518f194135d53fdfac4a4bc5dc96e3c377778"
+    },
+    {
+      "canonicalSha256": "528e8c2d9d342bbc7e6ef323c1b7abe4ac9cfbbdbb1523fbef861bb2e5ac4656",
+      "compact": "invalid",
+      "compactSha256": "933b293ed815096e40252735bace7d60df171335940384d6ce317bed0a4c48a3",
+      "diagnostic": "postgresql.XX000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "XX000",
+      "sqlSha256": "1e08e33a2d64fb3977bd7ac33a85ee9bddd60941943a765fb2dc9d1e795978dc"
+    },
+    {
+      "canonicalSha256": "9da4e687dd1a0279e36581edad97ea130f795f76d6810cf1dd0d649d6cbff5fa",
+      "compact": "invalid",
+      "compactSha256": "d2ae00b62b343034d583f6e6820b3bb7283729666c698c0a485f4c93aba4c97f",
+      "diagnostic": "select.missing_with_target",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "42P19",
+      "sqlSha256": "0482138168e1b8151374c3218bfaec21f43833501b4cc780e3126cb30280b45c"
+    },
+    {
+      "canonicalSha256": "38553a4525c27cc82923bf9651ff4ad90e8aa89599da281e6b00e931764a24c1",
+      "compact": "invalid",
+      "compactSha256": "a14426f84f98499181d8cdc46a3d0ef2b6348475325be51679b696ba845ba9e0",
+      "diagnostic": "postgresql.3F000",
+      "fresh": "invalid",
+      "group": "LOCAL",
+      "reference": "3F000",
+      "sqlSha256": "b156c1f80f98874047278fdfb31118dbb6a524f2f4da1a614d211a06847e2965"
+    },
+    {
+      "canonicalSha256": "ea631a2d0f8dbf914fb12c3e6743f46ae452b3974fd3e7619306f0dd18eac1e9",
+      "compact": "valid",
+      "compactSha256": "69cd6fc1662929a01569ccc86be15d4827648396a42b29bf1376e19064a832e4",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "PACKAGE",
+      "reference": "00000",
+      "sqlSha256": "cf20866162b7fdb8c907aa6572d214e8f5c343280f693fcc3a5f852f885bf4e0"
+    },
+    {
+      "canonicalSha256": "2d69da5a2c5a930ca5fe6ca84bc2d1c8e0b8beec265566ad86d66589631b2df3",
+      "compact": "valid",
+      "compactSha256": "31275e8c8dd69aa9ee72d1ffb7a0f71d7077b8a2af5e18488bd28a92a228db34",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "PACKAGE",
+      "reference": "00000",
+      "sqlSha256": "a8a9626a0c2d3cad76ddbedf8d73ac205480d04f967272eaf06d5c633f162e91"
+    },
+    {
+      "canonicalSha256": "ed5aa3ce5a946eb4b545807423cb00433175a78610937c0970f9f64bca5fc67d",
+      "compact": "valid",
+      "compactSha256": "9aa50f7c5cf346e3cbb0629f23c13cc5161ff4daf9d599de8541bca886a87f0a",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "PACKAGE",
+      "reference": "00000",
+      "sqlSha256": "28f8533c30e4522486f755ae4222d224f7c83a0851222bd1ac4a4e1532aba233"
+    },
+    {
+      "canonicalSha256": "fb77a9830250a2a33f608ee425360afbc441f77cbaa8b930d7c85ed1ff431bc9",
+      "compact": "valid",
+      "compactSha256": "11b7c832ec5cd76cf020777e41acb1e5391b87b1b77ce8aa9296cdabf86cfd1a",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "PACKAGE",
+      "reference": "00000",
+      "sqlSha256": "f083e86c6c8000d47b7bf379570a0f05efd2a41e2bdcee8d5f6ebb9bd449dda2"
+    },
+    {
+      "canonicalSha256": "21638090020650e8ec912b40614fc241e5ec095499706ed0b869285095439b9f",
+      "compact": "invalid",
+      "compactSha256": "2c4c1f5238356d49c449fe66b3bffec6f212c58746a4531ee57b5f5630834e95",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "adbe652faa666e565901f91760c3836dd9f01117c97a772484f80c791dc4e286"
+    },
+    {
+      "canonicalSha256": "b99120e8f70c4e726b7c3095e53c9a386507eb1d66beeaae73ad8f3c70b5706d",
+      "compact": "invalid",
+      "compactSha256": "5e0f8f11c4f8cdc9b84969ecbb15863dc49fded2f6174353ca61ab9e2a755e4d",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "9053a2a93a5ac29b4f405358a937413c51c5a0817fa8651c3bbca4fbdba1722a"
+    },
+    {
+      "canonicalSha256": "824828949071de7f88c50fb7489132d3227a007921f0963c43ba25d9d99cf490",
+      "compact": "invalid",
+      "compactSha256": "2bac3cd4e3e5336efc3b2a513f7abe918803463089ba64c2e1047e252956e6e8",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "94a551c8aeaae9e271789672c87b46205baa177f9d341e13899d59721c5a27d5"
+    },
+    {
+      "canonicalSha256": "836a088eb5f212a3b6419c8318af254fc6ec10d12e7b60457ca97abf4b8822eb",
+      "compact": "invalid",
+      "compactSha256": "3ab287c81f65cdac232177faca61b6cc87d0717d4bf44e497ffae1fb73783208",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "813df7612892b1249c1fd8206ccb5b3cdeb81dbf2a5130b06ece93bce43e1a04"
+    },
+    {
+      "canonicalSha256": "239cfd0030f3657361accd6966e3516ae93ced17548012b19b63c4f2219d0f54",
+      "compact": "invalid",
+      "compactSha256": "e76c52b69c3a11a1e605d5a2b47cdff403cd31d5ad5f633661588c387a65afa8",
+      "diagnostic": "postgresql.42602",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "42602",
+      "sqlSha256": "c51aa0a5449ec82ee167da5312766acbbed83682ba76fa6e67c92ac05265e123"
+    },
+    {
+      "canonicalSha256": "9a3d4c1cf160b1943d82437ff7a8939df6180443b6fd595701839e35628f2efa",
+      "compact": "invalid",
+      "compactSha256": "b8133c05e47ac504401ec3202dbfb8cfa0a5aaf86932142f33022adc236e4c8a",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "890e3b589d26da79bd949b8ec060e1fc15cdf1011ef72eb895a8ae2333880ee8"
+    },
+    {
+      "canonicalSha256": "2a7ce9225fe9fbe6c6f2d7736aa75cfbfbe354dcf3d9c24d3b5fb0d7d906af27",
+      "compact": "invalid",
+      "compactSha256": "d77a8e22dd8b01d9cfe0b178c7a6899fe8b816dafabb8881aa7bcf5e8f719331",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "12325206a84d55d206b884cc610a218ec3af1d25c3faa124c4cdf80aecd523da"
+    },
+    {
+      "canonicalSha256": "9ab006203d8a669926d0a0b8489ed7dc600c11d7aa720180e0cbbdfbb8dfbf51",
+      "compact": "invalid",
+      "compactSha256": "eb908ca30ff0863ce396c666d1cccf381cc21c18c9fd21887d1db1d6a590e8cb",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "80bee14e559e7eb90af84bf7f2612fad5c02517410e94a56ede91850ed9d788f"
+    },
+    {
+      "canonicalSha256": "d09e8fa4bd7b8dac75ea246d70f5d711810f06fa0fe5d36fb101360bc4c34b5d",
+      "compact": "invalid",
+      "compactSha256": "1e46e82532b835000ffd2257a3ddcaa4510179ed280ffd2f58dc7372805797d0",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "4a5d4a34854567f13e96c5e875d3a2c19fe59bef16637ce425245fa13ade0539"
+    },
+    {
+      "canonicalSha256": "63aec2579c7773b4f6f9fa224c59c15e593455fa9059568e2829b49c753765e8",
+      "compact": "invalid",
+      "compactSha256": "490c093e80b0d20c68c3ba2ec7de8de817be05d2e18fb09f2a83b673971d27da",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "14131a916e529963fc45fe3538dc098c341e4ffeb05935f0d1c41f8c94d87cf6"
+    },
+    {
+      "canonicalSha256": "f696fc2ef49f212a393452b086dd71cd74ec1cb7a1b366a64222f68d1e5314e1",
+      "compact": "invalid",
+      "compactSha256": "0ca1eca087f6de1cb4e6a0be28f6bdd7887467578ab7e52a53b5e2e9e54661f9",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "528d53718de2c3c82d6ab71c33f3417090896685b022652336ae22e2041500d2"
+    },
+    {
+      "canonicalSha256": "2dfab5f97bcab94d964270f4b48001b4fb0dff121989da269f5c66a04415fd06",
+      "compact": "invalid",
+      "compactSha256": "084a56cd3080bbe7fea11a55dfc08f25ca2d588105a16c494fa6f76f8f4707b8",
+      "diagnostic": "postgresql.42602",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "42602",
+      "sqlSha256": "d8dbaacf7c1f67bba441f10deffb71258f5ae6df99bd13fd618f4a08450a3e59"
+    },
+    {
+      "canonicalSha256": "45ac8dac92d085433ee0d0963efc52eeb42db2bdb57cd88cb87eaef1037eee9d",
+      "compact": "invalid",
+      "compactSha256": "0376d1493f94c09a1ef010cd101dafba5bd15408531c15d4fc560929645948e1",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "a6c03ae693427452026fb36fa55848e39b83e9ff3f3ff580b99d055c085021a5"
+    },
+    {
+      "canonicalSha256": "5e7da06dfe219a5229321d014edc5598924eb58a5266b0affeffc0964171bdc7",
+      "compact": "invalid",
+      "compactSha256": "54761295e3a5fbc0410d33e1e05b9c60ee4ffda70657905a008bdf59017a4622",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "df0e984b5faa3c7cdebc7cc3b25cae6b98fe185e2020a7d5fa4181b18c98c6dd"
+    },
+    {
+      "canonicalSha256": "aaf5af3a7d454f8f93540975e5a4e38c2c037bda6d737244e563c1f217638bad",
+      "compact": "invalid",
+      "compactSha256": "003f15ce25627484ce278090b2c47a5360767709691fa0c57ee2787207677664",
+      "diagnostic": "postgresql.42602",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "42602",
+      "sqlSha256": "49c69887b6c7ff057cfe8885dc823c7644e14d03328f0758be0b6feb772bf142"
+    },
+    {
+      "canonicalSha256": "268d90f1d45300813150e7546d12f3d9aadf269cc900626751d3ccb91cd48296",
+      "compact": "invalid",
+      "compactSha256": "bd65414723095dab7d9b2a95eca60be53bd9b568e94b5ceae4cad50599da07c6",
+      "diagnostic": "postgresql.42602",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "42602",
+      "sqlSha256": "2b2c9e029e03af7584c788b02d9e43a6d2509e1a4bba222ea6a54aa795fed8b9"
+    },
+    {
+      "canonicalSha256": "163e9587ae65e1dc3ebee93284f5d9fdf87f605078dc157b79d0107989ab0949",
+      "compact": "invalid",
+      "compactSha256": "b2c31da98e4376fe895f52d9c19cb606b33304b0eca8ad40a1038b76e6ac65c1",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "1dced2c5bac265216711292f257addbb6e2df5566c6ec8221e7bbf9eb575cfa3"
+    },
+    {
+      "canonicalSha256": "b4d7bed1df44654566ad60ae37c1dfcb1ef82d1300d3fa4eb22d9ed73f830a00",
+      "compact": "invalid",
+      "compactSha256": "bf6a03bc2e4a100c5ce12e19673b4dad78a60e3128c8b613c5a0e912060b77e3",
+      "diagnostic": "postgresql.58P01",
+      "fresh": "invalid",
+      "group": "ABSENT",
+      "reference": "58P01",
+      "sqlSha256": "6306ac49fb34c8c22d312f026e46130efc3847bb574858dac5b0ae97df07ac9d"
+    },
+    {
+      "canonicalSha256": "796b0d40345c54705a3eb19583f6c21c1a7f5abf222b5db83275d42b65cab177",
+      "compact": "invalid",
+      "compactSha256": "79f26656be3dda81a4357ddac1e4fc0f750ddb17b997147e56b9a69e49c7fba1",
+      "diagnostic": "copy.missing_relation",
+      "fresh": "invalid",
+      "group": "STREAM",
+      "reference": "42P01",
+      "sqlSha256": "92b20f4f1926b8a63c711535b3828b613db0ab7e483b270f8788d4a237c03eea"
+    },
+    {
+      "canonicalSha256": "95132ed546fcecaab8cf117e0340075df2b8d5215844c49f783bc878bd785987",
+      "compact": "valid",
+      "compactSha256": "747eb202ad9d5a9082cdd8056632f1dc178eef877b43cf71b46e63ab472affca",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "STREAM",
+      "reference": "00000",
+      "sqlSha256": "d81da459c7f0807eb1af8dbb5f90b3d2c6e0ae5b64247d7a5bf194173abbb1f9"
+    },
+    {
+      "canonicalSha256": "e612661722af4c6a590bb3c514d9a6569832f32dcade6f2c06f7787f07abe35c",
+      "compact": "valid",
+      "compactSha256": "7e3efbabf893bcb2c727302478429a558fea8fd626365745c3d9bde9b9d6206e",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "STREAM",
+      "reference": "00000",
+      "sqlSha256": "ecd7ac5a3fd81cc05a75f7edfcafa44715caad41b1043aca9435e8920f92350b"
+    },
+    {
+      "canonicalSha256": "7c845e4bffb9adda4db4f83589f7fc7ba8fb1d6791bea876d707bef07847667f",
+      "compact": "invalid",
+      "compactSha256": "cf5211b4bb0f757cd0866ef50c1183d7fcde5d0ff53e7ba1736f1adb01e55588",
+      "diagnostic": "copy.impossible",
+      "fresh": "invalid",
+      "group": "STREAM",
+      "reference": "42601",
+      "sqlSha256": "ac838b000480ba72e50e8250e5c1973a547dd5850e6912dd08b28112d4b7fdb1"
+    },
+    {
+      "canonicalSha256": "7c5dad85ec80928dffddc0ac0ae07828b92fea11a7d4e4f255489a2631dc3643",
+      "compact": "valid",
+      "compactSha256": "7e3efbabf893bcb2c727302478429a558fea8fd626365745c3d9bde9b9d6206e",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "STREAM",
+      "reference": "00000",
+      "sqlSha256": "2f4f887458a99379bbc34822652ad03c43f0bbaa20491c6a6b63452f3cf84fde"
+    },
+    {
+      "canonicalSha256": "2e6f30b64dae995f2cf773a1742d400711cc4bc964a3705392e014d7f7c9b625",
+      "compact": "valid",
+      "compactSha256": "747eb202ad9d5a9082cdd8056632f1dc178eef877b43cf71b46e63ab472affca",
+      "diagnostic": null,
+      "fresh": "valid",
+      "group": "STREAM",
+      "reference": "00000",
+      "sqlSha256": "330bf9bcff61eef7a349dcf901ff0051eb1b68fc3a3ac7255ee884c8512dd487"
+    },
+    {
+      "canonicalSha256": "f6f0c6d2ea9eff8073922c1e06cc7199109819ee114d542bbf8ccdb60c89b102",
+      "compact": "invalid",
+      "compactSha256": "db5033159481427e9f9b1c80dd084f1ed052b90fce3edd348a97fabfe642a3e8",
+      "diagnostic": "copy.impossible",
+      "fresh": "invalid",
+      "group": "STREAM",
+      "reference": "22012",
+      "sqlSha256": "c6d5bc7d132ec944343da2d6d961dd475fe7febe88067c67703f5f8b70b7bbdb"
+    },
+    {
+      "canonicalSha256": "df9d7b9e891e102151fbb20313d99bc55da2227a823de65d69032804a0182132",
+      "compact": "invalid",
+      "compactSha256": "78b6cc5f6ceefd13869edc8cff571b84691a39c912d2ac759024006c911664bc",
+      "diagnostic": "copy.impossible",
+      "fresh": "invalid",
+      "group": "STREAM",
+      "reference": "42601",
+      "sqlSha256": "409725198ee351d552973b4ee61fac2a50fa254eddb233a3690cc87a432c432d"
+    },
+    {
+      "canonicalSha256": "7b2e7dc9b6ed2b5c14e8be537f4cd759fc1d8ddfa86254b4f7464da3b36d83cc",
+      "compact": "invalid",
+      "compactSha256": "ac70cc482b2d37c1275c184feadee3659e0ded476e085debca937a4da173cfa0",
+      "diagnostic": "copy.missing_relation",
+      "fresh": "invalid",
+      "group": "STREAM",
+      "reference": "42P01",
+      "sqlSha256": "a11782faa567470a04f2e1d83dcebc7b2a1ff95a8f3e666b6d77e519586d685c"
+    },
+    {
+      "canonicalSha256": "bd2cf9dd27e84733c3aea34b493ff0a30898e8794e1317745d62e07917ca0ba1",
+      "compact": "invalid",
+      "compactSha256": "ef184b2aaa341c81af5e6009782380799c5375f667c6c3edb2f7c401eb486078",
+      "diagnostic": "copy.missing_relation",
+      "fresh": "invalid",
+      "group": "STREAM",
+      "reference": "42P01",
+      "sqlSha256": "7d1cea551fdfd48876006efb172fe59684c767a449642b272f470c2f7f09eedd"
+    }
+  ],
+  "serverVersion": 160015
+}

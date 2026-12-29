@@ -195,7 +195,26 @@ def controls(psql, server_version_num):
             value = json.loads(result.stdout.strip() or "null")
             assert value == expected, (variant, value, expected)
     for sql, expected_state in BOUNDARIES:
-        check_call_context(assert_report, sql, expected_state)
+        if expected_state == "00000":
+            # GCD widens smallint to integer in this mixed pair. Both
+            # catalogs can now prove the same fixed signature directly.
+            for variant in (sql, replay("postgres", sql)["sql"]):
+                for schema in ([], ["--schema", str(BASIC_SCHEMA)]):
+                    doc = assert_report(["--assurance", "contract", *schema, variant],
+                                        "valid", "contract", (("gcd", "int32", True),))
+                    assert doc["outputCollations"] == [None], doc
+        elif sql == "SELECT gcd(NULL, NULL)":
+            # With neither argument typed, the integer, bigint and
+            # numeric declarations tie in both assurance modes.
+            for variant in (sql, replay("postgres", sql)["sql"]):
+                for schema in ([], ["--schema", str(BASIC_SCHEMA)]):
+                    for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+                        doc = assert_report(["--assurance", tier, *schema, variant], status, tier,
+                                            profile="sqlean-basic-select-v0.37")
+                        assert doc["diagnostic"]["code"] == "postgresql." + expected_state, doc
+                        assert "externalConditions" not in doc and "outputColumns" not in doc, doc
+        else:
+            check_call_context(assert_report, sql, expected_state)
         script = "\\set ON_ERROR_STOP off\nPREPARE control_probe AS " + sql + ";\n\\echo :SQLSTATE\n"
         state = run(psql, input=script).stdout.strip()
         assert state == expected_state, (sql, state, expected_state)
@@ -212,19 +231,32 @@ def controls(psql, server_version_num):
         assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), variant],
                       "valid", "contract", columns)
         run(psql, input="PREPARE control_probe AS " + variant.rstrip(";") + ";")
-    # The stock inventory still supplies the set-returning signature.
+    # The supplied profile resolves this set-returning call only under
+    # the explicit stock overload assumption.
     for query, name, ty, oid, returns_set in [
         ("SELECT regexp_split_to_table(CAST('a,b' AS TEXT), CAST(',' AS TEXT))",
          "regexp_split_to_table", "text", 2765, True),
     ]:
+        declaration = f"""SELECT oid, prorettype::regtype, proretset FROM pg_catalog.pg_proc
+                          WHERE oid='pg_catalog.{name}(text,text)'::regprocedure"""
+        assert run(psql, input=declaration).stdout.strip() == f"{oid}|{ty}|t"
         for variant in (query, replay("postgres", query)["sql"]):
             for tier, status in (("contract", "valid"), ("checked", "checked")):
                 result = assert_report(["--assurance", tier, variant], status, tier, ((name, ty, True),),
                                        profile="sqlean-pg16-stock-functions-v0.1")
                 assert result["procedureOid"] == oid and result["returnsSet"] is returns_set, result
-            assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), variant],
-                          "unsupported", "contract")
+                supplied = assert_report(["--assurance", tier, "--schema", str(BASIC_SCHEMA), variant],
+                                         status, tier, ((name, ty, True),),
+                                         profile="sqlean-pg16-supplied-analysis-v0.1")
+                assert supplied["procedureOid"] == oid and supplied["returnsSet"] is returns_set, supplied
+                assert supplied["outputCollations"] == ["default"] and supplied["catalogUnchanged"] is True, supplied
+                assert any("no competing visible overloads" in c for c in supplied["externalConditions"]), supplied
             run(psql, input="PREPARE control_probe AS " + variant.rstrip(";") + ";")
+        private = query.replace(name + "(", "private." + name + "(")
+        for variant in (private, replay("postgres", private)["sql"]):
+            unresolved = assert_report(["--assurance", "contract", "--schema", str(BASIC_SCHEMA), variant],
+                                       "unsupported", "contract")
+            assert unresolved["diagnostic"]["code"] == "function_signature" and "procedureOid" not in unresolved
     private_call = "SELECT private.gcd(1,2)"
     for sql in (private_call, replay("postgres", private_call)["sql"]):
         report = assert_report(["--assurance", "contract", sql], "invalid", "contract",
@@ -234,9 +266,18 @@ def controls(psql, server_version_num):
                       "unsupported", "contract")
         script = "\\set ON_ERROR_STOP off\nPREPARE control_probe AS " + sql.rstrip(";") + ";\n\\echo :SQLSTATE\n"
         assert run(psql, input=script).stdout.strip() == "3F000"
+    # The same source also occurs without a binding in the frozen literal replay.
+    query = "SELECT current_setting($1,$2) AS v"
+    inferred = assert_report(["--assurance", "contract", query], "valid", "contract",
+                             (("v", "text", True),), profile="sqlean-pg16-session-parameters-v0.1")
+    assert inferred["inferredParameterTypes"] == ["text", "boolean"]
+    assert inferred["sessionParameters"]["parameterOids"] == [25, 16]
+    describe = (f"PREPARE inferred_params AS {query}; "
+                "SELECT parameter_types::oid[] FROM pg_prepared_statements WHERE name='inferred_params';")
+    assert run(psql, input=describe).stdout.strip() == "{25,16}"
     # Declared parameter types have concrete identities even when their values may be NULL.
     report = assert_report(
-        ["--assurance", "contract", "--param-types", "text?,bool", "SELECT current_setting($1,$2) AS v"],
+        ["--assurance", "contract", "--param-types", "text?,bool", query],
         "valid",
         "contract",
         (("v", "text", True),),

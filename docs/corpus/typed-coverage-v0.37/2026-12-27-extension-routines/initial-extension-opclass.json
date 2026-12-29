@@ -1,0 +1,4743 @@
+{
+  "binarySha256": "1d870010fb98e8feeadb8641dc24c25dd52e6697b6d4c85e15dc83f0fbdeb8f1",
+  "compact": 179,
+  "controls": 14,
+  "default": 61,
+  "driverSha256": "476783626f3602f1cda26048782ed983af7e02daa9b91eb96ef6307c877abbf4",
+  "inputs": 179,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "3865f50d84dbb803df301adfcb63b00cd6ded8f6fae532fca64e12707f8026c0",
+      "compact": {
+        "inputOid": 774,
+        "method": "gin",
+        "object": [
+          "macaddr8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 774,
+        "method": "gin",
+        "object": [
+          "macaddr8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 22,
+      "ordinal": 4,
+      "source": "btree_gin--1.0--1.1.sql",
+      "sqlSha256": "806e0708bcbcf820558a76cdfa77784bffe4e6c09743aa94de531faf8cf0609f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "93ae53e40dfc6eb3e693037acd8bca2148cd26d3276cedd1fd4786843f5a8de4",
+      "compact": {
+        "inputOid": 21,
+        "method": "gin",
+        "object": [
+          "int2_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 21,
+        "method": "gin",
+        "object": [
+          "int2_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 26,
+      "ordinal": 5,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "698c9d2126d2a45346dd5c3dafe30ed88d5e344690d32884fb1f190d86e61040",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "594644a42101dd8f1094a537a1f534617c4a3536f6061291977327bc3eab1b9f",
+      "compact": {
+        "inputOid": 23,
+        "method": "gin",
+        "object": [
+          "int4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 23,
+        "method": "gin",
+        "object": [
+          "int4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 56,
+      "ordinal": 9,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "d052767dfc508bdf9c10f3867c4e9f45b9a706a0207d1b5e9193ebd9bcf570ab",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "d2a189c709455c5e7821c15fd5436adb609bc2de7cbe75ce2c01ed148aa69830",
+      "compact": {
+        "inputOid": 20,
+        "method": "gin",
+        "object": [
+          "int8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 20,
+        "method": "gin",
+        "object": [
+          "int8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 86,
+      "ordinal": 13,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "a614589750de6e77b4bbadd9896a012b3e7e0ff606ad24e4342536d04f800bcc",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "db7789e845621986052b8d9713fc8ac83bc3fba3cc2331675db99921483ecc86",
+      "compact": {
+        "inputOid": 700,
+        "method": "gin",
+        "object": [
+          "float4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 700,
+        "method": "gin",
+        "object": [
+          "float4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 116,
+      "ordinal": 17,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "9a946c0c0a268dc5f5733851368fca1156e7cf924018b10a51544a74155d4c16",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "9094884d60a7f1ae221a51493ad4740a552fd46c4739b1c5c830b6ea386c1b8e",
+      "compact": {
+        "inputOid": 701,
+        "method": "gin",
+        "object": [
+          "float8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 701,
+        "method": "gin",
+        "object": [
+          "float8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 146,
+      "ordinal": 21,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "14152d144e5f8e0c45f37ab5e23ee18dd172ba1734cb1901317cf0181bf1fde3",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "aad5c3d497b49a02c571aac0b8d57e92b2e1ba6545448d98c7e1cc7e90de1f98",
+      "compact": {
+        "inputOid": 790,
+        "method": "gin",
+        "object": [
+          "money_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 790,
+        "method": "gin",
+        "object": [
+          "money_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 176,
+      "ordinal": 25,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "1b3a97e3e5bac107249fbcb2d19b6a528bbca7e4b55dc9ff08e88a3b6310402c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f49558f7abe37f09c83397a7ab34a542e264cfdaacc96b09ea4950c34dddf300",
+      "compact": {
+        "inputOid": 26,
+        "method": "gin",
+        "object": [
+          "oid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 26,
+        "method": "gin",
+        "object": [
+          "oid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 206,
+      "ordinal": 29,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "8f15a75d849e73db685d1a547bea63300cb808e2210252d9a0ba67d240c6477b",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "4fd700627191570f561b1b56e7ee8d6b1b94e206aa061f1f974d82c1c5622d45",
+      "compact": {
+        "inputOid": 1114,
+        "method": "gin",
+        "object": [
+          "timestamp_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1114,
+        "method": "gin",
+        "object": [
+          "timestamp_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 236,
+      "ordinal": 33,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "b39db971e723ae24096abce30682f02f3b248735c0cba36169f4651d83ffb8e9",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "4ca489da83e6aa6b6bf5419e3d0eb42fe2c6b862d6971c375c7dcd6a44a99153",
+      "compact": {
+        "inputOid": 1184,
+        "method": "gin",
+        "object": [
+          "timestamptz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1184,
+        "method": "gin",
+        "object": [
+          "timestamptz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 266,
+      "ordinal": 37,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "b38f080c01c771b236d8ac7b0152e9f876d5b6b68f99d04011f2cbc577e47b35",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2b646119aed990e2a6dac9a5d8b4c432cffaae36d8292983b166f7d6eca9af17",
+      "compact": {
+        "inputOid": 1083,
+        "method": "gin",
+        "object": [
+          "time_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1083,
+        "method": "gin",
+        "object": [
+          "time_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 296,
+      "ordinal": 41,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "16080d5364312a8abb6d71c8736ebd9f46def988d451d6e0fb1ba795e4e58664",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "592ef5f2e794b7de1fb956cad98e652161ef1b88c7c44b1885e91d6b938fa09b",
+      "compact": {
+        "inputOid": 1266,
+        "method": "gin",
+        "object": [
+          "timetz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1266,
+        "method": "gin",
+        "object": [
+          "timetz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 326,
+      "ordinal": 45,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "e29b891fa2b87df0c292a5b2e4b3022d35cd1b7001c322765098141e394fa534",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "494dfadf871ec9733076733cf94b4baaa07c04f05e2c0a75170251d3df48271d",
+      "compact": {
+        "inputOid": 1082,
+        "method": "gin",
+        "object": [
+          "date_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1082,
+        "method": "gin",
+        "object": [
+          "date_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 356,
+      "ordinal": 49,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "e08825e40f872e5c304890a92e3d0824d0683957298b0dfbce9a24d4b347e0a1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "67e94edf02c140bfc9d7527165f7c808b6349b3410e4de2f1ccc13c0f6a7acba",
+      "compact": {
+        "inputOid": 1186,
+        "method": "gin",
+        "object": [
+          "interval_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1186,
+        "method": "gin",
+        "object": [
+          "interval_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 386,
+      "ordinal": 53,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "93f5edccabb21df2ad5ea90125001ca0e1a835db821f9d27e27d5e86d39466a1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "eba3c9e5d4c9c836bf7e0329205ec308be93694b64f185f3e9eb03e0357c7af1",
+      "compact": {
+        "inputOid": 829,
+        "method": "gin",
+        "object": [
+          "macaddr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 829,
+        "method": "gin",
+        "object": [
+          "macaddr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 416,
+      "ordinal": 57,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "794b1e8abe871ceccc34d0cb6d1227f30c09a2c2483df152b81498e75cfead71",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "b29b7de201ae3ef7a3ceecb6107684d4367c502547d149f55423fa59fcbf173f",
+      "compact": {
+        "inputOid": 869,
+        "method": "gin",
+        "object": [
+          "inet_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 869,
+        "method": "gin",
+        "object": [
+          "inet_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 446,
+      "ordinal": 61,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "64b6736b5176fa0deae7324482c6a90a9d7dafa64640914b3c357c352537bebd",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "24722805c2b30b1597193b9c66f24d50ce20b0868fe3eb024a94dd6ee7d48480",
+      "compact": {
+        "inputOid": 650,
+        "method": "gin",
+        "object": [
+          "cidr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 650,
+        "method": "gin",
+        "object": [
+          "cidr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 476,
+      "ordinal": 65,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "41645f8783f106a96a140e4e3630dfb2861951ab32a2c4ce85786e290aa68e80",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "6662baed2689a44ea696dca58153ff5d52e5cae1712def74fb8a717701bdbc13",
+      "compact": {
+        "inputOid": 25,
+        "method": "gin",
+        "object": [
+          "text_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 25,
+        "method": "gin",
+        "object": [
+          "text_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 506,
+      "ordinal": 69,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "599c3bdc699fd63fd851c6549c2a8d17719e26fd82768a7147beabc39ce4e688",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "ea03bc23c012e77fe3984112f996a8730621636b5a1fcbf15cee0010520a24e6",
+      "compact": {
+        "inputOid": 1043,
+        "method": "gin",
+        "object": [
+          "varchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1043,
+        "method": "gin",
+        "object": [
+          "varchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 521,
+      "ordinal": 70,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "d14bed37d8da6a2b2bda32f904c8e43d7063c54d7a1b1715e52a0f8876c14689",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "db97351d76ea300de0a8f2ff3becf896039b9d6f520dab8c30be470987c35b34",
+      "compact": {
+        "inputOid": 18,
+        "method": "gin",
+        "object": [
+          "char_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 18,
+        "method": "gin",
+        "object": [
+          "char_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 551,
+      "ordinal": 74,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "e41a6bce6eb199517a70fbb5b68a22c7d6bfd26f1e21083ad2985303482494ca",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "15b835c3d053592f5bb9afb905bb4db2ca312e571f5fb3b8998da3b59cd4e130",
+      "compact": {
+        "inputOid": 17,
+        "method": "gin",
+        "object": [
+          "bytea_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 17,
+        "method": "gin",
+        "object": [
+          "bytea_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 581,
+      "ordinal": 78,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "5207e8448daa4ca1ab5681849c4e4755290c7e042a04a2497fb2d14d70d5ea82",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "6fed71ec04d1e4fdf32d33210cb3996399db50b6ffeacfd2c721056455856e1a",
+      "compact": {
+        "inputOid": 1560,
+        "method": "gin",
+        "object": [
+          "bit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1560,
+        "method": "gin",
+        "object": [
+          "bit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 611,
+      "ordinal": 82,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "078d01211c974689485c4885e67b7f3cb572ef310cf49270b38b708fb59cf9f6",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "75445d6c7359aeba34afd5a5b896a9a4f0aa21631e32abf4753d019a476e6ca9",
+      "compact": {
+        "inputOid": 1562,
+        "method": "gin",
+        "object": [
+          "varbit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1562,
+        "method": "gin",
+        "object": [
+          "varbit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 641,
+      "ordinal": 86,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "78920a8c52937203b866136676fb0b7bc602313b30b1b4995d33fd62dd6b5f29",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "46846f107a3c4abc8e38a35dd56615dd0aa6d284191aa7c3ff35425ecf15f6b7",
+      "compact": {
+        "inputOid": 1700,
+        "method": "gin",
+        "object": [
+          "numeric_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1700,
+        "method": "gin",
+        "object": [
+          "numeric_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 676,
+      "ordinal": 91,
+      "source": "btree_gin--1.0.sql",
+      "sqlSha256": "da24b6048743a3955340c6144bdee54a6ddf1ad9d83ab70076435dc1f67f3c62",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "592c288ad3730e9aa4bb84f9955f1ed889bdbdb07f36e156c8a3ce193bf0a5c9",
+      "compact": {
+        "inputOid": 3500,
+        "method": "gin",
+        "object": [
+          "enum_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 3500,
+        "method": "gin",
+        "object": [
+          "enum_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 34,
+      "ordinal": 5,
+      "source": "btree_gin--1.1--1.2.sql",
+      "sqlSha256": "f05d15bbfd3fca4f8acfb7f2cabb9cb67a2bb7c28afd78f09f1e82dab55035de",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "fcdcbb08a714437476a01cef1829e3701503980972d77c8454254135c821a8e7",
+      "compact": {
+        "inputOid": 2950,
+        "method": "gin",
+        "object": [
+          "uuid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 2950,
+        "method": "gin",
+        "object": [
+          "uuid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 22,
+      "ordinal": 4,
+      "source": "btree_gin--1.2--1.3.sql",
+      "sqlSha256": "bfd670f268950434b9b1c72fae29122ab05e9f19f34e9ec3e0cf679e2b75a9a2",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "1b5d9843b108d479476b51bd12c6ae411f436dc47cced2f029f50f535a3f24a8",
+      "compact": {
+        "inputOid": 19,
+        "method": "gin",
+        "object": [
+          "name_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 19,
+        "method": "gin",
+        "object": [
+          "name_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 53,
+      "ordinal": 8,
+      "source": "btree_gin--1.2--1.3.sql",
+      "sqlSha256": "2aa6df1d2805cc87929ae29b37268b9ee87ed93a64d53aa6bbf20a17ca15db1c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "d2318fb2865aeb5f7a3682dce9cc807124b6e2350ea88c6a5c09c629afc90086",
+      "compact": {
+        "inputOid": 16,
+        "method": "gin",
+        "object": [
+          "bool_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 16,
+        "method": "gin",
+        "object": [
+          "bool_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 84,
+      "ordinal": 12,
+      "source": "btree_gin--1.2--1.3.sql",
+      "sqlSha256": "2b7222024197f86efacccae379a4e2dcfb1172e1479d75a36d9a7d7ad8a254dd",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "aaa99881044becaf2a7fdcb7d8d97fe5fa59a1f3b6355c0a1a5041ff1e7babc8",
+      "compact": {
+        "inputOid": 1042,
+        "method": "gin",
+        "object": [
+          "bpchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1042,
+        "method": "gin",
+        "object": [
+          "bpchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 115,
+      "ordinal": 16,
+      "source": "btree_gin--1.2--1.3.sql",
+      "sqlSha256": "aa9c15ebd6cd31173a559d32216e4305eefe0c163e21b9802c4dfc81821648f9",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "297efa1b150334398c7f23801e522f403ce0d81d084c538c47cac29a746a88a0",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_oid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 72,
+      "ordinal": 14,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "97c61ca35fa572874c0dd54e5ff082c2b660b6701923d980a58d924c74bd0e79",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "52726b74633cfb886305594b3073edac9f1a444957b18b8dd52d0163bd1b22cc",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_int2_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 75,
+      "ordinal": 15,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "0efd2bcf43f1ff6b23b8a6690793816ef672cbdf9d55e4f8a8c0a1a85bf5f6d2",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "da332b1a88c6633b8ed4e31d3488129f70afd5ed4c6d19f971bbd8954e17274a",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_int4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 78,
+      "ordinal": 16,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "5f5f4577302120c5ab8b457da3a23529850ff9258705364f2d7febc1d800df0a",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "37d92c39729e55b986f700a0158531b488b87479594f5ce9eed9d52c1153b454",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_int8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 81,
+      "ordinal": 17,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "7d1316808bfafb669506ed33758593260d3df63136090edc4e1fa71ecc43ab1a",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f70e91c918dcd39ba727e040d4648d329710fa55323fb68a3424c81c9c564ba4",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_float4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 84,
+      "ordinal": 18,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "1692fac6017765492f300ac6eb4c67e59e04dbbcefc0fc4e14662ab4d075281d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f2acb82312aafa4dd42e9375c8fc6bb51ee23a0e6ebf3fc798b332386357a1d7",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_float8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 87,
+      "ordinal": 19,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "b0c2b5b61e28bcc499213b37b24e07c75d94d8864fee5800325a40d6e8c3994a",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c7bf9cb0f8e787fe0ec54e9c93b6ed715701cff6c79a7060cf3fd84e951e6f37",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_timestamp_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 90,
+      "ordinal": 20,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "13f1da243192b40207703f8740999c8670470de4c43104e7b1bc9fbf9a0fb761",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6a30a924b03e8287f44ebf02e9c517e774692c4bebe2a02a1285484762338308",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_timestamptz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 93,
+      "ordinal": 21,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "b6244090139275e8b7da4da2e1753a57243225c95ed2ed12ce3b42d526e7b114",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b1c0e8867a6aec8798a07a532406c264b4f07475766f02510b264d047059fa75",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_time_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 96,
+      "ordinal": 22,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "46bd3694692a4d8c70f0d43b33af130ff7c68ed3cf4bc5fbadf6c65fbffde498",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "03b590fc6da81b1fedaa882d4e5bf26fa5e07588d0a6dd5ebfc0c5c718645b7b",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_date_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 99,
+      "ordinal": 23,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "3743f1b6d9e0ec9b52a86c660a5916f89e973fedd71d4eeaebb553c783194f0f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "7ccd5ce60470712f4334bd225dad52b855b45337e6278b1449b8d445a0c65033",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_interval_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 102,
+      "ordinal": 24,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "e4d7b377fcfeb01ece2b58de8e0571b26a70140874b9599f5817a9de6ba6d47e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "ce47c5462ec8f3eefad39e53891865d955fc7ff3f8b9282c95719654121a7213",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cash_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 105,
+      "ordinal": 25,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "b6cafad2c8c121cf6fa132870858287d8bed8592836213a6a6e486055e7486cd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6969fae17832f0b59b61abc1c130df12021086d5493ac471de6a279239218816",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_macaddr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 108,
+      "ordinal": 26,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "23f1d4a20a9beeeb1074ab6c1c512fbaf7a8894915710e44e56ea281394fdc9d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "4f14c60d03e69670f9996d7fc615e6df4db95b501a015cd0ecaff477d83b1b93",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_text_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 111,
+      "ordinal": 27,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "e1d760994d38e38a7070c8e95c398e7364fc3d87d098baf427f9982272fd4e68",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "31369074d243a22858b20328b7001689b39528e8c84df5a928e5f6cf2dcd779f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_bpchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 114,
+      "ordinal": 28,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "4f11a6e6b8aa6ae9a1ac3bee5fa5a3783144890f605c4dd07f7bff9993f63069",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f2570b112bac573838b69678eeed04ce7d9434b8ba6f3d1e8f26a43d9e003ba7",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_bytea_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 117,
+      "ordinal": 29,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "25235d5150e7c935d346b2a456eecd51282158b6f628717f82ebbd7bd93143bd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b43a2a0a7c7ad80986d4e529006b27278e75031ce1b55a465144ae7fce117f59",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_numeric_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 120,
+      "ordinal": 30,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "de5cf7acf44956bd2f011e496900010e1177049f4d8152f4e15225b67d6db132",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "13823c5004a80890df875e968504ef9937aedacb68e427ad21b5c8a90531f9c7",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_bit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 123,
+      "ordinal": 31,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "8865032853942e90e56b06de822f99191977ccd9e9465bb0bfda8bf56ab066fe",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "ef1e0665d333ed34207f8265cb4c408ebaffae097ffc53e0feee510cce5ee7de",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_vbit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 126,
+      "ordinal": 32,
+      "source": "btree_gist--1.0--1.1.sql",
+      "sqlSha256": "a5b0bd946158b8167e54b2dc236e3a3984ac5f3167174676228c210fe35f0901",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "1006209232f705d310e40a49ee7f70b11244d19193532af8d053a3ffadd81cff",
+      "compact": {
+        "inputOid": 2950,
+        "method": "gist",
+        "object": [
+          "gist_uuid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 2950,
+        "method": "gist",
+        "object": [
+          "gist_uuid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 45,
+      "ordinal": 8,
+      "source": "btree_gist--1.2--1.3.sql",
+      "sqlSha256": "665667d2708c178ff3e0fd3f651f4f0b6acc8f60954973d11ddc915ee1c7711a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "24efb8165ba4201020b800eb2fce17d5ba24b45a68fc9243c640e0261d2d365f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_uuid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 63,
+      "ordinal": 9,
+      "source": "btree_gist--1.2--1.3.sql",
+      "sqlSha256": "15c78adad566add5d071b5d0ad416731594bc29dfcd906729f3425e92d4bb965",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "adb1cc4a08b34c0947025cd6b5f961e3886dde4d25ff1105cf57806205a31642",
+      "compact": {
+        "inputOid": 26,
+        "method": "gist",
+        "object": [
+          "gist_oid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 26,
+        "method": "gist",
+        "object": [
+          "gist_oid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 298,
+      "ordinal": 51,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "a8969af538a34e4895c527e2ab82f44c3f6f432bccc3a6cc1e544e05dd3c1594",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "60afe36640b36ff79a15f4524c64003eabc8e64060e3a45db6c8b01e3bf0755e",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_oid_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 318,
+      "ordinal": 52,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "3449ce8374431c46d071d078e445ce65693ff85ea6e583d586c61fdab673d305",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "70482f00569b6f25760e4849abce1b058b82b5b2373c14ea127a74c62df938ac",
+      "compact": {
+        "inputOid": 21,
+        "method": "gist",
+        "object": [
+          "gist_int2_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 21,
+        "method": "gist",
+        "object": [
+          "gist_int2_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 375,
+      "ordinal": 61,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "43721d88c17138bf831c616be0b857f9cdf4307e0e7de4d3c3744e73cf14de0c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "77b8682fb4c76e90be85def52a7fadb0eb1cdbbbe21e68aaeecb83ef787c6a0d",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_int2_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 392,
+      "ordinal": 62,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "b061807341bbc4448cb455b098a6e14e8da7418eff5e719f793e2304e0f37f23",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c88429ce1e0623eec741470175644cbc8b583521bc65981a6df62836de03c682",
+      "compact": {
+        "inputOid": 23,
+        "method": "gist",
+        "object": [
+          "gist_int4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 23,
+        "method": "gist",
+        "object": [
+          "gist_int4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 447,
+      "ordinal": 71,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "803828486d7aa577a5ef881bb9873cdf5b7174ffef35f31bca0fc335583747da",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "e9e1f7a0321ad7ef92f4032cda976848f25eee95e1476e092498ac518bd71384",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_int4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 464,
+      "ordinal": 72,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "4ddb3b49fae4a13936732a220131647c4877aa4743f40c6a41873f168eab3afd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "852e47c4b31c85f112f37f2211b44c6a3cb5a92b9b48ff4565ab99c922d3b9f6",
+      "compact": {
+        "inputOid": 20,
+        "method": "gist",
+        "object": [
+          "gist_int8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 20,
+        "method": "gist",
+        "object": [
+          "gist_int8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 520,
+      "ordinal": 81,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "d52f2500004434538ce85ba1d2bb8dfa0dae3a745fdefcb7c2b2c08358e750f2",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3490cb77c7ca99ef871c60caab701e2efde5e230c83e724e674d58f62e423749",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_int8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 537,
+      "ordinal": 82,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "a56bbb3b31d58e215f4d041eb1169c6eb330785cd702e612285aa03a62e90c98",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b96c3ae054de64d32b93585f89d560f99285cb1e7abc5dd246ca8b21647bbc60",
+      "compact": {
+        "inputOid": 700,
+        "method": "gist",
+        "object": [
+          "gist_float4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 700,
+        "method": "gist",
+        "object": [
+          "gist_float4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 592,
+      "ordinal": 91,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "267e78195f571ee1c0ffd716bb20d4d5dd28b3236fbed6c64a5e920273f80ef8",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "5738af6dbd5c5d3c552dfb7b96c9e55c6bb9ddb6f94425314ebe60c4e7579823",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_float4_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 609,
+      "ordinal": 92,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "6f19bd87a8c7748042726e4d50227dba8ee4acf9af48282ce77f78204a694694",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c4f965f92a45a93bb71d3bb7ecaad4ea5cfebfeea599a185df6a865e45c6b2f8",
+      "compact": {
+        "inputOid": 701,
+        "method": "gist",
+        "object": [
+          "gist_float8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 701,
+        "method": "gist",
+        "object": [
+          "gist_float8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 664,
+      "ordinal": 101,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "87a51ee1359cd567d3be40061f12649fb00e653ce511427f4a0888d90cfe85e4",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "5b03315ef318b0edefe18386d60d96d4ca68b6d48f5fb476610f1b81735d539f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_float8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 681,
+      "ordinal": 102,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "7fe43c14c68f5da9b4e9c9ea2b6d8b887f5ae5b9dda879b11a5991fa9a41c794",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9db50cbdacb8bd867aa0e72c3167a7fd1e4c0f50188060b0ddb64c096ed00d64",
+      "compact": {
+        "inputOid": 1114,
+        "method": "gist",
+        "object": [
+          "gist_timestamp_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1114,
+        "method": "gist",
+        "object": [
+          "gist_timestamp_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 751,
+      "ordinal": 114,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "9e28bae7bcb5f3794fca6402b01eed3f7284564759a428edc7c10c4b88415bf2",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "0be92c30902ec93fe53b69639cf308cb4f8c2d1c499a14b7df738554f71e0f1a",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_timestamp_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 768,
+      "ordinal": 115,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "c491c27531df15eda97935d17a03ea07c8098abdd64e0bbdf34cd1f927c135dc",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "0850b216cf9301c821988d44f2ba88f3877528a4c53031e2516dfb30ac577098",
+      "compact": {
+        "inputOid": 1184,
+        "method": "gist",
+        "object": [
+          "gist_timestamptz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1184,
+        "method": "gist",
+        "object": [
+          "gist_timestamptz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 775,
+      "ordinal": 116,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "5e47e6a0c4cf930c6459c5b43949ccba49b9588671e4a1014ef26c8a721ce823",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "741fa236f0a097a75a7f35fa760850ddc01eb81b7afc672b743c06f46d102bdc",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_timestamptz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 792,
+      "ordinal": 117,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "e9df953b1f93ba861696ab042769eb446368656ae47be242541cbe24b51c479f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "96eb71907deb399bf7d9f83e16d53e89ea578469457e96989f3ad1e0f02916b8",
+      "compact": {
+        "inputOid": 1083,
+        "method": "gist",
+        "object": [
+          "gist_time_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1083,
+        "method": "gist",
+        "object": [
+          "gist_time_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 857,
+      "ordinal": 128,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "fa99d91eee2b632d029855e9f999ab8c9d0eb15c4e4ac0c8e2e741c458ddc56e",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "7dae1c532e6718326d0ab4d7f17efe647ed99dda7e50b0cd00b09a6c39730dd5",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_time_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 874,
+      "ordinal": 129,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "2ccc2fa0e7382c33a915f1b8d6c3cb7f263acd242908bf27ecf3680c47f48076",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9298a892858bc1818e9c984209f85e5748f0d3b1d49dc7b307fad43e107aa3cb",
+      "compact": {
+        "inputOid": 1266,
+        "method": "gist",
+        "object": [
+          "gist_timetz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1266,
+        "method": "gist",
+        "object": [
+          "gist_timetz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 881,
+      "ordinal": 130,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "6960c26f4d7b684ec532db04bda78d9ce84b3ad6999786fcac1c3caddef298c8",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "fe8f0806d3e290402f418030b44935d907d3aaed1a4c698c6a00b499c2bf8b20",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_timetz_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 898,
+      "ordinal": 131,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "5d9e9ac4acc18f622e1b85f475421a30c1ddee5f12c5057e0cf5398fabbb6d86",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "740b4ef0e1357f8b3dfee601d076d2cf53912bb8a365bf059394d3b2a682d9c1",
+      "compact": {
+        "inputOid": 1082,
+        "method": "gist",
+        "object": [
+          "gist_date_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1082,
+        "method": "gist",
+        "object": [
+          "gist_date_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 952,
+      "ordinal": 140,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "21968c84296dce36bbeab3be84dabb4001716bef2a625da16d06653690cdd018",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "94265fbac0385daea436a284a4015f647cb06f885bcf057066a0b21db9f18cd3",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_date_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 969,
+      "ordinal": 141,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "86b638debacd019f559caab3cd7d7f1da78c105380855f8b4a4a4ab89ad206a9",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "145306e8f4ea03a33c7b33a6d06263497d79c3cf4f0f37f0ee60ae2ca8b575bd",
+      "compact": {
+        "inputOid": 1186,
+        "method": "gist",
+        "object": [
+          "gist_interval_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1186,
+        "method": "gist",
+        "object": [
+          "gist_interval_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1030,
+      "ordinal": 151,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "a43d5905fad95e09abcdbb040ff3b00c59c469e313e2ae7979afc3723ae0da0a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f955800924fb129a6d32663db42a39f6c12aac5f589264f791236025c99e0aad",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_interval_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1047,
+      "ordinal": 152,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "efc3df441a28fa1a11710e757a8308e03d664a674b96297fcb094460729eacfe",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "89670e8d7c265f93253678346da4f0334fbc277cb882a1bb0d4fb2f66c396479",
+      "compact": {
+        "inputOid": 790,
+        "method": "gist",
+        "object": [
+          "gist_cash_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 790,
+        "method": "gist",
+        "object": [
+          "gist_cash_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1103,
+      "ordinal": 161,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "741af2b1bb79f065daf1b4bd83ab377b92f33d2a6cb578b534c1ac6411504843",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "1773179eaba716a56b6eae3778ee08e40b9401947687a3f97e77754654bf7fba",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cash_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1120,
+      "ordinal": 162,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "094d164e8f2321b6e614ad1b29cd5f0c57534085cba252503ac61954840e7a75",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "61b4f1e50c8221088c023a928e9bf644552b4647aa6eab6c762ca91a45a28bbe",
+      "compact": {
+        "inputOid": 829,
+        "method": "gist",
+        "object": [
+          "gist_macaddr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 829,
+        "method": "gist",
+        "object": [
+          "gist_macaddr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1171,
+      "ordinal": 170,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "8c4b50f1cbf70da153766373a9f2e7073593f68d494f359d6f5865308f1e2935",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "4aca6e7448684bb65656574c10fa9abf88047c7a4f5d54041b16f97a5d99ffd6",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_macaddr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1188,
+      "ordinal": 171,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "c84ee1685302ca98cd12baa7d94dc02821e863596b85b85f34040c78330727e1",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9440c80f9192a8fda52db51c2726a1a68d4b24a6d7c16e3a2fb6c95478bad214",
+      "compact": {
+        "inputOid": 25,
+        "method": "gist",
+        "object": [
+          "gist_text_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 25,
+        "method": "gist",
+        "object": [
+          "gist_text_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1242,
+      "ordinal": 180,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "baaca7cb7278d94e24c4562735396f8c31816202931ce01e021ec0a61c907bea",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "9d221974ac1660ca6d3e62563ded63b0f0d78bf2f73e45c9109f6ca5e779cba8",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_text_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1259,
+      "ordinal": 181,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "4b48384835389a591e17e39bc515f32617dba244840d1546b42d39d318df7b00",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "8bb4dd85436e9920074c42d5f76fc7a71898491dd82de5e8590c1d6045eba455",
+      "compact": {
+        "inputOid": 1042,
+        "method": "gist",
+        "object": [
+          "gist_bpchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1042,
+        "method": "gist",
+        "object": [
+          "gist_bpchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1265,
+      "ordinal": 182,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "fd7c2cc6e781de51e8b08823c63cbcab8103c39428b9e359af5d83ee541ba29f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "86e07a65634a63d82d0f00cf760b762513139bebec79e7ff46671634281a6700",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_bpchar_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1282,
+      "ordinal": 183,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "5514339a9ab1682793aac7e4cf7f79f265bb1cd0d6a0bf7f4df76fcf7929cacc",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c5f1e432e6d841714fb835e0b61b0f7cb17f5a7c0ade22eeade5499c861c43b5",
+      "compact": {
+        "inputOid": 17,
+        "method": "gist",
+        "object": [
+          "gist_bytea_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 17,
+        "method": "gist",
+        "object": [
+          "gist_bytea_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1324,
+      "ordinal": 190,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "d68d2a7daf584cfb6cb08bc9c304321d40f664f1959172b8d792ca4cddb6aae7",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "a88aaca333d18aab702cf09986b02e538456bb6df9922f334daf14e480cf90d8",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_bytea_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1341,
+      "ordinal": 191,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "1df7aa2271eb8a863cd9f4f6b3837edae9d39cd6c4e014c6940e204e44dc5d33",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "1faf306785a83e7073d83cd25d730725e8159070449281bbbc9433f36465c55e",
+      "compact": {
+        "inputOid": 1700,
+        "method": "gist",
+        "object": [
+          "gist_numeric_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1700,
+        "method": "gist",
+        "object": [
+          "gist_numeric_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1385,
+      "ordinal": 198,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "7f5425295858cf316499eaa4c287b5c1503b8f580d1780493cf3a2c9be27daa1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3d8415798ebffdd4c05fd09871c0281a138e99b01292527255a11c53d066895c",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_numeric_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1402,
+      "ordinal": 199,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "d6475efbe45ccf64f9c4c71e8d88132a7ab4a569db31035bbe419baea6ec7abe",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a4c446a4aa002b95203b62fc8bca4d7a2e8237a26c27ce9cace0109c9fda9148",
+      "compact": {
+        "inputOid": 1560,
+        "method": "gist",
+        "object": [
+          "gist_bit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1560,
+        "method": "gist",
+        "object": [
+          "gist_bit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1445,
+      "ordinal": 206,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "77bf14184abb75096bfcd5019141f85534e274affbf9c843f64a50766cf0a11b",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2cbc608c7aa8049b06eafbf7178cb94d72d85d495eb1a1aa4233ff865b6ae9c6",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_bit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1462,
+      "ordinal": 207,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "46263d9a7d60dde7bf4497119207f82316e140cb6ad75cc99d1660270d810095",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e839edd8337564265cce44d3356158f992cd2fd48fbfd2fa1fb917052a9b74e0",
+      "compact": {
+        "inputOid": 1562,
+        "method": "gist",
+        "object": [
+          "gist_vbit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1562,
+        "method": "gist",
+        "object": [
+          "gist_vbit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1468,
+      "ordinal": 208,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "13d47b968c7f1aa2135ba72ac63ba25e822e8a904728937e6f14f5abba8048b2",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3c8f92a2aa64522cb025da686a01567d57b30973f6dc905c42be8f17202d83a0",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_vbit_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1485,
+      "ordinal": 209,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "8d4f753c191f4997b5848ac3011c304a11de1dbae4a5a839a477094c35180e87",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "490d6a974946af2b7443e1804e6dbef9bbdd58c110e46213e8dce7605f541358",
+      "compact": {
+        "inputOid": 869,
+        "method": "gist",
+        "object": [
+          "gist_inet_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 869,
+        "method": "gist",
+        "object": [
+          "gist_inet_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1529,
+      "ordinal": 216,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "5639fab7780dc8e91c66539c0c26c22b8e1a90fbe4078314c4f821fa6c90b368",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f636a6857774cdd728624cf3b4bcc02e8707218dcb3444d0728ee0a8852431b9",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_inet_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1546,
+      "ordinal": 217,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "53be4a8783121db7ac659564319f409b590cffd4e2adf233c1e74d40d8a7edf7",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d044b38bf703a7603fec0ad2c24e464b6794f345fa801b73c26e355cb29f1ed4",
+      "compact": {
+        "inputOid": 650,
+        "method": "gist",
+        "object": [
+          "gist_cidr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 650,
+        "method": "gist",
+        "object": [
+          "gist_cidr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1551,
+      "ordinal": 218,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "1daa55fe628a8a6665675fb56b65a3a8e38d02b41c9367898b51167741117986",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "39a5e3832c78709606bb28a8f1252e364871054df1adb1feceedbb02ebfb50c5",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cidr_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 1568,
+      "ordinal": 219,
+      "source": "btree_gist--1.2.sql",
+      "sqlSha256": "af6d5fcc3f804eb3d0959f8aae96a62686da2d54e80af770ea95b5795c13681d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "09a6c50d2328ab1a54dd3d5ee15cf88ad2c31f58fbc4d9ac3a4e265fb9da9d67",
+      "compact": {
+        "inputOid": 774,
+        "method": "gist",
+        "object": [
+          "gist_macaddr8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 774,
+        "method": "gist",
+        "object": [
+          "gist_macaddr8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 45,
+      "ordinal": 8,
+      "source": "btree_gist--1.3--1.4.sql",
+      "sqlSha256": "7947c22ae859caed955620858f80db6188424d9391da5aa239eef00800641d84",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3a7e62bf08cd32e740c7558bee33448ce6432b5f2bf26d0acfe2cb66d627e7a2",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_macaddr8_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 62,
+      "ordinal": 9,
+      "source": "btree_gist--1.3--1.4.sql",
+      "sqlSha256": "29dec2e2fb5e0b6cbd90a96a9b7a8a97196e1e3f6323195ed9c91b1509d9906c",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e3ec0b0838ad87335ab3177861bbd2e876610b510bf7e088482162f6c779f1ec",
+      "compact": {
+        "inputOid": 3500,
+        "method": "gist",
+        "object": [
+          "gist_enum_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 3500,
+        "method": "gist",
+        "object": [
+          "gist_enum_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 50,
+      "ordinal": 8,
+      "source": "btree_gist--1.4--1.5.sql",
+      "sqlSha256": "ebd6e2523f1b5164e4d4840d53649ae38dd6dd1c858326b17ebab5e0c33faddf",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "00c94b2fafeac32c854b97951f537a185d0f9691d15996531d89ce61f6456fac",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_enum_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 67,
+      "ordinal": 9,
+      "source": "btree_gist--1.4--1.5.sql",
+      "sqlSha256": "ce8dfeb40dba1759b4bff7b003601dd2d7362ff267120f3e578eb632a26ee88a",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "8245f5d28deb890ec10125490b2913c53cc9ca3337a1ef9fb0283cb2f34f80f0",
+      "compact": {
+        "inputOid": 16,
+        "method": "gist",
+        "object": [
+          "gist_bool_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 16,
+        "method": "gist",
+        "object": [
+          "gist_bool_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 60,
+      "ordinal": 11,
+      "source": "btree_gist--1.6--1.7.sql",
+      "sqlSha256": "07263c127c572c5a774360105e1614dc74ef6d8d13d9a4da1dfc97f43ecdb562",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "b25b921cbcc5d0ddffbc7407ab29264f6017ff00f2ac158fa264dd9f8d933dc2",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "citext_pattern_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 81,
+      "ordinal": 12,
+      "source": "citext--1.4--1.5.sql",
+      "sqlSha256": "ab45653a13c03311e9a9b072a40aa95de6bac6f263d9894a1607f974a68741fe",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d8fa86a4fa37a9f827761e7bac1fe87363ea95c91bfc1055e9945b610d795e48",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "citext_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 210,
+      "ordinal": 32,
+      "source": "citext--1.4.sql",
+      "sqlSha256": "c10ec896e2f93e8117af3a377e7a17b9d02971a8778c29647db13663a8e892f3",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "99c82dd75efe2ecb255dd8bfea593a7415574eec7bdb22bfa238ff01891e5bc5",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "citext_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 223,
+      "ordinal": 33,
+      "source": "citext--1.4.sql",
+      "sqlSha256": "140fed3f10815f1a7c86242deb8d7ea00e4b96134718799d0accd78fd01df01e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d7273e5fda09c7fbebcd3ceef339d2f8f0b3d47fd0834a6426780c05f77cf0a0",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "citext_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 11,
+      "ordinal": 2,
+      "source": "citext--1.5--1.6.sql",
+      "sqlSha256": "67645d913493d898ce7a565cf3a0e5b39f41b6a3419e88a64b773eceb47b469c",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "436cbb30a47121504a48bbd2ad937a0aa4176da812661bc61e5ee86b6794e420",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cube_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 54,
+      "ordinal": 11,
+      "source": "cube--1.0--1.1.sql",
+      "sqlSha256": "a6db68ee2961356eee0e6f079e1b003a85d1393cd750509f6f9e9e75357e9c8f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6c9e8217b9e81b3dd0ad73d9bc579ebfff982935eea5b2ff6c985be0302da25d",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "cube_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 349,
+      "ordinal": 69,
+      "source": "cube--1.2.sql",
+      "sqlSha256": "4e30b9d920b02cf330eb9fed61d959d89b03265daad75bc9c6d9437d33a65ab6",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d941196dca576c44edb66c0cb6f04c5380bee232cca7fa0deb83cc38f6392c51",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cube_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "input"
+      },
+      "default": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cube_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "input"
+      },
+      "line": 358,
+      "ordinal": 70,
+      "source": "cube--1.2.sql",
+      "sqlSha256": "d60eaaad97352833b26fb1b1fbd14502783a391273a6708ee51a76f372f07828",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a5f0f754c5d4d1798100c1786fe71d495ef7c60eeb1ac956d9932f9a5674f641",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cube_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 52,
+      "ordinal": 2,
+      "source": "cube--1.3--1.4.sql",
+      "sqlSha256": "f691fb3443942ceace3bf776bd96036fd13bc87ab7f697c82060cdfa991c3954",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d9ac20b002647ec00d39e4ef0cc8b21b7f44b522ac54adbee8fb9c52bd0831f1",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_cube_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 56,
+      "ordinal": 5,
+      "source": "cube--1.3--1.4.sql",
+      "sqlSha256": "edbd448bce9104ef62097a5fb8f07a103993fecaf98460073f40ae5d832776b7",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d7d81260af677c622aac1dcb4344e3115aacd14788b9025a5f3a48bf964ad39a",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "btree_hstore_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 425,
+      "ordinal": 72,
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "aa865a568dd120a782f333cf72a2f6b407c4d6819c00f377981fe9d8e3edd053",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e58c6f0a758dcbf25c896bf53ab5ceadb0b12c00e31d4134d965067dd1b4cce1",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "hash_hstore_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 442,
+      "ordinal": 74,
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "d29d414a3209f3b65a1431f1f5fb58b5f5bd7ffde61ed3d1752ea41204e6cab8",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6e41236413b76f89b62709d35590d6161a40004735971fab376abeade716c38a",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_hstore_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 503,
+      "ordinal": 86,
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "bd307643ed3744391d51b8893764bdff65f8d635d696369dbd450a30bca81ce2",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "8c805a9e8cca17303de23feea04d33475f81bbbbe869f13af4ef13861b431c02",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_hstore_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 539,
+      "ordinal": 90,
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "64d2ee578c63d7744ab0f1430b77c786605cd05c3d45bc4970b3a51fe04b7d83",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "45750a83b17102f3c448f4220c48d8f19f34c07ab8a66875bcd0f65755c01b06",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "hash_hstore_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 11,
+      "ordinal": 2,
+      "source": "hstore--1.5--1.6.sql",
+      "sqlSha256": "22e5834d45f659b4506c63321dcd6992674345693f841386edf0d69937050f7f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c3243ea26f6c2d19e44ecfaa215d5b8594b1fe24d8d6fd8d40d00ee1580c8a42",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_hstore_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 11,
+      "ordinal": 2,
+      "source": "hstore--1.6--1.7.sql",
+      "sqlSha256": "4fb7b73211a81f3c6e3da7710c54b7ab6db5ba215685a777ec6f818c95f9de4d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "12a78ef46a3de30c71b5d3f4b4ddfaf1d2dd24701ec478fdafd33ceb81299bd8",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 16,
+      "ordinal": 3,
+      "source": "intarray--1.2--1.3.sql",
+      "sqlSha256": "e1ba42f4b716b11e1de5fa6fcdc49345fc0ba9f78ed79c298491fbe2a8536353",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "2a123663808a61a12ee97fac90877d74a5fc5a217ec1f8e15417b7730d3270e0",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__intbig_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 19,
+      "ordinal": 4,
+      "source": "intarray--1.2--1.3.sql",
+      "sqlSha256": "481555335bcf187dea80cc5a270cbe0cc005c6e760cfbe12d46070ceff781350",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "2be479da9d6a541b8190eb43ac7d9bdc8fda6ec716ce84fcc68078c9cfc7f5fa",
+      "compact": {
+        "inputOid": 1007,
+        "method": "gist",
+        "object": [
+          "gist__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1007,
+        "method": "gist",
+        "object": [
+          "gist__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 399,
+      "ordinal": 66,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "a3e1349a793dd39be5fab8bc00ea4c7c5dcb407f2686125590024683c4a69b92",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "1e7d8a11f4ef9ff06aef79e56d6bab88bd539dd2d4703e1e813eac013c673ea9",
+      "compact": {
+        "inputOid": 1007,
+        "method": "gist",
+        "object": [
+          "gist__intbig_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1007,
+        "method": "gist",
+        "object": [
+          "gist__intbig_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 475,
+      "ordinal": 77,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "899e98b69330eee5a9c0a0a40125da2eebf8d0010f5bccf9d81a327fb3ab9f82",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "ebb4cfa08592aec1cebe2cee57bafe4a47b844ba6a7ffedb64c300ea65f0be85",
+      "compact": {
+        "inputOid": 1007,
+        "method": "gin",
+        "object": [
+          "gin__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1007,
+        "method": "gin",
+        "object": [
+          "gin__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 506,
+      "ordinal": 80,
+      "source": "intarray--1.2.sql",
+      "sqlSha256": "bf18c26101c5b124bd412eb871a2ce505eedd8e5b4fefda31cd15ece18d0059d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "d6535a227ba23b11835a9cf2701d7c067c25679a560b2c3878cd4f4f4d1632e7",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 9,
+      "ordinal": 1,
+      "source": "intarray--1.3--1.4.sql",
+      "sqlSha256": "176720c835104f4d0380cdee70ebc024a3a140def1e6030dd7e51dd50e3102ae",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "71108f35714d119abc77e40b2a51103effe441061954ee3d792bcaee24448cdb",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__intbig_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 12,
+      "ordinal": 2,
+      "source": "intarray--1.3--1.4.sql",
+      "sqlSha256": "0e5fe92ca5e51522e7d71a033a1f1428d562f05cdf1024e547355af359184f26",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "50c54a61a6e277bcd5b7418d636a5aaaaeea5cf356b8fcf27a1e74a532cb1a8b",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__int_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 17,
+      "ordinal": 3,
+      "source": "intarray--1.3--1.4.sql",
+      "sqlSha256": "63065ee8714861220d458a7c57fe88e188b4a3b1389192e49f98ab92e71192fe",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "4d1482102732038fedbbb67f6cc870d2fa36173eb4fd5270ddfa38568b900a9b",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__intbig_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 20,
+      "ordinal": 4,
+      "source": "intarray--1.3--1.4.sql",
+      "sqlSha256": "cbfeb30ae7b61896dcba9275de57a35d5525792c51f711c864bf4b2af0fe440a",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "ae03b49db1dd663a7d02b4d190817382994845b8e855d6197a9d241d5b649629",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "ean13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2719,
+      "ordinal": 372,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "b159d9a24b0761a2f319c5d569e352455396a65fd2ae7f0cf5c125723bca91d5",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "675c87cfda932b6a5e575968f6c2bdffa4b6ca51dfb12f7ce7e5cbedb1c0c51c",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "ean13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2734,
+      "ordinal": 374,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "3c32226c1d75f1994e7b70cfcd4857fae23f906d80316c6d11fdb6a3b462b23c",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6ba1488a4accdd7f0272c7a7f4b6abd90e61e1266c0f43be56d08051772c63e0",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 2783,
+      "ordinal": 382,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "214d5402377708aedaf29ca1f5facf99491c071224a27b37ec45a111f30d8225",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "2f369b027e4d475726a78bea07c581c6b2cc86aafe79c59a894cfa7ee3aca735",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 2827,
+      "ordinal": 383,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "0849fccbd7d2dfe3a3c44c3e4c9b45f0516c8edcf88504c426dcbec64efe9816",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "4df2aaaef0314b1f1d2eca8d761d6f53d30b7fa360fd1e15e954290f73decce3",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isbn13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2845,
+      "ordinal": 385,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "7869dd46707e8628231e16a18f46d2f8fb1df418d68f84bf55b17e740b6cab8b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "32aa4b19b320d5a9e0b30b7597f50e80d937dbd4232e53a835756c56e214163e",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isbn13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2861,
+      "ordinal": 387,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "890f4253477b41f1263fd464e944b592522d0c3d02a92b9acc5fc9539890a7a7",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "1a1e9174a03cbeab6c77d07ee1a8b32c2f88d613b7ff3ed60a78dc37169d1f23",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 2880,
+      "ordinal": 390,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "261fd7a966d0802a8de50759b414a111ccadfc0563e029b1f575e145d4746d21",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "5b725c3496e019c41fed4770cafd06c2dcc2c737b57250b4427a19ee2aa19af4",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 2894,
+      "ordinal": 391,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "7c2ee8e5647d0f22524b78d2bac76ebc92a9b29aa7f2614d9785c7929d692be5",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "23c31ef8c0e3029476ecd9f33108b925244524c104ed05f864402ba5d0d32ab5",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isbn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2907,
+      "ordinal": 393,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "14aca93a19493f4b1514a385b2b19ccea77bcfe15566a371bda2e6e97b92a308",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "13c8d92c264df8ca9fc77d47f287bb3407abc9545ed90f395c8f5134f3664759",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isbn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2923,
+      "ordinal": 395,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "e0cd2083794013ae6087d225d5f40e7d4952b7bceec445e10f3381289ce8d0b8",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "af420afc8d8d8f441b5d750e66c0020cdf61e49b06666cc2e84c1344924f4f26",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 2942,
+      "ordinal": 398,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "d36bfc46d2a10e6926e4897f15913ad7cf78a6359c948919e88433fafa65bcbb",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "4203b5eff97314d5cb9a6949794df4ae159ce4cbd9a5c855a8135c544a2f8c0a",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 2956,
+      "ordinal": 399,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "afbbfa6056fc1c39f3f11706adf653096a67da0369dfd1bdf0448c04b730c5e0",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "fd6335169f28adec8506281f346c40803016b6ecfa32bde3d49436e0a9258f12",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "ismn13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2969,
+      "ordinal": 401,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "5d3275e995dfdfff378242e984cc417f627b058305e722dda3472c165b2fee6d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "23b3425c34e753b77b88ac8a233b373e7228be69537249227dcd71fa636b97ea",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "ismn13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 2985,
+      "ordinal": 403,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "6b1d77087da9e3c8c6a22312a675ac356e70349c92078ce891f763717f4fb0e1",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9985efddd14ef730fc339e527058cba5c096bd527b3b24bc7eec36b394536019",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3004,
+      "ordinal": 406,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "bea3c8d49bc9ed891552ec6993f22e44f128c08f5caa07c9118535090216b031",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "2c412876773b2de2a2e63ea1566efbec8de63231bc23babcef939bbd8756581c",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3018,
+      "ordinal": 407,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "46edaa9452f98e93c946ffff2a1c365bee5ac562545d437a9b9d584ddf2d9738",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "875ae1f82b64021dde685512aeb5c63ea2109ab561afdbeff23efafcbfa4b6e8",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "ismn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3031,
+      "ordinal": 409,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "af7753e1910bc6837c3038f740bed3bd7e58feb1d273f4d2964829a18e138bbe",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f0a78eb047f131e777d549ffcd9d377173ba6158d05d63262d5e628836ab9b26",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "ismn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3047,
+      "ordinal": 411,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "0aa161bb5ffb2bde917a8f6198afa659f9aba15af0f8917dd6276e0053cc24f1",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "352943314f67f763d92eb273748cc9be35ca0d97e740bb2aa87336dd41978bc6",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3066,
+      "ordinal": 414,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "3b375702b9a0efff7cee781b3197ce3d634470f9c55c8a26b14a105c4b08412b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "dd6faa4cef7c4cb72ead1d4af570f95e034cc2e12f23fb4a2851ac3c5a53716e",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3080,
+      "ordinal": 415,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "d6d91b047a7e04baac39fb11d27223ecf6a41ea429cf21286c846ce2f7e8b55c",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "534ce723360fc0dd82d2004dcf682a3f40e5580424a7e4fc95b8749ae98ae808",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "issn13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3093,
+      "ordinal": 417,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "dd93eef33fdbba5cd9a99d5c811ccf6e66dfc18aa3237203fba62903c095f920",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c5204b8b67e774ca179e177f298503832fce4019018e3fb7633e6b1243d5b042",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "issn13_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3109,
+      "ordinal": 419,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "b2a45c81b90b7c67c796f593f73342e13feaaf003079c8da011922a7e1da634f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e3bed81203e56cf1d522926d219b1adcdf636ddf423d93d1e7441f54f2092cf3",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3128,
+      "ordinal": 422,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "afe98025b7d88be7ec51ed64da9dad6757268469dbefcbbfde68d91bc5a96e32",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "91aa6a6b9c30fd34092e4028b629b15fce6721ca3d7352c7d23c82e1484f4cb4",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3142,
+      "ordinal": 423,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "360a8f4087d70d22593c32c71b6bca647ab0d1ba4325d8ffd0d2eef528c1c362",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e8a92d5606305b8ef1560a18dfaad5f454e117ed50c588479917940a990952bf",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "issn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3155,
+      "ordinal": 425,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "dee4ac3ab312147234ce67496db46a77856ac606427c2229148480b527682e98",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b02a446b45493f2c3c9db0e7b7df6b23417d04e61f088b62a2eb097419b066d7",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "issn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3171,
+      "ordinal": 427,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "96bddd512585c238764dc373828697df942b73921279899c2083ba3f6ba27fc6",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e506abe89c4458ccb421c925a65c6d32d48a1f97ab61c08964133fa935c996e3",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3190,
+      "ordinal": 430,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "74e105a165623f656158140db01a58b4f8c000126e1b58841f338e1b822feb84",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "afb555790e0df31a272207bd0922bbdc54aeb5b089697457daa3a7ac67759ef8",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3204,
+      "ordinal": 431,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "d3d517eeb1dc1089efac74bd5f4ef52bae25958a9765c0436f612f40e458e6b0",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "96b20f3d47cde909803f5ed990c5128fda9064a848d9b8f42d9adc76a9574a8b",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "upc_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3217,
+      "ordinal": 433,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "398d8c24c24ed3c6f95015c5067fac0d52b45b42c87136b276662c3db1aa63fd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e9d3107b193ec81bd0847bcc2edb8b7d4d053763f3a5680aa2015e5dcac35017",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "upc_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 3233,
+      "ordinal": 435,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "15a282d708e90272668c0d868fce3e50e69235a63cacfa408004e0838ab4106b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "1cce85423335eacf579ae21aac62c25cfd767dfe01729ad7298b2a93e93a129f",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3246,
+      "ordinal": 437,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "b8547a5d33b0436e60f390d66f8d617194d7ff24650ab51d8acf31ceed77bdf9",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "dd317a7745a7e09c47b280fab21697c57a38141b227533e54ffe36cb113e006e",
+      "compact": {
+        "inputOid": null,
+        "method": "hash",
+        "object": [
+          "isn_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 3254,
+      "ordinal": 438,
+      "source": "isn--1.1.sql",
+      "sqlSha256": "bbcfbb077651b7beefd088dc22cb4a13b850fe64c95a162e1363580537e9fea8",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a6e409ad6be6e26838c5ff60e1ee79664ff5336c5c5b9d5ccc80147b7d15196f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_ltree_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 53,
+      "ordinal": 12,
+      "source": "ltree--1.1--1.2.sql",
+      "sqlSha256": "a30a7e1cca3ef084f774b74c184c2d237022d020721f3798835e89c185c8961d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e9ad4e90c79ca2c6f42cede4a54309ebe3c92d780af7afe82e4d4ac7e01d3599",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__ltree_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 56,
+      "ordinal": 13,
+      "source": "ltree--1.1--1.2.sql",
+      "sqlSha256": "4911869d81d9af71859330894ca830997c6ba321f9f65d054c619d741a965826",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "20f046ad7977a24e97a87d6b8a68a0c2345b98f480147d712a16b8392712aa56",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "ltree_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 292,
+      "ordinal": 46,
+      "source": "ltree--1.1.sql",
+      "sqlSha256": "b6898ab6ca019b64219a8a9bf9780842fbff3f32687b91483ca0b6c2cc91835e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a59ea695ac135768870f793b4a00e4239093383044be219c4deaafd4496849f6",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_ltree_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 520,
+      "ordinal": 81,
+      "source": "ltree--1.1.sql",
+      "sqlSha256": "1c87ad9be6116433d87194eefa7f5e941daaff633eaa42e62df17ec23d2b98c3",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "fba1c1c4645b74f185f89f1b5e72fb34f0eb2492dd848866774c51a2fa250923",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist__ltree_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 855,
+      "ordinal": 126,
+      "source": "ltree--1.1.sql",
+      "sqlSha256": "b9c53ea18450771416aa9a4d65bc883d3f9a76295bec83ffc1d85fc13467a891",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f55e85eef72422a30a7f7eaa2f0e4a8df2b30e43cf940ead027106647a43eaa9",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 6,
+      "ordinal": 1,
+      "source": "pg_trgm--1.0--1.1.sql",
+      "sqlSha256": "049bc4ffd4a29a293ffc2a4b63626b5c9060c712a4a427a93ba9d2b441c23d51",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6735f5fe7c80280819e0558bcd1211dac419f7adfe03f353051b99e968fc5415",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 10,
+      "ordinal": 2,
+      "source": "pg_trgm--1.0--1.1.sql",
+      "sqlSha256": "e4f79cc9da547c352373a163dd152777023157001d6379871ce5dd99e43e641b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "7825413682d6eda32dccdee27a8dd1fcbc63e850465d8f66d4521bf124dfd22f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 68,
+      "ordinal": 11,
+      "source": "pg_trgm--1.1--1.2.sql",
+      "sqlSha256": "9284964fc79a6864cd19d3b60f31030aeda45aedbd3444969297b99971d81699",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9560abaee485b510b3aec6638cf7a687b80d86694420797faabc0f60e28a8541",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 72,
+      "ordinal": 12,
+      "source": "pg_trgm--1.1--1.2.sql",
+      "sqlSha256": "8e3cc47e1aac3b74ad271b5ff81e758bc18d2da8cc92b96b9fa4b16d5c68462e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "963f101c81aa9221bf23e96968e005d1b4e7d5236fc2df79472c51a28de11d3f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 63,
+      "ordinal": 10,
+      "source": "pg_trgm--1.3--1.4.sql",
+      "sqlSha256": "96e79b1ab8d1753dbe2739ba5d2f4e51a8714d908066b43b6e39a1aead77aaaa",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c088c2bb4a29b4ed4c8f3d01b28e60d12e5cb014e048d4a2be2e0020bc67fa56",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 67,
+      "ordinal": 11,
+      "source": "pg_trgm--1.3--1.4.sql",
+      "sqlSha256": "adfc2ac48ee89e4f2d1963c543eba99240f62cb2950737258b0113e6146c2178",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e705d4e2772da3171e30cd0c5611904f57ec727257997e5f2efc5f762c0ca71c",
+      "compact": {
+        "inputOid": 25,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 25,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 170,
+      "ordinal": 29,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "3ad39778cea85e5f63be8145ec9479fb6465af8068e79d46251c2cc6be4c675b",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "60ed20363e8b06df60ad80b1e5f1b15046ebe8a8e8060eac5268c5d7dea9bf52",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 188,
+      "ordinal": 30,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "47f5e1f1059189902fefa0718c18ea4e458359474553d7ad8cf3afb622e55b6d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f55e85eef72422a30a7f7eaa2f0e4a8df2b30e43cf940ead027106647a43eaa9",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 196,
+      "ordinal": 31,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "049bc4ffd4a29a293ffc2a4b63626b5c9060c712a4a427a93ba9d2b441c23d51",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "7825413682d6eda32dccdee27a8dd1fcbc63e850465d8f66d4521bf124dfd22f",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply operatorFamilyDefinitionState and conversionState"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 202,
+      "ordinal": 32,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "9284964fc79a6864cd19d3b60f31030aeda45aedbd3444969297b99971d81699",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e0b5238f8ecff388541ede132041a68f9be9acd739db7523e34a68d82a0f6ad0",
+      "compact": {
+        "inputOid": 25,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 25,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 223,
+      "ordinal": 36,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "a0b57d035bbaead2fcc1c7f78abebf603c55a07b3c642f547689a3fc31546ed6",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3af570495f652639037ecec181dc92ca824aef36bd83157617bae5054a2757f0",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 235,
+      "ordinal": 37,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "77a113113434b2fa07bea3013157a18c33bf9ff9df0966cbc887fa47a57244a0",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "6735f5fe7c80280819e0558bcd1211dac419f7adfe03f353051b99e968fc5415",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 241,
+      "ordinal": 38,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "e4f79cc9da547c352373a163dd152777023157001d6379871ce5dd99e43e641b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9560abaee485b510b3aec6638cf7a687b80d86694420797faabc0f60e28a8541",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "gin_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 252,
+      "ordinal": 40,
+      "source": "pg_trgm--1.3.sql",
+      "sqlSha256": "eb0f55acf1e4382555c925c6e69e060edd601164069b06d8edd46341c8837385",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "aa69723f8c10a56cad6495d24e775af4419673fd7065a39b8013daf67b9f83eb",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_trgm_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 11,
+      "ordinal": 2,
+      "source": "pg_trgm--1.4--1.5.sql",
+      "sqlSha256": "3eec75eb58ba8b3b0b82741ccfc29cfaa39c59d3716325083b3a331a0f0b0417",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "fbbf03967b6af85345fb13e4a1185f208a71803cb764aa36bd2a3a7fea530524",
+      "compact": {
+        "inputOid": null,
+        "method": "btree",
+        "object": [
+          "seg_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 367,
+      "ordinal": 61,
+      "source": "seg--1.1.sql",
+      "sqlSha256": "0f0ee828c5120fae2d1294e8fb2f36370eb1a820de509a2c98d8f1f219810c0d",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c05503a16cc5a2ae67c3d347838fb4cf25bb58fa55a79d330c83627d15219b32",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_seg_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 376,
+      "ordinal": 62,
+      "source": "seg--1.1.sql",
+      "sqlSha256": "b46e76e1e052b2fdc696884242741b1a8e121506c7a347a470346db7ecf2e940",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b068c8ce1901cc8bfbc49b17a5ceadc30332b7d395dbf1f256f1ff55fda20581",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_seg_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 52,
+      "ordinal": 2,
+      "source": "seg--1.2--1.3.sql",
+      "sqlSha256": "6e69ca6d32100a973b750a0f727f8d78b054bc09559afbfff8da043321b9478f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "56df4f463113506a312de7e00c6169296acf9b97c9bc38d553c8b8be5adf2e09",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "gist_seg_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 56,
+      "ordinal": 5,
+      "source": "seg--1.2--1.3.sql",
+      "sqlSha256": "8a29c5b707b03b455d2092298ed790fa9d300df04b6e2b084fb84c9b4370271b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "05e6f03de32474d82a99cee84a13e4ff3fb7a6d831e2f12ebde4226b2cf1933c",
+      "compact": {
+        "inputOid": 23,
+        "method": "gin",
+        "object": [
+          "renamed"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 23,
+        "method": "gin",
+        "object": [
+          "renamed"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 1,
+      "ordinal": 1,
+      "source": "control",
+      "sqlSha256": "bd6c3bb2aff4347b01d0e70eba5b0e9c53bbcde47dc73a2e1ace221d6ef4fcfe",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2fd7e0aa39b9cbc42e6dd6dede097d719c9b35ab49f081b425f16bc56a6175aa",
+      "compact": {
+        "inputOid": 1043,
+        "method": "gin",
+        "object": [
+          "public",
+          "renamed"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1043,
+        "method": "gin",
+        "object": [
+          "public",
+          "renamed"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 2,
+      "ordinal": 2,
+      "source": "control",
+      "sqlSha256": "5104acf200d8a2854bd986b92414c633a1e79fc683f93e1dece0450027a43eed",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "45b51373e5cf84b326ff5940e7f3936230bd9b642313350fcb2a90151d95f944",
+      "compact": {
+        "inputOid": 650,
+        "method": "gist",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 650,
+        "method": "gist",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 3,
+      "ordinal": 3,
+      "source": "control",
+      "sqlSha256": "29d5609963fbb4603f6f8e898ae917e9eb30e5ba51c4d5e385f0280726953e3a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "be03b6d429f543a18aa24a4325fbaa945bc128ca3d3720a05be39d278827ae54",
+      "compact": {
+        "inputOid": 23,
+        "method": "gin",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 23,
+        "method": "gin",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 4,
+      "ordinal": 4,
+      "source": "control",
+      "sqlSha256": "8cf93a3afa3bd6c79773c01827153d8ce9f11f9a30e3946978cd5a362c20e1ae",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "e7eff4142273c4a25b352817218d0fdb0817b77571a2c23c4128122484b3a0b9",
+      "compact": {
+        "inputOid": 25,
+        "method": "gin",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 25,
+        "method": "gin",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 6,
+      "ordinal": 6,
+      "source": "control",
+      "sqlSha256": "95a930ed21447004639c8a8cd6cce8747b3c697c700d4455a71e46ac8bb92e66",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "79489d9b459f9ec52105801016976c58d614abd782a738a66e4c1fbebe3cdf34",
+      "compact": {
+        "inputOid": 1007,
+        "method": "gist",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "default": {
+        "inputOid": 1007,
+        "method": "gist",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "member"
+      },
+      "line": 7,
+      "ordinal": 7,
+      "source": "control",
+      "sqlSha256": "23a65eb1d75d17fdbef59818694f71f961714f1a75d18c1526e27f4f3fddbadd",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "a174a86ec5495ecd87dc2e71becc7d445acbdf870f37927dff7cb6a70f3724f7",
+      "compact": {
+        "inputOid": null,
+        "method": "gist",
+        "object": [
+          "t"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "input"
+      },
+      "default": null,
+      "line": 8,
+      "ordinal": 8,
+      "source": "control",
+      "sqlSha256": "978b656758b096e608cfd79ec93fb58389e627362f07e7af8bebfd38c7f4f627",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "4bf66b5418dd395d4cec8213697562c1c494ae1e56bf677362756960ec78ccc8",
+      "compact": {
+        "inputOid": null,
+        "method": "gin",
+        "object": [
+          "public",
+          "array_ops"
+        ],
+        "priorDiagnostic": {
+          "code": "opfamily.catalog",
+          "message": "Supply a closed inventory of names, access methods, operator family entries and dependencies"
+        },
+        "stage": "family"
+      },
+      "default": null,
+      "line": 10,
+      "ordinal": 10,
+      "source": "control",
+      "sqlSha256": "c7d30ecf460ff5515af8e5d989bb78dacede6c97ffa45f2cb226d5afb6c25d77",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "34cca9890d9d493f4d7361491c373fb061a2dc7d5d0be29cbc416fcb3acbd874",
+      "compact": null,
+      "default": null,
+      "line": 11,
+      "ordinal": 11,
+      "source": "control",
+      "sqlSha256": "183f2af09d8f0601499529286bced48f6842da6cae63b139c4a972a818b08822",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "ca5e09dc62ed7504c5288c942acdfd6fe1fa659a327a444c2c4b2aef7b930c48",
+      "compact": null,
+      "default": null,
+      "line": 13,
+      "ordinal": 13,
+      "source": "control",
+      "sqlSha256": "831a5c747a62a4073d5634cff112bbfb44dabc9c02764a96e6a46ed55135315d",
+      "sqlstate": "42P17"
+    },
+    {
+      "canonicalSha256": "67f7e2d5b29c581f19de4fdd8d173a431c6bd9ebe4daf915478c0114560a047c",
+      "compact": null,
+      "default": null,
+      "line": 14,
+      "ordinal": 14,
+      "source": "control",
+      "sqlSha256": "4bd988e748817f237bce338d3691ffd71a1550a22f2f7b58610cc95f1f82041b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "3ab1b4b2a4656702f20e834df2b71f40be53550e8525b9dc6598e192555bac8d",
+      "compact": null,
+      "default": null,
+      "line": 15,
+      "ordinal": 15,
+      "source": "control",
+      "sqlSha256": "c39f72c3e5f454250b8512c6b0443b830a73d4c2e6a567d60b25095f33a0a32b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "de574eb4e249ef672e1b899f589a17cc52322c3607ccb3c1f9281dcf343f5fc4",
+      "compact": null,
+      "default": null,
+      "line": 16,
+      "ordinal": 16,
+      "source": "control",
+      "sqlSha256": "022e0e5625658ab83b3460355f28263085ea9297809d5ed340ccbb971f17c650",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "2a6e84f0450cdd6d30d02c8b734faec891d9f792ae4d5de421a29dbbeee3db56",
+      "compact": null,
+      "default": null,
+      "line": 17,
+      "ordinal": 17,
+      "source": "control",
+      "sqlSha256": "0a6274e5e169760a8e457fc24b0a75e8c127cb22cfae9464c606ebddfda4868c",
+      "sqlstate": "3F000"
+    }
+  ],
+  "serverVersion": 160015,
+  "sqlstates": {
+    "42704": 119,
+    "42883": 60
+  }
+}

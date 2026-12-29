@@ -13,6 +13,7 @@ import psycopg
 from check_assurance_cli import EXE
 from check_initial_routine_options_cli import assurance
 from check_initial_scalar_calls_cli import typed
+from check_plpgsql_creation_actions_cli import inspect_creation, previous
 from check_plpgsql_source_bodies import complete_definitions
 from check_postgresql_cli import connection
 
@@ -79,9 +80,20 @@ def observe(db, case, source, arg, end):
 
 def verify(case, doc, state, actuals, supplied, tier):
     ok, bad = ("checked", "rejected") if tier == "checked" else ("valid", "invalid")
-    if tier == "typed" and case.language == "plpgsql":
-        assert doc["stage"] == "plpgsql-creation" and doc["status"] == "unsupported", doc
-        doc = doc["bodyAssurance"]
+    if case.language == "plpgsql":
+        creation = doc if tier == "typed" else doc["creationAssurance"]
+        assert creation["assurance"] == ("executable" if tier == "checked" else "declarative")
+        # Only the table-only environment admits conditional registration.
+        # Invocation arguments still leave the creation catalog unbound.
+        if supplied:
+            assert creation == previous(creation), creation
+        else:
+            registration = inspect_creation(creation)
+            assert creation["status"] == ok and creation["staticContract"]["effect"]["replaceRequested"]
+            assert registration == dict(schema="public", name=case.function, args=[23],
+                                        result=25, kind="f", set=False), registration
+        if tier == "typed":
+            doc = creation["bodyAssurance"]
     assert doc["stage"] == case.language + "-body", (case, doc)
     assert doc["status"] == (ok if state == "00000" else bad), (case, doc)
     proof = doc["routineSettings"]

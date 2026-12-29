@@ -1,0 +1,1014 @@
+{
+  "assuranceChecks": 104,
+  "binarySha256": "079de68f80a4cc165c0291cbdef3451dca329d14441d4ed6b4fb6e78b3b2138d",
+  "decisionsSha256": "07f4d1a6b51c427654d0087ed26c138ee92d8312b669cfb0ade0c78b57170095",
+  "driverSha256": "229a2e398f6ac171a2147f2c21689ef8b436eda95d462bbc18a69bb8db04bb5b",
+  "inputsSha256": "b62def97e270b9539ab291955a6a30ec59d0c044320df6dd772027d3927cc61a",
+  "native": [
+    {
+      "effect": {
+        "columns": [
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "oid",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relname",
+            "notNull": true,
+            "typeOid": 19
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relnamespace",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltype",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reloftype",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relowner",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relam",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relfilenode",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltablespace",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relpages",
+            "notNull": true,
+            "typeOid": 23
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltuples",
+            "notNull": true,
+            "typeOid": 700
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relallvisible",
+            "notNull": true,
+            "typeOid": 23
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltoastrelid",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhasindex",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relisshared",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relpersistence",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relkind",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relnatts",
+            "notNull": true,
+            "typeOid": 21
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relchecks",
+            "notNull": true,
+            "typeOid": 21
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhasrules",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhastriggers",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhassubclass",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relrowsecurity",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relforcerowsecurity",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relispopulated",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relreplident",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relispartition",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relrewrite",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relfrozenxid",
+            "notNull": true,
+            "typeOid": 28
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relminmxid",
+            "notNull": true,
+            "typeOid": 28
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relacl",
+            "notNull": false,
+            "typeOid": 1034
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reloptions",
+            "notNull": false,
+            "typeOid": 1009
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relpartbound",
+            "notNull": false,
+            "typeOid": 194
+          }
+        ],
+        "copiedFrom": null,
+        "keys": [],
+        "name": "child",
+        "parent": "pg_class",
+        "persistence": "p",
+        "schema": "public"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "04ab906845042f7b201c38fed8dcf6694dc28ea1b5cebe1066ad26b7f7535e89"
+    },
+    {
+      "effect": null,
+      "source": "get_collation_oid",
+      "sqlstate": "42704",
+      "statementSha256": "49d6d13e3c5645bc463471f8d0882105d916223a523098119b27620ab0d340b4"
+    },
+    {
+      "effect": null,
+      "source": "ComputeIndexAttrs",
+      "sqlstate": "42809",
+      "statementSha256": "197baecbdb471b9ac30d86d1d38570b1ea499398e3d7b3f9448e9b7969594e23"
+    },
+    {
+      "effect": null,
+      "source": "MergeAttributes",
+      "sqlstate": "42701",
+      "statementSha256": "320990320bea3e7bd555580547a5388ce9e970938304f36ef942381816e81ce3"
+    },
+    {
+      "effect": null,
+      "source": "get_namespace_oid",
+      "sqlstate": "3F000",
+      "statementSha256": "cdaf5dd9607eccf8db08b63d48f572dbcbe8cfff6b1e550991d62d28a70b0eb9"
+    },
+    {
+      "effect": {
+        "columns": [
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "x",
+            "notNull": false,
+            "typeOid": 23
+          }
+        ],
+        "copiedFrom": null,
+        "keys": [],
+        "name": "pg_description",
+        "parent": null,
+        "persistence": "t",
+        "schema": "pg_temp"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "38fe32b53408c875c704f67dc3b1c8a027e3656afdb19874d7df4fd7d9dab543"
+    },
+    {
+      "effect": {
+        "columns": [
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "i",
+            "notNull": false,
+            "typeOid": 23
+          }
+        ],
+        "copiedFrom": null,
+        "keys": [],
+        "name": "pg_description",
+        "parent": null,
+        "persistence": "t",
+        "schema": "pg_temp"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "5845a07f4ebfce6fa99cfec51284b148520b984a5f2a1e2c463c02afbbd92ba0"
+    },
+    {
+      "effect": {
+        "columns": [
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "oid",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relname",
+            "notNull": true,
+            "typeOid": 19
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relnamespace",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltype",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reloftype",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relowner",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relam",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relfilenode",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltablespace",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relpages",
+            "notNull": true,
+            "typeOid": 23
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltuples",
+            "notNull": true,
+            "typeOid": 700
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relallvisible",
+            "notNull": true,
+            "typeOid": 23
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reltoastrelid",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhasindex",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relisshared",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relpersistence",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relkind",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relnatts",
+            "notNull": true,
+            "typeOid": 21
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relchecks",
+            "notNull": true,
+            "typeOid": 21
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhasrules",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhastriggers",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relhassubclass",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relrowsecurity",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relforcerowsecurity",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relispopulated",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relreplident",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relispartition",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relrewrite",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relfrozenxid",
+            "notNull": true,
+            "typeOid": 28
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relminmxid",
+            "notNull": true,
+            "typeOid": 28
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relacl",
+            "notNull": false,
+            "typeOid": 1034
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "reloptions",
+            "notNull": false,
+            "typeOid": 1009
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 1,
+            "isLocal": false,
+            "name": "relpartbound",
+            "notNull": false,
+            "typeOid": 194
+          }
+        ],
+        "copiedFrom": null,
+        "keys": [],
+        "name": "child",
+        "parent": "pg_class",
+        "persistence": "p",
+        "schema": "public"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "7f5c753cbb3d9a35339c9bac0a2754fe873fc09d728a4e2e435f111f5a23c5c9"
+    },
+    {
+      "effect": null,
+      "source": "get_namespace_oid",
+      "sqlstate": "3F000",
+      "statementSha256": "80cff8f1f57de017694ff686e074be000cd0aedeee39edeb60a7be23e959114b"
+    },
+    {
+      "effect": null,
+      "source": "transformIndexConstraint",
+      "sqlstate": "42703",
+      "statementSha256": "8159fba98f48af293310d9bff3e5df23a4f04244d71a214756fecd3cb7192fe8"
+    },
+    {
+      "effect": null,
+      "source": "get_namespace_oid",
+      "sqlstate": "3F000",
+      "statementSha256": "a205ee29bcbf7449d5f4ab6f874ea113f31412813b21bbf0fa27a653083ce41c"
+    },
+    {
+      "effect": {
+        "columns": [
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "a",
+            "notNull": true,
+            "typeOid": 23
+          }
+        ],
+        "copiedFrom": null,
+        "keys": [
+          {
+            "column": "a",
+            "name": "t_pkey",
+            "primary": true,
+            "unique": true
+          }
+        ],
+        "name": "t",
+        "parent": null,
+        "persistence": "p",
+        "schema": "public"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "c53b31c1492d5869f59fc08f7ec807717935a97165198c9e3bb9fffa7de77e13"
+    },
+    {
+      "effect": null,
+      "source": "ATAddForeignKeyConstraint",
+      "sqlstate": "42501",
+      "statementSha256": "c8cbf5ff622f0438736f6dc75e5b1f401a7399ead7f0136d39cffaa4c35246c5"
+    },
+    {
+      "effect": null,
+      "source": "index_create",
+      "sqlstate": "42P07",
+      "statementSha256": "cf9a9ed7768d54aa079aa32a8f54ac27047948417bdbb3070658bbf3927d523a"
+    },
+    {
+      "effect": {
+        "columns": [
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "oid",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relname",
+            "notNull": true,
+            "typeOid": 19
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relnamespace",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "reltype",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "reloftype",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relowner",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relam",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relfilenode",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "reltablespace",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relpages",
+            "notNull": true,
+            "typeOid": 23
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "reltuples",
+            "notNull": true,
+            "typeOid": 700
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relallvisible",
+            "notNull": true,
+            "typeOid": 23
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "reltoastrelid",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relhasindex",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relisshared",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relpersistence",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relkind",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relnatts",
+            "notNull": true,
+            "typeOid": 21
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relchecks",
+            "notNull": true,
+            "typeOid": 21
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relhasrules",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relhastriggers",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relhassubclass",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relrowsecurity",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relforcerowsecurity",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relispopulated",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relreplident",
+            "notNull": true,
+            "typeOid": 18
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relispartition",
+            "notNull": true,
+            "typeOid": 16
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relrewrite",
+            "notNull": true,
+            "typeOid": 26
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relfrozenxid",
+            "notNull": true,
+            "typeOid": 28
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relminmxid",
+            "notNull": true,
+            "typeOid": 28
+          },
+          {
+            "collationOid": 0,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relacl",
+            "notNull": false,
+            "typeOid": 1034
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "reloptions",
+            "notNull": false,
+            "typeOid": 1009
+          },
+          {
+            "collationOid": 950,
+            "inheritanceCount": 0,
+            "isLocal": true,
+            "name": "relpartbound",
+            "notNull": false,
+            "typeOid": 194
+          }
+        ],
+        "copiedFrom": "pg_class",
+        "keys": [],
+        "name": "child",
+        "parent": null,
+        "persistence": "t",
+        "schema": "pg_temp"
+      },
+      "source": null,
+      "sqlstate": "00000",
+      "statementSha256": "da6d0638e59f8cbdca5d9743d81260754d267a4b3c20d36b78c66a3ba2e8860d"
+    }
+  ],
+  "pairs": 15,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "resolved": 15,
+      "retained": 0,
+      "states": {
+        "00000": 6,
+        "3F000": 3,
+        "42501": 1,
+        "42701": 1,
+        "42703": 1,
+        "42704": 1,
+        "42809": 1,
+        "42P07": 1
+      }
+    },
+    "fresh": {
+      "resolved": 11,
+      "retained": 4,
+      "states": {
+        "00000": 4,
+        "3F000": 1,
+        "42501": 1,
+        "42701": 1,
+        "42703": 1,
+        "42704": 1,
+        "42809": 1,
+        "42P07": 1
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 15,
+      "states": {}
+    }
+  },
+  "serverVersion": 160015
+}

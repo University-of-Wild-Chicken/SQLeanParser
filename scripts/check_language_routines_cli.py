@@ -797,7 +797,7 @@ def main():
                             assert doc["diagnostic"]["code"]=="postgresql."+error,(src,doc)
                     native(pg,"BEGIN;"+pre+src+";ROLLBACK",error)
                     verified+=1
-        # The same DO syntax becomes decidable with an explicit language inventory.
+        # An explicit language inventory determines the first native error.
         pre, superuser = snapshot(pg, "sqlean_test")
         path.write_text(json.dumps({"tables": [], "languageRoutineState": superuser}))
         for sql, code in [("DO LANGUAGE c 'x'", "0A000"), ("DO LANGUAGE sql 'x'", "0A000"),
@@ -806,8 +806,18 @@ def main():
                 native(pg, "BEGIN;" + pre + form + ";ROLLBACK", code)
                 assert report(exe, path, form, "contract", "invalid")["diagnostic"]["code"] == "postgresql." + code
         path.write_text(json.dumps({"tables":[]}))
-        for sql in ["DO LANGUAGE c 'x'","DO LANGUAGE sql 'x'","DO LANGUAGE plpgsql 'not_a_block'"]:
-            report(exe,path,sql,"contract","unsupported")
+        for sql in ["DO LANGUAGE c 'x'", "DO LANGUAGE sql 'x'"]:
+            doc = report(exe, path, sql, "contract", "invalid")
+            assert doc["diagnostic"]["code"] == "postgresql.0A000" and doc["externalConditions"], doc
+            assert doc["bodyLookup"]["priorDiagnostic"]["code"] == "language_routine.catalog"
+        # No inventory is needed to exclude this body under the built-in
+        # handler. Permission checks may still precede the block error.
+        malformed = "DO LANGUAGE plpgsql 'not_a_block'"
+        for form in (malformed, render(exe, malformed)):
+            for tier, status in [("contract", "invalid"), ("checked", "rejected")]:
+                doc = report(exe, path, form, tier, status)
+                assert doc["diagnostic"]["code"] == "language_routine.block", doc
+                assert doc["refutation"] == "builtin-plpgsql-inline", doc
         for sql in ["DO LANGUAGE plpgsql","DO LANGUAGE plpgsql LANGUAGE sql 'x'","DO 'x' 'y'"]:
             out=report(exe,path,sql,"contract","invalid")
             assert out["diagnostic"]["code"]=="postgresql.42601",(sql,out)

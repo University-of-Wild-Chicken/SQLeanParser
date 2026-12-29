@@ -1,0 +1,130 @@
+{
+  "binarySha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+  "differentRenderedAst": [
+    "ebb67914dab8a1c2ff141f593b5088191e7105d5b33eac0c692ed9f9380c59ec",
+    "abcb532b6a1fb805f5bb12df8e5b4216a3eee173b330cfa89d16ed40d7715a91",
+    "b8a8995411286a6ce0a6ce97ccce3b3652a0c109de910c6231551974531c698c"
+  ],
+  "distinctFullyResolved": 248,
+  "distinctPending": 0,
+  "distinctPriorPending": 248,
+  "distinctResolved": 248,
+  "excluded": 18,
+  "indexSha256": "b22a683e450ce22b9d1f3e56fb27b23c12d7e1e12a664b7bc61e6d21177a9e18",
+  "inputsSha256": "c771cb6bb7ff691806ea164c7f1114b8c802a09e2618c04cc09e0ab681a7b171",
+  "priorBinarySha256": "e003057fe43028b32aa376ba7bd0569878b3de3ccb3bb13dd000c093184667f2",
+  "profiles": {
+    "explicit": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1673,
+          "valid": 1128
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1524,
+          "unsupported": 245,
+          "valid": 1032
+        },
+        "pending": {
+          "alter_system.catalog": 2,
+          "call_environment": 7,
+          "callable_definition.coverage": 2,
+          "comment.catalog": 4,
+          "conversion.catalog": 11,
+          "domain.catalog": 1,
+          "event_trigger.catalog": 9,
+          "explain.creation_namespace": 14,
+          "extension.catalog": 2,
+          "foreign_table.catalog": 9,
+          "guc_catalog": 1,
+          "handler.catalog": 5,
+          "index_environment": 1,
+          "language_routine.catalog": 30,
+          "maintenance.catalog": 1,
+          "object_drop.catalog": 29,
+          "object_owner.catalog": 18,
+          "operator_object.catalog": 5,
+          "opfamily.catalog": 37,
+          "plpgsql.creation_catalog": 12,
+          "plpgsql_constraint": 2,
+          "query_materialization.coverage": 7,
+          "role.catalog": 4,
+          "routine_drop.catalog": 7,
+          "select_into.catalog": 4,
+          "sequence.catalog": 1,
+          "statistics.catalog": 6,
+          "truncate_namespace": 9,
+          "type_definition.catalog": 2,
+          "type_modifier_catalog": 3
+        },
+        "pendingBodies": {}
+      },
+      "priorReportsSha256": "976cacff2866c247e91c2231f8517e5482ee0d2a91b3ef363fd210e778e2b432",
+      "reportsSha256": "ab1f992c9a183d836960ed63e3a8608e018a5573a2ded0461ac33a92d6c78c82",
+      "resolved": {
+        "body": {},
+        "outer": {
+          "invalid": 149,
+          "valid": 96
+        }
+      }
+    },
+    "fresh": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1636,
+          "valid": 1165
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1629,
+          "unsupported": 18,
+          "valid": 1154
+        },
+        "pending": {
+          "callable_definition.coverage": 2,
+          "language_routine.catalog": 6,
+          "operator_object.catalog": 3,
+          "opfamily.catalog": 4,
+          "role.catalog": 3
+        },
+        "pendingBodies": {}
+      },
+      "priorReportsSha256": "9d3d51d9a5e430402f209b49813b005e5fed8fe022ce6458d90137522f7aa943",
+      "reportsSha256": "d16c0555e8e5dbb7d5d48297d48d6b6734663af6b304d1b0b9df410acc8530dd",
+      "resolved": {
+        "body": {},
+        "outer": {
+          "invalid": 7,
+          "valid": 11
+        }
+      }
+    }
+  },
+  "syntaxSha256": "126a24066f4c81a14158d6bd15f406891d997d9d9b2cb003558330a3ec9f4544",
+  "typed": 2801,
+  "typedSqlSha256": "915f157d5fe7e6e3b0a23d3532cbdf0268f4d87ccfd15adca746bc037f3162a5"
+}

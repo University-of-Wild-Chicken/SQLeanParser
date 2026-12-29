@@ -214,14 +214,19 @@ def main():
                 if query in dict(FLAGS):
                     check_flags(supplied, dict(FLAGS)[query])
                 else:
-                    require(supplied["status"] == "unsupported", ("fresh cluster used with explicit inventory", form))
+                    from check_cluster_lookup_cli import restore
+                    prior = restore(supplied, record[0])
+                    require(prior["status"] == "unsupported" and
+                            supplied["clusterLookup"]["effect"] == record[2], (form, supplied, record))
         # check_initial_database_options_cli.py pins the native effects
         # for this additional group and the supplied-context boundary.
         for query in OPTION_CASES:
             result, canonical = typed(args.binary, query)
             for row in (result, typed(args.binary, canonical)[0]):
                 require(row["profile"] == PROFILE and row["status"] == "valid", (query, row))
-            require(typed(args.binary, query, empty)[0]["status"] == "unsupported", query)
+            compact = typed(args.binary, query, empty)[0]
+            require(compact["status"] == "valid" and compact["externalConditions"] and
+                    compact["clusterLookup"]["effect"] == result["initialAdministration"], query)
     counts = dict(Counter(code for code, _, _ in records))
     require([digest(p.read_bytes()) for p in inputs] == hashes, "changed binary during replay")
     if args.report_json:

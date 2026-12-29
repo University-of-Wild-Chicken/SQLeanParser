@@ -334,7 +334,7 @@ class JsonContainmentCliTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate case marker"):
             checker.parse_results(text + text)
 
-    def test_boundaries_separate_invalid_unsupported_syntax_and_checked_rejection(self):
+    def test_boundaries_separate_invalid_unsupported_syntax_and_checked_containment(self):
         rendered = subprocess.CompletedProcess([], 0, json.dumps({"status": "rendered"}), "")
         good = subprocess.CompletedProcess([], 1, json.dumps({
             "status": "invalid", "diagnostic": {"code": "input.parse"}}), "")
@@ -349,7 +349,10 @@ class JsonContainmentCliTests(unittest.TestCase):
         self.assertEqual(sum(call.args[1] == "invalid" for call in reports.call_args_list), 13)
         self.assertEqual(sum(call.args[1] == "unsupported" for call in reports.call_args_list), 1)
         self.assertEqual(sum(call.args[1] == "valid" for call in reports.call_args_list), 6)
-        self.assertEqual(sum(call.args[1:] == ("rejected", "checked") for call in reports.call_args_list), 1)
+        self.assertEqual([call.args for call in reports.call_args_list if call.args[2] == "checked"], [
+            (["--assurance", "checked", "SELECT '{}'::JSONB @> '{}'"],
+             "checked", "checked", (("?column?", "bool", False),))
+        ])
         self.assertEqual(len(invoke.call_args_list), 5)
         for code, status, diagnostic in ((0, "rendered", "input.parse"),
                                          (1, "invalid", "coverage.json"),

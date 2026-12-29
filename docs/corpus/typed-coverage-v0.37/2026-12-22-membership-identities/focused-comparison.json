@@ -1,0 +1,198 @@
+{
+  "afterParserSha256": "0e435db9e1eb64c7399d1e813f60d6b9c7ba8956d679a6473d117e014b466f16",
+  "beforeParserSha256": "51cb39eeebc4a446a38c4ba68a58ce9c201d9a619b33e9bd75fa503f184b46c7",
+  "checks": {
+    "membership_identities": {
+      "after": {
+        "invalid": 154,
+        "unsupported": 0,
+        "valid": 241
+      },
+      "baselineObservations": [
+        "Membership identities 159 {'00000': 100, '42501': 59} 395 {'00000': 241, '22023': 24, '42501': 130} 10 0c983d77bb3f2f5ae1a11faab3ca3eab2524d1ab9ee0545f07534a58a28041ba"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 395,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Membership identities 159 {'00000': 100, '42501': 59} 395 {'00000': 241, '22023': 24, '42501': 130} 10 0c983d77bb3f2f5ae1a11faab3ca3eab2524d1ab9ee0545f07534a58a28041ba"
+      ],
+      "commandsPerOtherContext": 59,
+      "otherContexts": 4,
+      "resolved": 395,
+      "script": "scripts/check_membership_identities_cli.py",
+      "scriptSha256": "676e2a0037a225da13fa14655d145b31be4a8ceca83392d57e8f73bde53a5e2c",
+      "sqlstates": {
+        "00000": 241,
+        "22023": 24,
+        "42501": 130
+      },
+      "unsupportedControls": 10,
+      "upstreamCommands": 159,
+      "upstreamOutcomes": {
+        "00000": 100,
+        "42501": 59
+      }
+    },
+    "plpgsql_view_inspections": {
+      "after": {
+        "invalid": 0,
+        "unsupported": 0,
+        "valid": 284
+      },
+      "baselineObservations": [
+        "PL/pgSQL view inspections 284 {('first-row', 'additional'): 42, ('first-row', 'xml'): 21, ('ordered-values', 'additional'): 43, ('prepared', 'additional'): 42, ('records', 'additional'): 41, ('records', 'xmltable'): 1, ('type-name', 'additional'): 41, ('type-name', 'matrix'): 53} guards 21 bea78fae8e9da4afc16b8044ece802bafec943ec11b9e5356ffbcbc6f95dfbea"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 284,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL view inspections 284 {('first-row', 'additional'): 42, ('first-row', 'xml'): 21, ('ordered-values', 'additional'): 43, ('prepared', 'additional'): 42, ('records', 'additional'): 41, ('records', 'xmltable'): 1, ('type-name', 'additional'): 41, ('type-name', 'matrix'): 53} guards 21 bea78fae8e9da4afc16b8044ece802bafec943ec11b9e5356ffbcbc6f95dfbea"
+      ],
+      "inspections": {
+        "first-row": {
+          "additional": 42,
+          "xml": 21
+        },
+        "ordered-values": {
+          "additional": 43
+        },
+        "prepared": {
+          "additional": 42
+        },
+        "records": {
+          "additional": 41,
+          "xmltable": 1
+        },
+        "type-name": {
+          "additional": 41,
+          "matrix": 53
+        }
+      },
+      "resolved": 284,
+      "script": "scripts/check_plpgsql_view_inspections_cli.py",
+      "scriptSha256": "07ede81c0d76849258581f4a835c80b0acab54e95bbd1f56c31f5aa9588ee4e8",
+      "unsupportedControls": 21
+    },
+    "polymorphic_explain": {
+      "after": {
+        "invalid": 114,
+        "unsupported": 0,
+        "valid": 97
+      },
+      "baselineObservations": [
+        "Polymorphic SQL EXPLAIN 211 7 2 {'00000': 97, '22023': 28, '22P02': 3, '42601': 19, '42701': 4, '42703': 13, '42804': 8, '42883': 14, '42P01': 4, '42P13': 21} bc815dad49cc239d09e207a51c85880c65ab862ef6fe0be48e8f4a84fb37c167 f175ccb211da627ea55bdc769d50b5958b8c6a9b4005e18184395b7a13c59f3a"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 211,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Polymorphic SQL EXPLAIN 211 7 2 {'00000': 97, '22023': 28, '22P02': 3, '42601': 19, '42701': 4, '42703': 13, '42804': 8, '42883': 14, '42P01': 4, '42P13': 21} bc815dad49cc239d09e207a51c85880c65ab862ef6fe0be48e8f4a84fb37c167 f175ccb211da627ea55bdc769d50b5958b8c6a9b4005e18184395b7a13c59f3a"
+      ],
+      "originalOccurrences": 2,
+      "resolved": 211,
+      "script": "scripts/check_polymorphic_explain_cli.py",
+      "scriptSha256": "7939ff43f80b67f64b838aa096d98612db9493ec2fa156570543077b87fb61b0",
+      "sqlstates": {
+        "00000": 97,
+        "22023": 28,
+        "22P02": 3,
+        "42601": 19,
+        "42701": 4,
+        "42703": 13,
+        "42804": 8,
+        "42883": 14,
+        "42P01": 4,
+        "42P13": 21
+      },
+      "upstreamDeclarations": 7
+    },
+    "relation_rule_lookup": {
+      "after": {
+        "invalid": 784,
+        "unsupported": 0,
+        "valid": 104
+      },
+      "baselineObservations": [
+        "denied 190",
+        "view 82",
+        "view-rewrite 27",
+        "view-settings 27",
+        "view-objectOwners 27",
+        "view-renameState 27",
+        "view-catalogObjects 27",
+        "matview-rewrite 27",
+        "matview-settings 27",
+        "matview-objectOwners 27",
+        "matview-renameState 27",
+        "matview-catalogObjects 27",
+        "missing-rule 25",
+        "qualified 5",
+        "rule 25",
+        "inherited 25",
+        "stored 34",
+        "combined 42",
+        "vacant 190",
+        "Rule lookup (888, {'00000': 104, '42501': 190, '42704': 5, '42809': 417, '42P01': 172}, 42, 28, '4e612eeb2933420165c000f93750c24393a1cd1218d2526318a622c9028bc22a')"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 888,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "denied 190",
+        "view 82",
+        "view-rewrite 27",
+        "view-settings 27",
+        "view-objectOwners 27",
+        "view-renameState 27",
+        "view-catalogObjects 27",
+        "matview-rewrite 27",
+        "matview-settings 27",
+        "matview-objectOwners 27",
+        "matview-renameState 27",
+        "matview-catalogObjects 27",
+        "missing-rule 25",
+        "qualified 5",
+        "rule 25",
+        "inherited 25",
+        "stored 34",
+        "combined 42",
+        "vacant 190",
+        "Rule lookup (888, {'00000': 104, '42501': 190, '42704': 5, '42809': 417, '42P01': 172}, 42, 28, '4e612eeb2933420165c000f93750c24393a1cd1218d2526318a622c9028bc22a')"
+      ],
+      "catalogChanges": 42,
+      "resolved": 888,
+      "reviewedCommands": 190,
+      "script": "scripts/check_relation_rule_lookup_cli.py",
+      "scriptSha256": "4f45c44e81cc7a81ecf16640007a0b7011e5f6c39aa4afae435dc222fde4a6f2",
+      "sqlstates": {
+        "00000": 104,
+        "42501": 190,
+        "42704": 5,
+        "42809": 417,
+        "42P01": 172
+      },
+      "unsupportedControls": 28
+    }
+  },
+  "countedChecks": [
+    "membership_identities",
+    "relation_rule_lookup",
+    "polymorphic_explain",
+    "plpgsql_view_inspections"
+  ],
+  "netReduction": 1778,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 1778,
+  "scope": "Role selection uses an explicit graph and login. ALTER uses relation and rule evidence. SQL plans use installed definitions. PL/pgSQL calls supply the dynamic query in a fresh session.",
+  "unit": "One statement or invocation per supplied context. Source and canonical spellings count together."
+}

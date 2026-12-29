@@ -52,6 +52,14 @@ CASES=[
  ("owner_type","DROP TRANSFORM IF EXISTS FOR public.hstore LANGUAGE missing_language","valid",None),
  (None,"CREATE TRANSFORM FOR SETOF public.hstore LANGUAGE plpython3u (TO SQL WITH FUNCTION public.plpython3_to_hstore(OUT ignored public.absent, IN x internal), FROM SQL WITH FUNCTION public.hstore_to_plpython3)","valid",None),
  (None,"DROP TRANSFORM FOR SETOF public.hstore LANGUAGE plpython3u","valid",None),
+ # Reattach the registration to its extension, then retain that dependency
+ # while replacing the outgoing handlers and an incoming function remains.
+ (None,"CREATE "+BASE+" ("+FROM+", "+TO+")","valid",None),
+ (None,"DROP "+BASE+" CASCADE","invalid","2BP01"),
+ (None,"CREATE OR REPLACE "+BASE+" ("+TO+")","valid",None),
+ (None,"CREATE OR REPLACE "+BASE+" ("+FROM+")","valid",None),
+ (None,"CREATE OR REPLACE "+BASE+" ("+FROM+", "+TO+")","valid",None),
+ (None,"DROP "+BASE+" RESTRICT","invalid","2BP01"),
 ]
 TYPE_NAMES=["int2","int4","int8","text","bool","internal","void","hstore","shade","d","regclass","regtype","missing_type"]
 ROUTINE_NAMES=["hstore_to_plpython3","plpython3_to_hstore","conv","shades","resize"]
@@ -59,6 +67,10 @@ def quoted(names):return "("+",".join("'"+x+"'" for x in names)+")"
 def snapshot(db,role,*,type_names=TYPE_NAMES,routine_names=ROUTINE_NAMES):
     pre=(f"SET ROLE {role}; " if role else "")+"SET search_path=pg_catalog,app,public; "
     def q(sql):return json.loads(native(db,pre+sql))
+    return snapshot_query(q, type_names, routine_names)
+
+
+def snapshot_query(q, type_names, routine_names):
     state=q("""SELECT json_build_object('superuser',rolsuper,'searchPath',current_schemas(true),
        'usableSchemas',(SELECT json_agg(nspname ORDER BY nspname) FROM pg_namespace WHERE has_schema_privilege(oid,'USAGE')))
        FROM pg_roles WHERE rolname=current_user""")
@@ -72,6 +84,7 @@ def snapshot(db,role,*,type_names=TYPE_NAMES,routine_names=ROUTINE_NAMES):
       'args',array(SELECT a::bigint FROM unnest(proargtypes) a),'result',prorettype::bigint,'kind',prokind,'setResult',proretset,
       'volatility',provolatile,'owned',pg_has_role(proowner,'USAGE'),'executable',has_function_privilege(p.oid,'EXECUTE'),
       'pinned',p.oid<12000) ORDER BY p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=pronamespace WHERE proname IN {quoted(routine_names)}""")
+    state["functions"] = state["functions"] or []
     state["languages"]=q("""SELECT json_agg(json_build_object('name',lanname,'oid',oid::bigint,'usage',has_language_privilege(oid,'USAGE'),
       'pinned',oid<12000) ORDER BY oid) FROM pg_language""")
     type_ids="("+",".join(str(t["oid"]) for t in state["types"])+")"
@@ -106,7 +119,8 @@ def bootstrap(db):
 
 def setup_case(db,i):
     if i==19:native(db,"ALTER EXTENSION hstore_plpython3u DROP TRANSFORM FOR public.hstore LANGUAGE plpython3u")
-    if i==27:
+    if i==38:native(db,"ALTER EXTENSION hstore_plpython3u ADD TRANSFORM FOR public.hstore LANGUAGE plpython3u")
+    if i in (27,38):
         native(db,"""CREATE FUNCTION app.read_hstore(public.hstore) RETURNS text LANGUAGE plpython3u TRANSFORM FOR TYPE public.hstore
           AS $$return args[0].get('x')$$""")
         assert native(db,"SELECT app.read_hstore('x=>verified'::hstore)")=="verified"
@@ -129,6 +143,8 @@ def main():
                 assert proc.stdout,(source,proc.stderr)
                 report=json.loads(proc.stdout)
                 assert (report["profile"],report["status"],proc.returncode)==(PROFILE,status,EXIT_CODES[status]),(source,report)
+                if status=="invalid":
+                    assert report["diagnostic"]["code"]=="postgresql."+state,(source,state,report)
                 pre=(f"SET ROLE {role};" if role else "")+"SET search_path=pg_catalog,app,public;"
                 native(db,pre+("BEGIN;" if status=="unsupported" else "")+source+(";ROLLBACK" if status=="unsupported" else ""),state)
                 expected=normalized(report["outputConversionState"] if status=="valid" else before)

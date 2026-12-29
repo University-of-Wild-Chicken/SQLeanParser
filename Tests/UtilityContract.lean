@@ -1,3 +1,4 @@
+import SQLean.CopyContract.Checker
 import SQLean.UtilityContract
 import SQLean.UtilityRendering
 import SQLean.API
@@ -27,6 +28,33 @@ private def examples : List (String × UtilityStatement) := [
   ("DISCARD TEMP", .discard .temp), ("DISCARD TEMPORARY", .discard .temp),
   ("DISCARD PLANS", .discard .plans), ("DISCARD SEQUENCES", .discard .sequences)
 ]
+
+private def copyLookups : IO Nat := do
+  let cmd ← expectOk "COPY missing" (Advanced.parse "COPY missing FROM STDIN (unknown_option)")
+  let .copyCommand copy := cmd | throw (IO.userError "expected COPY")
+  let state : CopyContract.State :=
+    {database := "postgres",readFiles := false,writeFiles := false,
+     runPrograms := false,relations := [],lookup? := some ⟨["missing"],[]⟩}
+  let check := fun snapshot => CopyContract.check .basicV37 [] (some snapshot) copy 1024
+  match check state with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.42P01") "relation precedes option"
+  | _ => throw (IO.userError "missing relation")
+  match check {state with lookup? := none} with
+  | .error (.unsupported _) => pure ()
+  | _ => throw (IO.userError "absence without a search-path observation")
+  match check {state with lookup? := some ⟨["missing","missing"],[]⟩} with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "copy.catalog") "duplicate negative fact"
+  | _ => throw (IO.userError "duplicate negative facts")
+  let rel : CopyContract.Relation := ⟨"public","existing",[],[],[],[],false,false,false⟩
+  let stale := {state with relations := [rel],lookup? := some ⟨[],[("public","existing")]⟩}
+  let .ok opts := CopyContract.options true [("freeze",.scalar .omitted)]
+    | throw (IO.userError "COPY FREEZE")
+  SQLean.Tests.assert (CopyContract.freezeCheck stale rel opts true matches .error .notFresh)
+    "observed existing heap"
+  SQLean.Tests.assert (CopyContract.freezeCheck {stale with lookup? := none} rel opts true matches .error .outside)
+    "missing heap observation"
+  SQLean.Tests.assert (CopyContract.freezeCheck stale rel opts false matches .ok ()) "FREEZE on COPY TO"
+  return 6
 
 def utilityContractTests : IO Nat := do
   let mut count := 0
@@ -60,6 +88,6 @@ def utilityContractTests : IO Nat := do
   let catalog : Catalog := [{name := "maybe_temp", columns := []}]
   for sql in ["DISCARD TEMP", "DISCARD ALL"] do
     expectError "temporary state prevents catalog transition" (parseAndValidateAdvanced catalog [] sql)
-  return count + negative.length + 7
+  return count + negative.length + 7 + (← copyLookups)
 
 end SQLean.Tests

@@ -9,6 +9,7 @@ from pathlib import Path
 from check_assurance_cli import EXE, ROOT
 from check_initial_routine_options_cli import typed
 from check_postgresql_cli import connection
+from plpgsql_dynamic_context import command_caller
 from check_postgresql_grammar_cli import require
 from check_procedure_call_cli import native
 
@@ -90,7 +91,7 @@ def main():
             if kind == "routine":
                 require(outcome["status"] == "valid" and outcome["stage"] == "plpgsql-creation" and
                         outcome["evidence"] == "declarative-derivation" and
-                        outcome["bodyAssurance"]["status"] == "unsupported", ("registration", sql, outcome))
+                        command_caller(outcome["bodyAssurance"])["status"] == "unsupported", ("registration", sql, outcome))
             else:
                 code = "postgresql.42883" if kind == "query" else "postgresql.42601"
                 require(outcome["status"] == "invalid" and outcome["diagnostic"]["code"] == code,

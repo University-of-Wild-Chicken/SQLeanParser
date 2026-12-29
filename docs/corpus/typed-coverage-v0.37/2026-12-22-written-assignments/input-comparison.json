@@ -1,0 +1,84 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 98,
+  "transitions": [
+   [
+    "comment.catalog",
+    "invalid",
+    9
+   ],
+   [
+    "acl.state",
+    "invalid",
+    47
+   ],
+   [
+    "materialization.catalog",
+    "invalid",
+    4
+   ],
+   [
+    "security_label.catalog",
+    "invalid",
+    10
+   ],
+   [
+    "object_address.catalog",
+    "invalid",
+    8
+   ],
+   [
+    "rename.catalog",
+    "valid",
+    20
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 98,
+  "transitions": [
+   [
+    "comment.catalog",
+    "invalid",
+    9
+   ],
+   [
+    "acl.state",
+    "invalid",
+    47
+   ],
+   [
+    "materialization.catalog",
+    "invalid",
+    4
+   ],
+   [
+    "security_label.catalog",
+    "invalid",
+    10
+   ],
+   [
+    "object_address.catalog",
+    "invalid",
+    8
+   ],
+   [
+    "rename.catalog",
+    "valid",
+    20
+   ]
+  ],
+  "diagnostics": []
+ }
+}

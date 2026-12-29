@@ -129,7 +129,7 @@ def main():
         for sql,status,reason,state in [
             ("SELECT * FROM generate_series(1,2) g(a,b)", "invalid", "postgresql.42P10", "42P10"),
             ("SELECT * FROM generate_series(1,2) g FOR SHARE OF g", "invalid", "postgresql.0A000", "0A000"),
-            ("SELECT * FROM generate_series(1::smallint,2::smallint)", "unsupported", "generate_series_overload", "42725"),
+            ("SELECT * FROM generate_series(1::smallint,2::smallint)", "invalid", "postgresql.42725", "42725"),
 
             ("SELECT * FROM generate_series(1,1,0)", "valid", None, "22023"),
         ]:

@@ -1,0 +1,173 @@
+{
+  "after": {
+    "counts": {
+      "invalid": 7,
+      "unsupported": 275,
+      "valid": 377
+    },
+    "parserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e"
+  },
+  "before": {
+    "counts": {
+      "invalid": 7,
+      "unsupported": 282,
+      "valid": 370
+    },
+    "parserSha256": "9181115c9b438e43bf3206249db2e26ac40e177fa582f5dee25e70cadfca40e1"
+  },
+  "cohortSha256": "8b35167061781c9d832b49f1d805c13f72cef788fc99c06abe2e723c92edd965",
+  "preservedDecisions": 377,
+  "resolved": [
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "transaction_read_only"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "current"
+      },
+      "canonicalSha256": "2ecf929aacec3a7cdfece349d6f84e2bda7cd6959bd1753c2630e3652228cfed",
+      "line": 69,
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "2ecf929aacec3a7cdfece349d6f84e2bda7cd6959bd1753c2630e3652228cfed",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_read_only"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      },
+      "canonicalSha256": "15c9132c2c506ed85f9bfef3d1248faaeed304a96227ad0fcb712feafe007169",
+      "line": 104,
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "15c9132c2c506ed85f9bfef3d1248faaeed304a96227ad0fcb712feafe007169",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "off"
+            },
+            "key": "default_transaction_read_only"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      },
+      "canonicalSha256": "d84c7a28d18ae4287debbb4a822fb49b3d03c848e90f3456ebccd44114246dcd",
+      "line": 122,
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "d84c7a28d18ae4287debbb4a822fb49b3d03c848e90f3456ebccd44114246dcd",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_read_only"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      },
+      "canonicalSha256": "d1ffbd1f3df85ff53e2c7e70973e9eff18ccb7ced3bec9fd178df2852281622d",
+      "line": 447,
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "a1f4bcd9d6f9c0d406894a6a2f46f832a03816b8fbe3ca6c4ed409d61a409646",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "transaction_read_only"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "current"
+      },
+      "canonicalSha256": "2ecf929aacec3a7cdfece349d6f84e2bda7cd6959bd1753c2630e3652228cfed",
+      "line": 587,
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "6c20e5345ee8028f61cc0541aeb60699e5cffa99c8f79ff7f8c62b0a8dad1837",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "read committed"
+            },
+            "key": "default_transaction_isolation"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      },
+      "canonicalSha256": "72b894adcf91caaf6aa9246f4204897bb078f798dc949c68bbada7f852fd2039",
+      "line": 612,
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "8fccab04d8cc9dbe6a41db59518a3945a1d3b1ee7452bde4e2940ea0e122f2a1",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "serializable"
+            },
+            "key": "default_transaction_isolation"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      },
+      "canonicalSha256": "8f25cac8aae24e9e32bb9991f95b46471fe4eb169710865fd07a0d0c15ddd2ed",
+      "line": 255,
+      "source": "src/test/regress/sql/vacuum.sql",
+      "sqlSha256": "217073b74b3e890095b5e6c7395c391877a0b8dbae39155bb946842c355f2a4c",
+      "sqlState": "00000",
+      "status": "valid"
+    }
+  ],
+  "schema": {
+    "tables": []
+  },
+  "stillDeferred": 275
+}

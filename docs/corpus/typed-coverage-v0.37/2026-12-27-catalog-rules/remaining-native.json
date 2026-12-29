@@ -1,0 +1,590 @@
+{
+  "binarySha256": "4a79e51bbedab92be203b7bb7a3785104b898a38421fd7aa6511a766f61e71f1",
+  "indexSha256": "33eac0e7ff98e11e24cb57dba61e66b8f2de5b320273f2ad5174202e907c938d",
+  "pairs": 49,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonical": "ALTER PROCEDURE \"mix\"() SECURITY DEFINER;",
+      "canonicalSha256": "d49a77d2964372f7322ac6d365a6a7feaa85ced56848a78e40857b069fd975c6",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "ALTER PROCEDURE mix() SECURITY DEFINER",
+      "sqlSha256": "1333f8f4658b74aaacc4614405dad0296416d1bdfabc3ef4cbb7dc7d6f7decb6"
+    },
+    {
+      "canonical": "ALTER PROCEDURE \"witness_1\"(INTEGER) SECURITY DEFINER;",
+      "canonicalSha256": "524c9656b188857cce368142442433008f105620d38e964a12adcc5461367cd1",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "ALTER PROCEDURE witness_1(integer) SECURITY DEFINER",
+      "sqlSha256": "62c5130daf0b0c13a384b09a0dd30e97186771bd14d57955c39e57ff42d4b6dd"
+    },
+    {
+      "canonical": "ALTER PROCEDURE \"witness_1\"(TEXT) SECURITY DEFINER;",
+      "canonicalSha256": "29e494cff6df49f6dd6ddc203aa4aefa5fcb68d57c722d28479c266bb3786397",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "ALTER PROCEDURE witness_1(text) SECURITY DEFINER",
+      "sqlSha256": "72afdb08c87dbc263cc34b4a402f05063214b7fdd0db76094488a99075c324d4"
+    },
+    {
+      "canonical": "ALTER SUBSCRIPTION \"regress_testsub\" SET (\"binary\" = 0b0_1);",
+      "canonicalSha256": "9765dc64324306ed85f5eeae451d584acbf969d1f6d0fe73acc7c788308b22ef",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "ALTER SUBSCRIPTION regress_testsub SET (binary=0b0_1)",
+      "sqlSha256": "b7b2a383e4340a412f4ae8d7d6c387beac7547f234ab6bd3b660b5ee0afe9280"
+    },
+    {
+      "canonical": "ALTER SUBSCRIPTION \"regress_testsub\" SET (\"binary\" = 0o0);",
+      "canonicalSha256": "1accc438aa8869c3141701ac67024024adf7a5caa7dcd990c21a8a6dd315cb2e",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "ALTER SUBSCRIPTION regress_testsub SET (binary=0o0)",
+      "sqlSha256": "3e4bd6c2c1455091003ab8442213b96a75d02e9c5f116a3aa126913abcdcbd8f"
+    },
+    {
+      "canonical": "ALTER SUBSCRIPTION \"regress_testsub\" SET (\"binary\" = 0x1);",
+      "canonicalSha256": "a0cef230862332c2861cfcf5a147715b5b0bdb1cdbf38e51f4881c7b08db36cc",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "ALTER SUBSCRIPTION regress_testsub SET (binary=0x1)",
+      "sqlSha256": "4459dd49f36abb5ee4340a29d36dfa155e8cc4b5626c7d59b74bb6fdb0597a55"
+    },
+    {
+      "canonical": "COPY (SELECT *) TO STDOUT;",
+      "canonicalSha256": "5fe24319cdccc168414eb60ac8458c31fe9ba186716828a08b81cd490f4e4a2a",
+      "observation": {
+        "state": "42601"
+      },
+      "sql": "COPY (SELECT * ) TO STDOUT",
+      "sqlSha256": "c1ffe9fb5ad6e1da2a3a71c8d2c9a05850a886468d321e54e094e6e6f7c8bd59"
+    },
+    {
+      "canonical": "CREATE EXTENSION IF NOT EXISTS \"plpgsql\";",
+      "canonicalSha256": "91c346ea617f5b3bca3446ce09088b8d8f1f871907f6d357520d7d970f782308",
+      "observation": {
+        "state": "00000",
+        "tag": "CREATE EXTENSION"
+      },
+      "sql": "CREATE EXTENSION IF NOT EXISTS plpgsql",
+      "sqlSha256": "a33fc809f6f16e1099d0c61b279f21f8bf64c982e8d3379005564ca5a4186148"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"alien\"(INTEGER) RETURNS INTEGER LANGUAGE \"sqlean_absent_language\" AS 'input';",
+      "canonicalSha256": "9cfbe80311ee7714b8636b3fdd4399698b6e859ef5c11472a1122352bf2040a0",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION alien(int) RETURNS int LANGUAGE sqlean_absent_language AS 'input'",
+      "sqlSha256": "ef59a866ec28921476de07fc5979b2e65dc8058994d1677817eeb0a1b255567e"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"deferred_error\"() RETURNS INTEGER LANGUAGE \"lang_no_validator\" AS 'not_valid_plpgsql';",
+      "canonicalSha256": "000bbd596d5f7699bbf90f3a0e83e8d51d151c77ff64d9e006ac6370cfa41c87",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION deferred_error() RETURNS integer LANGUAGE lang_no_validator AS 'not_valid_plpgsql'",
+      "sqlSha256": "e8452557a1bef9ed64d362c5289760f65af55dd038d35f6d30cb75e9aa2c1047"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"public\".\"n\"(\"users\", INTEGER DEFAULT 10, INTEGER DEFAULT 3) RETURNS INTEGER LANGUAGE sql RETURN 91;",
+      "canonicalSha256": "9384d21368bd488b72e8dad24b8f0fb66eb5176ecb50e4449b2e60f092593b47",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION public.n(users, int DEFAULT 10, int DEFAULT 3) RETURNS int LANGUAGE sql RETURN 91",
+      "sqlSha256": "e6374463010d14293649ba623a8a2ece0b957293cbdcb3d3212c0e436c54fefd"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"public\".\"n\"(\"users\", VARIADIC INTEGER[]) RETURNS INTEGER LANGUAGE sql RETURN 84;",
+      "canonicalSha256": "9686b1c51c5789d246d7c98eea2a1878a2b47bbfa8b8568f661bf41977c8a97a",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION public.n(users, variadic int[]) RETURNS int LANGUAGE sql RETURN 84",
+      "sqlSha256": "10b668c4c09ccc163afd85f9a49d3268bd0856be80c7326992848392ec087e2c"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"public\".\"witness_1\"(\"internal\") RETURNS \"table_am_handler\" AS 'heap_tableam_handler' LANGUAGE \"internal\";",
+      "canonicalSha256": "b93c28d0c27dfb259c45c213291c0d8a9a5000ecaf583936a6c4d16f9008a6d9",
+      "observation": {
+        "state": "00000",
+        "tag": "CREATE FUNCTION"
+      },
+      "sql": "CREATE FUNCTION public.witness_1(internal) RETURNS table_am_handler\n        AS 'heap_tableam_handler' LANGUAGE internal",
+      "sqlSha256": "8b9be6c6ea8c6d37209da2c4a1397f679f34e9fda1b40c9eda848106682cb7dc"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1\"() RETURNS void LANGUAGE \"sql\" AS 'CREATE EXTENSION e FROM ''old''';",
+      "canonicalSha256": "3939fca7c12203df220e5f9a44801218d85c6e19902659cca2bab07649fd693d",
+      "observation": {
+        "state": "0A000"
+      },
+      "sql": "CREATE FUNCTION test1() RETURNS void LANGUAGE sql AS $$CREATE EXTENSION e FROM 'old'$$",
+      "sqlSha256": "0157ce84635961f02c6ddfe0cec21eee77d2c05611101ce465e9a2fbcb8444c0"
+    },
+    {
+      "canonical": "CREATE PUBLICATION \"p\" FOR TABLE \"postgres\".\"public\".\"u\";",
+      "canonicalSha256": "87679ab69b02b1d26eae62cda4b388dfd35cec028faac838cb01a2acf5d503af",
+      "observation": {
+        "state": "42P01"
+      },
+      "sql": "CREATE PUBLICATION p FOR TABLE postgres.public.u",
+      "sqlSha256": "e8584efd8ca120a62616bf59d6dcc9516ac6d12d6c8e59b0fbbb42c0b1d70a47"
+    },
+    {
+      "canonical": "CREATE TABLE IF NOT EXISTS \"t\" (\"i\" \"serial\");",
+      "canonicalSha256": "46b18fe9be939568abfe59432fcb2ad2827cb4db58d77c4c5b9fb6e2d0dca3f6",
+      "observation": {
+        "catalog": {
+          "columns": [
+            [
+              "t",
+              "r",
+              "i",
+              23,
+              "p",
+              ""
+            ]
+          ],
+          "indexOrder": [],
+          "references": [],
+          "sequences": [
+            "t_i_seq"
+          ]
+        },
+        "state": "00000",
+        "tag": "CREATE TABLE"
+      },
+      "sql": "CREATE TABLE IF NOT EXISTS t(i serial)",
+      "sqlSha256": "534340331caeb4f034482fdf52e22e5954aaf42ed38a3396e81ebd28ebda5eda"
+    },
+    {
+      "canonical": "CREATE TABLE \"pg_class\" (\"i\" \"serial\");",
+      "canonicalSha256": "e042ad4e6cc49e4b30fe6e30505e5ae795e4f1dd869a599cb442d72e94005575",
+      "observation": {
+        "catalog": {
+          "columns": [
+            [
+              "pg_class",
+              "r",
+              "i",
+              23,
+              "p",
+              ""
+            ]
+          ],
+          "indexOrder": [],
+          "references": [],
+          "sequences": [
+            "pg_class_i_seq"
+          ]
+        },
+        "state": "00000",
+        "tag": "CREATE TABLE"
+      },
+      "sql": "CREATE TABLE pg_class(i serial)",
+      "sqlSha256": "15166a3212e6298a9af75c47e10038de3b974950463e628a3f3faa726ef491a4"
+    },
+    {
+      "canonical": "CREATE VIEW \"public\".\"other\" AS SELECT \"absent\"() HAVING DEFAULT;",
+      "canonicalSha256": "6a7cf576e05c089b7507f246aa9e87764d9ef14a6ec89cba1ad489e6ecdf4f93",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "CREATE VIEW public.other AS SELECT absent() HAVING DEFAULT",
+      "sqlSha256": "b9638f41686d6d3d065c0cc85a18f34eca34c4fb46c406e0323eb3eff963e999"
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN BEGIN SET \"effective_io_concurrency\" TO 1001; EXCEPTION WHEN \"invalid_parameter_value\" THEN END; END';",
+      "canonicalSha256": "813044f4e18979b10551dab7c33a04cc08fe59c3fa5ae1add5d84d05943b0a81",
+      "observation": {
+        "state": "00000",
+        "tag": "DO"
+      },
+      "sql": "DO $$BEGIN SET effective_io_concurrency = 1001; EXCEPTION WHEN invalid_parameter_value THEN END$$",
+      "sqlSha256": "42be1d9e2ae2c0ff7f2f390badbec908161931883c42d2bfa264f300c7842fc4"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"missing\".\"witness_1\"(INTEGER);",
+      "canonicalSha256": "5655a2a2c04ed0195419a9dda2d42598eb47bb152c71cbc1c3592a4ed96b9001",
+      "observation": {
+        "state": "00000",
+        "tag": "DROP FUNCTION"
+      },
+      "sql": "DROP FUNCTION IF EXISTS missing.witness_1(int)",
+      "sqlSha256": "be468d901e71ebfb131ea6db24195809316e0b7435a4ccf512ab8d5bb9277e1b"
+    },
+    {
+      "canonical": "DROP FUNCTION IF EXISTS \"witness_1\"(\"missing\");",
+      "canonicalSha256": "43db75c2893c9d994c1430181f3d6231b5600bf61c2f5eca8a225b7a8e11999c",
+      "observation": {
+        "state": "00000",
+        "tag": "DROP FUNCTION"
+      },
+      "sql": "DROP FUNCTION IF EXISTS witness_1(missing)",
+      "sqlSha256": "0eff19a82172681ebf8cb3e6133b7de78a277fc0bcfc6d1d5502ec27eb854039"
+    },
+    {
+      "canonical": "DROP FUNCTION \"left\", \"missing\";",
+      "canonicalSha256": "87fdf3c0c1336bb60ae6d97e4ecc7a54f812232a51d1e62230d63b7a1f1a85ab",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "DROP FUNCTION left, missing",
+      "sqlSha256": "efcb1302cf1938d5799179e906b91cb43622c9a614be6daadf803fdfb1c308f5"
+    },
+    {
+      "canonical": "DROP FUNCTION \"witness_1\"(\"witness_1\".\"a\"%TYPE);",
+      "canonicalSha256": "495cb4aefb73cc24a48b8291c29aff4ffedcb8d46a9a5ed98770ed292f1f94d9",
+      "observation": {
+        "state": "42P01"
+      },
+      "sql": "DROP FUNCTION witness_1(witness_1.a%TYPE)",
+      "sqlSha256": "6216c0f578ce9eb6ffe36bd0357265f4427c7eb0585dfb496e65e72cf5e555b4"
+    },
+    {
+      "canonical": "EXPLAIN (ANALYZE) CREATE TABLE \"witness_1\" AS EXECUTE \"witness_1\"((1 / 0)) WITH DATA;",
+      "canonicalSha256": "87c01f55a424347c7cd757ab093ce0764123a3e9fbdc57f4eba80a6c7add5222",
+      "observation": {
+        "state": "26000"
+      },
+      "sql": "EXPLAIN ANALYZE CREATE TABLE witness_1 AS EXECUTE witness_1(1 / 0)",
+      "sqlSha256": "42442416ae2008a8f3b0c6ba81ac17e47e03de3b29c9a187f191919238c18a1f"
+    },
+    {
+      "canonical": "EXPLAIN CREATE TABLE \"witness_1\" AS EXECUTE \"witness_1\"((1 / 0)) WITH DATA;",
+      "canonicalSha256": "dbbcac98740c092a3f10453d176a2880da5403fd6e27e86153d567b376bfdc7e",
+      "observation": {
+        "state": "26000"
+      },
+      "sql": "EXPLAIN CREATE TABLE witness_1 AS EXECUTE witness_1(1 / 0)",
+      "sqlSha256": "3384e9a2446fdb789fc4b0231f8d275867620734852678d7cd80ac6b1fb1bb08"
+    },
+    {
+      "canonical": "PREPARE \"hole\" AS SELECT CAST($2 AS INTEGER);",
+      "canonicalSha256": "26654a33823f7575cecc3ecf6526fa2a6540f4f83444cca6df72ea6db540cc05",
+      "observation": {
+        "state": "42P18"
+      },
+      "sql": "PREPARE hole AS SELECT $2::int",
+      "sqlSha256": "902a58790784177865200cd0e837e96b3e6ed98b0356a86abc56f3182d6c0284"
+    },
+    {
+      "canonical": "PREPARE \"repeat_arg\" AS SELECT CAST($1 AS INTEGER), CAST($1 AS TEXT);",
+      "canonicalSha256": "2d144d2f3327e44acafe025dba2695a781f6929d0f179d1c57a659280ea97b92",
+      "observation": {
+        "state": "00000",
+        "tag": "PREPARE",
+        "types": [
+          [
+            "{integer}"
+          ]
+        ]
+      },
+      "sql": "PREPARE repeat_arg AS SELECT $1::int, $1::text",
+      "sqlSha256": "62c323f787e9cc35581a946e426a30e5781adf5c97c517eb6ff97973d3835a46"
+    },
+    {
+      "canonical": "RESET \"application_name\";",
+      "canonicalSha256": "76c0b534daef85f93dc213c0a8d970077a155adf038549f00e08da877d7ab375",
+      "observation": {
+        "state": "00000",
+        "tag": "RESET"
+      },
+      "sql": "RESET application_name",
+      "sqlSha256": "b44322e41907040a0e594b3648f334a5759b2f39814c702fd659a8f7ef82c7b6"
+    },
+    {
+      "canonical": "SELECT (ROW(1)).\"record_out\" AS \"encoded\";",
+      "canonicalSha256": "ca0af414abd9821494f874bbd891ec07bdfe6cd770788ee2c00848654c018f6a",
+      "observation": {
+        "output": [
+          [
+            "encoded",
+            2275
+          ]
+        ],
+        "rows": 1,
+        "state": "00000",
+        "tag": "SELECT 1"
+      },
+      "sql": "SELECT (ROW(1)).record_out AS encoded",
+      "sqlSha256": "580349b410c32c82178bf51883a13c937a402ba03393e008bbeaf7c526391271"
+    },
+    {
+      "canonical": "SELECT (ROW(1, 2)).\"record_out\";",
+      "canonicalSha256": "194bf5ce43a5c66886e36733e9bcd0210a9dcd5779ec962aed098cff8d1d7fa2",
+      "observation": {
+        "output": [
+          [
+            "record_out",
+            2275
+          ]
+        ],
+        "rows": 1,
+        "state": "00000",
+        "tag": "SELECT 1"
+      },
+      "sql": "SELECT (ROW(1,2)).record_out",
+      "sqlSha256": "f71e0744a26693df692c67b06a02619b4000fc20b30801473c393b7310a53a4c"
+    },
+    {
+      "canonical": "SELECT * FROM \"generate_series\"(CAST(NULL AS SMALLINT), CAST(2 AS SMALLINT), CAST(1 AS SMALLINT));",
+      "canonicalSha256": "6565e4b9a6c564d533601c27effe102b5b0f62d9403b86b5a53b51fdcd35433a",
+      "observation": {
+        "state": "42725"
+      },
+      "sql": "SELECT * FROM generate_series(NULL::smallint,2::smallint,1::smallint)",
+      "sqlSha256": "7c2a068a2781ad7d18f32222fa3e13c961665dcf4ceef2267ec8edc1bded8315"
+    },
+    {
+      "canonical": "SELECT * FROM \"ts_debug\"('not_registered', 'cat');",
+      "canonicalSha256": "60afb321b8fdaccae78fce25637c1c76993ce110f6fe050359447e9cb5f75231",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "SELECT * FROM ts_debug('not_registered','cat')",
+      "sqlSha256": "04d5f5b8630ce21c2ca3700bd28345d6581432de89a79d513c9a10957596ebfd"
+    },
+    {
+      "canonical": "SELECT (ROW('a') ~>=~ ROW('b', 'c'));",
+      "canonicalSha256": "3e0af711aa45e6621ad1134064183184ed4d75f11ce050bc1eb18ffc381f17e3",
+      "observation": {
+        "state": "42601"
+      },
+      "sql": "SELECT ROW('a') ~>=~ ROW('b','c')",
+      "sqlSha256": "a66ad147d8e00ad0606b4705aa7ffc89744beb566d10b5677aa8ebc201ef0612"
+    },
+    {
+      "canonical": "SELECT (ROW() ~<=~ ROW());",
+      "canonicalSha256": "89b2a35d1bdf761972cb12ee1f15d80cfa9342fff402401448ae63ce59de11cd",
+      "observation": {
+        "state": "0A000"
+      },
+      "sql": "SELECT ROW() ~<=~ ROW()",
+      "sqlSha256": "8128bb13a96239aaacbe6c65d0864eb7f070c91d8a2736047148f3a7e9e48497"
+    },
+    {
+      "canonical": "SELECT (CAST(ROW(1) AS \"record\") = ANY(SELECT 1, 2));",
+      "canonicalSha256": "df1c9454d1ce26a74898a0eca169441e75eb2c4155aa8609621fe75b2812b7e5",
+      "observation": {
+        "state": "42601"
+      },
+      "sql": "SELECT ROW(1)::record = ANY (SELECT 1,2)",
+      "sqlSha256": "d854c7f991daad3fdd9d0adfc23a897745ac909e3770a1e80167fea1f76056fc"
+    },
+    {
+      "canonical": "SELECT (CAST(ROW(1) AS \"record\") = ANY(SELECT ROW(1)));",
+      "canonicalSha256": "015b19404b31dd69e4a6937671e4e7ec4762f6b4fc5f1fb73af2c14dedb2a196",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "SELECT ROW(1)::record = ANY (SELECT ROW(1))",
+      "sqlSha256": "e89fa54b0c5c87e0112f5b50b22fe6cc8bfda02305c7ccdcfae5c543d4d2e9fc"
+    },
+    {
+      "canonical": "SELECT \"json_populate_recordset\"(CAST(NULL AS \"record\"), 'bad', TRUE);",
+      "canonicalSha256": "c16615e14568050b6b3fa1d665c08732148195603ad454f3ade46c95301bd73f",
+      "observation": {
+        "state": "22P02"
+      },
+      "sql": "SELECT json_populate_recordset(NULL::record, 'bad',true)",
+      "sqlSha256": "d55e9e988b7dc9eea231416c60abc09bf145cb12b03943407af74574a17411be"
+    },
+    {
+      "canonical": "SELECT \"jsonb_populate_recordset\"(CAST(NULL AS \"record\"), 'bad', TRUE);",
+      "canonicalSha256": "5a1aefa0c6a1dc5c0848bc6f50141cf66ff6a8c61b90bb92f27dc652bb2b692f",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "SELECT jsonb_populate_recordset(NULL::record, 'bad',true)",
+      "sqlSha256": "af045dc7e0fdbfef8a4758fc28f589bac110a9f86ca33f06896cfcc65e2d622a"
+    },
+    {
+      "canonical": "SELECT \"oid\", \"nspname\" FROM \"postgres\".\"pg_catalog\".\"pg_namespace\";",
+      "canonicalSha256": "edeb33e3662d1ef30fe79d1a59d68d6b904f88daa42595ab303e30121b781ccb",
+      "observation": {
+        "output": [
+          [
+            "oid",
+            26
+          ],
+          [
+            "nspname",
+            19
+          ]
+        ],
+        "rows": 4,
+        "state": "00000",
+        "tag": "SELECT 4"
+      },
+      "sql": "SELECT oid, nspname FROM postgres.pg_catalog.pg_namespace",
+      "sqlSha256": "dd423e1edae23087babf7235e44c1e6c6de8af5d4bfb785f73e26843c3c7ffb1"
+    },
+    {
+      "canonical": "SELECT \"pg_catalog\".\"record_out\"(ROW(1));",
+      "canonicalSha256": "e24d2bc628050d34b0d70075fcd127cfd96c95d55cb44b3754ec1b564acf9ce7",
+      "observation": {
+        "output": [
+          [
+            "record_out",
+            2275
+          ]
+        ],
+        "rows": 1,
+        "state": "00000",
+        "tag": "SELECT 1"
+      },
+      "sql": "SELECT pg_catalog.record_out(ROW(1))",
+      "sqlSha256": "9d947c020134c6df85893846a24b46cf3f697f2f74b495849f68aaa632a13808"
+    },
+    {
+      "canonical": "SELECT \"pg_replication_origin_advance\"('x', 'invalid-lsn');",
+      "canonicalSha256": "00a019f6c1eb7ac7298e6655ac0bf0ae4653a07f37e5433b56e95e93396b0ac4",
+      "observation": {
+        "state": "22P02"
+      },
+      "sql": "SELECT pg_replication_origin_advance('x','invalid-lsn')",
+      "sqlSha256": "dd3f005718cf46b49b3af70a3e2e395502dd76e2663eb0bc5c203a59faea4aaf"
+    },
+    {
+      "canonical": "SELECT \"public\".\"range_add_bounds\"(CAST('[2020-01-01,2020-03-01)' AS \"daterange\"));",
+      "canonicalSha256": "72430fe567ca7a4143c77a0a88147d765505dc8af5c13e639956b5a7bd5f3b26",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "SELECT public.range_add_bounds('[2020-01-01,2020-03-01)'::daterange)",
+      "sqlSha256": "01a599504d438986388986bf7080c2f280ca17e48545dd82b4fbc7de31fd1f65"
+    },
+    {
+      "canonical": "SELECT \"q\" FROM \"pg_catalog\".\"to_tsquery\"('absent_config', 'cat') AS \"q\";",
+      "canonicalSha256": "49d9564533c761c40be9d17c4f8e69db7bc07e25e45529746864f5bd97a14400",
+      "observation": {
+        "state": "42704"
+      },
+      "sql": "SELECT q FROM pg_catalog.to_tsquery('absent_config','cat') AS q",
+      "sqlSha256": "5210726f354b8a4c7205406e9e090b28ba993db051113f49c7120bb3ca240a9c"
+    },
+    {
+      "canonical": "SELECT \"record_out\"(ROW(1));",
+      "canonicalSha256": "d4a8ffa59947b9e5e296e9281c9c71ff89f3064c6ebfadd6731a1affdcc2dd65",
+      "observation": {
+        "output": [
+          [
+            "record_out",
+            2275
+          ]
+        ],
+        "rows": 1,
+        "state": "00000",
+        "tag": "SELECT 1"
+      },
+      "sql": "SELECT record_out(ROW(1))",
+      "sqlSha256": "7c3fc6ce025647464a60f5576d01fdb93feea56f5e6f45876325817566e0ec75"
+    },
+    {
+      "canonical": "SELECT \"unnest\"(1);",
+      "canonicalSha256": "6fa476cdb799cdff0edda59ae4df00e26b48cd5c7b51d3228ca4d4982aac18b8",
+      "observation": {
+        "state": "42883"
+      },
+      "sql": "SELECT unnest(1)",
+      "sqlSha256": "21d8bb112a56f8bd27dc713f53def77ee134e095eb08aeb70928068d591741b3"
+    },
+    {
+      "canonical": "SHOW \"trace_sort\";",
+      "canonicalSha256": "dd48311c50b0dc94c5c698bf56940d7c94ae7282f984438c12541c4f1f6c91a5",
+      "observation": {
+        "output": [
+          [
+            "trace_sort",
+            25
+          ]
+        ],
+        "rows": 1,
+        "state": "00000",
+        "tag": "SHOW"
+      },
+      "sql": "SHOW trace_sort",
+      "sqlSha256": "a2db5853b29b7c6249afd78d34773a8f800db240872833d51d72292e231043d6"
+    },
+    {
+      "canonical": "SELECT * FROM \"absent\".\"pg_catalog\".\"pg_class\";",
+      "canonicalSha256": "05d2bcd655e10340832883e0e69f8aa9076d6e9997085a1acf8153e41d7bfe4f",
+      "observation": {
+        "state": "0A000"
+      },
+      "sql": "TABLE absent.pg_catalog.pg_class",
+      "sqlSha256": "a9e57d273b8e4f447db908a54426d5ce8fb0dfb81379621a99a9b0fb35432b6d"
+    },
+    {
+      "canonical": "SELECT * FROM \"postgres\".\"pg_catalog\".\"pg_namespace\";",
+      "canonicalSha256": "9e893f925c1174c2b0d3c71e879f88357a5152629850359cb1b424c79e7830e0",
+      "observation": {
+        "output": [
+          [
+            "oid",
+            26
+          ],
+          [
+            "nspname",
+            19
+          ],
+          [
+            "nspowner",
+            26
+          ],
+          [
+            "nspacl",
+            1034
+          ]
+        ],
+        "rows": 4,
+        "state": "00000",
+        "tag": "SELECT 4"
+      },
+      "sql": "TABLE postgres.pg_catalog.pg_namespace",
+      "sqlSha256": "13269c0722a43aebd62f6c4c15e3ba8d678e05e93c3934932d0a40c5ca9415eb"
+    },
+    {
+      "canonical": "WITH \"c\" AS (SELECT 1 AS \"x\") SELECT \"d\".\"x\" FROM (\"c\" CROSS JOIN LATERAL (SELECT \"c\".\"x\") AS \"d\") FOR UPDATE;",
+      "canonicalSha256": "47692481d664564a2814e452fa5668d401ad6126f4fe2d9f1eda7e2db7cb7c44",
+      "observation": {
+        "output": [
+          [
+            "x",
+            23
+          ]
+        ],
+        "rows": 1,
+        "state": "00000",
+        "tag": "SELECT 1"
+      },
+      "sql": "WITH c AS (SELECT 1 AS x) SELECT d.x FROM c CROSS JOIN LATERAL (SELECT c.x) d FOR UPDATE",
+      "sqlSha256": "bdcbd61fa687972fe602d6f543cddca0b20a7c30045eb0e0e53c8e7c17a2b24f"
+    }
+  ],
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 17,
+    "0A000": 3,
+    "22P02": 2,
+    "26000": 2,
+    "42601": 3,
+    "42704": 9,
+    "42725": 1,
+    "42883": 9,
+    "42P01": 2,
+    "42P18": 1
+  }
+}

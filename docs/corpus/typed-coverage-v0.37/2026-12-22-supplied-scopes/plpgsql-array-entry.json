@@ -1,0 +1,96 @@
+{
+  "schema": {
+    "tables": []
+  },
+  "population": "Direct PL/pgSQL declarations and blocks from the pinned PostgreSQL 16.15 regression sources, excluding two psql templates.",
+  "total": 585,
+  "unchanged": 584,
+  "changed": {
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "line": 3979,
+    "statement": 786,
+    "sqlSha256": "da9bbf476bba975f6848b1378235d02a0b290cb23d54413c26ab86dc3c24102d",
+    "nativeDefinition": {
+      "stage": "create",
+      "sourceSqlstate": "00000",
+      "canonicalSqlstate": "00000",
+      "canonicalSha256": "8c617cca72aeef3d6ef913162bb9c9397c935cd9a7b03600e688ea09987e9a8c"
+    }
+  },
+  "prior": {
+    "parserSha256": "228b8c0d3cb13e8250d22610c00aa4d3470710ffa2cc8791a45f34ca4cee5afe",
+    "counts": {
+      "valid": 203,
+      "unsupported": 221,
+      "invalid": 161
+    },
+    "emptyCatalogContract": {
+      "status": "unsupported",
+      "profile": "sqlean-pg16-routine-body-v0.1",
+      "diagnostic": {
+        "code": "routine_plpgsql_arguments",
+        "message": "The argument declarations require additional PL/pgSQL binding rules"
+      },
+      "evidence": "none",
+      "staticContract": {
+        "conditions": [
+          "First invocation of the installed PL/pgSQL function in a fresh session. Use PostgreSQL 16.15 ordinary stock operations and input/output procedures with sufficient resources.",
+          "The evaluated argument, lower bounds and row-major cells are exact. The optional public composite descriptor comes from the visible PostgreSQL catalogs, with no dropped attributes or shadowing."
+        ],
+        "invocation": "unresolved",
+        "kind": "foreach-array",
+        "obligations": [
+          "Resolve the argument to integer[] or a named array of two-integer composite rows compatible with the loop target. Supply a matching visible type for a named array variable.",
+          "Provide up to six dimensions and 2048 cells. A NULL array raises 22004 before rank 2202E and target 42804 checks. Empty arrays have rank zero.",
+          "A record NOTICE retains the first datum type for the duration of this call. Mixing a NULL datum with a named row can fail with 42804 after earlier notices."
+        ],
+        "slice": 1,
+        "stage": "function-invocation",
+        "target": "integer"
+      },
+      "stage": "plpgsql-body",
+      "creationAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "plpgsql.creation_catalog",
+          "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "unsupported"
+      },
+      "name": "foreach_test"
+    }
+  },
+  "current": {
+    "parserSha256": "011803db0ea877f1469dfeab01e0f53b77ad15c839eb7adb8a45085a6f4e6031",
+    "counts": {
+      "valid": 203,
+      "unsupported": 220,
+      "invalid": 162
+    },
+    "emptyCatalogContract": {
+      "status": "invalid",
+      "profile": "sqlean-pg16-routine-body-v0.1",
+      "diagnostic": {
+        "code": "plpgsql_foreach_rejection",
+        "message": "Every array argument fails before the first FOREACH iteration"
+      },
+      "evidence": "none",
+      "stage": "plpgsql-body",
+      "creationAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "plpgsql.creation_catalog",
+          "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+        },
+        "evidence": "none",
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "plpgsql-creation",
+        "status": "unsupported"
+      },
+      "name": "foreach_test"
+    }
+  }
+}

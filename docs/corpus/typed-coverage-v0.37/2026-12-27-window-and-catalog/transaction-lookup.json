@@ -1,0 +1,1286 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 22,
+    "valid": 1
+  },
+  "generated": [
+    {
+      "index": 457,
+      "native": {
+        "gid": "value_1",
+        "maxPrepared": 0,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 458,
+      "native": {
+        "gid": "value_1",
+        "maxPrepared": 0,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 683,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      }
+    },
+    {
+      "index": 684,
+      "native": {
+        "phase": "active",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 685,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      }
+    },
+    {
+      "index": 16156,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      }
+    }
+  ],
+  "nativeSha256": "76c64d7e339dcfe2d20c6c38f583df8a6475b2d989804b011a110345931d36d4",
+  "pairSha256": "99b391f78458b3361d884de994a32534ca4c7ab02243f4b9630992baaecd1fde",
+  "parserSha256": "5cc57ddea47effaf40da3bde2c6fb9a6b35fd0c28885d9341c5e2f7b0353d6ee",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "COMMIT PREPARED 'foo2';",
+      "index": 2656,
+      "native": {
+        "gid": "foo2",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'foo2';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "foo2",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "foo2",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'regress-one';",
+      "index": 2657,
+      "native": {
+        "gid": "regress-one",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'regress-one';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "regress-one",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "regress-one",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'regress-two';",
+      "index": 2658,
+      "native": {
+        "gid": "regress-two",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'regress-two';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "regress-two",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "regress-two",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'replorigin_prepared';",
+      "index": 2659,
+      "native": {
+        "gid": "replorigin_prepared",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'replorigin_prepared';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "replorigin_prepared",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "replorigin_prepared",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_empty_transaction';",
+      "index": 2660,
+      "native": {
+        "gid": "test_empty_transaction",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_empty_transaction';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_empty_transaction",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_empty_transaction",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_prepared#1';",
+      "index": 2661,
+      "native": {
+        "gid": "test_prepared#1",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_prepared#1';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_prepared#1",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_prepared#1",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_prepared#3';",
+      "index": 2662,
+      "native": {
+        "gid": "test_prepared#3",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_prepared#3';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_prepared#3",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_prepared#3",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_prepared_lock';",
+      "index": 2663,
+      "native": {
+        "gid": "test_prepared_lock",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_prepared_lock';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_prepared_lock",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_prepared_lock",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_prepared_nodecode';",
+      "index": 2664,
+      "native": {
+        "gid": "test_prepared_nodecode",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_prepared_nodecode';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_prepared_nodecode",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_prepared_nodecode",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_prepared_savepoint';",
+      "index": 2665,
+      "native": {
+        "gid": "test_prepared_savepoint",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_prepared_savepoint';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_prepared_savepoint",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_prepared_savepoint",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "COMMIT PREPARED 'test_toast_table_access';",
+      "index": 2666,
+      "native": {
+        "gid": "test_toast_table_access",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "COMMIT PREPARED 'test_toast_table_access';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_toast_table_access",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "commit-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_toast_table_access",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ROLLBACK PREPARED 'foo1';",
+      "index": 15173,
+      "native": {
+        "gid": "foo1",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "ROLLBACK PREPARED 'foo1';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "foo1",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "rollback-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "foo1",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ROLLBACK PREPARED 'foo3';",
+      "index": 15174,
+      "native": {
+        "gid": "foo3",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "ROLLBACK PREPARED 'foo3';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "foo3",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "rollback-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "foo3",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ROLLBACK PREPARED 'foo4';",
+      "index": 15175,
+      "native": {
+        "gid": "foo4",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "ROLLBACK PREPARED 'foo4';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "foo4",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "rollback-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "foo4",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ROLLBACK PREPARED 'replorigin_prepared';",
+      "index": 15176,
+      "native": {
+        "gid": "replorigin_prepared",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "ROLLBACK PREPARED 'replorigin_prepared';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "replorigin_prepared",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "rollback-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "replorigin_prepared",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ROLLBACK PREPARED 'test_empty_transaction';",
+      "index": 15177,
+      "native": {
+        "gid": "test_empty_transaction",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "ROLLBACK PREPARED 'test_empty_transaction';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_empty_transaction",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "rollback-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_empty_transaction",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ROLLBACK PREPARED 'test_prepared#2';",
+      "index": 15178,
+      "native": {
+        "gid": "test_prepared#2",
+        "maxPrepared": 0,
+        "state": "42704"
+      },
+      "sql": "ROLLBACK PREPARED 'test_prepared#2';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL rejects this two-phase transaction command"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 primary, idle session and max_prepared_transactions = 0. The stable cluster inventory has no prepared transactions."
+        ],
+        "profile": "sqlean-pg16-two-phase-transaction-v0.1",
+        "staticContract": {
+          "conditions": [
+            "The role, database and prepared transaction inventory on the primary describe the same instant.",
+            "Finishing a prepared transaction requires an idle backend. Locks, completion callbacks and concurrent changes are external."
+          ],
+          "gid": "test_prepared#2",
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "twoPhaseTransactions",
+              "type": "TwoPhaseContract.Site"
+            }
+          ],
+          "operation": "rollback-prepared",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "gid": "test_prepared#2",
+          "maxPrepared": 0,
+          "preparedTransactions": [],
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "SET CONSTRAINTS ALL IMMEDIATE;",
+      "index": 23774,
+      "native": {
+        "phase": "active",
+        "state": "00000"
+      },
+      "sql": "SET CONSTRAINTS ALL IMMEDIATE;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Active transaction on PostgreSQL 16.15 as sqlean_test in postgres, with the displayed schemas and path, no inaccessible or temporary schemas, no user tables, deferrable constraints or pending events. No stock constraint matches the named target. The state projects only relevant constraints and relations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-transaction-control-v0.1",
+        "staticContract": {
+          "all": true,
+          "conditions": [
+            "A single primary backend with its transaction phase, effective search path, ordinary relations, privileges and constraints.",
+            "All conflicting locks and pending constraint events are registered. A blocked request without NOWAIT needs scheduling evidence."
+          ],
+          "deferred": false,
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "transactionControl",
+              "type": "TransactionControlContract.State"
+            }
+          ],
+          "operation": "constraints",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targets": []
+        },
+        "status": "valid",
+        "transactionLookup": {
+          "after": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "before": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "commandTag": "SET CONSTRAINTS"
+        },
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SET CONSTRAINTS \"fk_a_fkey\" DEFERRED;",
+      "index": 23775,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      },
+      "sql": "SET CONSTRAINTS fk_a_fkey DEFERRED;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Constraint does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Active transaction on PostgreSQL 16.15 as sqlean_test in postgres, with the displayed schemas and path, no inaccessible or temporary schemas, no user tables, deferrable constraints or pending events. No stock constraint matches the named target. The state projects only relevant constraints and relations."
+        ],
+        "profile": "sqlean-pg16-transaction-control-v0.1",
+        "staticContract": {
+          "all": false,
+          "conditions": [
+            "A single primary backend with its transaction phase, effective search path, ordinary relations, privileges and constraints.",
+            "All conflicting locks and pending constraint events are registered. A blocked request without NOWAIT needs scheduling evidence."
+          ],
+          "deferred": true,
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "transactionControl",
+              "type": "TransactionControlContract.State"
+            }
+          ],
+          "operation": "constraints",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targets": [
+            {
+              "path": [
+                "fk_a_fkey"
+              ]
+            }
+          ]
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "before": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "SET CONSTRAINTS \"parted_uniq_tbl_i_key\" DEFERRED;",
+      "index": 23776,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      },
+      "sql": "SET CONSTRAINTS parted_uniq_tbl_i_key DEFERRED;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Constraint does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Active transaction on PostgreSQL 16.15 as sqlean_test in postgres, with the displayed schemas and path, no inaccessible or temporary schemas, no user tables, deferrable constraints or pending events. No stock constraint matches the named target. The state projects only relevant constraints and relations."
+        ],
+        "profile": "sqlean-pg16-transaction-control-v0.1",
+        "staticContract": {
+          "all": false,
+          "conditions": [
+            "A single primary backend with its transaction phase, effective search path, ordinary relations, privileges and constraints.",
+            "All conflicting locks and pending constraint events are registered. A blocked request without NOWAIT needs scheduling evidence."
+          ],
+          "deferred": true,
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "transactionControl",
+              "type": "TransactionControlContract.State"
+            }
+          ],
+          "operation": "constraints",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targets": [
+            {
+              "path": [
+                "parted_uniq_tbl_i_key"
+              ]
+            }
+          ]
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "before": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "SET CONSTRAINTS \"unique_tbl_i_key\" DEFERRED;",
+      "index": 23777,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      },
+      "sql": "SET CONSTRAINTS unique_tbl_i_key DEFERRED;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Constraint does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Active transaction on PostgreSQL 16.15 as sqlean_test in postgres, with the displayed schemas and path, no inaccessible or temporary schemas, no user tables, deferrable constraints or pending events. No stock constraint matches the named target. The state projects only relevant constraints and relations."
+        ],
+        "profile": "sqlean-pg16-transaction-control-v0.1",
+        "staticContract": {
+          "all": false,
+          "conditions": [
+            "A single primary backend with its transaction phase, effective search path, ordinary relations, privileges and constraints.",
+            "All conflicting locks and pending constraint events are registered. A blocked request without NOWAIT needs scheduling evidence."
+          ],
+          "deferred": true,
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "transactionControl",
+              "type": "TransactionControlContract.State"
+            }
+          ],
+          "operation": "constraints",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targets": [
+            {
+              "path": [
+                "unique_tbl_i_key"
+              ]
+            }
+          ]
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "before": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "SET CONSTRAINTS \"fkpart3\".\"fkey\" DEFERRED;",
+      "index": 37301,
+      "native": {
+        "phase": "active",
+        "state": "3F000"
+      },
+      "sql": "set constraints fkpart3.fkey deferred;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "Schema does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Active transaction on PostgreSQL 16.15 as sqlean_test in postgres, with the displayed schemas and path, no inaccessible or temporary schemas, no user tables, deferrable constraints or pending events. No stock constraint matches the named target. The state projects only relevant constraints and relations."
+        ],
+        "profile": "sqlean-pg16-transaction-control-v0.1",
+        "staticContract": {
+          "all": false,
+          "conditions": [
+            "A single primary backend with its transaction phase, effective search path, ordinary relations, privileges and constraints.",
+            "All conflicting locks and pending constraint events are registered. A blocked request without NOWAIT needs scheduling evidence."
+          ],
+          "deferred": true,
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "transactionControl",
+              "type": "TransactionControlContract.State"
+            }
+          ],
+          "operation": "constraints",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targets": [
+            {
+              "path": [
+                "fkpart3",
+                "fkey"
+              ]
+            }
+          ]
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "before": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "sqlstate": "3F000"
+        }
+      }
+    },
+    {
+      "canonical": "SET CONSTRAINTS \"parted_trig\" DEFERRED;",
+      "index": 37302,
+      "native": {
+        "phase": "active",
+        "state": "42704"
+      },
+      "sql": "set constraints parted_trig deferred;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Constraint does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Active transaction on PostgreSQL 16.15 as sqlean_test in postgres, with the displayed schemas and path, no inaccessible or temporary schemas, no user tables, deferrable constraints or pending events. No stock constraint matches the named target. The state projects only relevant constraints and relations."
+        ],
+        "profile": "sqlean-pg16-transaction-control-v0.1",
+        "staticContract": {
+          "all": false,
+          "conditions": [
+            "A single primary backend with its transaction phase, effective search path, ordinary relations, privileges and constraints.",
+            "All conflicting locks and pending constraint events are registered. A blocked request without NOWAIT needs scheduling evidence."
+          ],
+          "deferred": true,
+          "kind": "transaction-prerequisites",
+          "obligations": [
+            {
+              "field": "transactionControl",
+              "type": "TransactionControlContract.State"
+            }
+          ],
+          "operation": "constraints",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targets": [
+            {
+              "path": [
+                "parted_trig"
+              ]
+            }
+          ]
+        },
+        "status": "invalid",
+        "transactionLookup": {
+          "before": {
+            "constraints": [],
+            "database": "postgres",
+            "otherRelations": [],
+            "relations": [],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema",
+              "pg_toast"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "transaction": "active",
+            "unusableSchemas": []
+          },
+          "sqlstate": "42704"
+        }
+      }
+    }
+  ],
+  "treeSha256": "f43ba9ca6081db9228c11c151cebf1d457d6a38033c4a657d25a0968997e8b76"
+}

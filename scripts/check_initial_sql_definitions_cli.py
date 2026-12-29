@@ -34,6 +34,7 @@ SOURCES = (
      [23], 2249, {"recordArity": 2}),
 )
 PAIR_SHA = "d95c186356df4f8fdea3e366f84a7ffd8b4168cce3ff0dab099d81d1c3b0b29c"
+STOCK_CONDITIONS_SHA = "f078b4a78cfdca19e4f3566a94bb13077bc3842007e7b91d03c084a5fa071e1a"
 
 
 def pairs(binary):
@@ -54,24 +55,41 @@ def pairs(binary):
     return results
 
 
-def check(binary, empty, texts):
+def check(binary, empty, supplied, texts):
     for (_, name, previous, args, result, fields), pair in zip(SOURCES, texts, strict=True):
         for text in pair:
-            abstract = assurance(binary, text, "contract", empty)
-            require(abstract["status"] == "unsupported" and abstract["diagnostic"]["code"] == previous
-                    and "sqlDefinition" not in abstract, (name, abstract))
-            contract = assurance(binary, text, "contract")
-            require(contract == typed(binary, text)["static"], (name, contract))
-            for record, good, bad in [(contract, "valid", "invalid"),
-                                      (assurance(binary, text, "checked"), "checked", "rejected")]:
+            initial = typed(binary, text)["static"]
+            for tier, good, bad in [("contract", "valid", "invalid"), ("checked", "checked", "rejected")]:
+                record = assurance(binary, text, tier)
+                if tier == "contract":
+                    require(record == initial, (name, record))
                 expected = dict(arguments=args, result=result, returnsSet=fields.get("recordArity") == 1, **fields)
                 require(record.get("sqlDefinition") == expected and record.get("stage") == "sql-body" and
                         record["externalConditions"], (name, record))
+                answer = assurance(binary, text, tier, empty)
                 if "unresolved" in fields:
                     require(record["status"] == bad and record["diagnostic"]["code"] == "postgresql.42883",
                             (name, record))
+                    lookup = answer["bodyLookup"]
+                    require(answer["status"] == bad and answer["diagnostic"]["code"] == "postgresql.42883"
+                            and answer["stage"] == lookup["stage"] == "sql-creation"
+                            and lookup["priorDiagnostic"]["code"] == previous
+                            and lookup["registration"] is None and answer["externalConditions"]
+                            and "sqlDefinition" not in answer, (name, answer))
                 else:
                     require(record["status"] == good, (name, record))
+                    # A supplied relation keeps the original prerequisite open.
+                    # An empty table list permits the exact stock result only
+                    # under the additional routine analysis assumptions.
+                    abstract = assurance(binary, text, tier, supplied)
+                    require(abstract["status"] == "unsupported" and abstract["diagnostic"]["code"] == previous
+                            and "sqlDefinition" not in abstract and "snapshotObligation" not in abstract,
+                            (name, abstract))
+                    conditions = record["externalConditions"]
+                    extra = answer["externalConditions"][len(conditions):]
+                    require(fingerprint(extra) == STOCK_CONDITIONS_SHA and
+                            answer == dict(record, snapshotObligation=abstract["diagnostic"],
+                                           externalConditions=conditions + extra), (name, answer))
 
 
 def boundaries(binary, texts):
@@ -132,7 +150,9 @@ def main():
     with TemporaryDirectory() as temp:
         empty = Path(temp) / "schema.json"
         empty.write_text('{"tables":[]}')
-        check(args.binary, empty, texts)
+        supplied = Path(temp) / "application.json"
+        supplied.write_text('{"tables":[{"name":"witness_1","columns":[{"name":"i","type":"int"}]}]}')
+        check(args.binary, empty, supplied, texts)
     boundaries(args.binary, texts)
     with connection(args) as pg, psycopg.connect(
             host=pg[pg.index("-h")+1], user="sqlean_test", dbname="postgres", autocommit=True) as conn:

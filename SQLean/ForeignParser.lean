@@ -30,7 +30,8 @@ private def functions (eof : Nat) : Parser (List ForeignFunction) := do
   for _ in [:(← get).length] do
     let no ← takeKind "NO"
     let validator ← takeKind "VALIDATOR"
-    if !validator && !(← takeKind "HANDLER") then break
+    unless validator do
+      unless ← takeKind "HANDLER" do break
     let fn ← if no then pure none else do
       let mut ns := #[← name false eof]
       for _ in [:(← get).length] do

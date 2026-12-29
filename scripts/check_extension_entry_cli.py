@@ -57,6 +57,11 @@ def verify_entry(binary, tmp, i, sql, info):
     path = tmp/"explicit.json"
     path.write_text('{"tables":[]}')
     explicit = assurance(binary,sql,"contract",path)
+    require(explicit["extensionEntry"] == entry and explicit["status"] == info["status"]
+            and explicit["externalConditions"] == info["externalConditions"]
+            and explicit["priorDiagnostic"]["code"] == "plpgsql_local_type", (i,explicit))
+    path.write_text('{"tables":[],"rawModeVariables":["custom"]}')
+    explicit = assurance(binary,sql,"contract",path)
     require(explicit["status"]=="unsupported" and "extensionEntry" not in explicit, (i,explicit))
 
 
@@ -70,6 +75,7 @@ def negative_controls(binary, pairs):
         (42,"IF NOT FOUND", "IF FOUND"),
         (42,"x.extname = 'hstore'", "x.extname = 'plpgsql'"),
         (42,"hstore_to_json(hstore)","hstore_to_json(text)"),
+        (42,"MODULE_PATHNAME","$libdir/another_module"),
         (54,"{internal,SCH.seg,int2,oid,internal}", "{internal,SCH.seg,,oid,internal}"),
         (54,"WHERE oid =", "WHERE oid <>"),
         (54,"'search_path', old_path", "'search_path', my_schema"),

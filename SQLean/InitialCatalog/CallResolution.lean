@@ -100,6 +100,9 @@ private def checkLiteral (t : ScalarType) (s : String) : Result Unit := do
     need (digits s && s.length ≤ 9)
     return ()
   | .catalogAtom .pgLsn =>
+    -- pg_lsn_in requires the separator even when the input contains
+    -- punctuation outside the domain of the two hexadecimal fields.
+    unless s.contains '/' do reject .conversion "22P02"
     need (s.toList.all fun c => c.isAlphanum || c == '/')
     unless lsn s do reject .conversion "22P02"
     return ()
@@ -233,7 +236,8 @@ private def overloads (name : Name) (args : List Argument) : Result Unit := do
     need (textSlot a)
     ambiguous
   | "timestamptz",[.known .date,.unknown _]
-  | "generate_series",[.known .smallInt,.known .smallInt] => ambiguous
+  | "generate_series",[.known .smallInt,.known .smallInt]
+  | "generate_series",[.known .smallInt,.known .smallInt,.known .smallInt] => ambiguous
   | "to_json",[.unknown _] | "to_jsonb",[.unknown _] =>
     reject .selection "42804"
   | "range_minus",[.known a,.known b] =>

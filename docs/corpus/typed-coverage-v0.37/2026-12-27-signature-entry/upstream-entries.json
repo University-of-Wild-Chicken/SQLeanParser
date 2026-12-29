@@ -1,0 +1,79 @@
+[
+  {
+    "canonicalSha256": "894c9181c9b3abdbd0a492774f99f85411094c8c5543c169325598aac84a16f1",
+    "initialCreationSqlstate": "42704",
+    "line": 155,
+    "signatureEntry": {
+      "baseTypeOid": 23,
+      "compiled": true,
+      "domain": "myint",
+      "installation": "supplied-domain",
+      "result": "boolean",
+      "rule": "integer-equality",
+      "schema": "public",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "sqlstate": "00000",
+      "values": [
+        null,
+        false,
+        true
+      ]
+    },
+    "source": "src/test/regress/sql/expressions.sql",
+    "sqlSha256": "e7f9cfff392bc66a3d849c1ab6f99cad7ad178b3c52bb6c6a93085245ceb5162"
+  },
+  {
+    "canonicalSha256": "da04aa67e2055d9c34fbf3702f5435f87abd8e8fb66d3deee9d975a33b48b886",
+    "initialCreationSqlstate": "42704",
+    "line": 228,
+    "signatureEntry": {
+      "baseTypeOid": 23,
+      "compiled": true,
+      "domain": "myint",
+      "installation": "supplied-domain",
+      "result": "boolean",
+      "rule": "integer-equality",
+      "schema": "public",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "sqlstate": "00000",
+      "values": [
+        null,
+        false,
+        true
+      ]
+    },
+    "source": "src/test/regress/sql/expressions.sql",
+    "sqlSha256": "8e674c05de9f909d47be26d2cd392053428325f0c151a2719fe7e8d2ae18d4d5"
+  },
+  {
+    "canonicalSha256": "baefbf3be552ab2a0c6742fdf166988877fccd1599f0d558ad6cb7500c27c78b",
+    "initialCreationSqlstate": "42704",
+    "line": 265,
+    "signatureEntry": {
+      "baseTypeOid": 23,
+      "compiled": true,
+      "domain": "myint",
+      "installation": "supplied-domain",
+      "result": "boolean",
+      "rule": "integer-equality",
+      "schema": "public",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "sqlstate": "00000",
+      "values": [
+        false,
+        true
+      ]
+    },
+    "source": "src/test/regress/sql/expressions.sql",
+    "sqlSha256": "d86ef6f984663d14ce62c0b753f688e2621b21d91e39a2fb4f6c7b439bb6e3d1"
+  }
+]

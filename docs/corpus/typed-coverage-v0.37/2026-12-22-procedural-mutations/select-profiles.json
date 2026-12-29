@@ -1,0 +1,101 @@
+{
+  "distinctChanges": 600,
+  "distinctChangesDeferredWithOnlyTables": 600,
+  "profiles": {
+    "requiredCalls": {
+      "changed": 600,
+      "changedInputCompactReplay": {
+        "counts": {
+          "unsupported": 600
+        },
+        "decisionsSha256": "478b9ce1b0775faf98719dccddf717a7d07958535022c71e15456f710b8ece92",
+        "deferredByReason": {
+          "aggregate_query": 1,
+          "cast_type": 146,
+          "function_signature": 409,
+          "geometric_input": 2,
+          "named_function_signature": 2,
+          "set_returning_select": 2,
+          "system_catalog_snapshot": 2,
+          "table_function_descriptor": 24,
+          "type_catalog_missing": 5,
+          "window.declarations": 6,
+          "window_query": 1
+        },
+        "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+      },
+      "changedSha256": "4e7504aad6dab71d79e33969cec9a686d63a560d6111a290f623e26354ad7603",
+      "compactDeferrals": {
+        "aggregate_query": 1,
+        "cast_type": 146,
+        "function_signature": 409,
+        "geometric_input": 2,
+        "named_function_signature": 2,
+        "set_returning_select": 2,
+        "system_catalog_snapshot": 2,
+        "table_function_descriptor": 24,
+        "type_catalog_missing": 5,
+        "window.declarations": 6,
+        "window_query": 1
+      },
+      "current": {
+        "counts": {
+          "invalid": 600,
+          "unsupported": 102
+        },
+        "decisionsSha256": "b64ef732f73439adb658c636ee2aa19ecac129bedabf995121d253451c35343e",
+        "deferredByReason": {
+          "aggregate": 1,
+          "cast_type": 34,
+          "function_signature": 40,
+          "lateral_source": 2,
+          "pg_scalar_operands": 1,
+          "subquery": 1,
+          "system_catalog_snapshot": 9,
+          "table_function_call": 2,
+          "table_function_descriptor": 11,
+          "window.declarations": 1
+        },
+        "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+      },
+      "decidedOnlyWithAdditionalInputs": 600,
+      "inputs": 702,
+      "inputsSha256": "e0c42f0791f200dfcbfd950a532a7a2b4c504f7c2edc981b0aab08d2665efd49",
+      "prior": {
+        "counts": {
+          "unsupported": 702
+        },
+        "decisionsSha256": "33e1b9c2637c60d3e203e9208182b75800d0a19ea30ad1328bd1914563107e52",
+        "deferredByReason": {
+          "aggregate": 1,
+          "aggregate_query": 1,
+          "cast_type": 180,
+          "function_signature": 449,
+          "geometric_input": 2,
+          "lateral_source": 2,
+          "named_function_signature": 2,
+          "pg_scalar_operands": 1,
+          "set_returning_select": 2,
+          "subquery": 1,
+          "system_catalog_snapshot": 11,
+          "table_function_call": 2,
+          "table_function_descriptor": 35,
+          "type_catalog_missing": 5,
+          "window.declarations": 7,
+          "window_query": 1
+        },
+        "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+      },
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": []
+      }
+    }
+  },
+  "scope": "Distinct upstream SELECTs under separate supplied environments"
+}

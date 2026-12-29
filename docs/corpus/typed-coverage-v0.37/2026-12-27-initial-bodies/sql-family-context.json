@@ -1,0 +1,3944 @@
+{
+  "baseline": false,
+  "controls": 19,
+  "counts": {
+    "equality": 1,
+    "member": 90,
+    "min": 8,
+    "operator+": 43,
+    "ordering": 2,
+    "partitioned": 22,
+    "result-assignment": 3,
+    "uniform": 68,
+    "wider": 20
+  },
+  "observationsSha256": "fb27b40720f167d0fa23966efdce53574690174f4eee364d50787f4f738eda74",
+  "occurrences": [
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "unnest",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"unnest\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 6,
+      "line": 434,
+      "source": "contrib/dblink/sql/dblink.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"((3)::integer, VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(boolean) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"((TRUE)::boolean, VARIADIC ARRAY[(TRUE)::boolean,(TRUE)::boolean]::boolean[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('abc')::text, VARIADIC ARRAY[('abc')::text,('abc')::text]::text[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(json) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('42')::json, VARIADIC ARRAY[('42')::json,('42')::json]::json[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-12"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('2020-01-12')::date, VARIADIC ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[])"
+        }
+      ],
+      "context": {
+        "admitted": 5,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 2,
+        "schema": "public"
+      },
+      "index": 11,
+      "line": 926,
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "unnest1",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"unnest1\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 45,
+      "line": 549,
+      "source": "src/test/regress/sql/arrays.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "unnest2",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ],
+              [
+                "3"
+              ],
+              [
+                "3"
+              ],
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"unnest2\"(ARRAY[ARRAY[(3)::integer,(3)::integer]::integer[],ARRAY[(3)::integer,(3)::integer]::integer[]])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 46,
+      "line": 554,
+      "source": "src/test/regress/sql/arrays.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "dup",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 50,
+      "line": 324,
+      "source": "src/test/regress/sql/collate.icu.utf8.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "dup",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 53,
+      "line": 335,
+      "source": "src/test/regress/sql/collate.linux.utf8.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "dup",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 55,
+      "line": 193,
+      "source": "src/test/regress/sql/collate.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"((3)::integer, (3)::integer)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "boolean"
+              ]
+            ],
+            "rows": [
+              [
+                "t"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"((TRUE)::boolean, (TRUE)::boolean)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('abc')::text, ('abc')::text)"
+        },
+        {
+          "kind": "ordering",
+          "native": {
+            "primary": "could not identify a comparison function for type json",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('42')::json, ('42')::json)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-12"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('2020-01-12')::date, ('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 1,
+        "schema": "public"
+      },
+      "index": 61,
+      "line": 85,
+      "source": "src/test/regress/sql/create_aggregate.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"((3)::integer, VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(boolean) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"((TRUE)::boolean, VARIADIC ARRAY[(TRUE)::boolean,(TRUE)::boolean]::boolean[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('abc')::text, VARIADIC ARRAY[('abc')::text,('abc')::text]::text[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(json) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('42')::json, VARIADIC ARRAY[('42')::json,('42')::json]::json[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "least_accum",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-12"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"least_accum\"(('2020-01-12')::date, VARIADIC ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[])"
+        }
+      ],
+      "context": {
+        "admitted": 5,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 2,
+        "schema": "public"
+      },
+      "index": 62,
+      "line": 100,
+      "source": "src/test/regress/sql/create_aggregate.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "cleast_accum",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"cleast_accum\"((3)::integer, VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(boolean) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"cleast_accum\"((TRUE)::boolean, VARIADIC ARRAY[(TRUE)::boolean,(TRUE)::boolean]::boolean[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "cleast_accum",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"cleast_accum\"(('abc')::text, VARIADIC ARRAY[('abc')::text,('abc')::text]::text[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(json) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"cleast_accum\"(('42')::json, VARIADIC ARRAY[('42')::json,('42')::json]::json[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "cleast_accum",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-12"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"cleast_accum\"(('2020-01-12')::date, VARIADIC ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[])"
+        }
+      ],
+      "context": {
+        "admitted": 5,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 2,
+        "schema": "public"
+      },
+      "index": 63,
+      "line": 108,
+      "source": "src/test/regress/sql/create_aggregate.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "double_append",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3,3,3,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"double_append\"(ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 118,
+      "line": 394,
+      "source": "src/test/regress/sql/create_function_sql.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [],
+            "rows": [],
+            "sqlstate": "00000"
+          },
+          "sql": "CALL \"public\".\"ptest6\"((3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 139,
+      "line": 126,
+      "source": "src/test/regress/sql/create_procedure.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "a",
+                "integer"
+              ],
+              [
+                "b",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "CALL \"public\".\"ptest6a\"((3)::integer, NULL)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 140,
+      "line": 134,
+      "source": "src/test/regress/sql/create_procedure.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "b",
+                "integer"
+              ],
+              [
+                "c",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "CALL \"public\".\"ptest6b\"((3)::integer, NULL, NULL)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 141,
+      "line": 143,
+      "source": "src/test/regress/sql/create_procedure.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "a",
+                "integer"
+              ],
+              [
+                "b",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "1"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "CALL \"public\".\"ptest6c\"((3)::integer, (3)::integer)"
+        },
+        {
+          "kind": "result-assignment",
+          "native": {
+            "primary": "return type mismatch in function declared to return record",
+            "sqlstate": "42P13"
+          },
+          "sql": "CALL \"public\".\"ptest6c\"((TRUE)::boolean, (TRUE)::boolean)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "a",
+                "text"
+              ],
+              [
+                "b",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc",
+                "1"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "CALL \"public\".\"ptest6c\"(('abc')::text, ('abc')::text)"
+        },
+        {
+          "kind": "result-assignment",
+          "native": {
+            "primary": "return type mismatch in function declared to return record",
+            "sqlstate": "42P13"
+          },
+          "sql": "CALL \"public\".\"ptest6c\"(('42')::json, ('42')::json)"
+        },
+        {
+          "kind": "result-assignment",
+          "native": {
+            "primary": "return type mismatch in function declared to return record",
+            "sqlstate": "42P13"
+          },
+          "sql": "CALL \"public\".\"ptest6c\"(('2020-01-12')::date, ('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 4,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 142,
+      "line": 152,
+      "source": "src/test/regress/sql/create_procedure.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "sql_is_distinct_from",
+                "boolean"
+              ]
+            ],
+            "rows": [
+              [
+                "f"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"sql_is_distinct_from\"((3)::integer, (3)::integer)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "sql_is_distinct_from",
+                "boolean"
+              ]
+            ],
+            "rows": [
+              [
+                "f"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"sql_is_distinct_from\"((TRUE)::boolean, (TRUE)::boolean)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "sql_is_distinct_from",
+                "boolean"
+              ]
+            ],
+            "rows": [
+              [
+                "f"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"sql_is_distinct_from\"(('abc')::text, ('abc')::text)"
+        },
+        {
+          "kind": "equality",
+          "native": {
+            "primary": "operator does not exist: json = json",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"sql_is_distinct_from\"(('42')::json, ('42')::json)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "sql_is_distinct_from",
+                "boolean"
+              ]
+            ],
+            "rows": [
+              [
+                "f"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"sql_is_distinct_from\"(('2020-01-12')::date, ('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 1,
+        "schema": "public"
+      },
+      "index": 160,
+      "line": 775,
+      "source": "src/test/regress/sql/domain.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyarray_anymultirange_func",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "6"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anymultirange_func\"(ARRAY[(3)::integer,(3)::integer]::integer[], int4multirange(int4range((3)::integer,(7)::integer)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anymultirange_func\"(ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[], datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anymultirange_func\"(ARRAY[('2020-01-12 01:00:00')::timestamp,('2020-01-12 01:00:00')::timestamp]::timestamp[], tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anymultirange_func\"(ARRAY[('2020-01-12 01:00:00+00')::timestamptz,('2020-01-12 01:00:00+00')::timestamptz]::timestamptz[], tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 185,
+      "line": 723,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "range_add_bounds",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 188,
+      "line": 741,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "c",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"multirangetypes_sql\"(int4multirange(int4range((3)::integer,(7)::integer)), ARRAY[(3)::integer,(3)::integer]::integer[])"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"multirangetypes_sql\"(datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)), ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[])"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"multirangetypes_sql\"(tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)), ARRAY[('2020-01-12 01:00:00')::timestamp,('2020-01-12 01:00:00')::timestamp]::timestamp[])"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"multirangetypes_sql\"(tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)), ARRAY[('2020-01-12 01:00:00+00')::timestamptz,('2020-01-12 01:00:00+00')::timestamptz]::timestamptz[])"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 189,
+      "line": 747,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anycompatiblearray_anycompatiblemultirange_func",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "6"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblemultirange_func\"(ARRAY[(3)::integer,(3)::integer]::integer[], int4multirange(int4range((3)::integer,(7)::integer)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblemultirange_func\"(ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[], datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblemultirange_func\"(ARRAY[('2020-01-12 01:00:00')::timestamp,('2020-01-12 01:00:00')::timestamp]::timestamp[], tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblemultirange_func\"(ARRAY[('2020-01-12 01:00:00+00')::timestamptz,('2020-01-12 01:00:00+00')::timestamptz]::timestamptz[], tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 190,
+      "line": 754,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anycompatiblerange_anycompatiblemultirange_func",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "6"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblerange_anycompatiblemultirange_func\"(int4range((3)::integer,(7)::integer), int4multirange(int4range((3)::integer,(7)::integer)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblerange_anycompatiblemultirange_func\"(daterange(('2020-01-12')::date,('2020-01-17')::date), datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblerange_anycompatiblemultirange_func\"(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp), tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblerange_anycompatiblemultirange_func\"(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz), tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 191,
+      "line": 766,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "r",
+                "int4multirange"
+              ],
+              [
+                "t",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "{[3,7)}",
+                "foo"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"mr_outparam_succeed\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 193,
+      "line": 833,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "r",
+                "integer[]"
+              ],
+              [
+                "t",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "{7}",
+                "foo"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"mr_outparam_succeed2\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 194,
+      "line": 839,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "r",
+                "int4range"
+              ],
+              [
+                "t",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "[3,7)",
+                "foo"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"mr_outparam_succeed3\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 195,
+      "line": 845,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "r",
+                "int4multirange"
+              ],
+              [
+                "t",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "{[3,7)}",
+                "foo"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"mr_outparam_succeed4\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 196,
+      "line": 850,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "i",
+                "integer"
+              ],
+              [
+                "r",
+                "int4multirange"
+              ]
+            ],
+            "rows": [
+              [
+                "7",
+                "{[3,7)}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"mr_inoutparam_succeed\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 197,
+      "line": 856,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "i",
+                "integer"
+              ],
+              [
+                "r",
+                "int4multirange"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{[3,7)}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"mr_table_succeed\"((3)::integer, int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 198,
+      "line": 862,
+      "source": "src/test/regress/sql/multirangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "4"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"((3)::integer)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: boolean + integer",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"((TRUE)::boolean)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: text + integer",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(('abc')::text)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: json + integer",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(('42')::json)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-13"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 4,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 207,
+      "line": 6,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{4,5}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"((3)::integer)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: boolean + integer",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"((TRUE)::boolean)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: text + integer",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(('abc')::text)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: json + integer",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(('42')::json)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "date[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{2020-01-13,2020-01-14}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 4,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 208,
+      "line": 15,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 209,
+      "line": 23,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 210,
+      "line": 33,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,7}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 212,
+      "line": 48,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"((3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 213,
+      "line": 56,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,7,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4range((3)::integer,(7)::integer), (3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 214,
+      "line": 64,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,7,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4multirange(int4range((3)::integer,(7)::integer)), (3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 215,
+      "line": 74,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "int4range"
+              ]
+            ],
+            "rows": [
+              [
+                "[3,7)"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4range((3)::integer,(7)::integer), ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 217,
+      "line": 89,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "int4multirange"
+              ]
+            ],
+            "rows": [
+              [
+                "{[3,7)}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4multirange(int4range((3)::integer,(7)::integer)), ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 219,
+      "line": 102,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "x",
+                "integer[]"
+              ],
+              [
+                "y",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3,3}",
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"((3)::integer, ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 49,
+        "count": 49,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 220,
+      "line": 110,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "int4multirange"
+              ]
+            ],
+            "rows": [
+              [
+                "{[3,7)}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 221,
+      "line": 129,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 222,
+      "line": 137,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "int4multirange"
+              ]
+            ],
+            "rows": [
+              [
+                "{[3,7)}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 223,
+      "line": 145,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "int4range"
+              ]
+            ],
+            "rows": [
+              [
+                "[3,7)"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 224,
+      "line": 153,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "int4range"
+              ]
+            ],
+            "rows": [
+              [
+                "[3,7)"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 225,
+      "line": 161,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "polyf",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"polyf\"(int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 226,
+      "line": 169,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "stfp",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"stfp\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 227,
+      "line": 216,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "tfp",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"tfp\"(ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 229,
+      "line": 223,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "tf1p",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"tf1p\"(ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 231,
+      "line": 230,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "tf2p",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"tf2p\"(ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 232,
+      "line": 233,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "sum3",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "9"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"sum3\"((3)::integer, (3)::integer, (3)::integer)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: boolean + boolean",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"sum3\"((TRUE)::boolean, (TRUE)::boolean, (TRUE)::boolean)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: text + text",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"sum3\"(('abc')::text, ('abc')::text, ('abc')::text)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: json + json",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"sum3\"(('42')::json, ('42')::json, ('42')::json)"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"sum3\"(('2020-01-12')::date, ('2020-01-12')::date, ('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 4,
+        "schema": "public"
+      },
+      "index": 233,
+      "line": 237,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "ffp",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"ffp\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 234,
+      "line": 241,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "sql_if",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"sql_if\"((TRUE)::boolean, (3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 236,
+      "line": 561,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "first_el_transfn",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"first_el_transfn\"(ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 237,
+      "line": 623,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "first_el",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"first_el\"(ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 238,
+      "line": 626,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "myleast",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(boolean) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[(TRUE)::boolean,(TRUE)::boolean]::boolean[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "myleast",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[('abc')::text,('abc')::text]::text[])"
+        },
+        {
+          "kind": "min",
+          "native": {
+            "primary": "function min(json) does not exist",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[('42')::json,('42')::json]::json[])"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "myleast",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-12"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"myleast\"(VARIADIC ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[])"
+        }
+      ],
+      "context": {
+        "admitted": 5,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 2,
+        "schema": "public"
+      },
+      "index": 239,
+      "line": 661,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "concat",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "3abc3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"concat\"(('abc')::text, VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 240,
+      "line": 678,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "formarray",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"formarray\"((3)::integer, VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 241,
+      "line": 690,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "dfunc",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "Hello, 3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dfunc\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 250,
+      "line": 791,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "dfunc",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dfunc\"((3)::integer, (3)::integer, (TRUE)::boolean)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 268,
+      "line": 934,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, (3)::integer)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "boolean"
+              ]
+            ],
+            "rows": [
+              [
+                "t"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((TRUE)::boolean, (TRUE)::boolean)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(('abc')::text, ('abc')::text)"
+        },
+        {
+          "kind": "ordering",
+          "native": {
+            "primary": "could not identify a comparison function for type json",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(('42')::json, ('42')::json)"
+        },
+        {
+          "kind": "wider",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "date"
+              ]
+            ],
+            "rows": [
+              [
+                "2020-01-12"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(('2020-01-12')::date, ('2020-01-12')::date)"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 7,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 1,
+        "schema": "public"
+      },
+      "index": 269,
+      "line": 1005,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 270,
+      "line": 1017,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 271,
+      "line": 1028,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "int4range"
+              ]
+            ],
+            "rows": [
+              [
+                "[3,7)"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 272,
+      "line": 1042,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(int4range((3)::integer,(7)::integer), int4range((3)::integer,(7)::integer))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(daterange(('2020-01-12')::date,('2020-01-17')::date), daterange(('2020-01-12')::date,('2020-01-17')::date))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp), tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz), tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 273,
+      "line": 1055,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "int4multirange"
+              ]
+            ],
+            "rows": [
+              [
+                "{[3,7)}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, int4multirange(int4range((3)::integer,(7)::integer)))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 275,
+      "line": 1071,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(int4multirange(int4range((3)::integer,(7)::integer)), int4multirange(int4range((3)::integer,(7)::integer)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)), datemultirange(daterange(('2020-01-12')::date,('2020-01-17')::date)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)), tsmultirange(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp)))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)), tstzmultirange(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz)))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 276,
+      "line": 1084,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 278,
+      "line": 1100,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"((3)::integer, ARRAY[(3)::integer,(3)::integer]::integer[], (3)::integer, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 49,
+        "count": 49,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 279,
+      "line": 1111,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyctest",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyctest\"(VARIADIC ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 280,
+      "line": 1125,
+      "source": "src/test/regress/sql/polymorphism.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "f2",
+                "integer"
+              ],
+              [
+                "f3",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 326,
+      "line": 386,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "f2",
+                "integer"
+              ],
+              [
+                "f3",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 327,
+      "line": 394,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "f2",
+                "integer"
+              ],
+              [
+                "f3",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 328,
+      "line": 400,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "f3",
+                "integer"
+              ],
+              [
+                "f4",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{3,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"((3)::integer, ARRAY[(3)::integer,(3)::integer]::integer[])"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 330,
+      "line": 410,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "f2",
+                "integer"
+              ],
+              [
+                "f3",
+                "integer[]"
+              ],
+              [
+                "f4",
+                "int4range"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "{3,7}",
+                "[3,7)"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"dup\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 331,
+      "line": 419,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "index",
+                "integer"
+              ],
+              [
+                "value",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"array_to_set\"(ARRAY[(3)::integer,(3)::integer]::integer[]) AS tab(\"index\" integer, \"value\" integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 340,
+      "line": 532,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "index",
+                "integer"
+              ],
+              [
+                "value",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "1",
+                "3"
+              ],
+              [
+                "2",
+                "3"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"array_to_set\"(ARRAY[(3)::integer,(3)::integer]::integer[]) AS tab(\"index\" integer, \"value\" integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 341,
+      "line": 550,
+      "source": "src/test/regress/sql/rangefuncs.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anyarray_anyrange_func",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "6"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anyrange_func\"(ARRAY[(3)::integer,(3)::integer]::integer[], int4range((3)::integer,(7)::integer))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anyrange_func\"(ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[], daterange(('2020-01-12')::date,('2020-01-17')::date))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anyrange_func\"(ARRAY[('2020-01-12 01:00:00')::timestamp,('2020-01-12 01:00:00')::timestamp]::timestamp[], tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anyarray_anyrange_func\"(ARRAY[('2020-01-12 01:00:00+00')::timestamptz,('2020-01-12 01:00:00+00')::timestamptz]::timestamptz[], tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 358,
+      "line": 501,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "range_add_bounds",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(int4range((3)::integer,(7)::integer))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(daterange(('2020-01-12')::date,('2020-01-17')::date))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"range_add_bounds\"(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 361,
+      "line": 519,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "c",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "10"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"rangetypes_sql\"(int4range((3)::integer,(7)::integer), ARRAY[(3)::integer,(3)::integer]::integer[])"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"rangetypes_sql\"(daterange(('2020-01-12')::date,('2020-01-17')::date), ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[])"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"rangetypes_sql\"(tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp), ARRAY[('2020-01-12 01:00:00')::timestamp,('2020-01-12 01:00:00')::timestamp]::timestamp[])"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"rangetypes_sql\"(tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz), ARRAY[('2020-01-12 01:00:00+00')::timestamptz,('2020-01-12 01:00:00+00')::timestamptz]::timestamptz[])"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 362,
+      "line": 525,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "anycompatiblearray_anycompatiblerange_func",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "6"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblerange_func\"(ARRAY[(3)::integer,(3)::integer]::integer[], int4range((3)::integer,(7)::integer))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: date + date",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblerange_func\"(ARRAY[('2020-01-12')::date,('2020-01-12')::date]::date[], daterange(('2020-01-12')::date,('2020-01-17')::date))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp without time zone + timestamp without time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblerange_func\"(ARRAY[('2020-01-12 01:00:00')::timestamp,('2020-01-12 01:00:00')::timestamp]::timestamp[], tsrange(('2020-01-12 01:00:00')::timestamp,('2020-01-17 01:00:00')::timestamp))"
+        },
+        {
+          "kind": "operator+",
+          "native": {
+            "primary": "operator does not exist: timestamp with time zone + timestamp with time zone",
+            "sqlstate": "42883"
+          },
+          "sql": "SELECT * FROM \"public\".\"anycompatiblearray_anycompatiblerange_func\"(ARRAY[('2020-01-12 01:00:00+00')::timestamptz,('2020-01-12 01:00:00+00')::timestamptz]::timestamptz[], tstzrange(('2020-01-12 01:00:00+00')::timestamptz,('2020-01-17 01:00:00+00')::timestamptz))"
+        }
+      ],
+      "context": {
+        "admitted": 3,
+        "count": 6,
+        "domain": "broad",
+        "policy": "partitioned",
+        "refused": 3,
+        "schema": "public"
+      },
+      "index": 363,
+      "line": 532,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "r",
+                "int4range"
+              ],
+              [
+                "t",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "[3,7)",
+                "foo"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"outparam_succeed\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 365,
+      "line": 605,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "lu",
+                "integer[]"
+              ],
+              [
+                "ul",
+                "integer[]"
+              ]
+            ],
+            "rows": [
+              [
+                "{3,7}",
+                "{7,3}"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"outparam2_succeed\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 366,
+      "line": 610,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "r",
+                "integer[]"
+              ],
+              [
+                "t",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "{7}",
+                "foo"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"outparam_succeed2\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 367,
+      "line": 617,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "i",
+                "integer"
+              ],
+              [
+                "r",
+                "int4range"
+              ]
+            ],
+            "rows": [
+              [
+                "7",
+                "[3,7)"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"inoutparam_succeed\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 368,
+      "line": 623,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "l",
+                "integer"
+              ],
+              [
+                "u",
+                "integer"
+              ]
+            ],
+            "rows": [
+              [
+                "3",
+                "7"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"table_succeed\"(int4range((3)::integer,(7)::integer))"
+        }
+      ],
+      "context": {
+        "admitted": 6,
+        "count": 6,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 369,
+      "line": 628,
+      "source": "src/test/regress/sql/rangetypes.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "logging_sfunc_nonstrict",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc*'3'"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"logging_sfunc_nonstrict\"(('abc')::text, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 424,
+      "line": 1551,
+      "source": "src/test/regress/sql/window.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "logging_msfunc_nonstrict",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc+'3'"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"logging_msfunc_nonstrict\"(('abc')::text, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 425,
+      "line": 1555,
+      "source": "src/test/regress/sql/window.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "logging_minvfunc_nonstrict",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc-'3'"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"logging_minvfunc_nonstrict\"(('abc')::text, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 426,
+      "line": 1559,
+      "source": "src/test/regress/sql/window.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "logging_sfunc_strict",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc*'3'"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"logging_sfunc_strict\"(('abc')::text, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 427,
+      "line": 1583,
+      "source": "src/test/regress/sql/window.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "logging_msfunc_strict",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc+'3'"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"logging_msfunc_strict\"(('abc')::text, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 428,
+      "line": 1587,
+      "source": "src/test/regress/sql/window.sql"
+    },
+    {
+      "calls": [
+        {
+          "kind": "member",
+          "native": {
+            "fields": [
+              [
+                "logging_minvfunc_strict",
+                "text"
+              ]
+            ],
+            "rows": [
+              [
+                "abc-'3'"
+              ]
+            ],
+            "sqlstate": "00000"
+          },
+          "sql": "SELECT * FROM \"public\".\"logging_minvfunc_strict\"(('abc')::text, (3)::integer)"
+        }
+      ],
+      "context": {
+        "admitted": 7,
+        "count": 7,
+        "domain": "broad",
+        "policy": "uniform",
+        "refused": 0,
+        "schema": "public"
+      },
+      "index": 429,
+      "line": 1591,
+      "source": "src/test/regress/sql/window.sql"
+    }
+  ],
+  "parserSha256": "de528c9d5a91dfdf96c1058b40177976c911b75a5667f0cab710fa79002c327c",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "preservedSha256": "707797b4c95ca9fab43cb0f8ea7f0409c585abde8fe4d382c33bacf6b928c404",
+  "serverVersion": 160015,
+  "sourceReportSha256": "d6d49ba1b0fb347ff2611ef46a3c27dec708e091045722910e6fe559ba09b268"
+}

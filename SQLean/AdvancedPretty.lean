@@ -1,7 +1,8 @@
 import SQLean.AdvancedSyntax
 
-/-! Canonical SQL serialization. Every set-operation operand is parenthesized to
-preserve both precedence and the scope of ORDER BY/LIMIT and WITH clauses. -/
+/-! Canonical SQL serialization. Parentheses preserve precedence and the
+scope of ORDER BY/LIMIT and WITH clauses in set-operation operands.
+Procedural SELECT INTO and PERFORM keep a bare leading keyword. -/
 namespace SQLean.Advanced
 
 private def quoteName (s : String) : String := "\"" ++ s.replace "\"" "\"\"" ++ "\""
@@ -912,7 +913,11 @@ mutual
   termination_by sizeOf select
   decreasing_by all_goals cases select; simp_all; omega
 
-  def querySql (pg : Bool) (query : Query) (into : String := "") (ties : Bool := false) : String :=
+  /-- For PL/pgSQL statements beginning with SELECT or PERFORM there
+  are no opening parentheses before the first SELECT. Propagate that
+  property only to the left operand. Right operands retain their grouping. -/
+  def querySql (pg : Bool) (query : Query) (into : String := "") (ties : Bool := false)
+      (bareHead : Bool := false) : String :=
     (if query.ctes.isEmpty then "" else "WITH " ++ (if query.recursive then "RECURSIVE " else "") ++
       comma (query.ctes.attach.map fun (cte : {c : CTE // c ∈ query.ctes}) =>
         have : sizeOf cte.val < sizeOf query.ctes := List.sizeOf_lt_of_mem cte.property
@@ -930,9 +935,10 @@ mutual
          selectSql pg select into ++ " WINDOW " ++ comma (namedWindowsSql defs (args.attach.map fun e =>
            have := List.sizeOf_lt_of_mem e.property
            exprSql pg e.val))
-     | .fetchWithTies q => paren (querySql pg q into true)
+     | .fetchWithTies q => (if bareHead then id else paren) (querySql pg q into true bareHead)
      | .select select => selectSql pg select into
-     | .set op all left right => paren (querySql pg left into) ++ " " ++ setSql op ++
+     | .set op all left right =>
+         (if bareHead then id else paren) (querySql pg left into false bareHead) ++ " " ++ setSql op ++
          (if all then " ALL " else " ") ++ paren (querySql pg right)) ++
     (if query.orderBy.isEmpty then "" else " ORDER BY " ++ comma
       (query.orderBy.attach.map fun (order : {o : OrderBy // o ∈ query.orderBy}) =>
@@ -950,6 +956,16 @@ mutual
   termination_by sizeOf query
   decreasing_by all_goals cases query; simp_all; omega
 end
+
+/-- PL/pgSQL dispatches a static SELECT INTO by its leading keyword.
+  A leading WITH already satisfies that requirement. -/
+def plSelectSql (pg : Bool) (q : Query) : String :=
+  querySql pg q "" false q.ctes.isEmpty
+
+/-- A parsed PERFORM query begins with an unparenthesized SELECT.
+Only this keyword is replaced, even with a nested right operand. -/
+def performSql (pg : Bool) (query : Query) : String :=
+  "PERFORM" ++ ((querySql pg query "" false true).dropPrefix "SELECT").toString
 
 /-- Render an expression exactly, optionally translating anonymous bindings to PostgreSQL. -/
 def Expr.toSql (expr : Expr) (postgresParameters : Bool := false) : String :=
@@ -1066,6 +1082,15 @@ private def tableRuleSql (pg : Bool) (r : TableRule) : String := Id.run do
     | .identity always opts => "GENERATED " ++ (if always then "ALWAYS" else "BY DEFAULT") ++ " AS IDENTITY" ++
       (if opts.isEmpty then "" else " " ++ paren (String.intercalate " " (opts.map fun
         | .start n => "START WITH " ++ toString n | .increment n => "INCREMENT BY " ++ toString n
+        | .minimum none => "NO MINVALUE" | .minimum (some n) => "MINVALUE " ++ toString n
+        | .maximum none => "NO MAXVALUE" | .maximum (some n) => "MAXVALUE " ++ toString n
+        | .cache n => "CACHE " ++ toString n
+        | .restart n => "RESTART" ++ (n.map (fun k => " WITH " ++ toString k)).getD ""
+        | .logged b => if b then "LOGGED" else "UNLOGGED"
+        | .sequenceName ns => "SEQUENCE NAME " ++ String.intercalate "." (ns.map quoteName)
+        | .ownedBy ns => "OWNED BY " ++ String.intercalate "." (ns.map quoteName)
+        | .asType t => "AS " ++ t.toSql
+        | .numericLiteral k v => k.sql ++ " " ++ v
         | .cycle enabled => if enabled then "CYCLE" else "NO CYCLE")))
     | .generated e always => "GENERATED " ++ (if always then "ALWAYS" else "BY DEFAULT") ++ " AS " ++ paren (e.toSql pg) ++ " STORED"
     | .exclude am els pred index => "EXCLUDE" ++ (am.map (fun m => " USING " ++ quoteName m)).getD "" ++ " " ++
@@ -1171,6 +1196,9 @@ private def mergeClauseSql (pg : Bool) (clause : MergeWhen) : String :=
   | .updateSets xs => "UPDATE SET " ++ comma (xs.map (mutationSetSql pg))
   | .updateTargets writes =>
     "UPDATE SET " ++ comma (writes.map fun (t,e) => arrayWriteTargetSql pg t ++ " = " ++ e.toSql pg)
+  | .insertFields targets values overriding =>
+    "INSERT " ++ paren (comma (targets.map (mutationColumnSql pg))) ++ identityOverrideSql overriding ++
+      " VALUES " ++ paren (comma (values.map (·.toSql pg)))
   | .insertTargets targets values overriding =>
     "INSERT " ++ paren (comma (targets.map (arrayWriteTargetSql pg))) ++ identityOverrideSql overriding ++
       " VALUES " ++ paren (comma (values.map (·.toSql pg)))
@@ -1179,7 +1207,11 @@ private def mergeClauseSql (pg : Bool) (clause : MergeWhen) : String :=
     "INSERT" ++ (if columns.isEmpty then "" else " " ++ nameList columns) ++ identityOverrideSql overriding ++
       " VALUES " ++ paren (comma (values.map (fun e => e.toSql pg)))
 
-private def withBodySql (pg : Bool) : WithBody → String
+private def mutationTargetSql (t : MutationRelation) : String :=
+  (if t.inheritance == .only then "ONLY " else "") ++ String.intercalate "." (t.path.map quoteName) ++
+    (if t.inheritance == .explicitDescendants then " *" else "") ++ (t.alias.map fun n => " AS " ++ quoteName n).getD ""
+
+private def withBodyTargetSql (pg : Bool) (mode : TruncateInheritance) : WithBody → String
   | .query q => q.toSql pg
   | .insert insert => "INSERT INTO " ++ targetName insert.schema insert.table ++
       (insert.alias.map (fun a => " AS " ++ quoteName a)).getD "" ++
@@ -1199,15 +1231,15 @@ private def withBodySql (pg : Bool) : WithBody → String
          | .nothing => " DO NOTHING"
          | .update assignments predicate => " DO UPDATE SET " ++ comma (assignments.map (fun a => assignmentSql a pg)) ++
              (predicate.map (fun p => " WHERE " ++ p.toSql pg)).getD ""))).getD "" ++ returningSql insert.returning pg
-  | .update update => "UPDATE " ++ targetName update.schema update.table ++
-      (update.alias.map (fun a => " AS " ++ quoteName a)).getD "" ++
+  | .update update => "UPDATE " ++ mutationTargetSql ⟨update.schema.toList ++ [update.table], mode, update.alias⟩ ++
       " SET " ++ comma (update.assignments.map (fun a => assignmentSql a pg)) ++
       (update.fromSource.map (fun source => " FROM " ++ sourceSql pg source)).getD "" ++
       (update.whereClause.map (fun e => " WHERE " ++ e.toSql pg)).getD "" ++ returningSql update.returning pg
-  | .delete delete => "DELETE FROM " ++ targetName delete.schema delete.table ++
-      (delete.alias.map (fun a => " AS " ++ quoteName a)).getD "" ++
+  | .delete delete => "DELETE FROM " ++ mutationTargetSql ⟨delete.schema.toList ++ [delete.table], mode, delete.alias⟩ ++
       (delete.usingSource.map (fun source => " USING " ++ sourceSql pg source)).getD "" ++
       (delete.whereClause.map (fun e => " WHERE " ++ e.toSql pg)).getD "" ++ returningSql delete.returning pg
+
+private def withBodySql (pg : Bool) := withBodyTargetSql pg .descendants
 
 private def plCommandSql (pg : Bool) : PLCommand → String
   | .template cmd => quoteText (withBodySql pg cmd)
@@ -1224,6 +1256,15 @@ private def intoQuerySql (pg : Bool) (target : SelectIntoTarget) (q : Query) :=
 
 private def plTargetSql (target : Name × Option Name) : String :=
   quoteName target.1 ++ (target.2.map fun field => "." ++ quoteName field).getD ""
+
+private def plLoopTargetSql (target : PLLoopTarget) : String :=
+  (target.blockName.map fun n => quoteName n ++ ".").getD "" ++ plTargetSql (target.name,target.field)
+
+private def plDestinationSql : PLDestination → String
+  | .intoFields strict targets => " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map plTargetSql)
+  | .qualifiedInto strict targets => " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map plLoopTargetSql)
+  | .into strict targets => " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map quoteName)
+  | .discard | .returnRows => ""
 
 private def plMotionSql (pg : Bool) : PLCursorMotion → String
   | .next => "NEXT" | .prior => "PRIOR" | .first => "FIRST" | .last => "LAST"
@@ -1373,10 +1414,6 @@ private def executeSql (pg : Bool) (name : Name) (args : List Expr) : String :=
 
 private def executeIntoSql (pg : Bool) (c : ExecuteInto) : String :=
   intoDestinationSql c.destination false ++ executeSql pg c.prepared c.args ++ (if c.withData then " WITH DATA" else " WITH NO DATA")
-
-private def mutationTargetSql (t : MutationRelation) : String :=
-  (if t.inheritance == .only then "ONLY " else "") ++ String.intercalate "." (t.path.map quoteName) ++
-    (if t.inheritance == .explicitDescendants then " *" else "") ++ (t.alias.map fun n => " AS " ++ quoteName n).getD ""
 
 private def mutationFilterSql (pg : Bool) : Option MutationFilter → String
   | none => "" | some (.predicate e) => " WHERE " ++ e.toSql pg
@@ -1578,6 +1615,7 @@ private def copySql (pg : Bool) (cmd : CopyCommand) : String :=
     | .relation id cols => refSql id ++ (if cols.isEmpty then "" else " " ++ nameList cols)
     | .statement q => paren (withBodySql pg q)
     | .merge m => paren (mergeSql pg m)
+    | .mutation tree => paren (mutationTreeSql pg tree)
   let channel := match cmd.endpoint with
     | .stdin => "STDIN" | .stdout => "STDOUT"
     | .file path => quoteText path | .program text => "PROGRAM " ++ quoteText text
@@ -1911,6 +1949,7 @@ private def renameSql : RenameCommand → String
     "ALTER " ++ action
 
 private def plRowSourceSql (pg : Bool) : PLRowSource → String
+  | .mutationRows tree => mutationTreeSql pg tree
   | .statement cmd => withBodySql pg cmd
   | .withCommand cmd => withStatementSql pg cmd
   | .setting cmd => gucSql cmd
@@ -1923,13 +1962,30 @@ private def plCursorActionSql (pg : Bool) (name : String) : PLCursorAction → S
   | .closeCursor => "CLOSE " ++ name
   | .move m => "MOVE " ++ plMotionSql pg m ++ " FROM " ++ name
   | .fetchFields m targets => "FETCH " ++ plMotionSql pg m ++ " FROM " ++ name ++ " INTO " ++ comma (targets.map plTargetSql)
+  | .fetchQualified m targets => "FETCH " ++ plMotionSql pg m ++ " FROM " ++ name ++ " INTO " ++ comma (targets.map plLoopTargetSql)
   | .fetch m targets => "FETCH " ++ plMotionSql pg m ++ " FROM " ++ name ++ " INTO " ++ comma (targets.map quoteName)
+
+private def plSpecifiedSql (pg : Bool) (n ty : String) (coll : Option (List Name))
+    (constant notNull : Bool) (initial : Option (Expr ⊕ Query)) : String :=
+  quoteName n ++ (if constant then " CONSTANT " else " ") ++ ty ++
+    (coll.map (fun ns => " COLLATE " ++ String.intercalate "." (ns.map quoteName))).getD "" ++
+    (if notNull then " NOT NULL" else "") ++ (initial.map (fun v => " := " ++ match v with
+      | .inl e => e.toSql pg | .inr q => ((q.toSql pg).dropPrefix "SELECT ").toString)).getD "" ++ "; "
+
+private def plCursorTypeSql : PLCursorType → String
+  | .ordinary t => t.toSql
+  | .rowType ns t => targetName ns t ++ "%ROWTYPE"
+  | .typeRef parts => String.intercalate "." (parts.map quoteName) ++ "%TYPE"
 
 private def plDeclarationSql (pg : Bool) : PLDeclaration → String
   | .specified n t coll constant notNull initial =>
-    quoteName n ++ (if constant then " CONSTANT " else " ") ++ objectTypeSql t ++
-      (coll.map (fun ns => " COLLATE " ++ String.intercalate "." (ns.map quoteName))).getD "" ++ (if notNull then " NOT NULL" else "") ++ (initial.map (fun v => " := " ++ match v with
-        | .inl e => e.toSql pg | .inr q => ((q.toSql pg).dropPrefix "SELECT ").toString)).getD "" ++ "; "
+    plSpecifiedSql pg n (objectTypeSql t) coll constant notNull initial
+  | .rowSpecified n schema table coll constant notNull initial =>
+    plSpecifiedSql pg n (targetName schema table ++ "%ROWTYPE") coll constant notNull initial
+  | .anchoredCursor n scroll source formals =>
+    quoteName n ++ (scroll.map (fun b => if b then " SCROLL" else " NO SCROLL")).getD "" ++
+      " CURSOR" ++ paren (comma (formals.map fun (a,t) => quoteName a ++ " " ++ plCursorTypeSql t)) ++
+      " FOR " ++ plRowSourceSql pg source ++ "; "
   | .misplacedLabel n => "<<" ++ quoteName n ++ ">> "
   | .aliasVar n parts => quoteName n ++ " ALIAS FOR " ++ String.intercalate "." (parts.map quoteName) ++ "; "
   | .rowType n schema table => quoteName n ++ " " ++ targetName schema table ++ "%ROWTYPE; "
@@ -1976,6 +2032,8 @@ mutual
        | .sqlRoutine h body =>
          routineHeader h.schema h.name h.arguments h.result h.replace h.properties h.typeColumns h.writtenTypes h.defaults ++
            " LANGUAGE sql " ++ sqlRoutineBodySql pg body
+       | .privileges c => privilegesSql c
+       | .tablespace c => tablespaceSql c
        | .linkRoutine h clauses =>
          routineHeader h.schema h.name h.arguments h.result h.replace [] h.typeColumns h.writtenTypes h.defaults ++
            declarationOptionsSql clauses none
@@ -2008,20 +2066,32 @@ mutual
     | .routineComment c next =>
       "COMMENT ON " ++ routineReferenceSql c.kind c.path c.arguments c.ordered ++ " IS " ++
         (c.value.map quoteText).getD "NULL" ++ "; " ++ plSql pg next
+    | .mutationRows tree dest next =>
+      (if dest == .returnRows then "RETURN QUERY " else "") ++ mutationTreeSql pg tree ++
+        plDestinationSql dest ++ "; " ++ plSql pg next
+    | .writeTree tree into next =>
+      mutationTreeSql pg tree ++
+        (into.map (fun (strict,targets) =>
+          " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map plTargetSql))).getD "" ++
+        "; " ++ plSql pg next
     | .positioned write cursor next =>
-      withBodySql pg write.command ++ " WHERE CURRENT OF " ++ quoteName cursor ++ "; " ++ plSql pg next
+      withBodyTargetSql pg write.clauses.inheritance (write.command false) ++ " WHERE CURRENT OF " ++ quoteName cursor ++
+        returningSql write.clauses.returning pg ++
+        (write.clauses.into.map (fun (strict,targets) =>
+          " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map plTargetSql))).getD "" ++
+        "; " ++ plSql pg next
     | .fieldInto cmd strict targets next =>
-      withBodySql pg cmd ++ " INTO " ++ (if strict then "STRICT " else "") ++
+      (match cmd with | .query q => plSelectSql pg q | _ => withBodySql pg cmd) ++ " INTO " ++ (if strict then "STRICT " else "") ++
         comma (targets.map plTargetSql) ++ "; " ++ plSql pg next
+    | .qualifiedInto cmd strict targets next =>
+      (match cmd with | .query q => plSelectSql pg q | _ => withBodySql pg cmd) ++
+        plDestinationSql (.qualifiedInto strict targets) ++ "; " ++ plSql pg next
     | .mutation cmd into next =>
       withBodySql pg cmd ++ (into.map (fun (strict,targets) =>
         " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map quoteName))).getD "" ++ "; " ++ plSql pg next
     | .executeSQL cmd args dest next =>
       (if dest == .returnRows then "RETURN QUERY EXECUTE " else "EXECUTE ") ++ plCommandSql pg cmd ++
-        (match dest with
-        | .intoFields strict targets => " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map plTargetSql)
-        | .into strict targets => " INTO " ++ (if strict then "STRICT " else "") ++ comma (targets.map quoteName)
-        | _ => "") ++ plUsingSql pg args ++ "; " ++ plSql pg next
+        plDestinationSql dest ++ plUsingSql pg args ++ "; " ++ plSql pg next
     | .forExecute label targets cmd args body next =>
       (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOR " ++ comma (targets.map quoteName) ++
         " IN EXECUTE " ++ plCommandSql pg cmd ++ plUsingSql pg args ++ " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
@@ -2032,6 +2102,9 @@ mutual
     | .diagnosticFields stacked entries next =>
       (if stacked then "GET STACKED DIAGNOSTICS " else "GET DIAGNOSTICS ") ++
         comma (entries.map (fun (dest,d) => plTargetSql dest ++ " = " ++ d.keyword.toUpper)) ++ "; " ++ plSql pg next
+    | .qualifiedDiagnostics stacked entries next =>
+      (if stacked then "GET STACKED DIAGNOSTICS " else "GET DIAGNOSTICS ") ++
+        comma (entries.map (fun (dest,d) => plLoopTargetSql dest ++ " = " ++ d.keyword.toUpper)) ++ "; " ++ plSql pg next
     | .diagnostics stacked entries next =>
       (if stacked then "GET STACKED DIAGNOSTICS " else "GET DIAGNOSTICS ") ++
         String.intercalate ", " (entries.map (fun (n,d) => quoteName n ++ " = " ++ d.keyword.toUpper)) ++ "; " ++ plSql pg next
@@ -2054,6 +2127,9 @@ mutual
     | .forCursor label recordName cursor body next actuals =>
       (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOR " ++ quoteName recordName ++
          " IN " ++ quoteName cursor ++ plActualSql pg actuals ++ " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
+    | .forQualifiedCursor label recordName blockName cursor body next actuals =>
+      (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOR " ++ quoteName recordName ++
+         " IN " ++ quoteName blockName ++ "." ++ quoteName cursor ++ plActualSql pg actuals ++ " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
     | .rejectedForQuery label targets sql body next =>
       (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOR " ++ comma (targets.map quoteName) ++
         " IN " ++ sql ++ " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
@@ -2065,8 +2141,16 @@ mutual
       let sql := plRowSourceSql pg source
       (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOR " ++ comma (targets.map plTargetSql) ++
         " IN " ++ sql ++ " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
+    | .forQualifiedRows label targets source body next =>
+      let sql := plRowSourceSql pg source
+      (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOR " ++ comma (targets.map plLoopTargetSql) ++
+        " IN " ++ sql ++ " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
     | .forEachTargets label targets slice array body next =>
       (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOREACH " ++ comma (targets.map plTargetSql) ++
+        (if slice == 0 then "" else " SLICE " ++ toString slice) ++ " IN ARRAY " ++ array.toSql pg ++
+        " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
+    | .forQualifiedEach label targets slice array body next =>
+      (label.map (fun n => "<<" ++ quoteName n ++ ">> ")).getD "" ++ "FOREACH " ++ comma (targets.map plLoopTargetSql) ++
         (if slice == 0 then "" else " SLICE " ++ toString slice) ++ " IN ARRAY " ++ array.toSql pg ++
         " LOOP " ++ plSql pg body ++ "END LOOP; " ++ plSql pg next
     | .forQuery label targets q body next =>
@@ -2089,6 +2173,8 @@ mutual
       (if continuing then "CONTINUE" else "EXIT") ++ (target.map (fun n => " " ++ quoteName n)).getD "" ++
         (condition.map (fun e => " WHEN " ++ e.toSql pg)).getD "" ++ "; " ++ plSql pg next
     | .skip next => "NULL; " ++ plSql pg next
+    | .assignPath target e next =>
+      mutationColumnSql pg target ++ " := " ++ e.toSql pg ++ "; " ++ plSql pg next
     | .assignSubscript n f indices e next =>
       quoteName n ++
         (f.map (fun field => "." ++ quoteName field)).getD "" ++ String.join (indices.map (subscriptSql pg)) ++
@@ -2115,7 +2201,7 @@ mutual
     | .returnNext value next => "RETURN NEXT " ++ value.toSql pg ++ "; " ++ plSql pg next
     | .returnIntoRelation target q next => "RETURN QUERY " ++ intoQuerySql pg target q ++ "; " ++ plSql pg next
     | .returnRows q next => "RETURN QUERY " ++ q.toSql pg ++ "; " ++ plSql pg next
-    | .intoRows q strict targets next => q.toSql pg ++ " INTO " ++ (if strict then "STRICT " else "") ++
+    | .intoRows q strict targets next => plSelectSql pg q ++ " INTO " ++ (if strict then "STRICT " else "") ++
         comma (targets.map quoteName) ++ "; " ++ plSql pg next
     | .returnQuery value condition next => "RETURN QUERY SELECT " ++ value.toSql pg ++
         (condition.map (fun e => " WHERE " ++ e.toSql pg)).getD "" ++ "; " ++ plSql pg next
@@ -2126,7 +2212,7 @@ mutual
       "SELECT " ++ comma (values.map (·.toSql pg)) ++ " INTO " ++ (if strict then "STRICT " else "") ++
         comma (targets.map quoteName) ++ (predicate.map (fun e => " WHERE " ++ e.toSql pg)).getD "" ++
         "; " ++ plSql pg next
-    | .performRows q next => "PERFORM" ++ ((querySql pg q).dropPrefix "SELECT").toString ++ "; " ++ plSql pg next
+    | .performRows q next => performSql pg q ++ "; " ++ plSql pg next
     | .perform value next => "PERFORM " ++ value.toSql pg ++ "; " ++ plSql pg next
     | .namedBlock label ds body next => "<<" ++ quoteName label ++ ">> " ++
         (if ds.isEmpty then "" else "DECLARE " ++ String.join (ds.map (plDeclarationSql pg))) ++
@@ -2270,9 +2356,31 @@ private def relationConstraintSql (pg : Bool) (c : RelationConstraint) : String 
       paren (comma (es.map (exclusionElementSql pg))) ++ constraintIndexSql index ++
       (pred.map fun e => " WHERE " ++ paren (e.toSql pg)).getD "" ++ attrs atts
 
+private def columnStatisticsSql (a : StatisticColumn) (n : Int) : String :=
+  "ALTER COLUMN " ++ (match a with | .named k => quoteName k | .numbered i => toString i) ++
+    " SET STATISTICS " ++ toString n
+
+private def relationSettingSql (setting : RelationSetting) : String :=
+  let switch := fun (m : EventEnable) => match m with
+    | .origin => "ENABLE" | .always => "ENABLE ALWAYS" | .replica => "ENABLE REPLICA" | .disabled => "DISABLE"
+  match setting with
+  | .trigger sel m => switch m ++ " TRIGGER " ++ (match sel with | .all => "ALL" | .user => "USER" | .named n => quoteName n)
+  | .rule n m => switch m ++ " RULE " ++ quoteName n
+  | .rowSecurity force enabled => (if force then (if enabled then "FORCE" else "NO FORCE") else
+      (if enabled then "ENABLE" else "DISABLE")) ++ " ROW LEVEL SECURITY"
+  | .replicaIdentity id => "REPLICA IDENTITY " ++ (match id with
+      | .standard => "DEFAULT" | .nothing => "NOTHING" | .full => "FULL" | .index n => "USING INDEX " ++ quoteName n)
+  | .withoutOids => "SET WITHOUT OIDS"
+  | .logged b => if b then "SET LOGGED" else "SET UNLOGGED"
+  | .statistics a n => columnStatisticsSql a n
+  | .storage n v => "ALTER COLUMN " ++ quoteName n ++ " SET STORAGE " ++ (v.map quoteName).getD "DEFAULT"
+  | .compression n v => "ALTER COLUMN " ++ quoteName n ++ " SET COMPRESSION " ++ (v.map quoteName).getD "DEFAULT"
+
 private def relationAlterStepSql (pg : Bool) (step : RelationAlterStep) : String := Id.run do
   let col := fun (n : Name) => "ALTER COLUMN " ++ quoteName n ++ " "
   match step with
+  | .setting value => return relationSettingSql value
+  | .statistics a n => return columnStatisticsSql a n
   | .logged enabled => return if enabled then "SET LOGGED" else "SET UNLOGGED"
   | .cluster none => return "SET WITHOUT CLUSTER"
   | .cluster (some index) => return "CLUSTER ON " ++ quoteName index
@@ -2441,21 +2549,7 @@ private def shallowStatementSql (statement : Statement) (pg : Bool) : String :=
     let obj := match c.kind with
       | .table => "TABLE" | .index => "INDEX" | .sequence => "SEQUENCE"
       | .view => "VIEW" | .materializedView => "MATERIALIZED VIEW" | .foreignTable => "FOREIGN TABLE"
-    let switch := fun (m : EventEnable) => match m with
-      | .origin => "ENABLE" | .always => "ENABLE ALWAYS" | .replica => "ENABLE REPLICA" | .disabled => "DISABLE"
-    let cmds := c.settings.map fun
-      | .trigger sel m => switch m ++ " TRIGGER " ++ (match sel with | .all => "ALL" | .user => "USER" | .named n => quoteName n)
-      | .rule n m => switch m ++ " RULE " ++ quoteName n
-      | .rowSecurity force enabled => (if force then (if enabled then "FORCE" else "NO FORCE") else
-          (if enabled then "ENABLE" else "DISABLE")) ++ " ROW LEVEL SECURITY"
-      | .replicaIdentity id => "REPLICA IDENTITY " ++ (match id with
-          | .standard => "DEFAULT" | .nothing => "NOTHING" | .full => "FULL" | .index n => "USING INDEX " ++ quoteName n)
-      | .withoutOids => "SET WITHOUT OIDS"
-      | .logged b => if b then "SET LOGGED" else "SET UNLOGGED"
-      | .statistics a n => "ALTER COLUMN " ++ (match a with | .named k => quoteName k | .numbered i => toString i) ++
-          " SET STATISTICS " ++ toString n
-      | .storage n v => "ALTER COLUMN " ++ quoteName n ++ " SET STORAGE " ++ (v.map quoteName).getD "DEFAULT"
-      | .compression n v => "ALTER COLUMN " ++ quoteName n ++ " SET COMPRESSION " ++ (v.map quoteName).getD "DEFAULT"
+    let cmds := c.settings.map relationSettingSql
     let r := c.relation
     "ALTER " ++ obj ++ (if c.ifExists then " IF EXISTS " else " ") ++ (if r.inheritance == .only then "ONLY " else "") ++
       refSql ⟨r.name,r.schema,r.database⟩ ++ (if r.inheritance == .explicitDescendants then " * " else " ") ++ comma cmds

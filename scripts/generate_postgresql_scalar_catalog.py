@@ -11,6 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "fixtures/postgresql_scalar_catalog"
 GENERATED = ROOT / "SQLean/SelectContract/ExactBuiltinCatalog.lean"
+STOCK = ROOT / "SQLean/VisibleScalar/Stock.lean"
 COMMIT = "f0595c3d839debdb140903621c1b44a4f4d86256"
 SOURCES = {
     "src/include/catalog/pg_proc.dat": "18399cd7414c40469e4e1786f69d70d75c4ffbe1bcf915825b24659f3231e5fd",
@@ -134,40 +135,43 @@ def lean_type(name):
     return "." + base if base else None
 
 
+def installation_functions(sql):
+    installs = re.findall(
+        r'CREATE OR REPLACE FUNCTION\s+"?(\w+)"?\s*\((.*?)\)\s*RETURNS[ \t]+([^\n]+)',
+        sql,
+        re.S | re.I,
+    )
+    if len(installs) != len(re.findall(r"^CREATE\b", sql, re.M | re.I)):
+        raise ValueError("Unrecognized system function declaration")
+    return installs
+
+
 def stock_catalog():
     source = source_files()
     defaults = dict(re.findall(r"\b(pro\w+)(?:\[1\])? BKI_DEFAULT\(([^)]+)\)", source["pg_proc.h"]))
     rows = [defaults | row for row in catalog_rows(source["pg_proc.dat"])]
-    installs = re.findall(
-        r'CREATE OR REPLACE FUNCTION\s+"?(\w+)"?\s*\((.*?)\)\s*RETURNS',
-        source["system_functions.sql"],
-        re.S | re.I,
-    )
-    if len(installs) != len(
-        re.findall(r"CREATE OR REPLACE FUNCTION\b", source["system_functions.sql"], re.I)
-    ):
-        raise ValueError("Unrecognized system function declaration")
-    excluded = {name for name, params in installs if re.search(r"\b(DEFAULT|VARIADIC)\b", params, re.I)}
+    installs = installation_functions(source["system_functions.sql"])
+    excluded = {name for name, params, _ in installs if re.search(r"\b(DEFAULT|VARIADIC)\b", params, re.I)}
     excluded.update(
         row["proname"] for row in rows if row["provariadic"] != "0" or row["pronargdefaults"] != "0"
     )
     # Count *every* competing bootstrap overload at this arity, including ones
     # outside our type/profile filter. Disable this rule for names redeclared
     # by initdb SQL; it can add overloads beyond the bootstrap catalog.
-    installed_names = {name for name, _ in installs}
+    installed_names = {name for name, _, _ in installs}
     arities = Counter(
         (r["proname"], len(r["proargtypes"].split())) for r in rows if r["pronamespace"] == "pg_catalog"
     )
     return rows, excluded, installed_names, arities
 
 
-def selected():
+def selected(*, include_contextual=False):
     rows, excluded, installed_names, arities = stock_catalog()
     facts = []
     for row in rows:
         name = row["proname"]
         if (
-            name in CONTEXTUAL
+            (name in CONTEXTUAL and not include_contextual)
             or name in LEAN_TYPE  # one-argument calls can be function-style type casts
             or name in excluded
             or row["pronamespace"] != "pg_catalog"
@@ -188,6 +192,121 @@ def selected():
     if missing:
         raise ValueError(f"Reviewed names without a fixed signature: {sorted(missing)}")
     return sorted(facts, key=lambda f: (f.name, f.inputs))
+
+
+def nullable_input(t):
+    # Keep the wider comparison types out of the concrete input generator.
+    return f".catalogAtom .{t}" if t in {"oid", "xid"} else lean_type(t)
+
+
+def validate_installations(facts):
+    # The relevant initdb declarations all replace bootstrap entries. Require
+    # a complete input and output type match even for other arities of a name.
+    names = {f.name for f in facts}
+    signatures = {(f.name, f.inputs, f.output) for f in facts}
+    aliases = {"integer": "int4", "double precision": "float8", "boolean": "bool"}
+
+    def normalize(t):
+        return aliases.get(t.strip(), t.strip())
+
+    for name, params, result in installation_functions(source_files()["system_functions.sql"]):
+        if name in names:
+            args = tuple(normalize(t) for t in params.split(","))
+            if (name, args, normalize(result)) not in signatures:
+                raise ValueError(f"Unverified installation overload: {name}({params})")
+
+
+def stock_identities():
+    """Close exact input identities for generated and contextual scalar families."""
+    facts = selected(include_contextual=True)
+    validate_installations(facts)
+    rows, _, _, _ = stock_catalog()
+    names = {f.name for f in facts}
+    # Exact identity compares every input OID. A polymorphic or internal
+    # parameter therefore cannot match a vector of concrete supported OIDs.
+    # Check every other row, including aggregates and set-returning functions,
+    # before allowing an absent exact identity to stand as negative evidence.
+    concrete = {
+        int(row["oid"]) for row in rows
+        if row["pronamespace"] == "pg_catalog" and row["proname"] in names
+        and all(map(lean_type, row["proargtypes"].split()))
+    }
+    if concrete != {f.oid for f in facts}:
+        raise ValueError("An unrepresented concrete declaration prevents exact identity lookup")
+    return facts
+
+
+def validate_stock_inventory(db):
+    """Compare every pg_proc row under a closed name with the pinned bootstrap source."""
+    facts = stock_identities()
+    if db.info.server_version != 160015:
+        raise ValueError("The exact identity inventory requires PostgreSQL 16.15")
+    if STOCK.read_text() != render_stock(facts) or GENERATED.read_text() != render(selected()):
+        raise ValueError("Generated stock signatures differ from the pinned source")
+    names = sorted({f.name for f in facts})
+    rows, _, _, _ = stock_catalog()
+    expected = sorted(
+        (int(r["oid"]), r["proname"], r["proargtypes"].split(), r["prorettype"],
+         r["prokind"], r["proretset"] == "t", None if r["proargmodes"] == "_null_" else r["proargmodes"],
+         r["prolang"], r["provolatile"], int(r["provariadic"]), int(r["pronargdefaults"]))
+        for r in rows if r["pronamespace"] == "pg_catalog" and r["proname"] in names
+    )
+    actual = db.execute("""
+        SELECT p.oid, p.proname,
+               ARRAY(SELECT CASE WHEN ty.typnamespace='pg_catalog'::regnamespace THEN ty.typname END
+                     FROM pg_catalog.unnest(p.proargtypes) WITH ORDINALITY x(t,i)
+                     JOIN pg_catalog.pg_type ty ON ty.oid=x.t ORDER BY i),
+               CASE WHEN o.typnamespace='pg_catalog'::regnamespace THEN o.typname END,
+               p.prokind, p.proretset, p.proargmodes::text, l.lanname, p.provolatile,
+               p.provariadic, p.pronargdefaults
+          FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_type o ON o.oid=p.prorettype
+          JOIN pg_catalog.pg_language l ON l.oid=p.prolang
+         WHERE p.pronamespace='pg_catalog'::regnamespace AND p.proname=ANY(%s)
+         ORDER BY p.oid""", (names,)).fetchall()
+    if actual != expected:
+        raise ValueError("Stock routine identities differ from the PostgreSQL 16.15 catalog")
+    if db.execute("""
+        SELECT typname FROM pg_catalog.pg_type
+         WHERE typnamespace='pg_catalog'::regnamespace AND typname=ANY(%s)""", (names,)).fetchall():
+        raise ValueError("A type name can trigger function-style coercion")
+    return actual
+
+
+def nullable_competitors():
+    """Extra declarations for closed, non-sole arities. Missing keys stay open."""
+    facts = selected()
+    rows, _, _, _ = stock_catalog()
+    validate_installations(facts)
+    extras = {(f.name, len(f.inputs)): [] for f in facts if f.inputs and not f.sole_at_arity}
+    known = {f.oid for f in facts}
+    for row in rows:
+        name, oid = row["proname"], int(row["oid"])
+        args, result = tuple(row["proargtypes"].split()), row["prorettype"]
+        key = (name, len(args))
+        if row["pronamespace"] != "pg_catalog" or key not in extras or oid in known:
+            continue
+        if (row["prokind"] != "f" or row["proretset"] != "f" or row["proargmodes"] != "_null_"
+                or row["prolang"] not in ("internal", "sql") or row["provolatile"] not in ("i", "s")
+                or not lean_type(result) or not all(map(nullable_input, args))):
+            # A single unrepresented candidate (e.g. anyelement) opens the
+            # entire arity. Never rank a subset of the declarations.
+            del extras[key]
+            continue
+        extras[key].append(Fact(name, oid, args, result, False))
+    return extras
+
+
+def validate_nullable_inventory(rows):
+    """Check the generated candidate sets against initdb's unfiltered pg_proc."""
+    facts = selected()
+    names = {f.name for f in facts}
+    extras = nullable_competitors()
+    expected = [f for f in facts if (f.name, len(f.inputs)) in extras]
+    expected.extend(f for group in extras.values() for f in group)
+    wanted = sorted((f.oid, f.name, list(f.inputs), f.output, "f", False, None, 0, 0) for f in expected)
+    actual = sorted(tuple(row) for row in rows if (row[1], len(row[2])) in extras)
+    if actual != wanted or any(row[1] in names and any(row[-2:]) for row in rows):
+        raise ValueError("Unexpected PostgreSQL overloads for nullable inputs")
 
 
 @dataclass(frozen=True)
@@ -267,6 +386,63 @@ def table_lines():
     return lines + ["  | _ => []"]
 
 
+def nullable_lines():
+    lines = [
+        "/-- Additional fixed signatures needed when bare NULL erases an input type.",
+        "A present list completes the exact catalog at that arity. Absence gives",
+        "no evidence for overload ranking. -/",
+        "def nullableBuiltinCompetitors (name : Name) (arity : Nat) : Option (List ExactBuiltin) :=",
+        "  match name, arity with",
+    ]
+    for (name, arity), group in sorted(nullable_competitors().items()):
+        entries = []
+        for f in group:
+            inputs = ", ".join(map(nullable_input, f.inputs))
+            entries.append(f"⟨{f.oid}, [{inputs}], {lean_type(f.output)}, false⟩")
+        prefix = f'  | "{name}", {arity} =>'
+        lines.append(prefix + (" some\n    [" + ",\n     ".join(entries) + "]" if entries else " some []"))
+    return lines + ["  | _, _ => none"]
+
+
+def lean_fact(fact):
+    types = ", ".join(lean_type(t) for t in fact.inputs)
+    return f"⟨{fact.oid}, [{types}], {lean_type(fact.output)}, {str(fact.sole_at_arity).lower()}⟩"
+
+
+def render_stock(facts):
+    lines = [
+        "import SQLean.SelectContract.ExactBuiltinCatalog",
+        "",
+        "/-! Exact pg_catalog identities for comparisons with visible application routines.",
+        "Generated by scripts/generate_postgresql_scalar_catalog.py from PostgreSQL 16.15. -/",
+        "namespace SQLean.VisibleScalar",
+        "open SelectContract",
+        "",
+        "def identityInputs : List ScalarType :=",
+    ]
+    types = [lean_type(name) for name in LEAN_TYPE]
+    lines.append("  [" + ",\n   ".join(", ".join(types[i:i + 6]) for i in range(0, len(types), 6)) + "]")
+    lines.extend([
+        "",
+        "/-- Contextual functions have their own coercion rules. Exact comparisons",
+        "also need their declared input identities and result OIDs. -/",
+        "def identityRows : String → List ExactBuiltin",
+    ])
+    extra = [f for f in facts if f.name in CONTEXTUAL]
+    for name, group in groupby(extra, key=lambda f: f.name):
+        lines.append(f'  | "{name}" =>')
+        lines.append("    [" + ",\n     ".join(map(lean_fact, group)) + "]")
+    lines.extend([
+        "  | name => exactBuiltinCatalog name",
+        "",
+        "def hasStockName (name : String) : Bool := !(identityRows name).isEmpty",
+        "",
+        "end SQLean.VisibleScalar",
+        "",
+    ])
+    return "\n".join(lines)
+
+
 def render(facts):
     lines = [
         "import SQLean.SelectContract.Profile",
@@ -294,14 +470,9 @@ def render(facts):
             length = len(name)
             lines.append(f"  | {length} => match name with")
         lines.append(f'    | "{name}" =>')
-        rows = []
-        for fact in group:
-            types = ", ".join(lean_type(t) for t in fact.inputs)
-            rows.append(
-                f"⟨{fact.oid}, [{types}], {lean_type(fact.output)}, {str(fact.sole_at_arity).lower()}⟩"
-            )
-        lines.append("      [" + ",\n       ".join(rows) + "]")
-    lines += ["    | _ => []", "  | _ => []", "", *table_lines(), "", "end SQLean.SelectContract", ""]
+        lines.append("      [" + ",\n       ".join(map(lean_fact, group)) + "]")
+    lines += ["    | _ => []", "  | _ => []", "", *nullable_lines(), "",
+              *table_lines(), "", "end SQLean.SelectContract", ""]
     return "\n".join(lines)
 
 
@@ -310,13 +481,16 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     facts = selected()
-    expected = render(facts)
-    if args.check:
-        if GENERATED.read_text() != expected:
-            raise SystemExit(f"{GENERATED.name} differs from the pinned source")
-    else:
-        GENERATED.write_text(expected)
+    identities = stock_identities()
+    for path, expected in ((GENERATED, render(facts)), (STOCK, render_stock(identities))):
+        if args.check:
+            if not path.is_file() or path.read_text() != expected:
+                raise SystemExit(f"{path.name} differs from the pinned source")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(expected)
     print(f"PASS: {len(facts)} exact scalar overloads across {len({f.name for f in facts})} pg_catalog names at {COMMIT}")
+    print(f"PASS: {len(identities)} concrete input identities across {len({f.name for f in identities})} pg_catalog names")
 
 
 if __name__ == "__main__":

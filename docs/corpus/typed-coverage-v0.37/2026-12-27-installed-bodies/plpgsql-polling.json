@@ -1,0 +1,412 @@
+{
+  "binarySha256": "b88eb3e67a614f02614a0de0c6559715cdd83521fb4fa8084734b70c282d081f",
+  "baseline": false,
+  "serverVersion": 160015,
+  "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+  "line": 56,
+  "sourceFileSha256": "aa61a7bc730695243a147e8ffc510733430ff863cf2a658c95b6c12d48916681",
+  "clientSha256": "caefd5be7c632e6d1d4b2a2ce3df2d497d4bf01103c910c144a7bf61150066eb",
+  "sqlSha256": "73b3c357413d12afbb6ca511c5202eda27c197ff05614f5fc81fe7f4ed951b1d",
+  "normalizedSha256": {
+    "source": "863a74bcfaf73c5a87351bac54cb752841b3be0695786d6a4854692d99ca04a6",
+    "canonical": "36f9c2138c5e6e8fa55d97a314b37e808fce674c94d50769ee9879423b74e804"
+  },
+  "pairs": [
+    {
+      "pid": 2207213,
+      "initial": 0,
+      "refresh": true,
+      "cli": {
+        "fresh": {
+          "status": "valid",
+          "backendPolling": {
+            "counter": "c",
+            "initial": 0,
+            "maxClears": 2147483647,
+            "overflowSqlstate": "22003",
+            "pid": 2207213,
+            "refresh": "pg_stat_clear_snapshot",
+            "stage": "inline-entry"
+          }
+        },
+        "tables": {
+          "status": "valid",
+          "backendPolling": {
+            "counter": "c",
+            "initial": 0,
+            "maxClears": 2147483647,
+            "overflowSqlstate": "22003",
+            "pid": 2207213,
+            "refresh": "pg_stat_clear_snapshot",
+            "stage": "inline-entry"
+          }
+        },
+        "extinct": {
+          "status": "valid",
+          "backendPolling": {
+            "clears": 0,
+            "counter": "c",
+            "initial": 0,
+            "logged": 0,
+            "maxClears": 2147483647,
+            "overflowSqlstate": "22003",
+            "pid": 2207213,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": null,
+            "stage": "inline-entry"
+          }
+        },
+        "cached": {
+          "status": "valid",
+          "backendPolling": {
+            "clears": 1,
+            "counter": "c",
+            "initial": 0,
+            "logged": 1,
+            "maxClears": 2147483647,
+            "overflowSqlstate": "22003",
+            "pid": 2207213,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": null,
+            "stage": "inline-entry"
+          }
+        },
+        "limit": {
+          "status": "valid",
+          "backendPolling": {
+            "clears": 1023,
+            "counter": "c",
+            "initial": 0,
+            "logged": 1023,
+            "maxClears": 2147483647,
+            "overflowSqlstate": "22003",
+            "pid": 2207213,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": null,
+            "stage": "inline-entry"
+          }
+        },
+        "empty": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "unterminated": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "multiple": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "trailing": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "boolean": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "scalar": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "oversize": {
+          "status": "unsupported",
+          "backendPolling": null
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 1
+          },
+          "sqlSha256": "c22d74f2b3e40108a15a6b8f96aa8238c6f574cbed68e06e748a76f5a311dcc2",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 1
+          },
+          "sqlSha256": "2c2af000297c529e1271091ef10f9b9a84cf49084e6a4952f3723e92db479cb0",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        }
+      }
+    },
+    {
+      "pid": 2219533,
+      "initial": 2147483646,
+      "refresh": true,
+      "cli": {
+        "fresh": {
+          "status": "valid",
+          "backendPolling": {
+            "counter": "c",
+            "initial": 2147483646,
+            "maxClears": 1,
+            "overflowSqlstate": "22003",
+            "pid": 2219533,
+            "refresh": "pg_stat_clear_snapshot",
+            "stage": "inline-entry"
+          }
+        },
+        "tables": {
+          "status": "valid",
+          "backendPolling": {
+            "counter": "c",
+            "initial": 2147483646,
+            "maxClears": 1,
+            "overflowSqlstate": "22003",
+            "pid": 2219533,
+            "refresh": "pg_stat_clear_snapshot",
+            "stage": "inline-entry"
+          }
+        },
+        "extinct": {
+          "status": "valid",
+          "backendPolling": {
+            "clears": 0,
+            "counter": "c",
+            "initial": 2147483646,
+            "logged": 2147483646,
+            "maxClears": 1,
+            "overflowSqlstate": "22003",
+            "pid": 2219533,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": null,
+            "stage": "inline-entry"
+          }
+        },
+        "cached": {
+          "status": "valid",
+          "backendPolling": {
+            "clears": 1,
+            "counter": "c",
+            "initial": 2147483646,
+            "logged": 2147483647,
+            "maxClears": 1,
+            "overflowSqlstate": "22003",
+            "pid": 2219533,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": null,
+            "stage": "inline-entry"
+          }
+        },
+        "secondOverflow": {
+          "status": "invalid",
+          "backendPolling": {
+            "clears": 1,
+            "counter": "c",
+            "initial": 2147483646,
+            "logged": null,
+            "maxClears": 1,
+            "overflowSqlstate": "22003",
+            "pid": 2219533,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": "22003",
+            "stage": "inline-entry"
+          }
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 2147483647
+          },
+          "sqlSha256": "a0647e5f8497c43ffa8525f62f4e4d836420b6981863de52e67389d353b08135",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483646
+          },
+          "secondOverflow": {
+            "sqlstate": "22003",
+            "logged": null
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": null,
+            "logged": 2147483647
+          },
+          "sqlSha256": "4abe4a7094054a6c16819e8c5302fea9b24af46d3c45a156e3d37389de36c83d",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483646
+          },
+          "secondOverflow": {
+            "sqlstate": "22003",
+            "logged": null
+          }
+        }
+      }
+    },
+    {
+      "pid": 2227003,
+      "initial": 2147483647,
+      "refresh": true,
+      "cli": {
+        "fresh": {
+          "status": "valid",
+          "backendPolling": {
+            "counter": "c",
+            "initial": 2147483647,
+            "maxClears": 0,
+            "overflowSqlstate": "22003",
+            "pid": 2227003,
+            "refresh": "pg_stat_clear_snapshot",
+            "stage": "inline-entry"
+          }
+        },
+        "tables": {
+          "status": "valid",
+          "backendPolling": {
+            "counter": "c",
+            "initial": 2147483647,
+            "maxClears": 0,
+            "overflowSqlstate": "22003",
+            "pid": 2227003,
+            "refresh": "pg_stat_clear_snapshot",
+            "stage": "inline-entry"
+          }
+        },
+        "extinct": {
+          "status": "valid",
+          "backendPolling": {
+            "clears": 0,
+            "counter": "c",
+            "initial": 2147483647,
+            "logged": 2147483647,
+            "maxClears": 0,
+            "overflowSqlstate": "22003",
+            "pid": 2227003,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": null,
+            "stage": "inline-entry"
+          }
+        },
+        "cached": {
+          "status": "invalid",
+          "backendPolling": {
+            "clears": 0,
+            "counter": "c",
+            "initial": 2147483647,
+            "logged": null,
+            "maxClears": 0,
+            "overflowSqlstate": "22003",
+            "pid": 2227003,
+            "refresh": "pg_stat_clear_snapshot",
+            "sqlstate": "22003",
+            "stage": "inline-entry"
+          }
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": "22003",
+            "logged": null
+          },
+          "sqlSha256": "aff6cb025570ca1c5cbdaac2b33b93693507d1679b814704c45508224022b46c",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483647
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": "22003",
+            "logged": null
+          },
+          "sqlSha256": "4f4634ac01cbe6ab6fcb320120f444235b74a9b88b631f0efafaf3cebc1f6df8",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 2147483647
+          }
+        }
+      }
+    },
+    {
+      "pid": 2233503,
+      "initial": 0,
+      "refresh": false,
+      "cli": {
+        "fresh": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "tables": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "extinct": {
+          "status": "unsupported",
+          "backendPolling": null
+        },
+        "cached": {
+          "status": "unsupported",
+          "backendPolling": null
+        }
+      },
+      "native": {
+        "source": {
+          "cached": {
+            "sqlstate": "57014",
+            "logged": null
+          },
+          "sqlSha256": "dc635edaa24cee802f4fb6cdb951f3fdda162df6bb5c37f639e28ddafb8d153b",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        },
+        "canonical": {
+          "cached": {
+            "sqlstate": "57014",
+            "logged": null
+          },
+          "sqlSha256": "f1b98dcc2b196ac71d87097adcce1a47b360cd03ec6b39a6e7344390eecce29d",
+          "extinct": {
+            "sqlstate": null,
+            "logged": 0
+          }
+        }
+      }
+    }
+  ],
+  "live": [
+    {
+      "form": "source",
+      "pid": 2240400,
+      "sqlSha256": "7d39a6a0f144d943e2e993b82b08953ca59e96f0ccc7766a4f13f637a5e12406",
+      "active": {
+        "sqlstate": null,
+        "logged": 132
+      },
+      "extinct": {
+        "sqlstate": null,
+        "logged": 0
+      }
+    },
+    {
+      "form": "canonical",
+      "pid": 2241027,
+      "sqlSha256": "731ad84da9863d9627228b2ac32872114b812069be3aa31a1e198ceb1fdf4faa",
+      "active": {
+        "sqlstate": null,
+        "logged": 375
+      },
+      "extinct": {
+        "sqlstate": null,
+        "logged": 0
+      }
+    }
+  ]
+}

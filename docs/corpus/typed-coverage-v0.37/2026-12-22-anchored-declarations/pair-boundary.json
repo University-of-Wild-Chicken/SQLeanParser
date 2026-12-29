@@ -1,0 +1,609 @@
+{
+  "boundary": "Adjacent reductions at zero-based RHS positions. Includes raw action rejections. Does not establish general parser equivalence.",
+  "candidatePairs": 24266,
+  "driverSha256": "19c7a211a6e0ec349906c4bfac4a8acc3b3b8775a3c9135b6235e9fc8889f3a0",
+  "exclusions": {
+    "lr": 3258,
+    "notLookahead": 8,
+    "withLookahead": 15
+  },
+  "grammarSha256": "e110a618f5d88e0b0bf871d0181143f675a9ec63af6d6ed31e2d6ba9b4d01324",
+  "nativeAcceptedPairs": 19624,
+  "observedOnlyOnRejections": 1361,
+  "originalObserved": 20892,
+  "pairSetSha256": "9d2b764ca5312415db4f5c53f5e1f58ba293bfa9818f06de7122f7e6a87ab52a",
+  "parserSha256": "ca3aed83e06196f293e06c187910191102c2797a51c5ef6f33c660c3f772b938",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "postgresqlCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "precedenceDriverSha256": "0a5edf3f0fcb6bd4bece55642badbcd0a5a52178dca266626fe7543db80b5925",
+  "quantifiedPrecedence": {
+    "families": {
+      "arithmetic": 216,
+      "control": 24,
+      "nested": 18
+    },
+    "left": 168,
+    "right": 90,
+    "sha256": "e0b31b3485add2cd780d72aab2c4611a9ef59ceb4e09f62307aac9e01172e3de",
+    "statements": 774,
+    "triples": 258,
+    "typed": 774,
+    "unavailable": 0
+  },
+  "supplement": {
+    "accepted": 93,
+    "failures": [],
+    "static": {
+      "invalid": 93
+    },
+    "typed": 93
+  },
+  "supplementalInputsSha256": "e8a182983318c911948e284e18a48981af2b3387d5fe7c3e5fbb92bb3103b28c",
+  "witnessColumns": [
+    "parent",
+    "slot",
+    "child",
+    "plpgsql-expr"
+  ],
+  "witnessedPairs": 20985,
+  "witnesses": [
+    [
+      1802,
+      3,
+      1799,
+      "FROM witness_1 CROSS JOIN (b CROSS JOIN c)"
+    ],
+    [
+      1805,
+      4,
+      1799,
+      "FROM witness_1 NATURAL INNER JOIN (b CROSS JOIN c)"
+    ],
+    [
+      1806,
+      3,
+      1799,
+      "FROM witness_1 NATURAL JOIN (b CROSS JOIN c)"
+    ],
+    [
+      1964,
+      2,
+      2013,
+      "DEFAULT + DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1964,
+      2,
+      2014,
+      "DEFAULT + DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1965,
+      2,
+      2013,
+      "DEFAULT - DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1965,
+      2,
+      2014,
+      "DEFAULT - DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1966,
+      2,
+      2013,
+      "DEFAULT * DEFAULT ^ ANY ( SELECT )"
+    ],
+    [
+      1966,
+      2,
+      2014,
+      "DEFAULT * DEFAULT ^ ANY ( DEFAULT )"
+    ],
+    [
+      1967,
+      2,
+      2013,
+      "DEFAULT / DEFAULT ^ ANY ( SELECT )"
+    ],
+    [
+      1967,
+      2,
+      2014,
+      "DEFAULT / DEFAULT ^ ANY ( DEFAULT )"
+    ],
+    [
+      1968,
+      2,
+      2013,
+      "DEFAULT % DEFAULT ^ ANY ( SELECT )"
+    ],
+    [
+      1968,
+      2,
+      2014,
+      "DEFAULT % DEFAULT ^ ANY ( DEFAULT )"
+    ],
+    [
+      1976,
+      2,
+      2013,
+      "DEFAULT ~ DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1976,
+      2,
+      2014,
+      "DEFAULT ~ DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1977,
+      1,
+      2013,
+      "~ DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1977,
+      1,
+      2014,
+      "~ DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1982,
+      2,
+      2013,
+      "DEFAULT LIKE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1982,
+      2,
+      2014,
+      "DEFAULT LIKE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1983,
+      2,
+      2013,
+      "DEFAULT LIKE DEFAULT * ANY ( SELECT ) ESCAPE DEFAULT"
+    ],
+    [
+      1983,
+      2,
+      2014,
+      "DEFAULT LIKE DEFAULT * ANY ( DEFAULT ) ESCAPE DEFAULT"
+    ],
+    [
+      1983,
+      4,
+      2013,
+      "DEFAULT LIKE DEFAULT ESCAPE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1983,
+      4,
+      2014,
+      "DEFAULT LIKE DEFAULT ESCAPE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1984,
+      3,
+      2013,
+      "DEFAULT NOT LIKE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1984,
+      3,
+      2014,
+      "DEFAULT NOT LIKE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1985,
+      3,
+      2013,
+      "DEFAULT NOT LIKE DEFAULT * ANY ( SELECT ) ESCAPE DEFAULT"
+    ],
+    [
+      1985,
+      3,
+      2014,
+      "DEFAULT NOT LIKE DEFAULT * ANY ( DEFAULT ) ESCAPE DEFAULT"
+    ],
+    [
+      1985,
+      5,
+      2013,
+      "DEFAULT NOT LIKE DEFAULT ESCAPE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1985,
+      5,
+      2014,
+      "DEFAULT NOT LIKE DEFAULT ESCAPE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1986,
+      2,
+      2013,
+      "DEFAULT ILIKE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1986,
+      2,
+      2014,
+      "DEFAULT ILIKE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1987,
+      2,
+      2013,
+      "DEFAULT ILIKE DEFAULT * ANY ( SELECT ) ESCAPE DEFAULT"
+    ],
+    [
+      1987,
+      2,
+      2014,
+      "DEFAULT ILIKE DEFAULT * ANY ( DEFAULT ) ESCAPE DEFAULT"
+    ],
+    [
+      1987,
+      4,
+      2013,
+      "DEFAULT ILIKE DEFAULT ESCAPE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1987,
+      4,
+      2014,
+      "DEFAULT ILIKE DEFAULT ESCAPE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1988,
+      3,
+      2013,
+      "DEFAULT NOT ILIKE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1988,
+      3,
+      2014,
+      "DEFAULT NOT ILIKE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1989,
+      3,
+      2013,
+      "DEFAULT NOT ILIKE DEFAULT * ANY ( SELECT ) ESCAPE DEFAULT"
+    ],
+    [
+      1989,
+      3,
+      2014,
+      "DEFAULT NOT ILIKE DEFAULT * ANY ( DEFAULT ) ESCAPE DEFAULT"
+    ],
+    [
+      1989,
+      5,
+      2013,
+      "DEFAULT NOT ILIKE DEFAULT ESCAPE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1989,
+      5,
+      2014,
+      "DEFAULT NOT ILIKE DEFAULT ESCAPE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1990,
+      3,
+      2013,
+      "DEFAULT SIMILAR TO DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1990,
+      3,
+      2014,
+      "DEFAULT SIMILAR TO DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1991,
+      3,
+      2013,
+      "DEFAULT SIMILAR TO DEFAULT * ANY ( SELECT ) ESCAPE DEFAULT"
+    ],
+    [
+      1991,
+      3,
+      2014,
+      "DEFAULT SIMILAR TO DEFAULT * ANY ( DEFAULT ) ESCAPE DEFAULT"
+    ],
+    [
+      1991,
+      5,
+      2013,
+      "DEFAULT SIMILAR TO DEFAULT ESCAPE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1991,
+      5,
+      2014,
+      "DEFAULT SIMILAR TO DEFAULT ESCAPE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1992,
+      4,
+      2013,
+      "DEFAULT NOT SIMILAR TO DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1992,
+      4,
+      2014,
+      "DEFAULT NOT SIMILAR TO DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      1993,
+      4,
+      2013,
+      "DEFAULT NOT SIMILAR TO DEFAULT * ANY ( SELECT ) ESCAPE DEFAULT"
+    ],
+    [
+      1993,
+      4,
+      2014,
+      "DEFAULT NOT SIMILAR TO DEFAULT * ANY ( DEFAULT ) ESCAPE DEFAULT"
+    ],
+    [
+      1993,
+      6,
+      2013,
+      "DEFAULT NOT SIMILAR TO DEFAULT ESCAPE DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      1993,
+      6,
+      2014,
+      "DEFAULT NOT SIMILAR TO DEFAULT ESCAPE DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      2007,
+      5,
+      2013,
+      "DEFAULT BETWEEN 1.25 AND DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      2007,
+      5,
+      2014,
+      "DEFAULT BETWEEN 1.25 AND DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      2008,
+      6,
+      2013,
+      "DEFAULT NOT BETWEEN 1.25 AND DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      2008,
+      6,
+      2014,
+      "DEFAULT NOT BETWEEN 1.25 AND DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      2009,
+      5,
+      2013,
+      "DEFAULT BETWEEN SYMMETRIC 1.25 AND DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      2009,
+      5,
+      2014,
+      "DEFAULT BETWEEN SYMMETRIC 1.25 AND DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      2010,
+      6,
+      2013,
+      "DEFAULT NOT BETWEEN SYMMETRIC 1.25 AND DEFAULT * ANY ( SELECT )"
+    ],
+    [
+      2010,
+      6,
+      2014,
+      "DEFAULT NOT BETWEEN SYMMETRIC 1.25 AND DEFAULT * ANY ( DEFAULT )"
+    ],
+    [
+      2013,
+      0,
+      1982,
+      "DEFAULT LIKE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1983,
+      "DEFAULT LIKE DEFAULT ESCAPE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1984,
+      "DEFAULT NOT LIKE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1985,
+      "DEFAULT NOT LIKE DEFAULT ESCAPE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1986,
+      "DEFAULT ILIKE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1987,
+      "DEFAULT ILIKE DEFAULT ESCAPE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1988,
+      "DEFAULT NOT ILIKE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1989,
+      "DEFAULT NOT ILIKE DEFAULT ESCAPE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1990,
+      "DEFAULT SIMILAR TO DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1991,
+      "DEFAULT SIMILAR TO DEFAULT ESCAPE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1992,
+      "DEFAULT NOT SIMILAR TO DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      1993,
+      "DEFAULT NOT SIMILAR TO DEFAULT ESCAPE DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      2007,
+      "DEFAULT BETWEEN 1.25 AND DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      2008,
+      "DEFAULT NOT BETWEEN 1.25 AND DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      2009,
+      "DEFAULT BETWEEN SYMMETRIC 1.25 AND DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2013,
+      0,
+      2010,
+      "DEFAULT NOT BETWEEN SYMMETRIC 1.25 AND DEFAULT = ANY ( SELECT )"
+    ],
+    [
+      2014,
+      0,
+      1982,
+      "DEFAULT LIKE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1983,
+      "DEFAULT LIKE DEFAULT ESCAPE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1984,
+      "DEFAULT NOT LIKE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1985,
+      "DEFAULT NOT LIKE DEFAULT ESCAPE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1986,
+      "DEFAULT ILIKE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1987,
+      "DEFAULT ILIKE DEFAULT ESCAPE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1988,
+      "DEFAULT NOT ILIKE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1989,
+      "DEFAULT NOT ILIKE DEFAULT ESCAPE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1990,
+      "DEFAULT SIMILAR TO DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1991,
+      "DEFAULT SIMILAR TO DEFAULT ESCAPE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1992,
+      "DEFAULT NOT SIMILAR TO DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      1993,
+      "DEFAULT NOT SIMILAR TO DEFAULT ESCAPE DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      2007,
+      "DEFAULT BETWEEN 1.25 AND DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      2008,
+      "DEFAULT NOT BETWEEN 1.25 AND DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      2009,
+      "DEFAULT BETWEEN SYMMETRIC 1.25 AND DEFAULT = ANY ( DEFAULT )"
+    ],
+    [
+      2014,
+      0,
+      2010,
+      "DEFAULT NOT BETWEEN SYMMETRIC 1.25 AND DEFAULT = ANY ( DEFAULT )"
+    ]
+  ]
+}

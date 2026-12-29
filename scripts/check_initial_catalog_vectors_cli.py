@@ -15,6 +15,7 @@ from check_assurance_cli import EXE
 from check_initial_catalog_select_cli import PROFILE as CATALOG, compare, direct
 from check_initial_database_transitions_cli import local_cluster
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import compare as compare_call
 from check_postgresql_grammar_cli import ROOT, require
 from check_postgresql_raw_actions_cli import digest
 from check_vendored_postgresql_cli import source_spans
@@ -248,8 +249,15 @@ def verify(conn, binary, schema):
                 else:
                     compare(text, doc, native, tier)
             explicit, _ = typed(binary, text, schema)
-            status = "invalid" if code == "relation_binding" else "unsupported"
-            require(verdict(explicit) == (status, code), ("explicit schema", text, explicit))
+            if code == "system_view_snapshot" and profile == RELATIONS:
+                require(verdict(explicit) == ("invalid", "postgresql." + state) and
+                        explicit["systemSource"]["priorReason"] == code and explicit["externalConditions"] and
+                        explicit["systemSource"]["rule"] == "binding", ("projected view", text, explicit))
+            elif code == "relation_binding":
+                require(verdict(explicit) == ("invalid", code), ("explicit schema", text, explicit))
+            else:
+                compare_call(explicit, native)
+                require(explicit["standaloneCalls"]["priorDiagnostic"]["code"] == code, (text, explicit))
         totals[state] += 1
 
     for sql, state, status, code in GUARDS:

@@ -22,7 +22,9 @@ def check (s : State) (cmd : RoutineRemoval) (fuel : Nat := 1024) : Except Failu
     | .ok o =>
       if after : legal o.after = true then return ⟨o,wf,h,after⟩
       else throw (unsupported "routine_drop.successor" "Additional dependent catalog transitions are required")
-    | .error (.sql code) => throw (invalid ("postgresql." ++ code) "PostgreSQL routine lookup, ownership or deletion precondition failed")
+    | .error (.sql code) =>
+      have _blocked := noCertificate h
+      throw (invalid ("postgresql." ++ code) "PostgreSQL routine lookup, ownership or deletion precondition failed")
     | .error .outside => throw (unsupported "routine_drop.catalog" "The routine, type or dependency inventory requires additional evidence")
   else throw (invalid "routine_drop.catalog" "The supplied catalog contains inconsistent object identities or dependency records")
 

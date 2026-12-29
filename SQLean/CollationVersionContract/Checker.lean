@@ -14,6 +14,9 @@ def check (state : Option State) (ref : ConstraintRef) (fuel : Nat) : Except Fai
   | some s =>
     let ⟨wf⟩ ← need (legal s = true) (invalid "collation_version.state" "Inconsistent collation inventory")
     let ⟨db⟩ ← need (ref.database.all (· == s.database) = true) (invalid "postgresql.0A000" "Cross-database collation lookup is unavailable")
+    -- A superuser sees every namespace. An ordinary role may have a partial visible inventory.
+    if s.superuser && !ref.schema.all s.schemas.contains then
+      throw (invalid "postgresql.3F000" "No such collation namespace")
     let ⟨usage⟩ ← need (ref.schema.all (fun ns => s.superuser || s.usable.contains ns) = true)
       (unsupported "collation_version.namespace" "Unknown or inaccessible collation namespace")
     match h : resolve s ref with

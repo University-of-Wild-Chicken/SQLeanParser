@@ -90,20 +90,28 @@ def verify(binary, bins):
                     expectations.append(label+"|"+native_type)
                     descriptors += 1
                 commands += ["ROLLBACK;"]
-        # A supplied, incomplete type catalog cannot use bootstrap absence.
-        empty = root / "empty.json"
+        # Stock absence applies only with no additional catalog facts.
+        from check_initial_standalone_ddl_cli import previous as before_ddl
+        empty, partial = root / "empty.json", root / "partial.json"
         empty.write_text('{"tables":[]}')
-        missing = report(binary,["--assurance","contract","--schema",str(empty)],CASES[8][0])
-        assert missing["status"] == "unsupported" and missing["diagnostic"]["code"] == "type_modifier_catalog", missing
+        partial.write_text('{"tables":[{"name":"u","columns":[{"name":"v","type":"int"}]}]}')
         # Both types are absent before the explicit CREATE TYPE fixture.
         for query, *_ in CASES[8:10]:
             fresh = report(binary,["--assurance","contract"],query)
             assert fresh["status"] == "invalid" and fresh["diagnostic"]["code"] == "postgresql.42704", fresh
+            scoped = report(binary,["--assurance","contract","--schema",str(empty)],query)
+            missing = report(binary,["--assurance","contract","--schema",str(partial)],query)
+            assert scoped["standaloneDDL"] == {"rule":"type-modifier","sqlstate":"42704"}
+            assert before_ddl(scoped, fresh, query) == missing
+            assert missing["status"] == "unsupported" and missing["diagnostic"]["code"] == "type_modifier_catalog"
         for literal,code in (("SELECT 'bad'::numeric(5,'2')","22P02"), ("SELECT 'bad'::time(10)","22007")):
             fresh = report(binary,["--assurance","contract"],literal)
             assert fresh["status"] == "invalid" and fresh["diagnostic"]["code"] == "postgresql."+code, fresh
             scoped = report(binary,["--assurance","contract","--schema",str(empty)],literal)
-            assert scoped["status"] == "unsupported" and scoped["diagnostic"]["code"] == "type_modifier_catalog", scoped
+            assert scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "postgresql."+code
+            assert scoped["externalConditions"] and scoped["standaloneCalls"]["priorDiagnostic"]["code"] == "type_modifier_catalog"
+            missing = report(binary,["--assurance","contract","--schema",str(partial)],literal)
+            assert missing["status"] == "unsupported" and missing["diagnostic"]["code"] == "type_modifier_catalog"
         type_modes = [("SETOF numeric(5,'2')","valid",None), ("time(10)","valid",None),
                       ("numeric(5,1+1)","invalid","42601"), ("numeric(-1,-2)","invalid","22023"),
                       ("custom_typmod('label')","invalid","42704"), ("mod_enum('label')","invalid","42601")]

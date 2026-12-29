@@ -1,0 +1,1358 @@
+{
+  "assuranceChecks": 264,
+  "binarySha256": "8be8ba8f1f4232982c765a9e75edfa855ba3fbd0569271c339ff99bf508e7c02",
+  "contexts": 66,
+  "deferred": 0,
+  "driverSha256": "14b294e1275600e84a5c85875b338156bf8b0d8f5e5768d2e69e6321a1f7794b",
+  "nativeChecks": 132,
+  "nativeSha256": "5caf39c7384bd70bd76e68f9b0fe5f6f2fcd7ac95700df6896cf5f6af509a9e9",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "priorDeferred": 66,
+  "priorReasons": {
+    "function_signature": 38,
+    "whole_row_function": 28
+  },
+  "priorReportsSha256": "55a0c7b76e3c4e9c2fdc4275d7fe3f6728f43cf5153e1d1717c50902c2a871f4",
+  "profiles": {
+    "implicit": {
+      "examples": {
+        "aggregate": {
+          "calls": [],
+          "columns": [
+            [
+              "i",
+              23,
+              null
+            ],
+            [
+              "count",
+              23,
+              null
+            ],
+            [
+              "array_agg",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "count",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "array_agg",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.i, m.count, m.array_agg FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              1,
+              23
+            ],
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "aliasWins": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.caption) FROM measurements AS m(i, flag, caption)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              3,
+              25
+            ]
+          ]
+        },
+        "bare": {
+          "calls": [],
+          "columns": [
+            [
+              "weight",
+              20,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "weight",
+              "qualifier": "m",
+              "result": "bigint",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.weight FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "hiddenScore": {
+          "calls": [],
+          "columns": [
+            [
+              "score",
+              23,
+              null
+            ],
+            [
+              "old_score",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "score",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.score, m.old_score FROM measurements AS m(i, flag, label, old_score)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ],
+            [
+              4,
+              25
+            ]
+          ]
+        },
+        "mixedStock": {
+          "calls": [],
+          "columns": [
+            [
+              "caption",
+              25,
+              "default"
+            ],
+            [
+              "to_jsonb",
+              3802,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "caption",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_jsonb",
+              "qualifier": "m",
+              "resultOid": 3802,
+              "stockOid": 3787,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.caption, m.to_jsonb FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "nestedDefault": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "abs",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\"",
+                "integer"
+              ],
+              "kind": "function",
+              "name": "adjusted",
+              "omittedDefaults": 1,
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT abs(m.adjusted) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "otherType": {
+          "calls": [],
+          "columns": [
+            [
+              "weight",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"readings\""
+              ],
+              "kind": "function",
+              "name": "weight",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.weight FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "otherWindow": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "window",
+              "name": "first_value",
+              "qualifier": "m",
+              "resultOid": 2283,
+              "stockOid": 3112,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.first_value::text) FROM readings AS m",
+          "sqlstate": "42809",
+          "variables": []
+        },
+        "realScore": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.score) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              4,
+              25
+            ]
+          ]
+        },
+        "sameName": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "abs",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "abs",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT abs(m.abs) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "systemCtid": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.ctid::text) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              -1,
+              27
+            ]
+          ]
+        },
+        "window": {
+          "calls": [],
+          "columns": [
+            [
+              "first_value",
+              25,
+              "default"
+            ],
+            [
+              "rank",
+              23,
+              null
+            ],
+            [
+              "mode",
+              16,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "first_value",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "rank",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "mode",
+              "qualifier": "m",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.first_value, m.rank, m.mode FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "wrongPredicate": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "caption",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "weight",
+              "qualifier": "m",
+              "result": "bigint",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.caption FROM measurements AS m WHERE m.weight",
+          "sqlstate": "42804",
+          "variables": []
+        }
+      },
+      "fieldKinds": {
+        "aggregate": 1,
+        "function": 32,
+        "hypothetical": 1,
+        "ordered": 1,
+        "window": 1
+      },
+      "nominalInputs": {
+        "\"public\".\"measurements\"": 28,
+        "\"public\".\"readings\"": 2
+      },
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "transitions": {
+        "resolved/00000": 26,
+        "resolved/42703": 2,
+        "resolved/42804": 1,
+        "resolved/42809": 3,
+        "resolved/42P01": 1
+      }
+    },
+    "publicFirst": {
+      "examples": {
+        "aggregate": {
+          "calls": [],
+          "columns": [
+            [
+              "i",
+              23,
+              null
+            ],
+            [
+              "count",
+              23,
+              null
+            ],
+            [
+              "array_agg",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "count",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "array_agg",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.i, m.count, m.array_agg FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              1,
+              23
+            ],
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "aliasWins": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.caption) FROM measurements AS m(i, flag, caption)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              3,
+              25
+            ]
+          ]
+        },
+        "bare": {
+          "calls": [],
+          "columns": [
+            [
+              "weight",
+              20,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "weight",
+              "qualifier": "m",
+              "result": "bigint",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.weight FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "hiddenScore": {
+          "calls": [],
+          "columns": [
+            [
+              "score",
+              23,
+              null
+            ],
+            [
+              "old_score",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "score",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.score, m.old_score FROM measurements AS m(i, flag, label, old_score)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ],
+            [
+              4,
+              25
+            ]
+          ]
+        },
+        "mixedStock": {
+          "calls": [],
+          "columns": [
+            [
+              "caption",
+              25,
+              "default"
+            ],
+            [
+              "to_jsonb",
+              3802,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "caption",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_jsonb",
+              "qualifier": "m",
+              "resultOid": 3802,
+              "stockOid": 3787,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.caption, m.to_jsonb FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "nestedDefault": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "abs",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\"",
+                "integer"
+              ],
+              "kind": "function",
+              "name": "adjusted",
+              "omittedDefaults": 1,
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT abs(m.adjusted) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "otherType": {
+          "calls": [],
+          "columns": [
+            [
+              "weight",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"readings\""
+              ],
+              "kind": "function",
+              "name": "weight",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.weight FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "otherWindow": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "window",
+              "name": "first_value",
+              "qualifier": "m",
+              "resultOid": 2283,
+              "stockOid": 3112,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.first_value::text) FROM readings AS m",
+          "sqlstate": "42809",
+          "variables": []
+        },
+        "realScore": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.score) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              4,
+              25
+            ]
+          ]
+        },
+        "sameName": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "abs",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "abs",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT abs(m.abs) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "systemCtid": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.ctid::text) FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              -1,
+              27
+            ]
+          ]
+        },
+        "window": {
+          "calls": [],
+          "columns": [
+            [
+              "first_value",
+              25,
+              "default"
+            ],
+            [
+              "rank",
+              23,
+              null
+            ],
+            [
+              "mode",
+              16,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "first_value",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "rank",
+              "qualifier": "m",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "mode",
+              "qualifier": "m",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.first_value, m.rank, m.mode FROM measurements AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ],
+            [
+              0,
+              "measurements"
+            ]
+          ]
+        },
+        "wrongPredicate": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "caption",
+              "qualifier": "m",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            },
+            {
+              "inputs": [
+                "\"public\".\"measurements\""
+              ],
+              "kind": "function",
+              "name": "weight",
+              "qualifier": "m",
+              "result": "bigint",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.caption FROM measurements AS m WHERE m.weight",
+          "sqlstate": "42804",
+          "variables": []
+        }
+      },
+      "fieldKinds": {
+        "aggregate": 1,
+        "function": 32,
+        "hypothetical": 1,
+        "ordered": 1,
+        "window": 1
+      },
+      "nominalInputs": {
+        "\"public\".\"measurements\"": 28,
+        "\"public\".\"readings\"": 2
+      },
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ],
+      "transitions": {
+        "resolved/00000": 26,
+        "resolved/42703": 2,
+        "resolved/42804": 1,
+        "resolved/42809": 3,
+        "resolved/42P01": 1
+      }
+    }
+  },
+  "programs": 33,
+  "registryDefinitions": [
+    "CREATE FUNCTION public.\"score\"(public.measurements) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"weight\"(public.measurements) RETURNS bigint LANGUAGE SQL AS $$SELECT NULL::bigint$$",
+    "CREATE FUNCTION public.\"weight\"(public.readings) RETURNS text LANGUAGE SQL AS $$SELECT NULL::text$$",
+    "CREATE FUNCTION public.\"active\"(public.measurements) RETURNS boolean LANGUAGE SQL AS $$SELECT NULL::boolean$$",
+    "CREATE FUNCTION public.\"caption\"(public.measurements) RETURNS text LANGUAGE SQL AS $$SELECT NULL::text$$",
+    "CREATE FUNCTION public.\"adjusted\"(public.measurements, integer DEFAULT 2) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"to_json\"(public.measurements) RETURNS text LANGUAGE SQL AS $$SELECT NULL::text$$",
+    "CREATE FUNCTION public.\"count\"(public.measurements) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"array_agg\"(public.measurements) RETURNS text LANGUAGE SQL AS $$SELECT NULL::text$$",
+    "CREATE FUNCTION public.\"rank\"(public.measurements) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"mode\"(public.measurements) RETURNS boolean LANGUAGE SQL AS $$SELECT NULL::boolean$$",
+    "CREATE FUNCTION public.\"first_value\"(public.measurements) RETURNS text LANGUAGE SQL AS $$SELECT NULL::text$$",
+    "CREATE FUNCTION public.\"ctid\"(public.measurements) RETURNS boolean LANGUAGE SQL AS $$SELECT NULL::boolean$$",
+    "CREATE FUNCTION public.\"tableoid\"(public.measurements) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"abs\"(public.measurements) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"abs\"(integer) RETURNS integer LANGUAGE SQL AS $$SELECT NULL::integer$$",
+    "CREATE FUNCTION public.\"lower\"(text) RETURNS text LANGUAGE SQL AS $$SELECT NULL::text$$"
+  ],
+  "reportsSha256": "b61c40e468a55c9e495c44637857f25ed1378ff1ae1508fcc2d70fbe02391c91",
+  "resolvedInvalid": 14,
+  "resolvedValid": 52,
+  "retainedInvalid": 0,
+  "retainedValid": 0,
+  "serverVersion": 160015,
+  "sourcesSha256": "a22c9d3efc2e361f771542a62704824234fb5cdfa0995fed4315f0ee2874bd67",
+  "states": {
+    "00000": 52,
+    "42703": 4,
+    "42804": 2,
+    "42809": 6,
+    "42P01": 2
+  },
+  "syntaxSha256": "9de98dbf7792b8596648dc25107f849d6fbbc8de6bba78708de19256483c6a94",
+  "tables": [
+    {
+      "columns": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "flag",
+          "nullable": true,
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "name": "score",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "exposeUnqualified": true,
+      "name": "measurements",
+      "schema": "public"
+    },
+    {
+      "columns": [
+        {
+          "name": "i",
+          "nullable": true,
+          "type": "integer"
+        },
+        {
+          "name": "flag",
+          "nullable": true,
+          "type": "boolean"
+        },
+        {
+          "name": "label",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "name": "score",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "exposeUnqualified": true,
+      "name": "readings",
+      "schema": "public"
+    }
+  ],
+  "typedChecks": 132,
+  "witnessChecks": 4
+}

@@ -44,8 +44,10 @@ private def step (s : State) : (cmd : ExtensionDDL) → Except Failure {out // T
   | ⟨n,.create guarded os⟩ => do
     unless filePart n do throw (invalid "extension.name" "Invalid extension name")
     if h : s.installed.any (·.name == n) = false then
-      let ⟨p,hp,pn⟩ ← getPackage s n
+      -- PostgreSQL checks duplicate options after the installed-name
+      -- guard and before it tries to read the extension control file.
       let ⟨opts⟩ ← need (uniqueOptions os = true) conflict
+      let ⟨p,hp,pn⟩ ← getPackage s n
       let ⟨target,chosen⟩ ← getVersion p (versions os)
       let ⟨v,hv,vn⟩ ← named p.versions VersionControl.version target unavailable
       let ⟨nsBound⟩ ← need ((schemas os).all s.schemas.contains = true) (invalid "extension.schema" "No such schema")

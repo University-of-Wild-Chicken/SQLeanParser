@@ -1,0 +1,148 @@
+{
+  "binarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "callableSignatures": [
+    [
+      383,
+      "array_cat",
+      "5078 5078",
+      5078,
+      0,
+      false
+    ],
+    [
+      3168,
+      "array_replace",
+      "5078 5077 5077",
+      5078,
+      0,
+      false
+    ],
+    [
+      3176,
+      "to_json",
+      "2283",
+      114,
+      0,
+      true
+    ],
+    [
+      3579,
+      "jsonb_insert",
+      "3802 1009 3802 16",
+      3802,
+      1,
+      true
+    ],
+    [
+      3787,
+      "to_jsonb",
+      "2283",
+      3802,
+      0,
+      true
+    ],
+    [
+      5054,
+      "jsonb_set_lax",
+      "3802 1009 3802 16 25",
+      3802,
+      2,
+      false
+    ]
+  ],
+  "callsPerSpelling": 318,
+  "driverSha256": "37b65a7aa166ea61150dfb234eb2895fd128c41d649e2f0fd7b4fd528cfac8b4",
+  "helpers": {
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "nativeTypeOids": {
+    "bigint[]": 1016,
+    "bool[]": 1000,
+    "date[]": 1182,
+    "integer": 23,
+    "integer[]": 1007,
+    "json": 114,
+    "jsonb": 3802,
+    "text[]": 1009
+  },
+  "observationsSha256": "3424976bb22551e5c96c934a8b948b3cb9e811db45b67879357719ef6be5b099",
+  "overloadHelperSha256": "3bbd406b6621aff4d7c6426b5a10eeb72827bb598e50e78eb19baea655846aa5",
+  "overloads": {
+    "assuranceChecks": 408,
+    "bodyContexts": 42,
+    "bodyGroups": {
+      "do": 6,
+      "plpgsql-function": 6,
+      "plpgsql-procedure": 6,
+      "sql-atomic-procedure": 6,
+      "sql-procedure": 6,
+      "sql-return": 6,
+      "sql-string": 6
+    },
+    "contexts": 102,
+    "groups": {
+      "hidden": 6,
+      "literal": 6,
+      "nested": 6,
+      "nestedQualified": 6,
+      "qualified": 12,
+      "quoted": 6,
+      "subquery": 6,
+      "unrelated": 6,
+      "visible": 6
+    },
+    "helperSha256": "3bbd406b6621aff4d7c6426b5a10eeb72827bb598e50e78eb19baea655846aa5",
+    "nativeSha256": "bbd8ce13d33801c3057930a3a3c100fe3749c51308c6312d8f28daa5d8166ef0",
+    "queryContexts": 60,
+    "reportsSha256": "7a5ec4d77d81d2ddabee44f1ffdc3033a6d6c1e4ca92e1173839327639077c89",
+    "sourcesSha256": "0d1221b77ee7850478ae03a359a59ee7de367cde526fa8a3c45518c0f4cfba50",
+    "typedChecks": 204
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+  "priorReportSha256": "04c959078b60ae4f36920dc2daac4c6d07607323b5c7f17a3424e44beb3c3382",
+  "probeSha256": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+  "profiles": {
+    "explicit": {
+      "byFunction": {},
+      "canonicalReportsSha256": "479342a5ba0cce5a8869d27ae63b6609699098e2bae0d1bcacda171dc756a4f1",
+      "pending": 0,
+      "pendingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sourceReportsSha256": "e6c6277d07f24765426c37ebb01abfd96a97ec9a0f9585b25e7723900eaf4b44",
+      "stages": {
+        "do/valid": 53,
+        "plpgsql-function/valid": 53,
+        "plpgsql-procedure/valid": 53,
+        "select/valid": 53,
+        "sql-atomic-procedure/valid": 53,
+        "sql-procedure/valid": 53,
+        "sql-return/valid": 53,
+        "sql-string/valid": 53
+      },
+      "valid": 424
+    },
+    "fresh": {
+      "byFunction": {},
+      "canonicalReportsSha256": "35daf4a758ae4c17b490afc27975b7b7ab03dcba6efafd8091119833feff6ff3",
+      "pending": 0,
+      "pendingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sourceReportsSha256": "7be6b6768d67d38b8b040c5f13eb12ea029f8cd8453a3cda1185c8c23a744408",
+      "stages": {
+        "do/valid": 53,
+        "plpgsql-function/valid": 53,
+        "plpgsql-procedure/valid": 53,
+        "select/valid": 53,
+        "sql-atomic-procedure/valid": 53,
+        "sql-procedure/valid": 53,
+        "sql-return/valid": 53,
+        "sql-string/valid": 53
+      },
+      "valid": 424
+    }
+  },
+  "programs": 424,
+  "serverVersion": 160015,
+  "sourcesSha256": "27b55afd5e7e80efc80dc187d6aea36f8208c908b121613d03f451d179cb472d",
+  "syntaxSha256": "ffff771fe1da2f54340e3b85d76006d83218874d3ebe4d5e5cedde513af30dc1"
+}

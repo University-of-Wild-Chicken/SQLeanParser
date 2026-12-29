@@ -1,0 +1,442 @@
+{
+  "binarySha256": "e003057fe43028b32aa376ba7bd0569878b3de3ccb3bb13dd000c093184667f2",
+  "driverSha256": "349e742fd5193dcb877e89f92ba719e2b492313f1c7d690559a211a8521ad31f",
+  "pairsSha256": "e5147cd482fda6d94e9a1d81f4e7707964ace375d812ef16a316af2cd4be1380",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "2d5607be810b85502da320e741a5b3cf3b23b9f2317d32440c1af47c0c885525",
+      "compact": {
+        "aliases": [
+          "$1",
+          "$1"
+        ],
+        "condition": "PL compilation adds the positional $1 and the declared parameter name to the same namespace. Validation cannot succeed, even if postponed to entry.",
+        "installed": false,
+        "rule": "alias-shadow",
+        "stage": "compilation"
+      },
+      "conditionalSqlstate": "42P13",
+      "fresh": {
+        "aliases": [
+          "$1",
+          "$1"
+        ],
+        "condition": "PL compilation adds the positional $1 and the declared parameter name to the same namespace. Validation cannot succeed, even if postponed to entry.",
+        "rule": "alias-shadow",
+        "stage": "compilation",
+        "unboundDiagnostic": {
+          "code": "routine_plpgsql_arguments",
+          "message": "The argument declarations require additional PL/pgSQL binding rules"
+        }
+      },
+      "native": {
+        "creation": "42P13",
+        "invocationSqlstate": null,
+        "invoked": false
+      },
+      "priorDiagnostic": "routine_plpgsql_arguments",
+      "rule": "alias-shadow",
+      "sqlSha256": "86ee703cce5b02ea96aeb1f3208f29366929bb4b3c78ed822053bf2d7b5a7b87"
+    },
+    {
+      "canonicalSha256": "3e917d49fcde5b36b6ab05cd0223ec984d721ba2f656deb00ac7e028d805bc15",
+      "compact": {
+        "alternateLogColumn": "value integer",
+        "alternateSum": 13,
+        "condition": "Create only public.probe(idx integer, result integer), nullable ordinary columns without constraints or rules. Install this function as its sole BEFORE INSERT row trigger without arguments. Insert (1,2).",
+        "installed": true,
+        "missingRelation": "logs",
+        "rule": "field-into",
+        "stage": "first-use"
+      },
+      "conditionalSqlstate": "42P01",
+      "fresh": {
+        "alternateLogColumn": "value integer",
+        "alternateSum": 13,
+        "condition": "Create only public.probe(idx integer, result integer), nullable ordinary columns without constraints or rules. Install this function as its sole BEFORE INSERT row trigger without arguments. Insert (1,2).",
+        "missingRelation": "logs",
+        "rule": "field-into",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "plpgsql_into_field",
+          "message": "The target record needs a descriptor"
+        }
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "42P01",
+        "invoked": true
+      },
+      "priorDiagnostic": "plpgsql_into_field",
+      "rule": "field-into",
+      "sqlSha256": "e41e7b4b7ea2d6c475acd53ca439b4e7157703e819fe8dd74984a6d27ae59f09"
+    },
+    {
+      "canonicalSha256": "b84857325a0b86b6837d4ebaf4b425c0119ddf200bb9a59a76195042f5dd44c9",
+      "compact": {
+        "condition": "After registration add only public.colour AS ENUM ('red','blue'). Call with 'blue'::public.colour or NULL::public.colour.",
+        "inputType": "public.colour",
+        "installed": true,
+        "outputType": "text",
+        "rule": "enum-output",
+        "stage": "first-use"
+      },
+      "conditionalSqlstate": "00000",
+      "fresh": {
+        "condition": "After registration add only public.colour AS ENUM ('red','blue'). Call with 'blue'::public.colour or NULL::public.colour.",
+        "inputType": "public.colour",
+        "outputType": "text",
+        "rule": "enum-output",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "routine_polymorphic_invocation",
+          "message": "Supply the invocation's positional input types"
+        }
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "00000",
+        "invoked": true
+      },
+      "priorDiagnostic": "routine_polymorphic_invocation",
+      "rule": "enum-output",
+      "sqlSha256": "358641bc471d51f3a19e346479c0c6bc5baf4b4e3877a63c07cbd4feda20d4a7"
+    },
+    {
+      "canonicalSha256": "b936e1ac69351889407f83c55a592730938888222b551ce91a21d9603177cfdc",
+      "compact": {
+        "baseTypeOid": 23,
+        "compiled": true,
+        "domain": "void",
+        "installation": "supplied-domain",
+        "result": "domain[]",
+        "rule": "return-null",
+        "schema": "public",
+        "searchPath": [
+          "public",
+          "pg_catalog"
+        ],
+        "sqlstate": "00000",
+        "stage": "separate-installation",
+        "values": [
+          null
+        ]
+      },
+      "conditionalSqlstate": "00000",
+      "fresh": {
+        "baseTypeOid": 23,
+        "compiled": true,
+        "domain": "void",
+        "installation": "supplied-domain",
+        "result": "domain[]",
+        "rule": "return-null",
+        "schema": "public",
+        "searchPath": [
+          "public",
+          "pg_catalog"
+        ],
+        "sqlstate": "00000",
+        "values": [
+          null
+        ]
+      },
+      "native": {
+        "creation": "42704",
+        "invocationSqlstate": null,
+        "invoked": false,
+        "separateDomain": {
+          "creation": "00000",
+          "invocationSqlstate": "00000",
+          "value": null
+        }
+      },
+      "priorDiagnostic": "routine_signature",
+      "rule": "missing-array",
+      "sqlSha256": "151b226eee729257a428b5d1621f1084e90cd8dfd3d88bdccd2207fc03d1ee7d"
+    },
+    {
+      "canonicalSha256": "961f03a31620796f40999b1a8488ee539b2eb48bf6deb20421a14d2845282da3",
+      "compact": {
+        "condition": "Call with an empty non-NULL integer array.",
+        "firstNullResult": {
+          "returned": null
+        },
+        "installed": true,
+        "nullResult": "22004",
+        "rule": "foreach",
+        "stage": "first-use",
+        "witnessResult": "2F005"
+      },
+      "conditionalSqlstate": "2F005",
+      "fresh": {
+        "condition": "Call with an empty non-NULL integer array.",
+        "firstNullResult": {
+          "returned": null
+        },
+        "nullResult": "22004",
+        "rule": "foreach",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "routine_plpgsql_fallthrough",
+          "message": "The function can reach its end without an explicit scalar RETURN"
+        },
+        "witnessResult": "2F005"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "2F005",
+        "invoked": true
+      },
+      "priorDiagnostic": "routine_plpgsql_fallthrough",
+      "rule": "foreach",
+      "sqlSha256": "d4588f38a7fee49c9e5d2337496fe6ee27e616220447e1831b8c0ab31b48e05b"
+    },
+    {
+      "canonicalSha256": "0a5a9dfc71e11dafa7d8efbf0aae191e671d257755d1d564564b4201f5a35722",
+      "compact": {
+        "condition": "Call with the integer upper bound 0.",
+        "firstIndex": 1,
+        "installed": true,
+        "nonemptyResult": {
+          "returned": 1
+        },
+        "nullResult": "22004",
+        "rule": "integer-range",
+        "stage": "first-use",
+        "witnessResult": "2F005"
+      },
+      "conditionalSqlstate": "2F005",
+      "fresh": {
+        "condition": "Call with the integer upper bound 0.",
+        "firstIndex": 1,
+        "nonemptyResult": {
+          "returned": 1
+        },
+        "nullResult": "22004",
+        "rule": "integer-range",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "routine_plpgsql_fallthrough",
+          "message": "The function can reach its end without an explicit scalar RETURN"
+        },
+        "witnessResult": "2F005"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "2F005",
+        "invoked": true
+      },
+      "priorDiagnostic": "routine_plpgsql_fallthrough",
+      "rule": "integer-range",
+      "sqlSha256": "3bfab1f6fd6bdd3a02661e647284548e47826e4acda44acd09691920475f1a34"
+    },
+    {
+      "canonicalSha256": "58c9bf744020a6822bcdda1c66e675c5996a582f29c5fc1eb967556aea05a077",
+      "compact": {
+        "condition": "Call with the single integer argument 0.",
+        "installed": true,
+        "largerArgument": 1,
+        "largerResult": {
+          "returned": 1
+        },
+        "nullResult": "2F005",
+        "rule": "if-guard",
+        "stage": "first-use",
+        "witnessResult": "2F005"
+      },
+      "conditionalSqlstate": "2F005",
+      "fresh": {
+        "condition": "Call with the single integer argument 0.",
+        "largerArgument": 1,
+        "largerResult": {
+          "returned": 1
+        },
+        "nullResult": "2F005",
+        "rule": "if-guard",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "routine_plpgsql_fallthrough",
+          "message": "The function can reach its end without an explicit scalar RETURN"
+        },
+        "witnessResult": "2F005"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "2F005",
+        "invoked": true
+      },
+      "priorDiagnostic": "routine_plpgsql_fallthrough",
+      "rule": "if-guard",
+      "sqlSha256": "4532b8fd4723c96334e53e1555504740f14ed6a7bd3c401b277794ea57e7e815"
+    },
+    {
+      "canonicalSha256": "faa1feefe79ecda41e517e3a3b6f37db75013eefb2d5a6f922c9dfbdeb3426e9",
+      "compact": {
+        "condition": "Call with the single integer argument 0.",
+        "installed": true,
+        "largerArgument": 1,
+        "largerResult": {
+          "returned": 7
+        },
+        "nullResult": "2F005",
+        "rule": "while-guard",
+        "stage": "first-use",
+        "witnessResult": "2F005"
+      },
+      "conditionalSqlstate": "2F005",
+      "fresh": {
+        "condition": "Call with the single integer argument 0.",
+        "largerArgument": 1,
+        "largerResult": {
+          "returned": 7
+        },
+        "nullResult": "2F005",
+        "rule": "while-guard",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "routine_plpgsql_fallthrough",
+          "message": "The function can reach its end without an explicit scalar RETURN"
+        },
+        "witnessResult": "2F005"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "2F005",
+        "invoked": true
+      },
+      "priorDiagnostic": "routine_plpgsql_fallthrough",
+      "rule": "while-guard",
+      "sqlSha256": "d7caa0ae98cab83c8b08f83149777f38b6079da3279b5665d3f6ceeff97984c4"
+    },
+    {
+      "canonicalSha256": "d1786b7a2b7751667ec83fe05c243ca694faf9909ed98a9cb3bf0561de12654d",
+      "compact": {
+        "condition": "Call with the single integer argument 3. The inner call is resolved first.",
+        "inner": "dest",
+        "installed": true,
+        "rule": "nested-lookup",
+        "stage": "first-use"
+      },
+      "conditionalSqlstate": "42883",
+      "fresh": {
+        "condition": "Call with the single integer argument 3. The inner call is resolved first.",
+        "inner": "dest",
+        "rule": "nested-lookup",
+        "stage": "first-use",
+        "unboundDiagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        }
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "42883",
+        "invoked": true
+      },
+      "priorDiagnostic": "function_signature",
+      "rule": "nested-lookup",
+      "sqlSha256": "ed8a5740ebd0e6eb5eef6fa44810c1fb216492f547d43b82b00b006d884af59f"
+    },
+    {
+      "canonicalSha256": "6278aaa03729f90177543d5c08c8c8278c3d3a34c8e11344774a9bcabe0ae4df",
+      "compact": {
+        "condition": "Invoke this zero-argument function with a finite call budget. The PostgreSQL stack guard is the first interruption and raises 54001. The handler misses that error. Actual stack depth and other resource failures remain external.",
+        "conditionalSqlstate": "54001",
+        "installed": true,
+        "normalReturn": false,
+        "rule": "recursive-call",
+        "self": "self_call",
+        "stage": "first-use"
+      },
+      "conditionalSqlstate": "54001",
+      "fresh": {
+        "condition": "Invoke this zero-argument function with a finite call budget. The PostgreSQL stack guard is the first interruption and raises 54001. The handler misses that error. Actual stack depth and other resource failures remain external.",
+        "conditionalSqlstate": "54001",
+        "installed": true,
+        "normalReturn": false,
+        "rule": "recursive-call",
+        "self": "self_call",
+        "stage": "first-use"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": null,
+        "invoked": false,
+        "selfBound": true
+      },
+      "priorDiagnostic": "function_signature",
+      "rule": "recursive-call",
+      "sqlSha256": "354c6b8035a9e5dc53a3e9dec41628823e6edf96ec59140e303d377c3cd05fea"
+    },
+    {
+      "canonicalSha256": "2ad11b1e9a662d8b9c4e8aec095d5532c3ad31b22c3b24ef1280f8ff9cf233c6",
+      "compact": {
+        "callee": "pg_advisory_lock_shared",
+        "condition": "Call with non-null text. The sole one-argument overload takes bigint and no implicit text to bigint cast exists.",
+        "inputOids": [
+          25
+        ],
+        "installed": true,
+        "lockReached": false,
+        "rule": "lock-input",
+        "stage": "first-use"
+      },
+      "conditionalSqlstate": "42883",
+      "fresh": {
+        "callee": "pg_advisory_lock_shared",
+        "condition": "Call with non-null text. The sole one-argument overload takes bigint and no implicit text to bigint cast exists.",
+        "inputOids": [
+          25
+        ],
+        "installed": true,
+        "lockReached": false,
+        "rule": "lock-input",
+        "stage": "first-use"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "42883",
+        "invoked": true
+      },
+      "priorDiagnostic": "function_signature",
+      "rule": "lock-input",
+      "sqlSha256": "c492577d93335187bf9e944dad0b9265966e7ea738ca72b24bfa2d6300734ea2"
+    },
+    {
+      "canonicalSha256": "8bbe2466336574459a858c158f80afc2ccff87b5f7fafbb5b03d4c3310d9aa65",
+      "compact": {
+        "callee": "pg_advisory_lock_shared",
+        "condition": "Call with a non-null bigint. The explicitly named public schema contains only the installed function.",
+        "inputOids": [
+          20
+        ],
+        "installed": true,
+        "lockReached": false,
+        "rule": "missing-public-lock",
+        "stage": "first-use"
+      },
+      "conditionalSqlstate": "42883",
+      "fresh": {
+        "callee": "pg_advisory_lock_shared",
+        "condition": "Call with a non-null bigint. The explicitly named public schema contains only the installed function.",
+        "inputOids": [
+          20
+        ],
+        "installed": true,
+        "lockReached": false,
+        "rule": "missing-public-lock",
+        "stage": "first-use"
+      },
+      "native": {
+        "creation": "00000",
+        "invocationSqlstate": "42883",
+        "invoked": true
+      },
+      "priorDiagnostic": "function_signature",
+      "rule": "missing-public-lock",
+      "sqlSha256": "99a81841270550dfd282b1dbdf85c8c656a509cd88ab7ee49113a246da77f7a4"
+    }
+  ],
+  "serverVersion": 160015
+}

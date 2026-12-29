@@ -272,8 +272,38 @@ def main():
                 compare(result, kind, expected, row)
                 for tier in ("contract", "checked"):
                     compare(assurance(args.binary, form, tier), kind, expected, row, tier == "checked")
-                require(typed(args.binary, form, explicit)[0]["status"] == "unsupported",
-                        ("explicit catalog inherited fresh assumptions", form))
+                supplied = typed(args.binary, form, explicit)[0]
+                from check_initial_standalone_ddl_cli import previous as before_ddl
+                supplied = before_ddl(supplied, result, form)
+                if kind == "duplicate":
+                    require(supplied["status"] == "invalid" and expected == "42701" and
+                            supplied["diagnostic"]["code"] == "composite.duplicate" and
+                            supplied["refutation"] == "all-composite-catalogs" and
+                            supplied["staticContract"]["resolution"] == "catalog-independent-refutation",
+                            (form, supplied))
+                elif kind == "range" and sql.count("subtype=") == 2:
+                    require(supplied["status"] == "invalid" and expected == "42601" and
+                            supplied["diagnostic"]["code"] == "structured_type.shape" and
+                            supplied["refutation"] == "type-definition" and
+                            supplied["staticContract"]["resolution"] == "type-definition", (form, supplied))
+                elif kind == "domain" and sql.endswith((" STORED", " PRIMARY KEY", " UNIQUE", " NO INHERIT")):
+                    issue = "generated" if sql.endswith(" STORED") else (
+                        "inheritance" if sql.endswith(" NO INHERIT") else "key")
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "domain." + issue and
+                            supplied["refutation"] == "all-domain-catalogs" and
+                            supplied["staticContract"]["clauseSqlstate"] == expected, (form, supplied))
+                elif kind in ("range", "composite"):
+                    from check_type_transitions_cli import stock_report
+                    stock_report(supplied, expected, row)
+                elif sql.startswith("CREATE DOMAIN "):
+                    require(supplied["externalConditions"] and supplied["status"] == result["status"] and
+                            (supplied["domainTransition"]["sqlstate"] or "00000") == expected, supplied)
+                    if expected != "00000":
+                        require(supplied["diagnostic"]["code"] == "postgresql." + expected, supplied)
+                else:
+                    require(supplied["status"] == "unsupported",
+                            ("explicit catalog inherited fresh assumptions", form))
         # Recheck these formerly deferred probes against their paired
         # PG16.15 outcomes in the type-input and domain replays.
         from check_initial_type_inputs_cli import EXPECTED, check_control

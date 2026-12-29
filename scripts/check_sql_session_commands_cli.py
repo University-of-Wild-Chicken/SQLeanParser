@@ -137,8 +137,22 @@ def main():
                         assert prior["diagnostic"]["code"] == "postgresql." + case.validation
                     else:
                         assert prior["status"] == "valid" and prior["outputColumns"] == []
+                elif case.validation:
+                    assert prior["status"] == "invalid" and prior["failurePhase"] == "validation"
+                    assert prior["diagnostic"]["code"] == "postgresql." + case.validation
+                    assert "settingPlan" not in prior
+                elif case.failure and case.failure[1] == "42704":
+                    # An open session can contain an extension-defined parameter.
+                    assert prior["status"] == "unsupported" and "settingPlan" not in prior, prior
                 else:
-                    assert prior["status"] == "unsupported", prior
+                    assert prior["stage"] == "sql-body" and prior["externalConditions"]
+                    assert prior["status"] == ("invalid" if case.failure else "valid"), prior
+                    commands = case.body.split(";")
+                    if case.failure:
+                        assert prior["failedStatement"] == case.failure[0] and prior["failurePhase"] == "execution"
+                        assert prior["diagnostic"]["code"] == "postgresql." + case.failure[1]
+                        commands = commands[:case.failure[0]]
+                    assert [x["command"] for x in prior["settingPlan"]] == [c.split()[0] for c in commands], prior
         for extra in ({"phase":"idle","snapshotTaken":False}, {"snapshotTaken":False}, {"closedNames":[]}):
             supplied.write_text(json.dumps({"tables":[], "sessionSettings":state | extra}))
             sql = program("procedure", Case("SET work_mem='1MB'; SHOW unknown.guc"))

@@ -6,9 +6,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from check_assurance_cli import EXE
-from check_initial_pl_bodies_cli import command, sha
+from check_initial_pl_bodies_cli import INLINE_LOCAL_TYPES, command, sha
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
+from plpgsql_installed_context import installed_caller
 from check_prepared_materialization_cli import canon
 from check_procedure_call_cli import native
 
@@ -36,6 +37,9 @@ REVIEWED = {
 
 def direct_body(text, reported):
     """Check the typed-only entry obligation before comparing direct results."""
+    if "installedBody" in reported:
+        installed_caller(reported)
+        return reported.copy()
     body = reported.copy()
     if "independentBody" in body:
         contract = body.pop("staticContract", {})
@@ -53,7 +57,7 @@ def rejection(binary, text, direct):
     require(typed == direct and direct["status"] == inline["status"] == "invalid" and
             direct["stage"] == inline["stage"] == STAGE and direct["externalConditions"] and
             direct["diagnostic"] == inline["diagnostic"] and direct["evidence"] == "none" and
-            direct["bodyAssurance"]["status"] == "unsupported", (text, direct, typed, inline))
+            installed_caller(direct["bodyAssurance"])["status"] == "unsupported", (text, direct, typed, inline))
     return {"stage": STAGE, "status": "invalid", "diagnostic": inline["diagnostic"],
             "bodySha256": sha(inline["source"])}
 
@@ -73,7 +77,7 @@ def check_replay(rows):
                 ("changed inline replay", key))
         seen.add(key)
         for form, report in forms.items():
-            body = row["initialBodyContract"][form]
+            body = installed_caller(row["initialBodyContract"][form], compact=True)
             previous = row["inlineCompilation"][form]
             require(report == {**previous, "stage": STAGE, "bodySha256": native_entry[form + "BodySha256"]} and
                     report["status"] == "invalid" and report["diagnostic"]["code"] == "postgresql.42704" and
@@ -119,6 +123,7 @@ def controls(binary, pg, empty):
 
 
 def main():
+    from check_inline_types_cli import previous
     from check_plpgsql_source_bodies import complete_definitions
     from check_plpgsql_catalog_bodies_cli import INDEPENDENT
     parser = argparse.ArgumentParser(description=__doc__)
@@ -142,9 +147,23 @@ def main():
                 receipt = rejection(args.binary, text, result)
                 require(receipt["diagnostic"]["code"] == "postgresql.42704", receipt)
                 explicit = command(args.binary, text, ["--assurance", "contract", "--schema", empty])
-                require("independentBody" not in explicit and
-                        result["bodyAssurance"] == {**explicit, "independentBody": proof},
-                        (key, result, explicit))
+                code = INLINE_LOCAL_TYPES[key]
+                require(explicit["status"] == ("invalid" if code else "valid") and
+                        (not code or explicit["diagnostic"]["code"] == "postgresql." + code) and
+                        explicit["externalConditions"], explicit)
+                typed = command(args.binary, text, ["--postgres-typed", "--schema", empty])
+                compilation = typed.pop("inlineCompilation")
+                require(typed == explicit and compilation["status"] == "valid", (typed, compilation))
+                explicit = previous(dict(typed, inlineCompilation=compilation))
+                del explicit["inlineCompilation"]
+                contract = explicit.pop("staticContract")
+                require(contract["kind"] == "local-type" and contract["stage"] == "inline-entry" and
+                        contract["invocation"] == "unresolved" and contract["obligations"] and
+                        contract["conditions"] and contract["type"] in text and
+                        "independentBody" not in explicit and
+                        "installedBody" in result["bodyAssurance"] and
+                        installed_caller(result["bodyAssurance"], direct=True) == {**explicit, "independentBody": proof},
+                        (key, result, explicit, contract))
                 native(pg, "BEGIN READ ONLY; " + text + "; ROLLBACK;", "42704")
         controls(args.binary, pg, empty)
     print("Matched 7 initial inline rejections and 6 controls on both spellings with PostgreSQL 16.15.")

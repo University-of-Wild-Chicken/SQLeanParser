@@ -401,12 +401,12 @@ They apply after invocation binding, header validation and all defaults. -/
 namespace FirstFailure
 
 inductive Issue where
-  | addition | ambiguousAddition | minimum | order | equality | assignment
+  | addition | ambiguousAddition | minimum | maximum | order | equality | assignment
   deriving BEq
 
 def Issue.tag : Issue → String
   | .addition => "operator+" | .ambiguousAddition => "operator+ ambiguity"
-  | .minimum => "min" | .order => "ordering"
+  | .minimum => "min" | .maximum => "max" | .order => "ordering"
   | .equality => "equality" | .assignment => "result-assignment"
 
 def Issue.state : Issue → String
@@ -418,13 +418,16 @@ def Issue.failure (issue : Issue) : Failure :=
      else "The SQL invocation has no applicable PostgreSQL " ++ issue.tag ++ " for these concrete types")
 
 /-- Visit the innermost left-hand addition before subsequent terms.
-In LEAST(p, MIN(x)), both p and x must have been typed before MIN fails. -/
+In LEAST(p, MIN(x)) and GREATEST(p, MAX(x)), type both p and x before
+refuting the inner aggregate. Its failure precedes the outer comparison. -/
 def operation? : Advanced.Expr → Option (Issue × Advanced.Expr × Advanced.Expr)
   | .array (.binary .add x y :: _)
   | .binary .add (.binary .add x y) _
   | .binary .add x y => some (.addition, x, y)
   | .least [x, .aggregate .min y false] => some (.minimum, x, y)
   | .aggregate .min x false => some (.minimum, x, x)
+  | .greatest [x, .aggregate .max y false] => some (.maximum, x, y)
+  | .aggregate .max x false => some (.maximum, x, x)
   | .least [x,y] | .greatest [x,y] => some (.order, x, y)
   | .distinctFrom x y _ => some (.equality, x, y)
   | _ => none
@@ -439,8 +442,13 @@ lookup to concrete operand pairs with known implicit-cast destinations.
 In particular, date + integer and interval + interval are legal. -/
 private def noAddition (x y : ScalarType) : Bool :=
   let closed := (x == y && [ScalarType.date,.timestamp [],.timestampTZ []].contains x) ||
-    ([ScalarType.bool,.text,.varchar [],.uuid,.json,.jsonb].contains x && (x == y || y == .int32)) ||
-    ([ScalarType.time [],.interval [],.timestamp [],.timestampTZ []].contains x && y == .int32)
+    ([ScalarType.bool,.text,.varchar [],.uuid,.json,.jsonb,.bytea].contains x && (x == y || y == .int32)) ||
+    -- Range union exists for matching ranges. An integer offset is a
+    -- different signature even for int4range.
+    ((x.singleRange?.isSome || [ScalarType.time [],.interval [],.timestamp [],.timestampTZ []].contains x) &&
+      y == .int32) ||
+    ((x.isArray || [ScalarType.name,.char [],.bit [],.varbit [],.timeTZ []].contains x) &&
+      (x == y || y == .int32))
   closed && (additions x y).isEmpty
 
 def missing (issue : Issue) (l r : ScalarInput) : Bool :=
@@ -452,7 +460,12 @@ def missing (issue : Issue) (l r : ScalarInput) : Bool :=
     | .addition =>
       noAddition x y && (binarySignature .add (some a) (some b)).isNone
     | .minimum =>
-      [ScalarType.bool,.json,.jsonb,.uuid].contains y && (aggregateSignature .min b.base).isNone
+      -- Built-in ranges and multiranges are ordered but have no MIN overload.
+      ([ScalarType.bool,.json,.jsonb,.uuid,.bytea,.bit [],.varbit []].contains y || y.singleRange?.isSome) &&
+        (aggregateSignature .min b.base).isNone
+    | .maximum =>
+      -- Neither Boolean nor JSON has a stock MAX overload or implicit route to one.
+      (y == .bool || y == .json) && (aggregateSignature .max b.base).isNone
     | .order => x == .json && y == .json && (extremumSignature [l,r]).isNone
     | .equality => x == .json && y == .json && (distinctSignature l r).isNone
     | .assignment | .ambiguousAddition => false
@@ -478,8 +491,8 @@ def badAssignment (r : Routine) (last : Option (List OutputColumn)) : Bool :=
   match outputColumns? r, last with
   | some [d,e], some [a,b] =>
     r.result == .procedure && a.type.base == d.type.base && b.type.base == .int32 &&
-    [ScalarType.bool,.date,.json,.jsonb,.uuid,.time [],.interval [],.timestampTZ []].contains
-      e.type.base.unmodified &&
+    ([ScalarType.bool,.date,.json,.jsonb,.uuid,.bytea,.time [],.interval [],.timestamp [],.timestampTZ [],.timeTZ [],.bit [],.varbit []].contains
+      e.type.base.unmodified || e.type.base.singleRange?.isSome || e.type.base.isArray) &&
     !sqlResultAssignable b.type.base e.type.base && !bodyOutputFits r last
   | _, _ => false
 

@@ -4,10 +4,11 @@ namespace SQLean.ConversionContract
 open Advanced SelectContract
 
 private def metadata := unsupported "conversion.catalog" "Supply closed named type, function and dependency inventories"
-private def permission := invalid "conversion.permission" "Insufficient ownership, type or language usage, function execution, or superuser privilege"
-private def signature := invalid "conversion.signature" "The conversion function has the wrong kind, argument types, return type or volatility"
-private def wrongType := invalid "conversion.type" "PostgreSQL disallows this type combination"
-private def existsAlready := invalid "conversion.duplicate" "This conversion is already registered"
+private def permission := invalid "postgresql.42501" "Insufficient ownership, type or language usage, function execution, or superuser privilege"
+private def signature := invalid "postgresql.42P17" "The conversion function has the wrong kind, argument types, return type or volatility"
+private def wrongType := invalid "postgresql.42P17" "PostgreSQL disallows this type combination"
+private def wrongKind := invalid "postgresql.42809" "This type kind is unavailable for conversion"
+private def existsAlready := invalid "postgresql.42710" "This conversion is already registered"
 private def absent := invalid "postgresql.42704" "No such conversion exists"
 private def need (p : Prop) [Decidable p] (f : Failure) : Except Failure (PLift p) :=
   if h : p then .ok ⟨h⟩ else .error f
@@ -37,9 +38,10 @@ private def castMethod (s : State) (a b : TypeEntry) : (m : CastMethod) →
     return ⟨"b",none,.binary admin layout diff⟩
   | .function f => do
     let ⟨p,h⟩ ← getProc s f
-    let mismatch := p.args.head? != some a.oid || p.result != b.oid
-    let ⟨sig⟩ ← need (exactCastFunction a b p = true) (if mismatch then
-      unsupported "conversion.binary_coercion" "Function argument or result requires a separate binary coercion" else signature)
+    let ⟨sig⟩ ← need (castSignature s a b p = .valid)
+      (if castSignature s a b p == .unknown then
+        unsupported "conversion.binary_coercion" "Additional coercion or dependency evidence is required"
+      else signature)
     let ⟨length⟩ ← need (a.oid ≠ b.oid ∨ p.args.length ≥ 2) wrongType
     return ⟨"f",some p,.function h sig length⟩
 
@@ -54,13 +56,13 @@ private def handler (s : State) (ret : Nat) : (input : Option RoutineTarget) →
 
 private def dropReason (cascade dependents : Bool) := if cascade && dependents then
     unsupported "conversion.cascade" "The dependent objects require additional catalog transitions"
-  else invalid "conversion.dependencies" "The conversion is pinned, extension-owned or referenced"
+  else invalid "postgresql.2BP01" "The conversion is pinned, extension-owned or referenced"
 
 private def step (s : State) : (cmd : ConversionDDL) → malformedRoutine cmd = false → Except Failure {out // Transition s cmd out}
   | .createCast source target meth _ctx, syntaxOK => do
     let ⟨a,ha⟩ ← getType s source
     let ⟨b,hb⟩ ← getType s target
-    let ⟨kinds⟩ ← need ((a.kind != "p" && b.kind != "p") = true) wrongType
+    let ⟨kinds⟩ ← need ((a.kind != "p" && b.kind != "p") = true) wrongKind
     let ⟨own⟩ ← need ((a.owned || b.owned) = true) permission
     let ⟨usage⟩ ← need ((a.usage && b.usage) = true) permission
     let ⟨_,_,h⟩ ← castMethod s a b meth
@@ -80,19 +82,28 @@ private def step (s : State) : (cmd : ConversionDDL) → malformedRoutine cmd = 
       return ⟨_,guarded ▸ Transition.absentCast ha hb hx⟩
     | some c =>
       let ⟨own⟩ ← need ((a.owned || b.owned) = true) permission
+      if recursive : cas = true then
+        if movable : c.pinned = false then
+          match closed : cascadeCasts s c with
+          | some out => return ⟨out,recursive ▸ Transition.cascadeCast ha hb hx own movable closed⟩
+          | none => pure ()
       let ⟨clear⟩ ← need ((!(c.pinned || c.extension || c.dependents)) = true) (if c.pinned then
-        invalid "postgresql.2BP01" "The database system requires this cast" else dropReason cas c.dependents)
-      return ⟨_,.dropCast ha hb hx own clear⟩
+        invalid "postgresql.2BP01" "The database system requires this cast" else dropReason cas (c.dependents && !c.extension))
+      let ⟨refs⟩ ← need (referencesKnown s c = true)
+        (unsupported "conversion.dependencies" "Supply the supporting cast OIDs and dependent counts")
+      return ⟨_,.dropCast ha hb hx own clear refs⟩
   | .createTransform replace ty n fr toFn, syntaxOK => do
     let ⟨t,ht⟩ ← getType s ty
-    let ⟨kind⟩ ← need ((t.kind != "p" && t.kind != "d") = true) wrongType
+    let ⟨kind⟩ ← need ((t.kind != "p" && t.kind != "d" && t.oid != 2281) = true) wrongKind
+    -- CREATE TRANSFORM checks type rights before the language lookup.
+    unless t.owned && t.usage do throw permission
     let ⟨l,hl⟩ ← bind (languageEntry s n) (invalid "postgresql.42704" "No such language exists")
     let ⟨rights⟩ ← need ((t.owned && t.usage && l.usage) = true) permission
     let ⟨arms⟩ ← need ((fr.isSome || toFn.isSome) = true) signature
     let ⟨_,hf⟩ ← handler s 2281 fr
     let ⟨_,hg⟩ ← handler s t.oid toFn
-    let ⟨ok⟩ ← need ((transformEntry s t l).all (fun x => replace && !x.extension && !x.pinned) = true)
-      (if replace then unsupported "conversion.replace" "Replacing an extension member or pinned transform needs additional dependency rules" else existsAlready)
+    let ⟨ok⟩ ← need ((transformEntry s t l).all (fun x => replace && !x.pinned) = true)
+      (if replace then unsupported "conversion.replace" "Replacing a pinned transform needs additional dependency rules" else existsAlready)
     return ⟨_,.createTransform syntaxOK ht hl rights kind ok arms hf hg⟩
   | .dropTransform g ty n cas, _ => do
     if guarded : g = true then
@@ -107,7 +118,7 @@ private def step (s : State) : (cmd : ConversionDDL) → malformedRoutine cmd = 
       return ⟨_,guarded ▸ Transition.absentTransform ht hl hx⟩
     | some x =>
       let ⟨owner⟩ ← need (t.owned = true) permission
-      let ⟨clear⟩ ← need ((!(x.pinned || x.extension || x.dependents)) = true) (dropReason cas x.dependents)
+      let ⟨clear⟩ ← need ((!(x.pinned || x.extension || x.dependents)) = true) (dropReason cas (x.dependents && !x.extension && !x.pinned))
       return ⟨_,.dropTransform ht hl hx owner clear⟩
 
 private def failedWith? (code : String) : (r : Lookup α) → Option (PLift (r = .error (.sql code)))

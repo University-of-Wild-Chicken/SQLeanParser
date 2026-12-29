@@ -1,0 +1,430 @@
+{
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "counts": {
+    "00000": 21,
+    "22023": 8
+  },
+  "driverSha256": "d36056c5d963551f3f8f5d72aa016c269e42949cc4945631519e9c319561a9dd",
+  "openControls": 4,
+  "pairsSha256": "edbdbef942a6fed13939e35746cb6f78fd86a18e20bc2110a63a8b5a2995bf05",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "7e0e44f1c0a8334b7fee3fb1043219249d1f2a452da0c6dba4b6079f434cdaaa",
+      "display": "100s",
+      "key": "deadlock_timeout",
+      "occurrences": [
+        [
+          "deadlock-hard.spec",
+          11
+        ],
+        [
+          "deadlock-hard.spec",
+          16
+        ],
+        [
+          "deadlock-hard.spec",
+          21
+        ],
+        [
+          "deadlock-hard.spec",
+          26
+        ],
+        [
+          "deadlock-hard.spec",
+          31
+        ],
+        [
+          "deadlock-hard.spec",
+          36
+        ],
+        [
+          "deadlock-hard.spec",
+          41
+        ],
+        [
+          "deadlock-soft-2.spec",
+          10
+        ],
+        [
+          "deadlock-soft-2.spec",
+          15
+        ],
+        [
+          "deadlock-soft-2.spec",
+          19
+        ],
+        [
+          "intra-grant-inplace.spec",
+          3
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "225faac9a3729e00be59a2cb15081a9d03ce5804a41a7cbcb05e4ea815e8aa8a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "34892a77c3d30da6fae463847e5895f65f3b8e6e072f3fb463b484625d909251",
+      "display": "10ms",
+      "key": "deadlock_timeout",
+      "occurrences": [
+        [
+          "deadlock-hard.spec",
+          46
+        ],
+        [
+          "deadlock-parallel.spec",
+          22
+        ],
+        [
+          "deadlock-soft-2.spec",
+          5
+        ],
+        [
+          "deadlock-soft.spec",
+          10
+        ],
+        [
+          "intra-grant-inplace.spec",
+          8
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "4ca60b732502b97cf3f8fcdb1fd13f4132a3722e171e905f9ec0ed7aa7db73f2",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "87b729fb14c7b2d4ca2017e40202cfe7539cbf9ab3f43e436a3c0f05990aad38",
+      "display": "10s",
+      "key": "deadlock_timeout",
+      "occurrences": [
+        [
+          "deadlock-parallel.spec",
+          10
+        ],
+        [
+          "deadlock-parallel.spec",
+          38
+        ],
+        [
+          "deadlock-parallel.spec",
+          43
+        ],
+        [
+          "deadlock-soft.spec",
+          5
+        ],
+        [
+          "deadlock-soft.spec",
+          15
+        ],
+        [
+          "deadlock-soft.spec",
+          19
+        ],
+        [
+          "fk-deadlock.spec",
+          11
+        ],
+        [
+          "fk-deadlock2.spec",
+          12
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "b22d06cae460d4d26934645e4839e4becea7d26091a08c072c29359de867eb1c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e9f47897f7455529c3d507fa16b9c951ffe195bc516b7621511342ebcf2484bb",
+      "display": "100ms",
+      "key": "deadlock_timeout",
+      "occurrences": [
+        [
+          "fk-deadlock.spec",
+          6
+        ],
+        [
+          "fk-deadlock2.spec",
+          7
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "2f3fc48d39d458d63206780fc45196e914da8f83699d3fc5cfb9c2ec6aa74ff5",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "f6ea87629020e7376f9c585c217817f852c95f433df56c000ddfd5271af59a9a",
+      "display": "0.1",
+      "key": "seq_page_cost",
+      "occurrences": [
+        [
+          "index-only-scan.spec",
+          12
+        ],
+        [
+          "index-only-scan.spec",
+          18
+        ]
+      ],
+      "scope": "localScope",
+      "sqlSha256": "db53d0fcfc9590cf0245eacdb3c2d830bc87386851e9db036549dc5620a634de",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "1dff754523d6978611e20e62993ddd04255ef5321d8f5b0ea7b723527cc04209",
+      "display": "0.1",
+      "key": "random_page_cost",
+      "occurrences": [
+        [
+          "index-only-scan.spec",
+          13
+        ],
+        [
+          "index-only-scan.spec",
+          19
+        ]
+      ],
+      "scope": "localScope",
+      "sqlSha256": "6b343c01546b7478a94564d1d416b9047bbe32fd1d8b7f8ecd7461dfd4689694",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "485cca6dae00905b2cdb96d1b75945af7e3ee52030801cd8896dfb8d1f744c98",
+      "display": "0.03",
+      "key": "cpu_tuple_cost",
+      "occurrences": [
+        [
+          "index-only-scan.spec",
+          14
+        ],
+        [
+          "index-only-scan.spec",
+          20
+        ]
+      ],
+      "scope": "localScope",
+      "sqlSha256": "6f3b0e92076fbf05533224a5e282b8f40b91cd83713bb2f0652051c13ff1b2f9",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e14eaee77aa3cce7a4f2a5db8165f91e91f77f81d942d249725862e9d5f172b7",
+      "display": "on",
+      "key": "track_counts",
+      "occurrences": [
+        [
+          "stats.spec",
+          40
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "b0767b2c5d61986f77bc729ca5df374906af50ef0cd84996bfd7db46b3773b78",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "f5f3cff510c99cfd2107a57327e2cadd28489288c2a4db36d80735190e34e2db",
+      "display": "off",
+      "key": "track_counts",
+      "occurrences": [
+        [
+          "stats.spec",
+          41
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "6083c229f2f5d51ab6ea1600ffc2c174dad270fda78dc61eaedf4219887a04ff",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7747e7c7bb4ee322130df4fbc5b59c2e9df68db844cd06af1a01d42310b3c58c",
+      "display": "0",
+      "key": "vacuum_freeze_min_age",
+      "occurrences": [
+        [
+          "vacuum-no-cleanup-lock.spec",
+          19
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "4f31b4811686a3a58d0924ceaaf14ba53bb55b0812ee1a1fb39bee0abe7b7447",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "bd0931f2dbb311c0f3969ad0133e2551041ee2db523cea17246490ee969f0055",
+      "display": "0",
+      "key": "vacuum_multixact_freeze_min_age",
+      "occurrences": [
+        [
+          "vacuum-no-cleanup-lock.spec",
+          20
+        ]
+      ],
+      "scope": "implicit",
+      "sqlSha256": "9fe7c7c7064dbc6928f95b4adcf7fafe285098f792ff903e0ccd2c6e7c1c8199",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "b583678e2bfbeda7d2f354c11d1b51a6b921dd31773041eeb296c28e43aedf1b",
+      "display": "1ms",
+      "key": "deadlock_timeout",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "98ad1faeea817718f964ca54df8ed759a497bfbb6985bbace630f6656e197af6",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "da005cd218e3bac7a2c0ed0a76ababaea1c28728f2cd83be836e5fbf9d1c9d1c",
+      "display": "2147483647ms",
+      "key": "deadlock_timeout",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "7291a05cc8bab2a9c2340066ff98806b5971fe8894d6d0f213f5cfa8fb22de64",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3834e57b6c22ef02cc1e63816edfae94139174e389987f998df23e3ea6563b9b",
+      "display": "1min",
+      "key": "deadlock_timeout",
+      "occurrences": [],
+      "scope": "localScope",
+      "sqlSha256": "e8316804e219401e5ddf1fbc434fcb5ca77708de6ca71bae455aa43244c4c163",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "fe1444a5a9fc018753a2826f2403f0c13dcf3d77888d48ace30c709cd3c5e70e",
+      "display": null,
+      "key": "deadlock_timeout",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "27d341fb96c1eaed7ca516be06fa0ac9f1641b2ed5d15ada56405cd3f356e06f",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "ad0b4fe2205796859f5e18bbef639e6ada5a44de7bc023b91702bf46e81c5ab9",
+      "display": null,
+      "key": "deadlock_timeout",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "426d088217f0a47104fba46f326b907268a3578c8d17b600f91dba84773bddf8",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "60e73204ab13669a492479f9eda0be43c640e25f6dfd5a9f5c3191b20c6e92ab",
+      "display": null,
+      "key": "deadlock_timeout",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "ef6c21d56c672d3ed77caf9ca0df5a98b62735a75651f29bbc4423ab6286330d",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "d036a81808d4b6a180b2ab2fe34f3dec194357e6551cc5b3c24e5a7fc7f66be6",
+      "display": null,
+      "key": "track_counts",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "4dc65dd82d3b368ff946b2af73eaedfd289980e2dc6f95870b62b4f4d7455625",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "fc40b685427a66eafd59284b1216fc82788bf468ff591089069e3e0673cdb908",
+      "display": "off",
+      "key": "track_counts",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "34b60da754c790e2867d9543ecafeb01cc8df68752e92f0d51d9c95d4b226e7e",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "bccc87a9b7811e2c8b06b2be0a1b880708ff39cc659415a52f982b96bc57dc90",
+      "display": null,
+      "key": "track_counts",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "2a9496b8ad63e11b2f231226dd677a9f9f67b85e8e2c9e757d53e998eb324102",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "c3c54e30db2b25a2561d3ec28f97b72eb84d223cb03ada41a27ea1b654348ab7",
+      "display": null,
+      "key": "vacuum_freeze_min_age",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "79a1f90b194ad857dced98d84ad6cb3c8cfdfbceb5eefd36e786df985518e2b2",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "ec2ea4c643cefb5e81361b22994df56d0660ac76f798026fd8fbeaa0e9e45b73",
+      "display": "1000000000",
+      "key": "vacuum_freeze_min_age",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "63f39c1919d3d92ca8f698fec309446342dcace7cb50090ed890ae96af1fda34",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ad66a8278183312f372a1ad508381f266cdaf7086538107425e096cd69fac2c4",
+      "display": null,
+      "key": "vacuum_multixact_freeze_min_age",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "bfa36e0d1f23a6f2ba6124fcdf35752ab0551bb959ec160629545c1b3eea569f",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "b28f0104c4dd2fc93fd44daf3bec91ac2ed168949bbbfa94aff3fcc95a92e7d2",
+      "display": "0.25",
+      "key": "seq_page_cost",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "f9b3f885389f944938bfa5362e26c4a4c50eeb4c7f0d915b47d19e66384d3f95",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e4b91d6c0ef8e9a3f515fcd87b51dd6e93a57d442c39bd492133ff9cba75c551",
+      "display": "1.23",
+      "key": "random_page_cost",
+      "occurrences": [],
+      "scope": "session",
+      "sqlSha256": "42d1aabf7acbbd74a758ce0ef17ae54a55474deb07d057be53a07c58643d0c02",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0f7a4bec063352e8d0a7413192c809783acb70d19e0fe03ebff3928fe7cf2cf7",
+      "display": null,
+      "key": "cpu_tuple_cost",
+      "occurrences": [],
+      "scope": "localScope",
+      "sqlSha256": "6cd7101d8da11d031f6b9c7e3e07f5d950c80ac275ff825033ea55834d25fd3b",
+      "sqlstate": "22023"
+    },
+    {
+      "canonicalSha256": "6088a7086e012d1920ca075618724abd3f74b54721703f77b528e6b24cd03363",
+      "display": "0.000123456",
+      "key": "cpu_tuple_cost",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "86f226a126f30b5cdeb1324a3e794819da6f6519d663f584efa17a28fd7439fc",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "cc40e13736825e6b3282dea5a14d4b413f3b77866568a3602ea340b24c7aa429",
+      "display": "0.0001",
+      "key": "seq_page_cost",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "5bddfc50ea2904cff12d965ec1cdee3071d07979b2d61f95ad0b2506d8e9825a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9dccceb3a479468949549495e41a9dc296257bcee142bb793c89326d8321a955",
+      "display": "12345.6",
+      "key": "random_page_cost",
+      "occurrences": [],
+      "scope": "implicit",
+      "sqlSha256": "d04788646f8d4a2c5bd204df1e897cfd8675a2112dcfec017a9357b95af78f6a",
+      "sqlstate": "00000"
+    }
+  ],
+  "serverVersion": 160015
+}

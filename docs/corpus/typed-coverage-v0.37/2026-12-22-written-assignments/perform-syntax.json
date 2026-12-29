@@ -1,0 +1,110 @@
+{
+  "parserSha256": "36c7e65d05d0d1f4059e5149d294b965360d06885338c434a104b81e3ea44e23",
+  "postgresVersion": "16.15",
+  "rows": [
+    {
+      "case": "minimal",
+      "sql": "DO $$ BEGIN PERFORM 1 UNION ALL SELECT 2; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:38: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "1-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 UNION ALL SELECT 2; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:199: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "1-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 UNION ALL SELECT 2) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed",
+      "nativeCanonical": "00000"
+    },
+    {
+      "case": "2-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 UNION SELECT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:195: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "2-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 UNION SELECT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed",
+      "nativeCanonical": "00000"
+    },
+    {
+      "case": "3-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 EXCEPT SELECT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 0 OR FOUND IS DISTINCT FROM false THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:197: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "3-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 EXCEPT SELECT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 0 OR FOUND IS DISTINCT FROM false THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed",
+      "nativeCanonical": "00000"
+    },
+    {
+      "case": "4-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 INTERSECT SELECT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:199: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "4-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 INTERSECT SELECT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed",
+      "nativeCanonical": "00000"
+    },
+    {
+      "case": "5-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM v FROM (VALUES(1),(2),(3)) s(v) EXCEPT ALL SELECT 3; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:230: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "5-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT v FROM (VALUES(1),(2),(3)) s(v) EXCEPT ALL SELECT 3) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 2 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed",
+      "nativeCanonical": "00000"
+    },
+    {
+      "case": "6-direct",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM 1 UNION ALL (SELECT 2 EXCEPT SELECT 1) ORDER BY 1 LIMIT 1; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed-unavailable",
+      "diagnostic": "parse error: 1:236: in PL/pgSQL body: set operations in PERFORM need a procedural rendering rule"
+    },
+    {
+      "case": "6-derived",
+      "sql": "DO $$ DECLARE n bigint; BEGIN PERFORM * FROM (SELECT 1 UNION ALL (SELECT 2 EXCEPT SELECT 1) ORDER BY 1 LIMIT 1) q; GET DIAGNOSTICS n = ROW_COUNT; IF n IS DISTINCT FROM 1 OR FOUND IS DISTINCT FROM true THEN RAISE EXCEPTION 'wrong row count or FOUND'; END IF; END $$",
+      "native": "00000",
+      "grammar": "grammar-accepted",
+      "parse": "typed",
+      "nativeCanonical": "00000"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "accepted": 5253,
+  "acceptedOverlap": 284,
+  "acceptedSha256": "a042a7b5461d58585a35d7fe0f8bdaf2dfe2acd6b6b6e652266781b4f0b158d3",
+  "binarySha256": "1774aa23ff5143a374d96a178dffdfbad82dae61e6e878868b00e0f2cd5f40f8",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 5576,
+  "candidatesSha256": "3d0d90853c732c112c8b58b9c250cb9e60bd9cf906ff508de21b74f0cadb3e21",
+  "distinctPending": 0,
+  "driverSha256": "139ea1d4fed7d2679dc87f3ae723eea10fb4f691ca662e361e2a00ec85f5f1b5",
+  "drivers": 245,
+  "indexSha256": "eb63a654a2926e54fbd02d4d57215e6f47fff07a16b9d7700bdaef1bf23f1159",
+  "initialOverlap": 284,
+  "nativeAndSyntax": {
+    "00000/typed": 5253,
+    "0A000/grammar-rejected": 4,
+    "0A000/typed": 23,
+    "0A000/typed-unavailable": 3,
+    "22023/typed": 3,
+    "42601/grammar-rejected": 243,
+    "42601/typed": 36,
+    "42710/typed": 4,
+    "42939/grammar-rejected": 3,
+    "42939/typed": 4
+  },
+  "pendingOverlap": 0,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+    "distinctResolved": 0,
+    "previousPending": 0,
+    "profiles": {
+      "explicit": {
+        "bodyResolved": {},
+        "diagnosticCorrections": [
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "25f191a447b4174f892ddb85a6273f54d433c268aca5228f8d2aef29e09216f2"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "5eaf7e93f41918b24b17896ad7d52bb377024ac972d758c12537e167c3972530"
+          },
+          {
+            "current": "postgresql.42846",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "4a6ac5b03e2e5795d01252b0a1355aecf00f41571418e05f84355bd631122028"
+          },
+          {
+            "current": "postgresql.42883",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "b653180656b05a63de3ba908ba43d49b346800955d30531f85947677514f0420"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "4c4f3975e48194840692b1d5b7cff8b91f38b12560cbd3e27043de8845faf490"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "3b48937bc0b562304fa53da98d7fe85b5b824989122cbbe0a0e63500711d9f38"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "c4d2897e1d9987716fb39e753674b6cde218f13b615c68431ab320d786200e8a"
+          },
+          {
+            "current": "postgresql.42883",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "c0fd8dc6368d94a1ef31c3b2b30b27997104f4e5bb503e3371288e130a08641d"
+          },
+          {
+            "current": "postgresql.42P18",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "f8d6c26af5bb5b2c697f8d8b0a3ebe915ccd7676a09546579b7acbd45c56fe30"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "7b8c07853b29c50a2919ae53060938ce43d8b75b10b72371aa6ffae53a8bc652"
+          }
+        ],
+        "resolved": {},
+        "sameVerdictChangedReport": [],
+        "unchanged": 5313
+      },
+      "fresh": {
+        "bodyResolved": {},
+        "diagnosticCorrections": [
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "25f191a447b4174f892ddb85a6273f54d433c268aca5228f8d2aef29e09216f2"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "5eaf7e93f41918b24b17896ad7d52bb377024ac972d758c12537e167c3972530"
+          },
+          {
+            "current": "postgresql.42846",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "4a6ac5b03e2e5795d01252b0a1355aecf00f41571418e05f84355bd631122028"
+          },
+          {
+            "current": "postgresql.42883",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "b653180656b05a63de3ba908ba43d49b346800955d30531f85947677514f0420"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "4c4f3975e48194840692b1d5b7cff8b91f38b12560cbd3e27043de8845faf490"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "3b48937bc0b562304fa53da98d7fe85b5b824989122cbbe0a0e63500711d9f38"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "c4d2897e1d9987716fb39e753674b6cde218f13b615c68431ab320d786200e8a"
+          },
+          {
+            "current": "postgresql.42883",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "c0fd8dc6368d94a1ef31c3b2b30b27997104f4e5bb503e3371288e130a08641d"
+          },
+          {
+            "current": "postgresql.42P18",
+            "currentStatus": "invalid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "f8d6c26af5bb5b2c697f8d8b0a3ebe915ccd7676a09546579b7acbd45c56fe30"
+          },
+          {
+            "current": "",
+            "currentStatus": "valid",
+            "prior": "parameter_binding",
+            "priorStatus": "invalid",
+            "sqlSha256": "7b8c07853b29c50a2919ae53060938ce43d8b75b10b72371aa6ffae53a8bc652"
+          }
+        ],
+        "resolved": {},
+        "sameVerdictChangedReport": [],
+        "unchanged": 5313
+      }
+    },
+    "resolvedOverlap": 0,
+    "stillDeferred": 0,
+    "typedIncludingNativeErrors": 5323
+  },
+  "profiles": {
+    "explicit": {
+      "bodies": {
+        "invalid": 35,
+        "valid": 46
+      },
+      "outer": {
+        "invalid": 3535,
+        "valid": 1718
+      },
+      "pending": {},
+      "pendingBodies": {},
+      "reportsSha256": "dafad0437184e7658e8921004cb36a913aa6f273705a5cde0dbf84d92ff3fdc9"
+    },
+    "fresh": {
+      "bodies": {
+        "invalid": 36,
+        "valid": 55
+      },
+      "outer": {
+        "invalid": 4008,
+        "valid": 1245
+      },
+      "pending": {},
+      "pendingBodies": {},
+      "reportsSha256": "4d3a6e0a5959868ab1510203db3ef08338233a9a2740a6c424db36e285cf888b"
+    }
+  },
+  "resolvedIndexSha256": "5de7f4941dfbe75ff9f45dfd5cc815fe51f150b9dd6910b945b653536687b68a",
+  "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+}

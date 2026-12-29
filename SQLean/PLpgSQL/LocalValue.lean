@@ -140,7 +140,9 @@ def check? : (p : PLProgram) → Option { result // Evaluates p result }
 def tablesOnly (source : String) : Bool := Id.run do
   let .ok doc := Lean.Json.parse source | return false
   let .ok tables := doc.getObjVal? "tables" | return false
-  return tables.getArr?.isOk && doc == Lean.Json.mkObj [("tables",tables)]
+  return tables.getArr?.isOk &&
+    (doc == Lean.Json.mkObj [("tables",tables)] ||
+     doc == Lean.Json.mkObj [("tables",tables),("rawModeVariables",Lean.Json.arr #[])])
 
 /-- Function registration does not evaluate the initializer, the return
 assignment or the subscript. This judgment starts at a selected call. -/

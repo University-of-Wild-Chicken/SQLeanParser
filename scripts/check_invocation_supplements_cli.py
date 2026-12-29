@@ -6,11 +6,14 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from check_sql_polymorphic_frames_cli import check_frames
+from check_sql_polymorphic_projection_cli import check_projection
 from check_assurance_cli import EXE, ROOT
 from check_initial_routine_options_cli import assurance, fingerprint, typed
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 from extract_statement_corpus import statement_spans
+from sql_family_context import invocation
 
 
 # Only these statements are extracted. No surrounding setup commands or
@@ -202,7 +205,11 @@ def verify_fact(name,body):
 def cli(binary,tmp,name,sql,item):
     script = item["static"]
     nested = script["bodyAssurance"]
-    original = nested.copy()
+    entry = name not in ORIGINAL and name != "temporary"
+    positive = name not in ("missing", "temporary")
+    require(("familyContext" in nested) == positive and ("polymorphicEntry" in nested) == entry,
+            ("stock body coverage", name, nested))
+    original = invocation(nested).copy()
     if name != "temporary":
         proof = original.pop("staticContract")
         require(proof["kind"] == "polymorphic" and proof["obligations"] and
@@ -212,6 +219,12 @@ def cli(binary,tmp,name,sql,item):
     path.write_text('{"tables":[]}')
     for tier in ("contract","checked"):
         answer = assurance(binary,sql,tier)
+        require(("familyContext" in answer) == positive and
+                answer.get("polymorphicEntry") == nested.get("polymorphicEntry"), ("body coverage", name, answer))
+        if name != "temporary":
+            require(answer.get("familyContext") == nested.get("familyContext") and
+                    answer["invocationAssurance"]["staticContract"] == proof, (name,answer))
+        answer = invocation(answer)
         creation = answer.pop("creationAssurance")
         expected = ("invalid" if tier=="contract" else "rejected") if app else (
                     "valid" if tier=="contract" else "checked")
@@ -224,6 +237,17 @@ def cli(binary,tmp,name,sql,item):
                     and answer["stage"]=="plpgsql-body" and answer["externalConditions"],(name,answer))
         verify_fact(name,answer)
         old = assurance(binary,sql,tier,path)
+        require("familyContext" not in old, ("stock assumptions on supplied snapshot",name,old))
+        if entry:
+            require(old["polymorphicEntry"] == dict(nested["polymorphicEntry"], installation="assumed"),
+                    ("supplied body domain", name, old))
+            old = invocation(old)
+        elif name in ("element", "compatible", "multi", "common", "set"):
+            old = check_projection(old, tier, ORIGINAL[name])
+        elif name == "indexed":
+            old = check_frames(old, tier, ORIGINAL[name], strict=False)
+        if name != "temporary":
+            require(old.pop("staticContract",None)==proof,("supplied polymorphic obligation",name,old))
         require(old["status"]=="unsupported" and not any(key in old for key in
                 ("entryFlow","polymorphicFamily","independentBody","temporaryImage","staticContract")),(name,old))
     if name=="temporary":
@@ -256,7 +280,8 @@ def controls(binary,tmp,pairs):
         src = pairs[name][0]
         require(old in src,(name,old))
         doc = assurance(binary,src.replace(old,new),"contract")
-        require("independentBody" not in doc,(name,doc))
+        require(("familyContext" in doc) == (name == "least") and "polymorphicEntry" not in doc and
+                "independentBody" not in invocation(doc),(name,doc))
     path = tmp/"mutated.json"
     for change in [
         {"plpgsqlCommandText":"SELECT 1 / 0"}, {"plpgsqlCommandText":"SELECT 3; SELECT 4"},

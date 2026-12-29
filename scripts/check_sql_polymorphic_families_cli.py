@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay all members and wider controls of the finite SQL invocation certificates."""
 import argparse
+from sql_family_context import invocation, unbound
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from itertools import product
@@ -10,6 +11,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from check_sql_polymorphic_projection_cli import check_body, family_body
 from check_assurance_cli import EXE, EXIT_CODES
 from check_polymorphic_source_calls import COMMIT, SOURCES, digest, encoded, population
 from check_postgresql_cli import connection, sql_identifier
@@ -133,12 +135,16 @@ def deferred(binary, forms, family, schema):
     schema.write_text('{"tables":[]}')
     for text in forms:
         for tier in ("contract", "checked"):
-            result = assurance(binary, text, tier)
+            conditional = assurance(binary, text, tier)
+            require("familyContext" in conditional, ("missing family partition", text))
+            result = invocation(conditional)
             require(result["status"] == "unsupported" and result["stage"] == "sql-body" and
                     result["diagnostic"]["code"] == "routine_polymorphic_invocation" and
                     result["creationAssurance"]["status"] == ("valid" if tier == "contract" else "checked") and
                     result["polymorphicFamily"] == family, ("changed default invocation", text, result))
             explicit = assurance(binary, text, tier, schema)
+            if ops := family_body(family):
+                explicit = check_body(explicit, tier, ops)
             require(explicit["status"] == "unsupported" and "polymorphicFamily" not in explicit,
                     ("explicit catalog inherited the initial family", text, explicit))
 
@@ -1267,7 +1273,7 @@ def validate(sql, report, sql_sha256=None):
         for row, record in zip(reviewed(sql), records, strict=True):
             definition(row)
             require(row["body"] == "typed" and row["definitionBody"] == "polymorphic-raw-body"
-                    and row["contract"] == "unsupported" and row["contractProfile"] == "sqlean-pg16-routine-body-v0.1"
+                    and unbound(row)["contract"] == "unsupported" and row["contractProfile"] == "sqlean-pg16-routine-body-v0.1"
                     and row["nativeCreateSqlstate"] == row["nativeCanonicalCreateSqlstate"] == "00000",
                     "changed deferred body or native creation")
             family = row["initialPolymorphicFamily"]["source"]
@@ -1335,7 +1341,7 @@ def check_values(conn, binary, schema):
         expected = {"sqlstate": "00000", "fields": [["sqlean_probe", output]],
                     "rows": symbolic_rows({"tokens": [token], "discarded": False}, cells)}
         for form in forms:
-            implicit = assurance(binary, form, "contract")
+            implicit = invocation(assurance(binary, form, "contract"))
             family = implicit["polymorphicFamily"]
             program = family["symbolicBody"]
             require(implicit["status"] == "unsupported" and family["parametricProjection"] is None
@@ -1392,7 +1398,7 @@ def check_container_values(conn, binary):
         item, = json.loads(subprocess.check_output([binary, "--postgres-typed"], input=source.encode(),
                                                    timeout=30))["statements"]
         for form in (source, item["canonical"]):
-            implicit = assurance(binary, form, "contract")
+            implicit = invocation(assurance(binary, form, "contract"))
             family = implicit["polymorphicFamily"]
             program = family["symbolicBody"]
             require(implicit["status"] == "unsupported" and family["outputShape"] and program
@@ -1442,7 +1448,7 @@ def check_guarded_values(conn, binary):
         item, = json.loads(subprocess.check_output([binary, "--postgres-typed"], input=source.encode(),
                                                    timeout=30))["statements"]
         for form in (source, item["canonical"]):
-            implicit = assurance(binary, form, "contract")
+            implicit = invocation(assurance(binary, form, "contract"))
             family = implicit["polymorphicFamily"]
             program = family["symbolicBody"]
             require(implicit["status"] == "unsupported" and family["outputShape"] and program
@@ -1492,7 +1498,7 @@ def check_controls(conn, binary, schema):
                                                    timeout=30))["statements"]
         forms = (source, item["canonical"])
         for form in forms:
-            implicit = assurance(binary, form, "contract")
+            implicit = invocation(assurance(binary, form, "contract"))
             rule = implicit.get("polymorphicFamily", {}).get("parametricProjection")
             shape = implicit.get("polymorphicFamily", {}).get("outputShape")
             program = implicit.get("polymorphicFamily", {}).get("symbolicBody")
@@ -1550,7 +1556,7 @@ def main():
                 item, = json.loads(parsed.stdout)["statements"]
                 rendered = item["canonical"]
                 require(digest(rendered.encode()) == row["canonicalSha256"], "changed rendering")
-                family = item["static"]["bodyAssurance"]["polymorphicFamily"]
+                family = invocation(item["static"]["bodyAssurance"])["polymorphicFamily"]
                 require(row["initialPolymorphicFamily"] == {"source": family, "canonical": family}, row["line"])
                 schema = Path(tmp) / "schema.json"
                 deferred(args.binary, (sql, rendered), family, schema)

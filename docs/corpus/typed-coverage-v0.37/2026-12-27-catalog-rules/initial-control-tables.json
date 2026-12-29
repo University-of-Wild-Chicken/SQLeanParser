@@ -1,0 +1,592 @@
+{
+  "assuranceChecks": 280,
+  "astSha256": "dceea4d26ba299b7a8ffb05d8d665f3baece86e86f0896e8289152251a615ff1",
+  "binarySha256": "4a79e51bbedab92be203b7bb7a3785104b898a38421fd7aa6511a766f61e71f1",
+  "driverSha256": "b8e2773673e645b9b5866c95daca2879ac1a8cc501fa32d47d16f2b3f995cb0c",
+  "nativeCounts": {
+    "00000": 17,
+    "0A000": 2,
+    "22023": 2,
+    "3F000": 6,
+    "42501": 1,
+    "42601": 5,
+    "42703": 3,
+    "42704": 1,
+    "42710": 1,
+    "42712": 1,
+    "42P01": 1,
+    "42P10": 1,
+    "42P16": 2,
+    "42P17": 1
+  },
+  "nativeSha256": "a30a20994384b3535f08431648d451d7f32d9f21389f54b0e2d3edd59f8e515e",
+  "pairs": 44,
+  "pairsSha256": "7c237a9221fbf09087d4e61a7f94c299e01cbe14a2c41213c81d6ea44d6d123e",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "rule": "heap",
+      "sourceSha256": "28e860439d1f8490bf84484a4a9180e7930a86f4dafa5a603c3e68b079d2fee5",
+      "sqlstate": "42601"
+    },
+    {
+      "rule": "like-schema",
+      "sourceSha256": "b7d9591a5462e93bb1c622fc272ed8f41af1ad755565420ec9b5aaf29d2e03fd",
+      "sqlstate": "3F000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "t",
+            "r",
+            "i",
+            23,
+            "p",
+            ""
+          ]
+        ],
+        "indexOrder": [],
+        "references": [],
+        "sequences": [
+          "t_i_seq"
+        ]
+      },
+      "rule": "heap",
+      "sourceSha256": "97409237e587d355e74e2e22e6243f7396f86d0a57b4f34e4e9d8db2aad8b031",
+      "sqlstate": "00000"
+    },
+    {
+      "rule": "like-schema",
+      "sourceSha256": "e0fa5ad5312b2d18a869ea4ffccde53a4c44d83accda47e538b351006685431f",
+      "sqlstate": "3F000"
+    },
+    {
+      "rule": "like-schema",
+      "sourceSha256": "549fab5df03272d1c840b5be886f60ac5c9f8004e9f921e49bdc8138b8faebc3",
+      "sqlstate": "3F000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "node",
+            "r",
+            "a",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "node",
+            "r",
+            "b",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "node",
+            "r",
+            "x",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "node",
+            "r",
+            "y",
+            23,
+            "p",
+            ""
+          ]
+        ],
+        "indexOrder": [
+          "node_a_b_key",
+          "node_b_a_key"
+        ],
+        "references": [
+          {
+            "constraint": "node_x_y_fkey",
+            "index": "node_a_b_key"
+          }
+        ],
+        "sequences": []
+      },
+      "rule": "ordered-reference",
+      "sourceSha256": "9f1da3b0612ccd0d3b5ed7b44d09a8efa41b5b5878a37864c6b7cb00282d1778",
+      "sqlstate": "00000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "paired",
+            "r",
+            "a",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "paired",
+            "r",
+            "b",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "paired",
+            "r",
+            "x",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "paired",
+            "r",
+            "y",
+            23,
+            "p",
+            ""
+          ]
+        ],
+        "indexOrder": [
+          "paired_a_b_key",
+          "paired_b_a_key",
+          "paired_x_y_key",
+          "paired_y_x_key"
+        ],
+        "references": [
+          {
+            "constraint": "paired_x_y_fkey",
+            "index": "paired_a_b_key"
+          },
+          {
+            "constraint": "paired_a_b_fkey",
+            "index": "paired_x_y_key"
+          }
+        ],
+        "sequences": []
+      },
+      "rule": "ordered-reference",
+      "sourceSha256": "4e052d0dde47396d16e1d680cd054996067dabc8e9ee3683c1c8454c5140cac7",
+      "sqlstate": "00000"
+    },
+    {
+      "rule": "reference-schema",
+      "sourceSha256": "5444301c29ef6816dede6294b0adee77110728004f473089ff56e165f6848e6f",
+      "sqlstate": "3F000"
+    },
+    {
+      "rule": "generated-partition-key",
+      "sourceSha256": "b15103d6d8c792e7c7959aea2ca0b79c46d7845c1778aa8c33b3ca804830cb06",
+      "sqlstate": "42P17"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "t",
+            "r",
+            "a",
+            23,
+            "p",
+            ""
+          ]
+        ],
+        "indexOrder": [],
+        "references": [],
+        "sequences": []
+      },
+      "rule": "tableoid-check",
+      "sourceSha256": "4c6f4507f33f727712f5c860c7b443966cb558785d59ddb4238b5dc2670c3d04",
+      "sqlstate": "00000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "t",
+            "r",
+            "a",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "t",
+            "r",
+            "b",
+            25,
+            "x",
+            ""
+          ]
+        ],
+        "indexOrder": [],
+        "references": [],
+        "sequences": []
+      },
+      "rule": "attribute-storage",
+      "sourceSha256": "e84ef6fc2d5c9341ac162b670c066a231fe53aa1e4ecf6277c5059168e582c21",
+      "sqlstate": "00000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "t",
+            "p",
+            "a",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "t",
+            "p",
+            "b",
+            23,
+            "p",
+            "s"
+          ]
+        ],
+        "indexOrder": [],
+        "references": [],
+        "sequences": []
+      },
+      "rule": "field-projection",
+      "sourceSha256": "a9d9c638ef32e71e67c47e2dacc7264ce7ae2848969f64c3df052fedca430432",
+      "sqlstate": "00000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "t",
+            "r",
+            "a",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "t",
+            "r",
+            "b",
+            23,
+            "p",
+            "s"
+          ]
+        ],
+        "indexOrder": [],
+        "references": [],
+        "sequences": []
+      },
+      "rule": "tableoid-generation",
+      "sourceSha256": "2e9df634c6db48850c53cb8675a0f85b21a787c197e61af8300982fe35a28d2f",
+      "sqlstate": "00000"
+    },
+    {
+      "rule": "constraint-name",
+      "sourceSha256": "518c913767afdd5dad0e2b42d2cf0c074915c6a3fc5de92398c8d6e552029a63",
+      "sqlstate": "42710"
+    },
+    {
+      "rule": "row-field",
+      "sourceSha256": "1c86fe69208d8bc2ad6f4c2a4719c6f15d3d2ed84748d153d0a047258724a795",
+      "sqlstate": "42703"
+    },
+    {
+      "rule": "partition-opclass",
+      "sourceSha256": "3ff9cbb1cdf284c24821dc51fff6b7f1a05688f55ec1c7681339aab5ea82f45e",
+      "sqlstate": "42704"
+    },
+    {
+      "rule": "partition-column",
+      "sourceSha256": "7ec9a2af967278fd6bf6ea640171ef4e9a49ac628836128dd4d8f37cd1a80de9",
+      "sqlstate": "42703"
+    },
+    {
+      "rule": "heap-fillfactor",
+      "sourceSha256": "7515e87c34d435aabc93f6ae3ad33d6efc795d330e35fee3931e834870d6cc49",
+      "sqlstate": "22023"
+    },
+    {
+      "rule": "partition-inheritance",
+      "sourceSha256": "794b28b2dd42478b48279ac7299a8f91ab225dfe2d3cb50b1cf2b201d04223c2",
+      "sqlstate": "42P16"
+    },
+    {
+      "rule": "expression-unique",
+      "sourceSha256": "a012532b53a749c915d2a10b9ce686e0487ffece94e42d73befa4e5db0524746",
+      "sqlstate": "0A000"
+    },
+    {
+      "rule": "partition-key-coverage",
+      "sourceSha256": "a8958893ed3c216b945d802075ccc0016801d518672948eb7b35bbff48b457c3",
+      "sqlstate": "0A000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "triple",
+            "r",
+            "a",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "triple",
+            "r",
+            "b",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "triple",
+            "r",
+            "c",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "triple",
+            "r",
+            "x",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "triple",
+            "r",
+            "y",
+            23,
+            "p",
+            ""
+          ],
+          [
+            "triple",
+            "r",
+            "z",
+            23,
+            "p",
+            ""
+          ]
+        ],
+        "indexOrder": [
+          "triple_c_a_b_key",
+          "triple_b_c_a_key",
+          "triple_a_c_b_key"
+        ],
+        "references": [
+          {
+            "constraint": "triple_x_y_z_fkey",
+            "index": "triple_b_c_a_key"
+          }
+        ],
+        "sequences": []
+      },
+      "rule": "ordered-reference",
+      "sourceSha256": "34210d8c1e46b9f64fccf85e9aa6ab1c9aff7d3ed098a87d1be816d8a4c25750",
+      "sqlstate": "00000"
+    },
+    {
+      "registration": {
+        "columns": [
+          [
+            "witness_1",
+            "r",
+            "witness_1",
+            23,
+            "p",
+            ""
+          ]
+        ],
+        "indexOrder": [],
+        "references": [],
+        "sequences": []
+      },
+      "rule": "named-check",
+      "sourceSha256": "9af7cdfcb3f396d12f7917e4269e19e699f5a8fdb0a747d331fe2b74ca543c7b",
+      "sqlstate": "00000"
+    },
+    {
+      "rule": "like-schema",
+      "sourceSha256": "4ae9325cb69246d65e1412ba7c60936a3e58c694b218707a9ebfb51dcb02127d",
+      "sqlstate": "3F000"
+    },
+    {
+      "rule": "like-schema",
+      "sourceSha256": "5749ff5e829ed417f7bf3f7d113a9e1551f4b364f7bb5a9f41535abb58a0be2c",
+      "sqlstate": "3F000"
+    },
+    {
+      "rule": "on-commit",
+      "sourceSha256": "45371b492bcdba96b2ee6da081a7257fd6f6ad2cdbb3ece6370ad1cb3d14bb7f",
+      "sqlstate": "42P16"
+    },
+    {
+      "rule": "heap-option",
+      "sourceSha256": "0bd0aa77fca0411becf392267c75b713f87aebd4268f547b1ae14f6da03ac3b8",
+      "sqlstate": "22023"
+    },
+    {
+      "output": [
+        [
+          "QUERY PLAN",
+          25
+        ]
+      ],
+      "rule": "plan-only",
+      "sourceSha256": "812afbf11a3cf90ce8d300ed8ea6cdda06624f08d0f673192dafde51c006cf47",
+      "sqlstate": "00000"
+    },
+    {
+      "output": [
+        [
+          "QUERY PLAN",
+          25
+        ]
+      ],
+      "rule": "plan-only",
+      "sourceSha256": "f5034d526312fc30b9f25452d9556fdaea5ce9c779c8e42c60b033d31e83c5b2",
+      "sqlstate": "00000"
+    },
+    {
+      "output": [
+        [
+          "QUERY PLAN",
+          25
+        ]
+      ],
+      "rule": "plan-only",
+      "sourceSha256": "5a1ec28258f51c1dce26f7f47b31df3facf63fb8eca922aa053ecfd1bf90ec29",
+      "sqlstate": "00000"
+    },
+    {
+      "output": [
+        [
+          "QUERY PLAN",
+          25
+        ]
+      ],
+      "rule": "plan-only",
+      "sourceSha256": "2ad07753f20ee73b91a2c829fc62eb5459569e1085c8a5c280aa81b621f1b1e8",
+      "sqlstate": "00000"
+    },
+    {
+      "rule": "source-relation",
+      "sourceSha256": "6f15d948f6d4b6380182bfd4331e4c5607e953ad67ca4deedaefbb7d1ca5cbfd",
+      "sqlstate": "42P01"
+    },
+    {
+      "rule": "where-default",
+      "sourceSha256": "05fe72c6e7ef6209d2be8830ca954a49de0e1bb89f3f11b3feff08d26c7999c7",
+      "sqlstate": "42601"
+    },
+    {
+      "rule": "target-column",
+      "sourceSha256": "6a1a6c3cb5d566d2ea45a0368b33474fc2ce070ab05666a8cf2c685d878986e8",
+      "sqlstate": "42703"
+    },
+    {
+      "rule": "duplicate-cte",
+      "sourceSha256": "c3dc01be5b025361e9fdf737a5e35b792edba7c6c21d15d21d2dc75540dbd11e",
+      "sqlstate": "42712"
+    },
+    {
+      "rule": "cte-alias-count",
+      "sourceSha256": "c3f78c1c39c40402034da78dc26ea90022297f31f50be1f1bfd3b0bfabca9df1",
+      "sqlstate": "42P10"
+    },
+    {
+      "output": [
+        [
+          "x",
+          23
+        ]
+      ],
+      "rule": "derived-lock",
+      "sourceSha256": "ea28aace6ba0f1aa7c87650c154484d60371d9b6a1c530ec8fdbb26879edb9b4",
+      "sqlstate": "00000"
+    },
+    {
+      "output": [
+        [
+          "id",
+          23
+        ],
+        [
+          "id",
+          23
+        ]
+      ],
+      "rule": "derived-lock",
+      "sourceSha256": "1e7e5223a1253225e1927da000c879d95727a6f849b5afc217d35576aca0878d",
+      "sqlstate": "00000"
+    },
+    {
+      "output": [
+        [
+          "x",
+          23
+        ]
+      ],
+      "rule": "derived-lock",
+      "sourceSha256": "4f0bf8ea146b2edce0165f997881bf47f73ccb2ccbaa71d0707034b39b3c8bfc",
+      "sqlstate": "00000"
+    },
+    {
+      "output": [
+        [
+          "x",
+          23
+        ]
+      ],
+      "rule": "derived-lock",
+      "sourceSha256": "2277be990a20e33e7cca352a580422851c9a5f5a532dbafb0e6e9ea02c98b193",
+      "sqlstate": "00000"
+    },
+    {
+      "rule": "reindex-option",
+      "sourceSha256": "01501ce0ffceb53a0761424dc7b6a75ce1593c53745d79668d984bcc421d0d10",
+      "sqlstate": "42601"
+    },
+    {
+      "rule": "reindex-option",
+      "sourceSha256": "99201469a789900b070e4960911f30860d5ddc0c98c69b3a57ec5e08e5477b2e",
+      "sqlstate": "42601"
+    },
+    {
+      "rule": "reindex-option",
+      "sourceSha256": "f6574e1b1136c8b5fdd187ab8e8a81c1c6d7604558c3973acbf49478042caa80",
+      "sqlstate": "42601"
+    },
+    {
+      "rule": "system-catalog",
+      "sourceSha256": "9f8667bf5253b9f09738bade3571408366795139b26038ac58e884bde5a7c8d1",
+      "sqlstate": "42501"
+    }
+  ],
+  "resolved": {
+    "explicit": {
+      "invalid": 16,
+      "valid": 13
+    },
+    "fresh": {
+      "invalid": 25,
+      "valid": 16
+    }
+  },
+  "richSha256": "8b49b346d49cc6959bffb3f398e590e06b0866ab164878a83ce5751548b5b376",
+  "serverVersion": 160015
+}

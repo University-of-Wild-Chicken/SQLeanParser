@@ -17,6 +17,7 @@ from audit_application_contracts import observe, same_type
 from check_assurance_cli import EXE, ROOT
 from check_initial_catalog_select_cli import direct
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import previous as previous_call
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 
@@ -270,7 +271,36 @@ def other_control(sql, reply, native, tier):
                 for c, (name, typ) in zip(columns, native["columns"])), (sql, reply, native))
 
 
-def check(conn, binary, explicit):
+def prior_explicit(rows, *, controls, before_obligations):
+    # Only two range calls in each set gain a binding requirement. ROWS FROM
+    # aliases cover the whole table, never just its first member.
+    prefix = ["pg_catalog"] if controls else []
+    common = dict(kind="select-application", status="conditional", stage="catalog-check",
+                  profile="sqlean-pg16-select-obligations-v0.1", formalNames=[],
+                  minimumResultFields=0, obligations=["visible-binding", "argument-coercions",
+                                                      "result-type", "range-descriptor", "enclosing-query"])
+    expected = {
+        20: dict(common, path=prefix + ["pg_xact_commit_timestamp_origin"], site="range",
+                 actualArity=1, arguments=[dict(name=None, input="unknown-null")],
+                 bindingAlternatives=["routine", "type-conversion"], columnAliases=[], withOrdinality=False),
+        (51 if controls else 52): dict(common, path=["generate_series"], site="function-table-member",
+                                       actualArity=2, arguments=[dict(name=None, input="int4")] * 2,
+                                       bindingAlternatives=["routine"]),
+    }
+    prior = [dict(row) for row in rows]
+    for i, contract in expected.items():
+        row = prior[i]
+        require(row["status"] == "unsupported" and row["evidence"] == "none" and
+                row["diagnostic"]["code"] == "table_function_descriptor", (i, row))
+        if before_obligations:
+            require("staticContract" not in row, (i, row))
+        else:
+            require(row.get("staticContract") == contract, (i, row, contract))
+            del row["staticContract"]
+    return prior
+
+
+def check(conn, binary, explicit, before_obligations=False):
     require(conn.info.server_version == 160015, conn.info.server_version)
     stock = sources()
     metadata = facts(conn)
@@ -279,7 +309,7 @@ def check(conn, binary, explicit):
             digest(metadata) == "55df4f1c48e6753c3c26eb2b757aa6e2707661d3bfdac8763fdfa07905c6eeb6",
             ("Catalog facts changed", size, digest(metadata)))
     explicit.write_text('{"tables":[]}')
-    cache, records, saved, checks = {}, [], [], []
+    cache, records, saved, checks, explicit_controls = {}, [], [], [], []
     decisions, controls = Counter(), Counter()
     for i, sql in enumerate(stock + CONTROLS):
         expected, canonical = typed(binary, sql)
@@ -292,7 +322,7 @@ def check(conn, binary, explicit):
             require(current == expected and canonical == replay, (spelling, current, expected, replay))
             snapshot, rendered = typed(binary, spelling, explicit)
             require(snapshot["profile"] != PROFILE and rendered == canonical, (spelling, snapshot))
-            snapshots.append(snapshot)
+            snapshots.append(previous_call(snapshot, native))
             for tier in ("contract", "checked"):
                 answer = direct(binary, tier, spelling)
                 if tier == "contract":
@@ -311,6 +341,7 @@ def check(conn, binary, explicit):
             records.append([sql, canonical, observations[0]])
             saved.append(snapshots[0])
         else:
+            explicit_controls.append(snapshots[0])
             key = expected["status"]
             if expected["profile"] != PROFILE and key != "unsupported":
                 key = "existing_" + key
@@ -319,23 +350,32 @@ def check(conn, binary, explicit):
     require(decisions == {"valid": 15, "invalid": 39} and
             digest(records) == "643bad20448984dccad7833b63f977c335f589e5006a9b3acf3296875e38cc8e",
             ("Unexpected PostgreSQL decisions", decisions, digest(records)))
-    # One closed WITH/LATERAL query now has a derivation with no base
-    # tables. Keep the old digest for the other 53 replies and check the
-    # new result separately, including the unmodified explicit catalog.
-    previous = saved.copy()
-    previous[7] = {
-        "assurance": "declarative", "evidence": "none", "profile": "sqlean-basic-select-v0.37",
-        "status": "unsupported", "diagnostic": {
-            "code": "lateral_source", "message": "Independent correlated LATERAL source rules are not implemented yet"}}
-    require(digest(previous) == "a8bcde4edccb4c70a8addb9cc70758ab5f4ebee31510439df71324074a120897",
-            ("Unrelated explicit catalog behavior changed", digest(previous)))
+    # Recheck both complete prior reports after independently checking
+    # only the four additional contracts. Keep the raw reports pinned too.
+    old = prior_explicit(saved, controls=False, before_obligations=before_obligations)
+    old_controls = prior_explicit(explicit_controls, controls=True, before_obligations=before_obligations)
+    require(digest(old_controls) == "25ffc22f8106c460e3664256f92f4304a682bca39cc6c292db03ca894e37b8d4",
+            ("Explicit control behavior changed", digest(old_controls)))
+    missing = {0: ["a"], 23: ["undroppable_objs"], 53: ["events"]}
+    kept = [(i, row) for i, row in enumerate(old) if i not in missing]
+    require(digest(kept) == "c103e64e51889ac24c734882a23dd9602d3e9c66525ae056902c2fe8246713e1",
+            ("Unrelated explicit catalog behavior changed", digest(kept)))
+    for i, target in missing.items():
+        row = saved[i]
+        require(row["status"] == "invalid" and row["refutation"] == "select-dependency" and
+                row["diagnostic"]["code"] == "select.missing_relation" and
+                row["staticContract"]["missingRelation"] == target, (stock[i], row))
     lateral = saved[7]
     require(lateral["status"] == "valid" and lateral["profile"] == "sqlean-pg16-derived-query-v0.1" and
             lateral["evidence"] == "declarative-derivation" and lateral["catalogUnchanged"] is True and
             lateral["outputColumns"] == [{"name": "x", "type": "int32", "nullable": False}] and
             lateral["outputCollations"] == [None], ("Closed CTE scope", lateral))
-    require(digest(saved) == "d45d4931d125b44eb90ed90b6350018c6e6110e8009bbb9b77bede89e779c6d2",
-            ("Explicit catalog behavior changed", digest(saved)))
+    require(digest(old) == "8ae35d42c0d3ab3ba7a7001771a43c7cb3b1954ef3957f6d56919a96ad9a9e2a",
+            ("Prior explicit catalog behavior changed", digest(old)))
+    if not before_obligations:
+        require(digest(saved) == "648f24ff34ffde5ab6f89f979e047a72e758fa5216791afa78920b47af9234dd" and
+                digest(explicit_controls) == "a354ae88f1ac27f593f943dd38409b550a28953e93fbb588b4bf139e1667bc07",
+                ("Explicit binding requirements changed", digest(saved), digest(explicit_controls)))
     require(controls == {"valid": 17, "invalid": 38, "existing_invalid": 2} and
             digest(checks) == "9befbdede41418086cecd5fb80e2dd6d3039eb27cfe08280783157b4c42e9da0",
             ("Guard decisions changed", controls, digest(checks)))
@@ -349,12 +389,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
+    parser.add_argument("--before-obligations", action="store_true")
     args = parser.parse_args()
     binary_sha = hashlib.sha256(args.binary.read_bytes()).hexdigest()
     with TemporaryDirectory() as tmp, connection(args, utc=True) as pg, psycopg.connect(
             host=pg[pg.index("-h") + 1], user=pg[pg.index("-U") + 1], dbname="postgres",
             autocommit=True, options="-c default_transaction_read_only=on") as conn:
-        report = check(conn, args.binary, Path(tmp) / "empty.json")
+        report = check(conn, args.binary, Path(tmp) / "empty.json", args.before_obligations)
     require(binary_sha == hashlib.sha256(args.binary.read_bytes()).hexdigest(), "Binary changed")
     print(json.dumps(dict(binary_sha256=binary_sha, **report), sort_keys=True))
 

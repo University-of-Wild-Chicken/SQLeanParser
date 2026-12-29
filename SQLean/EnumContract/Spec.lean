@@ -64,4 +64,43 @@ structure Certificate (input : Option Snapshot) (command : EnumDDL) where
   afterValid : WellFormed output
   transition : Transition before command output
 
+/-- A successful insertion at a named position requires an existing neighbor. -/
+private theorem neighbor_member {labels result : List String}
+    (h : byNeighbor new near before labels = some result) : near ∈ labels := by
+  induction labels generalizing result with
+  | nil => simp [byNeighbor] at h
+  | cons x xs ih =>
+    rw [byNeighbor] at h
+    split at h
+    · rename_i heq
+      exact List.mem_cons.mpr (.inl (eq_of_beq heq).symm)
+    · cases hx : byNeighbor new near before xs with
+      | none => simp [hx] at h
+      | some ys => exact List.mem_cons.mpr (.inr (ih hx))
+
+def possibleEdit : EnumEdit → Bool
+  | .create labels => decide labels.Nodup && labels.all labelOK
+  | .rename old new => old != new && labelOK new
+  | .add _ true _ => true
+  | .add new false none => labelOK new
+  | .add new false (some (.before near)) | .add new false (some (.after near)) =>
+    new != near && labelOK new
+
+theorem Transition.possible (step : Transition s cmd out) : possibleEdit cmd.edit = true := by
+  induction step with
+  | qualified _ _ _ _ ih => exact ih
+  | create _ _ valid unique => simp [possibleEdit,valid,unique]
+  | already => rfl
+  | rename _ present fresh valid =>
+    simp only [possibleEdit, Bool.and_eq_true]; exact ⟨bne_iff_ne.mpr (fun h => fresh (h ▸ present)),valid⟩
+  | @add _ _ _ new placement _ conditional _ fresh valid inserted =>
+    cases conditional
+    · cases placement with
+      | none => exact valid
+      | some p =>
+        cases p <;>
+          simp only [possibleEdit, Bool.and_eq_true] <;> exact ⟨bne_iff_ne.mpr
+            (fun h => fresh (h.symm ▸ neighbor_member inserted)),valid⟩
+    · rfl
+
 end SQLean.EnumContract

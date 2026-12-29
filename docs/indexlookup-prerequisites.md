@@ -1,0 +1,9 @@
+# Column index definitions
+
+On an explicit tables-only schema, 29 grammar pairs expose `column-index-prerequisites` with the actual key order, NULL ordering, collation, operator classes, INCLUDE list, name and method. One unguarded table/index name collision has no successful transition or definition admission. The other 28 fail [source binding](stored-targets.md) on an empty list of standalone tables. Supplying the target with its requested columns restores the remaining catalog obligations. With no schema, all 29 lack a target table.
+
+The optional `indexLookup` specialization supplements `indexState` and `storedNames`. Supply complete `methods`, `ordinaryPermanent`, `authorized`, `allowConcurrent` and `intClasses`. The last is empty for ordinary stock catalogs. Each extra integer class identifies its schema, name, method, native handler, visibility and default status. The contract assumes standard integer comparison or hashing operators and support functions. The resolver checks columns and classes before IF NOT EXISTS can skip a name collision.
+
+Ordinary B-tree certificates retain their catalog successors. For CONCURRENTLY or a named single-int4 class the static result includes `indexAdmission`, `requestedIndex` and `wouldCreate`. These decisions describe definition admission only. They produce no catalog successor and make no prediction about subsequent phases, existing data, locks or concurrent changes.
+
+`scripts/check_column_index_production_pairs_cli.py` checks both spellings of all 29 pairs against seven private PostgreSQL 16.15 catalogs. Every conditional pair has at least one successful native witness. The fixtures include a visible custom collation, a reserved generated name, an integer B-tree operator class and an access method using PostgreSQL's built-in hash handler. The gate compares SQLSTATEs, created descriptors, guarded skips and both assurance levels.

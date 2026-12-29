@@ -126,9 +126,12 @@ def storage (method : Name) (opts : List IndexParameter) : Result (List String) 
     if (method == "btree" && o.name == "deduplicate_items") || (method == "gin" && o.name == "fastupdate") ||
        (method == "brin" && o.name == "autosummarize") then
       covered (["on","off","true","false","1","0","yes","no"].contains v.toLower) "boolean storage input"
-    else if method == "btree" && o.name == "fillfactor" then numericRange v 10 100
+    else if method == "btree" && o.name == "fillfactor" then
+      need o.value.isSome "22023"
+      numericRange v 10 100
     else if method == "brin" && o.name == "pages_per_range" then numericRange v 1 131072
     else if method == "gin" && o.name == "gin_pending_list_limit" then numericRange v 64 2147483647
+    else if method == "btree" && o.name != "vacuum_cleanup_index_scale_factor" then throw (.sql "22023")
     else throw (.outside "access-method option inventory")
     need (!seen.contains o.name) "22023"
     seen := seen ++ [o.name]
@@ -203,6 +206,11 @@ def prep (s : Layout) (c : CreateIndexDefinition) : Result Unit := do
   covered (["btree","gin","brin"].contains method) "access method inventory"
   need (method == "btree" || (!c.unique && c.includes.isEmpty)) "0A000"
 
+def includeAttr (t : CatalogTable) (k : WrittenIndexKey) : Result Nat := do
+  let .column field := k.term | throw (.sql "0A000")
+  need (k.collation.isNone && k.opclass.isNone && k.nullsFirst.isNone && k.descending.isNone) "42P17"
+  return (t.columns.map Column.name).idxOf field + 1
+
 def compile (p : Profile) (tables : Catalog) (st : IndexContract.State) (s : Layout) (t : CatalogTable)
     (c : CreateIndexDefinition) (output : List OutputColumn) : Result Entry := do
   let n ← match IndexContract.indexName tables st t (intent c) with
@@ -214,10 +222,7 @@ def compile (p : Profile) (tables : Catalog) (st : IndexContract.State) (s : Lay
     need (output.getLast?.any (·.type.base == .bool)) "42804"
   let opts ← storage method c.storage
   let keys ← (c.keys.zip output).mapM (compileKey p t method)
-  let includes ← c.includes.mapM fun k => do
-    let .column field := k.term | throw (.sql "0A000")
-    need (k.collation.isNone && k.opclass.isNone && k.nullsFirst.isNone && k.descending.isNone) "42P17"
-    return (t.columns.map Column.name).idxOf field + 1
+  let includes ← c.includes.mapM (includeAttr t)
   return ⟨t.schema.getD "public",n,t.name,method,c.unique,c.nullsNotDistinct.getD false,
     keys,includes,opts,← physicalSpace s c,c.predicate.isSome⟩
 
@@ -235,12 +240,15 @@ def after (tabs : Catalog) (st : IndexContract.State) (t : CatalogTable) (e : En
   | some entry => (IndexContract.updatedTables tabs t entry, {st with indexes := st.indexes ++ [entry]})
   | none => (tabs, {st with otherRelations := st.otherRelations ++ [⟨e.schema,e.name⟩]})
 
+def immutableKey (t : CatalogTable) (fuel : Nat) (k : WrittenIndexKey) : Result Unit := do
+  if let .expression e := k.term then
+    covered (!(e matches .null | .literal (.text _))) "untyped index expression result"
+    if (variableName e).isNone then immutable t fuel e
+
 def immutableAll (t : CatalogTable) (c : CreateIndexDefinition) (fuel : Nat) : Result Unit := do
   if let some e := c.predicate then immutable t fuel e
-  for k in c.keys do
-    if let .expression e := k.term then
-      covered (!(e matches .null | .literal (.text _))) "untyped index expression result"
-      if (variableName e).isNone then immutable t fuel e
+  let _ ← c.keys.mapM (immutableKey t fuel)
+  pure ()
 
 structure Certificate (p : Profile) (tables : Catalog) (state : Option IndexContract.State) (layout : Option Layout)
     (c : CreateIndexDefinition) where

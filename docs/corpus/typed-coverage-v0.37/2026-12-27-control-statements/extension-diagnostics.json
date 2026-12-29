@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "candidate": {
+        "checked": {
+          "diagnostic": "extension.options",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.options",
+          "status": "invalid"
+        }
+      },
+      "canonical": "CREATE EXTENSION IF NOT EXISTS \"witness_1\" CASCADE CASCADE;",
+      "nativeSqlstate": "42601",
+      "prior": {
+        "checked": {
+          "diagnostic": "extension.unavailable",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.unavailable",
+          "status": "invalid"
+        }
+      },
+      "sql": "CREATE EXTENSION IF NOT EXISTS witness_1 CASCADE CASCADE"
+    },
+    {
+      "candidate": {
+        "checked": {
+          "diagnostic": "extension.options",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.options",
+          "status": "invalid"
+        }
+      },
+      "canonical": "CREATE EXTENSION \"witness_1\" SCHEMA \"public\" SCHEMA \"witness_1\";",
+      "nativeSqlstate": "42601",
+      "prior": {
+        "checked": {
+          "diagnostic": "extension.unavailable",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.unavailable",
+          "status": "invalid"
+        }
+      },
+      "sql": "CREATE EXTENSION witness_1 SCHEMA public SCHEMA witness_1"
+    },
+    {
+      "candidate": {
+        "checked": {
+          "diagnostic": "extension.options",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.options",
+          "status": "invalid"
+        }
+      },
+      "canonical": "CREATE EXTENSION \"witness_1\" VERSION 'value_1' VERSION 'value_1';",
+      "nativeSqlstate": "42601",
+      "prior": {
+        "checked": {
+          "diagnostic": "extension.unavailable",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.unavailable",
+          "status": "invalid"
+        }
+      },
+      "sql": "CREATE EXTENSION witness_1 VERSION 'value_1' VERSION 'value_1'"
+    },
+    {
+      "candidate": {
+        "checked": {
+          "diagnostic": "extension.options",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.options",
+          "status": "invalid"
+        }
+      },
+      "canonical": "CREATE EXTENSION IF NOT EXISTS \"witness_1\" VERSION 'witness_1' VERSION 'witness_1';",
+      "nativeSqlstate": "42601",
+      "prior": {
+        "checked": {
+          "diagnostic": "extension.unavailable",
+          "status": "rejected"
+        },
+        "contract": {
+          "diagnostic": "extension.unavailable",
+          "status": "invalid"
+        }
+      },
+      "sql": "CREATE EXTENSION IF NOT EXISTS witness_1 VERSION witness_1 VERSION witness_1"
+    }
+  ],
+  "pairsSha256": "beb61061ee73df4af2b64af84d50f72af4a6d59c358da5f7783b550e53b24d6a",
+  "parserSha256": "d8f46084ca0fd8f63edc541ce97fbbcb7b9f1d1af587f4fee1e5928b31d082a9",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "postgresVersion": 160015,
+  "priorParserSha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+  "priorReportSha256": "e9c09699fe4333ffd2c7dfe041f4041ec0a7d67a11a6763c273c2a2a1f2e91f5",
+  "schemaSha256": "5e423c6a4be3b69b60aa59afbe3c1883819c645f29290276d31634cdfd425e55",
+  "settled": 4
+}

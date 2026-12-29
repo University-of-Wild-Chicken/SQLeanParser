@@ -169,12 +169,19 @@ def main():
     with TemporaryDirectory() as temp:
         schema = Path(temp) / "environment.json"
         schema.write_text('{"tables":[]}')
-        for _, source, canonical, state, _ in pairs:
+        for _, source, canonical, state, deferred in pairs:
             if state == "42883" or (state in {"42P01", "42702", "42703"} and "WITH" in source.upper()):
                 for sql in (source, canonical):
                     model, _ = typed(args.binary, sql, schema)
-                    require(model["status"] == "unsupported" and "refutation" not in model,
-                            ("initial assumption escaped into an explicit snapshot", model))
+                    require("refutation" not in model, ("initial assumption escaped into an explicit snapshot", model))
+                    if state == "42883" and not deferred:
+                        name = "absent_wfn" if source == TWO_STAGE else "sum_int_randomrestart"
+                        require(model["status"] == "invalid" and model["diagnostic"]["code"] == "postgresql.42883"
+                                and model["externalConditions"] and model["querySource"] ==
+                                dict(lookup="routine-or-type", name=name, priorReason="window_query", sqlstate=state),
+                                (sql, model))
+                    else:
+                        require(model["status"] == "unsupported", (sql, model))
     with connection(args) as pg, psycopg.connect(host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1],
                                                 dbname="postgres", autocommit=True) as conn:
         require(conn.info.server_version == 160015, "PostgreSQL 16.15 required")

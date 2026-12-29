@@ -1,0 +1,2390 @@
+{
+  "baseline": false,
+  "binarySha256": "b88eb3e67a614f02614a0de0c6559715cdd83521fb4fa8084734b70c282d081f",
+  "outcomes": {
+    "00000": 4,
+    "23514": 2,
+    "2F005": 1,
+    "42601": 1,
+    "42710": 1,
+    "42804": 2
+  },
+  "pairsSha256": "3633a476ba0d988c530b4a16bdb4be0caa3ff8a780db72f20cab4c345828f2ba",
+  "postgresql": 160015,
+  "rows": [
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Install hstore 1.8 in public with its stock subscript handler before compiling the block.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "key": "a",
+          "requiresType": "hstore",
+          "scope": "Given the stock hstore subscript handler, assigning to this key of an initially NULL map stores one entry. The subsequent lookup reads that value.",
+          "stage": "inline-entry",
+          "value": "b"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "extension": "hstore",
+              "handler": "hstore_subscript_handler",
+              "name": "hstore",
+              "schema": "public",
+              "version": "1.8"
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "hstore-read",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "hstore",
+            "value": "b"
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "key": "a",
+            "requiresType": "hstore",
+            "scope": "Given the stock hstore subscript handler, assigning to this key of an initially NULL map stores one entry. The subsequent lookup reads that value.",
+            "stage": "inline-entry",
+            "value": "b"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "invocation": "unresolved",
+            "key": "a",
+            "kind": "local-entry",
+            "missingType": "hstore",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "The visible hstore type and its stock subscript handler support assignment into an initially NULL value, followed by lookup at the same key."
+            ],
+            "stage": "inline-entry",
+            "value": "b"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "175bef61fde541953ed3127e75af52585b879bb2c4562d4188dd059f653a490a",
+      "line": 387,
+      "observation": {
+        "handler": "hstore_subscript_handler",
+        "kind": "hstore",
+        "state": null,
+        "stock": "42704",
+        "type": "hstore",
+        "value": "b",
+        "version": "1.8"
+      },
+      "renamed": false,
+      "source": "contrib/hstore/sql/hstore.sql",
+      "sqlSha256": "686596d912b6796b6acafab3cbd8a338377e8f774dd946cc5f61e976b9105443"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "directContract": {
+          "assignments": [
+            {
+              "field": "c3",
+              "reads": [
+                "c3"
+              ],
+              "type": "text"
+            }
+          ],
+          "conditions": [
+            "One compatible typing of the NEW assignments under stock integer and text operators. Actual values, overflow and row effects are external."
+          ],
+          "kind": "trigger-fields",
+          "obligations": [
+            "Supply the firing site and relation. Recheck the body and each writable target and source field against its descriptor."
+          ],
+          "stage": "trigger-descriptor"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 3F000. In a separate fresh PostgreSQL 16.15 database add the displayed schema and compile this same declaration there with check_function_bodies enabled.",
+          "Use bootstrap privileges, stock PL/pgSQL and settings, effective search path pg_catalog, public, a fresh signature even for OR REPLACE, sufficient resources and no competing objects, hooks or concurrent changes.",
+          "Fire this function once at depth one as BEFORE INSERT FOR EACH ROW on public.probe with the displayed writable nullable text field, no other triggers, arguments or transition tables.",
+          "Use stock text concatenation. NEW receives the suffix on non-NULL input and preserves NULL. Input and result must be valid PostgreSQL UTF8 text without NUL, at most 1073741819 bytes, with both row images fitting the tuple limits. The result stops at RETURN NEW."
+        ],
+        "independentBody": {
+          "append": "_trig_update",
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "field": "c3",
+          "scope": "On a BEFORE INSERT row firing with this writable text field, return NEW with the suffix appended to non-NULL field values and NULL preserved.",
+          "stage": "on-entry"
+        },
+        "installedBody": {
+          "environment": {
+            "tables": [
+              {
+                "columns": [
+                  {
+                    "name": "c3",
+                    "nullable": true,
+                    "type": "text"
+                  }
+                ],
+                "exposeUnqualified": true,
+                "name": "probe",
+                "schema": "public"
+              }
+            ],
+            "triggerInvocation": {
+              "operation": "insert",
+              "rowLevel": true,
+              "schema": "public",
+              "table": "probe",
+              "timing": "before"
+            }
+          },
+          "field": "c3",
+          "initialSqlstate": "3F000",
+          "kind": "trigger-append",
+          "nullPreserved": true,
+          "returns": "NEW",
+          "routine": "f_brtrig",
+          "schema": "S 1",
+          "sqlstate": null,
+          "suffix": "_trig_update",
+          "validated": true
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_field_assignment",
+            "message": "Expected a writable record variable"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "append": "_trig_update",
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "field": "c3",
+            "scope": "On a BEFORE INSERT row firing with this writable text field, return NEW with the suffix appended to non-NULL field values and NULL preserved.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Successful compilation in the supplied catalog, stock SQL resolution and no concurrent changes.",
+              "Privileges, resources, the specified firing or invocation and success of external operations are required."
+            ],
+            "field": "c3",
+            "invocation": "unresolved",
+            "kind": "trigger-append",
+            "obligations": [
+              "Supply a BEFORE INSERT row trigger context and a writable NEW image without transition relations.",
+              "The named field accepts unmodified text. The stock concatenation preserves NULL."
+            ],
+            "stage": "on-entry",
+            "suffix": "_trig_update"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "956e0b58053d64c0c50391b417413eaacf08c9e36806c3f962e3f95c42415990",
+      "line": 1462,
+      "observation": {
+        "calls": [
+          {
+            "input": null,
+            "result": null
+          },
+          {
+            "input": "",
+            "result": "_trig_update"
+          },
+          {
+            "input": "abc",
+            "result": "abc_trig_update"
+          },
+          {
+            "input": "\u96ea",
+            "result": "\u96ea_trig_update"
+          }
+        ],
+        "compiled": true,
+        "field": "c3",
+        "function": "f_brtrig",
+        "kind": "append",
+        "schema": "S 1",
+        "state": null,
+        "stock": "3F000",
+        "suffix": "_trig_update"
+      },
+      "renamed": false,
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "afa66966a1514ba1895a0cd3dc00c2b0e82d6714a71bbc1dc605943167f3b707"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "directContract": {
+          "assignments": [
+            {
+              "field": "notes",
+              "reads": [
+                "notes"
+              ],
+              "type": "text"
+            }
+          ],
+          "conditions": [
+            "One compatible typing of the NEW assignments under stock integer and text operators. Actual values, overflow and row effects are external."
+          ],
+          "kind": "trigger-fields",
+          "obligations": [
+            "Supply the firing site and relation. Recheck the body and each writable target and source field against its descriptor."
+          ],
+          "stage": "trigger-descriptor"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The initial CREATE fails with 3F000. In a separate fresh PostgreSQL 16.15 database add the displayed schema and compile this same declaration there with check_function_bodies enabled.",
+          "Use bootstrap privileges, stock PL/pgSQL and settings, effective search path pg_catalog, public, a fresh signature even for OR REPLACE, sufficient resources and no competing objects, hooks or concurrent changes.",
+          "Fire this function once at depth one as BEFORE INSERT FOR EACH ROW on public.probe with the displayed writable nullable text field, no other triggers, arguments or transition tables.",
+          "Use stock text concatenation. NEW receives the suffix on non-NULL input and preserves NULL. Input and result must be valid PostgreSQL UTF8 text without NUL, at most 1073741819 bytes, with both row images fitting the tuple limits. The result stops at RETURN NEW."
+        ],
+        "independentBody": {
+          "append": "_v2",
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "field": "notes",
+          "scope": "On a BEFORE INSERT row firing with this writable text field, return NEW with the suffix appended to non-NULL field values and NULL preserved.",
+          "stage": "on-entry"
+        },
+        "installedBody": {
+          "environment": {
+            "tables": [
+              {
+                "columns": [
+                  {
+                    "name": "notes",
+                    "nullable": true,
+                    "type": "text"
+                  }
+                ],
+                "exposeUnqualified": true,
+                "name": "probe",
+                "schema": "public"
+              }
+            ],
+            "triggerInvocation": {
+              "operation": "insert",
+              "rowLevel": true,
+              "schema": "public",
+              "table": "probe",
+              "timing": "before"
+            }
+          },
+          "field": "notes",
+          "initialSqlstate": "3F000",
+          "kind": "trigger-append",
+          "nullPreserved": true,
+          "returns": "NEW",
+          "routine": "add_note",
+          "schema": "Team Space",
+          "sqlstate": null,
+          "suffix": "_v2",
+          "validated": true
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_field_assignment",
+            "message": "Expected a writable record variable"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "append": "_v2",
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "field": "notes",
+            "scope": "On a BEFORE INSERT row firing with this writable text field, return NEW with the suffix appended to non-NULL field values and NULL preserved.",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Successful compilation in the supplied catalog, stock SQL resolution and no concurrent changes.",
+              "Privileges, resources, the specified firing or invocation and success of external operations are required."
+            ],
+            "field": "notes",
+            "invocation": "unresolved",
+            "kind": "trigger-append",
+            "obligations": [
+              "Supply a BEFORE INSERT row trigger context and a writable NEW image without transition relations.",
+              "The named field accepts unmodified text. The stock concatenation preserves NULL."
+            ],
+            "stage": "on-entry",
+            "suffix": "_v2"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "f3ec7583b9c859234b9b9bb4950f26ffa452ec3c908354cc5ec6721994e49ca1",
+      "line": 1462,
+      "observation": {
+        "calls": [
+          {
+            "input": null,
+            "result": null
+          },
+          {
+            "input": "",
+            "result": "_v2"
+          },
+          {
+            "input": "abc",
+            "result": "abc_v2"
+          },
+          {
+            "input": "\u96ea",
+            "result": "\u96ea_v2"
+          }
+        ],
+        "compiled": true,
+        "field": "notes",
+        "function": "add_note",
+        "kind": "append",
+        "schema": "Team Space",
+        "state": null,
+        "stock": "3F000",
+        "suffix": "_v2"
+      },
+      "renamed": true,
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "8576baacf21ecd87ec4bed842885ff659f232bb72279c332dd503bed17e3a467"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "The first CREATE EXTENSION finds the extension already installed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The initial CREATE fails with 3F000. In a separate fresh PostgreSQL 16.15 database add the displayed schema and compile this same declaration there with check_function_bodies enabled.",
+          "Use bootstrap privileges, stock PL/pgSQL and settings, effective search path pg_catalog, public, a fresh signature even for OR REPLACE, sufficient resources and no competing objects, hooks or concurrent changes.",
+          "Execution reaches this body after successful compilation. Use stock PL/pgSQL, casts, operators and settings, sufficient resources and no hooks or concurrent changes.",
+          "The named extension is already installed. The first CREATE runs before any subsequent installation or update.",
+          "The current transaction is writable. The call runs outside parallel mode with no interfering event triggers.",
+          "The named extension is installed before the call, preserving the function. Use the qualified function and any int4 or SQL NULL. The first unguarded CREATE EXTENSION fails before any later command."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "installed": "seg",
+          "scope": "Under a writable superuser invocation with the named extension already installed, the first CREATE EXTENSION fails before any later commands.",
+          "sqlstate": "42710",
+          "stage": "on-entry"
+        },
+        "installedBody": {
+          "environment": {
+            "plpgsqlEntry": {
+              "installedExtension": "seg"
+            },
+            "tables": []
+          },
+          "extension": "seg",
+          "initialSqlstate": "3F000",
+          "kind": "extension-conflict",
+          "reachedCommands": 1,
+          "routine": "exfun",
+          "schema": "regress_seg_schema",
+          "sqlstate": "42710",
+          "validated": true,
+          "version": "1.2"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_install_inventory",
+            "message": "The following statement needs the extension's post-install schema"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "installed": "seg",
+            "scope": "Under a writable superuser invocation with the named extension already installed, the first CREATE EXTENSION fails before any later commands.",
+            "sqlstate": "42710",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Successful compilation in the supplied catalog, stock SQL resolution and no concurrent changes.",
+              "Privileges, resources, the specified firing or invocation and success of external operations are required."
+            ],
+            "error": "42710",
+            "extension": "seg",
+            "invocation": "unresolved",
+            "kind": "extension-conflict",
+            "obligations": [
+              "The extension is already installed before the first utility. That command fails and no subsequent command is reached."
+            ],
+            "stage": "on-entry",
+            "version": "1.2"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "2e31b2358ec5105139f3edaa090a8dd0114ad57eb3026b190effc67806123cfb",
+      "line": 11,
+      "observation": {
+        "compiled": true,
+        "extension": "seg",
+        "function": "exfun",
+        "installedVersion": "1.4",
+        "kind": "seg",
+        "requestedVersion": "1.2",
+        "schema": "regress_seg_schema",
+        "state": "42710",
+        "stock": "3F000"
+      },
+      "renamed": false,
+      "source": "contrib/seg/sql/security.sql",
+      "sqlSha256": "6090e93a0badae5ebe4ef9bfce344bc441519251a91af4070dc2e8f88d96b332"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "The first CREATE EXTENSION finds the extension already installed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The initial CREATE fails with 3F000. In a separate fresh PostgreSQL 16.15 database add the displayed schema and compile this same declaration there with check_function_bodies enabled.",
+          "Use bootstrap privileges, stock PL/pgSQL and settings, effective search path pg_catalog, public, a fresh signature even for OR REPLACE, sufficient resources and no competing objects, hooks or concurrent changes.",
+          "Execution reaches this body after successful compilation. Use stock PL/pgSQL, casts, operators and settings, sufficient resources and no hooks or concurrent changes.",
+          "The named extension is already installed. The first CREATE runs before any subsequent installation or update.",
+          "The current transaction is writable. The call runs outside parallel mode with no interfering event triggers.",
+          "The named extension is installed before the call, preserving the function. Use the qualified function and any int4 or SQL NULL. The first unguarded CREATE EXTENSION fails before any later command."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "installed": "seg",
+          "scope": "Under a writable superuser invocation with the named extension already installed, the first CREATE EXTENSION fails before any later commands.",
+          "sqlstate": "42710",
+          "stage": "on-entry"
+        },
+        "installedBody": {
+          "environment": {
+            "plpgsqlEntry": {
+              "installedExtension": "seg"
+            },
+            "tables": []
+          },
+          "extension": "seg",
+          "initialSqlstate": "3F000",
+          "kind": "extension-conflict",
+          "reachedCommands": 1,
+          "routine": "run_ext",
+          "schema": "new_seg",
+          "sqlstate": "42710",
+          "validated": true,
+          "version": "1.2"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_install_inventory",
+            "message": "The following statement needs the extension's post-install schema"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "installed": "seg",
+            "scope": "Under a writable superuser invocation with the named extension already installed, the first CREATE EXTENSION fails before any later commands.",
+            "sqlstate": "42710",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Successful compilation in the supplied catalog, stock SQL resolution and no concurrent changes.",
+              "Privileges, resources, the specified firing or invocation and success of external operations are required."
+            ],
+            "error": "42710",
+            "extension": "seg",
+            "invocation": "unresolved",
+            "kind": "extension-conflict",
+            "obligations": [
+              "The extension is already installed before the first utility. That command fails and no subsequent command is reached."
+            ],
+            "stage": "on-entry",
+            "version": "1.2"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "5c1f1de33451c4055395515776bba00c26d1d98f5229e6c74c90649427812606",
+      "line": 11,
+      "observation": {
+        "compiled": true,
+        "extension": "seg",
+        "function": "run_ext",
+        "installedVersion": "1.4",
+        "kind": "seg",
+        "requestedVersion": "1.2",
+        "schema": "new_seg",
+        "state": "42710",
+        "stock": "3F000"
+      },
+      "renamed": true,
+      "source": "contrib/seg/sql/security.sql",
+      "sqlSha256": "490a2b8d37f0ef705ecd507d4a000497f60348ae08ddd5057707a4bff17be205"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.2F005",
+          "message": "The fired trigger reaches its end without RETURN."
+        },
+        "directContract": {
+          "conditionalSqlstate": "2F005",
+          "conditions": [
+            "The supplied pg_trigger entry is installed and fires once at the supplied depth. Its ordinary table has exactly the listed live, writable attributes, with no dropped, generated or system fields in the images.",
+            "OLD and NEW are the images at entry. Assume PostgreSQL 16.15 stock built-ins, operators and output settings, deterministic bytewise text comparison, ISO date output, the firing relation visible under its unqualified name for regclass output, regular trigger execution and no shadowing or intervening changes.",
+            "The optional target is a separate, fully visible ordinary public heap. Its rows are complete, with no policies, checks, triggers, rules or other dependencies. The caller may read and write it. The row sequence is compared as a multiset. Absent targets are missing from every visible schema. A missing function needs the closed routine registry and a separate absence observation. The result stops at the trigger boundary, before any subsequent triggers, checks, rules, routing or transaction outcome."
+          ],
+          "control": [],
+          "kind": "trigger-transfer",
+          "obligations": [
+            "Supply the trigger site, binding, depth and exact OLD and NEW images.",
+            "Establish types and values of each reached expression. Supply complete rows for a reached secondary heap or attest to a missing target. Function absence requires its own witness."
+          ],
+          "stage": "trigger-firing"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The initial CREATE fails with 3F000. In a separate fresh PostgreSQL 16.15 database add the displayed schema and compile this same declaration there with check_function_bodies enabled.",
+          "Use bootstrap privileges, stock PL/pgSQL and settings, effective search path pg_catalog, public, a fresh signature even for OR REPLACE, sufficient resources and no competing objects, hooks or concurrent changes.",
+          "Every entry to this data-trigger body under stock PL/pgSQL runs to the end without a RETURN. The result is independent of trigger arguments, row images, timing and event.",
+          "This body judgment does not assert successful registration, a triggering statement or an actual firing. Assume ordinary built-in operations and sufficient resources."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresComposite": null,
+          "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+          "sqlstate": "2F005",
+          "stage": "on-entry"
+        },
+        "installedBody": {
+          "firing": {
+            "control": [],
+            "frameUnchanged": true,
+            "scope": "every-entry",
+            "sqlstate": "2F005",
+            "stage": "trigger-firing"
+          },
+          "initialSqlstate": "3F000",
+          "kind": "trigger-end",
+          "routine": "trig",
+          "schema": "addr_nsp",
+          "sqlstate": "2F005",
+          "validated": true
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_plpgsql_fallthrough",
+            "message": "The function can reach its end without an explicit scalar RETURN"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresComposite": null,
+            "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+            "sqlstate": "2F005",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "2F005",
+            "invocation": "unresolved",
+            "kind": "trigger-end",
+            "obligations": [
+              "Supply the creation namespace and invoke as a data trigger. Reaching the end without RETURN is an error."
+            ],
+            "stage": "on-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "ac528510a5470eac1fd5ffe3b9ff68ff8114bb5101de0ac12c15582aa7e65727",
+      "line": 36,
+      "observation": {
+        "compiled": true,
+        "function": "trig",
+        "insertedRows": 0,
+        "kind": "fallthrough",
+        "schema": "addr_nsp",
+        "skippedState": null,
+        "state": "2F005",
+        "stock": "3F000"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/object_address.sql",
+      "sqlSha256": "2b78d77592d5e6a6ecab304de138e15cf29fa1749d1f6de3d3398a9cc0333390"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.2F005",
+          "message": "The fired trigger reaches its end without RETURN."
+        },
+        "directContract": {
+          "conditionalSqlstate": "2F005",
+          "conditions": [
+            "The supplied pg_trigger entry is installed and fires once at the supplied depth. Its ordinary table has exactly the listed live, writable attributes, with no dropped, generated or system fields in the images.",
+            "OLD and NEW are the images at entry. Assume PostgreSQL 16.15 stock built-ins, operators and output settings, deterministic bytewise text comparison, ISO date output, the firing relation visible under its unqualified name for regclass output, regular trigger execution and no shadowing or intervening changes.",
+            "The optional target is a separate, fully visible ordinary public heap. Its rows are complete, with no policies, checks, triggers, rules or other dependencies. The caller may read and write it. The row sequence is compared as a multiset. Absent targets are missing from every visible schema. A missing function needs the closed routine registry and a separate absence observation. The result stops at the trigger boundary, before any subsequent triggers, checks, rules, routing or transaction outcome."
+          ],
+          "control": [],
+          "kind": "trigger-transfer",
+          "obligations": [
+            "Supply the trigger site, binding, depth and exact OLD and NEW images.",
+            "Establish types and values of each reached expression. Supply complete rows for a reached secondary heap or attest to a missing target. Function absence requires its own witness."
+          ],
+          "stage": "trigger-firing"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The initial CREATE fails with 3F000. In a separate fresh PostgreSQL 16.15 database add the displayed schema and compile this same declaration there with check_function_bodies enabled.",
+          "Use bootstrap privileges, stock PL/pgSQL and settings, effective search path pg_catalog, public, a fresh signature even for OR REPLACE, sufficient resources and no competing objects, hooks or concurrent changes.",
+          "Every entry to this data-trigger body under stock PL/pgSQL runs to the end without a RETURN. The result is independent of trigger arguments, row images, timing and event.",
+          "This body judgment does not assert successful registration, a triggering statement or an actual firing. Assume ordinary built-in operations and sufficient resources."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresComposite": null,
+          "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+          "sqlstate": "2F005",
+          "stage": "on-entry"
+        },
+        "installedBody": {
+          "firing": {
+            "control": [],
+            "frameUnchanged": true,
+            "scope": "every-entry",
+            "sqlstate": "2F005",
+            "stage": "trigger-firing"
+          },
+          "initialSqlstate": "3F000",
+          "kind": "trigger-end",
+          "routine": "f",
+          "schema": "alt_name",
+          "sqlstate": "2F005",
+          "validated": true
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_plpgsql_fallthrough",
+            "message": "The function can reach its end without an explicit scalar RETURN"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresComposite": null,
+            "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+            "sqlstate": "2F005",
+            "stage": "on-entry"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "2F005",
+            "invocation": "unresolved",
+            "kind": "trigger-end",
+            "obligations": [
+              "Supply the creation namespace and invoke as a data trigger. Reaching the end without RETURN is an error."
+            ],
+            "stage": "on-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "9c5aa9143f0b7e62bc030594e7defedecf3a0cbc6cf6bef325d9955a5686a055",
+      "line": 36,
+      "observation": {
+        "compiled": true,
+        "function": "f",
+        "insertedRows": 0,
+        "kind": "fallthrough",
+        "schema": "alt_name",
+        "skippedState": null,
+        "state": "2F005",
+        "stock": "3F000"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/object_address.sql",
+      "sqlSha256": "e22e1fcbde7bf99edb35153376f74118e0475e5cb391824e7b586b15f68b8803"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Install a public composite with exactly two live integer attributes a and b. Set plpgsql.extra_errors to strict_multi_assignment before compiling the block.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "test_01",
+          "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+          "selectWidths": [
+            2,
+            3
+          ],
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "attributeOids": [
+                23,
+                23
+              ],
+              "name": "test_01",
+              "schema": "public",
+              "strictMultiAssignment": true,
+              "typmods": [
+                -1,
+                -1
+              ]
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "record-into",
+            "sqlstate": "42804",
+            "stage": "inline-entry",
+            "type": "test_01",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "test_01",
+            "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+            "selectWidths": [
+              2,
+              3
+            ],
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "42804",
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "test_01",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Supply a live integer descriptor and strict_multi_assignment mode. Strict mode fails at the first unequal width. Default mode permits truncation or NULL padding."
+            ],
+            "selectWidths": [
+              2,
+              3
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "fc50d71be54b76428a78a8a11be16805ecd86ed47b94d91c5dabb3fdcefab980",
+      "line": 2686,
+      "observation": {
+        "attributes": [
+          "a",
+          "b"
+        ],
+        "failedWrite": 2,
+        "kind": "record",
+        "relaxedState": null,
+        "state": "42804",
+        "stock": "42704",
+        "strictMultiAssignment": true,
+        "type": "test_01"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "60392a413ebcd9181e3274ee25b7d1491972ac3fb5e1c3e7903fb4e3aa37e0aa"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Install a public composite with exactly two live integer attributes a and b. Set plpgsql.extra_errors to strict_multi_assignment before compiling the block.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "alt_type",
+          "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+          "selectWidths": [
+            2,
+            3
+          ],
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "attributeOids": [
+                23,
+                23
+              ],
+              "name": "alt_type",
+              "schema": "public",
+              "strictMultiAssignment": true,
+              "typmods": [
+                -1,
+                -1
+              ]
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "record-into",
+            "sqlstate": "42804",
+            "stage": "inline-entry",
+            "type": "alt_type",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "alt_type",
+            "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+            "selectWidths": [
+              2,
+              3
+            ],
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "42804",
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "alt_type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Supply a live integer descriptor and strict_multi_assignment mode. Strict mode fails at the first unequal width. Default mode permits truncation or NULL padding."
+            ],
+            "selectWidths": [
+              2,
+              3
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "0739fd031fa813cd12ec8bc66c4762aaf65500205148de7122b1560d94585d25",
+      "line": 2686,
+      "observation": {
+        "attributes": [
+          "a",
+          "b"
+        ],
+        "failedWrite": 2,
+        "kind": "record",
+        "relaxedState": null,
+        "state": "42804",
+        "stock": "42704",
+        "strictMultiAssignment": true,
+        "type": "alt_type"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "9591494be6fa1342ef5b7381b1ef8fe03df3011ead5fb1e031a88a618571b4d1"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Install a public composite with exactly two live integer attributes a and b. Set plpgsql.extra_errors to strict_multi_assignment before compiling the block.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "test_01",
+          "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+          "selectWidths": [
+            1
+          ],
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "attributeOids": [
+                23,
+                23
+              ],
+              "name": "test_01",
+              "schema": "public",
+              "strictMultiAssignment": true,
+              "typmods": [
+                -1,
+                -1
+              ]
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 1,
+            "rule": "record-into",
+            "sqlstate": "42804",
+            "stage": "inline-entry",
+            "type": "test_01",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "test_01",
+            "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+            "selectWidths": [
+              1
+            ],
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "42804",
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "test_01",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Supply a live integer descriptor and strict_multi_assignment mode. Strict mode fails at the first unequal width. Default mode permits truncation or NULL padding."
+            ],
+            "selectWidths": [
+              1
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "5fead7b0b8d3549acd360ecf01c205c5b0c6a871060f9d45800788104a2b603f",
+      "line": 2696,
+      "observation": {
+        "attributes": [
+          "a",
+          "b"
+        ],
+        "failedWrite": 1,
+        "kind": "record",
+        "relaxedState": null,
+        "state": "42804",
+        "stock": "42704",
+        "strictMultiAssignment": true,
+        "type": "test_01"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "ac7489b9e9cdd7886568fa43d1469c49e84f88220e5b432278f8cb8ff16f7350"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42804",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Install a public composite with exactly two live integer attributes a and b. Set plpgsql.extra_errors to strict_multi_assignment before compiling the block.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "alt_type",
+          "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+          "selectWidths": [
+            1
+          ],
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "attributeOids": [
+                23,
+                23
+              ],
+              "name": "alt_type",
+              "schema": "public",
+              "strictMultiAssignment": true,
+              "typmods": [
+                -1,
+                -1
+              ]
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 1,
+            "rule": "record-into",
+            "sqlstate": "42804",
+            "stage": "inline-entry",
+            "type": "alt_type",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "alt_type",
+            "scope": "Given an integer row type and plpgsql.extra_errors including strict_multi_assignment, the first width unequal to its live column count fails with 42804.",
+            "selectWidths": [
+              1
+            ],
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "42804",
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "alt_type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Supply a live integer descriptor and strict_multi_assignment mode. Strict mode fails at the first unequal width. Default mode permits truncation or NULL padding."
+            ],
+            "selectWidths": [
+              1
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "af3705c15173ec784a5db1cbe5f2fb0d8c4984fdf0ce02dc7334fc42fe468a7d",
+      "line": 2696,
+      "observation": {
+        "attributes": [
+          "a",
+          "b"
+        ],
+        "failedWrite": 1,
+        "kind": "record",
+        "relaxedState": null,
+        "state": "42804",
+        "stock": "42704",
+        "strictMultiAssignment": true,
+        "type": "alt_type"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "8221efd402210dfeb8a19ce479596e1a6f9682c01b3dd1059baa65fe8aa021bc"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": false,
+          "checkedValues": [
+            1
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "plpgsql_domain",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 23,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "positive-check",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "plpgsql_domain",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": false,
+            "checkedValues": [
+              1
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "plpgsql_domain",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 23,
+            "checks": [
+              1
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": null,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "plpgsql_domain",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "f2fba99a1c14e8cf7822a1a2dc92c207bcc11172413a9822d4e5558ac3daeede",
+      "line": 4350,
+      "observation": {
+        "baseOid": 23,
+        "failedWrite": null,
+        "kind": "domain",
+        "predicateCalls": 2,
+        "state": null,
+        "stock": "42704",
+        "type": "plpgsql_domain"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "b0043a6c4b94bff03ee92fbac67ccf058820ee7555ac7300e58d184df1f4f1a1"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": false,
+          "checkedValues": [
+            1
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "alt_type",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 23,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "alt_type"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "positive-check",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "alt_type",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": false,
+            "checkedValues": [
+              1
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "alt_type",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 23,
+            "checks": [
+              1
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": null,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "alt_type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "1db2b7dab51f27b5512691c436ba6bdf7712a64231b2e28e941b690c506b7fa1",
+      "line": 4350,
+      "observation": {
+        "baseOid": 23,
+        "failedWrite": null,
+        "kind": "domain",
+        "predicateCalls": 2,
+        "state": null,
+        "stock": "42704",
+        "type": "alt_type"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "fdf701d1529f72bb3d2879a1bf0d03be74531f3ded2842fce8bd90ce3fc706d1"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.23514",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": false,
+          "checkedValues": [
+            1,
+            0
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "plpgsql_domain",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 23,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "positive-check",
+            "sqlstate": "23514",
+            "stage": "inline-entry",
+            "type": "plpgsql_domain",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": false,
+            "checkedValues": [
+              1,
+              0
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "plpgsql_domain",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 23,
+            "checks": [
+              1,
+              0
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": 2,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "plpgsql_domain",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "de24832940c56da981ba3ba894ea6e450956a9eac99b58d7a38a7429608ed8ef",
+      "line": 4357,
+      "observation": {
+        "baseOid": 23,
+        "failedWrite": 2,
+        "kind": "domain",
+        "predicateCalls": 2,
+        "state": "23514",
+        "stock": "42704",
+        "type": "plpgsql_domain"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "a207b44da9803b8a6761ec89c1e32b6e6bd0ab8942cfc02e304ad13132356923"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.23514",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": false,
+          "checkedValues": [
+            1,
+            0
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "alt_type",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 23,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "alt_type"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "positive-check",
+            "sqlstate": "23514",
+            "stage": "inline-entry",
+            "type": "alt_type",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": false,
+            "checkedValues": [
+              1,
+              0
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "alt_type",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 23,
+            "checks": [
+              1,
+              0
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": 2,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "alt_type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "3b042f5f53cab90a92065b60ce6e5664499098a4af9fb93c2f29736c011a24dd",
+      "line": 4357,
+      "observation": {
+        "baseOid": 23,
+        "failedWrite": 2,
+        "kind": "domain",
+        "predicateCalls": 2,
+        "state": "23514",
+        "stock": "42704",
+        "type": "alt_type"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "5d9703841e81c5dfbc83d42f3c8f2a34c62e1c3befed28d1ca4625545c20693b"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": true,
+          "checkedValues": [
+            1,
+            1
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "plpgsql_arr_domain",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 1007,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_arr_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "positive-check",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "plpgsql_arr_domain",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": true,
+            "checkedValues": [
+              1,
+              1
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "plpgsql_arr_domain",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 1007,
+            "checks": [
+              1,
+              1
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": null,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "plpgsql_arr_domain",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "64c382755dac5aca95960a13319362159cdfe308a32c3fa6734b523a8836a380",
+      "line": 4372,
+      "observation": {
+        "baseOid": 1007,
+        "failedWrite": null,
+        "kind": "array",
+        "predicateCalls": 3,
+        "state": null,
+        "stock": "42704",
+        "type": "plpgsql_arr_domain"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "6a8a75289923f7883f756ff0d3d64a0411ed71e72d34f5582417bf9c73f3826b"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": true,
+          "checkedValues": [
+            1,
+            1
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "alt_type",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 1007,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "alt_type"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": null,
+            "rule": "positive-check",
+            "sqlstate": null,
+            "stage": "inline-entry",
+            "type": "alt_type",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": true,
+            "checkedValues": [
+              1,
+              1
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "alt_type",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 1007,
+            "checks": [
+              1,
+              1
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": null,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "alt_type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid"
+      },
+      "canonicalSha256": "7b9e3b7f40187d66144f63269852dd9d6c85b219dfeab7011c8348e45ca5a954",
+      "line": 4372,
+      "observation": {
+        "baseOid": 1007,
+        "failedWrite": null,
+        "kind": "array",
+        "predicateCalls": 3,
+        "state": null,
+        "stock": "42704",
+        "type": "alt_type"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "407b4c39a8a4bf888f62fde304b88e02368e4f1dcf2e7f7ab69bcb223b7e13ef"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.23514",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": true,
+          "checkedValues": [
+            1,
+            0
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "plpgsql_arr_domain",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 1007,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "plpgsql_arr_domain"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "positive-check",
+            "sqlstate": "23514",
+            "stage": "inline-entry",
+            "type": "plpgsql_arr_domain",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": true,
+            "checkedValues": [
+              1,
+              0
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "plpgsql_arr_domain",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 1007,
+            "checks": [
+              1,
+              0
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": 2,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "plpgsql_arr_domain",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "a828db5b580f110248e4f77cb69952239febd04b096d74fabe59000dc9b0038f",
+      "line": 4380,
+      "observation": {
+        "baseOid": 1007,
+        "failedWrite": 2,
+        "kind": "array",
+        "predicateCalls": 2,
+        "state": "23514",
+        "stock": "42704",
+        "type": "plpgsql_arr_domain"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "ac7e029f61c768877a8de8d062db45794232cdfe0732f625572d476c5758d7f5"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.23514",
+          "message": "The supplied local type rejects this conversion or assignment"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "In the initial database the inline handler rejects the block with 42704. The body judgment recompiles the unchanged text in a separate fresh UTF8 PostgreSQL 16.15 database with bootstrap access, default search path and no competing objects.",
+          "Register the displayed immutable predicate with check_function_bodies enabled, then install the named nullable domain with one CHECK calling that predicate on VALUE. Write positions count explicit initializers and assignments, excluding an implicit NULL.",
+          "After successful compilation the supplied public type and all layers of its description are visible with no shadowing. Each supplied domain layer is nullable with no defaults or extra constraints. Composite descriptors contain every field in order with no dropped attributes.",
+          "PostgreSQL 16.15 uses stock casts, operators, privileges and PL/pgSQL settings except the supplied strict_multi_assignment flag. No conflicting casts, hooks or resource failures interfere. Each supplied predicate is installed as written and takes VALUE as its sole argument for one CHECK. An hstore binding denotes the stock extension, handler and operators. Notice delivery succeeds."
+        ],
+        "independentBody": {
+          "array": true,
+          "checkedValues": [
+            1,
+            0
+          ],
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresType": "alt_type",
+          "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+          "stage": "inline-entry"
+        },
+        "installedBody": {
+          "compiled": true,
+          "environment": {
+            "plpgsqlLocalBinding": {
+              "baseOid": 1007,
+              "checks": [
+                "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+              ],
+              "default": null,
+              "layers": [
+                "alt_type"
+              ],
+              "notNull": false,
+              "schema": "public",
+              "typmod": -1
+            },
+            "tables": []
+          },
+          "initialSqlstate": "42704",
+          "kind": "inline-local",
+          "resolvedLocal": {
+            "failedWrite": 2,
+            "rule": "positive-check",
+            "sqlstate": "23514",
+            "stage": "inline-entry",
+            "type": "alt_type",
+            "value": null
+          }
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "plpgsql_local_type",
+            "message": "The variable type requires additional PostgreSQL type rules"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "array": true,
+            "checkedValues": [
+              1,
+              0
+            ],
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresType": "alt_type",
+            "scope": "Given a nullable integer or integer array domain checking only positivity of the scalar or first cell, the first zero fails with 23514.",
+            "stage": "inline-entry"
+          },
+          "profile": "sqlean-pg16-plpgsql-block-v0.1",
+          "staticContract": {
+            "baseOid": 1007,
+            "checks": [
+              1,
+              0
+            ],
+            "conditions": [
+              "Stock PostgreSQL 16.15 PL/pgSQL, unshadowed operators and no interfering hooks.",
+              "An entry judgment requires successful compilation and sufficient privileges and resources in the indicated environment."
+            ],
+            "error": "23514",
+            "failedWrite": 2,
+            "invocation": "unresolved",
+            "kind": "local-entry",
+            "missingType": "alt_type",
+            "obligations": [
+              "Resolve the missing local type before executing the first statement.",
+              "Use a nullable domain over the indicated base without a default. The only check requires a positive integer or a positive first element."
+            ],
+            "stage": "inline-entry"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "f1de29e9c348a80d754ee6834854d35000fb365a9c496c33cac2b1cf24d875d6",
+      "line": 4380,
+      "observation": {
+        "baseOid": 1007,
+        "failedWrite": 2,
+        "kind": "array",
+        "predicateCalls": 2,
+        "state": "23514",
+        "stock": "42704",
+        "type": "alt_type"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "bb5e3d82b5e3e956d891d683fef667570bc1d7240f0cac39a2bfa481e7c3e3ba"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "GET DIAGNOSTICS requires a scalar target."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Resolve the named input as the displayed standalone public composite with one integer field. No table, domain or shadowing type is present.",
+          "PostgreSQL 16.15 reaches PL/pgSQL compilation of this definition with stock settings and no earlier errors. No body statement executes.",
+          "The initial CREATE fails with 42704. Use a separate fresh database with effective search path pg_catalog, public, bootstrap access, sufficient resources and no interfering hooks.",
+          "With check_function_bodies on, CREATE fails at validation. With it off, CREATE stores the same source. A call reaching compilation of that unchanged definition fails at the same target.",
+          "For the scalar control alone, replace the composite in a separate fresh database with a nullable domain over int4 without constraints or defaults. CREATE with validation enabled succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresComposite": "wslot",
+          "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+          "sqlstate": "42601",
+          "stage": "compilation"
+        },
+        "installedBody": {
+          "deferredRegistration": "valid",
+          "domainControl": {
+            "baseTypeOid": 23,
+            "compiled": true
+          },
+          "environment": {
+            "plpgsqlCompositeTypes": [
+              {
+                "columns": [
+                  {
+                    "name": "i",
+                    "type": "integer"
+                  }
+                ],
+                "exposeUnqualified": true,
+                "name": "wslot",
+                "schema": "public"
+              }
+            ],
+            "tables": []
+          },
+          "firstCompilation": "postgresql.42601",
+          "item": "ROW_COUNT",
+          "sqlstate": "42601",
+          "stage": "compilation",
+          "target": "x",
+          "validator": "postgresql.42601"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresComposite": "wslot",
+            "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+            "sqlstate": "42601",
+            "stage": "compilation"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Fresh PostgreSQL 16.15 with an empty public schema, default search path, stock built-ins, PL/pgSQL and no interfering hooks.",
+              "The synthetic OID illustrates signature substitution only. It makes no prediction of the assigned OID, successful validation or invocation."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "input-binding",
+            "missingType": "wslot",
+            "obligations": [
+              "Supply a visible ordinary type for the first argument and every repeated occurrence. Recheck the complete signature in the supplied catalog.",
+              "For the composite counterexample enable validator checks. A row is not a scalar GET DIAGNOSTICS destination (42601).",
+              "For execution claims require successful registration and compilation, permissions, well-typed values, stock resolution and sufficient resources."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "routine": "fx",
+            "rule": "diagnostic",
+            "signatureExample": {
+              "composite": true,
+              "inputs": [
+                100000
+              ],
+              "oid": 100000,
+              "result": 2278,
+              "returnsSet": false
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "916f3a2273487473f615687ba70709d2e2d6b08907398b78ffbf4d8e1d22dfbf",
+      "line": 4752,
+      "observation": {
+        "attributes": [
+          "i"
+        ],
+        "firstCallState": "42601",
+        "function": "fx",
+        "kind": "target",
+        "scalarState": null,
+        "schema": "public",
+        "state": "42601",
+        "stock": "42704",
+        "target": "x",
+        "type": "wslot",
+        "uncheckedCreateState": null,
+        "validatorState": "42601"
+      },
+      "renamed": false,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "2759b8c35884bc8b695c935ea319b46c2c9bd13fe049845a5b08d1336ce5610e"
+    },
+    {
+      "bodyAssurance": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "GET DIAGNOSTICS requires a scalar target."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Resolve the named input as the displayed standalone public composite with one integer field. No table, domain or shadowing type is present.",
+          "PostgreSQL 16.15 reaches PL/pgSQL compilation of this definition with stock settings and no earlier errors. No body statement executes.",
+          "The initial CREATE fails with 42704. Use a separate fresh database with effective search path pg_catalog, public, bootstrap access, sufficient resources and no interfering hooks.",
+          "With check_function_bodies on, CREATE fails at validation. With it off, CREATE stores the same source. A call reaching compilation of that unchanged definition fails at the same target.",
+          "For the scalar control alone, replace the composite in a separate fresh database with a nullable domain over int4 without constraints or defaults. CREATE with validation enabled succeeds."
+        ],
+        "independentBody": {
+          "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+          "requiresComposite": "metric",
+          "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+          "sqlstate": "42601",
+          "stage": "compilation"
+        },
+        "installedBody": {
+          "deferredRegistration": "valid",
+          "domainControl": {
+            "baseTypeOid": 23,
+            "compiled": true
+          },
+          "environment": {
+            "plpgsqlCompositeTypes": [
+              {
+                "columns": [
+                  {
+                    "name": "i",
+                    "type": "integer"
+                  }
+                ],
+                "exposeUnqualified": true,
+                "name": "metric",
+                "schema": "public"
+              }
+            ],
+            "tables": []
+          },
+          "firstCompilation": "postgresql.42601",
+          "item": "ROW_COUNT",
+          "sqlstate": "42601",
+          "stage": "compilation",
+          "target": "v",
+          "validator": "postgresql.42601"
+        },
+        "invocationAssurance": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_signature",
+            "message": "Routine argument names or declared types exceed the supported signature profile"
+          },
+          "evidence": "none",
+          "independentBody": {
+            "conditions": "Conditional on reaching the stated stage with stock PostgreSQL 16.15 PL/pgSQL, unshadowed built-ins, no interfering hooks and default settings unless specified. At execution, assume well-typed inputs, sufficient resources, the stated name and descriptor bindings, permissions, actual visible streams and successful external operations except for errors explicitly derived. No registration, invocation or data availability claim.",
+            "requiresComposite": "metric",
+            "scope": "If reached with stock PL/pgSQL, built-in types and operators, and any indicated composite type resolved. No registration or invocation claim.",
+            "sqlstate": "42601",
+            "stage": "compilation"
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "plpgsql-body",
+          "staticContract": {
+            "conditions": [
+              "Fresh PostgreSQL 16.15 with an empty public schema, default search path, stock built-ins, PL/pgSQL and no interfering hooks.",
+              "The synthetic OID illustrates signature substitution only. It makes no prediction of the assigned OID, successful validation or invocation."
+            ],
+            "evidence": "declarative-derivation",
+            "invocation": "unresolved",
+            "kind": "input-binding",
+            "missingType": "metric",
+            "obligations": [
+              "Supply a visible ordinary type for the first argument and every repeated occurrence. Recheck the complete signature in the supplied catalog.",
+              "For the composite counterexample enable validator checks. A row is not a scalar GET DIAGNOSTICS destination (42601).",
+              "For execution claims require successful registration and compilation, permissions, well-typed values, stock resolution and sufficient resources."
+            ],
+            "registration": {
+              "sqlstate": "42704",
+              "status": "invalid"
+            },
+            "routine": "target_count",
+            "rule": "diagnostic",
+            "signatureExample": {
+              "composite": true,
+              "inputs": [
+                100000
+              ],
+              "oid": 100000,
+              "result": 2278,
+              "returnsSet": false
+            },
+            "stage": "signature"
+          },
+          "status": "unsupported"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "invalid"
+      },
+      "canonicalSha256": "cec9e08c9e015a36f953cfde23e0bdb30554c847ec2da49a46fcf682d2e89f8e",
+      "line": 4752,
+      "observation": {
+        "attributes": [
+          "i"
+        ],
+        "firstCallState": "42601",
+        "function": "target_count",
+        "kind": "target",
+        "scalarState": null,
+        "schema": "public",
+        "state": "42601",
+        "stock": "42704",
+        "target": "v",
+        "type": "metric",
+        "uncheckedCreateState": null,
+        "validatorState": "42601"
+      },
+      "renamed": true,
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "fc945f1254e9493c2a84eab3fc0c94e7f07341a7b76dc1605d8ad604018c1129"
+    }
+  ]
+}

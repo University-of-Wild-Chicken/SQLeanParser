@@ -13,6 +13,7 @@ from check_postgresql_cli import connection, sql_literal
 from check_assurance_cli import invoke
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
+from plpgsql_body_context import symbolic_body
 
 
 def definition(body, kind="trigger", args=""):
@@ -69,22 +70,27 @@ def vendored_firings(pg, path):
     resolved = 0
     for (stem, line), sql in templates.items():
         name = re.match(r"CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+([^()]+)\(", sql, re.I)[1].strip()
-        # Whole images may be formatted without knowing the fields. Field
-        # access must stay deferred until a firing descriptor is supplied.
+        # The independent firing leaves the field requirements available
+        # for a different supplied descriptor below.
         path.write_text('{"tables":[]}')
         copies_row = (stem, line) == ("triggers", 713)
         if copies_row:
             report(path, sql, "invalid", "relation_binding")
         else:
-            report(path, sql, "valid" if (stem, line) in generic else "unsupported")
+            selected = report(path, sql)
+            if (stem, line) not in generic:
+                assert selected["bodyContext"]["site"] == ("descriptor" if (stem, line) == ("postgres_fdw", 1462)
+                                                           else "trigger")
         pending = None
         if line in projected.get(stem, set()):
             reason = "plpgsql_expression" if stem == "plpgsql" else "plpgsql_field_assignment"
-            pending = report(path,sql,"unsupported",reason)["staticContract"]
+            prior = symbolic_body(selected)
+            assert prior["status"] == "unsupported" and prior["diagnostic"]["code"] == reason
+            pending = prior["staticContract"]
             assert pending["kind"] == "trigger-fields" and pending["stage"] == "trigger-descriptor"
             assert pending["conditions"] and pending["obligations"] and pending["assignments"]
             assert all(d["type"] in ("integer","text") for d in pending["assignments"])
-            assert report(path,canonical(sql),"unsupported")["staticContract"] == pending
+            assert symbolic_body(report(path, canonical(sql))) == prior
             resolved += 1
         columns = {"id": 2, "a": 2, "b": 3, "c": 4, "f1": 2, "f2": "x", "c3": "x",
                    "e": "x", "data": "x", "description": "x", "slotname": "AA",
@@ -162,7 +168,9 @@ def vendored_updates(pg, path):
         assert source.startswith(f"create function {function}()"), line
         for sql in (source, canonical(source)):
             path.write_text('{"tables":[]}')
-            report(path, sql, "unsupported", "plpgsql_expression")
+            first = report(path, sql, "invalid", "postgresql.42P01")
+            assert first["bodyContext"]["site"] == "trigger"
+            assert symbolic_body(first)["diagnostic"]["code"] == "plpgsql_expression"
             path.write_text(json.dumps({"tables": [probe], "triggerInvocation": site}))
             report(path, sql, "invalid", "relation_binding")
             setup = f"""BEGIN; CREATE TABLE probe({columns}); INSERT INTO probe({key}) VALUES ('x');
@@ -434,7 +442,8 @@ def main():
             report(path,bad,"invalid",reason)
             native(pg,bad,state)
         no_return=definition("BEGIN END")
-        report(path,no_return,"unsupported","routine_plpgsql_fallthrough")
+        unbound = report(path,no_return,"invalid","postgresql.2F005")
+        assert unbound["triggerFallthrough"]["scope"] == "every-entry" and "triggerInvocationChecked" not in unbound
         metadata(site("insert"))
         for spelling in (no_return,canonical(no_return)):
             result=report(path,spelling,"invalid","postgresql.2F005")

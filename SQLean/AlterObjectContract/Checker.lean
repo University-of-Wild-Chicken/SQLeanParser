@@ -7,13 +7,19 @@ open Advanced SelectContract
 private def need (p : Prop) [Decidable p] (err : Failure) : Except Failure (PLift p) :=
   if h : p then pure ⟨h⟩ else throw err
 
-private def absent (ref : AlterIdentity) : Failure := match ref with
+private def absent (s : State) (ref : AlterIdentity) : Failure := match ref with
   | .routine .. => invalid "postgresql.42883" "Routine signature is absent"
-  | .trigger .. => invalid "alter_object.trigger" "No such trigger on the specified relation"
+  | .trigger _ parent =>
+    let name : TruncateTarget := {name := parent.name,schema := parent.schema,database := parent.database}
+    match candidates s (.relation .table name false) with
+    | [] => invalid "postgresql.42P01" "The relation for this trigger is absent"
+    | t :: _ =>
+      if t.kind == .index then invalid "postgresql.42809" "The trigger parent must be a relation"
+      else invalid "postgresql.42704" "No such trigger on the specified relation"
   | .relation .. => invalid "postgresql.42P01" "Relation is absent"
 
 private def move (s : State) (cmd : AlterObject) (o : Object) (ns : Name) (edit : cmd.action = .setSchema ns)
-    (lookup : candidates s cmd.target = [o]) (kind : rightKind cmd.target o = true) :
+    (lookup : visibleCandidates s cmd.target = [o]) (kind : rightKind cmd.target o = true) :
     Except Failure {a // Transition s cmd a} := do
   let denied := invalid "postgresql.42501" "Object ownership or destination schema CREATE is required"
   if o.kind.className == "pg_class" && !owns s o then throw denied
@@ -30,13 +36,11 @@ private def move (s : State) (cmd : AlterObject) (o : Object) (ns : Name) (edit 
   return ⟨_,.move edit lookup kind dst auth seq free⟩
 
 private def step (s : State) (cmd : AlterObject) : Except Failure {a // Transition s cmd a} := do
-  match h : candidates s cmd.target with
+  match h : visibleCandidates s cmd.target with
   | [] =>
-    let ⟨ok⟩ ← need (skipOK cmd = true) (absent cmd.target)
+    let ⟨ok⟩ ← need (skipOK cmd = true) (absent s cmd.target)
     return ⟨s,.skip ok h⟩
   | [o] =>
-    if let .relation .table .. := cmd.target then
-      if o.kind == .index then throw (unsupported "alter_object.index_as_table" "An index named through ALTER TABLE requires index-specific relocation rules")
     let ⟨kind⟩ ← need (rightKind cmd.target o = true) (invalid "postgresql.42809" "Resolved object has the wrong kind")
     match edit : cmd.action with
     | .setSchema ns => move s cmd o ns edit h kind
@@ -44,7 +48,7 @@ private def step (s : State) (cmd : AlterObject) : Except Failure {a // Transiti
       let ⟨owner⟩ ← need (owns s o = true) (invalid "postgresql.42501" "Object ownership is required")
       let ⟨installed⟩ ← need (ext ∈ s.extensions) (invalid "postgresql.42704" "Extension is absent")
       return ⟨_,.dependency edit h kind owner installed⟩
-  | _ :: _ :: _ => throw (unsupported "alter_object.overload" "Supply the routine argument types to resolve multiple registered candidates")
+  | _ :: _ :: _ => throw (invalid "postgresql.42725" "The omitted signature names more than one visible routine")
 
 def check (state : Option State) (cmd : AlterObject) (fuel : Nat) : Except Failure (Certificate state cmd) := do
   if fuel == 0 then throw exhausted

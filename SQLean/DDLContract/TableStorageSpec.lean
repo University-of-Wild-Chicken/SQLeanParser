@@ -1,5 +1,50 @@
 import SQLean.DDLContract.StorageProperties
 import SQLean.DDLContract.HeapSettings
+import SQLean.DDLContract.DeclarationShape
+
+/-! Necessary properties of a newly registered declaration. A guarded
+command may instead skip an existing relation before expansion. -/
+namespace SQLean.DDLContract.CreationPrerequisites
+open Advanced
+
+def checkMarker : CreateTableElement → Bool
+  | .rule ⟨_,.check .setToDefault,_⟩ => true
+  | _ => false
+
+def marker : PartitionDatum → Bool
+  | .value .setToDefault => true
+  | _ => false
+
+def boundMarker : TableOrigin → Bool
+  | .partition _ (.list es) => es.any (fun e => e matches .setToDefault)
+  | .partition _ (.range lo hi) => lo.any marker || hi.any marker
+  | _ => false
+
+def overrides (c : CreateTable) : List Name :=
+  match c.options.origin with
+  | .typed _ => c.options.declarations.filterMap fun
+    | .overrideColumn n _ _ => some n
+    | _ => none
+  | _ => []
+
+/-- A temporary partition needs a temporary parent in this session.
+A new child cannot occupy its parent's relation name there. ON COMMIT
+also requires a temporary target, even if the keyword TEMP was omitted. -/
+def sameTemporaryParent (c : CreateTable) : Bool :=
+  match c.options.origin with
+  | .partition ⟨none,n⟩ _ => c.schema.isNone && n == c.name &&
+      (c.options.persistence == .temporary || c.options.onCommit.isSome)
+  | _ => false
+
+/-- Stock heap reloptions only. Namespaced and access-method-specific
+options need the full storage inventory. -/
+def unknownOption (o : CreateTableOptions) : Bool :=
+  match o.storage with
+  | [(n,none)] => o.accessMethod.isNone && o.partitionBy.isNone && o.writtenStorage.isEmpty &&
+      !n.contains '.' && n == n.toLower && !TableStorage.heapOptions.contains n
+  | _ => false
+
+end SQLean.DDLContract.CreationPrerequisites
 
 namespace SQLean.DDLContract.TableStorage
 open Advanced SelectContract TableNamespace
@@ -35,6 +80,15 @@ structure DefaultPartitionKeys where
   values : List (Option Int)
   deriving BEq, Repr, Inhabited
 
+/-- User-defined table methods backed by heap_tableam_handler, writable
+nondefault tablespaces, and the observed method and optional explicit
+tablespace of each covered relation. -/
+structure Placement where
+  heapMethods : List Name
+  writableSpaces : List Name
+  targets : List (ObjectName × Name × Option Name)
+  deriving BEq, Repr, Inhabited
+
 structure State where
   schemas : List Name
   tempSchema : Option Name
@@ -68,10 +122,32 @@ structure State where
   /-- Optional assumption for this CREATE only. OID allocation is external. -/
   indexOidOrder : Option IndexOidOrder := none
   defaultPartitionKeys : Option DefaultPartitionKeys := none
+  /-- Readable sources with plain live attributes and no defaults, generated
+  columns, identity, indexes, statistics, constraints, nondefault storage,
+  compression or column comments to copy with LIKE INCLUDING options. -/
+  copySources : Option (List ObjectName) := none
+  placement : Option Placement := none
   deriving BEq, Repr, Inhabited
+
+private def copyable (st : State) (tables : Catalog) (id : ObjectName) : Bool :=
+  let table := tables.find? (fun t => t.schema == some id.1 && t.name == id.2)
+  match table, st.stored.find? (·.id == id), st.compositeTypes.find? (·.id == id) with
+  | none, none, some _ => true
+  | some t, some row, none =>
+    t.primaryKey.isEmpty && t.uniqueKeys.isEmpty && t.namedKeys.isEmpty && t.columnCollations.isEmpty &&
+    t.columns.all (fun c => !c.primaryKey && !c.unique && c.defaultValue.isNone) &&
+    row.properties == {partition := row.properties.partition}
+  | _,_,_ => false
 
 def State.coherent (st : State) (s : TableNamespace.State) (tables : Catalog) : Bool :=
   let supplied := fun (id : ObjectName) => tables.any (fun t => t.schema == some id.1 && t.name == id.2)
+  st.placement.all (fun p => p.heapMethods.Nodup && p.writableSpaces.Nodup &&
+    p.heapMethods.all (fun n => idOK n && st.accessMethods.contains n) &&
+    p.writableSpaces.all (fun n => idOK n && st.tablespaces.contains n && !n.startsWith "pg_") &&
+    (p.targets.map Prod.fst).Nodup && p.targets.all (fun (id,am,space) =>
+      supplied id && (am == "heap" || p.heapMethods.contains am) && space.all p.writableSpaces.contains)) &&
+  st.copySources.all (fun ids => ids.Nodup && ids.all (fun id =>
+    s.relations.contains id && copyable st tables id)) &&
   st.schemas.Nodup && s.namespaces.all st.schemas.contains && st.tempSchema.all st.schemas.contains &&
   st.additionalRoutines.all (fun names => names.Nodup && names.all idOK) &&
   st.protectedHeaps.all (fun names => names.Nodup && names.all (fun n => s.relations.contains ("pg_catalog",n))) &&
@@ -182,6 +258,18 @@ private def childBound (tables : Catalog) (st : State) (id : ObjectName) (clause
     key.operatorClass == "int4_ops" && key.collation.isNone do throw .unsupported
   let columns ← inheritedColumns tables id
   unless columns[key.attnum-1]?.any (·.type == ⟨.int,[]⟩) do throw .unsupported
+  -- PostgreSQL checks the partition strategy and the number of range
+  -- datums before transforming individual DEFAULT markers.
+  match clause with
+  | .list es =>
+    if !es.isEmpty && es.all (fun e => e matches .setToDefault) then
+      if strategy == "list" then throw .partitionDefault
+      throw (.constraintAction "42P16")
+  | .range lo hi =>
+    if !lo.isEmpty && !hi.isEmpty && (lo ++ hi).all CreationPrerequisites.marker then
+      if strategy == "range" && lo.length == 1 && hi.length == 1 then throw .partitionDefault
+      throw (.constraintAction "42P16")
+  | _ => pure ()
   let some bound := toBound strategy clause | throw .unsupported
   let children := st.stored.filter (·.parents.contains id)
   let some old := children.mapM (·.properties.bound) | throw .unsupported
@@ -238,6 +326,130 @@ private def heapValue (key value : Name) (toast : Bool) : Except Error Unit := d
     return ()
   if key == "oids" && !toast && value == "false" then return ()
   throw .unsupported
+
+end SQLean.DDLContract.TableStorage
+
+namespace SQLean.DDLContract.CreationPrerequisites
+open Advanced
+
+/-- Heap options have a type and range in addition to a name. Use the same
+value check as the storage transition. An unsupported conversion (including
+numeric spellings PostgreSQL might round) is never evidence of an error. -/
+private def impossibleValue (opt : RelationOption) : Bool := Id.run do
+  unless opt.name.all (fun n => exactName n && n.toList.all (fun ch => ch.isAlphanum || ch == '_')) do
+    return false
+  let (toast,key) ← match opt.name with
+    | [k] => pure (false,k)
+    | ["toast",k] => pure (true,k)
+    | _ => return true
+  let value := match opt.value with
+    | none => "true"
+    | some (.text v) | some (.identifier v) | some (.number v) | some (.keyword v) => v
+  -- Quoted identifiers can be clipped by the source scanner.
+  if value.utf8ByteSize > 63 || value.contains '\u0000' then return false
+  -- The scanner can normalize hex, octal, binary and separated integer
+  -- tokens before the heap hook sees them. Only use plain decimal tokens.
+  if let some (.number n) := opt.value then
+    if n == "-0" then return false
+    let digits := if n.startsWith "-" then (n.drop 1).toString else n
+    unless digits.toList.all (fun ch => ch.isDigit || ch == '.') &&
+        !(digits.length > 1 && digits.startsWith "0" && !digits.startsWith "0.") do return false
+  if key == "oids" then return !toast && value == "true"
+  -- A decimal just above 100 can round back to the upper double bound.
+  -- Short decimal fractions here are farther apart than a double ULP.
+  if ["autovacuum_analyze_scale_factor","autovacuum_vacuum_cost_delay"].contains key &&
+      value.length > 10 && value.contains '.' then return false
+  return TableStorage.heapValue key value toast matches .error .storageOption
+
+def badHeapSettings (o : CreateTableOptions) : Bool := Id.run do
+  unless o.accessMethod.isNone && o.partitionBy.isNone do return false
+  let entries := if o.writtenStorage.isEmpty then o.storage.map (fun (k,v) =>
+    RelationOption.mk [k] (v.map RelationOptionAtom.identifier)) else o.writtenStorage
+  return entries.any impossibleValue ||
+    decide ((entries.filter (·.name == ["fillfactor"])).length > 1)
+
+/-- In a table default even the first variable or subquery makes the
+expression impossible. No function or operator lookup is inferred. -/
+private def forbiddenDefault (e : Advanced.Expr) : Bool :=
+  let arg := match e with | .aggregate _ a _ => a | _ => e
+  match firstInput (fun _ => pure ()) () 64 arg with
+  | .ok (.column ..) | .ok .sublink | .ok .defaultMarker => true
+  | _ => false
+
+private def incompatible (col : Column) (rules : List TableRule) : Bool :=
+  let ids := rules.filter (fun r => r.clause matches .identity ..)
+  let computed := rules.filter (fun r => r.clause matches .generated ..)
+  let defaults := rules.filter (fun r => r.clause matches .defaultValue ..)
+  let serial := (TableStorage.serialType col.type).isSome
+  let n := ids.length + computed.length + defaults.length +
+    col.defaultValue.toList.length + (if serial then 1 else 0)
+  n > 1 || (!ids.isEmpty && (col.nullable == some true ||
+    rules.any (fun r => r.clause == .nullable true)))
+
+def impossibleColumn (c : CreateTable) : Bool :=
+  c.columns.any (fun col => col.defaultValue.any forbiddenDefault) ||
+  c.options.declarations.any fun
+    | .column col rules | .modifiedColumn col _ _ rules =>
+      incompatible col rules || rules.any (fun r => match r.clause with
+        | .defaultValue e => forbiddenDefault e
+        | .generated e _ => TableStorage.forbiddenSubquery e || (e matches .rowNumber _)
+        | _ => false)
+    | .overrideColumn _ _ rules =>
+      (c.options.origin matches .partition ..) && rules.any (fun r => r.clause matches .identity ..)
+    | _ => false
+
+private def prohibited (r : TableRule) : Bool :=
+  match r.clause with
+  | .exclude .. => true
+  | .check _ => r.attributes.contains .noInherit
+  | _ => false
+
+/-- Compare only bare attributes. An expression can reduce to a plain
+attribute, so its raw form alone is not evidence of missing coverage. -/
+private def missingKey (c : CreateTable) (n : Name) : Bool :=
+  exactName n && (c.columns.any (fun col => (col.primaryKey || col.unique) &&
+      exactName col.name && col.name != n) ||
+    c.constraints.any (fun
+      | .primaryKey fields | .unique fields => fields.all exactName && !fields.contains n))
+
+def impossiblePartition (c : CreateTable) : Bool :=
+  match c.options.partitionBy with
+  | none => false
+  | some (strategy,keys) =>
+    (strategy.toLower == "list" && keys.length > 1) ||
+    (c.options.origin == .ordinary && !c.options.inherits.isEmpty) ||
+    c.options.accessMethod.isSome ||
+    c.options.declarations.any (fun
+      | .rule r => prohibited r
+      | .column _ rs | .modifiedColumn _ _ _ rs => rs.any prohibited
+      | _ => false) ||
+    keys.any (fun key => TableStorage.forbiddenSubquery key.expr ||
+      match key.term with
+      | .column n => missingKey c n
+      | _ => false)
+
+structure Fresh (c : CreateTable) : Prop where
+  check : c.options.declarations.any checkMarker = false
+  bound : boundMarker c.options.origin = false
+  parents : c.options.inherits.Nodup
+  attributes : (overrides c).Nodup
+  placement : sameTemporaryParent c = false
+  setting : unknownOption c.options = false
+  values : badHeapSettings c.options = false
+  columns : impossibleColumn c = false
+  partition : impossiblePartition c = false
+  bounds : DeclarationShape.compatibleBounds c.options.origin = true
+  storage : DeclarationShape.badStorage c = false
+  binding : DeclarationShape.badBinding c = false
+
+inductive Admissible (c : CreateTable) : Prop where
+  | skip (guarded : c.ifNotExists = true)
+  | create (requirements : Fresh c)
+
+end SQLean.DDLContract.CreationPrerequisites
+
+namespace SQLean.DDLContract.TableStorage
+open Advanced SelectContract TableNamespace
 
 private def relationSettings (o : CreateTableOptions) (columns : List Column) : Except Error (List String × List String) := do
   if o.writtenStorage.isEmpty then
@@ -673,18 +885,33 @@ private def accessMethod (st : State) (o : CreateTableOptions) : Except Error Un
       let some indexMethods := st.indexAccessMethods | throw .unsupported
       if indexMethods.contains am then throw (.constraintAction "55000")
       throw .missingMethod
-    unless am == "heap" do throw .unsupported
+    unless am == "heap" || st.placement.any (fun p => p.heapMethods.contains am) do throw .unsupported
 
-/-- A declaration may fail while expanding LIKE, before the target relation
-name is checked. A parent with no keys, defaults or special attributes needs
-no key/index or expression translation for this column-name projection. -/
-private def likeColumns (tables : Catalog) (s : TableNamespace.State) (st : State)
-    (r : TableDefinitionRef) : Except Error (List Name) := do
-  let id ← resolveParent s r
-  let cols ← parentColumns tables st id
+/-- A simple LIKE source may be a table, a temporary relation, a
+partition root or a composite type. copySources additionally certifies
+that including optional attributes has no effect on the copy. -/
+private def copyColumns (tables : Catalog) (st : State) (id : ObjectName)
+    (including : Bool) : Except Error (List Column) := do
+  if !including && st.simpleParents.contains id then return ← parentColumns tables st id
+  unless st.copySources.any (·.contains id) do throw .unsupported
+  if let some t := st.compositeTypes.find? (·.id == id) then
+    unless t.usable do throw .permission
+    let some cols := t.fields.mapM typeColumn | throw .unsupported
+    return cols
   let some t := tables.find? (fun t => t.schema == some id.1 && t.name == id.2) | throw .unsupported
   unless t.namedKeys.isEmpty && t.primaryKey.isEmpty && t.uniqueKeys.isEmpty &&
       t.columns.all (fun c => !c.primaryKey && !c.unique && c.type == ⟨.int,[]⟩) do throw .unsupported
+  inheritedColumns tables id
+
+private def likeColumns (tables : Catalog) (s : TableNamespace.State) (st : State)
+    (r : TableDefinitionRef) : Except Error (List Name) := do
+  let id ← resolveParent s r
+  let cols ← if st.copySources.any (·.contains id) then copyColumns tables st id true else do
+    let cols ← parentColumns tables st id
+    let some t := tables.find? (fun t => t.schema == some id.1 && t.name == id.2) | throw .unsupported
+    unless t.namedKeys.isEmpty && t.primaryKey.isEmpty && t.uniqueKeys.isEmpty &&
+        t.columns.all (fun c => !c.primaryKey && !c.unique && c.type == ⟨.int,[]⟩) do throw .unsupported
+    pure cols
   return cols.map Column.name
 
 private def checkDefault : CreateTableElement → Bool
@@ -696,15 +923,15 @@ test the same preconditions. In particular IF NOT EXISTS can skip a command
 before OF lookup. Without a skip, OF lookup precedes ON COMMIT and target
 duplication. For a partition child, the parent's attributes participate in
 the merge before relation creation, but its partition strategy and bound are
-checked later. A true result certifies a skipped creation. -/
+checked later. The opening step has already excluded skips. -/
 private def creationPrefix (tables : Catalog) (s : TableNamespace.State) (st : State)
-    (c : CreateTable) (target : Name) (temp : Bool) : Except Error Bool := do
+    (c : CreateTable) (target : Name) (temp : Bool) : Except Error Unit := do
   let o := c.options
   let occupied := s.relations.contains (target,c.name)
-  unless c.constraints.isEmpty && o.partitionBy.isNone && exactName c.name do return false
+  unless c.constraints.isEmpty && o.partitionBy.isNone && exactName c.name do return ()
   if let .typed r := o.origin then
-    unless c.columns.isEmpty && o.inherits.isEmpty && o.likeTable.isNone do return false
-    if occupied && c.ifNotExists then return true
+    unless c.columns.isEmpty && o.inherits.isEmpty && o.likeTable.isNone do return ()
+    if r.schema.isNone then return ()
     if r.schema == some "pg_temp" && st.tempSchema != some "pg_temp" then throw .unsupported
     if r.schema.any (fun ns => !st.schemas.contains ns) then throw .namespace
     unless watched s r && exactName r.name do throw .unsupported
@@ -713,23 +940,35 @@ private def creationPrefix (tables : Catalog) (s : TableNamespace.State) (st : S
     let some id := refId s.types s.searchPath r | throw .missingType
     -- A table's pg_type row has typtype=c but its pg_class is not relkind=c.
     if st.simpleParents.contains id || st.stored.any (·.id == id) then throw (.constraintAction "42809")
-    return false
+    return ()
+  -- PostgreSQL transforms LIKE before DefineRelation checks ON COMMIT.
+  -- INHERITS and PARTITION OF instead open their parents after that check.
+  -- The IF NOT EXISTS shortcut has already run in opening.
+  if !temp && o.onCommit.isSome && o.origin == .ordinary && c.columns.isEmpty then
+    let refs := o.likeTable.toList.map Prod.fst ++ o.declarations.filterMap fun
+      | .like ref _ => some ref
+      | _ => none
+    for ref in refs do
+      unless exactName ref.name && ref.schema.all exactName do throw .unsupported
+      if let some ns := ref.schema then
+        if ns == "pg_temp" && st.tempSchema != some ns then throw .unsupported
+        unless st.schemas.contains ns do throw .namespace
+      let _ ← resolveParent s ref
   let mixed := o.declarations.head?.any (fun d => d matches .like ..)
-  unless c.columns.isEmpty || mixed do return false
+  unless c.columns.isEmpty || mixed do return ()
   let defaultCheck := o.declarations.length == 1 && o.declarations.all checkDefault
   let override := match o.declarations with
     | [.overrideColumn n _ []] => some n
     | _ => none
   unless o.declarations.isEmpty || defaultCheck || mixed ||
-      ((o.origin matches .partition ..) && override.isSome) do return false
-  if occupied && c.ifNotExists then return true
+      ((o.origin matches .partition ..) && override.isSome) do return ()
   -- A simple failing CHECK is transformed only after the relation exists.
   if defaultCheck && o == {declarations := o.declarations} then
     if occupied then throw (.ordinary .duplicate)
     if !s.types.contains (target,c.name) then throw (.constraintAction "42601")
-    return false
+    return ()
   if mixed then
-    unless o == {declarations := o.declarations} do return false
+    unless o == {declarations := o.declarations} do return ()
     let mut names := []
     for d in o.declarations do
       match d with
@@ -741,65 +980,231 @@ private def creationPrefix (tables : Catalog) (s : TableNamespace.State) (st : S
     if names.length > 1600 then throw .unsupported
     unless names.Nodup do throw (.constraintAction "42701")
     if occupied then throw (.ordinary .duplicate)
-    return false
-  unless o.declarations.isEmpty || override.isSome do return false
-  if !occupied && !(o.origin matches .partition ..) then return false
+    if o.declarations.any checkDefault && !s.types.contains (target,c.name) then
+      throw (.constraintAction "42601")
+    return ()
+  unless o.declarations.isEmpty || override.isSome do return ()
+  if !occupied && !(o.origin matches .partition ..) then return ()
   if let some (r,_) := o.likeTable then
-    unless occupied && o == {likeTable := o.likeTable} do return false
+    unless occupied && o == {likeTable := o.likeTable} do return ()
     let _ ← likeColumns tables s st r
     throw (.ordinary .duplicate)
   unless temp || o.onCommit.isNone do throw .badCommit
   let mut partitionColumns : Option (List Column) := none
+  let mut partitionRoot := false
+  let mut wrongParent := false
   if let .partition r _ := o.origin then
     let id ← resolveParent s r
-    unless st.simpleParents.contains id do return false
-    if st.stored.any (fun x => x.id == id && (x.persistence != "p" || x.properties.partition.isSome)) then
-      throw .unsupported
-    partitionColumns := some (← parentColumns tables st id)
+    if st.simpleParents.contains id then
+      if st.stored.any (fun x => x.id == id && (x.persistence != "p" || x.properties.partition.isSome)) then
+        throw .unsupported
+      wrongParent := temp
+      partitionColumns := some (← parentColumns tables st id)
+    else if st.partitionTrees.contains id then
+      partitionRoot := true
+      wrongParent := temp
+      partitionColumns := some (← inheritedColumns tables id)
+    else if st.compositeTypes.any (·.id == id) then
+      wrongParent := true
+    else if st.tempSchema == some id.1 && st.stored.any (fun t => t.id == id && t.persistence == "t") then
+      wrongParent := !temp
+      if temp && id != (target,c.name) then return ()
+    else return ()
   else if let r :: _ := o.inherits then
-    unless o == {inherits := o.inherits} do return false
+    unless o == {inherits := o.inherits} do return ()
     let _ ← resolveParent s r
     unless o.inherits.all (fun ref => refId s.relations s.searchPath ref == some (target,c.name)) &&
-        st.simpleParents.contains (target,c.name) do return false
+        st.simpleParents.contains (target,c.name) do return ()
   if let some ts := o.tablespace then
     unless st.tablespaces.contains ts do throw .missingSpace
-    throw .unsupported
+    unless st.placement.any (fun p => p.writableSpaces.contains ts) do throw .unsupported
   let _ ← relationSettings o []
+  -- DefineRelation checks settings before merging the inherited columns.
+  if wrongParent then throw (.constraintAction "42809")
   if let some cols := partitionColumns then
-    -- DefineRelation validates the tablespace and storage parameters
-    -- before merging inherited attributes. An ordinary permanent heap
-    -- can neither be the parent of a temporary child nor supply a bound.
-    if temp then throw (.constraintAction "42809")
     if let some n := override then
       if !cols.any (·.name == n) then throw (.constraintAction "42703")
   accessMethod st o
   if occupied then throw (.ordinary .duplicate)
-  if partitionColumns.isSome then
+  if partitionColumns.isSome && !partitionRoot then
     unless !s.types.contains (target,c.name) do throw .unsupported
     throw (.constraintAction "42P17")
-  return false
+  return ()
 
-private def register (tables : Catalog) (s : TableNamespace.State) (st : State) (c : CreateTable)
-    (collationEnv : CollationEnv := .builtin) : Except Error Result := do
-  let inTemp := c.schema == some "pg_temp"
+/-- Expand mixed plain LIKE clauses in declaration order. PostgreSQL
+checks the combined attribute names before creating the new relation. -/
+private def expandCopies (tables : Catalog) (s : TableNamespace.State) (st : State)
+    (c : CreateTable) : Except Error CreateTable := do
+  let .like .. :: _ := c.options.declarations | return c
+  unless c.options == {declarations := c.options.declarations} && c.constraints.isEmpty do
+    let .like ref _ :: _ := c.options.declarations | throw .unsupported
+    let _ ← resolveParent s ref
+    throw .unsupported
+  let mut cols := []
+  for d in c.options.declarations do
+    match d with
+    | .like r flags =>
+      let id ← resolveParent s r
+      cols := cols ++ (← copyColumns tables st id (flags.any Prod.fst))
+    | .column col [] =>
+      unless userColumn col.name && col.type == ⟨.int,[]⟩ && col.defaultValue.isNone &&
+          !col.primaryKey && !col.unique && col.nullable.isNone do throw .unsupported
+      cols := cols ++ [col]
+    | _ => throw .unsupported
+  unless cols.length ≤ 1600 && (cols.map Column.name).Nodup do throw .unsupported
+  return {c with columns := cols, options := {}}
+
+/-- WITH OPTIONS and an explicit NULL do not change the supplied nullable
+composite fields. Missing and repeated names fail during the merge. -/
+private def overrideNames (fields : List Column) (decls : List CreateTableElement) :
+    Except Error Unit := do
+  let mut names := []
+  for d in decls do
+    match d with
+    | .overrideColumn n _ rs =>
+      unless rs.isEmpty || rs == [⟨none,.nullable true,[]⟩] do throw .unsupported
+      unless fields.any (·.name == n) do throw (.constraintAction "42703")
+      if names.contains n then throw (.constraintAction "42701")
+      names := n :: names
+    | _ => unless checkDefault d do throw .unsupported
+  if decls.any checkDefault then throw (.constraintAction "42601")
+
+/-- The session facts used by CREATE TABLE before inspecting the source
+shape, heap options or allocation. In particular the temporary namespace
+is an observed session identity, not a name guessed from the search path. -/
+structure Site where
+  builtin : Bool
+  knownSchema : Bool
+  inTemp : Bool
+  temp : Bool
+  permitted : Bool
+  target : Option Name
+  deriving Repr, BEq
+
+def site (s : TableNamespace.State) (c : CreateTable) (builtin known : Bool)
+    (temporary : Option Name) (privilege : Bool) : Site :=
+  let schema := c.schema.getD s.creationSchema
+  let inTemp := c.schema == some "pg_temp" || temporary == some schema
   let temp := c.options.persistence == .temporary || inTemp
-  let o := if inTemp then {c.options with persistence := .temporary} else c.options
+  ⟨builtin,known,inTemp,temp,!temp || privilege,if temp then temporary else some schema⟩
+
+def State.site (st : State) (s : TableNamespace.State) (c : CreateTable) : Site :=
+  TableStorage.site s c st.builtinNamespace (c.schema.all st.schemas.contains) st.tempSchema st.tempPrivilege
+
+/-- A successful NONE means an occupied IF NOT EXISTS target. A successful
+SOME names the destination for subsequent storage checks. Unqualified OF
+lookup precedes overrides, ON COMMIT, placement and the duplicate check. -/
+def opening (tables : Catalog) (s : TableNamespace.State) (c : CreateTable)
+    (x : Site) : Except Error (Option Name) := do
   if let some code := ConstraintActions.table c then throw (.constraintAction code)
   if badPartitionStrategy c then throw .badStrategy
-  unless st.builtinNamespace && s.searchPath.contains "pg_catalog" do throw .unsupported
-  if !inTemp && c.schema.any (fun n => !st.schemas.contains n) then throw .namespace
-  let target ← if temp then do
-    unless st.tempPrivilege do throw .permission
-    let some n := st.tempSchema | throw .unsupported
-    unless n == "pg_temp" || (n.startsWith "pg_temp_" && (n.drop 8).toString.toNat?.isSome) do throw .unsupported
-    unless inTemp || c.schema.all (· == n) do throw .unsupported
-    if inTemp && c.options.persistence == .unlogged then throw (.constraintAction "42P16")
-    pure n
-    else pure (c.schema.getD s.creationSchema)
+  unless x.builtin && s.searchPath.contains "pg_catalog" do throw .unsupported
+  if !x.inTemp && !x.knownSchema then throw .namespace
+  unless x.permitted do throw .permission
+  let some target := x.target | throw .unsupported
+  if x.temp then
+    unless target == "pg_temp" || (target.startsWith "pg_temp_" &&
+        (target.drop 8).toString.toNat?.isSome) do throw .unsupported
+    unless x.inTemp || c.schema.all (· == target) do throw .unsupported
+    if x.inTemp && c.options.persistence == .unlogged then throw (.constraintAction "42P16")
   unless s.namespaces.contains target do throw .unsupported
   unless s.createSchemas.contains target do throw .permission
+  let o := c.options
+  if c.constraints.isEmpty && o.partitionBy.isNone && exactName c.name then
+    if c.ifNotExists && s.relations.contains (target,c.name) then return none
+    if let .typed r := o.origin then
+      if r.schema.isNone && c.columns.isEmpty && o.inherits.isEmpty && o.likeTable.isNone then
+        unless exactName r.name do throw .unsupported
+        if tables.any (fun t => t.name == r.name && t.schema.any (fun ns => !s.types.contains (ns,t.name))) then
+          throw .unsupported
+        let some id := refId s.types s.searchPath r | throw .missingType
+        -- A table's row type is not a standalone composite.
+        if tables.any (fun t => t.schema == some id.1 && t.name == id.2) then throw (.constraintAction "42809")
+    if let .partition r _ := o.origin then
+      -- A temporary partition cannot belong to an ordinary persistent
+      -- parent. Tablespaces and reloptions can fail before this check.
+      if x.temp && r.schema.isNone && exactName r.name && c.columns.isEmpty &&
+          o == {origin := o.origin, persistence := o.persistence} then
+        let some id := refId s.relations s.searchPath r | throw .missingParent
+        if id.1 != target && !id.1.startsWith "pg_" &&
+            tables.any (fun t => t.schema == some id.1 && t.name == id.2) then
+          throw (.constraintAction "42809")
+  return some target
+
+/-- LIKE contributes each live source column in place, including when
+its optional attributes are excluded. Resolve only physical tables whose
+identity and visible fields are supplied. INHERITS can merge names and
+therefore uses a different rule. -/
+def copiedNames? (tables : Catalog) (s : TableNamespace.State) (c : CreateTable) :
+    Option (List Name) := do
+  let o := c.options
+  guard (o.origin == .ordinary && o.inherits.isEmpty && o.likeTable.isNone &&
+    o.declarations.any (fun d => d matches .like ..))
+  let groups ← o.declarations.mapM fun d => do
+    match d with
+    | .like r _ =>
+      guard (r.schema.isNone && exactName r.name)
+      let id ← refId s.relations s.searchPath r
+      let [t] := tables.filter (fun t => t.schema == some id.1 && t.name == id.2) | none
+      return t.columns.map Column.name
+    | .column col _ =>
+      guard (exactName col.name)
+      return [col.name]
+    | _ => none
+  return groups.flatten
+
+/-- After namespace selection, a skip needs an actual occupied name.
+Otherwise a new relation must occupy a free slot. LIKE expands before
+the check for overlapping live attributes. -/
+inductive Registration (tables : Catalog) (s : TableNamespace.State)
+    (c : CreateTable) (x : Site) (target : Name) : Prop where
+  | skip (guarded : c.ifNotExists = true) (occupied : s.relations.contains (target,c.name) = true)
+  | fresh (free : s.relations.contains (target,c.name) = false)
+      (declaration : CreationPrerequisites.Fresh {c with ifNotExists := false})
+      (commit : c.options.onCommit.isSome = true → x.temp = true)
+      (distinct : ∀ names, copiedNames? tables s c = some names → names.Nodup)
+
+/-- A successful ordinary registration still needs these facts when IF
+NOT EXISTS occurs, because a vacant name rules out the skip. -/
+def RegistrationRequired (tables : Catalog) (s : TableNamespace.State)
+    (c : CreateTable) (x : Site) : Prop :=
+  ∀ target, opening tables s c x = .ok (some target) → Registration tables s c x target
+
+/-- Isolate the parameter check for a single fresh identity. Explicit
+sequence names and owners need their own name and privilege checks.
+Do not predict which error wins with competing malformed clauses. -/
+private def identityFailure (c : CreateTable) (kind : SequenceType)
+    (written : List IdentityOption) : Option String := do
+  guard (c.columns.length == 1 && c.constraints.isEmpty &&
+    c.options == {declarations := c.options.declarations})
+  let [.column _ [⟨none,.identity ..,[]⟩]] := c.options.declarations | none
+  match written with
+  | [.asType _] => return "42601"
+  | [.numericLiteral _ text] =>
+    guard (text.contains '.' || text.contains 'e' || text.contains 'E')
+    return "22P02"
+  | _ => pure ()
+  let opts ← written.mapM identityParameter?
+  guard (opts.all fun
+    | .sequenceName _ | .owned _ | .logged _ => false
+    | _ => true)
+  unless opts.all SequenceContract.numberInRange do
+    guard (opts.length == 1)
+    return "22003"
+  unless (opts.map SequenceContract.optionKey).Nodup do return "42601"
+  guard (!(identityParameters kind opts).legal)
+  return "22023"
+
+private def registerAt (tables : Catalog) (s : TableNamespace.State) (st : State) (c : CreateTable)
+    (collationEnv : CollationEnv) (target : Name) (x : Site) : Except Error Result := do
+  let temp := x.temp
+  let o := if x.inTemp then {c.options with persistence := .temporary} else c.options
   if st.protectedHeaps.any (fun names => protectedCreate s names c) then throw .permission
-  if ← creationPrefix tables s st c target temp then return ⟨tables,s,st⟩
+  creationPrefix tables s st c target temp
+  let explicit := o.tablespace.isSome || o.accessMethod.any (· != "heap")
+  if explicit && st.placement.isSome then
+    unless o == {origin:=o.origin, accessMethod:=o.accessMethod, tablespace:=o.tablespace} &&
+        c.columns.isEmpty && c.constraints.isEmpty do throw .unsupported
   if s.relations.contains (target,c.name) then
     -- An occupied target with IF NOT EXISTS is skipped before PostgreSQL
     -- inspects the written defaults. Without the skip, conflicts still
@@ -821,16 +1226,14 @@ private def register (tables : Catalog) (s : TableNamespace.State) (st : State) 
     throw (.constraintAction "42P17")
   let c ← columnRepetitions s c
   let o := {c.options with persistence := o.persistence}
-  if o.origin matches .partition .. then
+  if let .partition .. := o.origin then
     if o.declarations.any (fun
         | .overrideColumn _ _ rules => rules.any (fun r => r.clause matches .identity ..)
         | _ => false) then
       throw (.constraintAction "0A000")
   unless o.onCommit.isNone || temp do throw .badCommit
-  -- LIKE in a mixed declaration is transformed before partition expressions.
-  if let .like r _ :: _ := o.declarations then
-    let _ ← resolveParent s r
-    throw .unsupported
+  let c ← expandCopies tables s st c
+  let o := {c.options with persistence := o.persistence}
   if o.partitionBy.isSome && o.origin == .ordinary && o.inherits.isEmpty &&
       o.likeTable.isNone && o.declarations.all (fun
         | .column col [] => col.type == ⟨.int,[]⟩ && userColumn col.name && col.defaultValue.isNone
@@ -846,8 +1249,14 @@ private def register (tables : Catalog) (s : TableNamespace.State) (st : State) 
   | .ordinary => pure ()
   | .partition parent clause =>
     let id ← resolveParent s parent
-    unless o == {origin:=o.origin} && cols.isEmpty && c.constraints.isEmpty do throw .unsupported
+    unless o == {
+        origin:=o.origin, persistence:=o.persistence, declarations:=o.declarations
+        withoutOids:=o.withoutOids, accessMethod:=o.accessMethod, tablespace:=o.tablespace} &&
+        cols.isEmpty && c.constraints.isEmpty &&
+        o.persistence != .temporary && o.declarations.all (fun d => d matches .overrideColumn _ _ []) do
+      throw .unsupported
     let (fields,bound) ← childBound tables st id clause
+    overrideNames fields o.declarations
     cols := fields
     props := {props with bound:=some bound}
     partitionParent := some id
@@ -856,21 +1265,31 @@ private def register (tables : Catalog) (s : TableNamespace.State) (st : State) 
     let some id := refId s.types s.searchPath r | throw .missingType
     let [shape] := st.compositeTypes.filter (·.id == id) | throw .unsupported
     unless shape.usable do throw .permission
-    unless o.declarations.isEmpty && cols.isEmpty && c.constraints.isEmpty && o.inherits.isEmpty && o.likeTable.isNone do throw .unsupported
+    unless cols.isEmpty && c.constraints.isEmpty && o.inherits.isEmpty && o.likeTable.isNone do throw .unsupported
+    unless o.declarations.isEmpty || (o == {origin:=o.origin,declarations:=o.declarations,persistence:=o.persistence} &&
+        !s.types.contains (target,c.name)) do throw .unsupported
     let some fs := shape.fields.mapM typeColumn | throw .unsupported
+    overrideNames fs o.declarations
     cols := fs
     ofType := some id
+  let o := if o.origin == .ordinary then o else {o with declarations:=[]}
   let mut parents := []
   for r in o.inherits do
     let id ← resolveParent s r
     parents := parents ++ [id]
+  if !parents.isEmpty && o == {inherits:=o.inherits,persistence:=o.persistence} && c.columns.isEmpty && c.constraints.isEmpty then
+    if !decide parents.Nodup then throw (.constraintAction "42P07")
+    if parents.length == 1 && parents.any (fun id => st.partitionTrees.contains id ||
+        st.compositeTypes.any (·.id == id) ||
+        (o.persistence != .temporary && st.stored.any (fun r => r.id == id && r.persistence == "t"))) then
+      throw (.constraintAction "42809")
   unless parents.Nodup && (parents.isEmpty || o.persistence == .permanent) do throw .unsupported
   let inherited ← parents.mapM (parentColumns tables st)
   cols := inherited.flatten ++ cols
   if let some (r,flags) := o.likeTable then
     let id ← resolveParent s r
-    unless flags.all (fun f => !f.1) && c.columns.isEmpty do throw .unsupported
-    cols := cols ++ (← parentColumns tables st id)
+    unless c.columns.isEmpty do throw .unsupported
+    cols := cols ++ (← copyColumns tables st id (flags.any Prod.fst))
   if let some (rawMethod,written) := o.partitionBy then
     let method := rawMethod.toLower
     let exprs := written.map WrittenPartitionKey.expr
@@ -899,7 +1318,7 @@ private def register (tables : Catalog) (s : TableNamespace.State) (st : State) 
     props := {props with partition := some (method,keys)}
   if let some ts := o.tablespace then
     unless st.tablespaces.contains ts do throw .missingSpace
-    throw .unsupported
+    unless st.placement.any (fun p => p.writableSpaces.contains ts) do throw .unsupported
   let (opts,toast) ← relationSettings o cols
   unless opts.isEmpty || o.partitionBy.isNone do throw .unsupported
   props := {props with options:=opts,toastOptions:=if toast.isEmpty then none else some toast}
@@ -1099,7 +1518,9 @@ private def register (tables : Catalog) (s : TableNamespace.State) (st : State) 
       | .identity always opts => do
         let some ty := (match col.type.name with | .int => some SequenceType.integer | .smallInt => some .smallint | .bigInt => some .bigint | _ => none) | throw .unsupported
         unless col.defaultValue.isNone && col.nullable != some true && !props.sequences.any (·.column == col.name) do throw .unsupported
-        let some seq := sequenceFor s targetId col ty "i" (opts.map fun | .start v => .start v | .increment v => .increment v | .cycle b => .cycle b) | throw .unsupported
+        let some seq := identitySequence s targetId col ty o.persistence opts | do
+          if let some code := identityFailure c ty opts then throw (.constraintAction code)
+          throw .unsupported
         props := {props with sequences := props.sequences ++ [seq]}
         cols := cols.map fun other => if other.name == col.name then {other with nullable:=some false} else other
         pure {column:=col.name,identity:=some (if always then "a" else "d")}
@@ -1176,9 +1597,20 @@ private def register (tables : Catalog) (s : TableNamespace.State) (st : State) 
   let entry : Stored := ⟨targetId,persist,action,ofType,partitionParent.toList ++ parents,props⟩
   -- Allocation and row observations apply only to this CREATE.
   let stored := st.stored ++ [entry]
-  let successor := {st with builtinNamespace,simpleParents,partitionTrees,stored}
+  let placement := st.placement.map fun p =>
+    if explicit then
+      {p with targets := p.targets ++ [(targetId,o.accessMethod.getD "heap",o.tablespace)]}
+    else p
+  let successor := {st with builtinNamespace,simpleParents,partitionTrees,stored,placement}
   return ⟨withDefaults,next,{successor with indexOidOrder := none,defaultPartitionKeys := none}⟩
 
+
+private def register (tables : Catalog) (s : TableNamespace.State) (st : State) (c : CreateTable)
+    (collationEnv : CollationEnv := .builtin) : Except Error Result :=
+  match opening tables s c (st.site s c) with
+  | .error e => .error e
+  | .ok none => .ok ⟨tables,s,st⟩
+  | .ok (some target) => registerAt tables s st c collationEnv target (st.site s c)
 
 /-- An out-of-range integer reloption is an independent failure only
 when the same definition can be registered with an allowed value.
@@ -1234,15 +1666,125 @@ structure Refuted (p : Profile) (tables : Catalog) (ps : SelectContract.Paramete
   environment : WellFormedEnvironment tables ps ∧ CollationEnvironment p tables
   reason : ∃ e, apply tables s st c p.collations = .error e ∧ rejectionState e = some sqlstate
 
+/-- Necessary parent lookups in a successful CREATE. A guarded command
+may skip before inspection. LIKE can also name non-tables, and OF names
+a type, so neither is an inheritance parent. -/
+inductive Parent where
+  | partition (ref : TableDefinitionRef)
+  | inherited (ref : TableDefinitionRef)
+
+def Parent.ref : Parent → TableDefinitionRef
+  | .partition r | .inherited r => r
+
+def parents (c : CreateTable) : List Parent :=
+  if c.ifNotExists then []
+  else match c.options.origin with
+    | .partition r _ => [.partition r]
+    | .ordinary => c.options.inherits.map Parent.inherited
+    | .typed _ => []
+
+/-- The candidate identities consulted by childBound and parentColumns.
+We deliberately forget schema and search path. -/
+def Parent.candidates (st : State) : Parent → List ObjectName
+  | .partition _ => st.partitionTrees
+  | .inherited _ => st.simpleParents
+
+def parentsRegistered (st : State) (c : CreateTable) : Bool :=
+  (parents c).all fun r => (r.candidates st).any fun id => id.2 == r.ref.name
+
+/-- LIKE resolves a relation name, possibly a view or a standalone
+composite. The physical table list alone cannot rule out a source.
+A guarded statement may skip the entire declaration. -/
+def copyRequests (c : CreateTable) : List TableDefinitionRef :=
+  if c.ifNotExists then []
+  else c.options.likeTable.toList.map Prod.fst ++
+    c.options.declarations.filterMap (fun | .like ref _ => some ref | _ => none)
+
+def copiesResolved (s : TableNamespace.State) (c : CreateTable) : Bool :=
+  (copyRequests c).all fun ref => (refId s.relations s.searchPath ref).isSome
+
+/-- For a column REFERENCES clause PostgreSQL supplies the column on
+which it was written. A table constraint spells out the local tuple. -/
+structure ForeignKeyRequest where
+  localNames : List Name
+  target : TableDefinitionRef
+  keyNames : List Name
+  deriving Repr, BEq
+
+def foreignKeys (c : CreateTable) : List ForeignKeyRequest :=
+  let collect := fun (column : Option Name) (r : TableRule) =>
+    match r.clause with
+    | .references ns target keys _ _ =>
+      some (ForeignKeyRequest.mk (column.map List.singleton |>.getD ns) target keys)
+    | _ => none
+  c.options.declarations.flatMap fun
+    | .column col rules | .modifiedColumn col _ _ rules => rules.filterMap (collect (some col.name))
+    | .overrideColumn n _ rules => rules.filterMap (collect (some n))
+    | .rule r => (collect none r).toList
+    | .like .. | .key .. => []
+
+def ForeignKeyRequest.hasColumns (t : CatalogTable) (ns : List Name) : Bool :=
+  ns.all fun n => t.columns.any (·.name == n)
+
+/-- The stored referenced object and ordered column list must identify a
+key on the new relation itself or columns of an input table. An omitted
+key list is filled in when the declaration is registered. -/
+def ForeignKeyRequest.linked (r : ForeignKeyRequest) (tables : Catalog)
+    (owner : ObjectName) (fk : ForeignKeyDetails) : Bool :=
+  fk.target.2 == r.target.name &&
+  (r.keyNames.isEmpty || fk.referencedColumns == r.keyNames) &&
+  (fk.target == owner || tables.any fun t =>
+    t.schema == some fk.target.1 && t.name == fk.target.2 && hasColumns t fk.referencedColumns)
+
+/-- The successor records each written foreign key on the created table,
+unless the guarded command skipped an existing relation at opening. -/
+def foreignKeysInstalled (tables : Catalog) (s : TableNamespace.State) (st : State)
+    (c : CreateTable) (result : Result) : Bool :=
+  (c.ifNotExists && (opening tables s c (st.site s c)).toOption == some none) ||
+    (foreignKeys c).all fun r => result.storage.stored.any fun row =>
+      row.id.2 == c.name && row.properties.constraints.any fun ct =>
+        ct.kind == "f" && ct.definition == r.localNames &&
+          ct.foreignKey.any (r.linked tables row.id)
+
 structure Certificate (p : Profile) (tables : Catalog) (ps : SelectContract.ParameterEnv)
     (s : TableNamespace.State) (st : State) (c : CreateTable) where
   result : Result
   input : ps = [] ∧ st.coherent s tables ∧ TableNamespace.wellFormed s ∧ TableNamespace.compatible s tables
   environment : WellFormedEnvironment tables ps ∧ CollationEnvironment p tables
+  admissible : CreationPrerequisites.Admissible c
+  registered : parentsRegistered st c = true
+  copied : copiesResolved s c = true
+  dependencies : foreignKeysInstalled tables s st c result = true
+  registration : RegistrationRequired tables s c (st.site s c)
   transition : apply tables s st c p.collations = .ok result
   coherentOutput : result.storage.coherent result.namespaceState result.tables = true
   output : TableNamespace.wellFormed result.namespaceState ∧ TableNamespace.compatible result.namespaceState result.tables ∧
     WellFormedEnvironment result.tables ps ∧ CollationEnvironment p result.tables
+
+/-- No storage completion consistent with the observed placement can alter
+a successful skip or repair a terminal lookup or privilege failure. -/
+theorem skip_on_every_completion {st : State} (agree : st.site s c = x)
+    (skipped : opening tables s c x = .ok none) :
+    apply tables s st c cs = .ok ⟨tables,s,st⟩ := by
+  simp [apply,register,agree,skipped]
+
+theorem error_on_every_completion {st : State} (agree : st.site s c = x)
+    (failed : opening tables s c x = .error e) (known : rejectionState e = some code)
+    (early : e ≠ .defaultConflict) :
+    apply tables s st c cs = .error e := by
+  have supported : e ≠ .unsupported := by
+    rintro rfl
+    contradiction
+  simp [apply,register,agree,failed]
+  split <;> simp_all
+
+theorem excludes_on_every_completion {st : State} (agree : st.site s c = x)
+    (failed : opening tables s c x = .error e) (known : rejectionState e = some code)
+    (early : e ≠ .defaultConflict) : ¬ Nonempty (Certificate p tables ps s st c) := by
+  rintro ⟨cert⟩
+  have step := cert.transition
+  rw [error_on_every_completion agree failed known early] at step
+  contradiction
 
 namespace Identity
 

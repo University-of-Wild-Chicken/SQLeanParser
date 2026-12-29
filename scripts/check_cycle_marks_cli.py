@@ -283,14 +283,28 @@ def type_registry(root, suffix, *, closed, present):
     return schema
 
 
+def nonrecursive(binary, sql, schema):
+    for text, report, checked in forms(binary, sql, schema):
+        assert report["status"] == "invalid" and checked["status"] == "rejected", text
+        for item in (report, checked):
+            assert item["diagnostic"]["code"] == "cycle.nonrecursive" and item["externalConditions"], item
+            assert item["staticContract"]["resolution"] == "nonrecursive-cycle", item
+            assert item["refutation"] == "query-clause" and "outputColumns" not in item, item
+        yield text
+
+
 def missing_type(conn, binary, root, empty):
-    # A table descriptor alone does not exclude a domain of this name.
+    # A table descriptor alone cannot determine the first type error.
+    # These definitions cannot satisfy nonrecursive WITH validity even
+    # when the type exists and both constants have a common type.
     grammar = probes()
     assert MISSING_TYPE <= CYCLE
     queries = [grammar[i]["sql"] for i in sorted(MISSING_TYPE)]
     assert len(queries) == 2
     complete = type_registry(root, "closed", closed=True, present=None)
     open_path = type_registry(root, "open", closed=False, present=None)
+    raw = root / "raw.json"
+    raw.write_text('{"tables":[],"rawModeVariables":[]}')
     for sql in queries:
         for text, report, checked in forms(binary, sql, complete):
             assert report["profile"] == "sqlean-pg16-cycle-type-lookup-v0.1", (text, report)
@@ -298,14 +312,21 @@ def missing_type(conn, binary, root, empty):
             for item in (report, checked):
                 assert item["diagnostic"]["code"] == "postgresql.42704" and item["externalConditions"], item
             assert observe(conn, text) == ("42704", []), text
-        for schema in (empty, open_path):
-            for text, report, _ in forms(binary, sql, schema):
-                assert report["status"] == "unsupported" and report["diagnostic"]["code"] == "cycle_mark", report
+        for schema in (empty, raw, open_path):
+            rendered = list(nonrecursive(binary, sql, schema))
+            assert len(rendered) == 2
     for present in ("enums", "relations", "otherTypes"):
         schema = type_registry(root, present, closed=True, present=present)
         for sql in queries:
-            for text, report, _ in forms(binary, sql, schema):
-                assert report["status"] == "unsupported" and report["diagnostic"]["code"] == "cycle_mark", report
+            rendered = list(nonrecursive(binary, sql, schema))
+            assert len(rendered) == 2
+    # Both marks now admit numeric input. PostgreSQL reaches the
+    # independent structural error even though the CTE is unused.
+    with conn.transaction(force_rollback=True):
+        conn.execute("CREATE DOMAIN public.witness_1 AS numeric")
+        for sql in queries:
+            for text in nonrecursive(binary, sql.replace("'value_1'", "'1'"), empty):
+                assert observe(conn, text) == ("42601", []), text
     for typ, expected in (("text", "42804"), ("integer", "22P02")):
         with conn.transaction(force_rollback=True):
             conn.execute("CREATE DOMAIN public.witness_1 AS " + typ)

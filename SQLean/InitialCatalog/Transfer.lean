@@ -43,7 +43,7 @@ private def context (c : QueryInto) (series qualified : Bool := false) : Option 
 private def site : PreparedMaterialization.Site :=
   ⟨"postgres",[],some "pg_temp_3",true,1663,1663,1663,
    [⟨"pg_default",1663,true⟩,⟨"pg_global",1664,true⟩],
-   [("heap",true),("btree",false),("hash",false),("gist",false),("gin",false),("brin",false),("spgist",false)],"heap"⟩
+   [("heap",true),("btree",false),("hash",false),("gist",false),("gin",false),("brin",false),("spgist",false)],"heap",none⟩
 
 /-- A single immutable integer division. Planning still folds the target
 with a false constant predicate or a literal LIMIT/OFFSET. The caller determines whether
@@ -586,7 +586,7 @@ def decide? (stmt : Advanced.Statement) : Option (Decision stmt) :=
   | none => none
   | some r => some ⟨r,h⟩
 
-def copyState : CopyContract.State := ⟨"postgres",true,true,true,[]⟩
+def copyState : CopyContract.State := ⟨"postgres",true,true,true,[],none⟩
 
 private def sourceFailure (q : Advanced.Query) : Option QueryLookup.Error := do
   if let some issue := QueryChild.refute? (.query q) then return issue.error

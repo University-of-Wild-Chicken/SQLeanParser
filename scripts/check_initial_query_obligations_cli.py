@@ -133,7 +133,7 @@ FIELDS = {16: ("bool", False, None), 19: ("name", True, "C"), 20: ("bigint", Fal
           25: ("text", True, "default"), 3220: ("pg_lsn", True, None)}
 
 
-def validate(binary, i, text, observation, schema):
+def validate(binary, i, text, observation, schema, application):
     parsed = typed(binary, text)["static"]
     if i >= len(RULES):
         # Integer % remains a scalar operation. SUM(unknown) remains ambiguous.
@@ -145,7 +145,26 @@ def validate(binary, i, text, observation, schema):
         return
     prior, rule = RULES[i]
     scoped = explicit(binary, text, schema)[0]
-    require(scoped["status"] == "unsupported" and scoped["diagnostic"]["code"] == prior, scoped)
+    # The pinned recursive cases require these physical relations even
+    # when another error occurs first under the initial catalog.
+    missing = {3: "employees", 4: "employees", 5: "parts", 6: "parts",
+               16: "missing_roster", 17: "missing_parts", 21: "employees"}
+    if i in missing:
+        plan = scoped["staticContract"]
+        require(scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "select.missing_with_relation"
+                and plan["resolution"] == "closed-relations" and plan["missingRelation"] == [missing[i]]
+                and not plan["obligations"], (text, scoped))
+    elif rule in {"array-modulo", "text-extremum", "boolean-distinct", "constant-distinct"}:
+        # Empty tables now admit a second, explicitly conditional stock
+        # derivation. Check the old obligation in an application context.
+        from check_stock_query_analysis_cli import compare
+        compare(scoped, prior, dict(occurrence=i, sqlstate=observation.get("failure", ["00000"])[0],
+                                    fields=[[n, oid] for n, oid, _ in observation.get("columns", [])]))
+        other = explicit(binary, text, application)[0]
+        require(other["status"] == "unsupported" and other["diagnostic"] == scoped["priorDiagnostic"]
+                and "queryAnalysis" not in other, (text, other))
+    else:
+        require(scoped["status"] == "unsupported" and scoped["diagnostic"]["code"] == prior, scoped)
     for result, success, error in [(parsed, "valid", "invalid"),
                                    (assurance(binary, text, "contract"), "valid", "invalid"),
                                    (assurance(binary, text, "checked"), "checked", "rejected")]:
@@ -178,9 +197,11 @@ def main():
     with TemporaryDirectory() as directory:
         schema = Path(directory) / "explicit.json"
         schema.write_text('{"tables":[]}')
+        application = Path(directory) / "application.json"
+        application.write_text('{"tables":[],"rawModeVariables":["v"]}')
         for i, (pair, observation) in enumerate(zip(pairs, observations, strict=True)):
             for text in pair:
-                validate(args.binary, i, text, observation, schema)
+                validate(args.binary, i, text, observation, schema, application)
     print(f"Verified {len(pairs)} PostgreSQL 16.15 query pairs through Parse and Describe")
 
 

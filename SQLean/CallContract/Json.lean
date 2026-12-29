@@ -25,6 +25,19 @@ inductive DecodeError where
   | metadata (message : String)
   | unsupported (message : String)
 
+/-- Overload lookup sees procedure and window declarations before checking
+the requested callable kind. Their names still compete when the narrower
+invocation checker cannot materialize the signature or body. -/
+def visibleRoutineNames (source : String) : Except String (List String) := do
+  let some (path, sources, _) ← metadata source | return []
+  let entries ← sources.mapM fun sql => do
+    match Advanced.parse sql with
+    | .ok (.routine r) => pure (r.schema, r.name)
+    | .ok (.routineDeclaration r) | .ok (.quotedRoutine r _) => pure (r.schema, r.name)
+    | _ => throw "Cannot determine a stored routine name"
+  return entries.filterMap fun (schema, name) =>
+    if schema.all path.contains then some name else none
+
 def decodeState (source : String) : Except DecodeError (Option (Registry × List String)) := do
   let some (path, sources, conditions) ← (metadata source).mapError DecodeError.metadata | return none
   let definitions ← sources.mapM fun sql => do

@@ -1,0 +1,103 @@
+{
+  "assuranceChecks": 252,
+  "binarySha256": "8be8ba8f1f4232982c765a9e75edfa855ba3fbd0569271c339ff99bf508e7c02",
+  "contexts": 252,
+  "driverSha256": "7d965e2c3d777b9c13e5672711687dfe68fdfe1bfaeea76041d7edb3c7c501e6",
+  "nativeChecks": 504,
+  "paths": [
+    [
+      "east",
+      "west",
+      "public"
+    ],
+    [
+      "west",
+      "east",
+      "public",
+      "pg_catalog"
+    ],
+    [
+      "public",
+      "pg_catalog"
+    ]
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "priorTypedChecks": 504,
+  "profiles": [
+    {
+      "assuranceChecks": 84,
+      "effectivePath": [
+        "pg_catalog",
+        "east",
+        "west",
+        "public"
+      ],
+      "examples": {},
+      "nativeSha256": "20e9264e338b554cc7e9fe3a29257becc0128f449970c08e261b4ecd0053cca5",
+      "nativeStates": {
+        "00000": 48,
+        "42703": 18,
+        "42809": 18
+      },
+      "outcomes": {
+        "resolved/00000": 48,
+        "resolved/42703": 18,
+        "resolved/42809": 18
+      },
+      "priorReportsSha256": "1fbe8ccfe7ee896f30a4bb284acab48742323bd2b6da9c43fed0ed0641781674",
+      "reportsSha256": "3b96ccbf9f554eba8d38db9af4614e9445fe6625d0e0392128f58cc4587da7d3",
+      "syntaxSha256": "23fa6dc229b3674290eb16d63b7cd840d6c9b94332f7d87ba8edf25209b1bc0f"
+    },
+    {
+      "assuranceChecks": 84,
+      "effectivePath": [
+        "west",
+        "east",
+        "public",
+        "pg_catalog"
+      ],
+      "examples": {},
+      "nativeSha256": "617fc848cc7a4cccca4a7b49936e69ef68df799ce9902b3eb7091d048efe0c68",
+      "nativeStates": {
+        "00000": 60,
+        "42703": 14,
+        "42809": 10
+      },
+      "outcomes": {
+        "resolved/00000": 60,
+        "resolved/42703": 14,
+        "resolved/42809": 10
+      },
+      "priorReportsSha256": "1fbe8ccfe7ee896f30a4bb284acab48742323bd2b6da9c43fed0ed0641781674",
+      "reportsSha256": "843d46c7dc39dc6fc25745753ffe70abc9838b03e68be4d08060be3929ebab8c",
+      "syntaxSha256": "23fa6dc229b3674290eb16d63b7cd840d6c9b94332f7d87ba8edf25209b1bc0f"
+    },
+    {
+      "assuranceChecks": 84,
+      "effectivePath": [
+        "public",
+        "pg_catalog"
+      ],
+      "examples": {},
+      "nativeSha256": "45e471c0e43444da1fca168e84e993c1507cf2c4e8cf63a085dc095464d5c5b7",
+      "nativeStates": {
+        "00000": 42,
+        "42703": 21,
+        "42809": 21
+      },
+      "outcomes": {
+        "resolved/00000": 42,
+        "resolved/42703": 21,
+        "resolved/42809": 21
+      },
+      "priorReportsSha256": "1fbe8ccfe7ee896f30a4bb284acab48742323bd2b6da9c43fed0ed0641781674",
+      "reportsSha256": "645fa62c076da2c20b68d89f82b992b10950799f7056e273d9356182e5de8b83",
+      "syntaxSha256": "23fa6dc229b3674290eb16d63b7cd840d6c9b94332f7d87ba8edf25209b1bc0f"
+    }
+  ],
+  "programs": 84,
+  "serverVersion": 160015,
+  "sourcesSha256": "8d9cc9915c410b2980cdb6f9ef77cd36b6613aafd57be32a85797fe0a1d0cf81",
+  "typedChecks": 504
+}

@@ -66,8 +66,8 @@ CONTROL = [
     ("ALTER TYPE public.witness_1 SET (not_known=1)", "42704"),
 ]
 CONTROL_DIGEST = "a8ae4b5acecb539047343accdb96278146cecc4ff6029637fc9309ca326059c4"
-# Deliberately leave support lookup, conversions and later attributes to
-# detailed metadata. These are parsed and checked locally only.
+# These controls are parsed and checked locally only. The compact
+# callable projection now covers the ordinary int4um and int4pl cases.
 OUTSIDE = [
     "CREATE OPERATOR public.## (RIGHTARG=int, FUNCTION=int4um)",
     "CREATE OPERATOR public.## (RIGHTARG=int, PROCEDURE=int4um)",
@@ -279,6 +279,14 @@ def judgment(row, observed, env, profile):
                 and code(row) is None and "refutation" not in row, row)
 
 
+def stock_shell(row, observed):
+    from check_standalone_definitions_cli import inspect, previous
+    state, shell = observed
+    effect = dict(shell=dict(shell, input=2398, output=2399)) if shell else None
+    inspect(row, dict(state=state, effect=effect))
+    return previous(row)
+
+
 def controls(binary, path, db, env):
     sources = [q for q, _ in CONTROL]
     forms, pending = paired(binary, path, EMPTY, sources)
@@ -292,6 +300,7 @@ def controls(binary, path, db, env):
     for (q, _), row, initial, obs in zip(CONTROL, rows, pending, seen, strict=True):
         if q.startswith("CREATE TYPE"):
             expected = "base_type.coverage"
+            initial = stock_shell(initial, obs)
         elif q.startswith("ALTER TYPE"):
             expected = "base_type.attribute"
         elif q.startswith("CREATE OPERATOR"):
@@ -301,9 +310,37 @@ def controls(binary, path, db, env):
         conditional(initial, expected)
         judgment(row, obs, env, TYPE_PROFILE if expected.startswith("base_type") else CALL_PROFILE)
     direct(binary, path, pairs, rows)
+    # The missing STYPE and SFUNC are checked after option conversion.
+    # Exercise the same precedence in a fresh database and with explicit
+    # empty tables. Full-state and permission controls live in
+    # check_callable_definitions_cli.py.
+    _, fresh = paired(binary, path, None, [OUTSIDE[5]])
+    require(fresh[0]["status"] == "invalid" and code(fresh[0]) == "postgresql.42601", fresh)
     for schema in [EMPTY, env]:
-        _, reports = paired(binary, path, schema, OUTSIDE)
-        for q, row in zip(OUTSIDE, reports, strict=True):
+        canonical, reports = paired(binary, path, schema, OUTSIDE)
+        require(digest(list(zip(OUTSIDE, canonical))) ==
+                "a4a4530246c8631ad98b28885c004e3f56a017d59b535b36a29e1eb2d2c470f5", canonical)
+        for i, (q, row) in enumerate(zip(OUTSIDE, reports, strict=True)):
+            if schema == EMPTY and i in {0, 1, 3, 4}:
+                from check_callable_actions_cli import inspect
+                plan = inspect(-1, row)
+                effect = plan["effect"]
+                if i < 2:
+                    op, = effect["operators"]
+                    require((op["schema"], op["name"], op["left"], op["right"], op["implementation"])
+                            == ("public", "##", 0, 23, 212), op)
+                else:
+                    proc, = effect["routines"]
+                    agg, = effect["aggregateRows"]
+                    require((proc["schema"], proc["name"], proc["args"], agg["stateType"], agg["trans"])
+                            == ("public", "foo", [23], 23, 177), effect)
+                continue
+            if schema == EMPTY:
+                from check_standalone_definitions_cli import inspect, previous
+                state = "42704" if i in {6, 7} else "42601"
+                require(execute(db, q) == execute(db, canonical[i]) == (state, None), (i, q))
+                inspect(row, dict(state=state, effect=None))
+                row = previous(row)
             expected = "base_type.coverage" if q.startswith(("ALTER TYPE", "CREATE TYPE")) else "callable_definition.coverage"
             require(row["status"] == "unsupported" and code(row) == expected and "staticContract" not in row, row)
 
@@ -375,11 +412,36 @@ def replay(binary, path, db):
     forms, pending = paired(binary, path, EMPTY, sources)
     pairs = list(zip(indices, sources, forms, strict=True))
     approved(pairs)
-    require(Counter(code(r) for r in pending) == {"callable_definition.implementation": 34,
-            "callable_definition.state_type": 97, "base_type.attribute": 101, "base_type.io": 2, "base_type.coverage": 7},
+    from check_standalone_definitions_cli import GENERATED
+    shells = [p for p in pairs if p[0] in GENERATED]
+    require(len(shells) == len(GENERATED) == 7, shells)
+    compact = dict(zip((p[0] for p in shells), native(db, shells), strict=True))
+    obligations = [stock_shell(r, compact[i]) if i in compact else r for i, r in zip(indices, pending, strict=True)]
+    require(Counter(code(r) for r in obligations) == {"callable_definition.implementation": 34,
+            "callable_definition.state_type": 93, "postgresql.42P13": 4,
+            "base_type.attribute": 101, "base_type.io": 2, "base_type.coverage": 7},
             "definition boundary counts")
+    # These unqualified forms get the same earlier utility diagnostic with
+    # or without an empty variable list. Supplying the database name also
+    # exercises the ordered namespace and permission obligations for them.
+    early = {322, 323, 2791, 2792}
+    subset = [pair for pair in pairs if pair[0] in early]
+    selected = [q for _, q, _ in subset]
+    canonical, plain = paired(binary, path, {"tables": []}, selected)
+    require(canonical == [c for _, _, c in subset] and len(plain) == 4, subset)
+    utility = dict(zip([i for i, _, _ in subset], plain, strict=True))
+    other, definitions = paired(binary, path, {"tables": [], "currentDatabase": "postgres"}, selected)
+    require(other == canonical, other)
+    direct(binary, path, subset, definitions)
+    detailed = dict(zip([i for i, _, _ in subset], definitions, strict=True))
+    path.write_text(json.dumps(EMPTY))
     orders = []
-    for (i, q, _), entry in zip(pairs, pending, strict=True):
+    for (i, q, _), entry in zip(pairs, obligations, strict=True):
+        if i in early:
+            require(entry == utility[i] and entry["status"] == "invalid" and
+                    entry["profile"] == "sqlean-pg16-utility-options-v0.1" and
+                    entry["refutation"] == "utility-options" and code(entry) == "postgresql.42P13", (i, entry))
+            entry = detailed[i]
         if i in CALLS:
             expected = "callable_definition.implementation" if q.startswith("CREATE OPERATOR") else "callable_definition.state_type"
         else:
@@ -420,7 +482,7 @@ def replay(binary, path, db):
     guards(binary, path, db, before, pairs)
     require(accepted == 5 and before == snapshot(db), "registration or rollback drift")
     print(f"Definition prerequisites: {len(pairs)} production pairs, 234 catalog-independent refusals, "
-          f"7 pending registrations. {len(CONTEXTS) * len(pairs)} PostgreSQL 16.15 pair comparisons "
+          f"7 conditional shell judgments. {len(CONTEXTS) * len(pairs)} PostgreSQL 16.15 pair comparisons "
           f"with supplied inventories, including {accepted} shell registrations. "
           f"{len(CONTROL)} additional native pairs and 3 existing-shell pairs.")
 

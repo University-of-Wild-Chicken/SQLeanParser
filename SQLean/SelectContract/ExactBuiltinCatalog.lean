@@ -1744,6 +1744,148 @@ def exactBuiltinCatalog (name : Name) : List ExactBuiltin :=
     | _ => []
   | _ => []
 
+/-- Additional fixed signatures needed when bare NULL erases an input type.
+A present list completes the exact catalog at that arity. Absence gives
+no evidence for overload ranking. -/
+def nullableBuiltinCompetitors (name : Name) (arity : Nat) : Option (List ExactBuiltin) :=
+  match name, arity with
+  | "age", 1 => some
+    [⟨1181, [.catalogAtom .xid], .int32, false⟩]
+  | "age", 2 => some []
+  | "bit_count", 1 => some []
+  | "bit_length", 1 => some []
+  | "date_bin", 3 => some []
+  | "date_part", 2 => some []
+  | "date_trunc", 2 => some []
+  | "extract", 2 => some []
+  | "gcd", 2 => some []
+  | "get_bit", 2 => some []
+  | "has_any_column_privilege", 2 => some
+    [⟨3029, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_any_column_privilege", 3 => some
+    [⟨3025, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨3026, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3027, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_column_privilege", 3 => some
+    [⟨3022, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3023, [.catalogAtom .oid, .smallInt, .text], .bool, false⟩]
+  | "has_column_privilege", 4 => some
+    [⟨3014, [.name, .catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3015, [.name, .catalogAtom .oid, .smallInt, .text], .bool, false⟩,
+     ⟨3016, [.catalogAtom .oid, .text, .text, .text], .bool, false⟩,
+     ⟨3017, [.catalogAtom .oid, .text, .smallInt, .text], .bool, false⟩,
+     ⟨3018, [.catalogAtom .oid, .catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3019, [.catalogAtom .oid, .catalogAtom .oid, .smallInt, .text], .bool, false⟩]
+  | "has_database_privilege", 2 => some
+    [⟨2255, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_database_privilege", 3 => some
+    [⟨2251, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2252, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨2253, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_foreign_data_wrapper_privilege", 2 => some
+    [⟨3005, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_foreign_data_wrapper_privilege", 3 => some
+    [⟨3001, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨3002, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3003, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_function_privilege", 2 => some
+    [⟨2261, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_function_privilege", 3 => some
+    [⟨2257, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2258, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨2259, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_language_privilege", 2 => some
+    [⟨2267, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_language_privilege", 3 => some
+    [⟨2263, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2264, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨2265, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_parameter_privilege", 3 => some
+    [⟨6206, [.catalogAtom .oid, .text, .text], .bool, false⟩]
+  | "has_schema_privilege", 2 => some
+    [⟨2273, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_schema_privilege", 3 => some
+    [⟨2269, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2270, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨2271, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_sequence_privilege", 2 => some
+    [⟨2186, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_sequence_privilege", 3 => some
+    [⟨2182, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2183, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨2184, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_server_privilege", 2 => some
+    [⟨3011, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_server_privilege", 3 => some
+    [⟨3007, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨3008, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3009, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_table_privilege", 2 => some
+    [⟨1927, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_table_privilege", 3 => some
+    [⟨1923, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨1924, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨1925, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_tablespace_privilege", 2 => some
+    [⟨2395, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_tablespace_privilege", 3 => some
+    [⟨2391, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2392, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨2393, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "has_type_privilege", 2 => some
+    [⟨3143, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "has_type_privilege", 3 => some
+    [⟨3139, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨3140, [.catalogAtom .oid, .text, .text], .bool, false⟩,
+     ⟨3141, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "in_range", 5 => some []
+  | "integer_pl_date", 2 => some []
+  | "interval_pl_date", 2 => some []
+  | "interval_pl_time", 2 => some []
+  | "interval_pl_timestamp", 2 => some []
+  | "interval_pl_timestamptz", 2 => some []
+  | "interval_pl_timetz", 2 => some []
+  | "isfinite", 1 => some []
+  | "lcm", 2 => some []
+  | "like", 2 => some []
+  | "like_escape", 2 => some []
+  | "log10", 1 => some []
+  | "lpad", 2 => some []
+  | "lpad", 3 => some []
+  | "md5", 1 => some []
+  | "notlike", 2 => some []
+  | "overlaps", 4 => some []
+  | "overlay", 3 => some []
+  | "overlay", 4 => some []
+  | "pg_get_viewdef", 1 => some
+    [⟨1641, [.catalogAtom .oid], .text, false⟩]
+  | "pg_get_viewdef", 2 => some
+    [⟨2506, [.catalogAtom .oid, .bool], .text, false⟩,
+     ⟨3159, [.catalogAtom .oid, .int32], .text, false⟩]
+  | "pg_has_role", 2 => some
+    [⟨2710, [.catalogAtom .oid, .text], .bool, false⟩]
+  | "pg_has_role", 3 => some
+    [⟨2706, [.name, .catalogAtom .oid, .text], .bool, false⟩,
+     ⟨2707, [.catalogAtom .oid, .name, .text], .bool, false⟩,
+     ⟨2708, [.catalogAtom .oid, .catalogAtom .oid, .text], .bool, false⟩]
+  | "pg_size_pretty", 1 => some []
+  | "position", 2 => some []
+  | "pow", 2 => some []
+  | "regexp_replace", 4 => some []
+  | "row_security_active", 1 => some
+    [⟨3298, [.catalogAtom .oid], .bool, false⟩]
+  | "rpad", 2 => some []
+  | "rpad", 3 => some []
+  | "set_bit", 3 => some []
+  | "timedate_pl", 2 => some []
+  | "timetzdate_pl", 2 => some []
+  | "timezone", 2 => some []
+  | "to_ascii", 2 => some []
+  | "to_char", 2 => some []
+  | "to_hex", 1 => some []
+  | "width_bucket", 4 => some []
+  | _, _ => none
+
 structure ExactTableBuiltin where
   oid : Nat
   inputs : List ScalarType

@@ -125,6 +125,19 @@ def rightKind (ref : AlterIdentity) (o : Object) : Bool := match ref with
     | .foreignTable => o.kind == .foreignTable | .sequence => o.kind == .sequence
     | .index => o.kind == .index | _ => false
 
+/-- Omitted signatures require a unique visible candidate of the requested
+kind. Earlier schemas hide an identical input signature before filtering the
+kind. An explicit wrong-kind signature must survive for the 42809 diagnostic. -/
+def visibleCandidates (s : State) (ref : AlterIdentity) : List Object := Id.run do
+  let named := candidates s ref
+  let .routine _ f := ref | return named
+  if f.arguments.isSome then return named
+  let mut visible : List Object := []
+  for candidate in named do
+    unless visible.any (fun o => o.arguments == candidate.arguments) do
+      visible := candidate :: visible
+  return visible.reverse.filter (rightKind ref)
+
 def signatureOK : AlterIdentity → Bool
   | .routine _ f => f.arguments.all (·.all fun t => (supportedArgument t).isSome)
   | _ => true
@@ -165,12 +178,12 @@ def permission (s : State) (o : Object) (ns : Name) :=
   (s.superuser || s.writable.contains ns) && ((o.kind.className == "pg_proc" && o.schema == ns) || owns s o)
 
 inductive Transition (s : State) (cmd : AlterObject) : State → Prop where
-  | skip (conditional : skipOK cmd = true) (absent : candidates s cmd.target = []) : Transition s cmd s
-  | move (edit : cmd.action = .setSchema ns) (lookup : candidates s cmd.target = [o]) (kind : rightKind cmd.target o = true)
+  | skip (conditional : skipOK cmd = true) (absent : visibleCandidates s cmd.target = []) : Transition s cmd s
+  | move (edit : cmd.action = .setSchema ns) (lookup : visibleCandidates s cmd.target = [o]) (kind : rightKind cmd.target o = true)
       (dst : ns ∈ s.schemas) (auth : permission s o ns = true) (seq : o.kind ≠ .sequence ∨ o.parent = none)
       (available : ["pg_class","pg_proc","pg_type"].all (fun cl => !collision s o ns cl) = true) :
       Transition s cmd (relocated s o ns)
-  | dependency (edit : cmd.action = .extensionDependency remove ext) (lookup : candidates s cmd.target = [o])
+  | dependency (edit : cmd.action = .extensionDependency remove ext) (lookup : visibleCandidates s cmd.target = [o])
       (kind : rightKind cmd.target o = true) (owned : owns s o = true) (installed : ext ∈ s.extensions) :
       Transition s cmd (depends s o remove ext)
 

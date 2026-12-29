@@ -1,0 +1,37 @@
+{
+  "assuranceChecks": 16,
+  "binarySha256": "05c0bab59f220e2e5fa790526534d72dba8a21650c98e0cee2a0e8ed8512ce5f",
+  "driverSha256": "31f2f1b0143ea9b6d48e65090bd8b9f2596a440f54ccdfec1db1a4a90270102a",
+  "observations": {
+    "declaration": "58P01",
+    "entries": [
+      [
+        "application_name",
+        "preserve_me"
+      ],
+      [
+        "work_mem",
+        "12MB"
+      ]
+    ],
+    "sessionUnchanged": true
+  },
+  "openStatementsSha256": "8542b84bfeef3c7f60d5cf0f27903b88bf9e628d9e438e7da0d7687767bed0ab",
+  "pairs": 2,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "resolved": 2,
+      "retained": 0
+    },
+    "fresh": {
+      "resolved": 2,
+      "retained": 0
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 2
+    }
+  },
+  "serverVersion": 160015
+}

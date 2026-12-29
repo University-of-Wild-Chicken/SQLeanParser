@@ -72,7 +72,7 @@ def isNamed (t : DataType) := t.name.scalarBase matches .named ..
 
 /-- A bounded subset of regclassin's identifier syntax. Other spellings
 include quoted names and numeric OID strings and need separate input rules. -/
-private def simpleIdentifier (s : String) : Bool :=
+def simpleIdentifier (s : String) : Bool :=
   let first := fun (c : Char) => c == '_' || ('a' ≤ c && c ≤ 'z')
   nameOK s && s.toList.head?.any first &&
     s.toList.all (fun c => first c || c.isDigit || c == '$')
@@ -134,7 +134,11 @@ def requiresNominal (state : Option Snapshot) (type : DataType) : Bool :=
   | .named schema name =>
     -- These built-in types retain a named spelling in the AST. Apply the
     -- same search-path shadow check as for short names such as int4.
-    let stock := recordTarget type || (concreteType type).any fun t =>
+    -- An explicitly qualified scalar cast also has a fixed identity when
+    -- projected directly. Keep declarations and unqualified names separate.
+    let qualified := schema == some "pg_catalog" && (concreteType type).isNone &&
+      (expressionScalarType type).isSome
+    let stock := qualified || recordTarget type || (concreteType type).any fun t =>
       t.arrayElement.singleRange?.isSome ||
       match t.arrayElement with
       | .catalogAtom a => a.stockInput || a == .regconfig || a == .regdictionary

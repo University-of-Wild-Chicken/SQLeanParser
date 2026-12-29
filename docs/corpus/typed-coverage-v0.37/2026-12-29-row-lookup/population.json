@@ -1,0 +1,92 @@
+{
+  "bodyContexts": {
+    "do": 22,
+    "plpgsql-function": 22,
+    "plpgsql-procedure": 22,
+    "sql-atomic-function": 5394,
+    "sql-atomic-procedure": 5394,
+    "sql-atomic-return": 22,
+    "sql-procedure": 5394,
+    "sql-return": 22,
+    "sql-string": 5394
+  },
+  "contexts": 43754,
+  "contextsByGroup": {
+    "bodies": 21686,
+    "fields": 164,
+    "notation": 5388,
+    "projections": 16200,
+    "results": 200,
+    "table": 116
+  },
+  "distinctSources": 19183,
+  "inputsSha256": "62fd90c82a8ce1ecf79b53093385f15fffa59d415e296b272398363b72124f6c",
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "programs": 21877,
+  "resolved": 43589,
+  "resolvedByGroup": {
+    "bodies": {
+      "00000": 333,
+      "42703": 21242,
+      "42804": 9,
+      "42809": 102
+    },
+    "fields": {
+      "00000": 96,
+      "42703": 4,
+      "42803": 12,
+      "42809": 8
+    },
+    "notation": {
+      "00000": 62,
+      "42703": 5308,
+      "42809": 18
+    },
+    "projections": {
+      "00000": 210,
+      "42703": 15936,
+      "42809": 54
+    },
+    "results": {
+      "00000": 131,
+      "42703": 24,
+      "42809": 36
+    },
+    "table": {
+      "00000": 2,
+      "42703": 2
+    }
+  },
+  "resolvedStates": {
+    "00000": 834,
+    "42703": 42516,
+    "42803": 12,
+    "42804": 9,
+    "42809": 218
+  },
+  "retained": 165,
+  "retainedStates": {
+    "00000": 127,
+    "22P02": 2,
+    "42703": 16,
+    "42804": 10,
+    "42883": 2,
+    "42P01": 8
+  },
+  "separateControls": {
+    "contexts": 100,
+    "retained": {
+      "unsupported": 92,
+      "valid": 8
+    }
+  },
+  "sharedBodyContexts": 134
+}

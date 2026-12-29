@@ -1,3 +1,4 @@
+import SQLean.PgCatalogContract.StockFields
 import SQLean.ForeignTableContract.Spec
 import SQLean.NominalContract.Spec
 import SQLean.ExtensionContract.Spec
@@ -13,9 +14,11 @@ import SQLean.SessionGucContract.Spec
 import SQLean.CatalogObjectContract.Spec
 import SQLean.CallContract.Signature
 import SQLean.WithContract.Spec
+import SQLean.MutationTreeContract.Spec
 import SQLean.CTERowsContract.Spec
 import SQLean.AssignmentContract
 import SQLean.PLpgSQL.Flow
+import SQLean.CursorContract.Spec
 
 /-! Static PL/pgSQL block typing. Every anonymous block has its own boolean
 FOUND variable. PERFORM discards an expression result and may change FOUND at
@@ -46,13 +49,48 @@ def localScope (locals : Locals) : SelectContract.Scope :=
 def localNameValid (name : Name) : Bool :=
   !name.isEmpty && !name.toList.contains '\u0000' && name.utf8ByteSize < 64
 
+/-- A cursor captures its formal row descriptors at declaration time.
+At OPEN, actuals are evaluated in the caller's lexical scope. -/
+inductive CursorSlot where
+  | scalar (localVar : Local)
+  | row (name : Name) (columns : List OutputColumn)
+
+def CursorSlot.name : CursorSlot → Name
+  | .scalar v => v.name
+  | .row n _ => n
+
 /-- The bound projection descriptor is captured in declaration scope. -/
 structure BoundCursor where
   scroll : Option Bool
   columns : List OutputColumn
-  formals : Locals := []
+  formals : List CursorSlot := []
   origin : Option RelationIdentity := none
   cursorable : Bool := true
+  rowLocked : Option Bool := some false
+
+/-- PostgreSQL checks SCROLL against the row marks when a portal opens.
+An unused declaration still captures its descriptor and can remain in scope. -/
+def scrollAllowed (scroll : Option Bool) (locked : Option Bool) : Bool :=
+  scroll != some true || locked == some false
+
+def BoundCursor.canOpen (decl : BoundCursor) : Bool :=
+  decl.cursorable && scrollAllowed decl.scroll decl.rowLocked
+
+def commandRowLocks : WithBody → Option Bool
+  | .query q => CursorContract.topRowLock? q
+  | _ => some false
+
+def dynamicRowLocks : PLCommand → Option Bool
+  | .template body => commandRowLocks body
+  | .batch _ _ last => commandRowLocks last
+  | .runtime _ => none
+
+def sourceRowLocks : PLRowSource → Option Bool
+  | .mutationRows _ => none
+  | .statement body => commandRowLocks body
+  | .withCommand stmt => commandRowLocks stmt.body
+  | .dynamic cmd _ => dynamicRowLocks cmd
+  | .setting _ | .plan .. => some false
 
 inductive RowResult where
   | named (columns : List OutputColumn)
@@ -192,8 +230,13 @@ structure Context where
   refPortals : List (Name × BoundCursor) := []
   /-- Bound cursor loops own the portal they open for their body. -/
   loopPortals : List Name := []
-  /-- Statically known nullness of a constant refcursor name. -/
   constantRows : List Name := []
+  /-- NOT NULL applies to the composite datum, independently of field nullability. -/
+  requiredRows : List Name := []
+  /-- Local arrays of a named composite. The element descriptor belongs
+  to an array slot, never to a directly field-selectable record variable. -/
+  rowArrays : List (Name × Bool × List OutputColumn) := []
+  /-- Statically known nullness of a constant refcursor name. -/
   constantPortals : List (Name × Bool) := []
   records : List (Name × List OutputColumn) := []
   /-- A RECORD containing an unknown-typed field retains that OID on assignment and return. -/
@@ -233,7 +276,7 @@ structure Context where
 /-- A quoted local or a procedural loop variable can shadow the positional
 parameter spelling. Row metadata belongs to the outer argument only. -/
 def Context.arrayElement? (ctx : Context) (locals : Locals) : Option (List OutputColumn) :=
-  if locals.any (·.name == "$1") || ctx.cursors.any (·.1 == "$1") || ctx.records.any (·.1 == "$1") then none
+  if ctx.rowArrays.any (·.1 == "$1") || locals.any (·.name == "$1") || ctx.cursors.any (·.1 == "$1") || ctx.records.any (·.1 == "$1") then none
   else ctx.arrayFields
 
 def Caller.anonymous (caller : Caller) (catalog : Catalog) : Context :=
@@ -241,6 +284,27 @@ def Caller.anonymous (caller : Caller) (catalog : Catalog) : Context :=
 
 def Context.compositeRow? (ctx : Context) (schema : Option Name) (name : Name) :=
   tableRow? (ctx.catalog ++ ctx.compositeTypes) schema name
+
+/-- Resolve a written %ROWTYPE against represented relations and
+standalone composites first. A matching but unusable entry never falls
+through to the stock inventory. Unqualified stock names require the
+ordinary unshadowed pg_catalog search path. -/
+def Context.stockFields? (ctx : Context) (schema : Option Name) (name : Name) :
+    Option (List PgCatalogContract.Field) := do
+  guard (schema.all (· == "pg_catalog"))
+  guard (!(ctx.catalog ++ ctx.compositeTypes).any (·.matchesReference name schema))
+  if let some rel := PgCatalogContract.relations.find? (·.name == name) then return rel.fields
+  return (← InitialCatalog.SystemRelations.descriptors.find? (·.name == name)).fields
+
+def Context.anchorRow? (ctx : Context) (schema : Option Name) (name : Name) :
+    Option (List OutputColumn) :=
+  (ctx.compositeRow? schema name).orElse fun _ =>
+    (ctx.stockFields? schema name).map fun fs =>
+      fs.map fun f => ⟨f.name,⟨f.base,true⟩,f.collation⟩
+
+theorem Context.anchorRow_supplied (ctx : Context) (h : ctx.compositeRow? ns t = some cols) :
+    ctx.anchorRow? ns t = some cols := by
+  simp [anchorRow?, h]
 
 def Context.forAnonymous (ctx : Context) : Context :=
   {catalog := ctx.catalog, transitionTables := ctx.transitionTables, registry := ctx.registry, nonAtomic := ctx.nonAtomic,
@@ -258,6 +322,7 @@ cursor FOR creates its own portal from the declaration; generic FETCH and
 external procedure/dynamic commands require additional portal-alias analysis. -/
 def isolatedBoundNames : PLProgram → Bool
   | .done => true
+  | .forQualifiedCursor _ _ _ _ body next _
   | .declared _ body next | .namedBlock _ _ body next | .block body next | .forCursor _ _ _ body next _
   | .forRange _ _ _ _ _ _ body next | .loopStmt _ _ body next => isolatedBoundNames body && isolatedBoundNames next
   | .branch _ yes no next => isolatedBoundNames yes && isolatedBoundNames no && isolatedBoundNames next
@@ -277,6 +342,7 @@ def simpleLoopBody : PLProgram → Bool
 def linearTableEffects : PLProgram → Bool
   | .done => true
   | .declared _ b .done => linearTableEffects b
+  | .forQualifiedRows _ _ _ body next | .forQualifiedEach _ _ _ _ body next
   | .forRows _ _ _ body next | .forEachTargets _ _ _ _ body next | .forQuery _ _ _ body next => simpleLoopBody body && linearTableEffects next
   | .sqlStatement (.table _) next | .sqlStatement (.alterTable ..) next | .sqlStatement (.truncate _) next
   | .installRoutine _ _ next | .sqlStatement (.extension _) next | .sqlStatement (.callable _) next | .sqlStatement (.catalog _) next
@@ -293,7 +359,9 @@ def embeddedTableStatement : PLTableCommand → Advanced.Statement
 def containsTableEffect : PLProgram → Bool
   | .done => false
   | .declared _ b .done => containsTableEffect b
+  | .forQualifiedRows _ _ _ body next | .forQualifiedEach _ _ _ _ body next
   | .forRows _ _ _ body next | .forEachTargets _ _ _ _ body next | .forQuery _ _ _ body next => containsTableEffect body || containsTableEffect next
+  | .sqlStatement (.privileges _) _ | .sqlStatement (.tablespace _) _ => true
   | .sqlStatement (.sqlRoutine ..) _ | .sqlStatement (.linkRoutine ..) _ | .sqlStatement (.conversion _) _ => true
   | .installRoutine .. | .sqlStatement (.extension _) _ | .sqlStatement (.callable _) _ | .sqlStatement (.catalog _) _ => true
   | .sqlStatement (.dropView ..) _ | .sqlStatement (.deallocate _) _ => true
@@ -328,7 +396,7 @@ def Context.boundValueLocals (ctx : Context) : Locals :=
   else []
 
 def Context.wholeValueUnsupported (ctx : Context) (name : Name) : Bool :=
-  ctx.records.any (·.1 == name) || (!ctx.exposeBoundNames && ctx.cursors.any (·.1 == name))
+  ctx.rowArrays.any (·.1 == name) || ctx.records.any (·.1 == name) || (!ctx.exposeBoundNames && ctx.cursors.any (·.1 == name))
 
 def Context.readCatalog (ctx : Context) := ctx.transitionTables ++ ctx.readViews ++ ctx.catalog
 
@@ -430,17 +498,19 @@ def afterConstraint (ctx : Context) (c : PLKeyConstraint) (n : Name) : Context :
 
 
 def Context.special (ctx : Context) (name : Name) : Bool :=
-  (name == "$1" && ctx.arrayFields.isSome) || ctx.cursors.any (·.1 == name) || ctx.records.any (·.1 == name)
+  ctx.rowArrays.any (·.1 == name) || (name == "$1" && ctx.arrayFields.isSome) || ctx.cursors.any (·.1 == name) || ctx.records.any (·.1 == name)
 
 def Context.hideSpecial (ctx : Context) (name : Name) : Context :=
   {ctx with
     scalarAliases := ctx.scalarAliases.filter (fun pair => pair.1 != name && pair.2 != name)
     argumentAliases := ctx.argumentAliases.filter (fun pair => pair.1 != name && pair.2 != name)
+    rowArrays := ctx.rowArrays.filter (·.1 != name)
+    requiredRows := ctx.requiredRows.erase name
     constantRows := ctx.constantRows.erase name, unknownFieldRows := ctx.unknownFieldRows.filter (·.1 != name), loopPortals := ctx.loopPortals.erase name, refPortals := ctx.refPortals.filter (·.1 != name), constantPortals := ctx.constantPortals.filter (·.1 != name), triggerImages := ctx.triggerImages.erase name, cursors := ctx.cursors.filter (·.1 != name), records := ctx.records.filter (·.1 != name), mutableRows := ctx.mutableRows.filter (·.1 != name)}
 
 def Context.withRefPortal (ctx : Context) (name : Name) (scroll : Option Bool) (cols : List OutputColumn)
     (origin : Option RelationIdentity := none) : Context :=
-  {ctx with refPortals := (name, ⟨scroll,cols,[],origin,true⟩) :: ctx.refPortals.filter (·.1 != name)}
+  {ctx with refPortals := (name, {scroll,columns := cols,origin}) :: ctx.refPortals.filter (·.1 != name)}
 
 def Context.portal? (ctx : Context) (n : Name) := (ctx.cursors.lookup n).orElse fun _ => ctx.refPortals.lookup n
 
@@ -485,16 +555,20 @@ def Context.afterScalar (ctx : Context) (d : PLLocalDecl) (collation : Option Co
     if let some value := nonnull then return {next with constantPortals := (d.name,value) :: next.constantPortals}
   return next
 
-def Context.withCursor (ctx : Context) (name : Name) (scroll : Option Bool) (cols : List OutputColumn) (formals : Locals := [])
-    (origin : Option RelationIdentity := none) (cursorable : Bool := true) : Context :=
+def Context.withCursorSlots (ctx : Context) (name : Name) (scroll : Option Bool) (cols : List OutputColumn) (formals : List CursorSlot)
+    (origin : Option RelationIdentity := none) (cursorable : Bool := true) (rowLocked : Option Bool := some false) : Context :=
   let inner := ctx.hideSpecial name
-  let cursor : BoundCursor := ⟨scroll,cols,formals,origin,cursorable⟩
+  let cursor : BoundCursor := {scroll,columns := cols,formals,origin,cursorable,rowLocked}
   {inner with
     cursors := (name,cursor) :: inner.cursors
     qualifiedBound := (inner.declaringLabel.map fun l => ((l,name),cursor)).toList ++ inner.qualifiedBound}
 
+def Context.withCursor (ctx : Context) (name : Name) (scroll : Option Bool) (cols : List OutputColumn) (formals : Locals := [])
+    (origin : Option RelationIdentity := none) (cursorable : Bool := true) (rowLocked : Option Bool := some false) : Context :=
+  ctx.withCursorSlots name scroll cols (formals.map CursorSlot.scalar) origin cursorable rowLocked
+
 def Context.withQualifiedRef (ctx : Context) (label name : Name) (scroll : Option Bool) (cols : List OutputColumn) :=
-  {ctx with qualifiedRefs := ((label,name),⟨scroll,cols,[],none,true⟩) :: ctx.qualifiedRefs.filter (·.1 != (label,name))}
+  {ctx with qualifiedRefs := ((label,name),{scroll,columns := cols}) :: ctx.qualifiedRefs.filter (·.1 != (label,name))}
 
 def Context.qualifiedPortal? (ctx : Context) (label name : Name) :=
   (ctx.qualifiedBound.lookup (label,name)).orElse fun _ => ctx.qualifiedRefs.lookup (label,name)
@@ -507,18 +581,26 @@ private def physicalRelation? (ctx : Context) (name : Name) (schema : Option Nam
   let [tab] := ctx.catalog.filter (·.matchesReference name schema) | none
   return tab.identity
 
+/-- A projection of base columns and stars does not introduce a grouping
+or a set-returning function. Row locks are checked by the SQL derivation. -/
+private def cursorColumns (s : Advanced.Select) : Bool :=
+  !s.items.isEmpty && s.items.all fun
+    | .all .. | .expression (.column ..) _ => true
+    | _ => false
+
 /-- A single ungrouped, unsorted scan of an ordinary relation has an identifiable
 base relation. Planner/executor cursor position and child-table rows remain runtime facts. -/
 def cursorOrigin? (ctx : Context) (q : Advanced.Query) : Option RelationIdentity := do
   let .select s := q.body | none
   let some (.table name _ _ schema) := s.source | none
-  guard (q == {body := .select s} && s.items == [.all none none] && s.whereClause.isNone &&
+  guard (q == {body := .select s, locking := q.locking} && cursorColumns s && s.whereClause.isNone &&
     !s.distinct && s.distinctOn.isEmpty && s.groupBy.isEmpty && s.having.isNone &&
     !ctx.transitionTables.any (·.matchesReference name schema))
   physicalRelation? ctx name schema
 
 def writeOrigin? (ctx : Context) : PLPositionedWrite → Option RelationIdentity
-  | .update schema name .. | .delete schema name _ => physicalRelation? ctx name schema
+  | .update schema name .. | .delete schema name _
+  | .updateRows schema name .. | .deleteRows schema name .. => physicalRelation? ctx name schema
 
 /-- A positionable refcursor obtains its identity from its known OPEN or from
 the bound FOR that opens it. The cursor datum may contain any portal name. -/
@@ -681,6 +763,26 @@ def rangeLocals (locals : Locals) (indexName : Name) : Locals :=
 def Context.enterRange (ctx : Context) (label : Option Name) (indexName : Name) : Context :=
   {ctx.hideSpecial indexName with rangeBindings := (label.map (fun n => (n, rangeIndex indexName))).toList ++ ctx.rangeBindings}
 
+def Context.withRowArray (ctx : Context) (n : Name) (constant : Bool) (cols : List OutputColumn) : Context :=
+  let inner := ctx.hideSpecial n
+  {inner with rowArrays := (n,constant,nullableFields cols) :: inner.rowArrays}
+
+theorem Context.withRowArray_lookup (ctx : Context) (n : Name) (constant : Bool) (cols : List OutputColumn) :
+    (ctx.withRowArray n constant cols).rowArrays.lookup n = some (constant,nullableFields cols) := by
+  simp [withRowArray]
+
+/-- For scalar type checking, project a field of an indexed composite
+to the corresponding indexed scalar field. Only scalar fields are lifted.
+The index expressions are preserved, and missing elements can yield NULL.
+The projection is internal to the scalar checker, never a SQL rewrite. -/
+def rowArrayProjections (cols : List OutputColumn) : List OutputColumn :=
+  cols.filterMap fun field =>
+    if field.type.base.isArray then none
+    else some ⟨field.name,⟨.array field.type.base,true⟩,field.collation⟩
+
+def pointIndices (indices : List Subscript) : Bool :=
+  !indices.isEmpty && indices.all (fun | .index _ => true | .slice .. => false)
+
 def expressionScope (ctx : Context) (locals : Locals) : Scope :=
   let bindings := ctx.rangeBindings ++ ctx.label.toList.flatMap fun label =>
     ctx.entryLocals.map (fun v => (label, v))
@@ -688,7 +790,9 @@ def expressionScope (ctx : Context) (locals : Locals) : Scope :=
     let entries := (bindings.filterMap (fun (n, v) => if n == label then some v else none)).eraseDupsBy
       (fun a b => a.name == b.name)
     (Scope.ofOutput label (localScope entries).output).relations
-  {localScope (locals ++ ctx.boundValueLocals) with relations := qualified ++ ctx.records.flatMap (fun (n,cs) => (Scope.ofOutput n cs).relations)}
+  let records := ctx.records.flatMap (fun (n,cs) => (Scope.ofOutput n cs).relations)
+  let arrays := ctx.rowArrays.flatMap (fun (n,_,cs) => (Scope.ofOutput n (rowArrayProjections cs)).relations)
+  {localScope (locals ++ ctx.boundValueLocals) with relations := qualified ++ records ++ arrays}
 
 inductive BindIssue where | unsupported | ambiguous | missingParameter | missingField
   deriving BEq, Repr
@@ -730,6 +834,9 @@ mutual
     | .least args => return .least (← bindExprList leaf args)
     | .array args => return .array (← bindExprList leaf args)
     | .row args => return .row (← bindExprList leaf args)
+    | .fieldSelect (.subscript (.column none n none) indices) field => do
+      let xs ← bindExprIndices leaf indices
+      leaf (.fieldSelect (.subscript (.column none n none) xs) field)
     | .subscript base indices => return .subscript (← bindExpr leaf base) (← bindExprIndices leaf indices)
     | .caseExpr operand arms other =>
       return .caseExpr (← bindExprOption leaf operand) (← bindExprArms leaf arms) (← bindExprOption leaf other)
@@ -780,6 +887,11 @@ mutual
 end
 
 private def scalarLeaf (ctx : Context) : BindLeaf
+  | .fieldSelect (.subscript (.column none n none) indices) field => do
+    let some (_,cols) := ctx.rowArrays.lookup n | throw .unsupported
+    unless pointIndices indices && indices.length ≤ 6 && (rowArrayProjections cols).any (·.name == field) do
+      throw .unsupported
+    return .subscript (.column (some n) field) indices
   | .fieldSelect (.parameter (.numbered i)) field => do
     let name := "$" ++ toString i
     let some fields := ctx.records.lookup name | throw .unsupported
@@ -789,7 +901,8 @@ private def scalarLeaf (ctx : Context) : BindLeaf
   | e@(.column qualifier name none) => do
     if qualifier.isNone && ctx.wholeValueUnsupported name then throw .unsupported
     if let some n := qualifier then
-      if ctx.unknownRecord n then throw .unsupported
+      -- A raw a.f cannot see a projected array column.
+      if (ctx.rowArrays.lookup n).isSome || ctx.unknownRecord n then throw .unsupported
       if let some cols := ctx.records.lookup n then
         if !cols.any (·.name == name) then
           if ctx.rangeBindings.any (·.1 == n) then throw .unsupported
@@ -873,6 +986,9 @@ def slotDataType (t : ScalarType) : DataType :=
   if t == t.unmodified then RoutineContract.storedOidType t else t.dataType
 
 def exactSlots (ctx : Context) (locals : Locals) : Bool :=
+  -- Scalar expression scope retains every field collation. The SQL
+  -- parameter encoding currently preserves only default field collations.
+  ctx.records.all (fun (_,cs) => cs.all fun c => c.collation == c.type.base.defaultCollation) &&
   (slots ctx locals).all (fun (_,v) => concreteType (slotDataType v.type.base) == some v.type.base)
 
 def queryParams (ctx : Context) (locals : Locals) : SelectContract.ParameterEnv :=
@@ -918,7 +1034,9 @@ private def queryLeaf (ctx : Context) (locals : Locals) (scope : Scope) : BindLe
 
 def rowSelect? (q : Advanced.Query) : Option Advanced.Select := do
   let .select s := q.body | none
-  guard (q.ctes.isEmpty && !q.recursive && q.locking.isEmpty && s.groupBy.isEmpty && s.having.isNone &&
+  guard (q.locking.isEmpty || ((s.source matches some (.table ..)) && cursorColumns s) ||
+    (s.source.isNone && s.items.all fun | .expression (.literal _) _ => true | _ => false))
+  guard (q.ctes.isEmpty && !q.recursive && s.groupBy.isEmpty && s.having.isNone &&
     s.distinctOn.isEmpty && s.source.all (fun
       | .table .. | .rangeFunction .. | .functionTable .. | .join .. => true
       | .derived q .. | .derivedAnonymous q _ => (q.body matches .values _)
@@ -1195,15 +1313,66 @@ structure UnmatchedGroup (profile : Profile) (ctx : Context) (locals : Locals) (
 def UnmatchedGroup.issue {profile ctx locals q} (_ : UnmatchedGroup profile ctx locals q) : Diagnostic :=
   ⟨"postgresql.42803", "The grouped and projected expressions refer to different PL/pgSQL datums and the column is not grouped separately"⟩
 
+/-- The SQL assignment derivation works on the declared columns of the
+named table. Inheritance changes row selection at execution. A cursor
+filter stays separate so its origin must be proved before the mutation. -/
+def writeProjection? (tree : MutationTree) : Option (WithBody × Option Name) := do
+  let (target,sets,source,filter,returning) ← match tree with
+    | .update t xs src f ret => some (t,some xs,src,f,ret)
+    | .delete t src f ret => some (t,none,src,f,ret)
+    | _ => none
+  let (table,schema) ← MutationTreeContract.relationName target.path
+  let (whereClause,cursor) := match filter with
+    | some (.predicate e) => (some e,none)
+    | some (.currentOf c) => (none,some c)
+    | none => (none,none)
+  let alias := target.alias
+  match sets with
+  | some xs =>
+    guard (!xs.isEmpty)
+    let assignments ← MutationTreeContract.assignments xs
+    return (.update {schema,table,alias,assignments,whereClause,returning,fromSource := source},cursor)
+  | none => return (.delete {schema,table,alias,whereClause,returning,usingSource := source},cursor)
+
+def writeWidthError : MutationTree → Bool
+  | .update _ sets .. => sets.any MutationTreeContract.wrongWidth
+  | _ => false
+
+theorem wrongWidth_no_projection (tree : MutationTree) (h : writeWidthError tree = true) :
+    writeProjection? tree = none := by
+  cases tree with
+  | update target sets source filter returning =>
+    have rejected := MutationTreeContract.assignments_wrongWidth (xs := sets) h
+    simp [writeProjection?, rejected]
+  | _ => contradiction
+
+def writeRelation? (ctx : Context) : WithBody → Option RelationIdentity
+  | .update u => physicalRelation? ctx u.table u.schema
+  | .delete d => physicalRelation? ctx d.table d.schema
+  | _ => none
+
+inductive WritePortal (ctx : Context) (cmd : WithBody) : Option Name → Prop where
+  | ordinary : WritePortal ctx cmd none
+  | current (portal : positionedOrigin? ctx n = some origin) (target : writeRelation? ctx cmd = some origin) :
+      WritePortal ctx cmd (some n)
+
 def mutationTarget? : WithBody → Option Advanced.From
   | .insert i => some (.table i.table i.alias [] i.schema)
   | .update u => some (.table u.table u.alias [] u.schema)
   | .delete d => some (.table d.table d.alias [] d.schema)
   | .query _ => none
 
-/-- SQL target names, written columns and stars retain their syntax.
-INSERT values see lexical PL slots alone. UPDATE/DELETE reads and all
-RETURNING expressions see the target relation and PL names together. -/
+/-- FROM and USING add a separate read scope. A base table has no
+expressions that could capture PL variables before the scopes are joined. -/
+def mutationSource : WithBody → Option Advanced.From
+  | .update u => u.fromSource
+  | .delete d => d.usingSource
+  | _ => none
+
+/-- SQL target names and written columns retain their syntax. INSERT
+values see lexical PL slots alone. UPDATE/DELETE reads and RETURNING
+expressions see all participating relations and the PL slots. Bare
+RETURNING * must expand only the target, so keep it out of the joint scope. -/
 private def boundUserMutation (ctx : Context) (locals : Locals) (scope : Scope) : WithBody → Except BindIssue WithBody
   | .query _ => throw .unsupported
   | .insert i => do
@@ -1216,14 +1385,17 @@ private def boundUserMutation (ctx : Context) (locals : Locals) (scope : Scope) 
       | .query _ => throw .unsupported
     return .insert {i with source := input, returning := ← boundItems ctx locals scope i.returning}
   | .update u => do
-    if u.fromSource.isSome then throw .unsupported
+    if u.fromSource.isSome && u.returning.any (· matches .all none _) then throw .unsupported
     let readValue := queryLeaf ctx locals scope
-    let assignments ← u.assignments.mapM fun a => do return {a with value := ← bindExpr readValue a.value}
+    -- DEFAULT is a write slot, never a PL variable or a read expression.
+    let assignments ← u.assignments.mapM fun a => do
+      if a.value matches .setToDefault then return a
+      return {a with value := ← bindExpr readValue a.value}
     let whereClause ← bindExprOption readValue u.whereClause
     let returning ← boundItems ctx locals scope u.returning
     return .update {u with assignments, whereClause, returning}
   | .delete d => do
-    if d.usingSource.isSome then throw .unsupported
+    if d.usingSource.isSome && d.returning.any (· matches .all none _) then throw .unsupported
     let whereClause ← bindExprOption (queryLeaf ctx locals scope) d.whereClause
     let returning ← boundItems ctx locals scope d.returning
     return .delete {d with whereClause, returning}
@@ -1280,6 +1452,10 @@ def closedMerge (ctx : Context) (locals : Locals) (fuel : Nat) (m : Merge) : Boo
     | .update assignments => assignments.all (fun a => closed a.value)
     | .updateSets xs => (MutationContract.mergeAssignedValues xs).any (fun pairs => pairs.all (fun p => closed p.2))
     | .updateTargets writes => writes.all fun (t,e) => closed e && (t.indices.flatMap Subscript.expressions).all closed
+    | .insertFields ts values _ => values.all closed && ts.all fun t => t.steps.all fun step =>
+      match step with
+      | .subscripts xs => (xs.flatMap Subscript.expressions).all closed
+      | _ => true
     | .insertTargets ts values _ => values.all closed && ts.all fun t => (t.indices.flatMap Subscript.expressions).all closed
     | .insert _ values _ => values.all closed
     | _ => true
@@ -1342,6 +1518,13 @@ private def boundMergeAction (leaf : BindLeaf) : MergeAction → Except BindIssu
     return .updateTargets (← xs.mapM fun (t, e) => do return (← boundWriteTarget leaf t, ← bindExpr leaf e))
   | .updateSets _ => throw .unsupported
   | .insert names es mode => do return .insert names (← bindExprList leaf es) mode
+  | .insertFields ts es mode => do
+    let fields ← ts.mapM fun t => do
+      let steps ← t.steps.mapM fun step => match step with
+        | .subscripts xs => do return RoutineNameStep.subscripts (← bindExprIndices leaf xs)
+        | other => pure other
+      return {t with steps}
+    return .insertFields fields (← bindExprList leaf es) mode
   | .insertTargets ts es mode => do
     return .insertTargets (← ts.mapM (boundWriteTarget leaf)) (← bindExprList leaf es) mode
   | a@(.delete) | a@(.insertDefaults) | a@(.nothing _) => pure a
@@ -1399,7 +1582,9 @@ inductive MutationValid (profile : Profile) (ctx : Context) (locals : Locals) :
   | checked (target : mutationTarget? cmd = some relation)
       (exact : exactSlots ctx locals = true)
       (source : SourceValid profile ctx.catalog (queryParams ctx locals) [] (some relation) scope [])
-      (binding : boundMutation ctx locals scope cmd = .ok sql)
+      (plain : (mutationSource cmd).all (· matches .table ..) = true)
+      (other : SourceValid profile ctx.catalog (queryParams ctx locals) [] (mutationSource cmd) extra [])
+      (binding : boundMutation ctx locals (scope ++ extra) cmd = .ok sql)
       (analysis : WithContract.BodyValid profile ctx.catalog (queryParams ctx locals) [] sql output uses) :
       MutationValid profile ctx locals cmd output
 
@@ -1458,8 +1643,111 @@ inductive ScopedBindings (profile : Profile) (ctx : Context) (locals : Locals) :
       (tail : ScopedBindings profile ctx locals (⟨n,renameOutput aliases cols,.ordinary⟩ :: env) cs final) :
       ScopedBindings profile ctx locals env (⟨n,q,aliases,opts⟩ :: cs) final
 
+/-- SQL resolves ORDER BY against the set output. LIMIT and OFFSET can
+use PL variables in a scope with no operand columns. -/
+def bindSetTail (ctx : Context) (locals : Locals) (q : Advanced.Query) :
+    Except BindIssue (Option Advanced.Expr × Option Advanced.Expr) := do
+  unless q.ctes.isEmpty && !q.recursive do throw .unsupported
+  let leaf := queryLeaf ctx locals .empty
+  return (← bindExprOption leaf q.limit, ← bindExprOption leaf q.offset)
+
+/-- When the only range item is a subquery, its input namespace is empty.
+The surrounding SELECT binds its columns only after deriving their types. -/
+def derivedInput? (q : Advanced.Query) : Option (Advanced.Select × Advanced.Query) := do
+  let .select s := q.body | none
+  guard (q.ctes.isEmpty && !q.recursive && q.locking.isEmpty && s.groupBy.isEmpty &&
+    s.having.isNone && s.distinctOn.isEmpty)
+  match s.source with
+  | some (.derived child ..) | some (.derivedAnonymous child _) => return (s,child)
+  | _ => none
+
+def replaceInput (s : Advanced.Select) (input : Advanced.Query) : Option Advanced.From :=
+  match s.source with
+  | some (.derived _ a cs lateral) => some (.derived input a cs lateral)
+  | some (.derivedAnonymous _ lateral) => some (.derivedAnonymous input lateral)
+  | _ => none
+
+/-- Preserve a compound query until SQL type resolution. In particular, an
+unknown string literal must not be coerced independently at a SELECT leaf.
+PL parameters are resolved against each operand's own source scope. -/
+inductive CompoundBinding (profile : Profile) (ctx : Context) (locals : Locals) :
+    Advanced.Query → Advanced.Query → Prop where
+  | closed (independent : closedRowQuery ctx locals fuel q = true) :
+      CompoundBinding profile ctx locals q q
+  | ties (shape : q.body = .fetchWithTies child)
+      (nested : CompoundBinding profile ctx locals child input) :
+      CompoundBinding profile ctx locals q {q with body := .fetchWithTies input}
+  | setOp (shape : q.body = .set op all l r)
+      (left : CompoundBinding profile ctx locals l l')
+      (right : CompoundBinding profile ctx locals r r')
+      (bound : bindSetTail ctx locals q = .ok page) :
+      CompoundBinding profile ctx locals q
+        {q with body := .set op all l' r', limit := page.1, offset := page.2}
+  | values (bound : boundValues ctx locals q = .ok sql) :
+      CompoundBinding profile ctx locals q sql
+  | simple (shape : rowSelect? q = some s)
+      (binding : boundRowSource ctx locals s.source = .ok src)
+      (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) [] src scope uses)
+      (bound : boundQuery ctx locals scope q {s with source := src} = .ok sql) :
+      CompoundBinding profile ctx locals q sql
+  | derived (shape : derivedInput? q = some (s,child))
+      (nested : CompoundBinding profile ctx locals child child')
+      (source : SourceValid profile ctx.readCatalog (queryParams ctx locals) []
+        (replaceInput s child') scope uses)
+      (bound : boundQuery ctx locals scope q {s with source := replaceInput s child'} = .ok sql) :
+      CompoundBinding profile ctx locals q sql
+
+/-- Binding cannot regroup EXCEPT, exchange the operands, change ALL
+or move the final sort into an operand. -/
+theorem CompoundBinding.set_shape (binding : CompoundBinding profile ctx locals q sql)
+    (shape : q.body = .set op all l r) :
+    ∃ l' r', sql.body = .set op all l' r' ∧ sql.orderBy = q.orderBy ∧
+      CompoundBinding profile ctx locals l l' ∧ CompoundBinding profile ctx locals r r' := by
+  cases binding with
+  | @closed fuel _ h =>
+    cases fuel with
+    | zero => contradiction
+    | succ fuel =>
+      simp only [closedRowQuery, shape, Bool.and_eq_true] at h
+      exact ⟨l,r,shape,rfl,.closed h.2.1,.closed h.2.2⟩
+  | ties body _ => rw [shape] at body; contradiction
+  | setOp body left right _ =>
+    rw [shape] at body
+    cases body
+    exact ⟨_,_,rfl,rfl,left,right⟩
+  | values h => simp [boundValues, shape] at h
+  | simple h _ _ _ => simp [rowSelect?, shape] at h
+  | derived h _ _ _ => simp [derivedInput?, shape] at h
+
+/-- Only these outer forms need the compound binder. Direct VALUES and
+ordinary SELECTs retain their existing descriptor and grouping rules. -/
+def compoundRows (q : Advanced.Query) : Bool :=
+  match q.body with
+  | .set .. | .fetchWithTies _ | .namedWindows .. => true
+  | _ => (rowSelect? q).isNone && (derivedInput? q).isSome
+
+/-- A named window has additional input expressions outside the SELECT
+target list. Leave the references untouched only when both the SELECT and
+all window operands are independent of the procedural namespace. -/
+def independentWindows (ctx : Context) (locals : Locals) (fuel : Nat) (q : Advanced.Query) : Bool :=
+  match q.body with
+  | .namedWindows s _ es =>
+    s.items.all (fun
+      | .expression (.pgScalar (.appliedWindow _) _) _ => true
+      | _ => false) &&
+    closedRowQuery ctx locals fuel {q with body := .select s} &&
+    es.all (closedRowExpr ctx locals)
+  | _ => false
+
 inductive RowsValid (profile : Profile) (ctx : Context) (locals : Locals) (q : Advanced.Query) :
     List OutputColumn → Prop where
+  | windows (independent : independentWindows ctx locals fuel q = true)
+      (analysis : WindowContract.Valid profile ctx.readCatalog [] q output) :
+      RowsValid profile ctx locals q output
+  | compound (exact : exactSlots ctx locals = true)
+      (binding : CompoundBinding profile ctx locals q sql)
+      (analysis : QueryValid profile ctx.readCatalog (queryParams ctx locals) [] sql output uses) :
+      RowsValid profile ctx locals q output
   | scoped (exact : exactSlots ctx locals = true) (ordinary : q.recursive = false)
       (names : CTENamesValid q.ctes) (bindings : ScopedBindings profile ctx locals [] q.ctes env)
       (body : ScopedBody profile ctx locals env (withoutWith q) output) :
@@ -1735,9 +2023,20 @@ def valueAssignable (expr : Advanced.Expr) (type : ExprType) (target : ScalarTyp
       target == .catalogAtom .refcursor || LiteralInput.classify target s == .accepted
     | .literal (.int n), some t =>
       (target == .bool && (n == 0 || n == 1)) || (t.base.numericRank.isSome && target.numericRank.isSome)
-    | _, some ⟨.array element, _⟩ => target == .array .text && element.numericRank.isSome
+    | _, some ⟨.array element, _⟩ =>
+      element.numericRank.isSome && match target with
+      | .array dest => dest == .text || dest.numericRank.isSome
+      | _ => false
     | _, some t => t.base.numericRank.isSome && target.numericRank.isSome
     | _, none => false
+
+/-- The six PostgreSQL numeric types admit elementwise array assignment.
+An ARRAY expression can consequently have a wider OID than the array
+declared by its PL/pgSQL return slot. -/
+theorem numericArrayAssignment {source dest : ScalarType} (src : source.numericRank.isSome = true)
+    (dst : dest.numericRank.isSome = true) :
+    valueAssignable (.array items) (some ⟨.array source,nullable⟩) (.array dest) = true := by
+  simp [valueAssignable,src,dst]
 
 inductive ValueFits (profile : Profile) (ctx : Context) (locals : Locals) (target : ExactType) : Advanced.Expr → Prop where
   /-- Trigger assignments may send an integer or relation identity through
@@ -1874,24 +2173,104 @@ def cursorQueryLocals (locals args : Locals) : Locals :=
 /-- Named arguments occupy their declared slot. A positional argument uses
 its source position, including earlier named arguments in the count. Every
 slot must be assigned exactly once. -/
-def cursorActuals? (formals : Locals) (args : List CallArgument) : Option (List (Advanced.Expr × Local)) := do
+def cursorAssignments? {α : Type} (name : α → Name) (formals : List α)
+    (args : List CallArgument) : Option (List (Advanced.Expr × α)) := do
   guard (formals.length == args.length)
-  let slots ← args.zipIdx.mapM fun (arg, i) => do
+  let actuals ← args.zipIdx.mapM fun (arg, i) => do
     let p ← match arg with
       | .positional _ => formals[i]?
-      | .named n _ .assignment => formals.find? (·.name == n)
+      | .named n _ .assignment => formals.find? (fun f => name f == n)
       | .named _ _ .arrow => none
     return (arg.expression,p)
-  guard (slots.map (fun (_,v) => v.name)).Nodup
-  return slots
+  guard (actuals.map (fun (_,v) => name v)).Nodup
+  return actuals
 
-inductive ActualValues (profile : Profile) (ctx : Context) (locals : Locals) : List (Advanced.Expr × Local) → Prop where
+def cursorActuals? (formals : Locals) (args : List CallArgument) :=
+  cursorAssignments? Local.name formals args
+
+/-- The composite datum has its own null flag. A non-null constructor
+can have nulls in every field. Width changes require a separate rule
+because strict_multi_assignment can turn them into errors. -/
+inductive RowInput (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) :
+    Bool → Advanced.Expr → Prop where
+  | null : RowInput profile ctx locals cols false .null
+  | constructor (fields : FieldValues profile ctx locals cols es) :
+      RowInput profile ctx locals cols required (.row es)
+  | variable (source : ctx.returnedRow? e = some sourceCols)
+      (compatible : rowResultAccepts (.named cols) sourceCols = true) :
+      RowInput profile ctx locals cols false e
+
+/-- A point assignment selects a writable element. Literal NULL
+subscripts fail independently of any runtime array dimensions. -/
+structure RowArrayIndex (profile : Profile) (ctx : Context) (locals : Locals)
+    (n : Name) (indices : List Subscript) (cols : List OutputColumn) : Prop where
+  target : ctx.rowArrays.lookup n = some (false,cols)
+  point : pointIndices indices = true
+  size : indices.length ≤ 6
+  bounds : ArrayBounds profile ctx locals (boundExpressions indices)
+  nonNull : (boundExpressions indices).contains .null = false
+
+theorem RowArrayIndex.writable (h : RowArrayIndex profile ctx locals n xs cols) :
+    ∀ cs, ctx.rowArrays.lookup n ≠ some (true,cs) := by
+  intro cs
+  rw [h.target]
+  simp
+
+inductive RowArrayValue (profile : Profile) (ctx : Context) (locals : Locals)
+    (cols : List OutputColumn) : Advanced.Expr → Prop where
+  | direct (input : RowInput profile ctx locals cols false e) :
+      RowArrayValue profile ctx locals cols e
+  | element (source : ctx.rowArrays.lookup n = some (constant,other))
+      (point : pointIndices xs = true) (size : xs.length ≤ 6)
+      (bounds : ArrayBounds profile ctx locals (boundExpressions xs))
+      (compatible : rowResultAccepts (.named cols) other = true) :
+      RowArrayValue profile ctx locals cols (.subscript (.column none n none) xs)
+
+inductive RowArrayField (profile : Profile) (ctx : Context) (locals : Locals)
+    (cols : List OutputColumn) : List RoutineNameStep → Advanced.Expr → Prop where
+  | field (present : cols.find? (·.name == f) = some c)
+      (value : ValueFits profile ctx locals c.type e) :
+      RowArrayField profile ctx locals cols [.field f] e
+  | array (present : cols.find? (·.name == f) = some c) (container : c.type.base.isArray = true)
+      (width : xs.length > 0 ∧ xs.length ≤ 6)
+      (bounds : ArrayBounds profile ctx locals (boundExpressions xs))
+      (nonNull : (boundExpressions xs).contains .null = false)
+      (value : ValueFits profile ctx locals (storeTargetType c.type.base xs) e) :
+      RowArrayField profile ctx locals cols [.field f,.subscripts xs] e
+
+theorem RowArrayField.startsWithField (h : RowArrayField profile ctx locals cols path e) :
+    ∃ n rest, path = .field n :: rest := by
+  cases h <;> exact ⟨_,_,rfl⟩
+
+inductive RowDefault (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) :
+    Bool → Option (Advanced.Expr ⊕ Advanced.Query) → Prop where
+  | omitted : RowDefault profile ctx locals cols false none
+  | value (fits : RowInput profile ctx locals cols required e) :
+      RowDefault profile ctx locals cols required (some (.inl e))
+
+theorem RowDefault.required_constructor
+    (h : RowDefault profile ctx locals cols true init) :
+    ∃ es, init = some (.inl (.row es)) ∧ FieldValues profile ctx locals cols es := by
+  cases h with
+  | value value =>
+    cases value with
+    | constructor fields => exact ⟨_,rfl,fields⟩
+
+inductive ActualValues (profile : Profile) (ctx : Context) (locals : Locals) :
+    List (Advanced.Expr × CursorSlot) → Prop where
   | nil : ActualValues profile ctx locals []
-  | cons (fits : ValueFits profile ctx locals slot.type e) (rest : ActualValues profile ctx locals xs) :
-      ActualValues profile ctx locals ((e,slot) :: xs)
+  | scalar (fits : ValueFits profile ctx locals slot.type e) (rest : ActualValues profile ctx locals xs) :
+      ActualValues profile ctx locals ((e,.scalar slot) :: xs)
+  | oidLiteral (target : slot.type.base = .catalogAtom .oid) (small : v ≤ 2147483647)
+      (rest : ActualValues profile ctx locals xs) :
+      ActualValues profile ctx locals ((.literal (.int v),.scalar slot) :: xs)
+  | row (fits : RowInput profile ctx locals cols false e) (rest : ActualValues profile ctx locals xs) :
+      ActualValues profile ctx locals ((e,.row name cols) :: xs)
 
-inductive CursorArguments (profile : Profile) (ctx : Context) (locals formals : Locals) (args : List CallArgument) : Prop where
-  | assigned (resolution : cursorActuals? formals args = some assignedValues) (values : ActualValues profile ctx locals assignedValues) :
+inductive CursorArguments (profile : Profile) (ctx : Context) (locals : Locals)
+    (formals : List CursorSlot) (args : List CallArgument) : Prop where
+  | assigned (resolution : cursorAssignments? CursorSlot.name formals args = some assignedValues)
+      (values : ActualValues profile ctx locals assignedValues) :
       CursorArguments profile ctx locals formals args
 
 /-- Cursor SQL captures the lexical namespace at its declaration. Opening it in
@@ -1914,11 +2293,15 @@ def aliasBinding (ctx : Context) (locals : Locals) (name : Name) (parts : List N
   match parts with
   | [source] =>
     if let some v := locals.find? (·.name == source) then return scalar v
+    if let some (constant,cols) := ctx.rowArrays.lookup source then
+      if !(decide (recordShape ctx name cols)) then throw .unsupported
+      return (introduced.withRowArray name constant cols, withoutScalar locals name)
     if let some cols := ctx.records.lookup source then
       if ctx.mutableRows.lookup source == some true || !(decide (recordShape ctx name cols)) then throw .unsupported
       let bound := match ctx.mutableRows.lookup source with
         | some _ => introduced.withMutableRow name false cols
         | none => if ctx.constantRows.contains source then introduced.withConstantRow name cols else introduced.withRecord name cols
+      let bound := if ctx.requiredRows.contains source then {bound with requiredRows := name :: bound.requiredRows} else bound
       let bound := if ctx.triggerImages.contains source then {bound with triggerImages := name :: bound.triggerImages} else bound
       return (bound, withoutScalar locals name)
     if ctx.special source || ctx.rangeBindings.any (·.1 == source) || ctx.label == some source then throw .unsupported
@@ -1933,13 +2316,18 @@ inductive TypeRefError where
   | unknown | missingColumn | collation
   deriving BEq
 
+/-- System attributes are outside the user-column projection. Their
+availability depends on the relation kind, so a miss cannot refute them. -/
+private def unresolvedAttribute (name : Name) : TypeRefError :=
+  if ["tableoid","ctid","xmin","xmax","cmin","cmax"].contains name then .unknown else .missingColumn
+
 /-- Copy the attribute type, typmod and collation identity. The SPI
 translation spells a nondefault identity as a qualified SQL collation,
 so require that spelling to resolve back to the same object. -/
 private def columnTypeRef (profile : Profile) (catalog : Catalog) (schema : Option Name) (table col : Name) :
     Except TypeRefError (ScalarType × Option CollationEntry) := do
   let [row] := catalog.filter (·.matchesReference table schema) | throw .unknown
-  let some c := row.columns.find? (·.name == col) | throw .missingColumn
+  let some c := row.columns.find? (·.name == col) | throw (unresolvedAttribute col)
   let some t := concreteType c.type | throw .unknown
   let source := tableColumnCollation row c t
   if source == t.defaultCollation then return (t,none)
@@ -2070,8 +2458,110 @@ inductive DeclaredCursorSource (profile : Profile) (ctx : Context) (locals : Loc
   | command (typed : MutationValid profile ctx locals cmd []) (unreadable : WithContract.readable cmd = false) :
       DeclaredCursorSource profile ctx locals (.statement cmd) false []
 
+/-- An anchored row has an exact, ordered descriptor, even for
+collations different from the default of the base type. -/
+def rowScope (ctx : Context) (n : Name) (cols : List OutputColumn) : Bool :=
+  ctx.label != some n && !ctx.blockLabels.contains n &&
+    !(ctx.rangeBindings.map Prod.fst).contains n && (cols.map (·.name)).Nodup
+
+def Context.withFixedRow (ctx : Context) (n : Name) (constant required : Bool) (cols : List OutputColumn) :=
+  let inner := if constant then ctx.withConstantRow n (nullableFields cols)
+               else ctx.withMutableRow n false cols
+  if required then {inner with requiredRows := n :: inner.requiredRows} else inner
+
+theorem Context.fixedRow_required (ctx : Context) (n : Name) (constant : Bool) (cols : List OutputColumn) :
+    n ∈ (ctx.withFixedRow n constant true cols).requiredRows := by
+  simp [withFixedRow]
+
+/-- A cursor parameter inherits a type, typmod and collation, without
+copying the nullability or mutability of the referenced declaration. -/
+def cursorAnchor (profile : Profile) (ctx : Context) (locals : Locals) (parts : List Name) :
+    Except TypeRefError (ScalarType × Option CollationEntry) := do
+  -- Each earlier scalar parameter also belongs to the cursor's namespace.
+  -- A missing qualified parameter can still be a column of a real table.
+  if let [q,n] := parts then
+    if !ctx.special q then
+      if let some (_,v) := ctx.rangeBindings.find? (fun (label,v) => label == q && v.name == n) then
+        return (v.type.base,v.collation)
+  match localTypeRef profile ctx locals parts with
+  | .ok pair => return pair
+  | .error .unknown =>
+    let (ns,t,c) ← match parts with
+      | [r,c] => do
+        if ctx.special r || ctx.blockLabels.contains r || ctx.label == some r then throw .unknown
+        pure (none,r,c)
+      | [ns,r,c] => pure (some ns,r,c)
+      | _ => throw .unknown
+    let some fields := ctx.stockFields? ns t | throw .unknown
+    let some field := fields.find? (·.name == c) | throw (unresolvedAttribute c)
+    if field.collation == field.base.defaultCollation then return (field.base,none)
+    let some entry := field.collation.bind profile.collations.lookupId | throw .collation
+    unless field.base.collatable && profile.collations.lookup [entry.schema,entry.name] == some entry do throw .collation
+    return (field.base,some entry)
+  | .error e => throw e
+
+inductive CursorParameter (p : Profile) (ctx : Context) (locals : Locals) (n : Name) :
+    PLCursorType → CursorSlot → Prop where
+  | ordinary (known : cursorFormals? [(n,t)] = some [arg]) :
+      CursorParameter p ctx locals n (.ordinary t) (.scalar arg)
+  | anchored (source : cursorAnchor p ctx locals parts = .ok (base,coll)) :
+      CursorParameter p ctx locals n (.typeRef parts) (.scalar ⟨n,⟨base,true⟩,false,coll⟩)
+  | row (source : ctx.anchorRow? ns t = some cols) (shape : recordShape ctx n cols) :
+      CursorParameter p ctx locals n (.rowType ns t) (.row n cols)
+
+def CursorSlot.enter (ctx : Context) (locals : Locals) (cursor : Name) : CursorSlot → Context × Locals
+  | .scalar arg => (ctx.forCursorQuery cursor [arg],cursorQueryLocals locals [arg])
+  | .row n cols => (ctx.withRecord n cols,withoutScalar locals n)
+
+/-- Earlier cursor parameters are in scope when resolving a later
+%TYPE reference. The body sees only the outer context plus the portal. -/
+inductive CursorParameters (p : Profile) (cursor : Name) :
+    Context → Locals → List (Name × PLCursorType) → List CursorSlot → Context → Locals → Prop where
+  | nil : CursorParameters p cursor ctx locals [] [] ctx locals
+  | cons (legal : localNameValid n = true) (head : CursorParameter p ctx locals n t arg)
+      (tail : CursorParameters p cursor (arg.enter ctx locals cursor).1 (arg.enter ctx locals cursor).2
+        rest args final inner) :
+      CursorParameters p cursor ctx locals ((n,t) :: rest) (arg :: args) final inner
+
+theorem CursorParameters.arity (h : CursorParameters p c ctx locals formals args final inner) :
+    args.length = formals.length := by
+  induction h with
+  | nil => rfl
+  | cons _ _ _ ih => exact congrArg Nat.succ ih
+
+def anchoredOrigin (ctx : Context) : PLRowSource → Option RelationIdentity
+  | .statement (.query q) => cursorOrigin? ctx q
+  | _ => none
+
+/-- Repeated PostgreSQL array bounds all describe the same array
+identity. Scalar declarations and decorated type spellings retain
+different AST constructors. Both must refer to a visible composite. -/
+def rowArrayDeclaration? (ctx : Context) (d : PLLocalDecl) : Option (List OutputColumn) := do
+  guard (d.type.name.isArray && d.type.modifiers.isEmpty && (localScalarType d.type).isNone)
+  let .named ns n := d.type.name.scalarBase | none
+  guard ((localScalarType ⟨.named ns n,[]⟩).isNone)
+  ctx.anchorRow? ns n
+
+structure RowArrayDeclaration (ctx : Context) (seen : List Name) (d : PLLocalDecl)
+    (cols : List OutputColumn) : Prop where
+  resolved : rowArrayDeclaration? ctx d = some cols
+  fresh : d.name ∉ seen
+  valid : localNameValid d.name = true
+  shape : recordShape ctx d.name cols
+  uninitialized : d.initializer = none
+  nullable : d.notNull = false
+
 inductive BlockDeclarations (profile : Profile) : Context → Locals → List Name → List PLDeclaration → Context → Locals → Prop where
   | nil : BlockDeclarations profile ctx locals seen [] ctx locals
+  | rowArray (decl : RowArrayDeclaration ctx seen d cols)
+      (tail : BlockDeclarations profile (ctx.withRowArray d.name d.constant cols)
+        (withoutScalar locals d.name) (d.name :: seen) ds final remaining) :
+      BlockDeclarations profile ctx locals seen (.scalar d :: ds) final remaining
+  | specifiedArray (ordinary : t.setOf = false) (noCollation : coll = none)
+      (decl : RowArrayDeclaration ctx seen (specifiedDecl n t c nn v) cols)
+      (tail : BlockDeclarations profile (ctx.withRowArray n c cols)
+        (withoutScalar locals n) (n :: seen) ds final remaining) :
+      BlockDeclarations profile ctx locals seen (.specified n t coll c nn v :: ds) final remaining
   | specified (ordinary : t.setOf = false) (resolved : localCollation profile t.lookupType coll = .ok entry) (head : Declarations profile ctx locals seen [specifiedDecl n t c nn v] inner)
       (tail : BlockDeclarations profile (ctx.afterScalar (specifiedDecl n t c nn v) entry) (withLocalCollation inner n entry) (n :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.specified n t coll c nn v :: ds) final remaining
@@ -2083,6 +2573,21 @@ inductive BlockDeclarations (profile : Profile) : Context → Locals → List Na
       (shape : recordShape ctx n cols)
       (tail : BlockDeclarations profile (ctx.withMutableRow n false cols) (withoutScalar locals n) (n :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.rowType n schema table :: ds) final remaining
+  | rowSpecified (fresh : n ∉ seen) (legal : localNameValid n = true)
+      (source : ctx.anchorRow? schema table = some cols) (shape : rowScope ctx n cols = true)
+      (init : RowDefault profile ctx locals cols required initial)
+      (tail : BlockDeclarations profile (ctx.withFixedRow n constant required cols) (withoutScalar locals n)
+        (n :: seen) ds final remaining) :
+      BlockDeclarations profile ctx locals seen
+        (.rowSpecified n schema table none constant required initial :: ds) final remaining
+  | anchoredCursor (legal : localNameValid n = true) (fresh : n ∉ seen) (unique : (formals.map Prod.fst).Nodup)
+      (visible : ctx.special n = false)
+      (resolved : CursorParameters profile n ctx locals formals args inner vars)
+      (descriptor : DeclaredCursorSource profile inner vars source ready cols)
+      (tail : BlockDeclarations profile
+        (ctx.withCursorSlots n scroll cols args (anchoredOrigin ctx source) ready (sourceRowLocks source))
+        (withoutScalar locals n) (n :: seen) ds final remaining) :
+      BlockDeclarations profile ctx locals seen (.anchoredCursor n scroll source formals :: ds) final remaining
   | constantRecord (decl : d.type.name = .named none "record" ∧ d.type.modifiers = [] ∧ d.constant = true ∧ d.notNull = false ∧ d.initializer = none)
       (fresh : d.name ∉ seen) (shape : recordShape ctx d.name [])
       (tail : BlockDeclarations profile (ctx.withConstantRow d.name []) (withoutScalar locals d.name) (d.name :: seen) ds final remaining) :
@@ -2107,12 +2612,12 @@ inductive BlockDeclarations (profile : Profile) : Context → Locals → List Na
   | cursorStatement (nameValid : localNameValid n = true) (fresh : n ∉ seen)
       (formalTypes : cursorFormals? formals = some args) (qualifier : args.isEmpty || !ctx.special n)
       (descriptor : DeclaredCursorSource profile (ctx.forCursorQuery n args) (cursorQueryLocals locals args) source ready cols)
-      (tail : BlockDeclarations profile (ctx.withCursor n scroll cols args none ready) (withoutScalar locals n) (n :: seen) ds final remaining) :
+      (tail : BlockDeclarations profile (ctx.withCursor n scroll cols args none ready (sourceRowLocks source)) (withoutScalar locals n) (n :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.cursorStatement n scroll source formals :: ds) final remaining
   | cursor (nameValid : localNameValid n = true) (fresh : n ∉ seen)
       (formalTypes : cursorFormals? formals = some args) (qualifier : args.isEmpty || !ctx.special n)
       (descriptor : RowsValid profile (ctx.forCursorQuery n args) (cursorQueryLocals locals args) q cols)
-      (tail : BlockDeclarations profile (ctx.withCursor n scroll cols args (cursorOrigin? ctx q)) (withoutScalar locals n) (n :: seen) ds final remaining) :
+      (tail : BlockDeclarations profile (ctx.withCursor n scroll cols args (cursorOrigin? ctx q) true (CursorContract.topRowLock? q)) (withoutScalar locals n) (n :: seen) ds final remaining) :
       BlockDeclarations profile ctx locals seen (.cursor n scroll q formals :: ds) final remaining
 
 inductive MotionValid (profile : Profile) (ctx : Context) (locals : Locals) : PLCursorMotion → Prop where
@@ -2128,7 +2633,7 @@ inductive MotionValid (profile : Profile) (ctx : Context) (locals : Locals) : PL
 def PLCursorMotion.single : PLCursorMotion → Bool
   | .many .. => false | _ => true
 
-inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) (formals : Locals := []) : PLCursorAction → Prop where
+inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) (formals : List CursorSlot := []) : PLCursorAction → Prop where
   | openCursor (empty : formals = []) : CursorActionValid profile ctx locals cols formals .openCursor
   | openWith (binding : CursorArguments profile ctx locals formals actuals) (present : actuals ≠ []) :
       CursorActionValid profile ctx locals cols formals (.openWith actuals)
@@ -2277,6 +2782,21 @@ inductive MutationDestination (ctx : Context) (locals : Locals) (cols : List Out
   | into (writes : DynamicTargets ctx locals (!strict) cols targets after) :
       MutationDestination ctx locals cols true (some (strict,targets)) after
 
+/-- A positioned mutation has the same destination requirements as ordinary
+DML. A field path must never be silently projected to its base variable. -/
+inductive PositionedDestination (ctx : Context) (locals : Locals) (cols : List OutputColumn) :
+    Bool → Option (Bool × List (Name × Option Name)) → Context → Prop where
+  | command : PositionedDestination ctx locals cols false none ctx
+  | into {targets : List (Name × Option Name)} (plain : targets.all (fun t => t.2.isNone) = true)
+      (writes : DynamicTargets ctx locals (!strict) cols (targets.map Prod.fst) after) :
+      PositionedDestination ctx locals cols true (some (strict,targets)) after
+  | scalars {targets : List (Name × Option Name)} (plain : targets.all (fun t => t.2.isNone) = true)
+      (ordinary : (targets.map Prod.fst).any ctx.special = false)
+      (writes : ProjectedTargets ctx locals (!strict) cols (targets.map Prod.fst)) :
+      PositionedDestination ctx locals cols true (some (strict,targets)) ctx
+  | fields (writes : FieldDestinations ctx locals strict targets cols) :
+      PositionedDestination ctx locals cols true (some (strict,targets)) ctx
+
 def Context.acceptsDynamicSet (ctx : Context) (cols : List OutputColumn) : Bool :=
   match ctx.rowResult, ctx.setElement, cols with
   | some shape, _, _ => ctx.rowSet && rowResultAccepts shape cols
@@ -2357,12 +2877,20 @@ through a scalar alias, an OUT argument or a different OPEN. The dynamic name
 and existence of the actual portal are independent execution conditions. -/
 def stablePortalSuffix (locals : Locals) : PLProgram → Bool
   | .done => true
+  | .writeTree _ into next =>
+      into.all (fun dest => dest.2.all (fun (n,field) =>
+        (locals.find? (·.name == field.getD n)).all (fun v => v.type.base != .catalogAtom .refcursor))) &&
+        stablePortalSuffix locals next
+  | .positioned write _ next =>
+      write.clauses.into.all (fun dest => dest.2.all (fun (n,field) =>
+        (locals.find? (·.name == field.getD n)).all (fun v => v.type.base != .catalogAtom .refcursor))) &&
+        stablePortalSuffix locals next
   | .qualifiedCursor _ _ (.action (.fetchFields _ dest)) next | .cursorAction _ (.fetchFields _ dest) next => dest.all (fun (n,field) =>
       (locals.find? (·.name == field.getD n)).all (fun v => v.type.base != .catalogAtom .refcursor)) && stablePortalSuffix locals next
   | .qualifiedCursor _ _ (.action (.fetch _ dest)) next | .cursorAction _ (.fetch _ dest) next => dest.all (fun n =>
       (locals.find? (·.name == n)).all (fun v => v.type.base != .catalogAtom .refcursor)) && stablePortalSuffix locals next
   | .qualifiedCursor _ _ (.action .closeCursor) next | .qualifiedCursor _ _ (.action (.move _)) next
-  | .positioned _ _ next | .cursorAction _ .closeCursor next | .cursorAction _ (.move _) next | .skip next
+  | .cursorAction _ .closeCursor next | .cursorAction _ (.move _) next | .skip next
   | .returnValue _ next | .returnVoid next | .returnNext _ next | .returnNextOutputs next
   | .raiseMessage _ _ _ next | .raiseStructured _ _ _ next | .assertion _ _ next | .perform _ next
   | .transfer _ _ _ next => stablePortalSuffix locals next
@@ -2370,6 +2898,14 @@ def stablePortalSuffix (locals : Locals) : PLProgram → Bool
   | .loopStmt _ _ body next | .block body next => stablePortalSuffix locals body && stablePortalSuffix locals next
   | .branch _ yes no next => stablePortalSuffix locals yes && stablePortalSuffix locals no && stablePortalSuffix locals next
   | _ => false
+
+/-- OPEN on a bound declaration supplies the same base-table provenance as
+OPEN FOR. Limit its propagation to a suffix with stable portal names. -/
+def Context.afterCursorAction (ctx : Context) (locals : Locals) (name : Name)
+    (decl : BoundCursor) (a : PLCursorAction) (next : PLProgram) : Context :=
+  if requiresBoundOpen a && decl.origin.isSome && stablePortalSuffix locals next then
+    ctx.withRefPortal name decl.scroll decl.columns decl.origin
+  else ctx
 
 /-- PostgreSQL evaluates the simple CASE subject once into a variable of its
 actual result type. The cast retains this type during IN-list resolution. -/
@@ -2479,8 +3015,16 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (assign : FieldDestinations ctx locals strict targets cols)
       (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.fieldInto cmd strict targets next)
+  | writeTree (projection : writeProjection? tree = some (cmd,cursor))
+      (portal : WritePortal ctx cmd cursor)
+      (command : MutationValid profile ctx locals cmd cols)
+      (dest : PositionedDestination ctx locals cols (WithContract.readable cmd) into after)
+      (rest : ValidProgram profile after loops locals next) :
+      ValidProgram profile ctx loops locals (.writeTree tree into next)
   | positioned (cursor : positionedOrigin? ctx n = some origin) (target : writeOrigin? ctx write = some origin)
-      (command : MutationValid profile ctx locals write.command []) (rest : ValidProgram profile ctx loops locals next) :
+      (command : MutationValid profile ctx locals write.command cols)
+      (dest : PositionedDestination ctx locals cols (WithContract.readable write.command) write.clauses.into after)
+      (rest : ValidProgram profile after loops locals next) :
       ValidProgram profile ctx loops locals (.positioned write n next)
   | mutation (command : MutationValid profile ctx locals cmd cols)
       (dest : MutationDestination ctx locals cols (WithContract.readable cmd) into after)
@@ -2522,11 +3066,18 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (source : ctx.compositeRow? schema table = some cols) (values : FieldValues profile ctx locals cols es)
       (descriptor : assignedRow? ctx n cols = some after) (rest : ValidProgram profile after loops locals next) :
       ValidProgram profile ctx loops locals (.assign n (.cast (.row es) ⟨.named schema table,[]⟩) next)
-  | clearRow (fixed : ctx.mutableRows.lookup n = some false) (rest : ValidProgram profile ctx loops locals next) :
+  | clearRow (fixed : ctx.mutableRows.lookup n = some false) (nullable : n ∉ ctx.requiredRows)
+      (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.assign n .null next)
   | assignBoundName (visible : ctx.exposeBoundNames = true) (bound : ctx.cursors.lookup n = some decl)
       (value : ValueFits profile ctx locals ⟨.catalogAtom .refcursor,true⟩ e)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.assign n e next)
+  | arrayElement (index : RowArrayIndex profile ctx locals n xs cols)
+      (value : RowArrayValue profile ctx locals cols e) (rest : ValidProgram profile ctx loops locals next) :
+      ValidProgram profile ctx loops locals (.assignSubscript n none xs e next)
+  | arrayField (index : RowArrayIndex profile ctx locals n xs cols)
+      (field : RowArrayField profile ctx locals cols path e) (rest : ValidProgram profile ctx loops locals next) :
+      ValidProgram profile ctx loops locals (.assignPath ⟨n,.subscripts xs :: path⟩ e next)
   | subscriptAssignment (target : arrayTarget ctx locals name field = .ok array)
       (dimensions : indices.length > 0 ∧ indices.length ≤ 6)
       (indicesTyped : ArrayBounds profile ctx locals (boundExpressions indices))
@@ -2581,20 +3132,24 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | intoRows (query : RowsValid profile ctx locals q cols) (writes : ProjectedTargets ctx locals (!strict) cols targets)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.intoRows q strict targets next)
   | openQuery (target : OpenTarget ctx locals n) (descriptor : RowsValid profile ctx locals q cols)
+      (allowed : scrollAllowed scroll (CursorContract.topRowLock? q) = true)
       (stable : stablePortalSuffix locals next = true) (rest : ValidProgram profile (ctx.withRefPortal n scroll cols (cursorOrigin? ctx q)) loops locals next) :
       ValidProgram profile ctx loops locals (.openQuery n scroll q next)
   | qualifiedOpen (binding : ctx.blockTarget? l n = some v) (type : v.type.base = .catalogAtom .refcursor) (writable : v.constant = false)
-      (source : IterationRows profile ctx locals cmd cols) (stable : stablePortalSuffix locals next)
+      (source : IterationRows profile ctx locals cmd cols) (allowed : scrollAllowed scroll (sourceRowLocks cmd) = true)
+      (stable : stablePortalSuffix locals next)
       (rest : ValidProgram profile (ctx.withQualifiedRef l n scroll cols) loops locals next) :
       ValidProgram profile ctx loops locals (.qualifiedCursor l n (.openFor scroll cmd) next)
   | qualifiedAction (binding : ctx.qualifiedPortal? l n = some decl)
-      (opened : requiresBoundOpen a = true → (ctx.qualifiedBound.lookup (l,n)).isSome = true ∧ decl.cursorable = true)
+      (opened : requiresBoundOpen a = true → (ctx.qualifiedBound.lookup (l,n)).isSome = true ∧ decl.canOpen = true)
       (action : CursorActionValid profile ctx locals decl.columns decl.formals a) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.qualifiedCursor l n (.action a) next)
   | openRows (target : OpenTarget ctx locals n) (source : IterationRows profile ctx locals cmd cols)
+      (allowed : scrollAllowed scroll (sourceRowLocks cmd) = true)
       (stable : stablePortalSuffix locals next = true) (rest : ValidProgram profile (ctx.withRefPortal n scroll cols) loops locals next) :
       ValidProgram profile ctx loops locals (.openRows n scroll cmd next)
   | openExecute (target : OpenTarget ctx locals n) (query : DynamicValid profile ctx locals cmd args true cols)
+      (allowed : scrollAllowed scroll (dynamicRowLocks cmd) = true)
       (stable : stablePortalSuffix locals next = true) (rest : ValidProgram profile (ctx.withRefPortal n scroll cols) loops locals next) :
       ValidProgram profile ctx loops locals (.openExecute n scroll cmd args next)
   | closeRef (binding : locals.find? (·.name == n) = some v) (type : v.type.base = .catalogAtom .refcursor)
@@ -2602,11 +3157,21 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
   | moveRef (binding : locals.find? (·.name == n) = some v) (type : v.type.base = .catalogAtom .refcursor)
       (motion : MotionValid profile ctx locals m) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.cursorAction n (.move m) next)
-  | cursorAction (cursor : ctx.portal? n = some decl) (ready : requiresBoundOpen a = true → decl.cursorable = true) (boundOpen : requiresBoundOpen a = true → (ctx.cursors.lookup n).isSome = true) (action : CursorActionValid profile ctx locals decl.columns decl.formals a)
-      (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.cursorAction n a next)
-  | forCursor (cursor : ctx.cursors.lookup n = some decl) (ready : decl.cursorable = true) (binding : CursorArguments profile ctx locals decl.formals actuals) (descriptor : recordShape ctx r decl.columns)
+  | cursorAction (cursor : ctx.portal? n = some decl) (ready : requiresBoundOpen a = true → decl.canOpen = true) (boundOpen : requiresBoundOpen a = true → (ctx.cursors.lookup n).isSome = true) (action : CursorActionValid profile ctx locals decl.columns decl.formals a)
+      (rest : ValidProgram profile (ctx.afterCursorAction locals n decl a next) loops locals next) :
+      ValidProgram profile ctx loops locals (.cursorAction n a next)
+  | forCursor (cursor : ctx.cursors.lookup n = some decl) (ready : decl.canOpen = true) (binding : CursorArguments profile ctx locals decl.formals actuals) (descriptor : recordShape ctx r decl.columns)
       (inside : ValidProgram profile ({ctx with loopPortals := n :: ctx.loopPortals}.withRecord r decl.columns) (label :: loops) (withoutScalar locals r) body)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.forCursor label r n body next actuals)
+  /-- A qualified loop obtains its descriptor from the declaring block.
+  Opening that portal gives no positional evidence for a potentially
+  different unqualified cursor of the same name in an inner scope. -/
+  | forQualifiedCursor (visible : ctx.records.lookup l = none ∧ some l ∉ loops)
+      (cursor : ctx.qualifiedBound.lookup (l,n) = some decl) (ready : decl.canOpen = true)
+      (binding : CursorArguments profile ctx locals decl.formals actuals) (descriptor : recordShape ctx r decl.columns)
+      (inside : ValidProgram profile (ctx.withRecord r decl.columns) (label :: loops) (withoutScalar locals r) body)
+      (rest : ValidProgram profile ctx loops locals next) :
+      ValidProgram profile ctx loops locals (.forQualifiedCursor label r l n body next actuals)
   | forQuery (query : RowsValid profile ctx locals q cols) (writes : ProjectedTargets ctx locals true cols targets)
       (bodyValid : ValidProgram profile ctx (label :: loops) locals body) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.forQuery label targets q body next)

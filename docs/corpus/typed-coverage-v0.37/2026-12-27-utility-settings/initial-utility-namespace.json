@@ -1,0 +1,175 @@
+{
+  "assuranceChecks": 72,
+  "binarySha256": "ade618e7cf3d2a2baddfe13dfe0240fca7b2691852738d3aad1954a840504ddc",
+  "counts": {
+    "00000": 10,
+    "3F000": 2,
+    "42704": 1,
+    "42710": 2,
+    "XX000": 3
+  },
+  "forms": 36,
+  "observations": [
+    {
+      "site": "get_namespace_oid",
+      "sqlSha256": "2d4d767163a03da99c34905b8ec7ce8f24f2e546832de4491b882466a3c1b6dd",
+      "state": "3F000"
+    },
+    {
+      "site": "AlterCollation",
+      "sqlSha256": "7524aae057e1b1e16f38ec1e77d92a1fcbc235af5b15f6ace01eab19a25f8dce",
+      "state": "XX000"
+    },
+    {
+      "site": "AlterCollation",
+      "sqlSha256": "1e08e33a2d64fb3977bd7ac33a85ee9bddd60941943a765fb2dc9d1e795978dc",
+      "state": "XX000"
+    },
+    {
+      "moved": 0,
+      "sqlSha256": "b89de40e87749ff2e4d77f18719053fef4624552816d56c886ba5e313bb2c862",
+      "state": "00000"
+    },
+    {
+      "site": "DefineDomain",
+      "sqlSha256": "c3c5d9175259db514ffacf24e95996a423dec123fefdb9c76069d582802a2779",
+      "state": "42710"
+    },
+    {
+      "domain": {
+        "array": "_nosuch",
+        "arrayKind": "b",
+        "base": "int4",
+        "collation": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "nosuch",
+        "notNull": false,
+        "owner": "sqlean_test"
+      },
+      "repeated": "42710",
+      "sqlSha256": "e62b41660be1b33674b3b3dd39374321a9fdd465e8fd4e681e0834016a203c51",
+      "state": "00000"
+    },
+    {
+      "domain": {
+        "array": "_second_code",
+        "arrayKind": "b",
+        "base": "int8",
+        "collation": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "second_code",
+        "notNull": false,
+        "owner": "sqlean_test"
+      },
+      "repeated": "42710",
+      "sqlSha256": "e6e0466cc55e3d65538f36d113877a12aaf86b5ceca60d9b2b4a8f9c94c24b6f",
+      "state": "00000"
+    },
+    {
+      "site": "AlterCollation",
+      "sqlSha256": "293b8c75915a1b456c9eb56149ba731d9dfeb14df4662f57d438bb6f0bc5c771",
+      "state": "XX000"
+    },
+    {
+      "site": "get_namespace_oid",
+      "sqlSha256": "c30e714938ec3947b2619324b8a89edae444120ddb78a861b42ae7f4fd62b98d",
+      "state": "3F000"
+    },
+    {
+      "moved": 0,
+      "sqlSha256": "2f05c97980a3580e167f61e6ccc936917fc17588061b352f8e71112e3a93408c",
+      "state": "00000"
+    },
+    {
+      "moved": 0,
+      "sqlSha256": "369a8e9b7cfedda6b62111c33e2d53e8da37840a9a94e93f110f23ea92b7c7ed",
+      "state": "00000"
+    },
+    {
+      "moved": 0,
+      "sqlSha256": "a46f8dc3420b9a9994b81130d5d6e90ff38cd4d6c64e5948e4abcd929f127530",
+      "state": "00000"
+    },
+    {
+      "domain": {
+        "array": "_short_label",
+        "arrayKind": "b",
+        "base": "varchar",
+        "collation": "default",
+        "dimensions": 0,
+        "modifier": 21,
+        "name": "short_label",
+        "notNull": false,
+        "owner": "sqlean_test"
+      },
+      "repeated": "42710",
+      "sqlSha256": "d83fba653d1791e4530f9edb453eb8338aeea850e865fbf220c0604d23e81ef7",
+      "state": "00000"
+    },
+    {
+      "domain": {
+        "array": "_decimal_amount",
+        "arrayKind": "b",
+        "base": "numeric",
+        "collation": null,
+        "dimensions": 0,
+        "modifier": 393222,
+        "name": "decimal_amount",
+        "notNull": false,
+        "owner": "sqlean_test"
+      },
+      "repeated": "42710",
+      "sqlSha256": "fcfdfe729825bc6b5117dd678c92ec733b8cb0d62d895ab691ec77f8c96b61a3",
+      "state": "00000"
+    },
+    {
+      "domain": {
+        "array": "_id_array",
+        "arrayKind": "b",
+        "base": "_int4",
+        "collation": null,
+        "dimensions": 1,
+        "modifier": -1,
+        "name": "id_array",
+        "notNull": false,
+        "owner": "sqlean_test"
+      },
+      "repeated": "42710",
+      "sqlSha256": "c45e82c250d66b335d35573a7494509cbfabfd993fc6ae623a8715dbf0ce2c99",
+      "state": "00000"
+    },
+    {
+      "domain": {
+        "array": "_qualified_key",
+        "arrayKind": "b",
+        "base": "int4",
+        "collation": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "qualified_key",
+        "notNull": false,
+        "owner": "sqlean_test"
+      },
+      "repeated": "42710",
+      "sqlSha256": "50e0a4c9dbe1c66983660cb5f68b559a05ff811fda7c45ea0879a449f8d1aabc",
+      "state": "00000"
+    },
+    {
+      "site": "typenameType",
+      "sqlSha256": "90ac42b6a5a1211bfb85316ef0f570f2340bbf758269ad2c56bb8c9804ee3287",
+      "state": "42704"
+    },
+    {
+      "site": "DefineDomain",
+      "sqlSha256": "4508821afc0751fbc15e04678b75fbe0497629fbad21115902669a9a4b2bf109",
+      "state": "42710"
+    }
+  ],
+  "postgresql": "16.15",
+  "reviewedSha256": "4ef2bfe0b42e3675a78e847e69220359fea486866bb41cda69c1f8db0e05a2d7",
+  "statements": 18,
+  "suppliedChecks": 34,
+  "symbolicSha256": "5454d95cd7fcff1722f65eb3043c62dc4f8de864ea396647aa00ccda56c7588b"
+}

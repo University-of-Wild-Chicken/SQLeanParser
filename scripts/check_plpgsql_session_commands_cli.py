@@ -14,6 +14,7 @@ from check_initial_routine_options_cli import assurance, typed
 from check_postgresql_cli import connection, sql_literal
 from check_postgresql_grammar_cli import require
 from check_procedure_call_cli import native
+from plpgsql_dynamic_context import command_caller
 
 
 VIEWS = {"describe_sql", "observe", "frame_observe", "inspect_sql"}
@@ -73,19 +74,48 @@ def call(pg, name, sql, env):
         require(result == "00000", (name, result))
 
 
+def conditional(name, answer):
+    # The bootstrap examples cover both flag branches and the optional
+    # parameter declaration. They do not determine a particular caller.
+    first = list(inputs(name))
+    examples = first + [dict(x, plpgsqlCommandText=x["plpgsqlCommandText"].replace("3 AS", "7 AS"))
+                        for x in first if "3 AS" in x["plpgsqlCommandText"]]
+    pending = command_caller(answer)
+    plan = pending["staticContract"]
+    view = name in VIEWS
+    require(answer["commandContext"]["bindings"] == examples
+            and plan["rule"] == ("view" if view else "prepare")
+            and plan["specialization"] == dict(routine=name, schema="pg_temp",
+                binding=VIEW if view else PREPARED, initialCatalog=True, callerSupplied=False), (name, plan))
+    details = plan["derivation"]
+    if view:
+        require(details["cleanup"] == "drop-view" and details["temporaryViewName"], details)
+    else:
+        require(details["cleanup"] == "deallocate" and details["preparedName"]
+                and details["checksExecute"] == (name in PHASES | FLAGS)
+                and details["checksExplain"] == (name in PHASES), details)
+    require(pending["status"] == "unsupported" and "dynamicCommandBinding" not in pending, pending)
+
+
 def check(binary, path, sql, env, name=None):
+    from check_plpgsql_creation_actions_cli import check_registration
+
     path.write_text(json.dumps(env))
     for tier in ("contract","checked"):
         answer = assurance(binary, sql, tier, path)
+        check_registration(binary, env, sql, answer["creationAssurance"])
         if tier == "contract":
             script = json.loads(subprocess.check_output(
                 [binary, "--postgres-typed", "--schema", path], input=sql, text=True, timeout=30))
             item, = script["statements"]
-            require(item["static"]["status"] == "unsupported" and
-                    item["static"]["bodyAssurance"] == {k: v for k, v in answer.items() if k != "creationAssurance"},
+            body = {k: v for k, v in answer.items() if k != "creationAssurance"}
+            require(item["static"] == dict(answer["creationAssurance"], bodyAssurance=body),
                     (env, item["static"], answer))
         if name is None:
             require(answer["status"] == "unsupported" and "dynamicCommandBinding" not in answer, (sql, env, answer))
+            continue
+        if env == {"tables": []}:
+            conditional(name, answer)
             continue
         binding = VIEW if name in VIEWS else PREPARED
         require(answer["dynamicCommandBinding"] == binding and answer["stage"] == "plpgsql-body" and
@@ -156,7 +186,7 @@ def main():
                     check(args.binary, path, form, {**actual, "plpgsqlCommandText": "SELECT 2 AS b"})
                     check(args.binary, path, form, {**actual, "routineInvocationNulls": [True] * len(vector)})
                     call(pg, name, form, env)
-                check(args.binary, path, form, {"tables":[]})
+                check(args.binary, path, form, {"tables":[]}, name)
         for sql, env in guards(pairs):
             check(args.binary, path, sql, env)
     print("Passed 15 PL/pgSQL session helpers in 18 paired invocation environments, plus 21 boundary controls.")

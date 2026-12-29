@@ -1,0 +1,126 @@
+{
+  "afterParserSha256": "896b2d998830bcbe5a9f5d6f274e446fe6ea75de5d8101a228b8815b629fe141",
+  "beforeParserSha256": "fbf5d50b94c11aa35460b5ed1941aa77a1dd607abc220bf2ff425f90f0d47f89",
+  "checks": {
+    "fixed_settings": {
+      "after": {
+        "invalid": 862,
+        "unsupported": 18,
+        "valid": 0
+      },
+      "baselineObservations": [
+        "fixed settings: 176 names, 862 refusals (692 context, 170 list), 18 read controls, two roles, original and canonical, b66826ede48cccf746e18218e0c1ce557d394d21709ebb1aefac3ba689c81c13"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 880,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "fixed settings: 176 names, 862 refusals (692 context, 170 list), 18 read controls, two roles, original and canonical, b66826ede48cccf746e18218e0c1ce557d394d21709ebb1aefac3ba689c81c13"
+      ],
+      "resolved": 862,
+      "roleDependentReads": 18,
+      "script": "scripts/check_fixed_settings_cli.py",
+      "scriptSha256": "ea86d75577f82d9f636f02e942506a9c6ea99f3968cd9f8de97a3e0f5bd07876",
+      "settings": 176,
+      "sqlstates": {
+        "22023": 170,
+        "55P02": 692
+      }
+    },
+    "plpgsql_scalar_planning": {
+      "after": {
+        "invalid": 0,
+        "unsupported": 21,
+        "valid": 74
+      },
+      "baselineObservations": [
+        "PL/pgSQL scalar planning {'identity': 3, 'enum': 11, 'guard': 21, 'integer-equality': 15, 'negate': 45} e6ff032aa9c8e4aaee290118a1f86e5ffca022c51f0b45a5cfd7821805418b5d"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 95,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL scalar planning {'identity': 3, 'enum': 11, 'guard': 21, 'integer-equality': 15, 'negate': 45} e6ff032aa9c8e4aaee290118a1f86e5ffca022c51f0b45a5cfd7821805418b5d"
+      ],
+      "groups": {
+        "enum": 11,
+        "guard": 21,
+        "identity": 3,
+        "integer-equality": 15,
+        "negate": 45
+      },
+      "multipleResults": 39,
+      "resolved": 74,
+      "script": "scripts/check_plpgsql_scalar_planning_cli.py",
+      "scriptSha256": "5de8e666123a22962786b577915e4dc495e8adb3dcc9595f58bd682ae93366b4",
+      "singletons": 35
+    },
+    "polymorphic_table_calls": {
+      "after": {
+        "invalid": 81,
+        "unsupported": 0,
+        "valid": 99
+      },
+      "baselineObservations": [
+        "SQL table calls 180 14 16 {'00000': 99, '42804': 10, '42883': 18, '42P10': 43, '42P13': 10} b5c0f60e110fba33251c3c97b257bd68cb9bcd96e94e279b99b8ff64c437b856 f23b62d93bfce41ad020dc136e243cd0d8ac088e7922acc9ab369250d0bc0c9b"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 180,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL table calls 180 14 16 {'00000': 99, '42804': 10, '42883': 18, '42P10': 43, '42P13': 10} b5c0f60e110fba33251c3c97b257bd68cb9bcd96e94e279b99b8ff64c437b856 f23b62d93bfce41ad020dc136e243cd0d8ac088e7922acc9ab369250d0bc0c9b"
+      ],
+      "declarations": 14,
+      "resolved": 180,
+      "script": "scripts/check_polymorphic_table_calls_cli.py",
+      "scriptSha256": "41e3b852cba28fcbb7901270913cf7daed99359a9ce8d098b1455254e15691da",
+      "sqlstates": {
+        "00000": 99,
+        "42804": 10,
+        "42883": 18,
+        "42P10": 43,
+        "42P13": 10
+      },
+      "upstream": 16
+    },
+    "routine_planner_facts": {
+      "after": {
+        "invalid": 74,
+        "unsupported": 54,
+        "valid": 40
+      },
+      "baselineObservations": [
+        "Routine planner facts 168 Counter({'invalid': 74, 'held': 54, 'valid': 40}) 2eea7b317945a6068443b2b471d46421126d8ac96614ce5ce42755cd12c37972"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 168,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Routine planner facts 168 Counter({'invalid': 74, 'held': 54, 'valid': 40}) 2eea7b317945a6068443b2b471d46421126d8ac96614ce5ce42755cd12c37972"
+      ],
+      "resolved": 114,
+      "script": "scripts/check_routine_planner_facts_cli.py",
+      "scriptSha256": "8d3495037e06756b4f2f6dbf1e296255129429e6cf7c20dfcc92d0a0b3165601"
+    }
+  },
+  "countedChecks": [
+    "fixed_settings",
+    "routine_planner_facts",
+    "polymorphic_table_calls",
+    "plpgsql_scalar_planning"
+  ],
+  "netReduction": 1230,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 1230,
+  "scope": "Settings use a compact table list and stock configuration. Routine changes use owner and planner projections. SQL calls use a routine registry and typed relations. PL/pgSQL plans use scalar input facts with omitted values. Controls are included in the deferred count.",
+  "unit": "One statement or invocation per test context. Original and canonical spellings count together."
+}

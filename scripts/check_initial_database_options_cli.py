@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import resource
 from tempfile import TemporaryDirectory
+import time
 
 import initial_packages as stock
 from audit_application_contracts import observe as describe
@@ -192,6 +193,14 @@ def rollback(conn, text, kind):
         return exc.sqlstate, exc.diag.source_function, None
 
 
+def wait_for_disconnect(conn, pid):
+    """Wait for our private package backend to leave the activity view."""
+    deadline = time.monotonic() + 2
+    while conn.execute("SELECT 1 FROM pg_stat_activity WHERE pid=%s", (pid,)).fetchone() is not None:
+        require(time.monotonic() < deadline, ("package backend still active", pid))
+        time.sleep(0.005)
+
+
 def observe(conn, text, kind):
     initial(conn)
     require(describe(conn, text, {}) == {"status": "described", "columns": [], "parameters": []},
@@ -200,7 +209,12 @@ def observe(conn, text, kind):
         return missing_path(conn, text)
     if kind in {"loadLibrary", "extensionDDL"}:
         with stock.fresh(conn) as db, db.transaction(force_rollback=True):
-            return "00000", None, package(db, text)
+            pid = db.info.backend_pid
+            effect = package(db, text)
+        # Closing the client socket can precede server-side process cleanup.
+        # The next statement still checks the complete inventory, including other backends.
+        wait_for_disconnect(conn, pid)
+        return "00000", None, effect
     if kind == "systemConfig":
         return stack_limit(conn, text)
     if kind == "databaseDDL" and (text.startswith("CREATE DATABASE ") or " SET " in text):
@@ -262,10 +276,49 @@ def main():
             for text in (source, canonical):
                 compare(typed(args.binary, text)["static"], text, kind, observed, False)
                 for tier in ("contract", "checked"):
-                    compare(assurance(args.binary, text, tier), text, kind, observed, tier == "checked")
+                    result = assurance(args.binary, text, tier)
+                    compare(result, text, kind, observed, tier == "checked")
                     explicit = assurance(args.binary, text, tier, empty)
-                    require(explicit["status"] == "unsupported" and explicit["diagnostic"]["code"] == CONTEXT[kind],
-                            ("initial facts leaked across supplied context", text, explicit))
+                    from check_initial_standalone_ddl_cli import previous as before_ddl
+                    explicit = before_ddl(explicit, result, text)
+                    require("initialAdministration" not in explicit, ("implicit projection", text, explicit))
+                    if kind == "extensionDDL":
+                        require(explicit["status"] == ("valid" if tier == "contract" else "checked") and
+                                explicit["packageAction"]["before"] == [] and
+                                explicit["packageAction"]["after"] == observed[2]["extension"]["installed"],
+                                (text, explicit, observed))
+                    elif kind == "systemConfig" and observed[0] == "00000":
+                        require(explicit["status"] == ("valid" if tier == "contract" else "checked") and
+                                explicit["fileAction"]["write"] == dict(clearAll=False, remove=["max_stack_depth"],
+                                    append=observed[2]["configuration"]["entries"]), (text, explicit, observed))
+                    elif kind == "statistics":
+                        from check_initial_standalone_objects_cli import restore as prior_object
+                        old = prior_object(explicit, observed[0], checked=tier == "checked")
+                        require(old["diagnostic"]["code"] == CONTEXT[kind], (text, old))
+                    elif kind == "relationAlteration":
+                        success = observed[0] == "00000"
+                        proof = explicit["utilityNamespace" if success else "maintenanceLookup"]
+                        require(explicit["externalConditions"] and proof["kind"] == "tablespace"
+                                and proof["priorDiagnostic"]["code"] == CONTEXT[kind]
+                                and explicit["staticContract"]["kind"] == "relation-alter-prerequisites"
+                                and (proof["sqlstate"] or "00000") == observed[0], (text, explicit, observed))
+                        if success:
+                            require(explicit["status"] == ("valid" if tier == "contract" else "checked")
+                                    and explicit["catalogUnchanged"] and proof["moved"] == 0
+                                    and proof["source"] == proof["target"] == "pg_default"
+                                    and proof["ownerCount"] == 1 and proof["nowait"] == ("NOWAIT" in text),
+                                    (text, explicit, observed))
+                        else:
+                            require(explicit["status"] == ("invalid" if tier == "contract" else "rejected")
+                                    and explicit["diagnostic"]["code"] == "postgresql." + observed[0],
+                                    (text, explicit, observed))
+                    else:
+                        if "clusterLookup" in explicit:
+                            from check_cluster_lookup_cli import restore
+                            require(explicit["clusterLookup"]["effect"] == observed[2], (explicit, observed))
+                            explicit = restore(explicit, observed[0])
+                        require(explicit["status"] == "unsupported" and explicit["diagnostic"]["code"] == CONTEXT[kind],
+                                ("initial facts leaked across supplied context", text, explicit))
     counts = dict(Counter(code for code, _, _ in results))
     require(hashes == [digest(p.read_bytes()) for p in inputs], "changed binary during replay")
     if args.report_json:

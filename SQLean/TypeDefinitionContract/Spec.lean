@@ -185,10 +185,51 @@ inductive Clauses : Domain → List DomainClause → Domain → Prop where
 def consistent (cs : List DomainClause) := (cs.filter (· matches .defaultValue _)).length ≤ 1 &&
   !(cs.contains (.nullability false) && cs.contains (.nullability true))
 
+/-- Attribute types bind in a stock path headed by pg_catalog. A catalog
+spelling such as int4 is distinct in the AST from the INTEGER keyword. -/
+def scalarAttribute (t : DataType) : Option FieldType :=
+  fieldType t <|> match t.name,t.modifiers with
+  | .named ns n,[] => do
+    guard (ns.all (· == "pg_catalog"))
+    guard (["int2","int4","int8","bool","text","varchar","float4","float8","numeric",
+      "inet","money","point","timestamp","timestamptz","json","jsonb","tsquery","tsvector"].contains n)
+    return ⟨n,-1,if n == "text" || n == "varchar" then some "default" else none⟩
+  | .real,[] => some ⟨"float4",-1,none⟩
+  | .doublePrecision,[] => some ⟨"float8",-1,none⟩
+  | .timestamp,[] => some ⟨"timestamp",-1,none⟩
+  | .timestampTZ,[] => some ⟨"timestamptz",-1,none⟩
+  | .json,[] => some ⟨"json",-1,none⟩
+  | .jsonb,[] => some ⟨"jsonb",-1,none⟩
+  | .numeric,[] => some ⟨"numeric",-1,none⟩
+  | .numeric,[p] => if 0 < p && p ≤ 1000 then some ⟨"numeric",65536*(p : Int)+4,none⟩ else none
+  | .numeric,[p,scale] => if 0 < p && p ≤ 1000 && scale ≤ 1000 then
+      some ⟨"numeric",65536*(p : Int)+scale+4,none⟩ else none
+  | _,_ => none
+
+/-- A one-dimensional array retains the element collation and needs both
+USAGE facts. Scalar-only snapshots remain inconclusive for such fields. -/
+def attributeDescriptor (t : DataType) : Option (FieldType × Option Name) := do
+  if let some base := scalarAttribute t then return (base,none)
+  guard t.modifiers.isEmpty
+  let element ← match t.name with
+    | .array el => some el
+    | .declaredArray el keyword bounds => do
+      guard ((keyword || !bounds.isEmpty) && bounds.length ≤ 1)
+      some el
+    | _ => none
+  let base ← scalarAttribute ⟨element,[]⟩
+  return (⟨"_" ++ base.name,-1,base.collation⟩,some base.name)
+
+def arrayAttribute (s : State) (t : DataType) : Option FieldType := do
+  let (array,some el) ← attributeDescriptor t | none
+  guard (s.builtinUsage.contains el)
+  return array
+
 def buildAttribute (s : State) (decl : Name × DataType) : Option Attribute := do
-  let t ← fieldType decl.2
-  guard (s.builtinUsage.contains t.name && DDLContract.exactName decl.1)
-  return ⟨decl.1,t⟩
+  let desc ← attributeDescriptor decl.2
+  guard (s.builtinUsage.contains desc.1.name &&
+    (DDLContract.exactName decl.1 && desc.2.all s.builtinUsage.contains))
+  return ⟨decl.1,desc.1⟩
 
 inductive AttributeStep (s : State) (c : Composite) : CompositeAlter → List (Option Attribute) → Prop where
   | add (typed : buildAttribute s (n,t) = some a) (space : c.slots.length < 1600)

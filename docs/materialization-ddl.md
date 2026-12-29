@@ -1,5 +1,7 @@
 # CREATE TABLE AS and materialized views
 
+[Conditional query destinations](materialization-transitions.md) describes the additional judgments available with an explicit empty table list and the catalog assumptions they require.
+
 The `sqlean-pg16-materialization-v0.1` contract covers ordinary persistent
 `CREATE TABLE ... AS`, `CREATE MATERIALIZED VIEW ... AS`, and
 `REFRESH MATERIALIZED VIEW`. It handles an optional target schema, prefix
@@ -98,6 +100,9 @@ defining query so analysis can report PostgreSQL's error 42601.
 
 The `sqlean-pg16-query-materialization-v0.1` contract uses the same
 `materializationState` and `executeIntoState` inputs as CREATE TABLE AS EXECUTE.
+The [destination prerequisites](destination-prerequisites.md) describe
+compact input exclusions, physical inventory keys and the optional
+`heapMethods` aliases for `pg_catalog.heap_tableam_handler`.
 Supported sources include zero-column SELECT, literal VALUES and direct
 projections of inventoried relations. Successful creation returns the relation
 catalog and physical placement before transaction commit. A materialized view

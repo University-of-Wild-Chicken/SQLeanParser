@@ -1,0 +1,38 @@
+{
+  "assuranceChecks": 200,
+  "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+  "driverSha256": "b9e59dbff8cd01cbeed4616d045289846e8d426c565656ee6876b0044224a3ea",
+  "nativeParseAttempts": 1342,
+  "nativeSha256": "5879d53fc8fe004f320c2f2ef456114b96dacb5480f33372aed23e0cc33cb99d",
+  "pairs": 671,
+  "pairsSha256": "05997a3e6019f9cf644b69f5b88f823586a227a81abe0a05c82e34142664abb8",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "priorDiagnostics": {
+    "cast_type": 8,
+    "literal_input": 537,
+    "type_catalog_missing": 126
+  },
+  "priorReportsSha256": "865f186b46ee3a001d26de9c5b72f9d01d2c8d34a5014ac67953da61dda2a601",
+  "profiles": {
+    "explicit": {
+      "assuranceChecks": 100,
+      "reportsSha256": "9631a1c650437e55bc1a3ae3c92323aaafb3cdb78f46c03e2c79d674fdd81575"
+    },
+    "fresh": {
+      "assuranceChecks": 100,
+      "reportsSha256": "9631a1c650437e55bc1a3ae3c92323aaafb3cdb78f46c03e2c79d674fdd81575"
+    }
+  },
+  "richerReports": 671,
+  "serverVersion": 160015,
+  "states": {
+    "00000": 214,
+    "0A000": 26,
+    "22003": 20,
+    "22P02": 10,
+    "42601": 10,
+    "42602": 111,
+    "42704": 280
+  }
+}

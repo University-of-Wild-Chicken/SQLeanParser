@@ -1,0 +1,4958 @@
+{
+  "baseline": false,
+  "concretePairs": 284,
+  "controls": [
+    {
+      "canonical": "CREATE TYPE \"phase\" AS ENUM ();",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": []
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_phase",
+        "kind": "createEnum",
+        "labels": [],
+        "resolve": "creation-schema"
+      },
+      "index": 0,
+      "native": [
+        {
+          "after": [],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE phase AS ENUM ()"
+    },
+    {
+      "canonical": "CREATE TYPE \"Odd.Type\" AS ENUM ('', 'a', 'A', 'it''s');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "",
+              "a",
+              "A",
+              "it's"
+            ]
+          }
+        },
+        "name": "Odd.Type",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_Odd.Type",
+        "kind": "createEnum",
+        "labels": [
+          "",
+          "a",
+          "A",
+          "it's"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 1,
+      "native": [
+        {
+          "after": [
+            "",
+            "a",
+            "A",
+            "it's"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE \"Odd.Type\" AS ENUM ('', 'a', 'A', 'it''s')"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" ADD VALUE IF NOT EXISTS 'x' BEFORE 'x';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": true,
+            "label": "x",
+            "placement": {
+              "before": {
+                "label": "x"
+              }
+            }
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "x",
+        "onDuplicate": "skip",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "x"
+        }
+      },
+      "index": 2,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": [
+            "x"
+          ],
+          "before": [
+            "x"
+          ],
+          "setup": "skip",
+          "state": "00000"
+        }
+      ],
+      "sql": "ALTER TYPE phase ADD VALUE IF NOT EXISTS 'x' BEFORE 'x'"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" ADD VALUE IF NOT EXISTS 'x' AFTER 'missing';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": true,
+            "label": "x",
+            "placement": {
+              "after": {
+                "label": "missing"
+              }
+            }
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "x",
+        "onDuplicate": "skip",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "after",
+          "neighbor": "missing"
+        }
+      },
+      "index": 3,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "missing",
+            "x",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "missing",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": [
+            "x"
+          ],
+          "before": [
+            "x"
+          ],
+          "setup": "skip",
+          "state": "00000"
+        }
+      ],
+      "sql": "ALTER TYPE phase ADD VALUE IF NOT EXISTS 'x' AFTER 'missing'"
+    },
+    {
+      "canonical": "ALTER TYPE \"postgres\".\"app\".\"phase\" ADD VALUE 'qualified';",
+      "command": {
+        "database": "postgres",
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "qualified",
+            "placement": null
+          }
+        },
+        "name": "phase",
+        "schema": "app"
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "qualified",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 4,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "qualified"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "qualified"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE postgres.app.phase ADD VALUE 'qualified'"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" ADD VALUE '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9a';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9a",
+            "placement": null
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9a",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 5,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9a"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9a"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE phase ADD VALUE '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9a'"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" RENAME VALUE '' TO 'new';",
+      "command": {
+        "database": null,
+        "edit": {
+          "rename": {
+            "newName": "new",
+            "oldName": ""
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": {
+        "kind": "renameEnumLabel",
+        "new": "new",
+        "old": "",
+        "preservePosition": true,
+        "resolve": "visible-enum"
+      },
+      "index": 6,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "new",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "",
+            "new"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-old",
+          "state": "22023"
+        }
+      ],
+      "sql": "ALTER TYPE phase RENAME VALUE '' TO 'new'"
+    },
+    {
+      "canonical": "CREATE TYPE \"phase\" AS ENUM ('red', 'red');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "red",
+              "red"
+            ]
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": null,
+      "index": 7,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "23505"
+        }
+      ],
+      "sql": "CREATE TYPE phase AS ENUM ('red', 'red')"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" RENAME VALUE 'a' TO 'a';",
+      "command": {
+        "database": null,
+        "edit": {
+          "rename": {
+            "newName": "a",
+            "oldName": "a"
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": null,
+      "index": 8,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE phase RENAME VALUE 'a' TO 'a'"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" ADD VALUE 'x' AFTER 'x';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "x",
+            "placement": {
+              "after": {
+                "label": "x"
+              }
+            }
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": null,
+      "index": 9,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "22023"
+        }
+      ],
+      "sql": "ALTER TYPE phase ADD VALUE 'x' AFTER 'x'"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" ADD VALUE '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+            "placement": null
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": null,
+      "index": 10,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "42602"
+        }
+      ],
+      "sql": "ALTER TYPE phase ADD VALUE '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9'"
+    },
+    {
+      "canonical": "ALTER TYPE \"phase\" ADD VALUE IF NOT EXISTS '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": true,
+            "label": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+            "placement": null
+          }
+        },
+        "name": "phase",
+        "schema": null
+      },
+      "effect": null,
+      "index": 11,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "42602"
+        }
+      ],
+      "sql": "ALTER TYPE phase ADD VALUE IF NOT EXISTS '\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9'"
+    },
+    {
+      "canonical": "CREATE TYPE \"ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\" AS ENUM ('x');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "x"
+            ]
+          }
+        },
+        "name": "ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+        "schema": null
+      },
+      "effect": null,
+      "index": 12,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "00000"
+        }
+      ],
+      "sql": "CREATE TYPE ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt AS ENUM ('x')"
+    },
+    {
+      "canonical": "ALTER TYPE \"other\".\"app\".\"phase\" ADD VALUE 'new';",
+      "command": {
+        "database": "other",
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "new",
+            "placement": null
+          }
+        },
+        "name": "phase",
+        "schema": "app"
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "new",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 13,
+      "native": [
+        {
+          "setup": "boundary",
+          "state": "0A000"
+        }
+      ],
+      "sql": "ALTER TYPE other.app.phase ADD VALUE 'new'"
+    }
+  ],
+  "counts": {
+    "00000": 74,
+    "22023": 41,
+    "42704": 48,
+    "42710": 70
+  },
+  "insertionOrder": [
+    "L1",
+    "i1",
+    "i2",
+    "i3",
+    "i4",
+    "i5",
+    "i6",
+    "i7",
+    "i8",
+    "i9",
+    "i10",
+    "i11",
+    "i12",
+    "i13",
+    "i14",
+    "i15",
+    "i16",
+    "i17",
+    "i18",
+    "i19",
+    "i20",
+    "i21",
+    "i22",
+    "i23",
+    "i24",
+    "i25",
+    "i26",
+    "i27",
+    "i28",
+    "i29",
+    "i30",
+    "L2"
+  ],
+  "nativeSha256": "70ab16218f09066190159627b6879e9675e8d664b77bd068c16808c4b69da963",
+  "pairSha256": "a1d966b249da792bd8c29f82e214febbc9d2f28d16b31ce4bf17361575638827",
+  "parserSha256": "e07001513b1c184aa0d152a86546d8601e4d5868394750a95ca45999f2cbad11",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER TYPE \"bogon\" ADD VALUE 'bad';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "bad",
+            "placement": null
+          }
+        },
+        "name": "bogon",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "bad",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2128,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "bad"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "bad"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE bogon ADD VALUE 'bad';"
+    },
+    {
+      "canonical": "ALTER TYPE \"bogon\" ADD VALUE 'ugly';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "ugly",
+            "placement": null
+          }
+        },
+        "name": "bogon",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "ugly",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2129,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "ugly"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "ugly"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE bogon ADD VALUE 'ugly';"
+    },
+    {
+      "canonical": "ALTER TYPE \"bogus\" ADD VALUE 'new';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "new",
+            "placement": null
+          }
+        },
+        "name": "bogus",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "new",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2130,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "new"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "new"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE bogus ADD VALUE 'new';"
+    },
+    {
+      "canonical": "ALTER TYPE \"bogus\" RENAME VALUE 'good' TO 'bad';",
+      "command": {
+        "database": null,
+        "edit": {
+          "rename": {
+            "newName": "bad",
+            "oldName": "good"
+          }
+        },
+        "name": "bogus",
+        "schema": null
+      },
+      "effect": {
+        "kind": "renameEnumLabel",
+        "new": "bad",
+        "old": "good",
+        "preservePosition": true,
+        "resolve": "visible-enum"
+      },
+      "index": 2132,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "bad",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "good",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "good",
+            "bad"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-old",
+          "state": "22023"
+        }
+      ],
+      "sql": "ALTER TYPE bogus RENAME VALUE 'good' to 'bad';"
+    },
+    {
+      "canonical": "ALTER TYPE \"enum_test\" ADD VALUE 'aaa' BEFORE 'foo';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "aaa",
+            "placement": {
+              "before": {
+                "label": "foo"
+              }
+            }
+          }
+        },
+        "name": "enum_test",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "aaa",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "foo"
+        }
+      },
+      "index": 2134,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "aaa",
+            "foo",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "foo",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "aaa"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE enum_test ADD VALUE 'aaa' BEFORE 'foo';"
+    },
+    {
+      "canonical": "ALTER TYPE \"enum_test\" ADD VALUE 'zzz' AFTER 'baz';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "zzz",
+            "placement": {
+              "after": {
+                "label": "baz"
+              }
+            }
+          }
+        },
+        "name": "enum_test",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "zzz",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "after",
+          "neighbor": "baz"
+        }
+      },
+      "index": 2135,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "baz",
+            "zzz",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "baz",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "zzz"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE enum_test ADD VALUE 'zzz' AFTER 'baz';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'jupiter' AFTER 'mars';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "jupiter",
+            "placement": {
+              "after": {
+                "label": "mars"
+              }
+            }
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "jupiter",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "after",
+          "neighbor": "mars"
+        }
+      },
+      "index": 2143,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "mars",
+            "jupiter",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "mars",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "jupiter"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'jupiter' AFTER 'mars';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'mercury' BEFORE 'venus';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "mercury",
+            "placement": {
+              "before": {
+                "label": "venus"
+              }
+            }
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "mercury",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "venus"
+        }
+      },
+      "index": 2144,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "mercury",
+            "venus",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "venus",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "mercury"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'mercury' BEFORE 'venus';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'mercury';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "mercury",
+            "placement": null
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "mercury",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2145,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "mercury"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "mercury"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'mercury';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'neptune' AFTER 'uranus';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "neptune",
+            "placement": {
+              "after": {
+                "label": "uranus"
+              }
+            }
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "neptune",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "after",
+          "neighbor": "uranus"
+        }
+      },
+      "index": 2146,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "uranus",
+            "neptune",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "uranus",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "neptune"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'neptune' AFTER 'uranus';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'pluto' AFTER 'zeus';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "pluto",
+            "placement": {
+              "after": {
+                "label": "zeus"
+              }
+            }
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "pluto",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "after",
+          "neighbor": "zeus"
+        }
+      },
+      "index": 2147,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "zeus",
+            "pluto",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "zeus",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "pluto"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'pluto' AFTER 'zeus';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'saturn' BEFORE 'uranus';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "saturn",
+            "placement": {
+              "before": {
+                "label": "uranus"
+              }
+            }
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "saturn",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "uranus"
+        }
+      },
+      "index": 2148,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "saturn",
+            "uranus",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "uranus",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "saturn"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'saturn' BEFORE 'uranus';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE 'uranus';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "uranus",
+            "placement": null
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "uranus",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2149,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "uranus"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "uranus"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE 'uranus';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE IF NOT EXISTS 'mercury';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": true,
+            "label": "mercury",
+            "placement": null
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "mercury",
+        "onDuplicate": "skip",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2150,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "mercury"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": [
+            "mercury"
+          ],
+          "before": [
+            "mercury"
+          ],
+          "setup": "skip",
+          "state": "00000"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE IF NOT EXISTS 'mercury';"
+    },
+    {
+      "canonical": "ALTER TYPE \"planets\" ADD VALUE IF NOT EXISTS 'pluto';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": true,
+            "label": "pluto",
+            "placement": null
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "pluto",
+        "onDuplicate": "skip",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "append"
+        }
+      },
+      "index": 2151,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "suffix",
+            "pluto"
+          ],
+          "before": [
+            "prefix",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": [
+            "pluto"
+          ],
+          "before": [
+            "pluto"
+          ],
+          "setup": "skip",
+          "state": "00000"
+        }
+      ],
+      "sql": "ALTER TYPE planets ADD VALUE IF NOT EXISTS 'pluto';"
+    },
+    {
+      "canonical": "ALTER TYPE \"rainbow\" RENAME VALUE 'blue' TO 'green';",
+      "command": {
+        "database": null,
+        "edit": {
+          "rename": {
+            "newName": "green",
+            "oldName": "blue"
+          }
+        },
+        "name": "rainbow",
+        "schema": null
+      },
+      "effect": {
+        "kind": "renameEnumLabel",
+        "new": "green",
+        "old": "blue",
+        "preservePosition": true,
+        "resolve": "visible-enum"
+      },
+      "index": 2152,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "green",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "blue",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "blue",
+            "green"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-old",
+          "state": "22023"
+        }
+      ],
+      "sql": "ALTER TYPE rainbow RENAME VALUE 'blue' TO 'green';"
+    },
+    {
+      "canonical": "ALTER TYPE \"rainbow\" RENAME VALUE 'red' TO 'crimson';",
+      "command": {
+        "database": null,
+        "edit": {
+          "rename": {
+            "newName": "crimson",
+            "oldName": "red"
+          }
+        },
+        "name": "rainbow",
+        "schema": null
+      },
+      "effect": {
+        "kind": "renameEnumLabel",
+        "new": "crimson",
+        "old": "red",
+        "preservePosition": true,
+        "resolve": "visible-enum"
+      },
+      "index": 2153,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "crimson",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "red",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "red",
+            "crimson"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-old",
+          "state": "22023"
+        }
+      ],
+      "sql": "ALTER TYPE rainbow RENAME VALUE 'red' TO 'crimson';"
+    },
+    {
+      "canonical": "CREATE TYPE \"Colors\" AS ENUM ('red', 'green', 'blue');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "red",
+              "green",
+              "blue"
+            ]
+          }
+        },
+        "name": "Colors",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_Colors",
+        "kind": "createEnum",
+        "labels": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7714,
+      "native": [
+        {
+          "after": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE \"Colors\" AS ENUM ('red', 'green', 'blue');"
+    },
+    {
+      "canonical": "CREATE TYPE \"addr_nsp\".\"genenum\" AS ENUM ('one', 'two');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "one",
+              "two"
+            ]
+          }
+        },
+        "name": "genenum",
+        "schema": "addr_nsp"
+      },
+      "effect": {
+        "arrayName": "_genenum",
+        "kind": "createEnum",
+        "labels": [
+          "one",
+          "two"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7716,
+      "native": [
+        {
+          "after": [
+            "one",
+            "two"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE addr_nsp.genenum AS ENUM ('one', 'two');"
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus\" AS ENUM ('good');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "good"
+            ]
+          }
+        },
+        "name": "bogus",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_bogus",
+        "kind": "createEnum",
+        "labels": [
+          "good"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7719,
+      "native": [
+        {
+          "after": [
+            "good"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE bogus AS ENUM('good');"
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus\" AS ENUM ('good', 'bad', 'ugly');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "good",
+              "bad",
+              "ugly"
+            ]
+          }
+        },
+        "name": "bogus",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_bogus",
+        "kind": "createEnum",
+        "labels": [
+          "good",
+          "bad",
+          "ugly"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7720,
+      "native": [
+        {
+          "after": [
+            "good",
+            "bad",
+            "ugly"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE bogus AS ENUM('good', 'bad', 'ugly');"
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus\" AS ENUM ('good', 'bad', 'ugly');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "good",
+              "bad",
+              "ugly"
+            ]
+          }
+        },
+        "name": "bogus",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_bogus",
+        "kind": "createEnum",
+        "labels": [
+          "good",
+          "bad",
+          "ugly"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7721,
+      "native": [
+        {
+          "after": [
+            "good",
+            "bad",
+            "ugly"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE bogus AS ENUM('good','bad','ugly');"
+    },
+    {
+      "canonical": "CREATE TYPE \"casetestenum\" AS ENUM ('e', 'f', 'g');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "e",
+              "f",
+              "g"
+            ]
+          }
+        },
+        "name": "casetestenum",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_casetestenum",
+        "kind": "createEnum",
+        "labels": [
+          "e",
+          "f",
+          "g"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7725,
+      "native": [
+        {
+          "after": [
+            "e",
+            "f",
+            "g"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE casetestenum AS ENUM ('e', 'f', 'g');"
+    },
+    {
+      "canonical": "CREATE TYPE \"deptest_enum\" AS ENUM ('red');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "red"
+            ]
+          }
+        },
+        "name": "deptest_enum",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_deptest_enum",
+        "kind": "createEnum",
+        "labels": [
+          "red"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7733,
+      "native": [
+        {
+          "after": [
+            "red"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE deptest_enum AS ENUM ('red');"
+    },
+    {
+      "canonical": "CREATE TYPE \"mood\" AS ENUM ('sad', 'ok', 'happy');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "sad",
+              "ok",
+              "happy"
+            ]
+          }
+        },
+        "name": "mood",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_mood",
+        "kind": "createEnum",
+        "labels": [
+          "sad",
+          "ok",
+          "happy"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7746,
+      "native": [
+        {
+          "after": [
+            "sad",
+            "ok",
+            "happy"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy');"
+    },
+    {
+      "canonical": "CREATE TYPE \"planets\" AS ENUM ('venus', 'earth', 'mars');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "venus",
+              "earth",
+              "mars"
+            ]
+          }
+        },
+        "name": "planets",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_planets",
+        "kind": "createEnum",
+        "labels": [
+          "venus",
+          "earth",
+          "mars"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7754,
+      "native": [
+        {
+          "after": [
+            "venus",
+            "earth",
+            "mars"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE planets AS ENUM ( 'venus', 'earth', 'mars' );"
+    },
+    {
+      "canonical": "CREATE TYPE \"rainbow\" AS ENUM ('r', 'o', 'y', 'g', 'b', 'i', 'v');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "r",
+              "o",
+              "y",
+              "g",
+              "b",
+              "i",
+              "v"
+            ]
+          }
+        },
+        "name": "rainbow",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_rainbow",
+        "kind": "createEnum",
+        "labels": [
+          "r",
+          "o",
+          "y",
+          "g",
+          "b",
+          "i",
+          "v"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7758,
+      "native": [
+        {
+          "after": [
+            "r",
+            "o",
+            "y",
+            "g",
+            "b",
+            "i",
+            "v"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE rainbow AS ENUM ('r','o','y','g','b','i','v');"
+    },
+    {
+      "canonical": "CREATE TYPE \"rainbow\" AS ENUM ('red', 'orange', 'yellow', 'green', 'blue', 'purple');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "blue",
+              "purple"
+            ]
+          }
+        },
+        "name": "rainbow",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_rainbow",
+        "kind": "createEnum",
+        "labels": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "blue",
+          "purple"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7759,
+      "native": [
+        {
+          "after": [
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "blue",
+            "purple"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE rainbow AS ENUM ('red', 'orange', 'yellow', 'green', 'blue', 'purple');"
+    },
+    {
+      "canonical": "CREATE TYPE \"rf_bug_status\" AS ENUM ('new', 'open', 'closed');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "new",
+              "open",
+              "closed"
+            ]
+          }
+        },
+        "name": "rf_bug_status",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_rf_bug_status",
+        "kind": "createEnum",
+        "labels": [
+          "new",
+          "open",
+          "closed"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7761,
+      "native": [
+        {
+          "after": [
+            "new",
+            "open",
+            "closed"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE rf_bug_status AS ENUM ('new', 'open', 'closed');"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_pg_dump_e1\" AS ENUM ('abc', 'def');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "abc",
+              "def"
+            ]
+          }
+        },
+        "name": "test_pg_dump_e1",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_test_pg_dump_e1",
+        "kind": "createEnum",
+        "labels": [
+          "abc",
+          "def"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7771,
+      "native": [
+        {
+          "after": [
+            "abc",
+            "def"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE test_pg_dump_e1 AS ENUM ('abc', 'def');"
+    },
+    {
+      "canonical": "CREATE TYPE \"type_op3\" AS ENUM ('new', 'open', 'closed');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "new",
+              "open",
+              "closed"
+            ]
+          }
+        },
+        "name": "type_op3",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_type_op3",
+        "kind": "createEnum",
+        "labels": [
+          "new",
+          "open",
+          "closed"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7784,
+      "native": [
+        {
+          "after": [
+            "new",
+            "open",
+            "closed"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE type_op3 AS ENUM ('new', 'open', 'closed');"
+    },
+    {
+      "canonical": "CREATE TYPE \"type_op4\" AS ENUM ('new', 'open', 'closed');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "new",
+              "open",
+              "closed"
+            ]
+          }
+        },
+        "name": "type_op4",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_type_op4",
+        "kind": "createEnum",
+        "labels": [
+          "new",
+          "open",
+          "closed"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7785,
+      "native": [
+        {
+          "after": [
+            "new",
+            "open",
+            "closed"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE type_op4 AS ENUM ('new', 'open', 'closed');"
+    },
+    {
+      "canonical": "CREATE TYPE \"type_op5\" AS ENUM ('new', 'open', 'closed');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "new",
+              "open",
+              "closed"
+            ]
+          }
+        },
+        "name": "type_op5",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_type_op5",
+        "kind": "createEnum",
+        "labels": [
+          "new",
+          "open",
+          "closed"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7786,
+      "native": [
+        {
+          "after": [
+            "new",
+            "open",
+            "closed"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE type_op5 AS ENUM ('new', 'open', 'closed');"
+    },
+    {
+      "canonical": "CREATE TYPE \"type_op6\" AS ENUM ('new', 'open', 'closed');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "new",
+              "open",
+              "closed"
+            ]
+          }
+        },
+        "name": "type_op6",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_type_op6",
+        "kind": "createEnum",
+        "labels": [
+          "new",
+          "open",
+          "closed"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7787,
+      "native": [
+        {
+          "after": [
+            "new",
+            "open",
+            "closed"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE type_op6 AS ENUM ('new', 'open', 'closed');"
+    },
+    {
+      "canonical": "CREATE TYPE \"user_enum\" AS ENUM ('foo', 'bar', 'buz');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "foo",
+              "bar",
+              "buz"
+            ]
+          }
+        },
+        "name": "user_enum",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_user_enum",
+        "kind": "createEnum",
+        "labels": [
+          "foo",
+          "bar",
+          "buz"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 7789,
+      "native": [
+        {
+          "after": [
+            "foo",
+            "bar",
+            "buz"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "CREATE TYPE user_enum AS ENUM ('foo', 'bar', 'buz');"
+    },
+    {
+      "canonical": "ALTER TYPE \"e\" ADD VALUE '1' AFTER '0';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "1",
+            "placement": {
+              "after": {
+                "label": "0"
+              }
+            }
+          }
+        },
+        "name": "e",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "1",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "after",
+          "neighbor": "0"
+        }
+      },
+      "index": 25934,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "0",
+            "1",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "0",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "1"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type e add value '1' after '0';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i1' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i1",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i1",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25935,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i1",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i1"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i1' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i10' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i10",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i10",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25936,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i10",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i10"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i10' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i11' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i11",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i11",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25937,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i11",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i11"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i11' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i12' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i12",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i12",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25938,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i12",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i12"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i12' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i13' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i13",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i13",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25939,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i13",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i13"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i13' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i14' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i14",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i14",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25940,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i14",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i14"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i14' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i15' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i15",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i15",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25941,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i15",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i15"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i15' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i16' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i16",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i16",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25942,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i16",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i16"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i16' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i17' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i17",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i17",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25943,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i17",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i17"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i17' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i18' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i18",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i18",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25944,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i18",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i18"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i18' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i19' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i19",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i19",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25945,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i19",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i19"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i19' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i2' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i2",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i2",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25946,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i2",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i2"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i2' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i20' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i20",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i20",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25947,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i20",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i20"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i20' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i21' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i21",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i21",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25948,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i21",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i21"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i21' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i22' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i22",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i22",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25949,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i22",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i22"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i22' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i23' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i23",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i23",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25950,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i23",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i23"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i23' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i24' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i24",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i24",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25951,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i24",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i24"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i24' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i25' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i25",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i25",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25952,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i25",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i25"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i25' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i26' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i26",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i26",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25953,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i26",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i26"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i26' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i27' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i27",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i27",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25954,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i27",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i27"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i27' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i28' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i28",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i28",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25955,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i28",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i28"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i28' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i29' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i29",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i29",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25956,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i29",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i29"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i29' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i3' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i3",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i3",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25957,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i3",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i3"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i3' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i30' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i30",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i30",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25958,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i30",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i30"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i30' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i4' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i4",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i4",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25959,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i4",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i4"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i4' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i5' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i5",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i5",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25960,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i5",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i5"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i5' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i6' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i6",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i6",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25961,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i6",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i6"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i6' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i7' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i7",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i7",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25962,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i7",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i7"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i7' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i8' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i8",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i8",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25963,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i8",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i8"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i8' before 'L2';"
+    },
+    {
+      "canonical": "ALTER TYPE \"insenum\" ADD VALUE 'i9' BEFORE 'L2';",
+      "command": {
+        "database": null,
+        "edit": {
+          "add": {
+            "ifNotExists": false,
+            "label": "i9",
+            "placement": {
+              "before": {
+                "label": "L2"
+              }
+            }
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "kind": "addEnumLabel",
+        "label": "i9",
+        "onDuplicate": "reject",
+        "resolve": "visible-enum",
+        "whenAbsent": {
+          "kind": "before",
+          "neighbor": "L2"
+        }
+      },
+      "index": 25964,
+      "native": [
+        {
+          "after": null,
+          "before": null,
+          "setup": "absent",
+          "state": "42704"
+        },
+        {
+          "after": [
+            "prefix",
+            "i9",
+            "L2",
+            "suffix"
+          ],
+          "before": [
+            "prefix",
+            "L2",
+            "suffix"
+          ],
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [],
+          "setup": "missing-neighbor",
+          "state": "22023"
+        },
+        {
+          "after": null,
+          "before": [
+            "i9"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "alter type insenum add value 'i9' before 'L2';"
+    },
+    {
+      "canonical": "CREATE TYPE \"_comptype\" AS ENUM ('fooey');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "fooey"
+            ]
+          }
+        },
+        "name": "_comptype",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "__comptype",
+        "kind": "createEnum",
+        "labels": [
+          "fooey"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 28778,
+      "native": [
+        {
+          "after": [
+            "fooey"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "create type _comptype as enum('fooey');"
+    },
+    {
+      "canonical": "CREATE TYPE \"e\" AS ENUM ('0', '2', '3');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "0",
+              "2",
+              "3"
+            ]
+          }
+        },
+        "name": "e",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_e",
+        "kind": "createEnum",
+        "labels": [
+          "0",
+          "2",
+          "3"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 28794,
+      "native": [
+        {
+          "after": [
+            "0",
+            "2",
+            "3"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "create type e as enum ('0', '2', '3');"
+    },
+    {
+      "canonical": "CREATE TYPE \"insenum\" AS ENUM ('L1', 'L2');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "L1",
+              "L2"
+            ]
+          }
+        },
+        "name": "insenum",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_insenum",
+        "kind": "createEnum",
+        "labels": [
+          "L1",
+          "L2"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 28797,
+      "native": [
+        {
+          "after": [
+            "L1",
+            "L2"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "create type insenum as enum ('L1', 'L2');"
+    },
+    {
+      "canonical": "CREATE TYPE \"lockmodes\" AS ENUM ('SIReadLock', 'AccessShareLock', 'RowShareLock', 'RowExclusiveLock', 'ShareUpdateExclusiveLock', 'ShareLock', 'ShareRowExclusiveLock', 'ExclusiveLock', 'AccessExclusiveLock');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "SIReadLock",
+              "AccessShareLock",
+              "RowShareLock",
+              "RowExclusiveLock",
+              "ShareUpdateExclusiveLock",
+              "ShareLock",
+              "ShareRowExclusiveLock",
+              "ExclusiveLock",
+              "AccessExclusiveLock"
+            ]
+          }
+        },
+        "name": "lockmodes",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_lockmodes",
+        "kind": "createEnum",
+        "labels": [
+          "SIReadLock",
+          "AccessShareLock",
+          "RowShareLock",
+          "RowExclusiveLock",
+          "ShareUpdateExclusiveLock",
+          "ShareLock",
+          "ShareRowExclusiveLock",
+          "ExclusiveLock",
+          "AccessExclusiveLock"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 28810,
+      "native": [
+        {
+          "after": [
+            "SIReadLock",
+            "AccessShareLock",
+            "RowShareLock",
+            "RowExclusiveLock",
+            "ShareUpdateExclusiveLock",
+            "ShareLock",
+            "ShareRowExclusiveLock",
+            "ExclusiveLock",
+            "AccessExclusiveLock"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "create type lockmodes as enum (\n 'SIReadLock'\n,'AccessShareLock'\n,'RowShareLock'\n,'RowExclusiveLock'\n,'ShareUpdateExclusiveLock'\n,'ShareLock'\n,'ShareRowExclusiveLock'\n,'ExclusiveLock'\n,'AccessExclusiveLock'\n);"
+    },
+    {
+      "canonical": "CREATE TYPE \"pp_colors\" AS ENUM ('green', 'blue', 'black');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "green",
+              "blue",
+              "black"
+            ]
+          }
+        },
+        "name": "pp_colors",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_pp_colors",
+        "kind": "createEnum",
+        "labels": [
+          "green",
+          "blue",
+          "black"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 28819,
+      "native": [
+        {
+          "after": [
+            "green",
+            "blue",
+            "black"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "create type pp_colors as enum ('green', 'blue', 'black');"
+    },
+    {
+      "canonical": "CREATE TYPE \"stoplight\" AS ENUM ('red', 'yellow', 'green');",
+      "command": {
+        "database": null,
+        "edit": {
+          "create": {
+            "labels": [
+              "red",
+              "yellow",
+              "green"
+            ]
+          }
+        },
+        "name": "stoplight",
+        "schema": null
+      },
+      "effect": {
+        "arrayName": "_stoplight",
+        "kind": "createEnum",
+        "labels": [
+          "red",
+          "yellow",
+          "green"
+        ],
+        "resolve": "creation-schema"
+      },
+      "index": 28827,
+      "native": [
+        {
+          "after": [
+            "red",
+            "yellow",
+            "green"
+          ],
+          "before": null,
+          "setup": "ready",
+          "state": "00000"
+        },
+        {
+          "after": null,
+          "before": [
+            "other"
+          ],
+          "setup": "duplicate",
+          "state": "42710"
+        }
+      ],
+      "sql": "create type stoplight as enum ('red', 'yellow', 'green');"
+    }
+  ],
+  "treeSha256": "7c28514ea9b7603b72856763cc0d7847b6bdfe24f6afe4be9b4b6bacef4a0b94"
+}

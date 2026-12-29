@@ -18,8 +18,10 @@ def decode (source : String) : Except String (Option Registry) := do
 private def failure : Error → Failure
   | .option .unregistered | .gap => unsupported "index_maintenance.scope" "The target, grant, tablespace or option requires additional catalog rules"
   | .option _ => invalid "postgresql.42601" "Invalid index maintenance option"
+  | .absentRelation => invalid "postgresql.42P01" "The selected relation or index is absent"
+  | .absentSchema => invalid "postgresql.3F000" "The selected schema is absent"
   | .absentClusterIndex => invalid "postgresql.42704" "Table has no previously clustered index"
-  | .wrongIndex => invalid "postgresql.42809" "The index belongs to a different table"
+  | .wrongIndex => invalid "postgresql.42809" "The resolved relation is not the required table or an index of that table"
   | .unsuitable => invalid "postgresql.0A000" "The requested index operation is unavailable for this target"
   | .transaction => invalid "postgresql.25001" "This maintenance operation requires top-level autocommit"
   | .aborted => invalid "postgresql.25P02" "The transaction is aborted"

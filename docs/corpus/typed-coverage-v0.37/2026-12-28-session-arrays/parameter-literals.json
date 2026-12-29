@@ -1,0 +1,70 @@
+{
+  "acceptedScripts": 17,
+  "binarySha256": "1774aa23ff5143a374d96a178dffdfbad82dae61e6e878868b00e0f2cd5f40f8",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 19,
+  "decisionsSha256": "7c9eab9722c77f89f3298ce50397a7a7e995b64f80f3474f78f74e335684b493",
+  "deferredAcrossStages": 0,
+  "deferredScripts": 0,
+  "deferredSha256": "61804d1be8552784779d3fd1ef9671365d548e272352ae4e8676d3109ad1c376",
+  "deferredStages": 0,
+  "deferredStatements": 0,
+  "deferredTexts": 0,
+  "driverSha256": "49dc65c05eb6fad4fc7e677dfb455f505bb63257a5c4b5f298e149980dc3f535",
+  "drivers": 4,
+  "indexSha256": "64ccbae6af55c77a48983a7292083514b678f6c5d4f4fe9c0f85683cb217869f",
+  "multiStatementScripts": 1,
+  "nativeStatements": 18,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+    "changedStatements": 1,
+    "changesSha256": "f7858c62812671be7bff0ac8d1e48d868068f0955035e05ab0cd29486ece2775",
+    "decisionsSha256": "2759eda4f2debcdf4c08078d8e389534498f3469d6ac78ec42f09c539a8d7f8c",
+    "newlyTyped": 0,
+    "profiles": {
+      "explicit": {
+        "outer/unsupported/valid": 1,
+        "unchanged": 17
+      },
+      "fresh": {
+        "outer/unsupported/valid": 1,
+        "unchanged": 17
+      }
+    },
+    "syntax": {
+      "typed": 17
+    },
+    "typedStatements": 18
+  },
+  "profiles": {
+    "explicit": {
+      "additionalStages": {},
+      "bodies": {},
+      "outer": {
+        "invalid": 15,
+        "valid": 3
+      },
+      "reasons": {}
+    },
+    "fresh": {
+      "additionalStages": {},
+      "bodies": {},
+      "outer": {
+        "invalid": 10,
+        "valid": 8
+      },
+      "reasons": {}
+    }
+  },
+  "raw": {
+    "00000": 17,
+    "42601": 2
+  },
+  "serverVersion": 160015,
+  "stagesSha256": "48c6e7c2c6f890e540f83ee5bd457b8ecc473b481cc99473e1c94546f1c63886",
+  "syntax": {
+    "typed": 17
+  },
+  "typedStatements": 18
+}

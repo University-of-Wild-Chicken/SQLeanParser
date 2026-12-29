@@ -20,3 +20,31 @@ A PL/pgSQL function may return a table's composite type, anonymous `record`, or 
 The PostgreSQL 16 gate exercises actual returned fields, sets with NULLs, strict and empty queries, record fields in loops, cursor fetches, anonymous caller descriptors and creation versus invocation failures. It also checks a compatible replacement using qualified and unqualified names for the same table and an incompatible replacement using two distinct table types. [Native gate](../scripts/check_plpgsql_record_cli.py) · [Lean regressions](../Tests/PLRecord.lean)
 
 The named-composite gate compares routine definitions and actual invocations for eight upstream functions. The caller can select an unconstrained record as a value, while selecting the same function in FROM with typed columns can fail with SQLSTATE `42804`. [Native descriptor and return checks](../scripts/check_plpgsql_composite_types_cli.py)
+
+## Repeated field reads in an integer loop
+
+Consider a function with a local `v RECORD` and this body.
+
+```sql
+BEGIN
+  SELECT 1 AS a INTO v;
+  FOR i IN 1..2 LOOP
+    SELECT v.a AS b INTO v;
+  END LOOP;
+  RETURN v.b;
+END
+```
+
+The first iteration reads `a` and replaces the row with one named `b`.
+The second iteration fails with SQLSTATE `42703` when it tries to read
+`a` again. With one iteration the same function returns 1. With zero
+iterations the row still has field `a`, so the terminal read of `b` fails.
+
+The [first-use rule](../SQLean/PLpgSQL/AssignmentEntry.lean) handles
+a single integer field, literal int4 bounds, a unit step in either direction
+and one unconditional field copy into the same local record. After two
+iterations the descriptor has stabilized or the read has failed. Lean proves
+that checking at most two assignments gives the same field lookup outcome
+as the full range. The `record-loop` result requires agreement with the
+typed residual block. Registration remains a separate judgment. Computed
+bounds, explicit steps, filters and arithmetic projections are outside this rule.

@@ -1,3 +1,8 @@
+import SQLean.SelectContract.FloatInput
+import SQLean.SelectContract.NumericInput
+import SQLean.SelectContract.TemporalBound
+import SQLean.SelectContract.RangeLiteral
+import SQLean.SelectContract.TsQueryInput
 import SQLean.SelectContract.Profile
 import SQLean.SelectContract.JsonPathInput
 
@@ -24,10 +29,16 @@ private def digit (c : Char) : Nat :=
 private def unsigned (s : String) :=
   if s.startsWith "+" || s.startsWith "-" then (s.drop 1).toString else s
 
+private def inputSpace (c : Char) : Bool :=
+  c.isWhitespace || c.toNat == 11 || c.toNat == 12
+
+private def trimInput (s : String) : String :=
+  ((s.dropWhile inputSpace).dropEndWhile inputSpace).toString
+
 /-- Integer input permits a single underscore between digits and after a radix
 prefix. The negative range has one extra representable value. -/
-private def integer (raw : String) (bits : Nat) : Outcome := Id.run do
-  let s := raw.trimAscii.toString
+def integerValue (raw : String) (bits : Nat) : Except String Int := Id.run do
+  let s := trimInput raw
   let (base,characters) := match (unsigned s).toLower.toList with
     | '0' :: 'x' :: chars => (16,chars)
     | '0' :: 'o' :: chars => (8,chars)
@@ -41,17 +52,34 @@ private def integer (raw : String) (bits : Nat) : Outcome := Id.run do
       separator := true
     else
       let d := digit c
-      if d ≥ base then return syntaxError
+      if d ≥ base then return .error "22P02"
+      -- PostgreSQL tests the prefix before multiplying. A final digit
+      -- can leave the value just out of range, with trailing junk still
+      -- taking precedence over the final signed range test.
+      if value > bound / base then return .error "22003"
       value := base * value + d
-      if value > bound then return .refused "22003"
       separator := false
-  if separator || characters.isEmpty then return syntaxError
-  if value == bound && !s.startsWith "-" then return .refused "22003"
-  return .accepted
+  if separator || characters.isEmpty then return .error "22P02"
+  if value > bound || (value == bound && !s.startsWith "-") then return .error "22003"
+  return .ok (if s.startsWith "-" then -Int.ofNat value else Int.ofNat value)
+
+/-- Keep analysis and parameter evaluation on the same input conversion. -/
+private def integer (raw : String) (bits : Nat) : Outcome :=
+  match integerValue raw bits with
+  | .ok _ => .accepted
+  | .error state => .refused state
 
 def boolean (raw : String) : Bool :=
-  let s := raw.trimAscii.toString.toLower
+  let s := (trimInput raw).toLower
   !s.isEmpty && (["true","false","yes","no"].any (·.startsWith s) || ["0","1","on","of","off"].contains s)
+
+def booleanValue (raw : String) : Option Bool := do
+  guard (boolean raw)
+  let s := (trimInput raw).toLower
+  return "true".startsWith s || "yes".startsWith s || ["1","on"].contains s
+
+theorem booleanValue_supported (s : String) : (booleanValue s).isSome = boolean s := by
+  cases h : boolean s <;> simp [booleanValue,h,guard]
 
 /-- uuid_in permits braces and an optional hyphen after each pair of bytes. -/
 private def uuid (s : String) : Bool := Id.run do
@@ -85,41 +113,30 @@ private def bytea (s : String) : Outcome :=
   | '\\' :: 'x' :: rest => if byteaHex rest then .accepted else .refused "22023"
   | chars => if byteaEscape chars then .accepted else syntaxError
 
-/-- The decimal exponent of the first nonzero digit, before rounding.
-A conservative interior of the binary floating-point range needs no machine
-float or locale. Borderline overflow and subnormal rounding need more rules. -/
-private def magnitude (s : String) : Option Int := do
-  let (mantissa,exponent) ← match s.splitOn "e" with
-    | [m] => some (m,0)
-    | [m,e] => do
-      let e := (e.dropPrefix "+").toString
-      guard (e.length ≤ 8)
-      pure (m,← e.toInt?)
-    | _ => none
-  let whole := (mantissa.splitOn ".").headD ""
-  let digits := mantissa.toList.filter Char.isDigit
-  let leading := (digits.takeWhile (· == '0')).length
-  if digits.length == leading then
-    guard (exponent.natAbs ≤ 10000)
-    return 0
-  return exponent + Int.ofNat whole.length - Int.ofNat leading - 1
+/-- PostgreSQL 16 checks the unpacked decimal exponent against
+INT_MAX / 2, then stores a 14-bit display scale and a signed 16-bit
+base-10000 weight. Leading zeroes do not count toward the weight.
+Even an all-zero mantissa retains its requested fractional scale.
+The caller has already checked the unsigned decimal token grammar. -/
+def numericFits (raw : String) : Bool := Id.run do
+  let parts := raw.toLower.splitOn "e"
+  let suffix := parts[1]?.getD ""
+  let exponent := (unsigned suffix).toList.foldl
+    (fun n c => min 1073741824 (10 * n + digit c)) 0
+  if exponent > 1073741823 then return false
+  let shift := if suffix.startsWith "-" then -Int.ofNat exponent else Int.ofNat exponent
+  let significand := (parts.headD "").splitOn "."
+  let whole := significand.headD ""
+  let fraction := significand[1]?.getD ""
+  if Int.ofNat fraction.length - shift > 16383 then return false
+  let digits := whole.toList ++ fraction.toList
+  let zeros := (digits.takeWhile (· == '0')).length
+  return zeros == digits.length || Int.ofNat whole.length + shift - Int.ofNat zeros ≤ 131072
 
-private def number (s : String) (ty : ScalarType) : Outcome := Id.run do
-  let signed := s.trimAscii.toString.toLower
-  let raw := unsigned signed
-  let float := ty == .real || ty == .doublePrecision
-  if raw == "inf" || raw == "infinity" || (raw == "nan" && (float || signed == raw)) then return .accepted
-  if raw.startsWith "0x" || raw.startsWith "0b" || raw.startsWith "0o" ||
-      raw.startsWith "nan(" || raw.contains "_" then return .outside
-  unless (!raw.isEmpty && raw.toList.all Char.isDigit) || decimalLexeme raw do return syntaxError
-  let some exp := magnitude raw | return .outside
-  if !float then
-    if exp.natAbs > 10000 || raw.length > 5000 then return .outside
-    return .accepted
-  if exp ≥ (if ty == .real then -45 else -323) && exp ≤ (if ty == .real then 37 else 307) then return .accepted
-  if exp > (if ty == .real then 38 else 308) || exp < (if ty == .real then -46 else -324) then
-    return .refused "22003"
-  return .outside
+private def converted : Except (Option String) α → Outcome
+  | .ok _ => .accepted
+  | .error (some code) => .refused code
+  | .error none => .outside
 
 private def fixedDigits (s : String) (width : Nat) := s.length == width && s.toList.all Char.isDigit
 
@@ -168,28 +185,9 @@ private def calendar (s : String) (bc : Bool) (timestamp : Bool) : Outcome := Id
   if day == 0 || day > maximum then return .refused "22008"
   return .accepted
 
-/-- Round to nearest, ties to even, as for strtod and rint. -/
-private def intervalRoundEven (n d : Nat) : Nat :=
-  let q := n / d
-  let twice := 2 * (n % d)
-  if twice > d || (twice == d && q % 2 == 1) then q + 1 else q
-
-/-- Exact rational representation of a nonnegative binary64 result. The
-input parser below only needs normal values smaller than 2^52 (100 input
-bytes, decimal exponent at most 100 in magnitude). Choose the binary place
-that leaves 53 significant bits, then round once at that place. -/
-private def intervalBinary (n d : Nat) : Nat × Nat :=
-  if n == 0 then (0,1) else
-  let scale := 2 ^ (52 + d.log2 - n.log2)
-  let scale := if n * scale < d * 2^52 then scale * 2 else scale
-  (intervalRoundEven (n * scale) d, scale)
-
-/-- ParseFractionalSecond rounds twice in binary64 (decimal conversion
-and multiplication) before rounding to the nearest microsecond. -/
-private def clockMicros (fraction : String) : Nat :=
-  let (n,d) := intervalBinary (fraction.toNat?.getD 0) (10 ^ fraction.length)
-  let (scaled,den) := intervalBinary (n * 1000000) d
-  intervalRoundEven scaled den
+private abbrev intervalRoundEven := TimeFraction.roundEven
+private abbrev intervalBinary := TimeFraction.binary
+private abbrev clockMicros := TimeFraction.clockMicros
 
 private def clock (s : String) : Outcome := Id.run do
   let [hh,mm,ss] := (match s.splitOn ":" with
@@ -289,14 +287,14 @@ private def boundary (day t : String) (bc : Bool) : Option Outcome := do
   if !frac.isEmpty && clock (hhmmss ++ "." ++ frac) == .refused "22008" then return .refused "22008"
   return if atLimit lower days (wall + Int.ofNat (clockMicros frac / 1000000)) offset then .accepted else .refused "22008"
 
-/-- Apply the session offset only to a clock with no written zone at
-a boundary day. The caller must establish UTC independently. -/
+/-- Only the stock UTC context may settle a calendar-boundary case that
+remained uncertain with a variable session offset. Explicit zones are
+handled by the same decoder in both contexts. -/
 def utcTimestampLimit (input : String) : Option Outcome := do
-  let s := input.trimAscii.toString.toLower
-  let bc := s.endsWith " bc"
-  let [day,t] := (if bc then (s.dropEnd 3).toString else s).splitOn " " | none
-  guard (t.toList.all fun c => c.isDigit || c == ':' || c == '.')
-  boundary day (t ++ " utc") bc
+  guard (converted (TemporalBound.readBound clockMicros false true input) == .outside)
+  let answer := converted (TemporalBound.readBound clockMicros false true input true)
+  guard (answer != .outside)
+  return answer
 
 private def datedZone (s : String) : Bool :=
   ["america/new_york","america/los_angeles","europe/helsinki","europe/moscow","europe/prague","msk"].contains s
@@ -329,24 +327,6 @@ private def weekdayForm (s : String) : Option Outcome := do
       return .refused "22007"
     guard (time.contains ":" || (time.contains "." && fixedDigits (time.take 6).toString 6))
     return if valid != .accepted then valid else clock time
-
-private def zonedMidnight (s : String) : Option Outcome := do
-  -- A fourth numeric component joined with '-' is scanned as
-  -- part of a malformed date field rather than an offset.
-  if let [y,m,d,z] := s.splitOn "-" then
-    let parts := z.splitOn ":"
-    if fixedDigits y 4 && fixedDigits m 2 && fixedDigits d 2 &&
-        calendar (y ++ "-" ++ m ++ "-" ++ d) false true == .accepted &&
-        parts.length ≤ 2 && parts.all (fixedDigits · 2) then return .refused "22007"
-  let [date,offset] := s.splitOn "+" | none
-  let [y,m,d] := date.splitOn "-" | none
-  guard (fixedDigits y 4 && fixedDigits m 2 && fixedDigits d 2 &&
-    calendar date false true == .accepted && !offset.contains "-")
-  let [h,mn] := (match offset.splitOn ":" with
-    | [h] => [h,"00"]
-    | parts => parts) | none
-  guard (fixedDigits h 2 && fixedDigits mn 2)
-  return if (← h.toNat?) < 16 && (← mn.toNat?) < 60 then .accepted else .refused "22009"
 
 private def timePart (s : String) (hasDate : Bool) : Outcome := Id.run do
   if s == "allballs" then return .accepted
@@ -384,34 +364,6 @@ private def timePart (s : String) (hasDate : Bool) : Outcome := Id.run do
     return result
   | _ => return .outside
 
-/-- Delimited dates and space-separated fields use different month rules
-in ISO, MDY. A month inside a single date token is identified before either
-number. A separate month can replace a numeric month only for days 1..31. -/
-private def namedMonthError (s : String) : Option Outcome := do
-  let sep ← ["-","/"," "].find? (s.contains ·)
-  let [a,b,c] := s.splitOn sep | none
-  guard (fixedDigits a 2 || fixedDigits a 4)
-  if fixedDigits b 2 && c.toNat?.isNone && (monthNumber c).isSome then
-    guard (sep != " " || a.length == 2 || b.toNat?.any (fun d => d == 0 || d > 31))
-    return .refused "22007"
-  guard (fixedDigits a 2 && (fixedDigits c 2 || fixedDigits c 4) && b.toNat?.isNone && (monthNumber b).isSome)
-  guard (a.toNat?.any fun n => n == 0 || n > 31)
-  return .refused (if sep == " " then "22007" else "22008")
-
-/-- Bounded Julian days with an optional fractional day and an explicit
-numeric zone. Keep a margin at the two timestamp boundaries. -/
-private def julianWithZone (s : String) : Option Outcome := do
-  guard (s.startsWith "j")
-  let [number,zone] := ((s.drop 1).toString.replace "-" "+").splitOn "+" | none
-  let (day,frac) ← match number.splitOn "." with
-    | [day] => some (day,"0")
-    | [day,frac] => some (day,frac)
-    | _ => none
-  guard (fixedDigits day 7 && day.toNat?.any (· ≥ 1000000))
-  guard (!frac.isEmpty && frac.length ≤ 6 && frac.toList.all Char.isDigit)
-  guard (fixedDigits zone 2 && zone.toNat?.any (· ≤ 15))
-  return .accepted
-
 /-- Whole timestamp keywords consume the date, time and zone fields
 together. Adding a second date or clock reuses an occupied field. -/
 private def duplicateTemporalField (s : String) : Bool := Id.run do
@@ -428,27 +380,26 @@ private def duplicateTemporalField (s : String) : Bool := Id.run do
     return !rest.isEmpty && rest.all (· == "j") && (calendarFields day false).isSome
   | _ => return false
 
-private def labelledDate (s : String) : Bool := Id.run do
-  -- The date/time decoder has no numeric year-label case.
-  unless s.startsWith "y" do return false
-  let year := ((s.drop 1).take 4).toString
-  return fixedDigits year 4 && ((s.drop 5).toString.startsWith "m") &&
-    s.length ≤ 40 && s.toList.all (fun c => c.isDigit || "ymdhs.+-".toList.contains c)
-
 private def temporal (s : String) (ty : ScalarType) : Outcome := Id.run do
   let raw := s.trimAscii.toString.toLower
   let timeOnly := ty matches .time _ | .timeTZ _
-  if raw == "now" || (timeOnly && raw == "allballs") then return .accepted
   let relative := ["today","tomorrow","yesterday"]
-  if !timeOnly && (["epoch","infinity","+infinity","-infinity"].contains raw || relative.contains raw) then return .accepted
+  if !timeOnly then
+    let zoned := ty matches .timestampTZ _
+    let decoded := converted (TemporalBound.readBound clockMicros (ty == .date) zoned s)
+    if decoded != .outside then return decoded
+    -- A deferred local offset near a limit must stay conditional.
+    -- Only revisit forms that need relative dates or named zone rules.
+    let words := raw.splitOn " "
+    unless words.any (fun w => w == "now" || w == "dst" || relative.contains w || datedZone w) do
+      return .outside
+    if relative.contains raw then return .accepted
+  if raw == "now" || (timeOnly && raw == "allballs") then return .accepted
   if raw.isEmpty || raw.toList.all Char.isAlpha || raw.startsWith "not " || raw.startsWith "not-" then return .refused "22007"
   if !timeOnly then
     if ty matches .timestampTZ _ then
       if let some result := weekdayForm raw then return result
-      if let some result := zonedMidnight raw then return result
-    if let some result := julianWithZone raw then return result
-    if let some result := namedMonthError raw then return result
-    if duplicateTemporalField raw || labelledDate raw then return .refused "22007"
+    if duplicateTemporalField raw then return .refused "22007"
     if let [day,time,"met","dst"] := raw.splitOn " " then
       if day.length == 10 && day.contains "-" && calendar day false true == .accepted &&
           clock time == .accepted then return .accepted
@@ -961,121 +912,47 @@ private def searchObject (dictionary : Bool) (s : String) : Outcome :=
       name == if dictionary then lang ++ "_stem" else lang) then .accepted
   else .outside
 
-/-- Syntax-only TSQUERY witness for plain lexemes. The next token must
-be either an operand (possibly negated or grouped) or an infix operator.
-Balanced parentheses and the final operand are required. Limit nesting and
-prefix negations separately from the overall token and byte bounds. -/
-private def queryTokens : Nat → List Char → Nat → Nat → Bool → Bool
-  | 0, _, _, _, _ => false
-  | fuel+1, source, depth, negations, operand =>
-    match source.dropWhile Char.isWhitespace with
-    | [] => !operand && depth == 0
-    | c :: rest =>
-      if operand then
-        if c == '!' then negations < 8 && queryTokens fuel rest depth (negations + 1) true
-        else if c == '(' then depth < 16 && queryTokens fuel rest (depth + 1) 0 true
-        else
-          let plain := fun (x : Char) => x.isAlpha || x.isDigit
-          plain c && queryTokens fuel (rest.dropWhile plain) depth 0 false
-      else if c == ')' then depth > 0 && queryTokens fuel rest (depth - 1) 0 false
-      else if c == '&' || c == '|' then queryTokens fuel rest depth 0 true
-      else if c == '<' then
-        match rest with
-        | '-' :: '>' :: tail => queryTokens fuel tail depth 0 true
-        | _ =>
-          let digits := rest.takeWhile Char.isDigit
-          match rest.drop digits.length with
-          | '>' :: tail =>
-            digits.length ≤ 5 && (String.ofList digits).toNat?.any (· ≤ 16384) &&
-              queryTokens fuel tail depth 0 true
-          | _ => false
-      else false
+private def rangeInteger (bits : Nat) (s : String) : RangeLiteral.Check Int :=
+  (integerValue s bits).mapError some
 
-/-- Quoted tokens, weights, and inputs beyond the witness bounds are left
-outside this fragment. No inference about query execution is made. -/
-private def simpleQuery (s : String) : Outcome :=
-  if s.utf8ByteSize ≤ 1024 && queryTokens 128 s.toList 0 0 true then .accepted
-  else .outside
+private def intBounds (bits : Nat) :=
+  RangeLiteral.evaluate (rangeInteger bits) compare
+    (fun n => if n == (2 : Int) ^ (bits - 1) - 1 then some "22003" else none)
 
-/-- Leave room for the discrete range canonicalizer to increment either
-bound. Decimal integers in this subset are exact for NUMERIC as well. -/
-private def rangeEndpoint (s : String) : Option (Option Int) := do
-  if s.isEmpty then return none
-  let unsigned := if s.startsWith "-" || s.startsWith "+" then (s.drop 1).toString else s
-  guard (unsigned.length ≤ 9 && unsigned.toList.all Char.isDigit)
-  let n ← unsigned.toNat?
-  return some (if s.startsWith "-" then -(n : Int) else n)
+/-- Endpoints are converted left to right even if one has no session-
+independent UTC instant. A missing opposite bound requires no ordering,
+and two identical inputs have identical offsets within one statement. -/
+private def zonedBounds (span : RangeLiteral.Bounds) : RangeLiteral.Check Unit := do
+  let read := fun s => TemporalBound.readBound clockMicros false true s
+  let lo ← span.lower.mapM read
+  let hi ← span.upper.mapM read
+  let (some x, some y) := (lo, hi) | return ()
+  let order ← if span.lower == span.upper then pure .eq else TemporalBound.order x y
+  RangeLiteral.validate order span.leftInclusive span.rightInclusive none none
 
-private def inputSpace (c : Char) : Bool :=
-  c.isWhitespace || c.toNat == 11 || c.toNat == 12
-
-private def trimInput (s : String) : String :=
-  ((s.dropWhile inputSpace).dropEndWhile inputSpace).toString
-
-/-- Normalize an ISO timestamp bound with a signed hour offset to a UTC
-second count. The proleptic Gregorian leap-day count spans year boundaries. -/
-private def timestampBound (s : String) : Option Int := do
-  let [day,time,zone] := (trimInput s).splitOn " " | none
-  let [year,month,date] := day.splitOn "-" | none
-  let [hh,mm,ss] := time.splitOn ":" | none
-  guard (fixedDigits year 4 && fixedDigits month 2 && fixedDigits date 2 &&
-    calendar day false true == .accepted)
-  guard ([hh,mm,ss].all (fixedDigits · 2) && clock time == .accepted)
-  guard ((zone.startsWith "+" || zone.startsWith "-") && fixedDigits (zone.drop 1).toString 2)
-  let offset ← (zone.drop 1).toString.toNat?
-  guard (offset ≤ 15)
-  let y ← year.toNat?
-  let m ← month.toNat?
-  let d ← date.toNat?
-  let prev := y - 1
-  let before ← [0,31,59,90,120,151,181,212,243,273,304,334][m-1]?
-  let leap := m > 2 && y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
-  let days := 365 * prev + prev / 4 - prev / 100 + prev / 400 + before + d - 1 +
-    (if leap then 1 else 0)
-  let localTime := ((days * 24 + (← hh.toNat?)) * 60 + (← mm.toNat?)) * 60 + (← ss.toNat?)
-  return (localTime : Int) - (if zone.startsWith "-" then -(offset : Int) else offset) * 3600
-
-private def singleRangeValue (ty : ScalarType) (s : String) : Outcome := Id.run do
-  if s.toLower == "empty" then return .accepted
-  unless s.startsWith "(" || s.startsWith "[" do return syntaxError
-  unless s.endsWith ")" || s.endsWith "]" do return syntaxError
-  if ty == .catalogAtom .tstzrange then
-    let [lo,hi] := ((s.drop 1).dropEnd 1).toString.splitOn "," | return .outside
-    let some a := timestampBound lo | return .outside
-    let some b := timestampBound hi | return .outside
-    return if a > b then .refused "22000" else .accepted
-  unless [ScalarType.catalogAtom .int4range, .catalogAtom .int8range, .catalogAtom .numrange].contains ty do
-    return .outside
-  let [lo,hi] := ((s.drop 1).dropEnd 1).toString.splitOn "," | return .outside
-  if (!lo.isEmpty && (trimInput lo).isEmpty) || (!hi.isEmpty && (trimInput hi).isEmpty) then
-    return .outside
-  let some lower := rangeEndpoint (trimInput lo) | return .outside
-  let some upper := rangeEndpoint (trimInput hi) | return .outside
-  if let (some a, some b) := (lower,upper) then
-    if a > b then return .refused "22000"
-  return .accepted
-
-/-- A multirange is a brace-delimited sequence of single ranges. The inner
-commas belong to the ranges. Quoting, nested bounds and noninteger endpoints
-remain outside this input fragment. -/
 private def rangeValue (ty : ScalarType) (raw : String) : Outcome := Id.run do
-  let s := trimInput raw
-  if ty.rangeSubtype?.isSome then return singleRangeValue ty s
   let some single := ty.singleRange? | return .outside
-  unless s.startsWith "{" && s.endsWith "}" do return .outside
-  let body := trimInput ((s.drop 1).dropEnd 1).toString
-  if body.isEmpty then return .accepted
-  let mut current := ""
-  let mut inside := false
-  for c in body.toList do
-    if c == ',' && !inside then
-      if singleRangeValue single (trimInput current) != .accepted then return .outside
-      current := ""
-    else
-      if c == '[' || c == '(' then inside := true
-      if c == ']' || c == ')' then inside := false
-      current := current.push c
-  return if singleRangeValue single (trimInput current) == .accepted then .accepted else .outside
+  let check : RangeLiteral.Bounds → RangeLiteral.Check Unit ← match single with
+    | .catalogAtom .int4range => pure (intBounds 32)
+    | .catalogAtom .int8range => pure (intBounds 64)
+    | .catalogAtom .numrange =>
+      pure (RangeLiteral.evaluate NumericInput.read NumericInput.compareNumber (fun _ => none))
+    | .catalogAtom .daterange =>
+      pure (RangeLiteral.evaluate (TemporalBound.read clockMicros true false) compare
+        TemporalBound.dateSuccessor)
+    | .catalogAtom .tstzrange => pure zonedBounds
+    | .catalogAtom .tsrange =>
+      pure (RangeLiteral.evaluate (TemporalBound.read clockMicros false false) compare (fun _ => none))
+    | _ => return .outside
+  return match RangeLiteral.run ty.rangeSubtype?.isNone raw check with
+  | .ok () => .accepted
+  | .error (some code) => .refused code
+  | .error none => .outside
+
+private def searchSyntax : Option (Except String Unit) → Outcome
+  | some (.ok ()) => .accepted
+  | some (.error code) => .refused code
+  | none => .outside
 
 /-- The vector input routines scan decimal members separated by spaces.
 Neither uses PostgreSQL's brace-delimited array grammar. A negative OID fits
@@ -1114,10 +991,34 @@ private def decimalMoney (s : String) : Bool :=
   | [whole,frac] => whole.length ≤ 16 && whole.toNat?.isSome && frac.length ≤ 2 && frac.toNat?.isSome
   | _ => false
 
+/-- Scalar oidin uses base-zero conversion. In particular a leading
+zero selects octal. Binary prefixes and wraparound near ULONG_MAX
+depend on the C library and machine word size. Leave those forms open. -/
+private def objectId (raw : String) : Outcome := Id.run do
+  if raw.utf8ByteSize > 4096 then return .outside
+  let s := trimInput raw
+  let (base, digits) := match (unsigned s).toLower.toList with
+    | '0' :: 'x' :: rest => (16, rest)
+    | '0' :: 'b' :: _ => (2, [])
+    | '0' :: rest => (8, '0' :: rest)
+    | rest => (10, rest)
+  if base == 2 then return .outside
+  if digits.isEmpty then return syntaxError
+  let mut n := 0
+  for c in digits do
+    let d := digit c
+    if d ≥ base then
+      if n > 4294967295 then return .outside
+      return syntaxError
+    n := n * base + d
+    if n > 18446744073709551615 then return .refused "22003"
+  if n ≥ 18446744069414584321 then return .outside
+  if n > (if s.startsWith "-" then 2147483648 else 4294967295) then return .refused "22003"
+  return .accepted
+
 private def scalar (ty : ScalarType) (s : String) : Outcome :=
   match ty with
-  | .catalogAtom .oid =>
-    if !(unsigned s).isEmpty && (unsigned s).toList.all Char.isDigit then vectorInput true s else .outside
+  | .catalogAtom .oid => objectId s
   | .catalogAtom .xid8 =>
     -- xid8in reads a base-zero uint64. A leading zero could mean octal.
     if s == "0" then .accepted
@@ -1141,17 +1042,16 @@ private def scalar (ty : ScalarType) (s : String) : Outcome :=
     if ["varchar","bpchar","int2","int4","int8","int4range","text","bool","oid"].contains s
     then .accepted else .outside
   | .catalogAtom .jsonpath => if JsonPathInput.accepted s then .accepted else .outside
-  | .catalogAtom .tsquery => simpleQuery s
-  | .catalogAtom .tsvector =>
-    if s.utf8ByteSize ≤ 1024 && s.toList.all (fun c => c.isAlpha || c.isDigit || c == ' ') then
-      .accepted else .outside
+  | .catalogAtom .tsquery => searchSyntax (TsQueryInput.check s)
+  | .catalogAtom .tsvector => searchSyntax (TsQueryInput.vector s)
   | .catalogAtom .regconfig => searchObject false s
   | .catalogAtom .regdictionary => searchObject true s
   | .smallInt => integer s 16 | .int32 => integer s 32 | .int64 => integer s 64
   | .bit _ | .varbit _ => if bitDigits s then .accepted else syntaxError
   | .uuid => if uuid s then .accepted else syntaxError
   | .bool => if boolean s then .accepted else syntaxError
-  | .real | .doublePrecision | .numeric _ | .negativeScaleNumeric .. => number s ty
+  | .real | .doublePrecision => converted (FloatInput.read (ty == .real) s)
+  | .numeric _ | .negativeScaleNumeric .. => converted (NumericInput.read s)
   | .date | .time _ | .timeTZ _ | .timestamp _ | .timestampTZ _ => temporal s ty
   | .interval _ | .intervalRange .. => interval s ty
   | .json | .jsonb => jsonSteps (ty == .jsonb) 4096 [.value] s.toList

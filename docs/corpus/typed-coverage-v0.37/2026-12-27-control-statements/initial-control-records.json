@@ -1,0 +1,25 @@
+{
+  "assuranceChecks": 56,
+  "binarySha256": "d8f46084ca0fd8f63edc541ce97fbbcb7b9f1d1af587f4fee1e5928b31d082a9",
+  "counts": {
+    "00000": 5,
+    "0A000": 1,
+    "22P02": 3,
+    "42601": 3,
+    "42883": 2
+  },
+  "freshSha256": "34c5639d441c90823aa2b447b096323fce499bfbd681d46b13418da3515e47a5",
+  "nativeSha256": "51507cf25b1a1a0eb86becb58489b1446b0426a3e8d1b3a33b045c7781c01e99",
+  "pairs": 14,
+  "parseDescribeChecks": 28,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "57d1733e62dc99760ef6183fa7a9103afd4c68e8ce27344c45e6e71278268c91",
+  "reviewedSha256": "6163054f0195f0056c7fd5a62e5d1fb5293526f99d2da960417a53142af5ca58",
+  "rules": {
+    "bounds": 2,
+    "distinct": 4,
+    "membership": 8
+  },
+  "serverVersion": 160015,
+  "suppliedChecks": 28
+}

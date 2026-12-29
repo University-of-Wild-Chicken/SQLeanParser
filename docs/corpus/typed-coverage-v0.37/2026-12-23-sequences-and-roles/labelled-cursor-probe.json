@@ -1,0 +1,267 @@
+{
+  "accepted": {
+    "typed": 5,
+    "typed-unavailable": 6
+  },
+  "cases": [
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 187 }\n  { position := { offset := 185, line := 1, column := 186 },\n    message := \"in PL/pgSQL routine body: 1:92: reserved column identifier select\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "qualified",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "astSha256": "6b37332a577ef8a3c942b92a8ccf99129052069a73f5abd86c846b84aa96864b",
+      "body": "valid",
+      "bodyCode": null,
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "creation": "unsupported",
+      "creationCode": "plpgsql.creation_catalog",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "name": "quoted",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "value": 10
+      },
+      "renderedCreation": "unsupported",
+      "renderedCreationCode": "plpgsql.creation_catalog",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.\"select\" INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "astSha256": "ff0be4ccbda3f30352ca90016262a95c23406a7da12956992f2caf772bcb20e7",
+      "body": "valid",
+      "bodyCode": null,
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "creation": "unsupported",
+      "creationCode": "plpgsql.creation_catalog",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "name": "unqualified",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "value": 10
+      },
+      "renderedCreation": "valid",
+      "renderedCreationCode": null,
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "astSha256": "fb903102c8b8b382e7a22499a18b91f11a30b318c029e9f12cb7b8b953fafd7e",
+      "body": "valid",
+      "bodyCode": null,
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"c\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"c\"; FETCH NEXT FROM \"src\".\"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END \"src\"; END';",
+      "creation": "unsupported",
+      "creationCode": "plpgsql.creation_catalog",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "name": "ordinary",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "value": 10
+      },
+      "renderedCreation": "unsupported",
+      "renderedCreationCode": "plpgsql.creation_catalog",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE c CURSOR FOR VALUES (10); n int; BEGIN OPEN c; FETCH src.c INTO n; CLOSE c; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 187 }\n  { position := { offset := 185, line := 1, column := 186 },\n    message := \"in PL/pgSQL routine body: 1:77: reserved column identifier select\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "open",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN src.select; FETCH select INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 187 }\n  { position := { offset := 185, line := 1, column := 186 },\n    message := \"in PL/pgSQL routine body: 1:112: reserved column identifier select\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "close",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH select INTO n; CLOSE src.select; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 183 }\n  { position := { offset := 181, line := 1, column := 182 },\n    message := \"in PL/pgSQL routine body: 1:89: reserved column identifier fetch\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "fetch",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE fetch CURSOR FOR VALUES (10); n int; BEGIN OPEN fetch; FETCH src.fetch INTO n; CLOSE fetch; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 183 }\n  { position := { offset := 181, line := 1, column := 182 },\n    message := \"in PL/pgSQL routine body: 1:89: reserved column identifier limit\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "limit",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE limit CURSOR FOR VALUES (10); n int; BEGIN OPEN limit; FETCH src.limit INTO n; CLOSE limit; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 185 }\n  { position := { offset := 183, line := 1, column := 184 },\n    message := \"in PL/pgSQL routine body: 1:90: reserved column identifier from\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "from",
+      "native": {
+        "create": "42601",
+        "message": "syntax error at end of input"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE \"from\" CURSOR FOR VALUES (10); n int; BEGIN OPEN \"from\"; FETCH src.from INTO n; CLOSE \"from\"; RETURN n; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "astSha256": "ad7f859aa1a1e22fceb485203b00e990dc273b6920538f0ba5217306df511018",
+      "body": "valid",
+      "bodyCode": null,
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"from\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"from\"; FETCH NEXT FROM \"src\".\"from\" INTO \"n\"; CLOSE \"from\"; RETURN \"n\"; END \"src\"; END';",
+      "creation": "unsupported",
+      "creationCode": "plpgsql.creation_catalog",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "name": "quoted-from",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "value": 10
+      },
+      "renderedCreation": "unsupported",
+      "renderedCreationCode": "plpgsql.creation_catalog",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE \"from\" CURSOR FOR VALUES (10); n int; BEGIN OPEN \"from\"; FETCH src.\"from\" INTO n; CLOSE \"from\"; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "astSha256": "6947689b86088bec758d166a5229a9f8ca05d1bbeb59fe3e08c033a257e8a0d7",
+      "body": "invalid",
+      "bodyCode": "postgresql.42601",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"other\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "creation": "unsupported",
+      "creationCode": "plpgsql.creation_catalog",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "name": "wrong-label",
+      "native": {
+        "create": "42601",
+        "message": "missing \"FROM or IN\" at end of SQL expression"
+      },
+      "rendered": {
+        "create": "42601",
+        "message": "\"other.select\" is not a known variable"
+      },
+      "renderedCreation": "unsupported",
+      "renderedCreationCode": "plpgsql.creation_catalog",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH other.\"select\" INTO n; CLOSE select; RETURN n; END src $$;",
+      "typed": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 181 }\n  { position := { offset := 179, line := 1, column := 180 }, message := \"in PL/pgSQL routine body: 1:75: expected ..\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "name": "loop",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.select LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed-unavailable"
+    },
+    {
+      "astSha256": "9a31fd3d949a42204fd01e9e725dbc5783cd9bbfec15188fb0d1a31c0454e07d",
+      "body": "unsupported",
+      "bodyCode": "plpgsql_qualified_loop",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "creation": "unsupported",
+      "creationCode": "plpgsql.creation_catalog",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "name": "quoted-loop",
+      "native": {
+        "create": "00000",
+        "value": 10
+      },
+      "rendered": {
+        "create": "00000",
+        "value": 10
+      },
+      "renderedCreation": "unsupported",
+      "renderedCreationCode": "plpgsql.creation_catalog",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.\"select\" LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;",
+      "typed": "typed"
+    }
+  ],
+  "checkFunctionBodies": true,
+  "negativeControls": 2,
+  "ordinaryRole": "regular",
+  "parserSha256": "29f92c51c6f3e1be97aebe9937e118f74d0258a8241a9144c7adc671eaf54081",
+  "postgres": 160015,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "snapshot": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tableNamespace": {
+      "createSchemas": [
+        "public",
+        "pg_temp"
+      ],
+      "creationSchema": "public",
+      "namespaces": [
+        "public",
+        "pg_temp"
+      ],
+      "relations": [],
+      "searchPath": [
+        "public"
+      ],
+      "types": []
+    },
+    "tables": []
+  }
+}

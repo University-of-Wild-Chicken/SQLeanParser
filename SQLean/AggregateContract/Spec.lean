@@ -21,10 +21,16 @@ comparisons projected directly in the SELECT list. -/
 def numericOperation (op : BinOp) :=
   [BinOp.add,.sub,.mul,.div,.mod,.lt,.le,.gt,.ge,.eq,.ne].contains op
 
-def scalarLeaf : Advanced.Expr → Bool
+/-- A parameter and a fixed subscript of a parameter are independent of
+the current input row. Both retain their resolved collation. -/
+def parameterLeaf : Advanced.Expr → Bool
+  | .parameter _ => true
   | .subscript (.parameter (.numbered _)) [.index (.literal (.int n))] => n ≤ 2147483647
-  | .literal _ | .parameter _ | .decimal _ => true
   | _ => false
+
+def scalarLeaf : Advanced.Expr → Bool
+  | .literal _ | .decimal _ => true
+  | e => parameterLeaf e
 
 /-- Each element contributes one alternative (ordinary keys and tuples), several alternatives
 (ROLLUP, CUBE or SETS), or a mandatory Cartesian product (the outer GROUP BY list). -/
@@ -326,20 +332,22 @@ def countColumn : OutputColumn := ⟨"count", ⟨.int64, false⟩, none⟩
 
 /-- Bound scalar operands of LEAST and GREATEST paired with a grouped
 value. Duration and time declarations can carry typmods. MIN and MAX
-report the unmodified output type, and MIN(varchar) selects MIN(text). -/
+report the unmodified output type. MIN(varchar) and MIN(name) select
+MIN(text) and preserve the argument's collation. -/
 def extremumParameter : ScalarType → Bool
-  | .text | .varchar _ | .date | .time _ | .timeTZ _ | .timestamp _
+  | .text | .varchar _ | .char _ | .name | .date | .time _ | .timeTZ _ | .timestamp _
   | .timestampTZ _ | .interval _ | .intervalRange .. => true
   | _ => false
 
 /-- The common-type judgment below selects the result in written order.
-Admit the same underlying type and the implicit binary text/varchar pair
-only. Reject mixed or nondefault collations. -/
+Admit equal OIDs, the implicit binary text/varchar pair, and a leading
+name paired with its text aggregate. The latter retains C collation. -/
 def sameExtremum (a b : OutputColumn) : Bool :=
   let x := a.type.base.unmodified
   let y := b.type.base.unmodified
   extremumParameter x && extremumParameter y &&
-  (x == y || (x.isString && y.isString && implicitCast x y && implicitCast y x)) &&
+  (x == y || (x == .name && y == .text) ||
+    ([ScalarType.text,.varchar []].contains x && [ScalarType.text,.varchar []].contains y)) &&
   a.collation == x.defaultCollation && b.collation == a.collation
 
 /-- Direct arguments of an ordered-set aggregate may depend on grouping columns.
@@ -399,11 +407,12 @@ inductive ValueValid (profile : Profile) (catalog : Catalog) (params : SelectCon
       (typing : ExprValidCore NoSubqueries params [] .empty e (some t) uses)
       (numeric : t.base.numericRank.isSome = true) :
       ValueValid profile catalog params scope keys e ⟨(outputLabel e).2,t,none⟩ uses
-  | boundParameter (typing : ExprValidCore NoSubqueries params [] .empty (.parameter p) (some t) uses)
-      (collation : ExprCollationValidCore NoSubqueries profile params [] .empty (.parameter p) (some t) d)
+  | boundParameter (leaf : parameterLeaf e = true)
+      (typing : ExprValidCore NoSubqueries params [] .empty e (some t) uses)
+      (collation : ExprCollationValidCore NoSubqueries profile params [] .empty e (some t) d)
       (supported : extremumParameter t.base = true) :
-      ValueValid profile catalog params scope keys (.parameter p)
-        ⟨(outputLabel (.parameter p)).2,t,projectedCollation (.parameter p) (some t) d⟩ uses
+      ValueValid profile catalog params scope keys e
+        ⟨(outputLabel e).2,t,projectedCollation e (some t) d⟩ uses
   | sameLeast (left : ValueValid profile catalog params scope keys l a us)
       (right : ValueValid profile catalog params scope keys r b vs)
       (same : sameExtremum a b = true)

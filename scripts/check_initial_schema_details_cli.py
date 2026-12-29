@@ -115,7 +115,18 @@ def controls(conn, binary, empty):
         observations = []
         for text in (sql, canonical):
             model, rendered = typed(binary, text)
-            require(rendered == canonical and typed(binary, text, empty)[0]["status"] == "unsupported", text)
+            compact = typed(binary, text, empty)[0]
+            require(rendered == canonical, text)
+            if sql.startswith("CREATE TABLE tab("):
+                require(compact["status"] == ("valid" if state == "00000" else "invalid") and
+                        compact["tableDeclarationAction"] and compact["externalConditions"], compact)
+                if state != "00000":
+                    require(compact["diagnostic"]["code"] == "postgresql." + state, compact)
+            else:
+                from check_schema_materialization_cli import check_decision
+                check_decision(compact, state)
+                if state == "00000":
+                    require(compact["schemaChildren"]["registration"] == model.get("schemaRegistration", []), text)
             compare(model, approved[text], state, "typed")
             for tier in ("contract", "checked"):
                 p = subprocess.run([binary, "--assurance", tier], input=text, text=True, capture_output=True, timeout=30)

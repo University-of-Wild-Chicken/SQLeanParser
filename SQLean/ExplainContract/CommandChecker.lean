@@ -60,7 +60,10 @@ def checkCommand (i : Inputs) (options : List ExplainOption) (child : ExplainChi
       | some s => do
         let ⟨legal⟩ ← requireProof (MaterializationContract.legal s = true) gap
         match addr : MaterializationContract.target s ns n with
-        | none => throw gap
+        | none => do
+          unless QueryMaterialization.standaloneSource q do throw gap
+          let _ ← checkQuery i.profile (MaterializationContract.catalog s) i.params q fuel
+          throw (invalid "postgresql.3F000" "No destination schema is selected")
         | some id => do
           let ⟨schema⟩ ← requireProof (id.schema ∈ s.usableSchemas) gap
           let ⟨closed⟩ ← requireProof (n ∈ s.closedNames) gap

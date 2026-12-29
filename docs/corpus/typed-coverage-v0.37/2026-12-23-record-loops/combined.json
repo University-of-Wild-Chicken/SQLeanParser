@@ -1,0 +1,324 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "alsoCompactInputs": [],
+  "canonicalSha256": "da40ccdc33d04464697a4c838ffe61cf4406ec19d055037a8ebc4fdd967740ec",
+  "changed": 3892,
+  "changedInputsSha256": "932d691fcbcfd9e8e2c7ccb6fed27b040ba933fde2cb8919fae16257c39a016f",
+  "changesSha256": "7f38e4601c1ccb00c282ac4c564fabae35744299580727238a7dd6c508c98221",
+  "compactControls": {
+    "alsoCompactInputs": [],
+    "changed": 3,
+    "changedInputsSha256": "62ecb56dc7f06687500ee840237b01598049414b79ca4e9b1e5551797f6038ee",
+    "changesSha256": "0d45a58a450c58d5c7e2dc8db9f29ca5eb744e38c13c4bd7bea5483b896a15ae",
+    "current": {
+      "counts": {
+        "invalid": 3
+      },
+      "decisionsSha256": "ae31d167d29ef9129b8f4d217c1111f9bad807c840771ff98ff3befb3d78fb36",
+      "deferredByReason": {},
+      "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+    },
+    "currentDiagnostic": {
+      "select.recursive_collation": 2,
+      "select.recursive_write": 1
+    },
+    "inputs": 3,
+    "prior": {
+      "counts": {
+        "unsupported": 3
+      },
+      "decisionsSha256": "ffa291cf0d9bea6c989ce1c655d58c6da753bc05562e8136234c3376593d25af",
+      "deferredByReason": {
+        "collation_environment": 2,
+        "mutation_target.coverage": 1
+      },
+      "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+    },
+    "priorDiagnostic": {
+      "collation_environment": 2,
+      "mutation_target.coverage": 1
+    },
+    "schema": {
+      "tables": []
+    },
+    "transitions": {
+      "unsupported to invalid": 3
+    },
+    "unchanged": 0,
+    "unexpected": []
+  },
+  "current": {
+    "counts": {
+      "invalid": 8200,
+      "unsupported": 1090,
+      "valid": 3963
+    },
+    "decisionsSha256": "eaf8e1483fb92e7a7a8631768f6ca3998733e0abc352b32f928996ae852c934c",
+    "deferredByReason": {
+      "aggregate": 9,
+      "aggregate_arithmetic": 2,
+      "aggregate_query": 9,
+      "aggregate_representation": 18,
+      "aggregate_signature": 1,
+      "cast_type": 73,
+      "catalog_type": 17,
+      "collation_environment": 42,
+      "composite_field": 3,
+      "function_signature": 403,
+      "geometric_input": 3,
+      "group_by": 19,
+      "group_key": 1,
+      "lateral_source": 29,
+      "literal_input": 152,
+      "mutation_target.coverage": 1,
+      "pg_scalar_operands": 53,
+      "recursive_body_with": 1,
+      "recursive_dependency": 2,
+      "relation_source": 1,
+      "set_returning_select": 5,
+      "subquery": 4,
+      "subquery_correlation": 3,
+      "subscript_dimensions": 1,
+      "system_catalog_snapshot": 166,
+      "system_view_snapshot": 13,
+      "table_function_call": 2,
+      "table_function_descriptor": 28,
+      "table_function_outer_scope": 1,
+      "unknown_string_context": 3,
+      "window_query": 17,
+      "with_recursive_dependency": 4,
+      "xmltable_input": 4
+    },
+    "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+  },
+  "currentDiagnostic": {
+    "select.required_call": 2361,
+    "select.required_function": 44,
+    "select.required_procedure": 21,
+    "select.required_relation": 72,
+    "select.required_type": 1394
+  },
+  "decisionFields": [
+    "status",
+    "diagnostic.code",
+    "outputColumns",
+    "outputCollations"
+  ],
+  "inputs": 13253,
+  "inputsSha256": "40e7db6affa02e0025b9aebfe549e13cad429c7f99b5b5c3044e164bd1977a2e",
+  "population": "Distinct accepted PostgreSQL SelectStmt slices",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresVersion": "16.15",
+  "prior": {
+    "counts": {
+      "invalid": 4308,
+      "unsupported": 4982,
+      "valid": 3963
+    },
+    "decisionsSha256": "7e556f9da373dd29dbda49016d320d534ce1330a6db7bbe8ac0b02d41098080c",
+    "deferredByReason": {
+      "aggregate": 10,
+      "aggregate_arithmetic": 2,
+      "aggregate_item": 1,
+      "aggregate_query": 10,
+      "aggregate_representation": 18,
+      "aggregate_signature": 1,
+      "cast_type": 1053,
+      "catalog_type": 456,
+      "collation_environment": 42,
+      "composite_field": 6,
+      "function_signature": 1559,
+      "geometric_input": 5,
+      "group_by": 19,
+      "group_key": 1,
+      "lateral_source": 29,
+      "literal_input": 152,
+      "mutation_target.coverage": 1,
+      "named_function_signature": 23,
+      "pg_scalar_operands": 73,
+      "recursive_body_with": 1,
+      "recursive_dependency": 2,
+      "relation_source": 1,
+      "set_returning_select": 7,
+      "subquery": 4,
+      "subquery_correlation": 3,
+      "subscript_dimensions": 1,
+      "system_catalog_snapshot": 175,
+      "system_view_snapshot": 13,
+      "table_function_call": 40,
+      "table_function_descriptor": 1237,
+      "table_function_outer_scope": 1,
+      "unknown_string_context": 3,
+      "window.declarations": 7,
+      "window_query": 18,
+      "with_recursive_dependency": 4,
+      "xmltable_input": 4
+    },
+    "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+  },
+  "priorDiagnostic": {
+    "aggregate": 1,
+    "aggregate_item": 1,
+    "aggregate_query": 1,
+    "cast_type": 980,
+    "catalog_type": 439,
+    "composite_field": 3,
+    "function_signature": 1156,
+    "geometric_input": 2,
+    "named_function_signature": 23,
+    "pg_scalar_operands": 20,
+    "set_returning_select": 2,
+    "system_catalog_snapshot": 9,
+    "table_function_call": 38,
+    "table_function_descriptor": 1209,
+    "window.declarations": 7,
+    "window_query": 1
+  },
+  "priorSingleCatalogOverlap": {
+    "additionalByDiagnostic": {
+      "select.required_function": 38,
+      "select.required_procedure": 21
+    },
+    "additionalInputsSha256": "dc33e88a59e36580a086e2c6e3c5ee7b25ffef66b29211a3e559a9e625516c01",
+    "inputs": 3892,
+    "previouslyUnsupportedInAllThree": 59,
+    "priorInvalidProfiles": {
+      "none": 59,
+      "routines": 2394,
+      "tables+routines": 45,
+      "types": 1235,
+      "types+routines": 159
+    },
+    "profiles": {
+      "routines": {
+        "schema": {
+          "routineRegistry": {
+            "definitions": [],
+            "searchPath": [
+              "public"
+            ]
+          },
+          "tables": []
+        },
+        "summary": {
+          "counts": {
+            "invalid": 2598,
+            "unsupported": 1294
+          },
+          "decisionsSha256": "fc36ce30d110d6650247cea885e5b694ee05e964fae02dccbb54977d1bd70c6f",
+          "deferredByReason": {
+            "aggregate": 1,
+            "aggregate_item": 1,
+            "cast_type": 819,
+            "composite_field": 3,
+            "function_signature": 12,
+            "pg_scalar_operands": 20,
+            "table_function_descriptor": 3,
+            "type_catalog_missing": 434,
+            "window.declarations": 1
+          },
+          "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+        }
+      },
+      "tables": {
+        "schema": {
+          "tables": []
+        },
+        "summary": {
+          "counts": {
+            "invalid": 45,
+            "unsupported": 3847
+          },
+          "decisionsSha256": "b5ab125fb6d238ea1dd794f8a135d2ada58b6dd679a1905cc733f7c89d4251d0",
+          "deferredByReason": {
+            "aggregate": 1,
+            "aggregate_item": 1,
+            "aggregate_query": 1,
+            "cast_type": 965,
+            "composite_field": 3,
+            "function_signature": 1153,
+            "geometric_input": 2,
+            "named_function_signature": 23,
+            "pg_scalar_operands": 20,
+            "set_returning_select": 2,
+            "system_catalog_snapshot": 2,
+            "table_function_call": 36,
+            "table_function_descriptor": 1191,
+            "type_catalog_missing": 439,
+            "window.declarations": 7,
+            "window_query": 1
+          },
+          "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+        }
+      },
+      "types": {
+        "schema": {
+          "tables": [],
+          "typeCatalog": {
+            "closedNamespaces": [
+              "pg_catalog",
+              "public"
+            ],
+            "enums": [],
+            "relations": [],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ]
+          }
+        },
+        "summary": {
+          "counts": {
+            "invalid": 1394,
+            "unsupported": 2498
+          },
+          "decisionsSha256": "54b10532056fe67cc4caa501a90053729b0f0ab3a01389ae3908c5bd8fae4655",
+          "deferredByReason": {
+            "aggregate": 1,
+            "aggregate_item": 1,
+            "aggregate_query": 1,
+            "cast_type": 34,
+            "catalog_type": 3,
+            "function_signature": 1147,
+            "geometric_input": 2,
+            "named_function_signature": 23,
+            "pg_scalar_operands": 20,
+            "set_returning_select": 2,
+            "system_catalog_snapshot": 9,
+            "table_function_call": 38,
+            "table_function_descriptor": 1209,
+            "window.declarations": 7,
+            "window_query": 1
+          },
+          "parserSha256": "30cb70df0792582e410b31be6597b81e5c0819eebe1b4cf610ad5f9c10045215"
+        }
+      }
+    }
+  },
+  "schema": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tables": [],
+    "typeCatalog": {
+      "closedNamespaces": [
+        "pg_catalog",
+        "public"
+      ],
+      "enums": [],
+      "relations": [],
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ]
+    }
+  },
+  "transitions": {
+    "unsupported to invalid": 3892
+  },
+  "unchanged": 9361,
+  "unexpected": []
+}

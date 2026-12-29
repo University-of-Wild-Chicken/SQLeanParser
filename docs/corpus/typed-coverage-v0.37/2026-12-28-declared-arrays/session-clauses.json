@@ -1,0 +1,73 @@
+{
+  "additionallyCheckedPerProfile": 2,
+  "assuranceChecks": 344,
+  "binarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "changedPerProfile": 39,
+  "driverSha256": "97d59c7d3b43ba3feca88f7160652f55134a970c0a4a9511faa304f5056fa0af",
+  "nativeParseAttempts": 106,
+  "nativeSha256": "888105f160f2a6da5c4672d44e3fc08926e8a3058665e347ff31df5cfde931b1",
+  "pairs": 53,
+  "pairsSha256": "c098b009e4799f1c5f44a40ee88f7ff4632aa3ea264b95dc42d95a7b4c9ef7a2",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "previousSha256": "5e92a510a70e67b7407e8d998faceeb511d932eaf0de354b8df6993cfa5bb0b6",
+  "priorBinarySha256": "1774aa23ff5143a374d96a178dffdfbad82dae61e6e878868b00e0f2cd5f40f8",
+  "profiles": {
+    "explicit": {
+      "clauses": {
+        "closed": 5,
+        "limit": 3,
+        "offset": 4,
+        "order": 7,
+        "where": 20
+      },
+      "independent": {
+        "checked": 2,
+        "rejected": 2
+      },
+      "priorDiagnostics": {
+        "function_signature": 7,
+        "parameter_binding": 32
+      },
+      "reportsSha256": "a15d4d8b1c53b9a3911749ed9789a625981214946bee9ab1de1b2f34d0ce672c",
+      "states": {
+        "00000": 24,
+        "22P02": 1,
+        "42804": 5,
+        "42883": 2,
+        "42P08": 3,
+        "42P10": 1,
+        "42P18": 3
+      }
+    },
+    "fresh": {
+      "clauses": {
+        "closed": 5,
+        "limit": 3,
+        "offset": 4,
+        "order": 7,
+        "where": 20
+      },
+      "independent": {
+        "checked": 2,
+        "rejected": 2
+      },
+      "priorDiagnostics": {
+        "function_signature": 7,
+        "parameter_binding": 32
+      },
+      "reportsSha256": "999d5eaa1363ffb1bdb6fa997647e495a19a97d46993b3c3cf333ed414d42f02",
+      "states": {
+        "00000": 24,
+        "22P02": 1,
+        "42804": 5,
+        "42883": 2,
+        "42P08": 3,
+        "42P10": 1,
+        "42P18": 3
+      }
+    }
+  },
+  "retainedReports": 162,
+  "retainedSha256": "97979d4f654aaf2653c80ec1407bed5fae9be075ca99b4da87c2ec215dcd6073",
+  "serverVersion": 160015
+}

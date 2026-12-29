@@ -1,0 +1,94 @@
+{
+  "4836ac12c5f53a7148a7956f94ca555191263386a8e7867fca39e49cfe4655f9": {
+    "canonical": "SELECT (NOT EXISTS (SELECT  FROM \"pg_namespace\" WHERE (\"nspname\" IN ('testschema', 'alterschema', 'extra_schema')))), (SELECT ((COUNT(*) = 80) AND \"bool_and\"(\"starts_with\"(\"relname\", 'pg_toast_'))) FROM \"pg_class\" WHERE (\"relnamespace\" = CAST('pg_toast' AS \"regnamespace\"))), (SELECT (COUNT(*) = 2) FROM \"pg_class\" WHERE (((\"relnamespace\" = CAST('pg_catalog' AS \"regnamespace\")) AND (\"relkind\" = 'r')) AND (\"relname\" IN ('pg_inherits', 'pg_class')))), (\"to_regclass\"('pg_toast.pg_toast_1260_index') IS NOT NULL);",
+    "explicit": [
+      "fd95f8b7e9919a074cc6489c9bc50a6770361beb614bddad97fd465b0f79300b",
+      "6d6a251b932a4417d5846b89587ad5f4796444533a4e66ab04e2a342766a5d6e"
+    ],
+    "fields": [
+      [
+        "?column?",
+        16
+      ],
+      [
+        "?column?",
+        16
+      ],
+      [
+        "?column?",
+        16
+      ],
+      [
+        "?column?",
+        16
+      ]
+    ],
+    "fresh": [
+      "fd95f8b7e9919a074cc6489c9bc50a6770361beb614bddad97fd465b0f79300b",
+      "a7188c700217835c8e2d0466d8ac2421e228b53a7003fcd5a60303cb1f8fddb3"
+    ],
+    "inventory": "literal",
+    "source": "SELECT NOT EXISTS (SELECT FROM pg_namespace\n                             WHERE nspname IN ('testschema','alterschema','extra_schema')),\n               (SELECT count(*)=80 AND bool_and(starts_with(relname,'pg_toast_'))\n                  FROM pg_class WHERE relnamespace='pg_toast'::regnamespace),\n               (SELECT count(*)=2 FROM pg_class WHERE relnamespace='pg_catalog'::regnamespace\n                  AND relkind='r' AND relname IN ('pg_inherits','pg_class')),\n               to_regclass('pg_toast.pg_toast_1260_index') IS NOT NULL",
+    "sqlstate": "00000"
+  },
+  "50af165d10b72f0673b35a38b4575e374db08a53297543eeccd7876f3832d577": {
+    "canonical": "SELECT \"pl_shadow\"(CAST('bad' AS \"pg_catalog\".\"text\"));",
+    "explicit": [
+      "d8f0bf2ad05d742445f3620ff273856527af4a248627270c706db691f7f9fd61",
+      "d9ecda3a8a3b33d4024cf164c4a85293adaaeda2dd3a34853ac54d69383e6319"
+    ],
+    "fields": [],
+    "fresh": [
+      "d8f0bf2ad05d742445f3620ff273856527af4a248627270c706db691f7f9fd61",
+      "acb17c63fcc61dd7cfc010c155df357a1f5884b1e34400ef1873b455bded0927"
+    ],
+    "inventory": "literal",
+    "source": "SELECT pl_shadow('bad'::pg_catalog.text)",
+    "sqlstate": "42883"
+  },
+  "912656ae987fe2816e9118f7daff0d683c0058eecc3d8df0e0f79fb1795ef1e1": {
+    "canonical": "SELECT \"pl_shadow\"(CAST('12' AS \"pg_catalog\".\"text\"));",
+    "explicit": [
+      "d8f0bf2ad05d742445f3620ff273856527af4a248627270c706db691f7f9fd61",
+      "d9ecda3a8a3b33d4024cf164c4a85293adaaeda2dd3a34853ac54d69383e6319"
+    ],
+    "fields": [],
+    "fresh": [
+      "d8f0bf2ad05d742445f3620ff273856527af4a248627270c706db691f7f9fd61",
+      "acb17c63fcc61dd7cfc010c155df357a1f5884b1e34400ef1873b455bded0927"
+    ],
+    "inventory": "literal",
+    "source": "SELECT pl_shadow('12'::pg_catalog.text)",
+    "sqlstate": "42883"
+  },
+  "9e3ec15f295b43732b4a9558c6cf705958971658682f630c0d8b4b1abccd6f32": {
+    "canonical": "SELECT \"to_char\"('abc', CAST(NULL AS CHAR));",
+    "explicit": [
+      "b78446a3059a7b432f86fa2a5b58c47253faeb342019f9e7cb19b1f81b884fdf",
+      "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f"
+    ],
+    "fields": [],
+    "fresh": [
+      "86a45aa51214fa53d1642db5abb403713e9697c594f44d91591a6d9c0e89759c",
+      "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f"
+    ],
+    "inventory": "catalog",
+    "source": "SELECT to_char('abc',NULL::char)",
+    "sqlstate": "42725"
+  },
+  "ec0e71b4225ac96efa373a84925a5d282aa55af74be338b685b7fbc00ccafa8e": {
+    "canonical": "SELECT \"to_char\"(NULL, NULL);",
+    "explicit": [
+      "ede40162a8297b5251daba483c9f1503ba717e2b82c7897d0165c74f0c7ea05d",
+      "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f"
+    ],
+    "fields": [],
+    "fresh": [
+      "86a45aa51214fa53d1642db5abb403713e9697c594f44d91591a6d9c0e89759c",
+      "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f"
+    ],
+    "inventory": "catalog",
+    "source": "SELECT to_char(NULL,NULL)",
+    "sqlstate": "42725"
+  }
+}

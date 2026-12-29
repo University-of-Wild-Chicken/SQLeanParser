@@ -138,6 +138,9 @@ def main():
         path.write_text(json.dumps({"tables": [], "ownershipState": opaque}))
         check_cli(path, CASES[2][1], "unsupported", "ownership.dependencies")
         path.write_text('{"tables":[]}')
+        closed = check_cli(path, CASES[2][1], "invalid", "postgresql.42704")
+        assert "old_owner" not in closed["privilegeLookup"]["roles"] and closed["externalConditions"]
+        path.write_text('{"tables":[],"unrelated":[]}')
         check_cli(path, CASES[2][1], "unsupported", "ownership.state")
         for sql in [CASES[0][1], CASES[2][1]]:
             sqlite = invoke(["--render-assurance", "sqlite"], stdin=sql)

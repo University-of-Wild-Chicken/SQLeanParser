@@ -24,9 +24,12 @@ private def readPosition (s : String) : Except Failure Position := match s with
   | _ => throw (bad "Unknown cursor position")
 
 private def entryJson (e : Entry) (source params : String) (column : OutputColumn → Json) : Json :=
-  Json.mkObj [("sql", toJson source), ("parameterTypes", toJson params), ("position", toJson e.position.label),
+  Json.mkObj ([("sql", toJson source), ("parameterTypes", toJson params), ("position", toJson e.position.label),
     ("scrollable", toJson e.scrollable), ("committed", toJson e.committed), ("outputColumns", toJson (e.output.map column)),
-    ("outputCollations", toJson (e.output.map fun c => c.collation.map CollationId.label))]
+    ("outputCollations", toJson (e.output.map fun c => c.collation.map CollationId.label))] ++
+    e.rowCount.toList.map (fun n => ("rowCount",toJson n)) ++
+    e.positionLimit.toList.map (fun n => ("positionLimit",toJson n)) ++
+    e.rowNumber.toList.map (fun n => ("rowNumber",toJson n)))
 
 def decode (profile : Profile) (catalog : Catalog) (source : String) (fuel : Nat) (column : OutputColumn → Json) :
     Except Failure (Option Snapshot) := do
@@ -46,7 +49,12 @@ def decode (profile : Profile) (catalog : Catalog) (source : String) (fuel : Nat
     let scroll ← (item.getObjValAs? (Option Bool) "scrollable").mapError bad
     let committed ← (item.getObjValAs? Bool "committed").mapError bad
     let q ← checkDefinition profile catalog params d fuel
-    let e : Entry := ⟨d, params, q.val, position, scroll, committed⟩
+    let obj ← item.getObj? |>.mapError bad
+    let count ← (obj.get? "rowCount").mapM fun v => v.getNat?.mapError bad
+    let number ← (obj.get? "rowNumber").mapM fun v => v.getNat?.mapError bad
+    let cap ← (obj.get? "positionLimit").mapM fun v => v.getNat?.mapError bad
+    let e : Entry := ⟨d, params, q.val, position, scroll, committed, count, number, cap⟩
+    unless e.consistent do throw (bad "Cursor count or row number conflicts with its position or query")
     unless item == entryJson e sql parameters column do throw (bad "Saved cursor result descriptor or metadata differs from the declaration")
     portals := portals.push e
     sources := sources.push (d.name, sql, parameters)

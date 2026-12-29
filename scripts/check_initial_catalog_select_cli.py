@@ -18,10 +18,15 @@ from tempfile import TemporaryDirectory
 from audit_application_contracts import observe, same_type
 from check_assurance_cli import EXE, EXIT_CODES, ROOT
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import previous as previous_call
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require, strict_json
 
 PROFILE = "sqlean-pg16-initial-catalog-select-v0.1"
+RELATIONS = "sqlean-pg16-initial-relations-v0.1"
+PROJECTION = "sqlean-pg16-catalog-projection-v0.1"
+COLLATION_QUERIES = (13, 14)
+JSONB_QUERY = {"check_domain_production_pairs_cli.py": ("72fcfdcfb020e51c",)}
 SOURCES = {
     "check_array_predicates_cli.py": (
         "c960ef862429fb89",
@@ -290,9 +295,12 @@ CONTROLS = [
 ]
 
 
-def sources():
+MISSING_JOIN = CONTROLS[19]
+
+
+def selected(files):
     result = []
-    for file, keys in SOURCES.items():
+    for file, keys in files.items():
         program = ast.parse((ROOT / "scripts" / file).read_text())
         found = {}
         for node in ast.walk(program):
@@ -303,6 +311,11 @@ def sources():
                     require(found.setdefault(key, sql) == sql, ("ambiguous", file, key))
         require(set(found) == set(keys), ("source constants changed", file, set(keys) - set(found)))
         result.extend(found[key] for key in keys)
+    return result
+
+
+def sources():
+    result = selected(SOURCES)
     require(len(set(result)) == len(result) == 141 and
             hashlib.sha256(json.dumps(result).encode()).hexdigest() == SOURCE_DIGEST,
             "Reviewed SELECTs have changed")
@@ -313,10 +326,10 @@ def inventory(conn):
     """Independently describe every stock range, checking field order and OIDs."""
     from psycopg import pq
     main = (ROOT / "SQLean/PgCatalogContract/Inventory.lean").read_text()
-    ext = (ROOT / "SQLean/InitialCatalog/SystemRelations.lean").read_text()
+    ext = (ROOT / "SQLean/PgCatalogContract/StockFields.lean").read_text()
     base = {"pgClass": "pg_class", "pgNamespace": "pg_namespace", "pgStatActivity": "pg_stat_activity"}
     decls = main.split("def Relation.fields", 1)[1].split("def Relation.table", 1)[0]
-    decls += ext.split("private def part0", 1)[1].split("private def info0", 1)[0]
+    decls += ext.split("private def part0", 1)[1].split("end SQLean.InitialCatalog.SystemRelations", 1)[0]
     tables = {}
     for line in decls.splitlines():
         first = re.search(r'\| \.(\w+) => \[', line)
@@ -339,8 +352,9 @@ def inventory(conn):
     return sum(map(len, tables.values()))
 
 
-def direct(binary, tier, sql):
-    p = subprocess.run([binary, "--assurance", tier], input=sql, text=True, capture_output=True, timeout=60)
+def direct(binary, tier, sql, schema=None):
+    extra = [] if schema is None else ["--schema", schema]
+    p = subprocess.run([binary, "--assurance", tier, *extra], input=sql, text=True, capture_output=True, timeout=60)
     doc = strict_json(p.stdout)
     require(not p.stderr and EXIT_CODES[doc["status"]] == p.returncode, (sql, p))
     return doc
@@ -366,6 +380,26 @@ def compare(text, doc, native, tier):
         for col, (name, typ) in zip(columns, native["columns"])), (text, doc, native))
 
 
+def collation_projection(binary, explicit, sql, native, fresh, snapshot, typ):
+    """A text-to-name cast inside the encoding filter now reaches both projection checkers."""
+    name = typ + "_agg"
+    require(native == dict(status="described", parameters=[], columns=[[name, typ]]), (sql, native))
+    require(fresh["profile"] == RELATIONS and snapshot["profile"] == PROJECTION, (sql, fresh, snapshot))
+    require(snapshot["staticContract"] == dict(kind="select-catalog-projection", status="valid",
+            schema="pg_catalog", relations=["pg_collation", "pg_namespace"],
+            conditions=snapshot["externalConditions"]), (sql, snapshot))
+    for schema, doc in ((None, fresh), (explicit, snapshot)):
+        require(doc["status"] == "valid" and doc["assurance"] == "declarative"
+                and doc["evidence"] == "declarative-derivation" and doc["typePrecision"] == "exact"
+                and doc["catalogUnchanged"] and doc["externalConditions"]
+                and doc["outputColumns"] == [dict(name=name, type=typ, nullable=True)]
+                and doc["outputCollations"] == [None], (sql, doc))
+        contract = direct(binary, "contract", sql, schema)
+        checked = direct(binary, "checked", sql, schema)
+        require(contract == doc and checked == dict(doc, assurance="executable", status="checked",
+                evidence="checker-acceptance", typePrecision="family"), (sql, contract, checked))
+
+
 def check(conn, binary, explicit):
     require(conn.info.server_version == 160015, conn.info.server_version)
     fields = inventory(conn)
@@ -388,7 +422,20 @@ def check(conn, binary, explicit):
             require(snapshot["profile"] != PROFILE and rendered == canonical, (text, snapshot))
             if is_stock:
                 require(native.get("sqlstate", "00000") in ("00000", "3F000"), (text, native))
-                snapshots.append(snapshot)
+                snapshots.append(previous_call(snapshot, native))
+            if index in COLLATION_QUERIES:
+                collation_projection(binary, explicit, text, native, model, snapshot, "json")
+                continue
+            if sql == MISSING_JOIN:
+                # The empty application inventory omits pg_class. The missing
+                # dependency is the other relation in the join.
+                require(native.get("sqlstate") == "42P01" and snapshot["status"] == "invalid"
+                        and snapshot["diagnostic"]["code"] == "select.missing_relation"
+                        and snapshot["staticContract"]["missingRelation"] == ["public", "missing_table"]
+                        and snapshot["externalConditions"], (text, native, snapshot))
+                require(direct(binary, "contract", text, explicit) == snapshot and
+                        direct(binary, "checked", text, explicit) ==
+                        dict(snapshot, assurance="executable", status="rejected"), (text, snapshot))
             if not is_stock and first["profile"] != PROFILE:
                 continue
             for tier in ("contract", "checked"):
@@ -402,18 +449,37 @@ def check(conn, binary, explicit):
         else:
             controls[first["status"] if first["profile"] == PROFILE else "outside"] += 1
         records.append([sql, canonical, native_pair[0], first["profile"], first["status"]])
+    # The JSONB spelling lives outside the original 141-query sample.
+    extra, = selected(JSONB_QUERY)
+    original, canonical = typed(binary, extra)
+    scoped, rendered = typed(binary, extra, explicit)
+    for text in (extra, canonical):
+        require(typed(binary, text) == (original, canonical) and rendered == canonical
+                and typed(binary, text, explicit) == (scoped, canonical), (extra, text))
+        collation_projection(binary, explicit, text, observe(conn, text, cache), original, scoped, "jsonb")
     require(snapshots[::2] == snapshots[1::2], "explicit descriptor changed after rendering")
-    snapshot = hashlib.sha256(json.dumps(snapshots[::2], sort_keys=True).encode()).hexdigest()
+    snapshots = snapshots[::2]
+    snapshot = hashlib.sha256(json.dumps(snapshots, sort_keys=True).encode()).hexdigest()
     digest = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
     require(fields == 1358 and counts == {"valid": 127, "invalid": 14} and
             controls == {"valid": 4, "invalid": 17, "outside": 11}, (fields, counts, controls))
-    # Full reports from binary 6249635f00c09878451224f3994ac53852daca9412780843dbca1c259f2e524a.
-    require(snapshot == "0e2a004b4f88e08faa1674e72f4ebc59d3b16704c5cd62d0f2eea25b31f5b5c5",
+    require(snapshot == "2899b7216c9de1bb8958e90e44ccea19e8b563c30820f2c92f2d499012a27423",
             ("Explicit catalog behavior changed", snapshot))
-    require(digest == "fd1af59eac2d0a8ebacff45bcbcc04ba2b12cf7bab5512daeb059585fa551c65",
+    require(digest == "3e07c1e83f9593039bb3bc0a32e3015ac24f2d86a5b65c5d6f872327fd342da9",
             ("Native or rendered observations changed", digest))
+    # Preserve the historical inventory after checking each new certificate.
+    for index in COLLATION_QUERIES:
+        records[index][3] = PROFILE
+        snapshots[index] = dict(status="unsupported", evidence="none", assurance="declarative",
+            profile="sqlean-pg16-system-catalog-v0.1", diagnostic=dict(code="system_catalog_snapshot",
+            message="Supply all stock system relation fields, effective visibility, and an unshadowed pg_catalog function environment"))
+    require(hashlib.sha256(json.dumps(snapshots, sort_keys=True).encode()).hexdigest() ==
+            "0e2a004b4f88e08faa1674e72f4ebc59d3b16704c5cd62d0f2eea25b31f5b5c5", "Prior explicit behavior changed")
+    require(hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest() ==
+            "fd1af59eac2d0a8ebacff45bcbcc04ba2b12cf7bab5512daeb059585fa551c65", "Prior native observations changed")
     return dict(stock_ranges=140, fields=fields, inputs=dict(counts), controls=dict(controls),
-                spellings=len(records) * 2, observed_sha256=digest, explicit_sha256=snapshot)
+                spellings=len(records) * 2, observed_sha256=digest, explicit_sha256=snapshot,
+                collation_spellings=2 * (len(COLLATION_QUERIES) + 1), missing_join_spellings=2)
 
 
 def main():

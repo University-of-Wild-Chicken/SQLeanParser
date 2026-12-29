@@ -395,6 +395,343 @@ def replay(pg, exe, schema, before, row):
     return receipt
 
 
+COMPACT_COUNTS = {"valid": 629, "invalid": 30}
+# Exactly the 23 outstanding catalog prerequisites in the earlier table-only replay.
+SESSION_LOOKUPS = "3ca3b29bacf7d38f8cbba84c348852877fa625028a14769cdadae5458ffc1041"
+# Pin all 66 SQL hashes together with the expected actions, including the
+# quoted library names and RESETs whose preimages cannot be read from SHOW.
+PARAMETER_ACTIONS = "39a84cef31af9463df2390631e8856507c7b3370a8addd0c3840608a35bf1eef"
+NAMED_COHORT = "3329f4d04cf5a028a20fc47b483d0f3a749b943e839e9b88f41a65b1dfff0521"
+
+
+def conditional_action(auth, name):
+    return dict(kind="conditionalIdentity", name=name, principal="authenticated" if auth else "session",
+                allowSetMembership=not auth, absent="22023", denied="42501",
+                onSuccess=dict(kind="sessionAuthorization" if auth else "selectRole", name=name))
+
+
+def named_action(canonical):
+    m = re.fullmatch(r"""SET (?:LOCAL |SESSION )?(ROLE|SESSION AUTHORIZATION|"role" TO) '([^']+)';""",
+                     canonical)
+    return conditional_action(m[1] == "SESSION AUTHORIZATION", m[2]) if m else None
+
+
+COMPACT_HOOKS = {
+    sha("SET restrict_nonsystem_relation_kind TO 'foreign-table';"): "restrict_nonsystem_relation_kind",
+    sha("set restrict_nonsystem_relation_kind to 'view';"): "restrict_nonsystem_relation_kind",
+    sha("SET createrole_self_grant = 'set, inherit';"): "createrole_self_grant",
+    sha("SET default_table_access_method = '';"): "default_table_access_method",
+    sha("SET default_table_access_method = 'btree';"): "default_table_access_method",
+    sha("SET default_table_access_method = 'heap';"): "default_table_access_method",
+    sha("SET default_tablespace TO pg_global;"): "default_tablespace",
+    sha("SET default_tablespace TO 'pg_default';"): "default_tablespace",
+    sha("SET default_tablespace TO '';"): "default_tablespace",
+    sha("SET lc_numeric = 'C';"): "lc_numeric",
+}
+COMPACT_PREVIOUS = "0a8485ed4877318c4cb48ed8ef3ac9e28b7d5c468433b2e0ec0fbc8f3a456faa"
+
+
+def compact_progress(rows):
+    """Preserve every earlier action on the same SQL, including rejected actions."""
+    archive = (Path(__file__).resolve().parents[1] / "docs/corpus/typed-coverage-v0.37"
+               / "2026-12-22-running-modes/vendored-guc-contracts.json")
+    require(digest(archive) == COMPACT_PREVIOUS, "unexpected compact baseline")
+    previous = json.loads(archive.read_bytes())
+    prior = {r["sqlSha256"]: r for r in previous["rows"]}
+    require(len(rows) == len(prior) == 659 and sha("".join(sorted(prior))) == COHORT
+            and sorted(r["sqlSha256"] for r in rows) == sorted(prior), "compact cohort drift")
+    gained = Counter()
+    conditional = []
+    parameters = []
+    lookups = []
+    preserved = 0
+    for row in rows:
+        old = prior[row["sqlSha256"]]
+        require(old["canonicalSha256"] == row["canonicalSha256"] and old["status"] == row["status"],
+                ("changed rendering or supplied result", old["sqlSha256"]))
+        if old["compactStatus"] != "unsupported":
+            require(old["compactStatus"] == row["compactStatus"] and old["compactAction"] == row["compactAction"],
+                    ("changed compact decision", old["sqlSha256"]))
+            preserved += 1
+        elif row["compactStatus"] != "unsupported":
+            gained[row["compactStatus"]] += 1
+            key = COMPACT_HOOKS.get(row["sqlSha256"])
+            native = old["native"]
+            if row["compactAction"]["kind"] == "sessionLookup":
+                require(key is None and row["compactStatus"] == row["status"]
+                        and row["native"] == row["canonicalNative"] == native
+                        and row["compactAction"] == session_action(native),
+                        ("changed session lookup", row["sqlSha256"]))
+                lookups.append(row["sqlSha256"])
+                continue
+            if row["compactAction"]["kind"] == "conditionalIdentity":
+                action = row["compactAction"]
+                auth = action["principal"] == "authenticated"
+                prefixes = (["SESSION AUTHORIZATION", "LOCAL SESSION AUTHORIZATION"] if auth
+                            else ["ROLE", "SESSION ROLE", '"role" TO'])
+                require(row["compactStatus"] == "valid" and key is None
+                        and action == conditional_action(auth, action["name"])
+                        and row["canonicalSha256"] in {sha(f"SET {p} '{action['name']}';") for p in prefixes}
+                        and row["native"] == row["canonicalNative"] == native,
+                        ("changed identity command", row))
+                conditional.append(row["sqlSha256"])
+                continue
+            if key is None:
+                require(row["compactStatus"] == row["status"] == "valid"
+                        and row["native"] == row["canonicalNative"] == native,
+                        ("changed parameter observation", row))
+                parameters.append((row["sqlSha256"], row["compactAction"]))
+                continue
+            require(row["compactStatus"] == row["status"]
+                    and row["native"] == row["canonicalNative"] == native,
+                    ("unexpected new compact hook", row["sqlSha256"]))
+            action = ({"kind": "display", "value": native["values"][key]} if native["sqlstate"] == "00000"
+                      else {"kind": "refuse", "sqlState": native["sqlstate"]})
+            require(row["compactAction"] == action, ("incorrect compact hook", row["sqlSha256"]))
+    require(len(parameters) == 66 and
+            sha(json.dumps(sorted(parameters), sort_keys=True, separators=(",", ":"))) == PARAMETER_ACTIONS,
+            "unexpected compact parameter action")
+    # Archived reports recorded only the prerequisite. Accept the original
+    # set or the complete, independently checked lookup population.
+    if lookups:
+        require(len(lookups) == 23 and sha("".join(sorted(lookups))) == SESSION_LOOKUPS,
+                "incomplete session lookup cohort")
+    expected = {"valid": 242, "invalid": 16} if lookups else {"valid": 233, "invalid": 2}
+    require(preserved == 401 and gained == expected
+            and len(conditional) == 159 and sha("".join(sorted(conditional))) == NAMED_COHORT,
+            (preserved, gained, len(conditional)))
+    return dict(parserSha256=previous["parserSha256"], previousReportSha256=COMPACT_PREVIOUS,
+                preserved=preserved, resolved=gained)
+
+
+def session_action(native):
+    return dict(kind="sessionLookup", sqlState=native["sqlstate"], values=native["values"])
+
+
+def check_session_lookup(sql, receipt, compact):
+    """The symbolic prerequisite stays open. Check the separate stock lookup."""
+    plan = compact["staticContract"]
+    lookup = compact["sessionLookup"]
+    native = receipt["native"]
+    state = native["sqlstate"]
+    valid = state == "00000"
+    operation = sql.split()[0].upper()
+    require(plan["operation"] == operation and plan["status"] == "unsupported"
+            and plan["resolution"] == "registration" and lookup["priorReason"] == "guc_catalog"
+            and plan["obligations"] == [{"field": "sessionSettings", "type": "SessionGucContract.State"}]
+            and plan["conditions"] and compact["externalConditions"] and native == receipt["canonicalNative"]
+            and compact["status"] == receipt["status"] == ("valid" if valid else "invalid")
+            and lookup["sqlstate"] == (None if valid else state), (sql, "inconsistent session lookup"))
+    if valid:
+        require(compact["commandTag"] == operation and compact["warnings"] == native["warnings"]
+                and compact["resultRows"] == [[v] for v in native["rows"]]
+                and compact["evidence"] == "declarative-derivation", (sql, "session result"))
+    else:
+        require(lookup["after"] is None and compact["diagnostic"]["code"] == "postgresql." + state
+                and compact["evidence"] == "none", (sql, "session refusal"))
+    image = lookup["after"] if valid else lookup["before"]
+    values = {entry["name"].lower(): entry["current"]["display"] for entry in image["entries"]}
+    names = targets(sql)
+    require(image["phase"] == lookup["before"]["phase"] == "idle"
+            and names <= values.keys() | set(image["closedNames"])
+            and {key: values.get(key) for key in names} == native["values"], (sql, "session settings"))
+    return session_action(native)
+
+
+def check_compact_action(sql, receipt, compact, session, canonical=None):
+    """Validate each determinate action against the two fresh backend observations."""
+    plan = compact["staticContract"]
+    status = compact["status"]
+    if "sessionLookup" in compact:
+        return check_session_lookup(sql, receipt, compact)
+    require(plan["status"] == status and plan["operation"] == sql.split()[0].upper(),
+            (sql, "setting plan disagrees with command"))
+    if status == "unsupported":
+        require(plan["obligations"] and plan["resolution"] == "registration", (sql, plan))
+        return
+    native = receipt["native"]
+    if plan["resolution"] == "conditional-identity":
+        action = named_action(canonical or sql)
+        require(action and targets(sql) == ROLES and plan["action"] == action and status == "valid"
+                and plan["obligations"] == [{"field": "sessionSettings", "type": "SessionGucContract.State"}]
+                and plan["conditions"] == compact["externalConditions"] and "outputSessionSettings" not in compact
+                and compact["commandTag"] == "SET" and compact["resultRows"] == compact["outputColumns"] == []
+                and native == receipt["canonicalNative"], (sql, plan))
+        login = next(r for r in session["roles"] if r["name"] == session["authenticated"])
+        target = next((r for r in session["roles"] if r["name"] == action["name"]), None)
+        require(login["superuser"], "expected initial superuser")
+        if target is None:
+            require(receipt["status"] == "invalid" and native["sqlstate"] == action["absent"], (sql, native))
+        else:
+            auth = action["principal"] == "authenticated"
+            expected = dict(role="none" if auth else target["name"],
+                            session_authorization=target["name"] if auth else login["name"],
+                            is_superuser="on" if target["superuser"] else "off")
+            require(receipt["status"] == "valid" and native["sqlstate"] == "00000" and native["values"] == expected,
+                    (sql, expected, native))
+        return
+    if plan["resolution"] == "identity-action":
+        check_identity_action(sql, receipt, compact, session)
+        return
+    if plan["resolution"] == "transaction-modes":
+        action = plan["action"]
+        keys = TX | {"default_" + k for k in TX}
+        require(status == receipt["status"] == "valid" and not plan["obligations"]
+                and compact["externalConditions"] == plan["conditions"] and "outputSessionSettings" not in compact
+                and native == receipt["canonicalNative"] and native["sqlstate"] == "00000"
+                and compact["outputColumns"] == compact["resultRows"] == native["rows"] == []
+                and compact["commandTag"] == plan["operation"] == "SET"
+                and targets(sql) == keys and action["kind"] == "transactionModes"
+                and action["target"] in ("current", "defaults") and action["changes"]
+                and plan["settings"] == [c["key"] for c in action["changes"]], (sql, compact))
+        expected = {e["name"]: e["current"]["display"] for e in session["entries"] if e["name"] in keys}
+        local = bool(re.match(r"(?i)SET\s+LOCAL\b", sql))
+        require((plan["scope"] == "localScope") == local and set(expected) == keys, (sql, plan))
+        # The pinned statements use literal inputs. A new transaction sees
+        # the last committed defaults, never the preceding transaction's SET.
+        for change in action["changes"]:
+            key, arg = change["key"], change["input"]
+            require(key in keys and arg["kind"] == "display" and
+                    key.startswith("default_") == (action["target"] == "defaults"), (sql, change))
+            if not local and action["target"] == "defaults":
+                expected[key] = arg["value"]
+        expected.update({key: expected["default_" + key] for key in TX})
+        require(expected == native["values"], (sql, action, expected, native))
+        return
+    key, action = plan["key"], plan["action"]
+    require(plan["resolution"] == "stock-setting" and not plan["obligations"]
+            and key in targets(sql) and compact["externalConditions"] == plan["conditions"]
+            and "outputSessionSettings" not in compact and status == receipt["status"]
+            and native == receipt["canonicalNative"], (sql, compact, receipt))
+    if status == "invalid":
+        require(native["sqlstate"] != "00000" and action == {"kind": "refuse", "sqlState": native["sqlstate"]}
+                and compact["diagnostic"]["code"] == "postgresql." + native["sqlstate"], (sql, compact, native))
+        return
+    require(status == "valid" and native["sqlstate"] == "00000"
+            and compact["outputColumns"] == compact["resultRows"] == native["rows"] == []
+            and compact["commandTag"] == plan["operation"]
+            and action["kind"] in ("restore", "display", "identifier", "searchPath", "dateStyle"), (sql, compact, native))
+    # Autocommit has already discarded LOCAL writes. A concrete session
+    # determines the restored value and the quoting of search_path identifiers.
+    local = bool(re.match(r"(?i)SET\s+LOCAL\b", sql))
+    require((plan["scope"] == "localScope") == local, (sql, plan["scope"]))
+    entry = next((e for e in session["entries"] if e["name"].lower() == key), None)
+    if entry is None:
+        require(key in session["closedNames"] and "." in key and key.split(".")[0] not in session["reservedPrefixes"]
+                and any("unreserved custom placeholder" in t for t in plan["conditions"]), (sql, key))
+        entry = dict(current=value(""), reset=value(""))
+    initial = entry["current"]["display"]
+    if local:
+        expected = initial
+    elif action["kind"] == "restore":
+        expected = entry["reset"]["display"]
+    elif action["kind"] == "dateStyle":
+        require(key == "datestyle", (sql, action))
+        style, order = initial.split(", ")
+        expected = (action["style"] or style) + ", " + (action["order"] or order)
+    elif action["kind"] in ("identifier", "searchPath"):
+        require(key == "search_path" or key in QUOTED_LISTS, (sql, action))
+        names = [action["name"]] if action["kind"] == "identifier" else action["names"]
+        quote_all = next(e["current"]["display"] for e in session["entries"]
+                         if e["name"] == "quote_all_identifiers") == "on"
+
+        def quote(name):
+            if not quote_all and re.fullmatch(r"[a-z_][a-z0-9_]*", name) and name not in session["quoteKeywords"]:
+                return name
+            return '"' + name.replace('"', '""') + '"'
+
+        expected = ", ".join(map(quote, names))
+    else:
+        expected = action["value"]
+    require(native["values"][key] == expected, (sql, action, expected, native))
+
+
+def check_identity_action(sql, receipt, compact, session):
+    plan = compact["staticContract"]
+    native, status, action = receipt["native"], receipt["status"], plan["action"]
+    local = bool(re.match(r"(?i)SET\s+LOCAL\b", sql))
+    require(targets(sql) == ROLES and status == compact["status"] == plan["status"]
+            and plan["resolution"] == "identity-action" and not plan["obligations"]
+            and compact["externalConditions"] == plan["conditions"] and "outputSessionSettings" not in compact
+            and (plan["scope"] == "localScope") == local and native == receipt["canonicalNative"], (sql, plan))
+    if status == "invalid":
+        require(native["sqlstate"] == "22023" and compact["diagnostic"]["code"] == "postgresql.22023"
+                and action == dict(kind="refuse", sqlState="22023"), (sql, compact))
+        return
+    require(status == "valid" and native["sqlstate"] == "00000"
+            and compact["outputColumns"] == compact["resultRows"] == native["rows"] == []
+            and compact["commandTag"] == plan["operation"] == "SET", (sql, compact))
+    entries = {e["name"]: e for e in session["entries"] if e["name"] in ROLES}
+    values = {n: e["current"]["display"] for n, e in entries.items()}
+    if action["kind"] == "restoreIdentity":
+        auth = "AUTHORIZATION" in sql.upper()
+        require(action["sessionAuthorization"] == auth and "DEFAULT" in sql.upper(), (sql, plan))
+        if not local:
+            for n in (["role", "session_authorization"] if auth else ["role"]):
+                values[n] = entries[n]["reset"]["display"]
+    else:
+        require(action["kind"] == "selectRole" and action["name"] and not local, (sql, plan))
+        values["role"] = action["name"]
+    actor = values["role"] if values["role"] != "none" else values["session_authorization"]
+    role = next(r for r in session["roles"] if r["name"] == actor)
+    values["is_superuser"] = "on" if role["superuser"] else "off"
+    require(values == native["values"], (sql, values, native))
+
+
+def identity_projection(exe, path, rows, receipts, session, expected):
+    """Only names and current SET rights, with no original login evidence."""
+    from check_domain_production_pairs_cli import typed
+
+    login = session["authenticated"]
+    actor = next(r for r in session["roles"] if r["name"] == login)
+    require(actor["superuser"] and all(e["current"]["display"] == wanted
+            for n, wanted in [("role", "none"), ("session_authorization", login)]
+            for e in session["entries"] if e["name"] == n), "unexpected initial identity")
+    view = dict(currentUser=login, sessionUser=login, databaseCreate=True, namespaces=[],
+                roles=sorted(r["name"] for r in session["roles"]), settableRoles=sorted(actor["settable"]))
+    selected = [(row, rec) for row, rec in zip(rows, receipts, strict=True) if targets(row["sql"]) == ROLES]
+    env = dict(tables=[], schemaState=view)
+    left, right = [typed(exe, path, [r[k] for r, _ in selected], env) for k in ("sql", "canonical")]
+    decisions = []
+    for (row, rec), x, y in zip(selected, left, right, strict=True):
+        sql, reply = row["sql"], x["static"]
+        require(reply == y["static"] and x["ast"] == y["ast"] and row["canonical"] == x["canonical"]
+                and rec["sqlSha256"] == sha(sql), (sql, reply))
+        item = dict(sqlSha256=rec["sqlSha256"], status=reply["status"])
+        if reply["status"] == "unsupported":
+            require("AUTHORIZATION" in sql.upper() and "DEFAULT" not in sql.upper()
+                    and rec["status"] == "valid", ("missing authenticated principal", sql))
+        else:
+            check_identity_action(sql, rec, reply, session)
+            item["action"] = reply["staticContract"]["action"]
+        decisions.append(item)
+    counts = Counter(r["status"] for r in decisions)
+    require(counts == expected, ("partial identity replay", counts))
+    return dict(schemaState=view, counts=counts, rows=decisions)
+
+
+def compact_replay(exe, path, rows, receipts, session):
+    """The same pinned inputs with no session settings inventory."""
+    from check_domain_production_pairs_cli import typed
+
+    source = typed(exe, path, [r["sql"] for r in rows], {"tables": []})
+    rendered = typed(exe, path, [r["canonical"] for r in rows], {"tables": []})
+    counts = Counter()
+    for row, receipt, a, b in zip(rows, receipts, source, rendered, strict=True):
+        sql = row["sql"]
+        require(receipt["sqlSha256"] == sha(sql) and a["ast"] == b["ast"]
+                and a["canonical"] == b["canonical"] == row["canonical"]
+                and a["static"] == b["static"], (sql, "compact setting round trip"))
+        result = a["static"]
+        lookup = check_compact_action(sql, receipt, result, session, row["canonical"])
+        counts[result["status"]] += 1
+        receipt["compactStatus"] = result["status"]
+        if result["status"] != "unsupported":
+            receipt["compactAction"] = lookup or result["staticContract"]["action"]
+    require(counts == COMPACT_COUNTS, ("compact settings", counts))
+    return counts
+
+
 def baseline(results):
     codes = {"v": "valid", "i": "invalid", "u": "unsupported"}
     transitions = Counter()
@@ -473,12 +810,26 @@ def check_hook_changes(pg, exe, schema, rows, previous, state, before):
         for sql in (row["sql"], row["canonical"]):
             expected = parse(exe, schema, sql, row["canonical"])
             check_tiers(exe, schema, sql, expected)
-    # Old snapshots do not gain implicit catalogs, POSIX names or host facts.
+    # Only wal_skip_threshold has gained a stock numeric rule here. Its
+    # USERSET entry carries the bounds and unit, with no backend check hook.
     write(previous)
+    old_entries = {e["name"].lower(): e for e in previous["entries"]}
+    resolved = []
     for i in sorted(PROJECTED_GAPS):
         row = ordered[i]
+        names = targets(row["sql"])
+        if names == {"wal_skip_threshold"}:
+            for form in (row["sql"], row["canonical"]):
+                result = parse(exe, schema, form, row["canonical"])
+                require(result["status"] == "valid", (form, result.get("diagnostic")))
+                check_tiers(exe, schema, form, result)
+                observation = compare(pg, form, names, result, old_entries)
+                require(observation["values"]["wal_skip_threshold"] == "1kB", (form, observation))
+            resolved.append(i)
+            continue
         result = parse(exe, schema, row["sql"], row["canonical"])
         require(result["status"] == "unsupported", ("missing check-hook evidence", row["sql"]))
+    require(resolved == [88] and len(PROJECTED_GAPS) == 24, ("unexpected hook-free cases", resolved))
     damaged = deepcopy(state)
     damaged["hooks"]["indexMethods"].append("heap")
     write(damaged)
@@ -542,7 +893,9 @@ def with_roles(args, rows, results, schema):
         observed(pg, "\n".join(f"CREATE ROLE {sql_identifier(n)} NOLOGIN;" for n in sorted(names)))
         report = run_cases(pg, args.binary, schema, selected)
         require(report["counts"] == {"valid": len(selected)}, report["counts"])
-    return {"roles": sorted(names), **report}
+    restricted = identity_projection(args.binary, schema.with_name("registered-roles.json"), selected, report["rows"],
+                                     json.loads(schema.read_text())["sessionSettings"], {"valid": 73, "unsupported": 80})
+    return {"roles": sorted(names), "identityProjection": restricted, **report}
 
 
 def main():
@@ -563,13 +916,18 @@ def main():
         primary = run_cases(pg, args.binary, schema, rows, controls=True)
         comparison = baseline(primary["rows"])
         preserved = supplied_comparison(primary["rows"])
-        hooks = json.loads(schema.read_text())["sessionSettings"]["hooks"]
+        session = json.loads(schema.read_text())["sessionSettings"]
+        compact = compact_replay(args.binary, Path(work) / "compact.json", rows, primary["rows"], session)
+        progress = compact_progress(primary["rows"])
+        identity = identity_projection(args.binary, Path(work) / "roles.json", rows, primary["rows"], session,
+                                       {"valid": 8, "invalid": 153, "unsupported": 1})
+        hooks = session["hooks"]
         bound = with_roles(args, rows, primary["rows"], schema)
         report = {"postgresCommit": COMMIT, "serverVersion": 160015, "profile": PROFILE,
                   "parserSha256": digest(args.binary), "postgresSha256": digest(args.local_bin / "postgres"),
                   "vendoredReportSha256": report_hash, "cohortSha256": COHORT,
-                  "controls": len(CONTROLS), "previousSessionCatalog": comparison,
-                  "previousProjection": preserved, "hookCatalog": hooks, "withRoles": bound, **primary}
+                  "controls": len(CONTROLS), "previousSessionCatalog": comparison, "compactCounts": compact,
+                  "compactProgress": progress, "identityProjection": identity, "previousProjection": preserved, "hookCatalog": hooks, "withRoles": bound, **primary}
     require(digest(args.vendored_report) == report_hash and report["parserSha256"] == corpus["sha256"]["binary"]
             and report["postgresSha256"] == corpus["sha256"]["postgres"], "replay inputs changed")
     if args.report_json:

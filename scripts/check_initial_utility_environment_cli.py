@@ -6,6 +6,7 @@ The transfer controls use client streams instead of server destinations.
 LOAD, CREATE TABLESPACE and the original COPY statements never execute.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -19,6 +20,8 @@ from check_initial_definitions_cli import fingerprint, typed
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance
+from check_postgresql_bootstrap_cli import sha
+from check_postgresql_raw_actions_cli import digest
 
 
 LOCAL = [
@@ -200,12 +203,74 @@ def review(binary):
     return pairs
 
 
+def compact_projection(group, sql, code, fresh, supplied):
+    """Cross-check specialized empty-table decisions against the fresh projection.
+
+    Each group has its own evidence. The table list alone does not imply
+    that the extension, roles or filesystem match the stated conditions.
+    """
+    if group == "ABSENT" or code in ("42704", "55000"):
+        field = {"42704": "maintenanceLookup", "55000": "systemProtection"}.get(code, "clusterLookup")
+        require(supplied["status"] == "invalid" and supplied["diagnostic"]["code"] == "postgresql." + code
+                and supplied[field]["sqlstate"] == code, (sql, supplied))
+    elif sql.startswith("CREATE COLLATION "):
+        expected = fresh["initialAdministration"]["collation"]
+        require(supplied["collationBinding"]["inserted"] ==
+                dict(expected, schema="public", owner="sqlean_test"), (sql, supplied))
+    elif sql.startswith("CREATE TYPE "):
+        require(supplied["typeTransition"]["composite"] == fresh["outputComposite"], (sql, supplied))
+    elif sql.startswith("CREATE EXTENSION "):
+        action = supplied["packageAction"]
+        require(not action["before"] and action["controlAvailable"] and
+                action["after"] == fresh["initialAdministration"]["extension"]["installed"], (sql, supplied))
+    elif sql.startswith("ALTER EXTENSION "):
+        action = supplied["packageAction"]
+        require(action["before"] == action["after"] and len(action["before"]) == 1 and
+                action["paths"] == [["plpgsql", ["1.0"]]] and supplied["catalogUnchanged"] and
+                fresh["catalogUnchanged"], (sql, supplied))
+    elif sql.startswith(("CREATE TEXT SEARCH DICTIONARY ", "CREATE USER ")):
+        failure = supplied["utilityState"]
+        expected = "missing-stop-list" if code == "F0000" else "invalid-expiration"
+        require(failure["kind"] == expected and failure["sqlstate"] == code and
+                failure["priorDiagnostic"]["code"].endswith(".catalog"), (sql, supplied))
+    elif sql.startswith(("ALTER COLLATION ", "CREATE DOMAIN ", "ALTER TABLE ALL ")):
+        resolved = supplied["utilityNamespace"]
+        expected = {"ALTER COLLATION": "collation", "CREATE DOMAIN": "domain", "ALTER TABLE": "tablespace"}
+        require(resolved["kind"] == expected[" ".join(sql.split()[:2])] and
+                resolved["sqlstate"] == (None if code == "00000" else code), (sql, supplied))
+        if resolved["kind"] == "tablespace":
+            require(supplied["catalogUnchanged"] and resolved["moved"] == 0, supplied)
+        elif code == "00000":
+            require(resolved["after"] == fresh["outputDomainState"], supplied)
+    elif sql.startswith("EXPLAIN "):
+        require(supplied["utilityDestination"]["action"] == "explain-create-table" and
+                supplied["outputColumns"] == fresh["outputColumns"] and supplied["catalogUnchanged"],
+                (sql, supplied))
+    elif sql.startswith(("CREATE VIEW ", "DROP VIEW ")):
+        require(supplied["utilityDestination"]["action"] == sql.split()[0].lower() + "-view" and
+                supplied["utilityDestination"]["sqlstate"] == code and "staticContract" not in supplied,
+                (sql, supplied))
+    elif sql.startswith("ALTER ROLE CURRENT_USER SET "):
+        value, = fresh["outputCatalog"]["roleCatalog"]["settings"]["rows"][0]["values"]
+        expected = dict(database=None, role="sqlean_test", values=[[value["name"], value["value"]]])
+        require(supplied["roleTransition"]["edits"]["defaults"] == [expected], (sql, supplied))
+    else:
+        raise AssertionError(("unreviewed utility case", sql))
+    require(supplied["status"] == fresh["status"] and supplied["externalConditions"] and
+            (code == "00000" or supplied["diagnostic"]["code"] == "postgresql." + code),
+            (sql, supplied))
+    if not sql.startswith(("CREATE VIEW ", "DROP VIEW ")):
+        require(supplied["staticContract"]["kind"], (sql, supplied))
+
+
 def main():
     import psycopg
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
+    parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()
+    records = []
     pairs = review(args.binary)
     with connection(args) as pg, TemporaryDirectory() as tmp, psycopg.connect(
             host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1], dbname="postgres", autocommit=True) as conn:
@@ -215,6 +280,7 @@ def main():
         explicit.write_text('{"tables":[]}')
         for group, sql, rendered, code, sibling in pairs:
             first, _ = typed(args.binary, sql)
+            compact, _ = typed(args.binary, sql, explicit)
             for text in (sql, rendered):
                 result, canonical = typed(args.binary, text)
                 require(first == result and rendered == canonical, text)
@@ -226,15 +292,70 @@ def main():
                         require(r["diagnostic"]["code"] == "postgresql." + code, (text, code, r))
                     if tier == "contract":
                         require(result == r, text)
-                supplied = typed(args.binary, text, explicit)[0]
-                if sql.startswith(("CREATE SEQUENCE ", "CLUSTER ")) and code == "42601":
+                supplied, stable = typed(args.binary, text, explicit)
+                require(supplied == compact and stable == rendered and supplied["status"] in ("valid", "invalid"),
+                        ("compact", text, supplied))
+                checked = assurance(args.binary, text, "checked", explicit)
+                require(checked["status"] == ("checked" if supplied["status"] == "valid" else "rejected")
+                        and checked.get("diagnostic") == supplied.get("diagnostic") and
+                        checked.get("staticContract") == supplied.get("staticContract"), (text, checked))
+                if sql == "ALTER TYPE postgres.app.phase ADD VALUE 'qualified'":
+                    from check_enum_actions_cli import inspect
+                    inspect(supplied, dict(database="postgres", schema="app", name="phase",
+                                           edit=dict(add=dict(label="qualified", ifNotExists=False,
+                                                              placement=None))))
+                    require(code == "3F000", (text, code))
+                elif sql.startswith(("CREATE SEQUENCE ", "CLUSTER ")) and code == "42601":
                     require(supplied["status"] == "invalid" and
                             supplied["profile"] == "sqlean-pg16-utility-options-v0.1" and
                             supplied["diagnostic"]["code"] == "postgresql.42601", (text, supplied))
+                elif code == "42P19":
+                    # A recursive CTE name cannot supply the physical
+                    # DELETE target. The fresh server reports recursion first.
+                    target = sql.split()[2]
+                    plan = supplied["staticContract"]
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "select.missing_with_target" and
+                            plan["resolution"] == "closed-relations" and plan["binding"] == target and
+                            plan["missingRelation"] == [target] and not plan["obligations"], (text, supplied))
+                elif group == "STREAM" and code == "42P01":
+                    # Lack of a target rules out the command even when the
+                    # omitted program grant could fail first.
+                    proof = supplied["staticContract"]
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "copy.missing_relation" and
+                            supplied["refutation"] == "closed-copy-target" and
+                            proof["resolution"] == "closed-tables" and proof["channel"] == "program" and
+                            proof["missingRelation"] == [sql.split()[1]] and not proof["obligations"],
+                            (text, supplied))
+                elif group == "STREAM":
+                    # The protocol sibling preserves the native query error.
+                    # A relative destination can independently preclude the original transfer.
+                    reason = {"42601": "options", "22012": "destination"}.get(code, "lookup")
+                    require(supplied["staticContract"]["resolution"] == reason, (text, supplied))
+                    if reason == "lookup":
+                        transfer = supplied["utilityDestination"]
+                        require(supplied["status"] == "valid" and transfer["descriptorOnly"] and
+                                transfer["execution"] == "external" and supplied["catalogUnchanged"] and
+                                supplied["copyColumns"] == result["copyColumns"] == [] and
+                                supplied["copyOptions"] == result["copyOptions"], (text, supplied))
+                    else:
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "copy.impossible", (text, supplied))
                 else:
-                    require(supplied["status"] == "unsupported", ("explicit", text, supplied))
+                    compact_projection(group, sql, code, result, supplied)
                 with stock.fresh(conn) as db:
                     native(db, group, text, code, result, sibling)
+            records.append(dict(sqlSha256=sha(sql), canonicalSha256=sha(rendered), group=group,
+                                reference=code, fresh=first["status"], compact=compact["status"],
+                                diagnostic=compact.get("diagnostic", {}).get("code"),
+                                compactSha256=sha(json.dumps(compact, sort_keys=True))))
+    if args.report_json:
+        report = dict(serverVersion=160015, pairsSha256=PAIRS, binarySha256=digest(args.binary),
+                      postgresSha256=digest(args.local_bin / "postgres"), records=records,
+                      counts=Counter(r["compact"] for r in records))
+        args.report_json.parent.mkdir(parents=True, exist_ok=True)
+        args.report_json.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
     print(f"{len(LOCAL)} local, {len(PACKAGE)} extension, {len(ABSENT)} offline and {len(STREAM)} transfer pairs")
 
 

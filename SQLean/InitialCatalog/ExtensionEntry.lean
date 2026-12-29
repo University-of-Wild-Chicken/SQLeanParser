@@ -183,8 +183,11 @@ private def missingInput? (q : Advanced.Query) (tail : PLProgram) : Option Missi
   let .binary .and (.binary .and (.binary .and (.binary .eq _ (.literal (.text n))) _) _) _ := pred | none
   guard (path == restore && identifier n && identifier ext && q == joinQuery n ext)
   let [⟨none,⟨.named none t,[]⟩,.input⟩] := h.arguments | none
-  let [.source ⟨"MODULE_PATHNAME",some symbol⟩,.language "c",
+  let [.source ⟨library,some symbol⟩,.language "c",
     .property (.volatility "immutable"),.property (.strict true)] := clauses | none
+  -- An extension script can already have had MODULE_PATHNAME expanded.
+  -- In either spelling the parameter lookup below precedes library loading.
+  guard (library == "MODULE_PATHNAME" || library == "$libdir/" ++ ext)
   guard (identifier t && identifier h.name && !routineNames.contains h.name && h.name == symbol &&
     h == {
       name := h.name,schema := none,arguments := h.arguments,result := .scalar ⟨.json,[]⟩,

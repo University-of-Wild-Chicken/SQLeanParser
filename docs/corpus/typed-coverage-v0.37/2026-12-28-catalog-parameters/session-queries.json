@@ -1,0 +1,692 @@
+{
+  "assuranceChecks": 272,
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "driverSha256": "902157b37a47435131f862173daae0eba560d215c479ab4f2322b0400b122b5d",
+  "inputSha256": "cc9a0e68846de3f0b1c9ebb1916a2d484df23986c58a51a46fd716faa5dcea98",
+  "nativeSha256": "a3eedaba38c8e87de7d141d8cb88aba48d62e9b63583ed617a4b9f65b9553d2d",
+  "newlyDecided": 34,
+  "pairs": 44,
+  "pairsSha256": "159c24bf29221e1d62baa7f8f1d8c0c6dc62769d7525512097753212af52a67b",
+  "parameterReports": 8,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "previousSha256": "3fe9b728fae99c3b841b958eaad04672ac02dc4481431f441354438481adbfb4",
+  "records": [
+    {
+      "astSha256": "87df445c2d26ec2a921f722a90893898354c2f606a32b041ca1a96dcb35f26c4",
+      "canonical": "SELECT ((((((((((((CURRENT_USER = 'sqlean_test') AND (\"current_database\"() = 'postgres')) AND (\"current_setting\"('server_version_num') = '160015')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (\"current_setting\"('plpgsql.extra_errors') = 'none')) AND (\"current_setting\"('work_mem') = '4MB')) AND (NOT EXISTS (SELECT  FROM \"pg_event_trigger\"))) AND (NOT EXISTS (SELECT  FROM \"pg_extension\" WHERE (\"extname\" <> 'plpgsql')))) AND (NOT EXISTS (SELECT  FROM \"pg_collation\" WHERE (\"collnamespace\" IN (CAST('information_schema' AS \"regnamespace\"), CAST('public' AS \"regnamespace\")))))) AND ((SELECT COUNT(*) FROM \"pg_database\") = 3)) AND ((SELECT COUNT(*) FROM \"pg_database\" WHERE ((((((\"datname\" IN ('postgres', 'template0', 'template1')) AND (\"pg_encoding_to_char\"(\"encoding\") = 'UTF8')) AND (\"datcollate\" = 'C')) AND (\"datctype\" = 'C')) AND (\"datlocprovider\" = 'c')) AND (\"dattablespace\" = (SELECT \"oid\" FROM \"pg_tablespace\" WHERE (\"spcname\" = 'pg_default'))))) = 3));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": true,
+      "source": "SELECT current_user='sqlean_test' AND current_database()='postgres'\n          AND current_setting('server_version_num')='160015'\n          AND current_schemas(true)=ARRAY['pg_catalog','public']::name[] AND pg_my_temp_schema()=0\n          AND current_setting('plpgsql.extra_errors')='none' AND current_setting('work_mem')='4MB'\n          AND NOT EXISTS(SELECT FROM pg_event_trigger)\n          AND NOT EXISTS(SELECT FROM pg_extension WHERE extname<>'plpgsql')\n          AND NOT EXISTS(SELECT FROM pg_collation WHERE collnamespace IN\n            ('information_schema'::regnamespace,'public'::regnamespace))\n          AND (SELECT count(*) FROM pg_database)=3\n          AND (SELECT count(*) FROM pg_database WHERE datname IN ('postgres','template0','template1')\n            AND pg_encoding_to_char(encoding)='UTF8' AND datcollate='C' AND datctype='C'\n            AND datlocprovider='c' AND dattablespace=(SELECT oid FROM pg_tablespace WHERE spcname='pg_default'))=3",
+      "sqlstate": "00000",
+      "statementSha256": "3c5c3c5cc491bd962f2ee9e4d2ad975b2cddf83aef0c0453e32ddd2b163c019b"
+    },
+    {
+      "astSha256": "3bfa66c6b68e1527136d6a71f6bd61f737c9ffd84048e7171b3b8a408a3a1a54",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE);",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": true,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true)",
+      "sqlstate": "00000",
+      "statementSha256": "6d909a4c92605589b9eb8cc994fe8b69bfb04dfc11de88c1c6eb88b501d2d08a"
+    },
+    {
+      "astSha256": "a97a9cb6fff8b1a6764c82bd1c95b53023b57529cb8d79f7fbc2f708f92c2ffc",
+      "canonical": "SELECT ((((((((\"current_database\"() = 'postgres') AND (CURRENT_USER = 'sqlean_test')) AND (\"current_setting\"('server_version_num') = '160015')) AND (\"current_setting\"('server_encoding') = 'UTF8')) AND (\"current_setting\"('check_function_bodies') = 'on')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (NOT EXISTS (SELECT  FROM \"pg_type\" WHERE (\"typnamespace\" = CAST('public' AS \"regnamespace\")))));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": true,
+      "source": "SELECT current_database()='postgres' AND current_user='sqlean_test'\n             AND current_setting('server_version_num')='160015'\n             AND current_setting('server_encoding')='UTF8' AND current_setting('check_function_bodies')='on'\n             AND current_schemas(true)=ARRAY['pg_catalog','public']::name[] AND pg_my_temp_schema()=0\n             AND NOT EXISTS(SELECT FROM pg_type WHERE typnamespace='public'::regnamespace)",
+      "sqlstate": "00000",
+      "statementSha256": "d569d0204361be3743abac67b041fa7e66b381a54c20c4057938287e5c6376a8"
+    },
+    {
+      "astSha256": "d45e200fb472b4d7715616900356773b123fccf4f07fe3ad805ca1b1c067baa6",
+      "canonical": "SELECT ((((((((\"current_database\"() = 'postgres') AND (CURRENT_USER = 'sqlean_test')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (\"current_setting\"('allow_system_table_mods') = 'off')) AND (NOT EXISTS (SELECT  FROM \"pg_event_trigger\"))) AND (NOT EXISTS (SELECT  FROM \"pg_extension\" WHERE (\"extname\" <> 'plpgsql')))) AND (NOT EXISTS (SELECT  FROM \"pg_class\" WHERE (\"relnamespace\" = CAST('public' AS \"regnamespace\")))));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": true,
+      "source": "SELECT current_database()='postgres' AND current_user='sqlean_test'\n        AND current_schemas(true)=ARRAY['pg_catalog','public']::name[] AND pg_my_temp_schema()=0\n        AND current_setting('allow_system_table_mods')='off' AND NOT EXISTS(SELECT FROM pg_event_trigger)\n        AND NOT EXISTS(SELECT FROM pg_extension WHERE extname<>'plpgsql')\n        AND NOT EXISTS(SELECT FROM pg_class WHERE relnamespace='public'::regnamespace)",
+      "sqlstate": "00000",
+      "statementSha256": "e3d28e0b0bff83dbb9d22b39765829204f1523d5c1087e97327ee9d761db71b8"
+    },
+    {
+      "astSha256": "1aa27543832f4e1b62368b06b65af570f7d6e85bb3c0f0cc81629137ddee4f50",
+      "canonical": "SELECT ((((((((((\"current_setting\"('server_version_num') = '160015') AND (CURRENT_USER = 'sqlean_test')) AND (\"current_database\"() = 'postgres')) AND (\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[]))) AND (\"pg_my_temp_schema\"() = 0)) AND (NOT EXISTS (SELECT  FROM \"pg_class\" WHERE (\"relnamespace\" = CAST('public' AS \"regnamespace\"))))) AND \"pg_has_role\"('pg_write_server_files', 'USAGE')) AND \"pg_has_role\"('pg_execute_server_program', 'USAGE')) AND \"has_table_privilege\"('pg_catalog.pg_class', 'SELECT')) AND (SELECT ((\"relkind\" = 'r') AND (NOT \"relrowsecurity\")) FROM \"pg_class\" WHERE (\"oid\" = CAST('pg_class' AS \"regclass\"))));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": true,
+      "source": "SELECT current_setting('server_version_num')='160015' AND current_user='sqlean_test'\n          AND current_database()='postgres' AND current_schemas(true)=ARRAY['pg_catalog','public']::name[]\n          AND pg_my_temp_schema()=0 AND NOT EXISTS(SELECT FROM pg_class WHERE relnamespace='public'::regnamespace)\n          AND pg_has_role('pg_write_server_files','USAGE') AND pg_has_role('pg_execute_server_program','USAGE')\n          AND has_table_privilege('pg_catalog.pg_class','SELECT')\n          AND (SELECT relkind='r' AND NOT relrowsecurity FROM pg_class WHERE oid='pg_class'::regclass)",
+      "sqlstate": "00000",
+      "statementSha256": "ffad9b4eeab2a2bb75f872b78e0e9459846dd27ef6e8ff7ea02ba4dff7c2c902"
+    },
+    {
+      "astSha256": "df143f5dd302da285680c7cdc3b44092be410803d0000bee8e433c6711dc5103",
+      "canonical": "SELECT \"pg_catalog\".\"current_schemas\"(FALSE) AS \"c\", \"pg_catalog\".\"pg_my_temp_schema\"() AS \"c\";",
+      "collations": [
+        "C",
+        null
+      ],
+      "fields": [
+        [
+          "c",
+          1003
+        ],
+        [
+          "c",
+          26
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_catalog.current_schemas(false) AS c, pg_catalog.pg_my_temp_schema() AS c",
+      "sqlstate": "00000",
+      "statementSha256": "2da78cbf2919c8c87960d94bb2c84cae4c24b85888d35a79443f9df6f628a446"
+    },
+    {
+      "astSha256": "4f56d81dcdc5a72591b7621f4f525693baed563f03ee5170a732618e1d49828c",
+      "canonical": "SELECT ((\"pg_my_temp_schema\"() = 0) AND (\"current_database\"() = 'postgres'));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema()=0 AND current_database()='postgres'",
+      "sqlstate": "00000",
+      "statementSha256": "1375ff01e14f847386533ce4a01d110f097f76742283110ee9adaeb05bb910bf"
+    },
+    {
+      "astSha256": "44be699cbc61bed22df01201c752a46e4eca0ce1894c2e9f82b6ddeed367a86b",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE), \"current_setting\"('server_encoding'), CURRENT_USER;",
+      "collations": [
+        null,
+        "C",
+        "default",
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "current_setting",
+          25
+        ],
+        [
+          "current_user",
+          19
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true), current_setting('server_encoding'), current_user",
+      "sqlstate": "00000",
+      "statementSha256": "c3e7b16373aec158df9b82229ce316d14f99fecb21a8fe2fb3969e91686eb715"
+    },
+    {
+      "astSha256": "12e46fab4822cfba07cf201c080bb9bcfa09f884a4c00e808f7c2d2f11e40df3",
+      "canonical": "SELECT \"current_schemas\"(FALSE), \"pg_my_temp_schema\"(7);",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT current_schemas(false), pg_my_temp_schema(7)",
+      "sqlstate": "42883",
+      "statementSha256": "79bd8a08d5d015a2bb9495f22a54aa2a2c4c605cdb1d5aa772f88b0e111ac5be"
+    },
+    {
+      "astSha256": "87656b1dcef8cbfad072735cfc7dc82f97195c0e57b1ec52d200524acd54072d",
+      "canonical": "SELECT \"pg_my_temp_schema\"(1), \"current_schemas\"(FALSE);",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(1), current_schemas(false)",
+      "sqlstate": "42883",
+      "statementSha256": "7c57652730ef9b78fb5f53167e1a1d2efbd61566085ad46e99bba9f055dd2bf0"
+    },
+    {
+      "astSha256": "f275952650b64c208c38709be5199e2bd30fa3c8cddfce7aedc9ae6628dcfdc2",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(FALSE) WHERE (\"current_database\"() = 'postgres');",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(false) WHERE current_database()='postgres'",
+      "sqlstate": "00000",
+      "statementSha256": "df879572c1a9d3189cd9382492246a6162e81797bec9f84f2f8c530c27313146"
+    },
+    {
+      "astSha256": "b0daf9998a912de453cdaf8bf7a6d9e2514cdbae84cff0943657ae7f8ba64c94",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(FALSE) WHERE ((\"current_database\"() = 'postgres') AND (CURRENT_USER = 'user'));",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(false) WHERE current_database()='postgres' AND current_user='user'",
+      "sqlstate": "00000",
+      "statementSha256": "f3aeba71737039dda3642fa823fef0531e178764d15376b788830e320eeb83c9"
+    },
+    {
+      "astSha256": "bd9964733edf1ece6d644d4f0b687d56678826c9cf4d9249a75f540b850bcc0f",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(FALSE) WHERE FALSE;",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(false) WHERE false",
+      "sqlstate": "00000",
+      "statementSha256": "ed41f03f74489430abe1506a6d41b68c362524fcbe32a93593c8039f40138a21"
+    },
+    {
+      "astSha256": "50f4d0fee5e27e354f7e713632ea8ef182db9113e81cf54944392bd2faf89193",
+      "canonical": "SELECT ((NOT (\"current_database\"() = 'outside')) OR (\"pg_my_temp_schema\"() IS NULL));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": false,
+      "source": "SELECT NOT (current_database()='outside') OR pg_my_temp_schema() IS NULL",
+      "sqlstate": "00000",
+      "statementSha256": "579c2e85b40bfbcba44283372f77ec32d3bb7e98f1788cd64e99a70110a34e2b"
+    },
+    {
+      "astSha256": "6b9f87f59b4dfa713ef975cc59c59517c3e765ebf5bf9f356cf6d885d4aac5bd",
+      "canonical": "SELECT \"pg_my_temp_schema\"(1), \"current_setting\"('version');",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(1),current_setting('version')",
+      "sqlstate": "42883",
+      "statementSha256": "a828eb0ed5eb38b43ee42304987b7306ab82244781ba9ed12ada36057192f2bd"
+    },
+    {
+      "astSha256": "9d744b395d8a957e5e1098515da18cd0d97346c8ed68c89b2cc4818d480777a6",
+      "canonical": "SELECT \"current_schemas\"(TRUE), \"pg_my_temp_schema\"(), NULL;",
+      "collations": [
+        "C",
+        null,
+        "default"
+      ],
+      "fields": [
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "?column?",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT current_schemas(true), pg_my_temp_schema(), NULL",
+      "sqlstate": "00000",
+      "statementSha256": "378189b7c79a78d35c5ea58ba93c93aa057b9622a5d0bdc54e2f6b3c653d9928"
+    },
+    {
+      "astSha256": "712e66177c48a52ae7ceb1f8c53e98d284e5093ce44d8b0c4e010f4f1f1f69ce",
+      "canonical": "SELECT \"current_schemas\"(TRUE), \"pg_my_temp_schema\"(), \"current_setting\"('server_version_num');",
+      "collations": [
+        "C",
+        null,
+        "default"
+      ],
+      "fields": [
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_setting",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT current_schemas(true), pg_my_temp_schema(), current_setting('server_version_num')",
+      "sqlstate": "00000",
+      "statementSha256": "9f24159925f5c87245118236903335591ac37bb3bf8cfda8ae9b176c6d1b73bd"
+    },
+    {
+      "astSha256": "eda41de2b792a500e54b76fffb7018c8496cfad335f064be82afe006d718c670",
+      "canonical": "SELECT (((\"pg_my_temp_schema\"() = 0) AND (\"current_database\"() = 'postgres')) AND (\"current_setting\"('server_encoding') = 'UTF8'));",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema()=0 AND current_database()='postgres' AND current_setting('server_encoding')='UTF8'",
+      "sqlstate": "00000",
+      "statementSha256": "a3b986dd5824dc3c6bac65b1bade1544e015c2d148c0b959224d2b1e6715a09d"
+    },
+    {
+      "astSha256": "b53a3d6cc7c50d7d434432d32fcb620fde5c6451aa467e0ab264f9e97c942ccf",
+      "canonical": "SELECT \"current_schemas\"(FALSE), \"pg_my_temp_schema\"(), CAST('x' AS NAME);",
+      "collations": [
+        "C",
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "name",
+          19
+        ]
+      ],
+      "original": false,
+      "source": "SELECT current_schemas(false), pg_my_temp_schema(), 'x'::name",
+      "sqlstate": "00000",
+      "statementSha256": "4a7d8c580c69dcc40491dfe8ad9f0837d4adbfae230b943d864481c98d2ed173"
+    },
+    {
+      "astSha256": "a57d89899f1d35d997e0594a69994f4fe614fa934a244e999fe8b7a2c3eb6d96",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) ORDER BY 1 ASC;",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) ORDER BY 1",
+      "sqlstate": "00000",
+      "statementSha256": "df427e1cb811a800ac5d9f457cd5588f1e41cccf485390603bb1b62e91214baf"
+    },
+    {
+      "astSha256": "85250c8a6a5621ec971b837c49c2dfef71cb818c5be72ae5443afc200f7a10e1",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(1);",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(1)",
+      "sqlstate": "42883",
+      "statementSha256": "bf27664f767fa0314361d6813abacd1aef79a44b7fc92ba69233260e0acebe36"
+    },
+    {
+      "astSha256": "994bcb8dd1cbd95d9f3ba3e041307c8c80ea20c64edfd8c0aa6d37b69ae4c2c3",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) LIMIT 1;",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) LIMIT 1",
+      "sqlstate": "00000",
+      "statementSha256": "2dbb7500c650be13ebdeb8ac578bc7864ea7995a98fc281d2ae639d1cab7d60a"
+    },
+    {
+      "astSha256": "76a53fa276980efa5f5384a367a5ca66f8f40704d1a72549142d7606cae7772c",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) WHERE (1 = 1);",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) WHERE 1=1",
+      "sqlstate": "00000",
+      "statementSha256": "dd691ab86bbfebc578c1bc966b49572da34d1c5f1f3c16e4a989a6419417b5a9"
+    },
+    {
+      "astSha256": "cca913961659ebfec2a20aa0cf99d968e5bbefde896e9ef998c1b3e5d66fc122",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) ORDER BY 3 ASC;",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) ORDER BY 3",
+      "sqlstate": "42P10",
+      "statementSha256": "b1754953de61e3808cbb6c2288c41a498a0ef687148bf3474597ce2b69b09756"
+    },
+    {
+      "astSha256": "7a29c41e277d48971f3f72ec6d9b533a18b1a89fb5e1775973603c9f0bb741d5",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) ORDER BY 0 ASC;",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) ORDER BY 0",
+      "sqlstate": "42P10",
+      "statementSha256": "ac58f551e468eb11ba5a2d90b9af33b5b4f3d60c704bef627dc6dbda02d6f238"
+    },
+    {
+      "astSha256": "a59137572f251510b6b35ad2958deb3dfa456a9f488ad21afe5e217308bffd94",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) ORDER BY 2 DESC NULLS LAST, 1 ASC LIMIT 5 OFFSET 1;",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) ORDER BY 2 DESC NULLS LAST, 1 LIMIT 5 OFFSET 1",
+      "sqlstate": "00000",
+      "statementSha256": "e1cae2984a7cdaec4cccfb3eba4eb661fb11813fd75357745d92395dd77ca4fa"
+    },
+    {
+      "astSha256": "81323c453897535dd87a007c20b56b6c03b195f8943b18a2cfd78c0e6bd50daa",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) OFFSET 1 LIMIT 2;",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) OFFSET 1 LIMIT 2",
+      "sqlstate": "00000",
+      "statementSha256": "5c4225bce7875259b50a34e3e3403e63731bee25185b326a63d5bed87f58f9b9"
+    },
+    {
+      "astSha256": "892c4045a906eb631797fe4365c7037b915f86563f48dc52b83d296e7cf6b55c",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) WHERE (\"pg_my_temp_schema\"() = 0);",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) WHERE pg_my_temp_schema() = 0",
+      "sqlstate": "00000",
+      "statementSha256": "00ee1e519da3a33c2b4b3135da25405471b95d50643480bd7910cec32d211af2"
+    },
+    {
+      "astSha256": "bbd75e967a92776a628a51ec1be177e9d90b2aff562e0849aca4e85187283897",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(TRUE) WHERE (\"current_setting\"('server_version_num') = '160015');",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(true) WHERE current_setting('server_version_num') = '160015'",
+      "sqlstate": "00000",
+      "statementSha256": "e02e03f5b3fd4309b8ee95f6c6e877921408393ca18632b5a7106f6dae37f62f"
+    },
+    {
+      "astSha256": "4c7046c58d82d6060b3943600c19ae6cc70eb55f40c76707208d4f6bf44e6d06",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_setting\"('a', 'b', 'c');",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_setting('a','b','c')",
+      "sqlstate": "42883",
+      "statementSha256": "42ab0ac6f41042fe2262cf6632a9d1fbee5314c7e8cc2efe6c8c653fd92afc93"
+    },
+    {
+      "astSha256": "a586f669baa842771aa8f71c4cae26f716312886d99d09bcff9bd20f86caf733",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"(FALSE) WHERE TRUE;",
+      "collations": [
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "current_schemas",
+          1003
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_my_temp_schema(), current_schemas(false) WHERE true",
+      "sqlstate": "00000",
+      "statementSha256": "61effb7fa12e794ee4af3a1cef5889a6fd1269f41fae70615deaf8db6b7fa334"
+    },
+    {
+      "astSha256": "1812f947561720c78db20c9e81924d330135087a60236a460cf7396dfa76196e",
+      "canonical": "SELECT \"pg_catalog\".\"current_schemas\"(FALSE), \"pg_catalog\".\"pg_my_temp_schema\"(), (SELECT ('x' COLLATE \"C\") FROM \"pg_database\") AS \"db\" WHERE FALSE ORDER BY 1 ASC;",
+      "collations": [
+        "C",
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "db",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_catalog.current_schemas(false), pg_catalog.pg_my_temp_schema(), (SELECT 'x' COLLATE \"C\" FROM pg_database) AS db WHERE false ORDER BY 1",
+      "sqlstate": "00000",
+      "statementSha256": "4f8a49edf8d2957e047fb8b28bf5ba47c6084dbf2d6eb6ab67ebe576fa8ad55b"
+    },
+    {
+      "astSha256": "7867d38b2fb702e7c290572a06f4ea9a473b72ed63fb95570644e2cee1a0147a",
+      "canonical": "SELECT \"pg_catalog\".\"current_schemas\"(FALSE), \"pg_catalog\".\"pg_my_temp_schema\"(), (SELECT CAST(\"datname\" AS TEXT) FROM \"pg_database\" LIMIT 1) AS \"db\" WHERE FALSE ORDER BY 1 ASC;",
+      "collations": [
+        "C",
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "db",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_catalog.current_schemas(false), pg_catalog.pg_my_temp_schema(), (SELECT datname::text FROM pg_database LIMIT 1) AS db WHERE false ORDER BY 1",
+      "sqlstate": "00000",
+      "statementSha256": "0fb263339ecde6a8ae0d457296f90530ebd0fa208486af2a80e5926c4181b391"
+    },
+    {
+      "astSha256": "067def20588174079c5b88cd5205b5103331ff944003f733d6bac5f1cc2ebf46",
+      "canonical": "SELECT \"pg_catalog\".\"current_schemas\"(FALSE), \"pg_catalog\".\"pg_my_temp_schema\"(), \"current_setting\"(CURRENT_USER, TRUE) AS \"db\" WHERE FALSE ORDER BY 1 ASC;",
+      "collations": [
+        "C",
+        null,
+        "C"
+      ],
+      "fields": [
+        [
+          "current_schemas",
+          1003
+        ],
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "db",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_catalog.current_schemas(false), pg_catalog.pg_my_temp_schema(), current_setting(current_user,true) AS db WHERE false ORDER BY 1",
+      "sqlstate": "00000",
+      "statementSha256": "65c8d89d76dbe7abd2308e3a1ae6cbb1126816a3df0b79ff60f27be2f850295f"
+    }
+  ],
+  "retainedReports": 120,
+  "retainedSha256": "f5c7c25e0415519621c92551dcde81848bacf4b326d51a9f34bc7afa4c240950",
+  "serverVersion": 160015,
+  "states": {
+    "00000": 27,
+    "42883": 5,
+    "42P10": 2
+  }
+}

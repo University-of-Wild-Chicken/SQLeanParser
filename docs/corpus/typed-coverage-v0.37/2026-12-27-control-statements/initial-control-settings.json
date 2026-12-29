@@ -1,0 +1,3369 @@
+{
+  "binarySha256": "d8f46084ca0fd8f63edc541ce97fbbcb7b9f1d1af587f4fee1e5928b31d082a9",
+  "compact": 36,
+  "controls": 14,
+  "default": 43,
+  "driverSha256": "cacf09b555b9ca7980665d1063e03d0b8b6add4e820c83f387c96459de07ec38",
+  "inputs": 43,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "before": "UTC",
+      "canonical": "SET SESSION TIME ZONE INTERVAL 'bogus_8' HOUR;",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "interval-input",
+        "scope": "session",
+        "sqlstate": "22007"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET SESSION TIME ZONE INTERVAL 'bogus_8' HOUR",
+      "sqlstate": "22007"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '.';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE '.'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '0xAp0';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "<+10>-10",
+          "overridden": true
+        },
+        "display": "<+10>-10",
+        "key": "timezone",
+        "onCommit": {
+          "display": "<+10>-10",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "<+10>-10",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "<+10>-10",
+          "overridden": true
+        },
+        "display": "<+10>-10",
+        "key": "timezone",
+        "onCommit": {
+          "display": "<+10>-10",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "<+10>-10",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "<+10>-10",
+      "key": "timezone",
+      "sql": "SET TIME ZONE '0xAp0'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '1.5 ';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE '1.5 '",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '1e-';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE '1e-'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '1e-101';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "<+00>-00",
+          "overridden": true
+        },
+        "display": "<+00>-00",
+        "key": "timezone",
+        "onCommit": {
+          "display": "<+00>-00",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "<+00>-00",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "<+00>-00",
+          "overridden": true
+        },
+        "display": "<+00>-00",
+        "key": "timezone",
+        "onCommit": {
+          "display": "<+00>-00",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "<+00>-00",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "<+00>-00",
+      "key": "timezone",
+      "sql": "SET TIME ZONE '1e-101'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '1e9999999999';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE '1e9999999999'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE 'Invalid/City';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE 'Invalid/City'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE 'UTC+2';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC+2",
+          "overridden": true
+        },
+        "display": "UTC+2",
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC+2",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "UTC+2",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC+2",
+          "overridden": true
+        },
+        "display": "UTC+2",
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC+2",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "UTC+2",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "UTC+2",
+      "key": "timezone",
+      "sql": "SET TIME ZONE 'UTC+2'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE 'unknown_zone';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE 'unknown_zone'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "",
+      "canonical": "SET \"application_name\" FROM CURRENT;",
+      "compact": {
+        "before": {
+          "display": "",
+          "overridden": false
+        },
+        "current": {
+          "display": "",
+          "overridden": true
+        },
+        "display": "",
+        "key": "application_name",
+        "onCommit": {
+          "display": "",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "",
+          "overridden": true
+        },
+        "reset": {
+          "display": "",
+          "overridden": false
+        },
+        "rule": "current-application",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "",
+          "overridden": false
+        },
+        "current": {
+          "display": "",
+          "overridden": true
+        },
+        "display": "",
+        "key": "application_name",
+        "onCommit": {
+          "display": "",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "",
+          "overridden": true
+        },
+        "reset": {
+          "display": "",
+          "overridden": false
+        },
+        "rule": "current-application",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "",
+      "key": "application_name",
+      "sql": "SET application_name FROM CURRENT",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "",
+      "canonical": "SET \"application_name\" TO 'db=test';",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "",
+          "overridden": false
+        },
+        "current": {
+          "display": "db=test",
+          "overridden": true
+        },
+        "display": "db=test",
+        "key": "application_name",
+        "onCommit": {
+          "display": "db=test",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "db=test",
+          "overridden": true
+        },
+        "reset": {
+          "display": "",
+          "overridden": false
+        },
+        "rule": "application-name",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "db=test",
+      "key": "application_name",
+      "sql": "SET application_name TO 'db=test'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "ISO, MDY",
+      "canonical": "SET \"datestyle\" TO 'default, ISO';",
+      "compact": {
+        "before": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "current": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "display": "ISO, MDY",
+        "key": "datestyle",
+        "onCommit": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "reset": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "rule": "legacy-date-style",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "current": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "display": "ISO, MDY",
+        "key": "datestyle",
+        "onCommit": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "reset": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "rule": "legacy-date-style",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "ISO, MDY",
+      "key": "datestyle",
+      "sql": "SET datestyle TO 'default, ISO'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "ISO, MDY",
+      "canonical": "SET \"datestyle\" TO 'euro';",
+      "compact": {
+        "before": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "current": {
+          "display": "ISO, DMY",
+          "overridden": true
+        },
+        "display": "ISO, DMY",
+        "key": "datestyle",
+        "onCommit": {
+          "display": "ISO, DMY",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "ISO, DMY",
+          "overridden": true
+        },
+        "reset": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "rule": "legacy-date-style",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "current": {
+          "display": "ISO, DMY",
+          "overridden": true
+        },
+        "display": "ISO, DMY",
+        "key": "datestyle",
+        "onCommit": {
+          "display": "ISO, DMY",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "ISO, DMY",
+          "overridden": true
+        },
+        "reset": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "rule": "legacy-date-style",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "ISO, DMY",
+      "key": "datestyle",
+      "sql": "SET datestyle TO 'euro'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "pg_catalog.english",
+      "canonical": "SET \"default_text_search_config\" TO 'missing_test_config';",
+      "compact": {
+        "before": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "current": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "display": null,
+        "key": "default_text_search_config",
+        "onCommit": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "reset": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "rule": "missing-text-configuration",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "current": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "display": null,
+        "key": "default_text_search_config",
+        "onCommit": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "reset": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "rule": "missing-text-configuration",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "default_text_search_config",
+      "sql": "SET default_text_search_config=missing_test_config",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"geqo_seed\" TO '1e-3';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0.001",
+          "overridden": true
+        },
+        "display": "0.001",
+        "key": "geqo_seed",
+        "onCommit": {
+          "display": "0.001",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "0.001",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "unit-real",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0.001",
+          "overridden": true
+        },
+        "display": "0.001",
+        "key": "geqo_seed",
+        "onCommit": {
+          "display": "0.001",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "0.001",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "unit-real",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "0.001",
+      "key": "geqo_seed",
+      "sql": "SET geqo_seed TO '1e-3'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"idle_in_transaction_session_timeout\" TO '.25d';",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "6h",
+          "overridden": true
+        },
+        "display": "6h",
+        "key": "idle_in_transaction_session_timeout",
+        "onCommit": {
+          "display": "6h",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "6h",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "6h",
+      "key": "idle_in_transaction_session_timeout",
+      "sql": "SET idle_in_transaction_session_timeout TO '.25d'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"idle_in_transaction_session_timeout\" TO '1h';",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "1h",
+          "overridden": true
+        },
+        "display": "1h",
+        "key": "idle_in_transaction_session_timeout",
+        "onCommit": {
+          "display": "1h",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1h",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "1h",
+      "key": "idle_in_transaction_session_timeout",
+      "sql": "SET idle_in_transaction_session_timeout TO '1h'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"idle_session_timeout\" TO '1.5h';",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "90min",
+          "overridden": true
+        },
+        "display": "90min",
+        "key": "idle_session_timeout",
+        "onCommit": {
+          "display": "90min",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "90min",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "90min",
+      "key": "idle_session_timeout",
+      "sql": "SET idle_session_timeout TO '1.5h'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"idle_session_timeout\" TO '2d';",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "2d",
+          "overridden": true
+        },
+        "display": "2d",
+        "key": "idle_session_timeout",
+        "onCommit": {
+          "display": "2d",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "2d",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "2d",
+      "key": "idle_session_timeout",
+      "sql": "SET idle_session_timeout TO '2d'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "C",
+      "canonical": "SET \"lc_numeric\" TO 'C.UTF-8';",
+      "compact": {
+        "before": {
+          "display": "C",
+          "overridden": false
+        },
+        "current": {
+          "display": "C.UTF-8",
+          "overridden": true
+        },
+        "display": "C.UTF-8",
+        "key": "lc_numeric",
+        "onCommit": {
+          "display": "C.UTF-8",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "C.UTF-8",
+          "overridden": true
+        },
+        "reset": {
+          "display": "C",
+          "overridden": false
+        },
+        "rule": "numeric-locale",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "C",
+          "overridden": false
+        },
+        "current": {
+          "display": "C.UTF-8",
+          "overridden": true
+        },
+        "display": "C.UTF-8",
+        "key": "lc_numeric",
+        "onCommit": {
+          "display": "C.UTF-8",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "C.UTF-8",
+          "overridden": true
+        },
+        "reset": {
+          "display": "C",
+          "overridden": false
+        },
+        "rule": "numeric-locale",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "C.UTF-8",
+      "key": "lc_numeric",
+      "sql": "SET lc_numeric = 'C.UTF-8'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"lock_timeout\" TO '+.1ms';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "lock_timeout",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "lock_timeout",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "lock_timeout",
+      "sql": "SET lock_timeout TO '+.1ms'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"lock_timeout\" TO 'oops';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "lock_timeout",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "lock_timeout",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "lock_timeout",
+      "sql": "SET lock_timeout TO 'oops'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "none",
+      "canonical": "SET \"plpgsql\".\"extra_warnings\" TO 'stricter';",
+      "compact": {
+        "before": {
+          "display": "none",
+          "overridden": false
+        },
+        "current": {
+          "display": "none",
+          "overridden": false
+        },
+        "display": null,
+        "key": "plpgsql.extra_warnings",
+        "onCommit": {
+          "display": "none",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "none",
+          "overridden": false
+        },
+        "reset": {
+          "display": "none",
+          "overridden": false
+        },
+        "rule": "unknown-plpgsql-check",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "none",
+          "overridden": false
+        },
+        "current": {
+          "display": "none",
+          "overridden": false
+        },
+        "display": null,
+        "key": "plpgsql.extra_warnings",
+        "onCommit": {
+          "display": "none",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "none",
+          "overridden": false
+        },
+        "reset": {
+          "display": "none",
+          "overridden": false
+        },
+        "rule": "unknown-plpgsql-check",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "plpgsql.extra_warnings",
+      "sql": "SET plpgsql.extra_warnings TO 'stricter'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "",
+      "canonical": "SET \"restrict_nonsystem_relation_kind\" TO 'v\u00efew';",
+      "compact": {
+        "before": {
+          "display": "",
+          "overridden": false
+        },
+        "current": {
+          "display": "",
+          "overridden": false
+        },
+        "display": null,
+        "key": "restrict_nonsystem_relation_kind",
+        "onCommit": {
+          "display": "",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "",
+          "overridden": false
+        },
+        "reset": {
+          "display": "",
+          "overridden": false
+        },
+        "rule": "unknown-relation-kind",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "",
+          "overridden": false
+        },
+        "current": {
+          "display": "",
+          "overridden": false
+        },
+        "display": null,
+        "key": "restrict_nonsystem_relation_kind",
+        "onCommit": {
+          "display": "",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "",
+          "overridden": false
+        },
+        "reset": {
+          "display": "",
+          "overridden": false
+        },
+        "rule": "unknown-relation-kind",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "restrict_nonsystem_relation_kind",
+      "sql": "SET restrict_nonsystem_relation_kind = 'v\u00efew'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"statement_timeout\" TO '1m';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "statement_timeout",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "statement_timeout",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "integer-timeout",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "statement_timeout",
+      "sql": "SET statement_timeout TO '1m'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"vacuum_cost_delay\" TO '40.0001ms';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "40ms",
+          "overridden": true
+        },
+        "display": "40ms",
+        "key": "vacuum_cost_delay",
+        "onCommit": {
+          "display": "40ms",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "40ms",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "real-milliseconds",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "40ms",
+          "overridden": true
+        },
+        "display": "40ms",
+        "key": "vacuum_cost_delay",
+        "onCommit": {
+          "display": "40ms",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "40ms",
+          "overridden": true
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "real-milliseconds",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "40ms",
+      "key": "vacuum_cost_delay",
+      "sql": "SET vacuum_cost_delay TO '40.0001ms'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '  2MB  ';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "display": "2MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "display": "2MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "2MB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '  2MB  '",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '+.1MB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO '+.1MB'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '-1MB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO '-1MB'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '0.1MB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "102kB",
+          "overridden": true
+        },
+        "display": "102kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "102kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "102kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "102kB",
+          "overridden": true
+        },
+        "display": "102kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "102kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "102kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "102kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '0.1MB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '0100';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "64kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '0100'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '1.234GB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1264MB",
+          "overridden": true
+        },
+        "display": "1264MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1264MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1264MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1264MB",
+          "overridden": true
+        },
+        "display": "1264MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1264MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1264MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "1264MB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '1.234GB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '1.5MB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1536kB",
+          "overridden": true
+        },
+        "display": "1536kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1536kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1536kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1536kB",
+          "overridden": true
+        },
+        "display": "1536kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1536kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1536kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "1536kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '1.5MB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '1M';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO '1M'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '1e2';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "100kB",
+          "overridden": true
+        },
+        "display": "100kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "100kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "100kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "100kB",
+          "overridden": true
+        },
+        "display": "100kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "100kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "100kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "100kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '1e2'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '2 MB';",
+      "compact": null,
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "display": "2MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "2MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "2MB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '2 MB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '2mb';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO '2mb'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '63.5kB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "64kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '63.5kB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '65023B';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO '65023B'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '65024B';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "64kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "64kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '65024B'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO 'wrong';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO 'wrong'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO 1.25e3;",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1250kB",
+          "overridden": true
+        },
+        "display": "1250kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1250kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1250kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1250kB",
+          "overridden": true
+        },
+        "display": "1250kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1250kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1250kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "1250kB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO 1.25e3",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET LOCAL \"work_mem\" TO '64.5kB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": "64kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "display": "64kB",
+      "key": "work_mem",
+      "sql": "SET LOCAL work_mem TO '64.5kB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET SESSION \"work_mem\" TO '65.5kB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "66kB",
+          "overridden": true
+        },
+        "display": "66kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "66kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "66kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "session",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "66kB",
+          "overridden": true
+        },
+        "display": "66kB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "66kB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "66kB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "session",
+        "sqlstate": "00000"
+      },
+      "display": "66kB",
+      "key": "work_mem",
+      "sql": "SET SESSION work_mem TO '65.5kB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '2.0TB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "display": null,
+        "key": "work_mem",
+        "onCommit": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "work_mem",
+      "sql": "SET work_mem TO '2.0TB'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "4MB",
+      "canonical": "SET \"work_mem\" TO '1.5005GB';",
+      "compact": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1537MB",
+          "overridden": true
+        },
+        "display": "1537MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1537MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1537MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "current": {
+          "display": "1537MB",
+          "overridden": true
+        },
+        "display": "1537MB",
+        "key": "work_mem",
+        "onCommit": {
+          "display": "1537MB",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "1537MB",
+          "overridden": true
+        },
+        "reset": {
+          "display": "4MB",
+          "overridden": false
+        },
+        "rule": "integer-memory",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "1537MB",
+      "key": "work_mem",
+      "sql": "SET work_mem TO '1.5005GB'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"geqo_seed\" TO '1.0001';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "geqo_seed",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "unit-real",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "geqo_seed",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "unit-real",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "geqo_seed",
+      "sql": "SET geqo_seed TO '1.0001'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "0",
+      "canonical": "SET LOCAL \"geqo_seed\" TO '3e-4';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": "0.0003",
+        "key": "geqo_seed",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "unit-real",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": "0.0003",
+        "key": "geqo_seed",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "unit-real",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "display": "0.0003",
+      "key": "geqo_seed",
+      "sql": "SET LOCAL geqo_seed TO '3e-4'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "0",
+      "canonical": "SET \"vacuum_cost_delay\" TO '100.0006ms';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "vacuum_cost_delay",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "real-milliseconds",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": null,
+        "key": "vacuum_cost_delay",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "real-milliseconds",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "vacuum_cost_delay",
+      "sql": "SET vacuum_cost_delay TO '100.0006ms'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "0",
+      "canonical": "SET LOCAL \"vacuum_cost_delay\" TO '8.0001ms';",
+      "compact": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": "8ms",
+        "key": "vacuum_cost_delay",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "real-milliseconds",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "0",
+          "overridden": false
+        },
+        "current": {
+          "display": "0",
+          "overridden": false
+        },
+        "display": "8ms",
+        "key": "vacuum_cost_delay",
+        "onCommit": {
+          "display": "0",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "0",
+          "overridden": false
+        },
+        "reset": {
+          "display": "0",
+          "overridden": false
+        },
+        "rule": "real-milliseconds",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "display": "8ms",
+      "key": "vacuum_cost_delay",
+      "sql": "SET LOCAL vacuum_cost_delay TO '8.0001ms'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '0x1.8p1';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "<+03>-03",
+          "overridden": true
+        },
+        "display": "<+03>-03",
+        "key": "timezone",
+        "onCommit": {
+          "display": "<+03>-03",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "<+03>-03",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "<+03>-03",
+          "overridden": true
+        },
+        "display": "<+03>-03",
+        "key": "timezone",
+        "onCommit": {
+          "display": "<+03>-03",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "<+03>-03",
+          "overridden": true
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "<+03>-03",
+      "key": "timezone",
+      "sql": "SET TIME ZONE '0x1.8p1'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET TIME ZONE '1e+';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": null,
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "timezone",
+      "sql": "SET TIME ZONE '1e+'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "UTC",
+      "canonical": "SET LOCAL TIME ZONE 'UTC+7';",
+      "compact": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": "UTC+7",
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "current": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "display": "UTC+7",
+        "key": "timezone",
+        "onCommit": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "reset": {
+          "display": "UTC",
+          "overridden": false
+        },
+        "rule": "time-zone",
+        "scope": "local",
+        "sqlstate": "00000"
+      },
+      "display": "UTC+7",
+      "key": "timezone",
+      "sql": "SET LOCAL TIME ZONE 'UTC+7'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "ISO, MDY",
+      "canonical": "SET \"datestyle\" TO 'ISO, DEFAULT';",
+      "compact": {
+        "before": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "current": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "display": "ISO, MDY",
+        "key": "datestyle",
+        "onCommit": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "reset": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "rule": "legacy-date-style",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "default": {
+        "before": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "current": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "display": "ISO, MDY",
+        "key": "datestyle",
+        "onCommit": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "onRollback": {
+          "display": "ISO, MDY",
+          "overridden": true
+        },
+        "reset": {
+          "display": "ISO, MDY",
+          "overridden": false
+        },
+        "rule": "legacy-date-style",
+        "scope": "implicit",
+        "sqlstate": "00000"
+      },
+      "display": "ISO, MDY",
+      "key": "datestyle",
+      "sql": "SET datestyle TO 'ISO, DEFAULT'",
+      "sqlstate": "00000"
+    },
+    {
+      "before": "none",
+      "canonical": "SET \"plpgsql\".\"extra_errors\" TO 'stricter';",
+      "compact": {
+        "before": {
+          "display": "none",
+          "overridden": false
+        },
+        "current": {
+          "display": "none",
+          "overridden": false
+        },
+        "display": null,
+        "key": "plpgsql.extra_errors",
+        "onCommit": {
+          "display": "none",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "none",
+          "overridden": false
+        },
+        "reset": {
+          "display": "none",
+          "overridden": false
+        },
+        "rule": "unknown-plpgsql-check",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "none",
+          "overridden": false
+        },
+        "current": {
+          "display": "none",
+          "overridden": false
+        },
+        "display": null,
+        "key": "plpgsql.extra_errors",
+        "onCommit": {
+          "display": "none",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "none",
+          "overridden": false
+        },
+        "reset": {
+          "display": "none",
+          "overridden": false
+        },
+        "rule": "unknown-plpgsql-check",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "plpgsql.extra_errors",
+      "sql": "SET plpgsql.extra_errors TO 'stricter'",
+      "sqlstate": "22023"
+    },
+    {
+      "before": "pg_catalog.english",
+      "canonical": "SET \"default_text_search_config\" TO 'other_config';",
+      "compact": {
+        "before": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "current": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "display": null,
+        "key": "default_text_search_config",
+        "onCommit": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "reset": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "rule": "missing-text-configuration",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "default": {
+        "before": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "current": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "display": null,
+        "key": "default_text_search_config",
+        "onCommit": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "onRollback": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "reset": {
+          "display": "pg_catalog.english",
+          "overridden": false
+        },
+        "rule": "missing-text-configuration",
+        "scope": "implicit",
+        "sqlstate": "22023"
+      },
+      "display": null,
+      "key": "default_text_search_config",
+      "sql": "SET default_text_search_config TO 'other_config'",
+      "sqlstate": "22023"
+    }
+  ],
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 24,
+    "22007": 1,
+    "22023": 18
+  }
+}

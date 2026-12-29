@@ -1,0 +1,1335 @@
+{
+  "binarySha256": "542d088cd24d55a29278364e89bdc796ad848ed4111a6faaf4700b9fab0036f8",
+  "controls": 9,
+  "driverSha256": "28d7d80c0a1f5194a1bf869d0ae86e4938ccf3d2556e94ed5be316955ca67239",
+  "fixedSha256": "1b538d441f557c00cbf9868535c43445f4a58ba2bcfed526fbabfcd34ab1e962",
+  "informationDriverSha256": "3390d1598f801776c178d2c5779cc1b29904dc27d471f7e7d33472a4f5dd196c",
+  "inputs": 1,
+  "nativeSha256": "a3b94d31932f44c489a2ef08a2290b427cc279b448e26bef5a2995a26ecd2199",
+  "pairsSha256": "f2cd3e33cb8ae18d065d4f34df5921f1c521b45a04b6c487ba36846ac0948b4b",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "4d250906c6e1ab9bfb9e75b0deb8f9571525029a9272caa4ac74168fb1565ae9",
+      "control": null,
+      "line": 43,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "descriptors": [
+          [
+            [
+              1007
+            ],
+            [
+              23,
+              23
+            ]
+          ],
+          [
+            [
+              1016
+            ],
+            [
+              20,
+              23
+            ]
+          ],
+          [
+            [
+              1231
+            ],
+            [
+              1700,
+              23
+            ]
+          ],
+          [
+            [
+              1000
+            ],
+            [
+              16,
+              23
+            ]
+          ],
+          [
+            [
+              1009
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          [
+            [
+              199
+            ],
+            [
+              114,
+              23
+            ]
+          ],
+          [
+            [
+              1182
+            ],
+            [
+              1082,
+              23
+            ]
+          ]
+        ],
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "_pg_expandarray",
+        "names": [
+          "",
+          "x",
+          "n"
+        ],
+        "parallel": "s",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": true,
+        "strict": true,
+        "volatility": "i"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "00000"
+        }
+      ],
+      "sqlSha256": "28f6c7d0bbb6cdecbabfb5b5870956a80d670af26039767bf2904027152c60d4",
+      "storedSha256": [
+        "d347b3b773f2cbe24769014d6aa5eb78d6d36e238182f781a2e1a90aa070ec25",
+        "168e189a0d2c78a0c8ac98937db0de607ff9227fdfd0c3a9a579b4363905aec1"
+      ]
+    },
+    {
+      "canonicalSha256": "226d617ee44bfe2638b6cff4ed0c13909d6fd1e8cdb7713410ac14003fd1d899",
+      "control": 1,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "descriptors": [
+          [
+            [
+              1007
+            ],
+            [
+              23,
+              23
+            ]
+          ],
+          [
+            [
+              1016
+            ],
+            [
+              20,
+              23
+            ]
+          ],
+          [
+            [
+              1231
+            ],
+            [
+              1700,
+              23
+            ]
+          ],
+          [
+            [
+              1000
+            ],
+            [
+              16,
+              23
+            ]
+          ],
+          [
+            [
+              1009
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          [
+            [
+              199
+            ],
+            [
+              114,
+              23
+            ]
+          ],
+          [
+            [
+              1182
+            ],
+            [
+              1082,
+              23
+            ]
+          ]
+        ],
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "00000"
+        }
+      ],
+      "sqlSha256": "714d59c842139de7160235f988242f4bba044da97820d560d493a640b1255a94",
+      "storedSha256": [
+        "da6ad713d939b08b2fa3ea76c1edbf36956a20738751f1d2b8c5fc549d023897",
+        "256bee627fe52292b0b6eef9a13fa748b483085e8a5484143799c0f1e4fd52d2"
+      ]
+    },
+    {
+      "canonicalSha256": "71d5659e00279ca5e79781a1a65277f2a057d13f5500f3ae6b5f173c9d3b5724",
+      "control": 2,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "descriptors": [
+          [
+            [
+              1007
+            ],
+            [
+              23,
+              23
+            ]
+          ],
+          [
+            [
+              1016
+            ],
+            [
+              20,
+              23
+            ]
+          ],
+          [
+            [
+              1231
+            ],
+            [
+              1700,
+              23
+            ]
+          ],
+          [
+            [
+              1000
+            ],
+            [
+              16,
+              23
+            ]
+          ],
+          [
+            [
+              1009
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          [
+            [
+              199
+            ],
+            [
+              114,
+              23
+            ]
+          ],
+          [
+            [
+              1182
+            ],
+            [
+              1082,
+              23
+            ]
+          ]
+        ],
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "00000"
+        }
+      ],
+      "sqlSha256": "f97297301364ad0b7d0662e12486c239e0071eb9f5bdfdbe92ec72675b976e16",
+      "storedSha256": [
+        "ad3063be69eadf4cabc5ce2829d970fad80c32e2bd4b1fa8486b39888096528c",
+        "d2a8a38b5bc943bcdb02e4c816af61b9ae738627ee774cec192b127dd1c380e0"
+      ]
+    },
+    {
+      "canonicalSha256": "0cb6c487d0237806cb29b1fee5599e83b5eef6f743c9644dcbe3d34deec36f1a",
+      "control": 3,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "descriptors": [
+          [
+            [
+              1007
+            ],
+            [
+              23,
+              23
+            ]
+          ],
+          [
+            [
+              1016
+            ],
+            [
+              20,
+              23
+            ]
+          ],
+          [
+            [
+              1231
+            ],
+            [
+              1700,
+              23
+            ]
+          ],
+          [
+            [
+              1000
+            ],
+            [
+              16,
+              23
+            ]
+          ],
+          [
+            [
+              1009
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          [
+            [
+              199
+            ],
+            [
+              114,
+              23
+            ]
+          ],
+          [
+            [
+              1182
+            ],
+            [
+              1082,
+              23
+            ]
+          ]
+        ],
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "00000"
+        }
+      ],
+      "sqlSha256": "7c55208f1763b7a394d2882792aa137f41828eb7cc895bd47ab15fa7ac53c62b",
+      "storedSha256": [
+        "276a1a2f4580bf18606c49bab8760d6ecff878ac35588fafd5578edef0770037",
+        "1c5a5cd9091258556a5249928daae0700983125d1b6f5a96c2526e847b24bb9b"
+      ]
+    },
+    {
+      "canonicalSha256": "597b15854401944af06088d8ac4c951de4f1bab3d25db3b25f5ce8dd08581b30",
+      "control": 4,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "42703"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "42703"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "42703"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "42703"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "42703"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "42703"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "42703"
+        }
+      ],
+      "sqlSha256": "ed1fe018455574545ed8d229355b59f57ab08f4fe7cb9ca2de32c4b4f6b6bde4",
+      "storedSha256": [
+        "be612bdbdb9b1575ca2cfc2e26a1a3dd7bd67cb437170889ac6f76a08aa691e9",
+        "8a4616bd16df290a5086fcac68768ec8205bfc52df7b81d8a05e8b4d2d92f128"
+      ]
+    },
+    {
+      "canonicalSha256": "f12fa0b36daa4f96cb2a68b0e2979e8c6dfae5bddb8287c6989b9b021adfc42d",
+      "control": 5,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "42P02"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "42P02"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "42P02"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "42P02"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "42P02"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "42P02"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "42P02"
+        }
+      ],
+      "sqlSha256": "0308f08b546ff1f7b5a8d85c752769c0d82cf2a0aa99c7e21fa3d2d252919505",
+      "storedSha256": [
+        "2800e31781fdb5936435ded74d950583cde5f4edf2f2d61e36337c9f51a46dc2",
+        "ffd2c7a4950612b22585a7e8165b6f399aab67cd37af5552aad21c494cc28fae"
+      ]
+    },
+    {
+      "canonicalSha256": "0357dc958b943cc42ef3783dc6b0b614dda693d4b508df31d4e07728ce9f81cc",
+      "control": 6,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "42883"
+        }
+      ],
+      "sqlSha256": "6ff49560ecb68163a7263a3ddb7413ecee462c440602e892b208b5445c669e6e",
+      "storedSha256": [
+        "4408239721a479bdb20ba3294925af107b009f820ccd767ed052586a41630a27",
+        "85b1d052aed1552cc308e1fec66addea7ba2d14a3fb230096020ab852289c683"
+      ]
+    },
+    {
+      "canonicalSha256": "d45832f17b11681c4264f41e9db05b1e841627d3932b34e39e9373ca864f290d",
+      "control": 7,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "42P13"
+        }
+      ],
+      "sqlSha256": "f08d352cf5c98d54aa60c92698b43b2b9ab9cc9068328d2dedda8310d1777941",
+      "storedSha256": [
+        "05708111e35113cd1dff2b77e6264b4f61ee9196c92632ef214414d65f5386a7",
+        "96e13796403c9164252bbe75c6f3c67e25554cbc352fa1ef5bbfcc03ed4b2e35"
+      ]
+    },
+    {
+      "canonicalSha256": "20c868e100beda75275ac9e628d33a3e36d76232a34a11847dc41f36786df363",
+      "control": 8,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "42883"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "42883"
+        }
+      ],
+      "sqlSha256": "362fbc9cf26dc64ddda6cd82811a295ae5e9f748eea1c1e269224794371c2302",
+      "storedSha256": [
+        "f95658231e2936dd033305c10be270385404fd157be5dee094e4d3f6c0dd6ca7",
+        "7e0ccb4b1cf3b9731e35b2d9ce1350931fa3b353f83bb640c6b3b1da1ae9b018"
+      ]
+    },
+    {
+      "canonicalSha256": "ad60c110137dc0c90b2c6fe8586a1318552868142c37ffdeb3e2bca4f1ba2f24",
+      "control": 9,
+      "line": null,
+      "row": {
+        "args": [
+          "2277",
+          "2283",
+          "23"
+        ],
+        "cost": 100,
+        "inline": false,
+        "inputs": [
+          "2277"
+        ],
+        "modes": [
+          "i",
+          "o",
+          "o"
+        ],
+        "name": "walk_values",
+        "names": [
+          "",
+          "item",
+          "ordinal"
+        ],
+        "parallel": "u",
+        "result": "2249",
+        "rows": 1000,
+        "security": false,
+        "set": true,
+        "stock": false,
+        "strict": false,
+        "volatility": "v"
+      },
+      "specializations": [
+        {
+          "argument": "integer[]",
+          "oids": [
+            1007,
+            23,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "bigint[]",
+          "oids": [
+            1016,
+            20,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "numeric[]",
+          "oids": [
+            1231,
+            1700,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "boolean[]",
+          "oids": [
+            1000,
+            16,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "text[]",
+          "oids": [
+            1009,
+            25,
+            23
+          ],
+          "sqlstate": "00000"
+        },
+        {
+          "argument": "json[]",
+          "oids": [
+            199,
+            114,
+            23
+          ],
+          "sqlstate": "42P13"
+        },
+        {
+          "argument": "date[]",
+          "oids": [
+            1182,
+            1082,
+            23
+          ],
+          "sqlstate": "42P13"
+        }
+      ],
+      "sqlSha256": "a8cdd55c0187d5d94913888e5614c56ae9e73f2cf619dee14df3e87569229232",
+      "storedSha256": [
+        "1c82dc2ccd7deef06cee19e611ad6242bc3808bb0e6c651c56c1df372f6d4592",
+        "0c752dc72f6e971a771fa2eac55b8aacc6c712a92683bc78d7e4b9fabd3a0c8e"
+      ]
+    }
+  ],
+  "serverVersion": 160015,
+  "source": "information_schema.sql"
+}

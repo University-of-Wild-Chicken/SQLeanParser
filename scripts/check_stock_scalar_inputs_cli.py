@@ -20,11 +20,42 @@ from generate_postgresql_scalar_catalog import selected
 
 def inventory(conn):
     source = (ROOT / "SQLean/SelectContract/ScalarSignatures.lean").read_text()
-    rules = source.split("def completeScalarFamily :", 1)[1].split("| _ => false", 1)[0]
-    names = set(re.findall(r'"(\w+)"', rules))
+    # Inventory the two generated families as well as the explicit branches.
+    rules = source.split("def completeScalarFamily :", 1)[1].split("\n\n", 1)[0]
+    require(rules.endswith("| name => generatedTextFunctions.contains name || generatedCoercionFunctions.contains name"),
+            rules)
+    explicit = set(re.findall(r'"(\w+)"', rules))
+
+    def generated(label):
+        body = source.split("def " + label + " : List Name :=", 1)[1].split("]", 1)[0]
+        return set(re.findall(r'"(\w+)"', body))
+
+    text = generated("generatedTextFunctions")
+    coercions = generated("generatedCoercionFunctions")
+    require(coercions == set("""
+        sin cos tan cot asin acos atan atan2 sind cosd tand cotd asind acosd atand atan2d
+        sinh cosh tanh asinh acosh atanh log10 starts_with encode decode to_char to_number
+    """.split()), coercions)
+    historical = set("""
+        hashint2 hashint4 hashint8 hashfloat4 hashfloat8 hashtext hashname hashbpchar hash_numeric
+        time_hash timetz_hash timestamp_hash interval_hash uuid_hash jsonb_hash
+        hashint2extended hashint4extended hashint8extended hashfloat4extended hashfloat8extended
+        hashtextextended hashnameextended hashbpcharextended hash_numeric_extended time_hash_extended
+        timetz_hash_extended timestamp_hash_extended interval_hash_extended uuid_hash_extended jsonb_hash_extended
+        make_timestamptz date_trunc to_char lcm width_bucket sind cosd tand cotd asind acosd atan2d
+        booland_statefunc boolor_statefunc get_bit set_bit encode string_to_array
+    """.split())
+    jsonb = {"jsonb_delete_path", "jsonb_strip_nulls", "jsonb_pretty", "jsonb_object", "jsonb_exists"}
+    require(explicit == (historical - coercions) | jsonb
+            and text == {"ascii", "bit_length", "chr", "md5", "repeat", "reverse", "strpos"},
+            (explicit, text))
+    names = explicit | text | coercions
     expected = {(f.name, f.oid, len(f.inputs)) for f in selected() if f.name in names}
     # The two-argument width_bucket is polymorphic and handled separately.
     expected.add(("width_bucket", 3218, 2))
+    require([sum(name in group for name, _, _ in expected)
+             for group in (historical, jsonb, text, coercions, coercions - historical)]
+            == [66, 6, 10, 36, 20], "changed stock scalar signatures")
     rows = conn.execute("""
         SELECT proname, oid, pronargs, prokind, proretset, provariadic, pronargdefaults
         FROM pg_proc WHERE pronamespace='pg_catalog'::regnamespace AND proname=ANY(%s)
@@ -204,7 +235,9 @@ def controls(conn, binary):
             if state != "00000":
                 require(native == {"status": "prepare_error", "sqlstate": state}, (spelling, native))
                 require(original["status"] != "valid", (spelling, original))
-                if (sql, state) in BOUNDARIES:
+                # All three ambiguous calls now have an exact SQLSTATE in
+                # both assurance modes, including to_char with two NULLs.
+                if (sql, state) in BOUNDARIES and state != "42725":
                     continue
                 require(original["status"] == "invalid" and original["diagnostic"]["code"] == "postgresql." + state,
                         (spelling, original))

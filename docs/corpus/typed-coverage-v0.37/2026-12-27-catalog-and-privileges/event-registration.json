@@ -1,0 +1,3903 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 1,
+    "valid": 22
+  },
+  "generated": [
+    {
+      "index": 15,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2591,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "replica",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2592,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "always",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2593,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "disabled",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "witness_1",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      }
+    }
+  ],
+  "nativeSha256": "29884e2ccca78dda9b316116f4bd734e805269b6244afd421dcb738328e8b39f",
+  "pairSha256": "102a155a404b88148015ca99d93e5e782784cdfb76aca38a8f185c8eb6111a3c",
+  "parserSha256": "8413eb87a1364f364927d4bbac7de224616b323642179ac6471c3e34091bb401",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE EVENT TRIGGER \"always_drop\" ON \"sql_drop\" EXECUTE FUNCTION \"event_trigger_test\"();",
+      "index": 3095,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "sql_drop",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "always_drop",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER always_drop ON sql_drop\nEXECUTE PROCEDURE event_trigger_test();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "sql_drop",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "event_trigger_test",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "always_drop",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "sql_drop",
+          "filters": [],
+          "function": [
+            "event_trigger_test"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "always_drop",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"always_end\" ON \"ddl_command_end\" EXECUTE FUNCTION \"event_trigger_test\"();",
+      "index": 3096,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "always_end",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER always_end ON ddl_command_end\nEXECUTE PROCEDURE event_trigger_test();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "event_trigger_test",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "always_end",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_end",
+          "filters": [],
+          "function": [
+            "event_trigger_test"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "always_end",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"always_rewrite\" ON \"table_rewrite\" EXECUTE FUNCTION \"event_trigger_test\"();",
+      "index": 3097,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "table_rewrite",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "always_rewrite",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER always_rewrite ON table_rewrite\nEXECUTE PROCEDURE event_trigger_test();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "table_rewrite",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "event_trigger_test",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "always_rewrite",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "table_rewrite",
+          "filters": [],
+          "function": [
+            "event_trigger_test"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "always_rewrite",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"always_start\" ON \"ddl_command_start\" EXECUTE FUNCTION \"event_trigger_test\"();",
+      "index": 3098,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_start",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "always_start",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_test",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER always_start ON ddl_command_start\nEXECUTE PROCEDURE event_trigger_test();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_start",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "event_trigger_test",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "always_start",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_test",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_start",
+          "filters": [],
+          "function": [
+            "event_trigger_test"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "always_start",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"end_rls_command\" ON \"ddl_command_end\" WHEN \"tag\" IN ('CREATE POLICY', 'ALTER POLICY', 'DROP POLICY') EXECUTE FUNCTION \"end_command\"();",
+      "index": 3099,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "end_command",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [
+                "CREATE POLICY",
+                "ALTER POLICY",
+                "DROP POLICY"
+              ],
+              "function": {
+                "eventResult": true,
+                "name": "end_command",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "end_rls_command",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "end_command",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER end_rls_command ON ddl_command_end\n    WHEN TAG IN ('CREATE POLICY', 'ALTER POLICY', 'DROP POLICY') EXECUTE PROCEDURE end_command();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "end_command",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [
+                  "CREATE POLICY",
+                  "ALTER POLICY",
+                  "DROP POLICY"
+                ],
+                "function": {
+                  "eventResult": true,
+                  "name": "end_command",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "end_rls_command",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "end_command",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_end",
+          "filters": [
+            {
+              "name": "tag",
+              "values": [
+                "CREATE POLICY",
+                "ALTER POLICY",
+                "DROP POLICY"
+              ]
+            }
+          ],
+          "function": [
+            "end_command"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "end_rls_command",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"has_volatile_rewrite\" ON \"table_rewrite\" EXECUTE FUNCTION \"log_rewrite\"();",
+      "index": 3100,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "log_rewrite",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "table_rewrite",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "log_rewrite",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "has_volatile_rewrite",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "log_rewrite",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER has_volatile_rewrite\n                  ON table_rewrite\n   EXECUTE PROCEDURE log_rewrite();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "log_rewrite",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "table_rewrite",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "log_rewrite",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "has_volatile_rewrite",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "log_rewrite",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "table_rewrite",
+          "filters": [],
+          "function": [
+            "log_rewrite"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "has_volatile_rewrite",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger_drop_objects\" ON \"sql_drop\" WHEN \"tag\" IN ('drop table', 'drop function', 'drop view', 'drop owned', 'drop schema', 'alter table') EXECUTE FUNCTION \"test_evtrig_dropped_objects\"();",
+      "index": 3101,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_evtrig_dropped_objects",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "sql_drop",
+              "filters": [
+                "DROP TABLE",
+                "DROP FUNCTION",
+                "DROP VIEW",
+                "DROP OWNED",
+                "DROP SCHEMA",
+                "ALTER TABLE"
+              ],
+              "function": {
+                "eventResult": true,
+                "name": "test_evtrig_dropped_objects",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger_drop_objects",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_evtrig_dropped_objects",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER regress_event_trigger_drop_objects ON sql_drop\n\tWHEN TAG IN ('drop table', 'drop function', 'drop view',\n\t\t'drop owned', 'drop schema', 'alter table')\n\tEXECUTE PROCEDURE test_evtrig_dropped_objects();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_evtrig_dropped_objects",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "sql_drop",
+                "filters": [
+                  "DROP TABLE",
+                  "DROP FUNCTION",
+                  "DROP VIEW",
+                  "DROP OWNED",
+                  "DROP SCHEMA",
+                  "ALTER TABLE"
+                ],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_evtrig_dropped_objects",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger_drop_objects",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_evtrig_dropped_objects",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "sql_drop",
+          "filters": [
+            {
+              "name": "tag",
+              "values": [
+                "drop table",
+                "drop function",
+                "drop view",
+                "drop owned",
+                "drop schema",
+                "alter table"
+              ]
+            }
+          ],
+          "function": [
+            "test_evtrig_dropped_objects"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger_drop_objects",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger_report_dropped\" ON \"sql_drop\" EXECUTE FUNCTION \"event_trigger_report_dropped\"();",
+      "index": 3102,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_report_dropped",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "sql_drop",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "event_trigger_report_dropped",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger_report_dropped",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_report_dropped",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER regress_event_trigger_report_dropped ON sql_drop\n    EXECUTE PROCEDURE event_trigger_report_dropped();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_report_dropped",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "sql_drop",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "event_trigger_report_dropped",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger_report_dropped",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_report_dropped",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "sql_drop",
+          "filters": [],
+          "function": [
+            "event_trigger_report_dropped"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger_report_dropped",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger_report_end\" ON \"ddl_command_end\" EXECUTE FUNCTION \"event_trigger_report_end\"();",
+      "index": 3103,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_report_end",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "event_trigger_report_end",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger_report_end",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "event_trigger_report_end",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER regress_event_trigger_report_end ON ddl_command_end\n  EXECUTE PROCEDURE event_trigger_report_end();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_report_end",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "event_trigger_report_end",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger_report_end",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "event_trigger_report_end",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_end",
+          "filters": [],
+          "function": [
+            "event_trigger_report_end"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger_report_end",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"sql_drop_command\" ON \"sql_drop\" WHEN \"tag\" IN ('DROP POLICY') EXECUTE FUNCTION \"drop_sql_command\"();",
+      "index": 3104,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "drop_sql_command",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "sql_drop",
+              "filters": [
+                "DROP POLICY"
+              ],
+              "function": {
+                "eventResult": true,
+                "name": "drop_sql_command",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "sql_drop_command",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "drop_sql_command",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER sql_drop_command ON sql_drop\n    WHEN TAG IN ('DROP POLICY') EXECUTE PROCEDURE drop_sql_command();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "drop_sql_command",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "sql_drop",
+                "filters": [
+                  "DROP POLICY"
+                ],
+                "function": {
+                  "eventResult": true,
+                  "name": "drop_sql_command",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "sql_drop_command",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "drop_sql_command",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "sql_drop",
+          "filters": [
+            {
+              "name": "tag",
+              "values": [
+                "DROP POLICY"
+              ]
+            }
+          ],
+          "function": [
+            "drop_sql_command"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "sql_drop_command",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"start_rls_command\" ON \"ddl_command_start\" WHEN \"tag\" IN ('CREATE POLICY', 'ALTER POLICY', 'DROP POLICY') EXECUTE FUNCTION \"start_command\"();",
+      "index": 3105,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "start_command",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_start",
+              "filters": [
+                "CREATE POLICY",
+                "ALTER POLICY",
+                "DROP POLICY"
+              ],
+              "function": {
+                "eventResult": true,
+                "name": "start_command",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "start_rls_command",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "start_command",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER start_rls_command ON ddl_command_start\n    WHEN TAG IN ('CREATE POLICY', 'ALTER POLICY', 'DROP POLICY') EXECUTE PROCEDURE start_command();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "start_command",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_start",
+                "filters": [
+                  "CREATE POLICY",
+                  "ALTER POLICY",
+                  "DROP POLICY"
+                ],
+                "function": {
+                  "eventResult": true,
+                  "name": "start_command",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "start_rls_command",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "start_command",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_start",
+          "filters": [
+            {
+              "name": "tag",
+              "values": [
+                "CREATE POLICY",
+                "ALTER POLICY",
+                "DROP POLICY"
+              ]
+            }
+          ],
+          "function": [
+            "start_command"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "start_rls_command",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"test_ddl_deparse\" ON \"ddl_command_end\" EXECUTE FUNCTION \"test_ddl_deparse\"();",
+      "index": 3106,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_ddl_deparse",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "test_ddl_deparse",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "test_ddl_deparse",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_ddl_deparse",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER test_ddl_deparse\nON ddl_command_end EXECUTE PROCEDURE test_ddl_deparse();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_ddl_deparse",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_ddl_deparse",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "test_ddl_deparse",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_ddl_deparse",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_end",
+          "filters": [],
+          "function": [
+            "test_ddl_deparse"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "test_ddl_deparse",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"undroppable\" ON \"sql_drop\" EXECUTE FUNCTION \"undroppable\"();",
+      "index": 3107,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "undroppable",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "sql_drop",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "undroppable",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "undroppable",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "undroppable",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE EVENT TRIGGER undroppable ON sql_drop\n\tEXECUTE PROCEDURE undroppable();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "undroppable",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "sql_drop",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "undroppable",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "undroppable",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "undroppable",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "sql_drop",
+          "filters": [],
+          "function": [
+            "undroppable"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "undroppable",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER EVENT TRIGGER \"regress_event_trigger\" DISABLE;",
+      "index": 25265,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "disabled",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "alter event trigger regress_event_trigger disable;",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "disabled",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "kind": "event-trigger-prerequisites",
+          "mode": "disabled",
+          "name": "regress_event_trigger",
+          "obligations": [
+            "eventTriggerState",
+            "registered-event-trigger",
+            "owner-or-superuser"
+          ],
+          "obstruction": null,
+          "operation": "alter"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER EVENT TRIGGER \"regress_event_trigger\" ENABLE ALWAYS;",
+      "index": 25266,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "always",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "alter event trigger regress_event_trigger enable always;",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "always",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "kind": "event-trigger-prerequisites",
+          "mode": "always",
+          "name": "regress_event_trigger",
+          "obligations": [
+            "eventTriggerState",
+            "registered-event-trigger",
+            "owner-or-superuser"
+          ],
+          "obstruction": null,
+          "operation": "alter"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER EVENT TRIGGER \"regress_event_trigger\" ENABLE REPLICA;",
+      "index": 25267,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "replica",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "alter event trigger regress_event_trigger enable replica;",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "replica",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "kind": "event-trigger-prerequisites",
+          "mode": "replica",
+          "name": "regress_event_trigger",
+          "obligations": [
+            "eventTriggerState",
+            "registered-event-trigger",
+            "owner-or-superuser"
+          ],
+          "obstruction": null,
+          "operation": "alter"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER EVENT TRIGGER \"regress_event_trigger\" ENABLE;",
+      "index": 25268,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "sqlean_event_handler",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "alter event trigger regress_event_trigger enable;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "sqlean_event_handler",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "sqlean_event_handler",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "kind": "event-trigger-prerequisites",
+          "mode": "origin",
+          "name": "regress_event_trigger",
+          "obligations": [
+            "eventTriggerState",
+            "registered-event-trigger",
+            "owner-or-superuser"
+          ],
+          "obstruction": null,
+          "operation": "alter"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"no_rewrite_allowed\" ON \"table_rewrite\" EXECUTE FUNCTION \"test_evtrig_no_rewrite\"();",
+      "index": 26238,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_evtrig_no_rewrite",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "table_rewrite",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "test_evtrig_no_rewrite",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "no_rewrite_allowed",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_evtrig_no_rewrite",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "create event trigger no_rewrite_allowed on table_rewrite\n  execute procedure test_evtrig_no_rewrite();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_evtrig_no_rewrite",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "table_rewrite",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_evtrig_no_rewrite",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "no_rewrite_allowed",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_evtrig_no_rewrite",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "table_rewrite",
+          "filters": [],
+          "function": [
+            "test_evtrig_no_rewrite"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "no_rewrite_allowed",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger\" ON \"ddl_command_start\" EXECUTE FUNCTION \"pg_backend_pid\"();",
+      "index": 26239,
+      "native": {
+        "after": null,
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": false,
+              "name": "pg_backend_pid",
+              "schema": "pg_catalog"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "42P17"
+      },
+      "sql": "create event trigger regress_event_trigger\n   on ddl_command_start\n   execute procedure pg_backend_pid();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P17",
+          "message": "Function must return event_trigger"
+        },
+        "eventRegistration": {
+          "after": null,
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": false,
+                "name": "pg_backend_pid",
+                "schema": "pg_catalog"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": "42P17"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_start",
+          "filters": [],
+          "function": [
+            "pg_backend_pid"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger\" ON \"ddl_command_start\" EXECUTE FUNCTION \"test_event_trigger\"();",
+      "index": 26240,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_start",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "create event trigger regress_event_trigger on ddl_command_start\n   execute procedure test_event_trigger();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_start",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_event_trigger",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_start",
+          "filters": [],
+          "function": [
+            "test_event_trigger"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger2\" ON \"ddl_command_start\" WHEN \"tag\" IN ('create table', 'CREATE FUNCTION') EXECUTE FUNCTION \"test_event_trigger\"();",
+      "index": 26249,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_start",
+              "filters": [
+                "CREATE TABLE",
+                "CREATE FUNCTION"
+              ],
+              "function": {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger2",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "create event trigger regress_event_trigger2 on ddl_command_start\n   when tag in ('create table', 'CREATE FUNCTION')\n   execute procedure test_event_trigger();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_start",
+                "filters": [
+                  "CREATE TABLE",
+                  "CREATE FUNCTION"
+                ],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_event_trigger",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger2",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_start",
+          "filters": [
+            {
+              "name": "tag",
+              "values": [
+                "create table",
+                "CREATE FUNCTION"
+              ]
+            }
+          ],
+          "function": [
+            "test_event_trigger"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger2",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger_end\" ON \"ddl_command_end\" EXECUTE FUNCTION \"test_event_trigger\"();",
+      "index": 26252,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_end",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger_end",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "create event trigger regress_event_trigger_end on ddl_command_end\n   execute function test_event_trigger();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_end",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_event_trigger",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger_end",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_end",
+          "filters": [],
+          "function": [
+            "test_event_trigger"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger_end",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE EVENT TRIGGER \"regress_event_trigger_noperms\" ON \"ddl_command_start\" EXECUTE FUNCTION \"test_event_trigger\"();",
+      "index": 26253,
+      "native": {
+        "after": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [
+            {
+              "event": "ddl_command_start",
+              "filters": [],
+              "function": {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              },
+              "mode": "origin",
+              "name": "regress_event_trigger_noperms",
+              "owner": "sqlean_test"
+            }
+          ],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "before": {
+          "actor": "sqlean_test",
+          "functions": [
+            {
+              "eventResult": true,
+              "name": "test_event_trigger",
+              "schema": "public"
+            }
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "superuser": true,
+          "triggers": [],
+          "usableSchemas": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "create event trigger regress_event_trigger_noperms on ddl_command_start\n   execute procedure test_event_trigger();",
+      "static": {
+        "assurance": "declarative",
+        "eventRegistration": {
+          "after": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [
+              {
+                "event": "ddl_command_start",
+                "filters": [],
+                "function": {
+                  "eventResult": true,
+                  "name": "test_event_trigger",
+                  "schema": "public"
+                },
+                "mode": "origin",
+                "name": "regress_event_trigger_noperms",
+                "owner": "sqlean_test"
+              }
+            ],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "functions": [
+              {
+                "eventResult": true,
+                "name": "test_event_trigger",
+                "schema": "public"
+              }
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "triggers": [],
+            "usableSchemas": [
+              "pg_catalog",
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone PostgreSQL 16.15 command in postgres as superuser sqlean_test. The displayed relevant zero-argument function and event trigger inventories are complete. No overloads, hooks or concurrent DDL interfere.",
+          "The public function returns event_trigger. pg_backend_pid() has its built-in integer result. CREATE assumes a vacant trigger name. ALTER assumes the displayed existing registration. No handler body is invoked by this judgment."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-event-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16 checks superuser status before event names and filters. The first SQLSTATE can depend on the current role.",
+            "The event inventory and zero-argument function visibility are complete. This judgment covers registration and enablement. Firing is external."
+          ],
+          "event": "ddl_command_start",
+          "filters": [],
+          "function": [
+            "test_event_trigger"
+          ],
+          "kind": "event-trigger-prerequisites",
+          "name": "regress_event_trigger_noperms",
+          "obligations": [
+            "eventTriggerState",
+            "superuser",
+            "supported-event-and-tags",
+            "fresh-trigger-name",
+            "visible-event-trigger-function"
+          ],
+          "obstruction": null,
+          "operation": "create"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "b87e3a79adfe98842ff51305620a84ed8a726f0ab79dfacd797e88009b8698ff"
+}

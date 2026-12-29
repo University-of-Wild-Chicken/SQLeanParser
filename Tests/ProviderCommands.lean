@@ -1,3 +1,4 @@
+import SQLean.CollationPrerequisiteJson
 import SQLean.LibraryLoadContract.Checker
 import SQLean.CollationVersionContract.Checker
 import SQLean.AdvancedParser
@@ -9,6 +10,21 @@ open Advanced
 
 example (c : LibraryLoadContract.Certificate s name) : c.after = LibraryLoadContract.result c.before c.library.identity := c.transition
 example (c : CollationVersionContract.Certificate s name) : c.after = CollationVersionContract.updated c.before c.found := c.transition
+
+example (r : CollationDefinitionContract.Prerequisites.Report source cmd)
+    (cert : CollationDefinitionContract.Certificate inventory cmd) :
+    CollationDefinitionContract.Prerequisites.Required cert.before cmd := r.required cert
+example (r : CollationDefinitionContract.Prerequisites.Report source cmd) (bad : r.failed = true)
+    (cert : CollationDefinitionContract.Certificate inventory cmd) : False := r.excludes bad cert
+example (r : CollationVersionContract.Prerequisites.Report source ref)
+    (cert : CollationVersionContract.Certificate inventory ref) :
+    CollationVersionContract.Prerequisites.Required cert.before ref cert.after := r.required cert
+example : CollationDefinitionContract.Prerequisites.conflict
+    ⟨["target"],true,.options [⟨"unknown_option",none⟩]⟩ = true := by decide
+example : CollationDefinitionContract.Prerequisites.conflict
+    ⟨["target"],true,.options [⟨"locale",none⟩,⟨"locale",none⟩]⟩ = true := by decide
+example : CollationDefinitionContract.Prerequisites.conflict
+    ⟨["target"],false,.copy ["target"]⟩ = false := by decide
 
 def providerCommandTests : IO Nat := do
   let mut libs : LibraryLoadContract.State := ⟨true,[⟨"lib",["lib","$libdir/lib.so"],true⟩],[],[]⟩

@@ -1,0 +1,34 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 1,
+  "transitions": [
+   [
+    "role.catalog",
+    "valid",
+    1
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 1,
+  "transitions": [
+   [
+    "role.catalog",
+    "valid",
+    1
+   ]
+  ],
+  "diagnostics": []
+ }
+}

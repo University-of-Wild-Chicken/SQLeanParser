@@ -1,0 +1,16 @@
+# Trigger registration, declarations and concrete firings
+
+Five direct trigger functions now expose conditional contracts on `{"tables":[]}`. All five retain their previous unsupported body diagnoses. A supplied firing additionally requires the visible table descriptors, `triggerInvocation`, `triggerDepth` of one and the enabled `triggerBinding` from an ordinary public heap. The binding includes function and relation identifiers, timing, event and level bits and empty argument bytes.
+
+| PostgreSQL 16.15 regression program | Firing evidence | Checked projection |
+| --- | --- | --- |
+| `copy.sql:153` | `triggerCopyProgress` on AFTER INSERT FOR EACH STATEMENT | Non-strict SELECT INTO with no visible progress row sets the JSONB field to SQL NULL. A visible PIPE or FILE row provides the actual size comparisons and tuple counts. |
+| `indirect_toast.sql:47` | `triggerRecordCall` on BEFORE INSERT or UPDATE | A closed missing routine and type lookup fails with 42883. A supplied SQL identity parsed as RETURN $1 on the exact composite argument and result type preserves NEW. |
+| `plpgsql.sql:337` | `triggerSlot` on BEFORE INSERT or UPDATE | The table-column %TYPE local resolves to character(20). A missing hub, a slot outside the bounds, a move from a still-visible hub or a generated name over 20 characters raises P0001. Otherwise the projected slot name, possibly NULL, is assigned. |
+| `triggers.sql:1315,1326` | `triggerDDL` on BEFORE INSERT or UPDATE | A missing target gives 42P01. On the invoking heap, 55006 precedes column lookup. On an idle target, a missing column gives 42703. ADD PRIMARY KEY also checks duplicate non-null int4 values (23505) before the NULL check (23502). A plain index accepts both. |
+
+In the slot case, a complete `plpgsqlTypeAnchor` can check just the declaration before any firing. Missing table and missing attribute both fail with 42601. The resolved declaration is reported separately from the remaining body obligations. On the initial database, registration rejects the absent reference and the first-use body stays unsupported. No invocation is counted for that blocked path. The firing profile uses the upstream character widths, trailing-space comparison, explicit rows with unique hub names, and the supplied NEW fields and OLD hub name. Later statement constraints remain external.
+
+The COPY observation must describe the snapshot seen by this backend. The native cases compare ordinary INSERT, cached empty progress during COPY, and fresh PIPE and FILE observations. A preceding observer trigger records the same projection without changing the target. The successful composite-call fixture checks a narrow SQL identity. The upstream C function's storage representation remains external. Successful DDL assumes an available generated index name and a plain owned integer heap with no earlier constraints or pending events.
+
+`scripts/check_plpgsql_trigger_programs_cli.py --local-bin PATH` pins the five source and canonical spellings and runs 222 cases through both assurance tiers and typed scripts. These comprise 78 native firings (40 successful and 38 failed), six explicit declaration checks, two initial registration checks, ten open contracts and 126 controls. `Tests/PLTriggerPrograms.lean` adds 42 guards.

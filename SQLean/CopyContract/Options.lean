@@ -25,7 +25,7 @@ structure Options where
   deriving Repr, BEq, Inhabited
 
 inductive Error where
-  | syntax | value | feature | column | duplicate | privilege | relativePath | badReference | outside
+  | syntax | value | feature | column | duplicate | privilege | relativePath | badReference | outside | missingRelation | notFresh
   deriving Repr, BEq, DecidableEq
 
 private def asText : CopyValue → Except Error String

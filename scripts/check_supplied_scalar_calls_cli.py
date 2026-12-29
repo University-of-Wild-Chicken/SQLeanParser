@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXE, EXIT_CODES, invoke
+from check_assurance_cli import ASSURANCE, BASIC_SCHEMA, EXE, EXIT_CODES, PROFILES, invoke
 from check_create_schema_cli import native
 from check_initial_scalar_calls_cli import compare, typed
 from check_postgresql_cli import connection
@@ -127,10 +127,53 @@ def routine_pairs(pg, path):
     return counts
 
 
+def stock_controls(conn, cache, path):
+    """An empty table list selects the stock profile. A partial application schema leaves lookup open."""
+    path.write_text(json.dumps({"tables": []}))
+    queries = list(CASES)
+    rows = list(typed(EXE, queries, path))
+    printed = [r["canonical"] for r in rows]
+    counts = Counter()
+    for sql, row, normalized, app, app_normalized in zip(
+            queries, rows, typed(EXE, printed, path), typed(EXE, queries, BASIC_SCHEMA),
+            typed(EXE, printed, BASIC_SCHEMA), strict=True):
+        state = CASES[sql]
+        model = row["static"]
+        prior = app["static"]
+        require(model == normalized["static"] and prior == app_normalized["static"]
+                and prior["status"] == "unsupported" and prior["profile"] == PROFILES["contract"]
+                and model["status"] == "invalid" and model["assurance"] == "declarative"
+                and model["diagnostic"]["code"] == "postgresql." + state and model["evidence"] == "none"
+                and model["externalConditions"] and model["staticContract"]["kind"] == "select-application"
+                and model["staticContract"]["status"] == "conditional", (sql, model, prior))
+        if sql == "SELECT app.make_interval(days => 1)":
+            require(model["profile"] == "sqlean-pg16-stock-query-analysis-v0.1"
+                    and model["queryAnalysis"] == dict(rule="expression-input", fields=[], sqlstate=state)
+                    and model["priorDiagnostic"] == prior["diagnostic"], (sql, model))
+        elif sql in ('SELECT "MAKE_INTERVAL"(days => 1)', "SELECT custom_fn(x => 1)"):
+            require(model["profile"] == "sqlean-pg16-supplied-describe-v0.1" and model["describeLookup"]
+                    == dict(rule="absent-routine", stage="parse-describe", priorDiagnostic=prior["diagnostic"]),
+                    (sql, model))
+        else:
+            rule = model["expressionResolution"]
+            require(model["profile"] == PROFILES["contract"] and rule["sqlstate"] == state
+                    and rule["rule"] == ("schema" if state == "3F000" else "routine-or-type")
+                    and rule["priorDiagnostic"] == prior["diagnostic"], (sql, model))
+        for spelling in (sql, row["canonical"]):
+            require(compare(conn, cache, spelling, model) == ("error", state), (spelling, state))
+            for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+                run = invoke(["--assurance", tier, "--schema", str(path)], stdin=spelling)
+                require(run.returncode == EXIT_CODES[status] and not run.stderr
+                        and json.loads(run.stdout) == dict(model, status=status, assurance=ASSURANCE[tier]),
+                        (spelling, tier, run))
+        counts[state] += 1
+    require(counts == {"42883": 23, "3F000": 5}, counts)
+    return counts
+
+
 def controls(path):
     missing = [q for q in CASES if CASES[q] == "3F000"]
     guards = [
-        ({"tables": []}, list(CASES)),
         (catalog([]), missing),
         (catalog([], dict(NAMES, namespaces=["pg_catalog", "public", "private", "app"])), missing),
         (catalog([], dict(NAMES, namespaces=["public", "public"])), missing),
@@ -157,6 +200,7 @@ def main():
         require(conn.info.server_version == 160015, "requires PostgreSQL 16.15")
         path = Path(tmp) / "schema.json"
         cache = {}
+        stock = stock_controls(conn, cache, path)
         counts = suite(conn, cache, path, catalog([], NAMES), CASES)
         counts += suite(conn, cache, path, catalog([]), {q: s for q, s in CASES.items() if s != "3F000"})
         with conn.transaction():
@@ -164,8 +208,9 @@ def main():
                 conn.execute(ddl)
         counts += suite(conn, cache, path, catalog(DEFS), REGISTERED)
         results = routine_pairs(pg, path)
-        guards = controls(path)
-    print(sum(counts.values()), "supplied scalar pairs", dict(counts), dict(results), "body pairs", guards, "open controls")
+        guards = controls(path) + sum(stock.values())
+    print(sum(counts.values()), "supplied scalar pairs", dict(counts), dict(results), "body pairs",
+          dict(stock), "stock pairs", guards, "open controls")
 
 
 if __name__ == "__main__":

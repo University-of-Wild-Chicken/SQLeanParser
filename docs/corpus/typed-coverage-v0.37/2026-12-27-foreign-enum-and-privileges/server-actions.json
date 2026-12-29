@@ -1,0 +1,5441 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "canonical": "CREATE SERVER \"probe\" TYPE 'kind' VERSION '1.0' FOREIGN DATA WRAPPER \"inert\" OPTIONS (\"mode\" 'a=b');",
+      "command": {
+        "ifNotExists": false,
+        "kind": "kind",
+        "name": "probe",
+        "options": [
+          {
+            "add": {
+              "name": "mode",
+              "value": "a=b"
+            }
+          }
+        ],
+        "version": "1.0",
+        "wrapper": "inert"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "mode",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "42710",
+        "kind": "kind",
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "probe",
+        "version": "1.0",
+        "wrapper": "inert"
+      },
+      "index": 40000,
+      "native": {
+        "denied": "42710",
+        "fresh": "00000",
+        "occupied": "42710",
+        "owner": "42710",
+        "usage": "42710"
+      },
+      "sql": "CREATE SERVER probe TYPE 'kind' VERSION '1.0' FOREIGN DATA WRAPPER inert OPTIONS (mode 'a=b')"
+    },
+    {
+      "canonical": "CREATE SERVER IF NOT EXISTS \"probe\" FOREIGN DATA WRAPPER \"absent\";",
+      "command": {
+        "ifNotExists": true,
+        "kind": null,
+        "name": "probe",
+        "options": [],
+        "version": null,
+        "wrapper": "absent"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "skip",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "probe",
+        "version": null,
+        "wrapper": "absent"
+      },
+      "index": 40001,
+      "native": {
+        "denied": "00000",
+        "fresh": "42704",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "00000"
+      },
+      "sql": "CREATE SERVER IF NOT EXISTS probe FOREIGN DATA WRAPPER absent"
+    },
+    {
+      "canonical": "CREATE SERVER IF NOT EXISTS \"probe\" FOREIGN DATA WRAPPER \"inert\" OPTIONS (\"k\" 'x', \"k\" 'y');",
+      "command": {
+        "ifNotExists": true,
+        "kind": null,
+        "name": "probe",
+        "options": [
+          {
+            "add": {
+              "name": "k",
+              "value": "x"
+            }
+          },
+          {
+            "add": {
+              "name": "k",
+              "value": "y"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "inert"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "k",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "k",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "skip",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "probe",
+        "version": null,
+        "wrapper": "inert"
+      },
+      "index": 40002,
+      "native": {
+        "denied": "00000",
+        "fresh": "42710",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "00000"
+      },
+      "sql": "CREATE SERVER IF NOT EXISTS probe FOREIGN DATA WRAPPER inert OPTIONS (k 'x', k 'y')"
+    },
+    {
+      "canonical": "CREATE SERVER \"probe\" FOREIGN DATA WRAPPER \"absent\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "probe",
+        "options": [],
+        "version": null,
+        "wrapper": "absent"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "probe",
+        "version": null,
+        "wrapper": "absent"
+      },
+      "index": 40003,
+      "native": {
+        "denied": "42710",
+        "fresh": "42704",
+        "occupied": "42710",
+        "owner": "42710",
+        "usage": "42710"
+      },
+      "sql": "CREATE SERVER probe FOREIGN DATA WRAPPER absent"
+    },
+    {
+      "canonical": "ALTER SERVER \"probe\" VERSION NULL;",
+      "command": {
+        "name": "probe",
+        "options": [],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "probe",
+        "version": null
+      },
+      "index": 40004,
+      "native": {
+        "denied": "42501",
+        "fresh": "42704",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "ALTER SERVER probe VERSION NULL"
+    },
+    {
+      "canonical": "ALTER SERVER \"probe\" VERSION '';",
+      "command": {
+        "name": "probe",
+        "options": [],
+        "version": ""
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "probe",
+        "version": ""
+      },
+      "index": 40005,
+      "native": {
+        "denied": "42501",
+        "fresh": "42704",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "ALTER SERVER probe VERSION ''"
+    },
+    {
+      "canonical": "ALTER SERVER \"probe\" OPTIONS (SET \"mode\" 'new');",
+      "command": {
+        "name": "probe",
+        "options": [
+          {
+            "set": {
+              "name": "mode",
+              "value": "new"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "mode",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "probe",
+        "version": null
+      },
+      "index": 40006,
+      "native": {
+        "denied": "42501",
+        "fresh": "42704",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "ALTER SERVER probe OPTIONS (SET mode 'new')"
+    },
+    {
+      "canonical": "ALTER SERVER \"probe\" VERSION NULL OPTIONS (DROP \"mode\", ADD \"mode\" 'new', SET \"mode\" 'last');",
+      "command": {
+        "name": "probe",
+        "options": [
+          {
+            "drop": {
+              "name": "mode"
+            }
+          },
+          {
+            "explicitAdd": {
+              "name": "mode",
+              "value": "new"
+            }
+          },
+          {
+            "set": {
+              "name": "mode",
+              "value": "last"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "mode",
+            "requiresPresent": true
+          },
+          {
+            "edit": "add",
+            "key": "mode",
+            "requiresPresent": false,
+            "valueFrom": 1
+          },
+          {
+            "edit": "set",
+            "key": "mode",
+            "requiresPresent": true,
+            "valueFrom": 2
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "probe",
+        "version": null
+      },
+      "index": 40007,
+      "native": {
+        "denied": "42501",
+        "fresh": "42704",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "ALTER SERVER probe VERSION NULL OPTIONS (DROP mode, ADD mode 'new', SET mode 'last')"
+    },
+    {
+      "canonical": "ALTER SERVER \"probe\" OPTIONS (ADD \"keep\" 'duplicate');",
+      "command": {
+        "name": "probe",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "keep",
+              "value": "duplicate"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "keep",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "probe",
+        "version": null
+      },
+      "index": 40008,
+      "native": {
+        "denied": "42501",
+        "fresh": "42704",
+        "occupied": "42710",
+        "owner": "42710",
+        "usage": "42501"
+      },
+      "sql": "ALTER SERVER probe OPTIONS (ADD keep 'duplicate')"
+    },
+    {
+      "canonical": "ALTER SERVER \"probe\" VERSION '2.0' OPTIONS (DROP \"absent\");",
+      "command": {
+        "name": "probe",
+        "options": [
+          {
+            "drop": {
+              "name": "absent"
+            }
+          }
+        ],
+        "version": "2.0"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "absent",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "probe",
+        "version": "2.0"
+      },
+      "index": 40009,
+      "native": {
+        "denied": "42501",
+        "fresh": "42704",
+        "occupied": "42704",
+        "owner": "42704",
+        "usage": "42501"
+      },
+      "sql": "ALTER SERVER probe VERSION '2.0' OPTIONS (DROP absent)"
+    },
+    {
+      "canonical": "CREATE SERVER \"fresh\" FOREIGN DATA WRAPPER \"inert\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "fresh",
+        "options": [],
+        "version": null,
+        "wrapper": "inert"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "fresh",
+        "version": null,
+        "wrapper": "inert"
+      },
+      "index": 40010,
+      "native": {
+        "denied": "42501",
+        "fresh": "00000",
+        "occupied": "00000",
+        "owner": "00000",
+        "revokedOwner": "42501",
+        "usage": "00000"
+      },
+      "sql": "CREATE SERVER fresh FOREIGN DATA WRAPPER inert"
+    },
+    {
+      "canonical": "CREATE SERVER \"fresh\" FOREIGN DATA WRAPPER \"inert\" OPTIONS (\"x\" 'a', \"y\" 'b');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "fresh",
+        "options": [
+          {
+            "add": {
+              "name": "x",
+              "value": "a"
+            }
+          },
+          {
+            "add": {
+              "name": "y",
+              "value": "b"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "inert"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "x",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "y",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "fresh",
+        "version": null,
+        "wrapper": "inert"
+      },
+      "index": 40011,
+      "native": {
+        "denied": "42501",
+        "fresh": "00000",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "00000"
+      },
+      "sql": "CREATE SERVER fresh FOREIGN DATA WRAPPER inert OPTIONS (x 'a', y 'b')"
+    }
+  ],
+  "nativeSha256": "c3e4fe9d6f52f0e3ef07e711442c280d78296e69523111e642a302a5abde404e",
+  "pairSha256": "c803cd1dafa13f78ba75fb21d4f08b2469978253e13ea914ef094d2a02f57add",
+  "parserSha256": "e07001513b1c184aa0d152a86546d8601e4d5868394750a95ca45999f2cbad11",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER SERVER \"batch10\" OPTIONS (SET \"batch_size\" '20');",
+      "command": {
+        "name": "batch10",
+        "options": [
+          {
+            "set": {
+              "name": "batch_size",
+              "value": "20"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "batch_size",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "batch10",
+        "version": null
+      },
+      "index": 806,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER batch10 OPTIONS( SET batch_size '20' );"
+    },
+    {
+      "canonical": "ALTER SERVER \"fetch101\" OPTIONS (SET \"fetch_size\" '202');",
+      "command": {
+        "name": "fetch101",
+        "options": [
+          {
+            "set": {
+              "name": "fetch_size",
+              "value": "202"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "fetch_size",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "fetch101",
+        "version": null
+      },
+      "index": 807,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER fetch101 OPTIONS( SET fetch_size '202' );"
+    },
+    {
+      "canonical": "ALTER SERVER \"file_server\" OPTIONS (ADD \"force_not_null\" '*');",
+      "command": {
+        "name": "file_server",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "force_not_null",
+              "value": "*"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "force_not_null",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "file_server",
+        "version": null
+      },
+      "index": 808,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER file_server OPTIONS (ADD force_not_null '*');"
+    },
+    {
+      "canonical": "ALTER SERVER \"file_server\" OPTIONS (ADD \"force_null\" '*');",
+      "command": {
+        "name": "file_server",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "force_null",
+              "value": "*"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "force_null",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "file_server",
+        "version": null
+      },
+      "index": 809,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER file_server OPTIONS (ADD force_null '*');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"async_capable\" 'true');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "async_capable",
+              "value": "true"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "async_capable",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 810,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD async_capable 'true');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"batch_size\" '10');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "batch_size",
+              "value": "10"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "batch_size",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 811,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD batch_size '10');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"extensions\" 'postgres_fdw');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "extensions",
+              "value": "postgres_fdw"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "extensions",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 812,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD extensions 'postgres_fdw');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"fdw_startup_cost\" '10000.0');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "fdw_startup_cost",
+              "value": "10000.0"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "fdw_startup_cost",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 813,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD fdw_startup_cost '10000.0');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"parallel_abort\" 'true');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "parallel_abort",
+              "value": "true"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "parallel_abort",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 814,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD parallel_abort 'true');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"parallel_commit\" 'true');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "parallel_commit",
+              "value": "true"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "parallel_commit",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 815,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD parallel_commit 'true');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"truncatable\" 'false');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "truncatable",
+              "value": "false"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "truncatable",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 816,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD truncatable 'false');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"use_remote_estimate\" 'off');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "use_remote_estimate",
+              "value": "off"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "use_remote_estimate",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 817,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (ADD use_remote_estimate 'off');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"async_capable\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "async_capable"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "async_capable",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 818,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP async_capable);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"batch_size\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "batch_size"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "batch_size",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 819,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP batch_size);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"extensions\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "extensions"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "extensions",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 820,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP extensions);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"fdw_startup_cost\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "fdw_startup_cost"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "fdw_startup_cost",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 821,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP fdw_startup_cost);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"parallel_abort\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "parallel_abort"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "parallel_abort",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 822,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP parallel_abort);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"parallel_commit\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "parallel_commit"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "parallel_commit",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 823,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP parallel_commit);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"truncatable\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "truncatable"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "truncatable",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 824,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (DROP truncatable);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"analyze_sampling\" 'bernoulli');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "analyze_sampling",
+              "value": "bernoulli"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "analyze_sampling",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 825,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (SET analyze_sampling 'bernoulli');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"analyze_sampling\" 'off');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "analyze_sampling",
+              "value": "off"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "analyze_sampling",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 826,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (SET analyze_sampling 'off');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"analyze_sampling\" 'random');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "analyze_sampling",
+              "value": "random"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "analyze_sampling",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 827,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (SET analyze_sampling 'random');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"analyze_sampling\" 'system');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "analyze_sampling",
+              "value": "system"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "analyze_sampling",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 828,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (SET analyze_sampling 'system');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"dbname\" 'no such database');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "dbname",
+              "value": "no such database"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "dbname",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 829,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (SET dbname 'no such database');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"keep_connections\" 'on');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "keep_connections",
+              "value": "on"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "keep_connections",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 830,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (SET keep_connections 'on');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (\"analyze_sampling\" 'auto');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "add": {
+              "name": "analyze_sampling",
+              "value": "auto"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "analyze_sampling",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 831,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (analyze_sampling 'auto');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (\"analyze_sampling\" 'invalid');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "add": {
+              "name": "analyze_sampling",
+              "value": "invalid"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "analyze_sampling",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 832,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (analyze_sampling 'invalid');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (\"application_name\" 'fdw_retry_check');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "add": {
+              "name": "application_name",
+              "value": "fdw_retry_check"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "application_name",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 833,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (application_name 'fdw_retry_check');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (\"keep_connections\" 'off');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "add": {
+              "name": "keep_connections",
+              "value": "off"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "keep_connections",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 834,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback OPTIONS (keep_connections 'off');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (ADD \"async_capable\" 'true');",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "async_capable",
+              "value": "true"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "async_capable",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 835,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (ADD async_capable 'true');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (ADD \"parallel_abort\" 'true');",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "parallel_abort",
+              "value": "true"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "parallel_abort",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 836,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (ADD parallel_abort 'true');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (ADD \"parallel_commit\" 'true');",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "parallel_commit",
+              "value": "true"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "parallel_commit",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 837,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (ADD parallel_commit 'true');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (DROP \"async_capable\");",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "drop": {
+              "name": "async_capable"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "async_capable",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 838,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (DROP async_capable);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (DROP \"parallel_abort\");",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "drop": {
+              "name": "parallel_abort"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "parallel_abort",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 839,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (DROP parallel_abort);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (DROP \"parallel_commit\");",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "drop": {
+              "name": "parallel_commit"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "parallel_commit",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 840,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (DROP parallel_commit);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (SET \"application_name\" 'fdw_%C%c');",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "set": {
+              "name": "application_name",
+              "value": "fdw_%C%c"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "application_name",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 841,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (SET application_name 'fdw_%C%c');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (SET \"application_name\" 'fdw_wrong');",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "set": {
+              "name": "application_name",
+              "value": "fdw_wrong"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "application_name",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 842,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (SET application_name 'fdw_wrong');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback2\" OPTIONS (\"application_name\" 'fdw_%d%p');",
+      "command": {
+        "name": "loopback2",
+        "options": [
+          {
+            "add": {
+              "name": "application_name",
+              "value": "fdw_%d%p"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "application_name",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback2",
+        "version": null
+      },
+      "index": 843,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback2 OPTIONS (application_name 'fdw_%d%p');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback_nopw\" OPTIONS (ADD \"password\" 'dummypw');",
+      "command": {
+        "name": "loopback_nopw",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "password",
+              "value": "dummypw"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "password",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback_nopw",
+        "version": null
+      },
+      "index": 844,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER loopback_nopw OPTIONS (ADD password 'dummypw');"
+    },
+    {
+      "canonical": "ALTER SERVER \"s0\" OPTIONS (\"a\" '1');",
+      "command": {
+        "name": "s0",
+        "options": [
+          {
+            "add": {
+              "name": "a",
+              "value": "1"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "a",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "s0",
+        "version": null
+      },
+      "index": 845,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s0 OPTIONS (a '1');"
+    },
+    {
+      "canonical": "ALTER SERVER \"s1\" VERSION '1.0' OPTIONS (\"servername\" 's1');",
+      "command": {
+        "name": "s1",
+        "options": [
+          {
+            "add": {
+              "name": "servername",
+              "value": "s1"
+            }
+          }
+        ],
+        "version": "1.0"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "servername",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s1",
+        "version": "1.0"
+      },
+      "index": 850,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s1 VERSION '1.0' OPTIONS (servername 's1');"
+    },
+    {
+      "canonical": "ALTER SERVER \"s1\" VERSION '1.1';",
+      "command": {
+        "name": "s1",
+        "options": [],
+        "version": "1.1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s1",
+        "version": "1.1"
+      },
+      "index": 851,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s1 VERSION '1.1';"
+    },
+    {
+      "canonical": "ALTER SERVER \"s2\" VERSION '1.1';",
+      "command": {
+        "name": "s2",
+        "options": [],
+        "version": "1.1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s2",
+        "version": "1.1"
+      },
+      "index": 853,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s2 VERSION '1.1';"
+    },
+    {
+      "canonical": "ALTER SERVER \"s3\" OPTIONS (\"tns name\" 'orcl', \"port\" '1521');",
+      "command": {
+        "name": "s3",
+        "options": [
+          {
+            "add": {
+              "name": "tns name",
+              "value": "orcl"
+            }
+          },
+          {
+            "add": {
+              "name": "port",
+              "value": "1521"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "tns name",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "port",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "s3",
+        "version": null
+      },
+      "index": 854,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s3 OPTIONS (\"tns name\" 'orcl', port '1521');"
+    },
+    {
+      "canonical": "ALTER SERVER \"s4\" VERSION '0.5';",
+      "command": {
+        "name": "s4",
+        "options": [],
+        "version": "0.5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s4",
+        "version": "0.5"
+      },
+      "index": 856,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s4 VERSION '0.5';"
+    },
+    {
+      "canonical": "ALTER SERVER \"s6\" OPTIONS (DROP \"host\", DROP \"dbname\");",
+      "command": {
+        "name": "s6",
+        "options": [
+          {
+            "drop": {
+              "name": "host"
+            }
+          },
+          {
+            "drop": {
+              "name": "dbname"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "host",
+            "requiresPresent": true
+          },
+          {
+            "edit": "drop",
+            "key": "dbname",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "s6",
+        "version": null
+      },
+      "index": 858,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s6 OPTIONS (DROP host, DROP dbname);"
+    },
+    {
+      "canonical": "ALTER SERVER \"s6\" VERSION '0.5';",
+      "command": {
+        "name": "s6",
+        "options": [],
+        "version": "0.5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s6",
+        "version": "0.5"
+      },
+      "index": 860,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s6 VERSION '0.5';"
+    },
+    {
+      "canonical": "ALTER SERVER \"s8\" OPTIONS (\"connect_timeout\" '30', SET \"dbname\" 'db1', DROP \"host\");",
+      "command": {
+        "name": "s8",
+        "options": [
+          {
+            "add": {
+              "name": "connect_timeout",
+              "value": "30"
+            }
+          },
+          {
+            "set": {
+              "name": "dbname",
+              "value": "db1"
+            }
+          },
+          {
+            "drop": {
+              "name": "host"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "connect_timeout",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "set",
+            "key": "dbname",
+            "requiresPresent": true,
+            "valueFrom": 1
+          },
+          {
+            "edit": "drop",
+            "key": "host",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "s8",
+        "version": null
+      },
+      "index": 861,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s8 OPTIONS (connect_timeout '30', SET dbname 'db1', DROP host);"
+    },
+    {
+      "canonical": "ALTER SERVER \"s8\" OPTIONS (\"foo\" '1');",
+      "command": {
+        "name": "s8",
+        "options": [
+          {
+            "add": {
+              "name": "foo",
+              "value": "1"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "foo",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "s8",
+        "version": null
+      },
+      "index": 862,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s8 OPTIONS (foo '1');"
+    },
+    {
+      "canonical": "ALTER SERVER \"s9\" VERSION '1.1';",
+      "command": {
+        "name": "s9",
+        "options": [],
+        "version": "1.1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s9",
+        "version": "1.1"
+      },
+      "index": 865,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s9 VERSION '1.1';"
+    },
+    {
+      "canonical": "ALTER SERVER \"s9\" VERSION '1.2';",
+      "command": {
+        "name": "s9",
+        "options": [],
+        "version": "1.2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": false,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": true,
+        "server": "s9",
+        "version": "1.2"
+      },
+      "index": 866,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER s9 VERSION '1.2';"
+    },
+    {
+      "canonical": "ALTER SERVER \"testserver1\" OPTIONS (\"use_remote_estimate\" 'false', \"updatable\" 'true', \"fdw_startup_cost\" '123.456', \"fdw_tuple_cost\" '0.123', \"service\" 'value', \"connect_timeout\" 'value', \"dbname\" 'value', \"host\" 'value', \"hostaddr\" 'value', \"port\" 'value', \"application_name\" 'value', \"keepalives\" 'value', \"keepalives_idle\" 'value', \"keepalives_interval\" 'value', \"tcp_user_timeout\" 'value', \"sslcompression\" 'value', \"sslmode\" 'value', \"sslcert\" 'value', \"sslkey\" 'value', \"sslrootcert\" 'value', \"sslcrl\" 'value', \"krbsrvname\" 'value', \"gsslib\" 'value', \"gssdelegation\" 'value');",
+      "command": {
+        "name": "testserver1",
+        "options": [
+          {
+            "add": {
+              "name": "use_remote_estimate",
+              "value": "false"
+            }
+          },
+          {
+            "add": {
+              "name": "updatable",
+              "value": "true"
+            }
+          },
+          {
+            "add": {
+              "name": "fdw_startup_cost",
+              "value": "123.456"
+            }
+          },
+          {
+            "add": {
+              "name": "fdw_tuple_cost",
+              "value": "0.123"
+            }
+          },
+          {
+            "add": {
+              "name": "service",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "connect_timeout",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "dbname",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "host",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "hostaddr",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "port",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "application_name",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "keepalives",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "keepalives_idle",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "keepalives_interval",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "tcp_user_timeout",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "sslcompression",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "sslmode",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "sslcert",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "sslkey",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "sslrootcert",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "sslcrl",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "krbsrvname",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "gsslib",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "gssdelegation",
+              "value": "value"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "use_remote_estimate",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "updatable",
+            "requiresPresent": false,
+            "valueFrom": 1
+          },
+          {
+            "edit": "add",
+            "key": "fdw_startup_cost",
+            "requiresPresent": false,
+            "valueFrom": 2
+          },
+          {
+            "edit": "add",
+            "key": "fdw_tuple_cost",
+            "requiresPresent": false,
+            "valueFrom": 3
+          },
+          {
+            "edit": "add",
+            "key": "service",
+            "requiresPresent": false,
+            "valueFrom": 4
+          },
+          {
+            "edit": "add",
+            "key": "connect_timeout",
+            "requiresPresent": false,
+            "valueFrom": 5
+          },
+          {
+            "edit": "add",
+            "key": "dbname",
+            "requiresPresent": false,
+            "valueFrom": 6
+          },
+          {
+            "edit": "add",
+            "key": "host",
+            "requiresPresent": false,
+            "valueFrom": 7
+          },
+          {
+            "edit": "add",
+            "key": "hostaddr",
+            "requiresPresent": false,
+            "valueFrom": 8
+          },
+          {
+            "edit": "add",
+            "key": "port",
+            "requiresPresent": false,
+            "valueFrom": 9
+          },
+          {
+            "edit": "add",
+            "key": "application_name",
+            "requiresPresent": false,
+            "valueFrom": 10
+          },
+          {
+            "edit": "add",
+            "key": "keepalives",
+            "requiresPresent": false,
+            "valueFrom": 11
+          },
+          {
+            "edit": "add",
+            "key": "keepalives_idle",
+            "requiresPresent": false,
+            "valueFrom": 12
+          },
+          {
+            "edit": "add",
+            "key": "keepalives_interval",
+            "requiresPresent": false,
+            "valueFrom": 13
+          },
+          {
+            "edit": "add",
+            "key": "tcp_user_timeout",
+            "requiresPresent": false,
+            "valueFrom": 14
+          },
+          {
+            "edit": "add",
+            "key": "sslcompression",
+            "requiresPresent": false,
+            "valueFrom": 15
+          },
+          {
+            "edit": "add",
+            "key": "sslmode",
+            "requiresPresent": false,
+            "valueFrom": 16
+          },
+          {
+            "edit": "add",
+            "key": "sslcert",
+            "requiresPresent": false,
+            "valueFrom": 17
+          },
+          {
+            "edit": "add",
+            "key": "sslkey",
+            "requiresPresent": false,
+            "valueFrom": 18
+          },
+          {
+            "edit": "add",
+            "key": "sslrootcert",
+            "requiresPresent": false,
+            "valueFrom": 19
+          },
+          {
+            "edit": "add",
+            "key": "sslcrl",
+            "requiresPresent": false,
+            "valueFrom": 20
+          },
+          {
+            "edit": "add",
+            "key": "krbsrvname",
+            "requiresPresent": false,
+            "valueFrom": 21
+          },
+          {
+            "edit": "add",
+            "key": "gsslib",
+            "requiresPresent": false,
+            "valueFrom": 22
+          },
+          {
+            "edit": "add",
+            "key": "gssdelegation",
+            "requiresPresent": false,
+            "valueFrom": 23
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "testserver1",
+        "version": null
+      },
+      "index": 868,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER testserver1 OPTIONS (\n\tuse_remote_estimate 'false',\n\tupdatable 'true',\n\tfdw_startup_cost '123.456',\n\tfdw_tuple_cost '0.123',\n\tservice 'value',\n\tconnect_timeout 'value',\n\tdbname 'value',\n\thost 'value',\n\thostaddr 'value',\n\tport 'value',\n\t--client_encoding 'value',\n\tapplication_name 'value',\n\t--fallback_application_name 'value',\n\tkeepalives 'value',\n\tkeepalives_idle 'value',\n\tkeepalives_interval 'value',\n\ttcp_user_timeout 'value',\n\t-- requiressl 'value',\n\tsslcompression 'value',\n\tsslmode 'value',\n\tsslcert 'value',\n\tsslkey 'value',\n\tsslrootcert 'value',\n\tsslcrl 'value',\n\t--requirepeer 'value',\n\tkrbsrvname 'value',\n\tgsslib 'value',\n\tgssdelegation 'value'\n\t--replication 'value'\n);"
+    },
+    {
+      "canonical": "ALTER SERVER \"testserver1\" OPTIONS (ADD \"extensions\" 'foo, bar');",
+      "command": {
+        "name": "testserver1",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "extensions",
+              "value": "foo, bar"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "extensions",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "testserver1",
+        "version": null
+      },
+      "index": 869,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER testserver1 OPTIONS (ADD extensions 'foo, bar');"
+    },
+    {
+      "canonical": "ALTER SERVER \"testserver1\" OPTIONS (ADD \"extensions\" 'foo; bar');",
+      "command": {
+        "name": "testserver1",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "extensions",
+              "value": "foo; bar"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "extensions",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "testserver1",
+        "version": null
+      },
+      "index": 870,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER testserver1 OPTIONS (ADD extensions 'foo; bar');"
+    },
+    {
+      "canonical": "ALTER SERVER \"testserver1\" OPTIONS (DROP \"extensions\");",
+      "command": {
+        "name": "testserver1",
+        "options": [
+          {
+            "drop": {
+              "name": "extensions"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "extensions",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "testserver1",
+        "version": null
+      },
+      "index": 871,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "ALTER SERVER testserver1 OPTIONS (DROP extensions);"
+    },
+    {
+      "canonical": "CREATE SERVER \"integer\" FOREIGN DATA WRAPPER \"addr_fdw\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "integer",
+        "options": [],
+        "version": null,
+        "wrapper": "addr_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "integer",
+        "version": null,
+        "wrapper": "addr_fdw"
+      },
+      "index": 4968,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER \"integer\" FOREIGN DATA WRAPPER addr_fdw;"
+    },
+    {
+      "canonical": "CREATE SERVER IF NOT EXISTS \"s1\" FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": true,
+        "kind": null,
+        "name": "s1",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "skip",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s1",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4969,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "00000",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER IF NOT EXISTS s1 FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"addr_fserv\" FOREIGN DATA WRAPPER \"addr_fdw\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "addr_fserv",
+        "options": [],
+        "version": null,
+        "wrapper": "addr_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "addr_fserv",
+        "version": null,
+        "wrapper": "addr_fdw"
+      },
+      "index": 4970,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER addr_fserv FOREIGN DATA WRAPPER addr_fdw;"
+    },
+    {
+      "canonical": "CREATE SERVER \"alt_fserv1\" FOREIGN DATA WRAPPER \"alt_fdw1\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "alt_fserv1",
+        "options": [],
+        "version": null,
+        "wrapper": "alt_fdw1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "alt_fserv1",
+        "version": null,
+        "wrapper": "alt_fdw1"
+      },
+      "index": 4971,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER alt_fserv1 FOREIGN DATA WRAPPER alt_fdw1;"
+    },
+    {
+      "canonical": "CREATE SERVER \"alt_fserv2\" FOREIGN DATA WRAPPER \"alt_fdw2\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "alt_fserv2",
+        "options": [],
+        "version": null,
+        "wrapper": "alt_fdw2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "alt_fserv2",
+        "version": null,
+        "wrapper": "alt_fdw2"
+      },
+      "index": 4972,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER alt_fserv2 FOREIGN DATA WRAPPER alt_fdw2;"
+    },
+    {
+      "canonical": "CREATE SERVER \"batch10\" FOREIGN DATA WRAPPER \"postgres_fdw\" OPTIONS (\"batch_size\" '10');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "batch10",
+        "options": [
+          {
+            "add": {
+              "name": "batch_size",
+              "value": "10"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "batch_size",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "batch10",
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "index": 4973,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER batch10 FOREIGN DATA WRAPPER postgres_fdw OPTIONS( batch_size '10' );"
+    },
+    {
+      "canonical": "CREATE SERVER \"dummy_server\" FOREIGN DATA WRAPPER \"dummy\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "dummy_server",
+        "options": [],
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "dummy_server",
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "index": 4974,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER dummy_server FOREIGN DATA WRAPPER dummy;"
+    },
+    {
+      "canonical": "CREATE SERVER \"ext_cine_srv\" FOREIGN DATA WRAPPER \"dummy\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "ext_cine_srv",
+        "options": [],
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "ext_cine_srv",
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "index": 4975,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER ext_cine_srv FOREIGN DATA WRAPPER dummy;"
+    },
+    {
+      "canonical": "CREATE SERVER \"extstats_dummy_srv\" FOREIGN DATA WRAPPER \"extstats_dummy_fdw\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "extstats_dummy_srv",
+        "options": [],
+        "version": null,
+        "wrapper": "extstats_dummy_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "extstats_dummy_srv",
+        "version": null,
+        "wrapper": "extstats_dummy_fdw"
+      },
+      "index": 4976,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER extstats_dummy_srv FOREIGN DATA WRAPPER extstats_dummy_fdw;"
+    },
+    {
+      "canonical": "CREATE SERVER \"fetch101\" FOREIGN DATA WRAPPER \"postgres_fdw\" OPTIONS (\"fetch_size\" '101');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "fetch101",
+        "options": [
+          {
+            "add": {
+              "name": "fetch_size",
+              "value": "101"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "fetch_size",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "fetch101",
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "index": 4977,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER fetch101 FOREIGN DATA WRAPPER postgres_fdw OPTIONS( fetch_size '101' );"
+    },
+    {
+      "canonical": "CREATE SERVER \"file_server\" FOREIGN DATA WRAPPER \"file_fdw\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "file_server",
+        "options": [],
+        "version": null,
+        "wrapper": "file_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "file_server",
+        "version": null,
+        "wrapper": "file_fdw"
+      },
+      "index": 4978,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER file_server FOREIGN DATA WRAPPER file_fdw;"
+    },
+    {
+      "canonical": "CREATE SERVER \"file_server2\" FOREIGN DATA WRAPPER \"file_fdw\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "file_server2",
+        "options": [],
+        "version": null,
+        "wrapper": "file_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "file_server2",
+        "version": null,
+        "wrapper": "file_fdw"
+      },
+      "index": 4979,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER file_server2 FOREIGN DATA WRAPPER file_fdw;"
+    },
+    {
+      "canonical": "CREATE SERVER \"fs_heap2\" FOREIGN DATA WRAPPER \"fdw_heap2\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "fs_heap2",
+        "options": [],
+        "version": null,
+        "wrapper": "fdw_heap2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "fs_heap2",
+        "version": null,
+        "wrapper": "fdw_heap2"
+      },
+      "index": 4980,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER fs_heap2 FOREIGN DATA WRAPPER fdw_heap2 ;"
+    },
+    {
+      "canonical": "CREATE SERVER \"inv_scst\" FOREIGN DATA WRAPPER \"postgres_fdw\" OPTIONS (\"fdw_startup_cost\" '100$%$#$#');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "inv_scst",
+        "options": [
+          {
+            "add": {
+              "name": "fdw_startup_cost",
+              "value": "100$%$#$#"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "fdw_startup_cost",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "inv_scst",
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "index": 4981,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER inv_scst FOREIGN DATA WRAPPER postgres_fdw\n\tOPTIONS(fdw_startup_cost '100$%$#$#');"
+    },
+    {
+      "canonical": "CREATE SERVER \"inv_scst\" FOREIGN DATA WRAPPER \"postgres_fdw\" OPTIONS (\"fdw_tuple_cost\" '100$%$#$#');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "inv_scst",
+        "options": [
+          {
+            "add": {
+              "name": "fdw_tuple_cost",
+              "value": "100$%$#$#"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "fdw_tuple_cost",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "inv_scst",
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "index": 4982,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER inv_scst FOREIGN DATA WRAPPER postgres_fdw\n\tOPTIONS(fdw_tuple_cost '100$%$#$#');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s0\" FOREIGN DATA WRAPPER \"dummy\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s0",
+        "options": [],
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s0",
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "index": 4983,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s0 FOREIGN DATA WRAPPER dummy;"
+    },
+    {
+      "canonical": "CREATE SERVER \"s1\" FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s1",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s1",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4984,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s1 FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"s10\" FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s10",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s10",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4985,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s10 FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"s2\" FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"host\" 'a', \"dbname\" 'b');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s2",
+        "options": [
+          {
+            "add": {
+              "name": "host",
+              "value": "a"
+            }
+          },
+          {
+            "add": {
+              "name": "dbname",
+              "value": "b"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "host",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "dbname",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s2",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4986,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s2 FOREIGN DATA WRAPPER foo OPTIONS (host 'a', dbname 'b');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s3\" TYPE 'oracle' FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": "oracle",
+        "name": "s3",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": "oracle",
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s3",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4987,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s3 TYPE 'oracle' FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"s4\" TYPE 'oracle' FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"host\" 'a', \"dbname\" 'b');",
+      "command": {
+        "ifNotExists": false,
+        "kind": "oracle",
+        "name": "s4",
+        "options": [
+          {
+            "add": {
+              "name": "host",
+              "value": "a"
+            }
+          },
+          {
+            "add": {
+              "name": "dbname",
+              "value": "b"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "host",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "dbname",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "42710",
+        "kind": "oracle",
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s4",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4988,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s4 TYPE 'oracle' FOREIGN DATA WRAPPER foo OPTIONS (host 'a', dbname 'b');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s5\" VERSION '15.0' FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s5",
+        "options": [],
+        "version": "15.0",
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s5",
+        "version": "15.0",
+        "wrapper": "foo"
+      },
+      "index": 4989,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s5 VERSION '15.0' FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"s6\" VERSION '16.0' FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"host\" 'a', \"dbname\" 'b');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s6",
+        "options": [
+          {
+            "add": {
+              "name": "host",
+              "value": "a"
+            }
+          },
+          {
+            "add": {
+              "name": "dbname",
+              "value": "b"
+            }
+          }
+        ],
+        "version": "16.0",
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "host",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "dbname",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s6",
+        "version": "16.0",
+        "wrapper": "foo"
+      },
+      "index": 4990,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s6 VERSION '16.0' FOREIGN DATA WRAPPER foo OPTIONS (host 'a', dbname 'b');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s7\" TYPE 'oracle' VERSION '17.0' FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"host\" 'a', \"dbname\" 'b');",
+      "command": {
+        "ifNotExists": false,
+        "kind": "oracle",
+        "name": "s7",
+        "options": [
+          {
+            "add": {
+              "name": "host",
+              "value": "a"
+            }
+          },
+          {
+            "add": {
+              "name": "dbname",
+              "value": "b"
+            }
+          }
+        ],
+        "version": "17.0",
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "host",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "dbname",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "42710",
+        "kind": "oracle",
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s7",
+        "version": "17.0",
+        "wrapper": "foo"
+      },
+      "index": 4991,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s7 TYPE 'oracle' VERSION '17.0' FOREIGN DATA WRAPPER foo OPTIONS (host 'a', dbname 'b');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s8\" FOREIGN DATA WRAPPER \"postgresql\" OPTIONS (\"foo\" '1');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s8",
+        "options": [
+          {
+            "add": {
+              "name": "foo",
+              "value": "1"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "postgresql"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "foo",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s8",
+        "version": null,
+        "wrapper": "postgresql"
+      },
+      "index": 4992,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s8 FOREIGN DATA WRAPPER postgresql OPTIONS (foo '1');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s8\" FOREIGN DATA WRAPPER \"postgresql\" OPTIONS (\"host\" 'localhost', \"dbname\" 's8db');",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s8",
+        "options": [
+          {
+            "add": {
+              "name": "host",
+              "value": "localhost"
+            }
+          },
+          {
+            "add": {
+              "name": "dbname",
+              "value": "s8db"
+            }
+          }
+        ],
+        "version": null,
+        "wrapper": "postgresql"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "host",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "dbname",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s8",
+        "version": null,
+        "wrapper": "postgresql"
+      },
+      "index": 4993,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s8 FOREIGN DATA WRAPPER postgresql OPTIONS (host 'localhost', dbname 's8db');"
+    },
+    {
+      "canonical": "CREATE SERVER \"s9\" FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s9",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s9",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 4994,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s9 FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"s9\" FOREIGN DATA WRAPPER \"postgresql\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "s9",
+        "options": [],
+        "version": null,
+        "wrapper": "postgresql"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "s9",
+        "version": null,
+        "wrapper": "postgresql"
+      },
+      "index": 4995,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER s9 FOREIGN DATA WRAPPER postgresql;"
+    },
+    {
+      "canonical": "CREATE SERVER \"server_stats\" FOREIGN DATA WRAPPER \"wrapper_stats\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "server_stats",
+        "options": [],
+        "version": null,
+        "wrapper": "wrapper_stats"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "server_stats",
+        "version": null,
+        "wrapper": "wrapper_stats"
+      },
+      "index": 4996,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER server_stats FOREIGN DATA WRAPPER wrapper_stats;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv1\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv1",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv1",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 4997,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv1 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv10\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv10",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv10",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 4998,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv10 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv2\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv2",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv2",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 4999,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv2 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv3\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv3",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv3",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5000,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv3 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv4\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv4",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv4",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5001,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv4 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv5\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv5",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv5",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5002,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv5 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv6\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv6",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv6",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5003,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv6 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv7\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv7",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv7",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5004,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv7 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv8\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv8",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv8",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5005,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv8 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"sv9\" FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "sv9",
+        "options": [],
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "sv9",
+        "version": null,
+        "wrapper": "test_wrapper"
+      },
+      "index": 5006,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER sv9 FOREIGN DATA WRAPPER test_wrapper;"
+    },
+    {
+      "canonical": "CREATE SERVER \"t1\" FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "t1",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "t1",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 5007,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER t1 FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"t2\" FOREIGN DATA WRAPPER \"foo\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "t2",
+        "options": [],
+        "version": null,
+        "wrapper": "foo"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "t2",
+        "version": null,
+        "wrapper": "foo"
+      },
+      "index": 5008,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER t2 FOREIGN DATA WRAPPER foo;"
+    },
+    {
+      "canonical": "CREATE SERVER \"testserver1\" FOREIGN DATA WRAPPER \"postgres_fdw\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "testserver1",
+        "options": [],
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "testserver1",
+        "version": null,
+        "wrapper": "postgres_fdw"
+      },
+      "index": 5009,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "CREATE SERVER testserver1 FOREIGN DATA WRAPPER postgres_fdw;"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"batch_size\" '10');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "batch_size",
+              "value": "10"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "batch_size",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 25343,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "alter server loopback options (add batch_size '10');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"batch_size\" '2');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "batch_size",
+              "value": "2"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "batch_size",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 25344,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "alter server loopback options (add batch_size '2');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (ADD \"fdw_tuple_cost\" '0.5');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "fdw_tuple_cost",
+              "value": "0.5"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "fdw_tuple_cost",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 25345,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "00000",
+        "wrappers": "42704"
+      },
+      "sql": "alter server loopback options (add fdw_tuple_cost '0.5');"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"batch_size\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "batch_size"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "batch_size",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 25346,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "alter server loopback options (drop batch_size);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (DROP \"fdw_tuple_cost\");",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "drop": {
+              "name": "fdw_tuple_cost"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "fdw_tuple_cost",
+            "requiresPresent": true
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 25347,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "alter server loopback options (drop fdw_tuple_cost);"
+    },
+    {
+      "canonical": "ALTER SERVER \"loopback\" OPTIONS (SET \"extensions\" 'postgres_fdw');",
+      "command": {
+        "name": "loopback",
+        "options": [
+          {
+            "set": {
+              "name": "extensions",
+              "value": "postgres_fdw"
+            }
+          }
+        ],
+        "version": null
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "extensions",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingServer": "update",
+        "missingServer": "42704",
+        "missingWrapper": "42704",
+        "operation": "update",
+        "replaceVersion": false,
+        "server": "loopback",
+        "version": null
+      },
+      "index": 25348,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "servers": "42704",
+        "wrappers": "42704"
+      },
+      "sql": "alter server loopback options (set extensions 'postgres_fdw');"
+    },
+    {
+      "canonical": "CREATE SERVER \"dummy_server\" FOREIGN DATA WRAPPER \"dummy\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "dummy_server",
+        "options": [],
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "dummy_server",
+        "version": null,
+        "wrapper": "dummy"
+      },
+      "index": 27189,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "create server dummy_server foreign data wrapper dummy;"
+    },
+    {
+      "canonical": "CREATE SERVER \"useless_server\" FOREIGN DATA WRAPPER \"useless\";",
+      "command": {
+        "ifNotExists": false,
+        "kind": null,
+        "name": "useless_server",
+        "options": [],
+        "version": null,
+        "wrapper": "useless"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "wrapper-usage"
+        ],
+        "checkValidator": true,
+        "denied": "42501",
+        "edits": [],
+        "existingServer": "42710",
+        "kind": null,
+        "missingServer": "insert",
+        "missingWrapper": "42704",
+        "operation": "insert",
+        "owner": "current-user",
+        "server": "useless_server",
+        "version": null,
+        "wrapper": "useless"
+      },
+      "index": 27190,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "servers": "42710",
+        "wrappers": "00000"
+      },
+      "sql": "create server useless_server foreign data wrapper useless;"
+    }
+  ],
+  "stages": {
+    "empty": {
+      "42704": 105
+    },
+    "keys": {
+      "00000": 43,
+      "42710": 62
+    },
+    "servers": {
+      "00000": 36,
+      "42704": 26,
+      "42710": 43
+    },
+    "wrappers": {
+      "00000": 44,
+      "42704": 61
+    }
+  },
+  "treeSha256": "7ff8716c95a767c4dd94131b4af0fb2f40f05f5ae469a6f6532c7944177984cb"
+}

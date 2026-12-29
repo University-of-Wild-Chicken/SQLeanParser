@@ -1,0 +1,2018 @@
+{
+  "binarySha256": "3c4c75761d2e1c95b8ac15ac2d776405abed4a0a3fa79b51a3654e6b0755cf57",
+  "deferredSha256": "3398f5a8b977c3e9291dbffab57f2749ce64f70a9f406a424f1ac78954eb93c2",
+  "differences": [],
+  "driverSha256": "0bf831946102b01b3d31690f5549dbde597920aa7b373de30dea27ac38b4b598",
+  "indexSha256": "c3f124a4f98685dce625ad70ff2c690392d80b355bc2a3fab3407c913868ce09",
+  "inputsSha256": "fa5d28a95d861cdc62f6576012d797bc2ff13dcead96a8531f2e0e36ad33e9c3",
+  "nativeStates": {
+    "00000": 56,
+    "0A000": 1,
+    "22003": 2,
+    "22008": 1,
+    "22P02": 4,
+    "3F000": 4,
+    "42601": 1,
+    "42704": 15,
+    "42725": 1,
+    "42803": 4,
+    "42804": 1,
+    "42883": 30,
+    "42P01": 13,
+    "XX000": 1
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonical": "SELECT \"json_build_object\"('oid', CAST(\"pg_my_temp_schema\"() AS BIGINT), 'display', CAST(CAST(\"pg_my_temp_schema\"() AS \"regnamespace\") AS TEXT), 'installed', EXISTS (SELECT  FROM \"pg_extension\" WHERE (\"extname\" = 'test_ext4')), 'available', EXISTS (SELECT  FROM \"pg_available_extensions\" WHERE (\"name\" = 'test_ext4')), 'superuser', CAST(\"current_setting\"('is_superuser') AS \"bool\"));",
+      "fields": [
+        [
+          "json_build_object",
+          114
+        ]
+      ],
+      "occurrence": "016d6c31d9fe5327acb3f42cfcdc1c3e0aa6345660e55577caeddffd73932c28:1",
+      "renderedFields": [
+        [
+          "json_build_object",
+          114
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT json_build_object(\n         'oid',pg_my_temp_schema()::bigint,'display',pg_my_temp_schema()::regnamespace::text,\n         'installed',EXISTS(SELECT FROM pg_extension WHERE extname='test_ext4'),\n         'available',EXISTS(SELECT FROM pg_available_extensions WHERE name='test_ext4'),\n         'superuser',current_setting('is_superuser')::bool)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('intdict', NULL);",
+      "fields": [],
+      "occurrence": "028af9fa0b63a0be73140f4b2fb48824e4ea3665f055aab36b425b67b5860270:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT ts_lexize('intdict',NULL)",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"has_schema_privilege\"('public', 'USAGE'), (NOT EXISTS (SELECT 1 FROM \"pg_proc\" WHERE ((\"pronamespace\" = CAST('public' AS \"regnamespace\")) AND (\"proname\" = 'get_command_tag')))), (\"to_regtype\"('public.get_command_tag') IS NULL), (\"to_regclass\"('dropped_objects') IS NULL), CAST(CAST('pg_ddl_command' AS \"regtype\") AS \"oid\"), (NOT EXISTS (SELECT 1 FROM \"pg_event_trigger\"));",
+      "fields": [
+        [
+          "has_schema_privilege",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ],
+        [
+          "oid",
+          26
+        ],
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "051db2d418894c6583f76def4dccf641cc46f8144e6390dae92ff4ea779f2b23:1",
+      "renderedFields": [
+        [
+          "has_schema_privilege",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ],
+        [
+          "oid",
+          26
+        ],
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT has_schema_privilege('public','USAGE'),\n        NOT EXISTS (SELECT 1 FROM pg_proc WHERE pronamespace='public'::regnamespace\n                    AND proname='get_command_tag'),\n        to_regtype('public.get_command_tag') IS NULL, to_regclass('dropped_objects') IS NULL,\n        'pg_ddl_command'::regtype::oid, NOT EXISTS (SELECT 1 FROM pg_event_trigger)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT SUM(\"a\") AS \"total\", \"b\" AS \"label\", \"every\"((\"a\" > 1)) AS \"test\" FROM (VALUES (2, 'x')) AS \"s\"(\"a\", \"b\") GROUP BY 3;",
+      "fields": [],
+      "occurrence": "09edb90ecd0ef9c1c0274a2be6e142c3313a9b96b5a38f1700a33356dfe7e75b:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42803",
+      "source": "select sum(a) as total, b as label, every(a>1) as test from (values (2,'x')) s(a,b) group by 3",
+      "sqlstate": "42803"
+    },
+    {
+      "canonical": "SELECT (\"to_regnamespace\"('\"S 1\"') IS NULL);",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "0ca2b7037e2a0616aa3b7652c07999d2a923802448358d0d5b661428709549d9:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT to_regnamespace('\"S 1\"') IS NULL",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT MIN(NULL) AS \"lo\", MAX('\u00e9') AS \"hi\";",
+      "fields": [
+        [
+          "lo",
+          25
+        ],
+        [
+          "hi",
+          25
+        ]
+      ],
+      "occurrence": "10b1e841ea6c4264d197011bbc753cc91b7fcfab084d48a6ea6a8429bbd07427:1",
+      "renderedFields": [
+        [
+          "lo",
+          25
+        ],
+        [
+          "hi",
+          25
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT MIN(NULL) AS lo, MAX('\u00e9') AS hi",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT 1 FROM \"pg_temp\".\"t\";",
+      "fields": [],
+      "occurrence": "10b88a1c1964eb341a10fdcd071b853a57f9149de47ecf489739912f37f2cad7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT 1 FROM pg_temp.t",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT (CASE WHEN FALSE THEN \"app_demo\"('x') ELSE 'z' END);",
+      "fields": [],
+      "occurrence": "115a4f518c6fb7b97b5cd5e81537154b7f13e64cde4a9bd453b675d4b7b455d7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT CASE WHEN false THEN app_demo('x') ELSE 'z' END",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"other\".\"dfunc\"(\"a\" => 1);",
+      "fields": [],
+      "occurrence": "1228fe2aae592e1d0f56d419df9970d0e1fee24fd39b9402fe1e492ca907c352:1",
+      "renderedFields": [],
+      "renderedSqlstate": "3F000",
+      "source": "SELECT other.dfunc(a=>1)",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonical": "SELECT CAST('\"t\"' AS \"regclass\");",
+      "fields": [],
+      "occurrence": "13823c5c924ba1ac9d8d3d5f4ea91b885268a77676c945ccc377f29c49764c8d:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT '\"t\"'::regclass",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT \"pg_has_role\"('xx', 2, 3, 4);",
+      "fields": [],
+      "occurrence": "1670be93c59d26b22380b3c6479d5b5207092d7f40ff9007b38c0c97fd0bae47:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT pg_has_role('xx',2,3,4)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT (CASE WHEN FALSE THEN CAST(NULL AS \"cell\") END);",
+      "fields": [],
+      "occurrence": "186baa50268daf63ed1e16e5335740135ab760c33cda9446dbbf43490bd6f42e:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT CASE WHEN false THEN NULL::cell END",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"s\".\"i\", \"every\"((\"i\" > 0)) FROM (VALUES (1)) AS \"s\"(\"i\") GROUP BY \"i\";",
+      "fields": [
+        [
+          "i",
+          23
+        ],
+        [
+          "every",
+          16
+        ]
+      ],
+      "occurrence": "19ce8149ae746ef7e202c4210077303721a6a3ed2ad8f040e90153135026bb1c:1",
+      "renderedFields": [
+        [
+          "i",
+          23
+        ],
+        [
+          "every",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select s.i,every(i>0) from (values (1)) s(i) group by i",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"a\"(\"v\") AS (SELECT * FROM \"b\"), \"b\"(\"v\") AS (SELECT 42) SELECT * FROM \"a\";",
+      "fields": [
+        [
+          "v",
+          23
+        ]
+      ],
+      "occurrence": "1aa604a205847079ce0925d5231a75db3106510fb66a0264d43f8889d223d126:1",
+      "renderedFields": [
+        [
+          "v",
+          23
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "WITH RECURSIVE a(v) AS (TABLE b), b(v) AS (SELECT 42) TABLE a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"i\", \"bool_or\"(\"i\") FROM (VALUES (1)) AS \"s\"(\"i\") GROUP BY \"i\";",
+      "fields": [],
+      "occurrence": "1f3edf5b42ca6bdeb3fe722850cde71a83ecb296e94dc3f4d5554b45f5ff41e8:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select i, bool_or(i) from (values (1)) s(i) group by i",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('intdict', 'x'), 7;",
+      "fields": [],
+      "occurrence": "259dcfe794a1c2e367ac0432281e60b98641af0edb59ee63cbef09c5b3dd4ee7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT ts_lexize('intdict','x'), 7",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"public\".\"f1\"(CAST(NULL AS \"cidr\"));",
+      "fields": [],
+      "occurrence": "26c5c6ae9a66415944708ed68a1d99a6aa2e0e7bc555478a526c239fe8cce958:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT public.f1(NULL::cidr)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"length\"(\"array_agg\"(\"a\")) FROM (VALUES (2)) AS \"src\"(\"a\") GROUP BY 1;",
+      "fields": [],
+      "occurrence": "287741c1b55de3ded9b43130b97339bd255cacccd1772087184f61882f39b402:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select length(array_agg(a)) from (values (2)) src(a) group by 1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT (\"a\" % 3), \"b\", \"every\"((\"a\" > 2)) FROM (VALUES (2, 'f')) AS \"s\"(\"a\", \"b\") GROUP BY \"b\", 3;",
+      "fields": [],
+      "occurrence": "28a5c8a9b4a483bba5bd57a9eeb62fc815e03f8725b5b095ece7b07e9b6e2f3d:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42803",
+      "source": "select a%3, b, every(a>2) from (values (2,'f')) s(a,b) group by b,3",
+      "sqlstate": "42803"
+    },
+    {
+      "canonical": "SELECT * FROM \"public\".\"f1\"(\"x\" => 1);",
+      "fields": [],
+      "occurrence": "2e7da9395b24a209186edeb8a9f071151c784673d7c207eeaa3d7b910c4c4c60:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT * FROM public.f1(x=>1)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT MAX(DISTINCT 'z');",
+      "fields": [
+        [
+          "max",
+          25
+        ]
+      ],
+      "occurrence": "304a63a3dd9dc15216ad74e054a8a14b87e89e22fe3459cc5f3836dd97f73432:1",
+      "renderedFields": [
+        [
+          "max",
+          25
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT MAX(DISTINCT 'z')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"cardinality\"(1);",
+      "fields": [],
+      "occurrence": "327f1152926087b7e9ba908bed6d3181130510864734b82a574d2bd35153436d:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT cardinality(1)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "WITH \"t\" AS (SELECT 1) SELECT * FROM \"pg_partition_tree\"('t');",
+      "fields": [],
+      "occurrence": "33220c89c78ae05438dd8db80e9a007b3742239ceec2a765f4b16499f07e4073:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "WITH t AS (SELECT 1) SELECT * FROM pg_partition_tree('t')",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('app.status' AS \"regtype\") AS \"oid\");",
+      "fields": [],
+      "occurrence": "34e4cfb9d8c9bb8c482fb06d45a4d2bacce70a3893cb5d313b43c9c59a35d852:1",
+      "renderedFields": [],
+      "renderedSqlstate": "3F000",
+      "source": "SELECT 'app.status'::regtype::oid",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonical": "SELECT \"i\", \"length\"(SUM(\"j\")) FROM (VALUES (2, 'x')) AS \"s\"(\"i\", \"j\") GROUP BY 1;",
+      "fields": [],
+      "occurrence": "35713518b3dcc1e0b017313b7f8ca9a034c51932238fe4c3c4056e61da4d5736:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select i, length(sum(j)) from (values (2,'x')) s(i,j) group by 1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"pg_function_is_visible\"(CAST('public.unnest(anyarray)' AS \"regprocedure\")), \"pg_function_is_visible\"(CAST('pg_catalog.unnest(anyarray)' AS \"regprocedure\"));",
+      "fields": [],
+      "occurrence": "36708688beedc4d8d92f11397718ab48bc68ea8de7cb63f209cafda8441de171:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT pg_function_is_visible('public.unnest(anyarray)'::regprocedure),\n                                   pg_function_is_visible('pg_catalog.unnest(anyarray)'::regprocedure)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT ('wrong' || \"array_agg\"(\"a\")) FROM (VALUES (2)) AS \"src\"(\"a\") GROUP BY 1;",
+      "fields": [],
+      "occurrence": "3a210b98f54be5c7519b5d29461b742b6ee5e7fccbff2cf4e4e32031c949bc08:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22P02",
+      "source": "select 'wrong'||array_agg(a) from (values (2)) src(a) group by 1",
+      "sqlstate": "22P02"
+    },
+    {
+      "canonical": "SELECT DISTINCT ON ((NOT TRUE)) FALSE AS \"first\", TRUE AS \"second\";",
+      "fields": [
+        [
+          "first",
+          16
+        ],
+        [
+          "second",
+          16
+        ]
+      ],
+      "occurrence": "3c62a0f05cbe923dd2826f1920893691902cbdcc537a0e22ab9c8ac3ee378c47:1",
+      "renderedFields": [
+        [
+          "first",
+          16
+        ],
+        [
+          "second",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT DISTINCT ON (NOT TRUE) FALSE AS first, TRUE AS second",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT * FROM \"int4\"('1');",
+      "fields": [
+        [
+          "int4",
+          23
+        ]
+      ],
+      "occurrence": "3c6fdd745e2bb26ab061a846606d8afed85eeaf29ff25017f373a1f8a8f982de:1",
+      "renderedFields": [
+        [
+          "int4",
+          23
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT * FROM int4('1')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT ((((\"current_schemas\"(TRUE) = CAST(ARRAY['pg_catalog', 'public'] AS NAME[])) AND (\"pg_my_temp_schema\"() = 0)) AND (\"current_setting\"('allow_system_table_mods') = 'off')) AND (SELECT (\"dattablespace\" = (SELECT \"oid\" FROM \"pg_tablespace\" WHERE (\"spcname\" = 'pg_default'))) FROM \"pg_database\" WHERE (\"datname\" = \"current_database\"())));",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "3ccc7d56263e08d09bbca47a993e09b47fe9b1459757d3051279124c6466948a:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT current_schemas(true)=ARRAY['pg_catalog','public']::name[]\n            AND pg_my_temp_schema()=0 AND current_setting('allow_system_table_mods')='off'\n            AND (SELECT dattablespace=(SELECT oid FROM pg_tablespace WHERE spcname='pg_default')\n                 FROM pg_database WHERE datname=current_database())",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT (CAST('[]' AS JSONB))[1][2][3][4][5][6][\"bad\"()];",
+      "fields": [],
+      "occurrence": "3f2ff8fcd74fed4b2819bd05079a5946c828112d6ae439f427bae81efc746467:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT ('[]'::jsonb)[1][2][3][4][5][6][bad()]",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"f\"(\"array_append\"(ARRAY[\"a\"], \"b\")) FROM (VALUES (1, TRUE)) AS \"v\"(\"a\", \"b\");",
+      "fields": [],
+      "occurrence": "3f8e3c37e069fb3fa35911e595be7698b4269b5d95528f6edb0d9f35935a46f3:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT f(array_append(ARRAY[a],b)) FROM (VALUES (1,TRUE)) v(a,b)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT CAST('lower(text)' AS \"regprocedure\");",
+      "fields": [
+        [
+          "regprocedure",
+          2202
+        ]
+      ],
+      "occurrence": "4241ff708cb4063dd1185dbfd1ffd0ae207645c8451378e6618130e9293c8104:1",
+      "renderedFields": [
+        [
+          "regprocedure",
+          2202
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT 'lower(text)'::regprocedure",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"pg_char_to_encoding\"(\"current_setting\"('server_encoding'));",
+      "fields": [
+        [
+          "pg_char_to_encoding",
+          23
+        ]
+      ],
+      "occurrence": "43033a8d90a3b375cfd9597542d0731d78de1a6227c5f38f5a5bb4147d41d2fe:1",
+      "renderedFields": [
+        [
+          "pg_char_to_encoding",
+          23
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT pg_char_to_encoding(current_setting('server_encoding'))",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"setval\"('t', '1');",
+      "fields": [],
+      "occurrence": "43b0d547aae91f12b7589c948b6bc6ce8ac0e4b17dea0fdd3093a7e4887401f1:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT setval('t','1')",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT (\"a\" % 3), \"b\", \"every\"((\"a\" > 2)) FROM (VALUES (2, 'f')) AS \"s\"(\"a\", \"b\") GROUP BY \"b\", 1;",
+      "fields": [
+        [
+          "?column?",
+          23
+        ],
+        [
+          "b",
+          25
+        ],
+        [
+          "every",
+          16
+        ]
+      ],
+      "occurrence": "455d2c124c54d99e3bb009801bdf1656327a6d62ee5abe83c87e9971dffd98b0:1",
+      "renderedFields": [
+        [
+          "?column?",
+          23
+        ],
+        [
+          "b",
+          25
+        ],
+        [
+          "every",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select a%3, b, every(a>2) from (values (2,'f')) s(a,b) group by b,1",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT 1 WHERE (FALSE AND (CAST('t' AS \"regclass\") IS NULL));",
+      "fields": [],
+      "occurrence": "45781eabf47b69d49337b1c6beb314a133fb4d31b652d90324fc2c46673b5313:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT 1 WHERE false AND 't'::regclass IS NULL",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT \"f\"(\"int4range\"(\"int8range\"(1, 2)));",
+      "fields": [],
+      "occurrence": "4b8e67a20cf1b2466fa7e55cf337b8e7b206d34f08534d36a03b4508b88e389a:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT f(int4range(int8range(1,2)))",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"public\".\"dfunc\"(\"a\" => CAST(NULL AS \"custom\"));",
+      "fields": [],
+      "occurrence": "4bbc8813e633095bd1ed401792a378b0f8bcad6344b0e94516d07ba2d6a6deaa:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT public.dfunc(a=>NULL::custom)",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT CURRENT_USER, \"current_setting\"('is_superuser'), \"has_database_privilege\"(\"current_database\"(), 'TEMP');",
+      "fields": [
+        [
+          "current_user",
+          19
+        ],
+        [
+          "current_setting",
+          25
+        ],
+        [
+          "has_database_privilege",
+          16
+        ]
+      ],
+      "occurrence": "4d9a0e8e915817dbd882fc80169741580152a9901f756295b06c1b5e3fffdcae:1",
+      "renderedFields": [
+        [
+          "current_user",
+          19
+        ],
+        [
+          "current_setting",
+          25
+        ],
+        [
+          "has_database_privilege",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT current_user,current_setting('is_superuser'),has_database_privilege(current_database(),'TEMP')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "VALUES (\"new\".*);",
+      "fields": [],
+      "occurrence": "4da67e31245d9a0962c9ff4c357920661294f78e296391c4b53410517e4d2f29:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "VALUES(NEW.*)",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT CAST('pg_temp.t' AS \"regclass\");",
+      "fields": [],
+      "occurrence": "4e07681810fe03951801c62747fe4e20a98b79ed274a18e8634aafa4d5db3319:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT 'pg_temp.t'::regclass",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "VALUES (1), (CAST(CAST('t' AS \"regclass\") AS INTEGER));",
+      "fields": [],
+      "occurrence": "4e2976bdddda526d3a5d289e869a4ca22f1c43931a8df7f1cd3215691d44863e:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "VALUES (1), ('t'::regclass::int)",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT \"pl_shadow\"(CAST('bad' AS \"pg_catalog\".\"text\"));",
+      "fields": [],
+      "occurrence": "50af165d10b72f0673b35a38b4575e374db08a53297543eeccd7876f3832d577:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT pl_shadow('bad'::pg_catalog.text)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT CAST(CAST(CAST('make_tuple_indirect(probe)' AS \"regprocedure\") AS \"oid\") AS BIGINT);",
+      "fields": [],
+      "occurrence": "563a73391151120849760fe3d13d46286f031841993093e3292c0577ea6c32a8:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT 'make_tuple_indirect(probe)'::regprocedure::oid::bigint",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('t' AS TEXT) AS \"regclass\");",
+      "fields": [
+        [
+          "regclass",
+          2205
+        ]
+      ],
+      "occurrence": "56bb59b56d2dcb737a4ae384951f08dd85f633da3d84b407e037f7e8778850a7:1",
+      "renderedFields": [
+        [
+          "regclass",
+          2205
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT 't'::text::regclass",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "VALUES (\"old\".*);",
+      "fields": [],
+      "occurrence": "592adfb94e6450e42df55b6ab6228bad5f075864ff8152d6bd8f4a04d49038e2:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "VALUES(old.*)",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT 1 WHERE (FALSE AND (CAST(NULL AS \"cell\") IS NULL));",
+      "fields": [],
+      "occurrence": "601168c79a03deac0fe28b46b85fd8669ef4ab8f5e1e8133f11f47202578aaea:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT 1 WHERE false AND NULL::cell IS NULL",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"pg_function_is_visible\"(CAST('public.unnest(anyarray)' AS \"regprocedure\")), \"pg_function_is_visible\"(CAST('pg_catalog.unnest(anyarray)' AS \"regprocedure\")), \"pg_get_function_result\"(CAST('public.dblink_get_connections()' AS \"regprocedure\"));",
+      "fields": [],
+      "occurrence": "61992e924677da44a05127261ad1c1fb06e39cec767bd351ca2a0e77a471f341:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT pg_function_is_visible('public.unnest(anyarray)'::regprocedure),\n                               pg_function_is_visible('pg_catalog.unnest(anyarray)'::regprocedure),\n                               pg_get_function_result('public.dblink_get_connections()'::regprocedure)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"i\", \"rank\"(CAST(1 AS BIGINT)) WITHIN GROUP (ORDER BY \"i\" ASC), \"bool_and\"((\"i\" < 0)) FROM (VALUES (1)) AS \"s\"(\"i\") GROUP BY 1;",
+      "fields": [
+        [
+          "i",
+          23
+        ],
+        [
+          "rank",
+          20
+        ],
+        [
+          "bool_and",
+          16
+        ]
+      ],
+      "occurrence": "63c7f61452f270ebfaffe03bd49fdee5bb490abb27cbed97e7e39f1db394dc76:1",
+      "renderedFields": [
+        [
+          "i",
+          23
+        ],
+        [
+          "rank",
+          20
+        ],
+        [
+          "bool_and",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select i, rank(1::bigint) within group(order by i), bool_and(i<0) from (values (1)) s(i) group by 1",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('intdict', 'x') WHERE FALSE;",
+      "fields": [],
+      "occurrence": "66e154501d80f9173cf8c122aaec836e3db28549f1ca24b6b965cf018f01f707:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT ts_lexize('intdict','x') WHERE false",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"public\".\"pairs\"(\"a\" => ARRAY[1]), FALSE;",
+      "fields": [],
+      "occurrence": "68116543913f004fc0a564364b3d31c9e40fbd28c9346792c4970c914c59347b:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT public.pairs(a=>ARRAY[1]), false",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT ((\"to_regprocedure\"('mutation_probe()') IS NULL) AND (NOT EXISTS (SELECT * FROM \"observed\")));",
+      "fields": [],
+      "occurrence": "6aa5d06bc7806f0e74197e31987692704677125d3f67378d2ce2331a85942ba7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT to_regprocedure('mutation_probe()') IS NULL AND NOT EXISTS (TABLE observed)",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('public.intdict', 'x');",
+      "fields": [],
+      "occurrence": "6b809adbe3f27694c545ea5f8d4b7bbdd4d085d0579f0c075f1b9600a99d9e8e:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT ts_lexize('public.intdict','x')",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"geo_distance\"(CAST('(a,b)' AS \"point\"), CAST('(1,2)' AS \"point\"));",
+      "fields": [],
+      "occurrence": "6c8d4b4838e0fc6b27a416bea375691b47bd42de3272c3662856995c834fab6a:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22P02",
+      "source": "SELECT geo_distance('(a,b)'::point,'(1,2)'::point)",
+      "sqlstate": "22P02"
+    },
+    {
+      "canonical": "SELECT (\"i\" % 2), \"every\"((\"i\" > 0)) FROM (VALUES (1)) AS \"s\"(\"i\") GROUP BY (\"s\".\"i\" % 2);",
+      "fields": [
+        [
+          "?column?",
+          23
+        ],
+        [
+          "every",
+          16
+        ]
+      ],
+      "occurrence": "6caeb15fb82d880b3fd6cc2c598fc7a72f7af39716c3510d9a262468d0bb00e6:1",
+      "renderedFields": [
+        [
+          "?column?",
+          23
+        ],
+        [
+          "every",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select i%2,every(i>0) from (values (1)) s(i) group by s.i%2",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"array_cat\"(ARRAY[1], ARRAY['a']);",
+      "fields": [],
+      "occurrence": "6cba81dc2f8a8c1b90de7ceb71a04cd1344378d782f535f6a0d7b238f7d69853:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT array_cat(ARRAY[1],ARRAY['a'])",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"has_database_privilege\"(\"current_database\"(), 'TEMP');",
+      "fields": [
+        [
+          "has_database_privilege",
+          16
+        ]
+      ],
+      "occurrence": "6fb861ea5ebc69def160900918c2025a95354441306f75efa276aff939921592:1",
+      "renderedFields": [
+        [
+          "has_database_privilege",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT has_database_privilege(current_database(),'TEMP')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT CAST(NULL AS \"xml\");",
+      "fields": [
+        [
+          "xml",
+          142
+        ]
+      ],
+      "occurrence": "718fad61342261cd302314646447c05782075ae7791af58a2af2ff3be488fffe:1",
+      "renderedFields": [
+        [
+          "xml",
+          142
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT NULL::xml",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT AVG(NULL);",
+      "fields": [],
+      "occurrence": "7497aa3db989bad422a6cffff4679a649c04d1ec3639597bf886f767c585f974:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42725",
+      "source": "SELECT AVG(NULL)",
+      "sqlstate": "42725"
+    },
+    {
+      "canonical": "SELECT \"setval\"('1234', 1);",
+      "fields": [
+        [
+          "setval",
+          20
+        ]
+      ],
+      "occurrence": "74d6db429e93c435770f0bbc1d30aca09120d67caafd4cd0058d8a354e00951e:1",
+      "renderedFields": [
+        [
+          "setval",
+          20
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT setval('1234',1)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"rank\"('z') WITHIN GROUP (ORDER BY \"k\" ASC) FROM (VALUES (CAST(NULL AS \"regtype\"))) AS \"dt\"(\"k\");",
+      "fields": [],
+      "occurrence": "769f909f2cce5e716a0a81a70fb5e6837b26cf1ba917a493f6b64cb20819c1c2:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "select rank('z') within group(order by k) from (values (NULL::regtype)) dt(k)",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT (CAST('1 2' AS \"int2vector\") || '{}');",
+      "fields": [
+        [
+          "?column?",
+          1005
+        ]
+      ],
+      "occurrence": "7931529f0044aaa8ab8438c180abd28ff7f16f04ea30d48f90ca442ef5e278f6:1",
+      "renderedFields": [
+        [
+          "?column?",
+          1005
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select '1 2'::int2vector || '{}'",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"public\".\"dfunc\"(\"a\" => CAST(NULL AS NUMERIC(12, 4)));",
+      "fields": [],
+      "occurrence": "79babe6097b84e8bf5ed737eb0ec2987c8c0b2bab982e2de055ba1871a08a471:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT public.dfunc(a=>NULL::numeric(12,4))",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT ('x' % CAST(NULL AS BIGINT[]));",
+      "fields": [],
+      "occurrence": "7d1471b81f93bf9ae8b8e6673ddb62fd9af6f4a3b6ca9491df3253118e7613fd:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT 'x' % NULL::bigint[]",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT ((((\"current_setting\"('check_function_bodies') = 'on') AND (\"current_setting\"('client_encoding') = 'UTF8')) AND (\"current_setting\"('server_encoding') = 'UTF8')) AND (\"to_regnamespace\"('hidden') IS NULL));",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "8078b8c1156fba6d95880a9dd26d44b1e438ba2e52a6ea3ccaa081a2b21a2eaa:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT current_setting('check_function_bodies')='on'\n               AND current_setting('client_encoding')='UTF8'\n               AND current_setting('server_encoding')='UTF8'\n               AND to_regnamespace('hidden') IS NULL",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('public.custom_dict', 'word');",
+      "fields": [],
+      "occurrence": "8125c6097e8e14f5c25a1cd64bc37e9b9c4ad9c846e826bf46f7a0ead8d7b209:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT ts_lexize('public.custom_dict','word')",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"pg_has_role\"('x', 'y');",
+      "fields": [
+        [
+          "pg_has_role",
+          16
+        ]
+      ],
+      "occurrence": "8166ca6fd5a3ccb2fa5aed4a84f1f247e6e0ce9f1c5aff5063a7ea3da11d46cf:1",
+      "renderedFields": [
+        [
+          "pg_has_role",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT pg_has_role('x','y')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"array_dims\"(CAST('[-2147483648:-2147483647]={1,2}' AS INTEGER[]));",
+      "fields": [
+        [
+          "array_dims",
+          25
+        ]
+      ],
+      "occurrence": "828b2ac16db1f8bd7f32fa74674d6b337f532e4a9a9e02213e5e92f48e5b7d28:1",
+      "renderedFields": [
+        [
+          "array_dims",
+          25
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT array_dims('[-2147483648:-2147483647]={1,2}'::int[])",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"makeaclitem\"(CAST('absent\"role' AS \"regrole\"), CAST('sqlean_test' AS \"regrole\"), 'SELECT', TRUE);",
+      "fields": [],
+      "occurrence": "82fef0a532cbc60d817609b6bac1136de5a96f47801b9d0c6eabf8d58873bea7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "select makeaclitem('absent\"role'::regrole, 'sqlean_test'::regrole,'SELECT',true)",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"pg_relation_filenode\"(CAST('pg_catalog.pg_class_oid_index' AS \"regclass\"));",
+      "fields": [
+        [
+          "pg_relation_filenode",
+          26
+        ]
+      ],
+      "occurrence": "8ce83c3158ba4f24524e6360cfd52004d0e93f7036086b92d8f37c73823ceb18:1",
+      "renderedFields": [
+        [
+          "pg_relation_filenode",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT pg_relation_filenode('pg_catalog.pg_class_oid_index'::regclass)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"pl_shadow\"(CAST('12' AS \"pg_catalog\".\"text\"));",
+      "fields": [],
+      "occurrence": "912656ae987fe2816e9118f7daff0d683c0058eecc3d8df0e0f79fb1795ef1e1:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT pl_shadow('12'::pg_catalog.text)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT CAST(NULL AS \"pg_class\");",
+      "fields": [
+        [
+          "pg_class",
+          83
+        ]
+      ],
+      "occurrence": "93f5d9fd20c0adea1346bf9b5c2952f7c350151b704ee9418a5dae7f3fb85ee9:1",
+      "renderedFields": [
+        [
+          "pg_class",
+          83
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT NULL::pg_class",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"rank\"(CAST(2 AS BIGINT)) WITHIN GROUP (ORDER BY \"k\" DESC) FROM (VALUES (CAST(NULL AS \"money\"))) AS \"dt\"(\"k\");",
+      "fields": [],
+      "occurrence": "987e06f03bba82fbec83606cbbce4bd386fc970890a2104d8a63dc6796a25821:1",
+      "renderedFields": [],
+      "renderedSqlstate": "XX000",
+      "source": "select rank(2::bigint) within group(order by k desc) from (values (NULL::money)) dt(k)",
+      "sqlstate": "XX000"
+    },
+    {
+      "canonical": "SELECT MIN(CAST('bool' AS \"regtype\"));",
+      "fields": [
+        [
+          "min",
+          26
+        ]
+      ],
+      "occurrence": "9b582ddc3330376a40dd844c07e92737c86e7a917fc7763038f6f7009f434e41:1",
+      "renderedFields": [
+        [
+          "min",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select min('bool'::regtype)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"to_regnamespace\"('app'), \"to_regclass\"('sqlean_missing_relation');",
+      "fields": [
+        [
+          "to_regnamespace",
+          4089
+        ],
+        [
+          "to_regclass",
+          2205
+        ]
+      ],
+      "occurrence": "9ce2f13cb1c779914dcfd3c192319c0387676c77f5df180f77fb6989af073de5:1",
+      "renderedFields": [
+        [
+          "to_regnamespace",
+          4089
+        ],
+        [
+          "to_regclass",
+          2205
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT to_regnamespace('app'), to_regclass('sqlean_missing_relation')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "WITH \"cell\" AS (SELECT 1) SELECT CAST(NULL AS \"cell\");",
+      "fields": [],
+      "occurrence": "9f0246c42e117d16f5cbcb97ca4c732d0237567e370e93d7047d8b3512a159da:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "WITH cell AS (SELECT 1) SELECT NULL::cell",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"circle\"('1e-600', 1);",
+      "fields": [],
+      "occurrence": "9f1d3598e563490fe89a7f5da7225f08c6e4eebd60bbb739935bd5f6c51e74f7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22003",
+      "source": "select circle('1e-600',1)",
+      "sqlstate": "22003"
+    },
+    {
+      "canonical": "SELECT \"has_table_privilege\"(('a' COLLATE \"C\"), 'b', 'Z');",
+      "fields": [
+        [
+          "has_table_privilege",
+          16
+        ]
+      ],
+      "occurrence": "9ffb85f468a564febeb19a7bdc1e5a6c42ba03db1467c21fb257d150fe8e30ef:1",
+      "renderedFields": [
+        [
+          "has_table_privilege",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT has_table_privilege('a' COLLATE \"C\", 'b', 'Z')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('refcursor' AS \"regtype\") AS \"oid\");",
+      "fields": [
+        [
+          "oid",
+          26
+        ]
+      ],
+      "occurrence": "a24874f5aa06ff253e93e994d4afc450651d899e227947198bc770570219e938:1",
+      "renderedFields": [
+        [
+          "oid",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT 'refcursor'::regtype::oid",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"public\".\"f1\"(CAST(NULL AS \"xml\"));",
+      "fields": [],
+      "occurrence": "a600a41c6ba74975b14a1d4c5ed86502acff43f5d6b24637675ff94d7caee838:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT public.f1(NULL::xml)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('app.state' AS \"regtype\") AS \"oid\");",
+      "fields": [],
+      "occurrence": "a668bfa024829486f35739f4b3c6643dbc819f12b90048427605545747fa84a9:1",
+      "renderedFields": [],
+      "renderedSqlstate": "3F000",
+      "source": "SELECT 'app.state'::regtype::oid",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonical": "SELECT \"box\"(\"point\"(1, 2), '1e2000');",
+      "fields": [],
+      "occurrence": "a6812e5b543d7ed54b166edec62e629cd32bdd7e2203f169015647ad4577d0a7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22003",
+      "source": "select box(point(1,2),'1e2000')",
+      "sqlstate": "22003"
+    },
+    {
+      "canonical": "SELECT \"public\".\"range_add_bounds\"(CAST('{[2147483640,2147483646)}' AS \"int4multirange\"));",
+      "fields": [],
+      "occurrence": "a71807888ec2640488ec125adb3375903500f32b99993d6eaaf4bfee64e9cb21:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT public.range_add_bounds('{[2147483640,2147483646)}'::int4multirange)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT CAST('pg_class' AS \"regclass\");",
+      "fields": [
+        [
+          "regclass",
+          2205
+        ]
+      ],
+      "occurrence": "a71d4c4c4c882b694552aa17baea8cc267b801c198ce9b90f9aa92461addb8dd:1",
+      "renderedFields": [
+        [
+          "regclass",
+          2205
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT 'pg_class'::regclass",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('1234', 'x');",
+      "fields": [
+        [
+          "ts_lexize",
+          1009
+        ]
+      ],
+      "occurrence": "a783ced0093a8d567c081fcd64834d09751e5821a41d1c1816dc577aab6f2127:1",
+      "renderedFields": [
+        [
+          "ts_lexize",
+          1009
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT ts_lexize('1234','x')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"nextval\"('1234');",
+      "fields": [
+        [
+          "nextval",
+          20
+        ]
+      ],
+      "occurrence": "aaeec846dba5fb81c64f22ed5d05b3ecdef045a07486bbc6ada620524f6b5d3f:1",
+      "renderedFields": [
+        [
+          "nextval",
+          20
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT nextval('1234')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"unnest\"(\"array_agg\"(\"a\")) FROM (VALUES (2)) AS \"src\"(\"a\") GROUP BY 1;",
+      "fields": [],
+      "occurrence": "abe4b575f3fc05fc71a81cf377299573f6c223fa75c0ff5876da8b2a2a7c528e:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42803",
+      "source": "select unnest(array_agg(a)) from (values (2)) src(a) group by 1",
+      "sqlstate": "42803"
+    },
+    {
+      "canonical": "SELECT * FROM \"array_cat\"(ARRAY[1], ARRAY[2]) AS \"f\"(\"a\");",
+      "fields": [
+        [
+          "a",
+          1007
+        ]
+      ],
+      "occurrence": "ac9fcd055c2edfd5dbef1572f98ca2095984abf1c23002ce188561dd100fe847:1",
+      "renderedFields": [
+        [
+          "a",
+          1007
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT * FROM array_cat(ARRAY[1],ARRAY[2]) AS f(a)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "VALUES (\"old\".*, 'old'), (\"new\".*, 'new');",
+      "fields": [],
+      "occurrence": "ada5e0e0acf977535e8b2e74fb26ee65281a7cb2b8c17374a4c3c826cc262297:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "VALUES(old.*, 'old'),(new.*, 'new')",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT \"lo_create\"(1), \"lo_create\"(4294967295), \"lo_create\"(2147483648), \"lo_create\"(2454267026);",
+      "fields": [
+        [
+          "lo_create",
+          26
+        ],
+        [
+          "lo_create",
+          26
+        ],
+        [
+          "lo_create",
+          26
+        ],
+        [
+          "lo_create",
+          26
+        ]
+      ],
+      "occurrence": "aec0f86444a8c36cfdc388481e72f1c6e66b8fca88b3436c8a392d6e95def63e:6",
+      "renderedFields": [
+        [
+          "lo_create",
+          26
+        ],
+        [
+          "lo_create",
+          26
+        ],
+        [
+          "lo_create",
+          26
+        ],
+        [
+          "lo_create",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT lo_create(1), lo_create(4294967295), lo_create(2147483648), lo_create(2454267026)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('*(numeric,numeric)' AS \"regoperator\") AS \"oid\"), CAST(CAST('numeric(int4)' AS \"regprocedure\") AS \"oid\"), CAST(CAST('regexp_replace(text,text,text)' AS \"regprocedure\") AS \"oid\"), CAST(CAST('age(xid)' AS \"regprocedure\") AS \"oid\");",
+      "fields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "oid",
+          26
+        ],
+        [
+          "oid",
+          26
+        ],
+        [
+          "oid",
+          26
+        ]
+      ],
+      "occurrence": "af8e881e3eb63974a32cfb10ea7ca574e627aff2724928673be3bed64975ae99:1",
+      "renderedFields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "oid",
+          26
+        ],
+        [
+          "oid",
+          26
+        ],
+        [
+          "oid",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT '*(numeric,numeric)'::regoperator::oid,\n                'numeric(int4)'::regprocedure::oid, 'regexp_replace(text,text,text)'::regprocedure::oid,\n                'age(xid)'::regprocedure::oid",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT (CAST(NULL AS \"int2vector\") || CAST(NULL AS \"float8\"));",
+      "fields": [
+        [
+          "?column?",
+          1022
+        ]
+      ],
+      "occurrence": "afc51f6f4bee3fced0fe208e680b968e8c33829d55f62d3cd877c9f1a6727433:1",
+      "renderedFields": [
+        [
+          "?column?",
+          1022
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select NULL::int2vector || NULL::float8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"f\"(\"x\") AS ((SELECT \"v\" FROM (VALUES (('a' COLLATE \"seed_a\")), ('b')) AS \"s\"(\"v\")) UNION ALL (SELECT (\"x\" COLLATE \"seed_b\") FROM \"f\")) SELECT * FROM \"f\";",
+      "fields": [],
+      "occurrence": "b3462f488f0d0a69eb88f5183fccba66357bdc3f2abcfc3750032961cc929aa7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "WITH RECURSIVE f(x) AS\n      (SELECT v FROM (VALUES('a' COLLATE seed_a),('b')) s(v)\n       UNION ALL SELECT x COLLATE seed_b FROM f) TABLE f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT \"public\".\"f\"(\"a\" => ARRAY[ARRAY[1]]);",
+      "fields": [],
+      "occurrence": "b56f13c2c436e0a70a75c10e117aa3af97566b24ee085b716c1bb1819230475b:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT public.f(a=>ARRAY[ARRAY[1]])",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"a\", SUM(\"json_agg\"(\"a\")) FROM (VALUES (1)) AS \"s\"(\"a\") GROUP BY \"a\";",
+      "fields": [],
+      "occurrence": "b7ee1ece26df5bb785de4335b0b22f51bd94904e55f7868654786256c226cd5c:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select a, sum(json_agg(a)) from (values (1)) s(a) group by a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"rank\"('0') WITHIN GROUP (ORDER BY \"k\" ASC) FROM (VALUES (CAST(NULL AS \"regtype\"))) AS \"dt\"(\"k\");",
+      "fields": [
+        [
+          "rank",
+          20
+        ]
+      ],
+      "occurrence": "ba5c61070a46a3a72a023cb3d71e25d3f41dd3deff2d0774371a60ce48ccde31:1",
+      "renderedFields": [
+        [
+          "rank",
+          20
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select rank('0') within group(order by k) from (values (NULL::regtype)) dt(k)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"f1\"(ROW(1, 2));",
+      "fields": [
+        [
+          "f1",
+          23
+        ]
+      ],
+      "occurrence": "beebacbe8cc081f7b85c08218eca783b6053c2ed9644ad5bc26852245a21b1cc:1",
+      "renderedFields": [
+        [
+          "f1",
+          23
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT f1(ROW(1,2))",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"to_regnamespace\"('no_such_schema'), \"to_regtype\"('no_such_type');",
+      "fields": [
+        [
+          "to_regnamespace",
+          4089
+        ],
+        [
+          "to_regtype",
+          2206
+        ]
+      ],
+      "occurrence": "bfa5b482cd7013bd75dd5617a3ef92701dd1ea629188f42190188326b1b40877:1",
+      "renderedFields": [
+        [
+          "to_regnamespace",
+          4089
+        ],
+        [
+          "to_regtype",
+          2206
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT to_regnamespace('no_such_schema'), to_regtype('no_such_type')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "WITH \"t\" AS (SELECT 1) SELECT CAST('t' AS \"regclass\");",
+      "fields": [],
+      "occurrence": "c0ddf6239b202922604ace2481735d929ed662a54291bbbf03861a114b225032:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "WITH t AS (SELECT 1) SELECT 't'::regclass",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('public.int8_tbl' AS \"regtype\") AS \"oid\");",
+      "fields": [],
+      "occurrence": "c213c64645d1b2ab8c135b7739922424e90db564a4f4f1530f4e1c817187eb01:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT 'public.int8_tbl'::regtype::oid",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT (CAST('1 2' AS \"int2vector\") || 45) AS \"xs\";",
+      "fields": [
+        [
+          "xs",
+          1007
+        ]
+      ],
+      "occurrence": "c463e8892080c76becf2daf17e0e8c448b41e2f415105ef077261effd36ba51d:1",
+      "renderedFields": [
+        [
+          "xs",
+          1007
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select '1 2'::int2vector || 45 as xs",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT (42)[TRUE][1][1][1][1][1][\"bad\"()];",
+      "fields": [],
+      "occurrence": "c5a3caf98509a86f1ff045f7c7dee237c4900944ed67f4651b9835138417b0eb:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42804",
+      "source": "SELECT (42)[true][1][1][1][1][1][bad()]",
+      "sqlstate": "42804"
+    },
+    {
+      "canonical": "SELECT (((((CAST(CAST('int8(integer)' AS \"regprocedure\") AS \"oid\") = 481) AND (CAST(CAST('textin(cstring)' AS \"regprocedure\") AS \"oid\") = 46)) AND (CAST(CAST('length(text)' AS \"regprocedure\") AS \"oid\") = 1317)) AND (CAST(CAST('pg_advisory_lock(bigint)' AS \"regprocedure\") AS \"oid\") = 2880)) AND (CAST(CAST('pg_advisory_lock(integer,integer)' AS \"regprocedure\") AS \"oid\") = 2886));",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "c68b84cf73acce40d095c4eea25d9d472625d88e2e4b38afd2f97320d6812b0a:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT 'int8(integer)'::regprocedure::oid=481\n        AND 'textin(cstring)'::regprocedure::oid=46 AND 'length(text)'::regprocedure::oid=1317\n        AND 'pg_advisory_lock(bigint)'::regprocedure::oid=2880\n        AND 'pg_advisory_lock(integer,integer)'::regprocedure::oid=2886",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT CAST(NULL AS \"pg_temp\".\"cell\");",
+      "fields": [],
+      "occurrence": "c72bf0ae1952df51642acbd79023e57144d64ac09aa526b52a74d36c443b3f56:1",
+      "renderedFields": [],
+      "renderedSqlstate": "3F000",
+      "source": "SELECT NULL::pg_temp.cell",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonical": "SELECT \"i\", \"length\"(\"array_agg\"(\"i\")), SUM(COUNT(*)) FROM (VALUES (1)) AS \"s\"(\"i\") GROUP BY 1;",
+      "fields": [],
+      "occurrence": "c94e60726abcbac5b2207670aeb407bf769839ad40dc71a3b0eba0b4f0c075e5:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select i, length(array_agg(i)), sum(count(*)) from (values (1)) s(i) group by 1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"setval\"('pg_class', 1);",
+      "fields": [
+        [
+          "setval",
+          20
+        ]
+      ],
+      "occurrence": "ca890a8d34f55f9ba906a8a916eac2761a5449c7fd9da32a68180698e6619808:1",
+      "renderedFields": [
+        [
+          "setval",
+          20
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT setval('pg_class',1)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"nextval\"('pg_class');",
+      "fields": [
+        [
+          "nextval",
+          20
+        ]
+      ],
+      "occurrence": "ce279fd9be320cdadefe7bda27d77c373db27516ba37d13b38dc5467592a4b28:1",
+      "renderedFields": [
+        [
+          "nextval",
+          20
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT nextval('pg_class')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"rank\"('0') WITHIN GROUP (ORDER BY \"k\" ASC) FROM (VALUES (CAST(NULL AS DATE))) AS \"dt\"(\"k\");",
+      "fields": [],
+      "occurrence": "cf31ff72fe405c644f9ba6aabac3f1d8f51e90032c6786d6aec63d8b9cc978a2:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22008",
+      "source": "select rank('0') within group(order by k) from (values (NULL::date)) dt(k)",
+      "sqlstate": "22008"
+    },
+    {
+      "canonical": "SELECT (\"to_regtype\"('pg_catalog.new_shell') IS NULL);",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "d18c99ced714eb89cc3b7c71bf9aa292a1962f4fea57130bb262303b7963465c:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT to_regtype('pg_catalog.new_shell') IS NULL",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"a\"(\"v\") AS (SELECT * FROM \"b\"), \"b\"(\"v\") AS (VALUES (\"a\"())) SELECT * FROM \"a\";",
+      "fields": [],
+      "occurrence": "d239a433f98a491120153040fe45675c22633733b862e53d7658a7c1e14aab01:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "WITH RECURSIVE a(v) AS (TABLE b), b(v) AS (VALUES(a())) TABLE a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT (\"to_regprocedure\"('next_probe()') IS NULL), (\"to_regprocedure\"('loop_probe()') IS NULL);",
+      "fields": [
+        [
+          "?column?",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "d53804c692124def4a6803c10449d3ab09a5af4d91810862f7dc983887fe666a:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ],
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT to_regprocedure('next_probe()') IS NULL, to_regprocedure('loop_probe()') IS NULL",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT AVG(CAST('1/2' AS \"pg_lsn\"));",
+      "fields": [],
+      "occurrence": "d5b66a632d59d6384fea91b3609e87bf0ebe07bb3f359fd1c9f9bcc636f021d6:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select avg('1/2'::pg_lsn)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"a\", \"bool_and\"((\"a\" < 0)) FROM (VALUES (1)) AS \"s\"(\"a\") GROUP BY (\"a\" % 2);",
+      "fields": [],
+      "occurrence": "d6d571986be16944e94445369a8509271a5ce6da44012f841d601efa1dc6be8d:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42803",
+      "source": "select a, bool_and(a<0) from (values (1)) s(a) group by a%2",
+      "sqlstate": "42803"
+    },
+    {
+      "canonical": "SELECT \"i\", MIN(\"b\") FROM (VALUES (1, TRUE)) AS \"s\"(\"i\", \"b\") GROUP BY 2;",
+      "fields": [],
+      "occurrence": "d878e04a95ce06b4226613f9bb08cafff9cec9d3f5380ea922dd8814f416b6c8:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "select i, min(b) from (values (1,true)) s(i,b) group by 2",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT CAST('a.b.t' AS \"regclass\");",
+      "fields": [],
+      "occurrence": "dc08e9cab9ca946ce7369818c5f39febe6980d388530eff3f1ff40fb3e06e832:1",
+      "renderedFields": [],
+      "renderedSqlstate": "0A000",
+      "source": "SELECT 'a.b.t'::regclass",
+      "sqlstate": "0A000"
+    },
+    {
+      "canonical": "SELECT CAST(CAST('void' AS \"regtype\") AS \"oid\");",
+      "fields": [
+        [
+          "oid",
+          26
+        ]
+      ],
+      "occurrence": "e22c92ad5c3e7376b340685d52360ae596881facd7d0f05695b49d1d36f7ecb8:1",
+      "renderedFields": [
+        [
+          "oid",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT 'void'::regtype::oid",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"ts_lexize\"('1234', 'word');",
+      "fields": [
+        [
+          "ts_lexize",
+          1009
+        ]
+      ],
+      "occurrence": "e352cd636a64122bb49bf7c1b45d90b7bf72da5baa45eae3f1e3287548fd0ffe:1",
+      "renderedFields": [
+        [
+          "ts_lexize",
+          1009
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT ts_lexize('1234','word')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"dfunc\"(1, \"b\" => 2, 3);",
+      "fields": [],
+      "occurrence": "e7980c6682afdc8208a602c39e8e840770964c804ade7a56eda5ece0fc7865da:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42601",
+      "source": "SELECT dfunc(1,b=>2,3)",
+      "sqlstate": "42601"
+    },
+    {
+      "canonical": "SELECT DISTINCT ARRAY[CAST('{}' AS JSON)] WHERE \"unknown_call\"();",
+      "fields": [],
+      "occurrence": "e7a9672653bd3adc2429695c52a0fc927348bbe1146f79282975987275ca6644:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT DISTINCT ARRAY['{}'::json] WHERE unknown_call()",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT (CAST('{bad}' AS JSONB))[1][2][3][4][5][6][\"bad\"()];",
+      "fields": [],
+      "occurrence": "e7b5f01d66c523d05377a22016a37021266b0b165840c9a753d19a1bca3374d8:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22P02",
+      "source": "SELECT ('{bad}'::jsonb)[1][2][3][4][5][6][bad()]",
+      "sqlstate": "22P02"
+    },
+    {
+      "canonical": "SELECT \"pg_my_temp_schema\"(), CAST(CAST('pg_class' AS \"regclass\") AS \"oid\");",
+      "fields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "oid",
+          26
+        ]
+      ],
+      "occurrence": "e8783934d083b8765a0f6768b7daf1e0b27f1740a628f6f6102061a94eda1adb:1",
+      "renderedFields": [
+        [
+          "pg_my_temp_schema",
+          26
+        ],
+        [
+          "oid",
+          26
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT pg_my_temp_schema(), 'pg_class'::regclass::oid",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"f\"(\"multirange\"(\"int4range\"(1, 2), \"int4range\"(2, 3)));",
+      "fields": [],
+      "occurrence": "eaf6d1c8daa9fc9dc6cb443ea8ac73d6a742d547fbe4dd0d58b977e57726c313:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT f(multirange(int4range(1,2),int4range(2,3)))",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT COALESCE(\"bool_or\"((\"a\" > 0)), NULL) FROM (VALUES (2)) AS \"src\"(\"a\");",
+      "fields": [
+        [
+          "coalesce",
+          16
+        ]
+      ],
+      "occurrence": "ec0253ba30c43557f6abe7552bc104332fbe8510b06f8b60ac0ddb0c373994bb:1",
+      "renderedFields": [
+        [
+          "coalesce",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select coalesce(bool_or(a>0),null) from (values (2)) src(a)",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"cardinality\"(ARRAY[1], 2);",
+      "fields": [],
+      "occurrence": "f23149aae3c0994a2b91a14cf14186a305738ec996e832146669e72a889b860b:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42883",
+      "source": "SELECT cardinality(ARRAY[1],2)",
+      "sqlstate": "42883"
+    },
+    {
+      "canonical": "SELECT \"setval\"('pg_temp.t', 1);",
+      "fields": [],
+      "occurrence": "f3bd696eee47924d4187087df41aa1e88425349bab348bcbaef82682f539525d:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42P01",
+      "source": "SELECT setval('pg_temp.t',1)",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonical": "SELECT ((NOT \"has_schema_privilege\"('public', 'CREATE')) AND (NOT \"has_database_privilege\"(\"current_database\"(), 'TEMP')));",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "f3f99189bdb16a7fc9a72119942bfe4951e9648fb5bcc53f233de9fa7ea082d1:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT NOT has_schema_privilege('public','CREATE') AND NOT has_database_privilege(current_database(),'TEMP')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT ('x' = ('X' COLLATE \"case_insensitive\")) WHERE TRUE;",
+      "fields": [],
+      "occurrence": "f4ea4e599ef673c9f132b79da5dd5fbf542b9cce11f15e0dec0af328e3b1f9d7:1",
+      "renderedFields": [],
+      "renderedSqlstate": "42704",
+      "source": "SELECT 'x' = 'X' COLLATE case_insensitive WHERE true",
+      "sqlstate": "42704"
+    },
+    {
+      "canonical": "SELECT SUM(\"a\") AS \"total\", \"b\" AS \"label\", \"every\"((\"a\" > 1)) AS \"test\" FROM (VALUES (2, 'x')) AS \"s\"(\"a\", \"b\") GROUP BY 2;",
+      "fields": [
+        [
+          "total",
+          20
+        ],
+        [
+          "label",
+          25
+        ],
+        [
+          "test",
+          16
+        ]
+      ],
+      "occurrence": "f6d5b31ec6c1fd90cdd53ec7793333d0f06dc77ed37192dda2665833ad6eae65:1",
+      "renderedFields": [
+        [
+          "total",
+          20
+        ],
+        [
+          "label",
+          25
+        ],
+        [
+          "test",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select sum(a) as total, b as label, every(a>1) as test from (values (2,'x')) s(a,b) group by 2",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT ((((((((((CAST(\"current_schemas\"(TRUE) AS TEXT) = '{pg_catalog,public}') AND (\"pg_my_temp_schema\"() = 0)) AND (\"current_setting\"('default_transaction_read_only') = 'off')) AND (NOT EXISTS (SELECT  FROM \"pg_class\" WHERE (\"relnamespace\" = CAST('public' AS \"regnamespace\"))))) AND (NOT EXISTS (SELECT  FROM \"pg_type\" WHERE (\"typnamespace\" = CAST('public' AS \"regnamespace\"))))) AND (NOT EXISTS (SELECT  FROM \"pg_namespace\" WHERE (\"nspname\" IN ('missing', 'seq'))))) AND (NOT EXISTS (SELECT  FROM \"pg_sequence\"))) AND (NOT EXISTS (SELECT  FROM \"pg_default_acl\"))) AND (NOT EXISTS (SELECT  FROM \"pg_event_trigger\"))) AND (ARRAY[CAST(CAST('int2' AS \"regtype\") AS \"oid\"), CAST(CAST('int4' AS \"regtype\") AS \"oid\"), CAST(CAST('int8' AS \"regtype\") AS \"oid\")] = CAST(ARRAY[21, 23, 20] AS \"oid\"[])));",
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "occurrence": "f82ce0b409cd1bafdf1ee075a50fc21c3e586b2bfec5554b51587ed23dd2a971:1",
+      "renderedFields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT current_schemas(true)::text = '{pg_catalog,public}'\n            AND pg_my_temp_schema()=0 AND current_setting('default_transaction_read_only')='off'\n            AND NOT EXISTS (SELECT FROM pg_class WHERE relnamespace='public'::regnamespace)\n            AND NOT EXISTS (SELECT FROM pg_type WHERE typnamespace='public'::regnamespace)\n            AND NOT EXISTS (SELECT FROM pg_namespace WHERE nspname IN ('missing','seq'))\n            AND NOT EXISTS (SELECT FROM pg_sequence)\n            AND NOT EXISTS (SELECT FROM pg_default_acl)\n            AND NOT EXISTS (SELECT FROM pg_event_trigger)\n            AND ARRAY['int2'::regtype::oid,'int4'::regtype::oid,'int8'::regtype::oid]=ARRAY[21,23,20]::oid[]",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"pg_catalog\".\"circle\"(\"point\"(2, 3), 1) AS \"c\";",
+      "fields": [
+        [
+          "c",
+          718
+        ]
+      ],
+      "occurrence": "fa2fd93674c991c7df2c9139e63eded61d4d006236951d1ea1e5eb3865ffa6bd:1",
+      "renderedFields": [
+        [
+          "c",
+          718
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "select pg_catalog.circle(point(2,3),1) as c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT \"to_regclass\"('public.sample'), \"to_regclass\"('public.d');",
+      "fields": [
+        [
+          "to_regclass",
+          2205
+        ],
+        [
+          "to_regclass",
+          2205
+        ]
+      ],
+      "occurrence": "fadaca8e1826a2223c12670287f92da32de135c40011fb841d73302915554df1:1",
+      "renderedFields": [
+        [
+          "to_regclass",
+          2205
+        ],
+        [
+          "to_regclass",
+          2205
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT to_regclass('public.sample'), to_regclass('public.d')",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "SELECT CAST('t' AS \"regclass\"[]);",
+      "fields": [],
+      "occurrence": "fdc31aaf6093dbdba389242051229de12bfaf7f190794a23e97b8ba67045a86f:1",
+      "renderedFields": [],
+      "renderedSqlstate": "22P02",
+      "source": "SELECT 't'::regclass[]",
+      "sqlstate": "22P02"
+    },
+    {
+      "canonical": "SELECT \"f1\"(ALL ROW(1, 2));",
+      "fields": [
+        [
+          "f1",
+          23
+        ]
+      ],
+      "occurrence": "ffff7881a279f3ff15082f03b7886b9f842b0a382b8f9ca96e677d887a1d94b0:1",
+      "renderedFields": [
+        [
+          "f1",
+          23
+        ]
+      ],
+      "renderedSqlstate": "00000",
+      "source": "SELECT f1(ALL ROW(1,2))",
+      "sqlstate": "00000"
+    }
+  ],
+  "serverVersion": 160015
+}

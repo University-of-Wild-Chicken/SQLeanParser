@@ -206,6 +206,20 @@
   },
   {
     "inputs": [
+      "\"pg_catalog\".\"macaddr\""
+    ],
+    "name": "trunc",
+    "output": "\"pg_catalog\".\"macaddr\""
+  },
+  {
+    "inputs": [
+      "\"pg_catalog\".\"macaddr8\""
+    ],
+    "name": "trunc",
+    "output": "\"pg_catalog\".\"macaddr8\""
+  },
+  {
+    "inputs": [
       "numeric"
     ],
     "name": "log",
@@ -571,6 +585,22 @@
   {
     "inputs": [
       "text",
+      "integer"
+    ],
+    "name": "left",
+    "output": "text"
+  },
+  {
+    "inputs": [
+      "text",
+      "integer"
+    ],
+    "name": "right",
+    "output": "text"
+  },
+  {
+    "inputs": [
+      "text",
       "text"
     ],
     "name": "to_date",
@@ -715,21 +745,5 @@
     ],
     "name": "make_interval",
     "output": "interval"
-  },
-  {
-    "inputs": [
-      "text",
-      "integer"
-    ],
-    "name": "left",
-    "output": "text"
-  },
-  {
-    "inputs": [
-      "text",
-      "integer"
-    ],
-    "name": "right",
-    "output": "text"
   }
 ]

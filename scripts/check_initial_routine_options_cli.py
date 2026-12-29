@@ -113,6 +113,20 @@ def cli(binary, sql, case, empty):
         if target == "sql-body":
             width = 1 if case == CASES[1] else 2
             projection(binary, sql, empty, "no-final-statement", width, None)
+        elif case[0].startswith("CREATE FUNCTION") or (target == "inline-handler" and state == "42601"):
+            # The lack of a body and the missing built-in block have no
+            # successful certificates. The first stock SQLSTATE still varies.
+            declaration = case[0].startswith("CREATE FUNCTION")
+            reason = "language_routine.body" if declaration else "language_routine.block"
+            scope = "all-language-registrations" if declaration else "builtin-plpgsql-inline"
+            executable = assurance(binary, sql, "checked", empty)
+            for report, status in ((other, "invalid"), (executable, "rejected")):
+                require(report["status"] == status and report["diagnostic"]["code"] == reason
+                        and report["staticContract"]["obstruction"] == reason and report["refutation"] == scope
+                        and "outputRoutine" not in report, (sql, report))
+        elif sql.lstrip().upper().startswith("DO "):
+            require(other["status"] == "invalid" and other["diagnostic"]["code"] == "postgresql." + state
+                    and other["stage"] == "inline-handler" and other["externalConditions"], (sql, other))
         else:
             require(other["status"] == "unsupported" and other["diagnostic"]["code"] == "language_routine.catalog",
                     ("explicit snapshot inherited stock facts", sql, other))
@@ -194,6 +208,8 @@ def main():
     with TemporaryDirectory() as tmp, connection(args) as pg:
         empty = Path(tmp) / "explicit.json"
         empty.write_text('{"tables":[]}')
+        raw = Path(tmp) / "empty-variables.json"
+        raw.write_text('{"tables":[],"rawModeVariables":[]}')
         for pair, case in zip(pairs, CASES + PREPARES, strict=True):
             for sql in pair:
                 cli(args.binary, sql, case, empty)
@@ -202,6 +218,7 @@ def main():
         for pair,(_,issue,width,count) in zip(projection_pairs(args.binary),PROJECTIONS,strict=True):
             for sql in pair:
                 projection(args.binary,sql,empty,issue,width,count)
+                projection(args.binary,sql,raw,issue,width,count)
                 state="42703" if issue=="column_binding" else ("42P13" if issue else None)
                 execute(pg,"BEGIN;"+sql.rstrip().rstrip(";")+";ROLLBACK",state)
     print(f"Passed {len(CASES)} early rejections and {len(PREPARES)} prepared signatures plus {len(PROJECTIONS)} SQL projection controls in both spellings")

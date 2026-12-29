@@ -16,6 +16,7 @@ from audit_application_contracts import observe
 from check_assurance_cli import EXE
 from check_initial_objects_cli import check_addresses
 from check_initial_roles_cli import check_initial, comparable, inventory
+from check_role_declarations_cli import PROFILE as ROLE_PROFILE
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 
@@ -127,7 +128,18 @@ def compare(sql, contract, native, before):
     state, after = native
     require(contract["assurance"] == "declarative", sql)
     if sql.startswith("ALTER "):
-        require(contract["profile"] == DEFAULTS and contract.get("externalConditions"), sql)
+        encoding = " SET NAMES " in sql
+        # Both zone resets delete a saved setting without consulting the zone inventory.
+        zone_reset = sql.endswith((" SET TIME ZONE DEFAULT;", " SET TIME ZONE LOCAL;"))
+        expected_profile = ROLE_PROFILE if encoding or zone_reset else DEFAULTS
+        conditions = contract.get("externalConditions")
+        require(contract["profile"] == expected_profile and conditions, (sql, expected_profile, contract["profile"]))
+        if zone_reset:
+            require(any("freshly initialized PostgreSQL 16.15 cluster" in premise for premise in conditions)
+                    and state == "00000" and before == after, sql)
+        if encoding:
+            require(any("UTF8 database" in premise and "default conversions in both directions" in premise
+                        for premise in conditions), sql)
     if state != "00000":
         require(contract["status"] == "invalid" and contract["diagnostic"]["code"] == "postgresql." + state,
                 (sql, state, contract.get("status"), contract.get("diagnostic")))

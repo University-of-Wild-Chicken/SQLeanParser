@@ -12,6 +12,7 @@ from check_initial_definitions_cli import typed
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance
+from plpgsql_signature_context import signature_caller
 
 
 PAIRS = "f9f817d896fb9e8eb7ea18bfb5bc8aebd632197a9a6f81b75e3c226bc7453be8"
@@ -113,19 +114,36 @@ def check_registration(initial, direct, checked, supplied, expected):
     _, name, missing, both, fallback = expected
     require(initial["stage"] == "plpgsql-creation" and initial["status"] == "invalid" and
             initial["diagnostic"]["code"] == "postgresql.42704" and "outputRoutine" not in initial, name)
-    body = initial["bodyAssurance"]
+    installed = initial["bodyAssurance"]
+    require(direct["creationAssurance"] == {k: v for k, v in initial.items() if k != "bodyAssurance"}
+            and {k: v for k, v in direct.items() if k != "creationAssurance"} == installed
+            and installed["signatureEntry"] == checked["signatureEntry"]
+            and installed["externalConditions"] == checked["externalConditions"], name)
+    body = signature_caller(installed)
+    checked = signature_caller(checked)
     require(body["stage"] == "plpgsql-body" and body["status"] == "unsupported" and
             body["diagnostic"]["code"] == "routine_signature" and body["evidence"] == "none", name)
-    require(direct["creationAssurance"] == {k: v for k, v in initial.items() if k != "bodyAssurance"}
-            and {k: v for k, v in direct.items() if k != "creationAssurance"}
-            == {k: v for k, v in body.items() if k != "staticContract"}, name)
     require(checked["status"] == "unsupported" and checked["diagnostic"] == body["diagnostic"] and
             checked["creationAssurance"]["status"] == "rejected" and
             checked["creationAssurance"]["diagnostic"]["code"] == "postgresql.42704" and
-            "staticContract" not in checked, name)
-    explicit = supplied["bodyAssurance"]
-    require(explicit["status"] == "unsupported" and explicit["diagnostic"] == body["diagnostic"] and
-            "staticContract" not in explicit, ("implicit catalog used with supplied state", name))
+            checked["staticContract"] == body["staticContract"], name)
+    from plpgsql_body_context import symbolic_body
+    explicit = symbolic_body(supplied["bodyAssurance"])
+    if both is None:
+        require(supplied["status"] == "invalid" and supplied["diagnostic"]["code"] == "postgresql.42704"
+                and explicit["status"] == "valid" and explicit["priorDiagnostic"] == body["diagnostic"]
+                and explicit["standaloneEntry"] == dict(installed["signatureEntry"], stage="separate-installation")
+                and "staticContract" not in explicit, ("separate domain installation", name, explicit))
+    else:
+        require(explicit["status"] == "unsupported" and explicit["diagnostic"] == body["diagnostic"] and
+                explicit["evidence"] == "none", ("implicit catalog used with supplied state", name))
+        pending = explicit["staticContract"]
+        require(pending["kind"] == "scalar-input" and pending["type"] == missing
+                and pending["stage"] == "function-invocation" and pending["invocation"] == "unresolved"
+                and pending["rule"] == "integer-equality" and pending["bothNull"] is both
+                and pending["fallback"] == fallback and pending["conditions"] and pending["obligations"]
+                and "registration" not in pending and "missingType" not in pending,
+                ("incorrect conditional equality", name, pending))
     contract = body["staticContract"]
     require(contract["kind"] == contract["stage"] == "signature" and
             contract["registration"] == {"status": "invalid", "sqlstate": "42704"} and
@@ -170,7 +188,8 @@ def main():
         for source in excluded:
             first, canonical = typed(args.binary, source)
             for item in (first, typed(args.binary, canonical)[0]):
-                require("staticContract" not in item["bodyAssurance"], ("unproved signature obligation", source))
+                require("staticContract" not in item["bodyAssurance"] and "signatureEntry" not in item["bodyAssurance"],
+                        ("unproved signature obligation", source))
     require([digest(p.read_bytes()) for p in inputs] == hashes, "changed binary during signature checks")
     if args.report_json:
         require(args.report_json.resolve() not in {p.resolve() for p in inputs}, "refusing to overwrite inputs")

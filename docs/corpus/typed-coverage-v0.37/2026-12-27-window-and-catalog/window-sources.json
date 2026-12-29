@@ -1,0 +1,2978 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 93,
+    "valid": 4
+  },
+  "generated": [],
+  "nativeSha256": "163d21b78c48b7895cf963a9df782f61c622e69685d6d823ecef1d17bd8a1348",
+  "pairSha256": "e9ab1569a23608525518dbe7cb2b3de96d6f8d70bcd0a91b7df5ea610ca49bc6",
+  "parserSha256": "5cc57ddea47effaf40da3bde2c6fb9a6b35fd0c28885d9341c5e2f7b0353d6ee",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT *, (COUNT(1) OVER (PARTITION BY (\"depname\" || ''))) AS \"c1\", row_number() OVER (PARTITION BY \"depname\") AS \"rn\", (count(*) OVER (PARTITION BY \"depname\")) AS \"c2\", (COUNT(*) OVER (PARTITION BY ('' || \"depname\"))) AS \"c3\", (\"ntile\"(2) OVER (PARTITION BY \"depname\")) AS \"nt\" FROM \"empsalary\") AS \"e\" WHERE (((\"rn\" <= 1) AND (\"c1\" <= 3)) AND (\"nt\" < 2));",
+      "index": 10583,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT *,\n          count(1) OVER (PARTITION BY depname || '') c1, -- w1\n          row_number() OVER (PARTITION BY depname) rn, -- w2\n          count(*) OVER (PARTITION BY depname) c2, -- w2\n          count(*) OVER (PARTITION BY '' || depname) c3, -- w3\n          ntile(2) OVER (PARTITION BY depname) nt -- w2\n   FROM empsalary\n) e WHERE rn <= 1 AND c1 <= 3 AND nt < 2;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"depname\", \"empno\", \"salary\", \"enroll_date\", row_number() OVER (PARTITION BY \"depname\" ORDER BY \"enroll_date\") AS \"first_emp\", row_number() OVER (PARTITION BY \"depname\" ORDER BY \"enroll_date\" DESC) AS \"last_emp\" FROM \"empsalary\") AS \"emp\" WHERE ((\"first_emp\" = 1) OR (\"last_emp\" = 1));",
+      "index": 10584,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT depname,\n          empno,\n          salary,\n          enroll_date,\n          row_number() OVER (PARTITION BY depname ORDER BY enroll_date) AS first_emp,\n          row_number() OVER (PARTITION BY depname ORDER BY enroll_date DESC) AS last_emp\n   FROM empsalary) emp\nWHERE first_emp = 1 OR last_emp = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"depname\", (sum(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"empno\")) AS \"depsalary\", (min(\"salary\") OVER (PARTITION BY \"depname\", \"empno\" ORDER BY \"enroll_date\")) AS \"depminsalary\" FROM \"empsalary\") AS \"emp\" WHERE (\"depname\" = 'sales');",
+      "index": 10585,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT depname,\n          sum(salary) OVER (PARTITION BY depname order by empno) depsalary,\n          min(salary) OVER (PARTITION BY depname, empno order by enroll_date) depminsalary\n   FROM empsalary) emp\nWHERE depname = 'sales';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"depname\", (sum(\"salary\") OVER (PARTITION BY \"depname\")) AS \"depsalary\", (MIN(\"salary\") OVER (PARTITION BY (\"depname\" || 'A'), \"depname\")) AS \"depminsalary\" FROM \"empsalary\") AS \"emp\" WHERE (\"depname\" = 'sales');",
+      "index": 10586,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT depname,\n          sum(salary) OVER (PARTITION BY depname) depsalary,\n          min(salary) OVER (PARTITION BY depname || 'A', depname) depminsalary\n   FROM empsalary) emp\nWHERE depname = 'sales';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"depname\", (sum(\"salary\") OVER (PARTITION BY \"enroll_date\")) AS \"enroll_salary\", (min(\"salary\") OVER (PARTITION BY \"depname\")) AS \"depminsalary\" FROM \"empsalary\") AS \"emp\" WHERE (\"depname\" = 'sales');",
+      "index": 10587,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT depname,\n          sum(salary) OVER (PARTITION BY enroll_date) enroll_salary,\n          min(salary) OVER (PARTITION BY depname) depminsalary\n   FROM empsalary) emp\nWHERE depname = 'sales';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"depname\", row_number() OVER (PARTITION BY \"depname\" ORDER BY \"empno\") AS \"rn\" FROM \"empsalary\") AS \"emp\" WHERE (\"rn\" < 3);",
+      "index": 10588,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          depname,\n          row_number() OVER (PARTITION BY depname ORDER BY empno) rn\n   FROM empsalary) emp\nWHERE rn < 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"depname\", \"salary\", (count(1) OVER (PARTITION BY \"depname\" ORDER BY \"salary\" DESC)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10589,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          depname,\n          salary,\n          count(1) OVER (PARTITION BY depname ORDER BY salary DESC) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"depname\", \"salary\", (count(1) OVER (RANGE BETWEEN CURRENT ROW AND CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10590,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          depname,\n          salary,\n          count(1) OVER (RANGE BETWEEN CURRENT ROW AND CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"depname\", \"salary\", (count(1) OVER (RANGE BETWEEN CURRENT ROW AND CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" = 1);",
+      "index": 10591,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          depname,\n          salary,\n          count(1) OVER (RANGE BETWEEN CURRENT ROW AND CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"depname\", \"salary\", (count(1) OVER (ROWS BETWEEN CURRENT ROW AND CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" > 1);",
+      "index": 10592,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          depname,\n          salary,\n          count(1) OVER (ROWS BETWEEN CURRENT ROW AND CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c > 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", row_number() OVER (ORDER BY \"empno\") AS \"rn\" FROM \"empsalary\") AS \"emp\" WHERE (\"rn\" < 3);",
+      "index": 10593,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          row_number() OVER (ORDER BY empno) rn\n   FROM empsalary) emp\nWHERE rn < 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count((SELECT 1)) OVER (ORDER BY \"empno\" DESC)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" = 1);",
+      "index": 10594,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count((SELECT 1)) OVER (ORDER BY empno DESC) c\n   FROM empsalary) emp\nWHERE c = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) FILTER (WHERE (\"salary\" > 4000)) OVER (ORDER BY \"salary\" ROWS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10595,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) FILTER (WHERE salary > 4000) OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER ()) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (11 <= \"c\");",
+      "index": 10596,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER () c\n   FROM empsalary) emp\nWHERE 11 <= c;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" DESC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10597,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary DESC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" DESC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" >= 3);",
+      "index": 10598,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary DESC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING) c\n   FROM empsalary) emp\nWHERE c >= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" DESC)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10599,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary DESC) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" DESC)) AS \"c\", (dense_rank() OVER (ORDER BY \"salary\" DESC)) AS \"dr\" FROM \"empsalary\") AS \"emp\" WHERE (\"dr\" = 1);",
+      "index": 10600,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary DESC) c,\n          dense_rank() OVER (ORDER BY salary DESC) dr\n   FROM empsalary) emp\nWHERE dr = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" GROUPS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE GROUP)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10601,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary GROUPS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE GROUP) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" GROUPS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE TIES)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10602,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary GROUPS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE TIES) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10603,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10604,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" ROWS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10605,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" ROWS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE GROUP)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10606,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE GROUP) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\" ROWS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE TIES)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10607,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE TIES) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(*) OVER (ORDER BY \"salary\")) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (3 <= \"c\");",
+      "index": 10608,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(*) OVER (ORDER BY salary) c\n   FROM empsalary) emp\nWHERE 3 <= c;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(1) OVER (ORDER BY \"salary\" DESC)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10609,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(1) OVER (ORDER BY salary DESC) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(\"empno\") OVER (ORDER BY \"empno\" DESC)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" = 1);",
+      "index": 10610,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(empno) OVER (ORDER BY empno DESC) c\n   FROM empsalary) emp\nWHERE c = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(\"random\"()) OVER (ORDER BY \"empno\" DESC)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" = 1);",
+      "index": 10611,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(random()) OVER (ORDER BY empno DESC) c\n   FROM empsalary) emp\nWHERE c = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (count(\"salary\") OVER (ORDER BY \"salary\" ROWS BETWEEN UNBOUNDED PRECEDING AND (0) PRECEDING EXCLUDE CURRENT ROW)) AS \"c\" FROM \"empsalary\") AS \"emp\" WHERE (\"c\" <= 3);",
+      "index": 10612,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          count(salary) OVER (ORDER BY salary ROWS BETWEEN UNBOUNDED PRECEDING AND 0 PRECEDING EXCLUDE CURRENT ROW) c\n   FROM empsalary) emp\nWHERE c <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (dense_rank() OVER (ORDER BY \"salary\" DESC)) AS \"dr\" FROM \"empsalary\") AS \"emp\" WHERE (\"dr\" = 1);",
+      "index": 10613,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          dense_rank() OVER (ORDER BY salary DESC) dr\n   FROM empsalary) emp\nWHERE dr = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (\"ntile\"(CAST(\"empno\" AS INTEGER)) OVER (ORDER BY \"empno\" DESC)) AS \"nt\" FROM \"empsalary\") AS \"emp\" WHERE (\"nt\" = 1);",
+      "index": 10614,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          ntile(empno::int) OVER (ORDER BY empno DESC) nt\n   FROM empsalary) emp\nWHERE nt = 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (SELECT \"empno\", \"salary\", (rank() OVER (ORDER BY \"salary\" DESC)) AS \"r\" FROM \"empsalary\") AS \"emp\" WHERE (\"r\" <= 3);",
+      "index": 10615,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (SELECT empno,\n          salary,\n          rank() OVER (ORDER BY salary DESC) r\n   FROM empsalary) emp\nWHERE r <= 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM ((VALUES (0), (10), (100)) AS \"v\"(\"nrows\") CROSS JOIN LATERAL (SELECT COUNT(*) FROM \"test_tablesample\" TABLESAMPLE \"system_rows\"(\"nrows\")) AS \"ss\");",
+      "index": 10616,
+      "native": {
+        "columns": [],
+        "message": "relation \"test_tablesample\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT * FROM\n  (VALUES (0),(10),(100)) v(nrows),\n  LATERAL (SELECT count(*) FROM test_tablesample\n           TABLESAMPLE system_rows (nrows)) ss;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'test_tablesample' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "test_tablesample",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT DISTINCT \"empno\", \"enroll_date\", \"depname\", (sum(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"empno\")) AS \"depsalary\", (min(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"enroll_date\")) AS \"depminsalary\" FROM \"empsalary\" ORDER BY \"depname\" ASC, \"empno\" ASC;",
+      "index": 10643,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT DISTINCT\n       empno,\n       enroll_date,\n       depname,\n       sum(salary) OVER (PARTITION BY depname order by empno) depsalary,\n       min(salary) OVER (PARTITION BY depname order by enroll_date) depminsalary\nFROM empsalary\nORDER BY depname, empno;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT DISTINCT \"empno\", \"enroll_date\", \"depname\", (sum(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"empno\")) AS \"depsalary\", (min(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"enroll_date\")) AS \"depminsalary\" FROM \"empsalary\" ORDER BY \"depname\" ASC, \"enroll_date\" ASC;",
+      "index": 10644,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT DISTINCT\n       empno,\n       enroll_date,\n       depname,\n       sum(salary) OVER (PARTITION BY depname order by empno) depsalary,\n       min(salary) OVER (PARTITION BY depname order by enroll_date) depminsalary\nFROM empsalary\nORDER BY depname, enroll_date;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"empno\", \"enroll_date\", \"depname\", (sum(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"empno\")) AS \"depsalary\", (min(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"enroll_date\")) AS \"depminsalary\" FROM \"empsalary\" ORDER BY \"depname\" ASC, \"empno\" ASC;",
+      "index": 10732,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT empno,\n       enroll_date,\n       depname,\n       sum(salary) OVER (PARTITION BY depname order by empno) depsalary,\n       min(salary) OVER (PARTITION BY depname order by enroll_date) depminsalary\nFROM empsalary\nORDER BY depname, empno;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"empno\", \"enroll_date\", \"depname\", (sum(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"empno\")) AS \"depsalary\", (min(\"salary\") OVER (PARTITION BY \"depname\" ORDER BY \"enroll_date\")) AS \"depminsalary\" FROM \"empsalary\" ORDER BY \"depname\" ASC, \"enroll_date\" ASC;",
+      "index": 10733,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT empno,\n       enroll_date,\n       depname,\n       sum(salary) OVER (PARTITION BY depname order by empno) depsalary,\n       min(salary) OVER (PARTITION BY depname order by enroll_date) depminsalary\nFROM empsalary\nORDER BY depname, enroll_date;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"empno\", \"depname\" FROM (SELECT \"empno\", \"depname\", row_number() OVER (PARTITION BY \"depname\" ORDER BY \"empno\") AS \"rn\" FROM \"empsalary\") AS \"emp\" WHERE (\"rn\" < 3);",
+      "index": 10734,
+      "native": {
+        "columns": [],
+        "message": "relation \"empsalary\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT empno, depname FROM\n  (SELECT empno,\n          depname,\n          row_number() OVER (PARTITION BY depname ORDER BY empno) rn\n   FROM empsalary) emp\nWHERE rn < 3;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'empsalary' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "empsalary",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"point\"(\"x\", \"x\"), (SELECT \"f1\" FROM \"gpolygon_tbl\" ORDER BY (\"f1\" <-> \"point\"(\"x\", \"x\")) ASC LIMIT 1) AS \"c\" FROM \"generate_series\"(0, 10, 1) AS \"x\";",
+      "index": 10743,
+      "native": {
+        "columns": [],
+        "message": "relation \"gpolygon_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT point(x,x), (SELECT f1 FROM gpolygon_tbl ORDER BY f1 <-> point(x,x) LIMIT 1) as c FROM generate_series(0,10,1) x;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'gpolygon_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "gpolygon_tbl",
+          "priorReason": "function_signature",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"generate_series\"(1, \"two\"), ARRAY(SELECT \"generate_series\"(1, \"two\")) FROM \"tenk1\" ORDER BY \"tenthous\" ASC;",
+      "index": 11041,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (VERBOSE, COSTS OFF)\nSELECT generate_series(1, two), array(select generate_series(1, two))\n  FROM tenk1 ORDER BY tenthous;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "set_returning_select",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"o\".\"x\" FROM ((VALUES (2505), (3505)) AS \"o\"(\"x\") CROSS JOIN LATERAL (SELECT \"a\" FROM \"async_pt\" WHERE ((\"a\" = \"o\".\"x\") OR ((\"a\" = 1505) AND (\"o\".\"x\" = 2505))) LIMIT 1) AS \"s\") ORDER BY \"o\".\"x\" ASC;",
+      "index": 11044,
+      "native": {
+        "columns": [],
+        "message": "relation \"async_pt\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (VERBOSE, COSTS OFF)\nSELECT o.x FROM (VALUES (2505), (3505)) o(x), LATERAL (SELECT a FROM async_pt WHERE a = o.x OR (a = 1505 AND o.x = 2505) LIMIT 1) s ORDER BY o.x;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'async_pt' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "async_pt",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"o\".\"x\" FROM ((VALUES (2505), (3505)) AS \"o\"(\"x\") CROSS JOIN LATERAL (SELECT \"a\" FROM \"async_pt\" WHERE ((\"a\" = \"o\".\"x\") OR (\"a\" = 1505)) LIMIT 1) AS \"s\") ORDER BY \"o\".\"x\" ASC;",
+      "index": 11045,
+      "native": {
+        "columns": [],
+        "message": "relation \"async_pt\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "EXPLAIN (VERBOSE, COSTS OFF)\nSELECT o.x FROM (VALUES (2505), (3505)) o(x), LATERAL (SELECT a FROM async_pt WHERE a = o.x OR a = 1505 LIMIT 1) s ORDER BY o.x;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'async_pt' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "async_pt",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT JSON_OBJECT('a' : JSON_OBJECTAGG('b' : \"stable_one\"() RETURNING TEXT) FORMAT JSON);",
+      "index": 11146,
+      "native": {
+        "columns": [],
+        "message": "function stable_one() does not exist",
+        "state": "42883"
+      },
+      "sql": "EXPLAIN (VERBOSE, COSTS OFF) SELECT JSON_OBJECT('a': JSON_OBJECTAGG('b': stable_one() RETURNING text) FORMAT JSON);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'stable_one'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "stable_one",
+          "priorReason": "function_signature",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT JSON_OBJECT('a' : JSON_OBJECTAGG('b' : \"volatile_one\"() RETURNING TEXT) FORMAT JSON);",
+      "index": 11147,
+      "native": {
+        "columns": [],
+        "message": "function volatile_one() does not exist",
+        "state": "42883"
+      },
+      "sql": "EXPLAIN (VERBOSE, COSTS OFF) SELECT JSON_OBJECT('a': JSON_OBJECTAGG('b': volatile_one() RETURNING text) FORMAT JSON);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'volatile_one'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "volatile_one",
+          "priorReason": "function_signature",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM \"pg_temp\".\"f\"(2);",
+      "index": 11173,
+      "native": {
+        "columns": [],
+        "message": "schema \"pg_temp\" does not exist",
+        "state": "3F000"
+      },
+      "sql": "EXPLAIN (costs off) SELECT * FROM pg_temp.f(2);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "Schema 'pg_temp' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "schema",
+          "name": "pg_temp",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "3F000"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"functest_sri1\"();",
+      "index": 11211,
+      "native": {
+        "columns": [],
+        "message": "function functest_sri1() does not exist",
+        "state": "42883"
+      },
+      "sql": "EXPLAIN (verbose, costs off) SELECT * FROM functest_sri1();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'functest_sri1'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "functest_sri1",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"functest_sri2\"();",
+      "index": 11212,
+      "native": {
+        "columns": [],
+        "message": "function functest_sri2() does not exist",
+        "state": "42883"
+      },
+      "sql": "EXPLAIN (verbose, costs off) SELECT * FROM functest_sri2();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'functest_sri2'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "functest_sri2",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"voidtest2\"(11, 22);",
+      "index": 11213,
+      "native": {
+        "columns": [],
+        "message": "function voidtest2(integer, integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "EXPLAIN (verbose, costs off) SELECT voidtest2(11,22);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'voidtest2'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "voidtest2",
+          "priorReason": "function_signature",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT ((CAST(\"i\" AS TEXT) || ':') || COALESCE(CAST(\"v\" AS TEXT), 'NULL')) AS \"row\", (\"logging_agg_strict\"(CAST(\"v\" AS TEXT)) OVER \"wnd\") AS \"inverse\", (\"logging_agg_strict\"((CAST(\"v\" AS TEXT) || (CASE WHEN (\"random\"() < 0) THEN '?' ELSE '' END))) OVER \"wnd\") AS \"noinverse\" FROM (VALUES (1, 'a'), (2, 'b'), (3, 'c')) AS \"t\"(\"i\", \"v\") WINDOW \"wnd\" AS (ORDER BY \"i\" ASC ROWS BETWEEN (1) PRECEDING AND CURRENT ROW) ORDER BY \"i\" ASC;",
+      "index": 15330,
+      "native": {
+        "columns": [],
+        "message": "function logging_agg_strict(text) does not exist",
+        "state": "42883"
+      },
+      "sql": "SELECT\n\ti::text || ':' || COALESCE(v::text, 'NULL') as row,\n\tlogging_agg_strict(v::text)\n\t\tover wnd as inverse,\n\tlogging_agg_strict(v::text || CASE WHEN random() < 0 then '?' ELSE '' END)\n\t\tover wnd as noinverse\nFROM (VALUES\n\t(1, 'a'),\n\t(2, 'b'),\n\t(3, 'c')\n) AS t(i, v)\nWINDOW wnd AS (ORDER BY i ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)\nORDER BY i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'logging_agg_strict'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "logging_agg_strict",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT ((CAST(\"i\" AS TEXT) || ':') || COALESCE(CAST(\"v\" AS TEXT), 'NULL')) AS \"row\", (\"logging_agg_strict\"(CAST(\"v\" AS TEXT)) FILTER (WHERE TRUE) OVER \"wnd\") AS \"inverse\", (\"logging_agg_strict\"(CAST(\"v\" AS TEXT)) FILTER (WHERE (\"random\"() >= 0)) OVER \"wnd\") AS \"noinverse\" FROM (VALUES (1, 'a'), (2, 'b'), (3, 'c')) AS \"t\"(\"i\", \"v\") WINDOW \"wnd\" AS (ORDER BY \"i\" ASC ROWS BETWEEN (1) PRECEDING AND CURRENT ROW) ORDER BY \"i\" ASC;",
+      "index": 15331,
+      "native": {
+        "columns": [],
+        "message": "function logging_agg_strict(text) does not exist",
+        "state": "42883"
+      },
+      "sql": "SELECT\n\ti::text || ':' || COALESCE(v::text, 'NULL') as row,\n\tlogging_agg_strict(v::text) filter(where true)\n\t\tover wnd as inverse,\n\tlogging_agg_strict(v::text) filter(where random() >= 0)\n\t\tover wnd as noinverse\nFROM (VALUES\n\t(1, 'a'),\n\t(2, 'b'),\n\t(3, 'c')\n) AS t(i, v)\nWINDOW wnd AS (ORDER BY i ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)\nORDER BY i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'logging_agg_strict'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "logging_agg_strict",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT (\"logging_agg_strict\"(CAST(\"v\" AS TEXT)) OVER \"wnd\") FROM (VALUES (1, 'a'), (2, 'b'), (3, 'c')) AS \"t\"(\"i\", \"v\") WINDOW \"wnd\" AS (ORDER BY \"i\" ASC ROWS BETWEEN CURRENT ROW AND CURRENT ROW) ORDER BY \"i\" ASC;",
+      "index": 15336,
+      "native": {
+        "columns": [],
+        "message": "function logging_agg_strict(text) does not exist",
+        "state": "42883"
+      },
+      "sql": "SELECT\n\tlogging_agg_strict(v::text) OVER wnd\nFROM (VALUES\n\t(1, 'a'),\n\t(2, 'b'),\n\t(3, 'c')\n) AS t(i, v)\nWINDOW wnd AS (ORDER BY i ROWS BETWEEN CURRENT ROW AND CURRENT ROW)\nORDER BY i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'logging_agg_strict'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "logging_agg_strict",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT ((((CAST(\"p\" AS TEXT) || ',') || CAST(\"i\" AS TEXT)) || ':') || (CASE WHEN \"f\" THEN COALESCE(CAST(\"v\" AS TEXT), 'NULL') ELSE '-' END)) AS \"row\", (\"logging_agg_nonstrict\"(\"v\") FILTER (WHERE \"f\") OVER \"wnd\") AS \"nstrict_filt\", (\"logging_agg_nonstrict_initcond\"(\"v\") FILTER (WHERE \"f\") OVER \"wnd\") AS \"nstrict_init_filt\", (\"logging_agg_strict\"(CAST(\"v\" AS TEXT)) FILTER (WHERE \"f\") OVER \"wnd\") AS \"strict_filt\", (\"logging_agg_strict_initcond\"(\"v\") FILTER (WHERE \"f\") OVER \"wnd\") AS \"strict_init_filt\" FROM (VALUES (1, 1, TRUE, NULL), (1, 2, FALSE, 'a'), (1, 3, TRUE, 'b'), (1, 4, FALSE, NULL), (1, 5, FALSE, NULL), (1, 6, FALSE, 'c'), (2, 1, FALSE, NULL), (2, 2, TRUE, 'x'), (3, 1, TRUE, 'z')) AS \"t\"(\"p\", \"i\", \"f\", \"v\") WINDOW \"wnd\" AS (PARTITION BY \"p\" ORDER BY \"i\" ASC ROWS BETWEEN (1) PRECEDING AND CURRENT ROW) ORDER BY \"p\" ASC, \"i\" ASC;",
+      "index": 15337,
+      "native": {
+        "columns": [],
+        "message": "function logging_agg_nonstrict(text) does not exist",
+        "state": "42883"
+      },
+      "sql": "SELECT\n\tp::text || ',' || i::text || ':' ||\n\t\tCASE WHEN f THEN COALESCE(v::text, 'NULL') ELSE '-' END as row,\n\tlogging_agg_nonstrict(v) filter(where f) over wnd as nstrict_filt,\n\tlogging_agg_nonstrict_initcond(v) filter(where f) over wnd as nstrict_init_filt,\n\tlogging_agg_strict(v::text) filter(where f) over wnd as strict_filt,\n\tlogging_agg_strict_initcond(v) filter(where f) over wnd as strict_init_filt\nFROM (VALUES\n\t(1, 1, true,  NULL),\n\t(1, 2, false, 'a'),\n\t(1, 3, true,  'b'),\n\t(1, 4, false, NULL),\n\t(1, 5, false, NULL),\n\t(1, 6, false, 'c'),\n\t(2, 1, false, NULL),\n\t(2, 2, true,  'x'),\n\t(3, 1, true,  'z')\n) AS t(p, i, f, v)\nWINDOW wnd AS (PARTITION BY p ORDER BY i ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)\nORDER BY p, i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'logging_agg_nonstrict'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "logging_agg_nonstrict",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT ((((CAST(\"p\" AS TEXT) || ',') || CAST(\"i\" AS TEXT)) || ':') || COALESCE(CAST(\"v\" AS TEXT), 'NULL')) AS \"row\", (\"logging_agg_nonstrict\"(\"v\") OVER \"wnd\") AS \"nstrict\", (\"logging_agg_nonstrict_initcond\"(\"v\") OVER \"wnd\") AS \"nstrict_init\", (\"logging_agg_strict\"(CAST(\"v\" AS TEXT)) OVER \"wnd\") AS \"strict\", (\"logging_agg_strict_initcond\"(\"v\") OVER \"wnd\") AS \"strict_init\" FROM (VALUES (1, 1, NULL), (1, 2, 'a'), (1, 3, 'b'), (1, 4, NULL), (1, 5, NULL), (1, 6, 'c'), (2, 1, NULL), (2, 2, 'x'), (3, 1, 'z')) AS \"t\"(\"p\", \"i\", \"v\") WINDOW \"wnd\" AS (PARTITION BY \"p\" ORDER BY \"i\" ASC ROWS BETWEEN (1) PRECEDING AND CURRENT ROW) ORDER BY \"p\" ASC, \"i\" ASC;",
+      "index": 15338,
+      "native": {
+        "columns": [],
+        "message": "function logging_agg_nonstrict(text) does not exist",
+        "state": "42883"
+      },
+      "sql": "SELECT\n\tp::text || ',' || i::text || ':' || COALESCE(v::text, 'NULL') AS row,\n\tlogging_agg_nonstrict(v) over wnd as nstrict,\n\tlogging_agg_nonstrict_initcond(v) over wnd as nstrict_init,\n\tlogging_agg_strict(v::text) over wnd as strict,\n\tlogging_agg_strict_initcond(v) over wnd as strict_init\nFROM (VALUES\n\t(1, 1, NULL),\n\t(1, 2, 'a'),\n\t(1, 3, 'b'),\n\t(1, 4, NULL),\n\t(1, 5, NULL),\n\t(1, 6, 'c'),\n\t(2, 1, NULL),\n\t(2, 2, 'x'),\n\t(3, 1, 'z')\n) AS t(p, i, v)\nWINDOW wnd AS (PARTITION BY P ORDER BY i ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)\nORDER BY p, i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'logging_agg_nonstrict'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "logging_agg_nonstrict",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "WITH \"vs\" AS (SELECT \"i\", CAST((\"random\"() * 100) AS \"int4\") AS \"v\" FROM \"generate_series\"(1, 100) AS \"i\"), \"sum_following\" AS (SELECT \"i\", (sum(\"v\") OVER (ORDER BY \"i\" DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)) AS \"s\" FROM \"vs\") SELECT DISTINCT (\"sum_following\".\"s\" = (\"sum_int_randomrestart\"(\"v\") OVER \"fwd\")) AS \"eq1\", ((-\"sum_following\".\"s\") = (\"sum_int_randomrestart\"((-\"v\")) OVER \"fwd\")) AS \"eq2\", (((100 * 3) + ((\"vs\".\"i\" - 1) * 3)) = \"length\"((\"logging_agg_nonstrict\"(CAST('' AS TEXT)) OVER \"fwd\"))) AS \"eq3\" FROM (\"vs\" INNER JOIN \"sum_following\" ON (\"sum_following\".\"i\" = \"vs\".\"i\")) WINDOW \"fwd\" AS (ORDER BY \"vs\".\"i\" ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING);",
+      "index": 25073,
+      "native": {
+        "columns": [],
+        "message": "function sum_int_randomrestart(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "WITH\nvs AS (\n\tSELECT i, (random() * 100)::int4 AS v\n\tFROM generate_series(1, 100) AS i\n),\nsum_following AS (\n\tSELECT i, SUM(v) OVER\n\t\t(ORDER BY i DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS s\n\tFROM vs\n)\nSELECT DISTINCT\n\tsum_following.s = sum_int_randomrestart(v) OVER fwd AS eq1,\n\t-sum_following.s = sum_int_randomrestart(-v) OVER fwd AS eq2,\n\t100*3+(vs.i-1)*3 = length(logging_agg_nonstrict(''::text) OVER fwd) AS eq3\nFROM vs\nJOIN sum_following ON sum_following.i = vs.i\nWINDOW fwd AS (\n\tORDER BY vs.i ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING\n);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'sum_int_randomrestart'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "sum_int_randomrestart",
+          "priorReason": "window_query",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT COUNT(*), \"generate_series\"(1, 2) FROM \"tenk1\" GROUP BY \"twenty\";",
+      "index": 30056,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n   select count(*), generate_series(1,2) from tenk1 group by twenty;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "set_returning_select",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM ((VALUES (1), (2)) AS \"v\"(\"x\") CROSS JOIN LATERAL (SELECT \"a\", \"b\", SUM(\"v\".\"x\") FROM \"gstest_data\"(\"v\".\"x\") GROUP BY GROUPING SETS (\"a\", \"b\")) AS \"s\");",
+      "index": 30060,
+      "native": {
+        "columns": [],
+        "message": "function gstest_data(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (costs off)\n  select *\n    from (values (1),(2)) v(x),\n         lateral (select a, b, sum(v.x) from gstest_data(v.x) group by grouping sets (a,b)) s;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'gstest_data'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "gstest_data",
+          "priorReason": "lateral_source",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT * FROM (\"generate_series\"(100, 200) AS \"g\" CROSS JOIN LATERAL ((SELECT * FROM \"int8_tbl\" AS \"a\" WHERE (\"g\" = \"q1\")) UNION ALL (SELECT * FROM \"int8_tbl\" AS \"b\" WHERE (\"g\" = \"q2\"))) AS \"ss\");",
+      "index": 30080,
+      "native": {
+        "columns": [],
+        "message": "relation \"int8_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n  select * from generate_series(100,200) g,\n    lateral (select * from int8_tbl a where g = q1 union all\n             select * from int8_tbl b where g = q2) ss;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'int8_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "int8_tbl",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"a\", \"b\", SUM(\"c\"), (sum(SUM(\"c\")) OVER (ORDER BY \"a\", \"b\")) AS \"rsum\" FROM \"gstest2\" GROUP BY CUBE(\"a\", \"b\") ORDER BY \"rsum\" ASC, \"a\" ASC, \"b\" ASC;",
+      "index": 30100,
+      "native": {
+        "columns": [],
+        "message": "relation \"gstest2\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n  select a, b, sum(c), sum(sum(c)) over (order by a,b) as rsum\n    from gstest2 group by cube (a,b) order by rsum, a, b;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'gstest2' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "gstest2",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"a\", \"b\", SUM(\"v\".\"x\") FROM ((VALUES (1), (2)) AS \"v\"(\"x\") CROSS JOIN \"gstest_data\"(\"v\".\"x\")) GROUP BY CUBE(\"a\", \"b\") ORDER BY \"a\" ASC, \"b\" ASC;",
+      "index": 30103,
+      "native": {
+        "columns": [],
+        "message": "function gstest_data(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (costs off)\n  select a, b, sum(v.x)\n    from (values (1),(2)) v(x), gstest_data(v.x)\n   group by cube (a,b) order by a,b;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'gstest_data'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "gstest_data",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"a\", \"b\", SUM(\"v\".\"x\") FROM ((VALUES (1), (2)) AS \"v\"(\"x\") CROSS JOIN \"gstest_data\"(\"v\".\"x\")) GROUP BY GROUPING SETS (\"a\", \"b\") ORDER BY 3 ASC, 1 ASC, 2 ASC;",
+      "index": 30104,
+      "native": {
+        "columns": [],
+        "message": "function gstest_data(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (costs off)\n  select a, b, sum(v.x)\n    from (values (1),(2)) v(x), gstest_data(v.x)\n   group by grouping sets (a,b)\n   order by 3, 1, 2;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'gstest_data'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "gstest_data",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT COUNT(*) FROM \"person\" TABLESAMPLE \"bernoulli\"(100);",
+      "index": 30109,
+      "native": {
+        "columns": [],
+        "message": "relation \"person\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n  select count(*) from person tablesample bernoulli (100);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'person' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "person",
+          "priorReason": "aggregate_representation",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT DISTINCT MAX(\"unique2\") FROM \"tenk1\";",
+      "index": 30119,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n  select distinct max(unique2) from tenk1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "aggregate_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT DISTINCT MIN(\"f1\"), MAX(\"f1\") FROM \"minmaxtest\";",
+      "index": 30120,
+      "native": {
+        "columns": [],
+        "message": "relation \"minmaxtest\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n  select distinct min(f1), max(f1) from minmaxtest;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'minmaxtest' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "minmaxtest",
+          "priorReason": "aggregate_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT MAX(\"unique2\"), \"generate_series\"(1, 3) AS \"g\" FROM \"tenk1\" ORDER BY \"g\" DESC;",
+      "index": 30134,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\n  select max(unique2), generate_series(1,3) as g from tenk1 order by g desc;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "set_returning_select",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT (\"first_value\"(MAX(\"x\")) OVER ()), \"y\" FROM (SELECT \"unique1\" AS \"x\", (\"ten\" + \"four\") AS \"y\" FROM \"tenk1\") AS \"ss\" GROUP BY \"y\";",
+      "index": 30343,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\nselect first_value(max(x)) over (), y\n  from (select unique1 as x, ten+four as y from tenk1) ss\n  group by y;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "window_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"p\" FROM ((VALUES (\"box\"(\"point\"(0, 0), \"point\"(0.5, 0.5))), (\"box\"(\"point\"(0.5, 0.5), \"point\"(0.75, 0.75))), (\"box\"(\"point\"(0.8, 0.8), \"point\"(1.0, 1.0)))) AS \"v\"(\"bb\") CROSS JOIN LATERAL (SELECT \"p\" FROM \"gist_tbl\" WHERE (\"p\" <@ \"bb\") ORDER BY (\"p\" <-> (\"bb\")[0]) ASC LIMIT 2) AS \"ss\");",
+      "index": 30357,
+      "native": {
+        "columns": [],
+        "message": "relation \"gist_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\nselect p from\n  (values (box(point(0,0), point(0.5,0.5))),\n          (box(point(0.5,0.5), point(0.75,0.75))),\n          (box(point(0.8,0.8), point(1.0,1.0)))) as v(bb)\ncross join lateral\n  (select p from gist_tbl where p <@ bb order by p <-> bb[0] limit 2) ss;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'gist_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "gist_tbl",
+          "priorReason": "function_signature",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"pct\", COUNT(\"unique1\") FROM (((VALUES (0)) AS \"v\"(\"pct\") FULL JOIN (VALUES (100)) AS \"w\"(\"pct\") USING (\"pct\")) CROSS JOIN LATERAL (SELECT * FROM \"tenk1\" TABLESAMPLE \"bernoulli\"(\"pct\")) AS \"ss\") GROUP BY \"pct\" ORDER BY \"pct\" ASC;",
+      "index": 30364,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\nselect pct, count(unique1) from\n  ((values (0)) v(pct) full join (values (100)) w(pct) using (pct)),\n  lateral (select * from tenk1 tablesample bernoulli (pct)) ss\n  group by pct order by pct;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "aggregate_representation",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"pct\", COUNT(\"unique1\") FROM ((VALUES (0), (100)) AS \"v\"(\"pct\") CROSS JOIN LATERAL (SELECT * FROM \"tenk1\" TABLESAMPLE \"bernoulli\"(\"pct\")) AS \"ss\") GROUP BY \"pct\";",
+      "index": 30365,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\nselect pct, count(unique1) from\n  (values (0),(100)) v(pct),\n  lateral (select * from tenk1 tablesample bernoulli (pct)) ss\n  group by pct;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "aggregate_representation",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) SELECT \"s\".\"y\" FROM ((VALUES (1)) AS \"v\"(\"x\") CROSS JOIN LATERAL (SELECT (\"v\".\"x\" + \"f1\") AS \"y\" FROM \"int4_tbl\") AS \"s\") GROUP BY GROUPING SETS (1, ());",
+      "index": 30371,
+      "native": {
+        "columns": [],
+        "message": "relation \"int4_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\nselect s.y from (values (1)) v(x), lateral (select v.x + f1 as y from int4_tbl) s\ngroup by grouping sets (1, ());",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'int4_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "int4_tbl",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) (SELECT \"x\" FROM (VALUES (CAST(ROW(CAST(100 AS \"money\")) AS \"ct1\")), (CAST(ROW(CAST(200 AS \"money\")) AS \"ct1\"))) AS \"_\"(\"x\")) UNION (SELECT \"x\" FROM (VALUES (CAST(ROW(CAST(100 AS \"money\")) AS \"ct1\")), (CAST(ROW(CAST(300 AS \"money\")) AS \"ct1\"))) AS \"_\"(\"x\"));",
+      "index": 30420,
+      "native": {
+        "columns": [],
+        "message": "type \"ct1\" does not exist",
+        "state": "42704"
+      },
+      "sql": "explain (costs off)\nselect x from (values (row(100::money)::ct1), (row(200::money)::ct1)) _(x) union select x from (values (row(100::money)::ct1), (row(300::money)::ct1)) _(x);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type 'ct1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "type",
+          "name": "ct1",
+          "priorReason": "cast_type",
+          "sqlstate": "42704"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) WITH \"viewer\" AS (SELECT 'bob' AS \"id\") SELECT COUNT(*) FROM ((\"items\" LEFT JOIN \"follows\" ON ((\"follows\".\"item_id\" = \"items\".\"id\") AND (\"follows\".\"user_id\" = 'bob'))) LEFT JOIN \"viewer\" ON TRUE) WHERE (\"items\".\"owner\" = \"viewer\".\"id\");",
+      "index": 30423,
+      "native": {
+        "columns": [],
+        "message": "relation \"items\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (costs off)\nwith viewer as (select 'bob' as id)\nselect count(*) from items\n  left join follows on follows.item_id = items.id and follows.user_id = 'bob'\n  left join viewer on true\nwhere items.owner = viewer.id;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'items' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "items",
+          "priorReason": "aggregate_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE ON, COSTS OFF) SELECT CAST(CAST(CAST(ROW(1, 2) AS \"more_derived\") AS \"derived\") AS \"base\");",
+      "index": 30734,
+      "native": {
+        "columns": [],
+        "message": "type \"base\" does not exist",
+        "state": "42704"
+      },
+      "sql": "explain (verbose on, costs off) select (1, 2)::more_derived::derived::base;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Type 'base' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "type",
+          "name": "base",
+          "priorReason": "cast_type",
+          "sqlstate": "42704"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"array_to_set\"(ARRAY['one', 'two']) AS \"t\" (\"f1\" NUMERIC(4, 2), \"f2\" TEXT);",
+      "index": 30738,
+      "native": {
+        "columns": [],
+        "message": "function array_to_set(text[]) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\n  select * from array_to_set(array['one', 'two']) as t(f1 numeric(4,2),f2 text);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'array_to_set'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "array_to_set",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT (\"ss\".\"a\").\"x\", (\"ss\".\"a\").\"n\" FROM (SELECT \"information_schema\".\"_pg_expandarray\"(ARRAY[1, 2]) AS \"a\") AS \"ss\" WHERE FALSE;",
+      "index": 30758,
+      "native": {
+        "columns": [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ],
+        "message": null,
+        "state": "00000"
+      },
+      "sql": "explain (verbose, costs off)\nselect (ss.a).x, (ss.a).n from\n  (select information_schema._pg_expandarray(array[1,2]) AS a) ss\nwhere false;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "function_signature",
+          "rule": "table-function",
+          "sqlstate": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT (\"ss\".\"a\").\"x\", (\"ss\".\"a\").\"n\" FROM (SELECT \"information_schema\".\"_pg_expandarray\"(ARRAY[1, 2]) AS \"a\") AS \"ss\";",
+      "index": 30759,
+      "native": {
+        "columns": [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ],
+        "message": null,
+        "state": "00000"
+      },
+      "sql": "explain (verbose, costs off)\nselect (ss.a).x, (ss.a).n from\n  (select information_schema._pg_expandarray(array[1,2]) AS a) ss;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "function_signature",
+          "rule": "table-function",
+          "sqlstate": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM (SELECT 9 AS \"x\", \"unnest\"(ARRAY[1, 2, 3, 11, 12, 13]) AS \"u\") AS \"ss\" WHERE \"tattle\"(\"x\", 8);",
+      "index": 30765,
+      "native": {
+        "columns": [],
+        "message": "function tattle(integer, integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from\n  (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss\n  where tattle(x, 8);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "The initial PostgreSQL search path has no matching routine"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "function_signature",
+          "rule": "lateral",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM (SELECT 9 AS \"x\", \"unnest\"(ARRAY[1, 2, 3, 11, 12, 13]) AS \"u\") AS \"ss\" WHERE \"tattle\"(\"x\", \"u\");",
+      "index": 30766,
+      "native": {
+        "columns": [],
+        "message": "function tattle(integer, integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from\n  (select 9 as x, unnest(array[1,2,3,11,12,13]) as u) ss\n  where tattle(x, u);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "The initial PostgreSQL search path has no matching routine"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "function_signature",
+          "rule": "lateral",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM ((VALUES (0, 9998), (1, 1000)) AS \"v\"(\"id\", \"x\") CROSS JOIN LATERAL (SELECT \"f1\" FROM \"int4_tbl\" WHERE (\"f1\" = ANY(SELECT \"unique1\" FROM \"tenk1\" WHERE (\"unique2\" = \"v\".\"x\") OFFSET 0))) AS \"ss\");",
+      "index": 30768,
+      "native": {
+        "columns": [],
+        "message": "relation \"int4_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from\n  (values (0,9998), (1,1000)) v(id,x),\n  lateral (select f1 from int4_tbl\n           where f1 = any (select unique1 from tenk1\n                           where unique2 = v.x offset 0)) ss;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'int4_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "int4_tbl",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM ((VALUES (0), (1)) AS \"v\"(\"id\") CROSS JOIN LATERAL (SELECT * FROM (\"int8_tbl\" AS \"t1\" CROSS JOIN LATERAL (SELECT * FROM (SELECT * FROM \"int8_tbl\" AS \"t2\" WHERE (\"q1\" = ANY(SELECT \"q2\" FROM \"int8_tbl\" AS \"t3\" WHERE ((\"q2\" = (SELECT GREATEST(\"t1\".\"q1\", \"t2\".\"q2\"))) AND (SELECT (\"v\".\"id\" = 0))))) OFFSET 0) AS \"ss2\") AS \"ss\") WHERE (\"t1\".\"q1\" = \"ss\".\"q2\")) AS \"ss0\");",
+      "index": 30779,
+      "native": {
+        "columns": [],
+        "message": "relation \"int8_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from (values (0), (1)) v(id),\nlateral (select * from int8_tbl t1,\n         lateral (select * from\n                    (select * from int8_tbl t2\n                     where q1 = any (select q2 from int8_tbl t3\n                                     where q2 = (select greatest(t1.q1,t2.q2))\n                                       and (select v.id=0)) offset 0) ss2) ss\n         where t1.q1 = ss.q2) ss0;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'int8_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "int8_tbl",
+          "priorReason": "lateral_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"mki4\"(42);",
+      "index": 30809,
+      "native": {
+        "columns": [],
+        "message": "function mki4(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from mki4(42);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'mki4'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "mki4",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"mki8\"(1, 2);",
+      "index": 30810,
+      "native": {
+        "columns": [],
+        "message": "function mki8(integer, integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from mki8(1,2);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'mki8'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "mki8",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"testrngfunc\"();",
+      "index": 30811,
+      "native": {
+        "columns": [],
+        "message": "function testrngfunc() does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect * from testrngfunc();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'testrngfunc'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "testrngfunc",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT 1 FROM (((\"unnest\"(ARRAY[1, (SELECT SUM(\"f1\") FROM \"int4_tbl\")]) AS \"u\"(\"b\") RIGHT JOIN (VALUES (1)) AS \"v\"(\"b\") USING (\"b\")) FULL JOIN \"int8_tbl\" AS \"i8\" ON TRUE) AS \"j\" CROSS JOIN \"length\"(CAST(\"j\" AS TEXT)) AS \"f\");",
+      "index": 30818,
+      "native": {
+        "columns": [],
+        "message": "relation \"int4_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect 1 from (unnest(array[1, (select sum(f1) from int4_tbl)]) as u(b)\n               right join (values (1)) as v(b) using (b)\n               full join int8_tbl i8 on true) as j,\n  length(j::text) f;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'int4_tbl' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "int4_tbl",
+          "priorReason": "relation_source",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"consumes_rw_array\"(\"a\"), \"a\" FROM (VALUES (\"returns_rw_array\"(1)), (\"returns_rw_array\"(2))) AS \"v\"(\"a\");",
+      "index": 30850,
+      "native": {
+        "columns": [],
+        "message": "function returns_rw_array(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect consumes_rw_array(a), a from\n  (values (returns_rw_array(1)), (returns_rw_array(2))) v(a);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'returns_rw_array'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "returns_rw_array",
+          "priorReason": "function_signature",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"consumes_rw_array\"(\"a\"), \"a\" FROM \"returns_rw_array\"(1) AS \"a\";",
+      "index": 30851,
+      "native": {
+        "columns": [],
+        "message": "function returns_rw_array(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect consumes_rw_array(a), a from returns_rw_array(1) a;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'returns_rw_array'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "returns_rw_array",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT DISTINCT (SUM(\"c1\") / 1000) AS \"s\" FROM \"ft2\" WHERE (\"c2\" < 6) GROUP BY \"c2\" ORDER BY 1 ASC;",
+      "index": 30864,
+      "native": {
+        "columns": [],
+        "message": "relation \"ft2\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect distinct sum(c1)/1000 s from ft2 where c2 < 6 group by c2 order by 1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'ft2' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "ft2",
+          "priorReason": "aggregate_query",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"generate_series\"(0, 2) AS \"s1\", \"generate_series\"(CAST((\"random\"() * .1) AS INTEGER), 2) AS \"s2\" ORDER BY \"s2\" DESC;",
+      "index": 30868,
+      "native": {
+        "columns": [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ],
+        "message": null,
+        "state": "00000"
+      },
+      "sql": "explain (verbose, costs off)\nselect generate_series(0,2) as s1, generate_series((random()*.1)::int,2) as s2\norder by s2 desc;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "set_returning_select",
+          "rule": "table-function",
+          "sqlstate": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"i\", \"a\" FROM ((SELECT \"returns_rw_array\"(1) AS \"a\" OFFSET 0) AS \"ss\" CROSS JOIN LATERAL \"consumes_rw_array\"(\"a\") AS \"i\");",
+      "index": 30871,
+      "native": {
+        "columns": [],
+        "message": "function returns_rw_array(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect i, a from\n  (select returns_rw_array(1) as a offset 0) ss,\n  lateral consumes_rw_array(a) i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'returns_rw_array'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "returns_rw_array",
+          "priorReason": "function_signature",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"ss\".\"z\" FROM ((SELECT 1) AS \"s1\" LEFT JOIN (((SELECT 1) AS \"s2\" LEFT JOIN (SELECT 1 AS \"x\") AS \"v\" ON TRUE) CROSS JOIN (LATERAL (SELECT COALESCE(\"v\".\"x\", 0) AS \"z\", \"f1\" FROM \"int4_tbl\") AS \"ss\" CROSS JOIN LATERAL (SELECT \"ss\".\"f1\" OFFSET 0) AS \"g\")) ON TRUE);",
+      "index": 30886,
+      "native": {
+        "columns": [],
+        "message": "relation \"int4_tbl\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect ss.z\nfrom (select 1) s1 left join\n  ((select 1) s2 left join (select 1 as x) v on true\n   cross join (lateral (select coalesce(v.x, 0) as z, f1 from int4_tbl) ss\n               cross join lateral (select ss.f1 offset 0) g))\n  on true;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The referenced table does not exist in the initial PostgreSQL search path"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "lateral_source",
+          "rule": "lateral",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"testrngfunc\"();",
+      "index": 30914,
+      "native": {
+        "columns": [],
+        "message": "function testrngfunc() does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off)\nselect testrngfunc();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'testrngfunc'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "testrngfunc",
+          "priorReason": "function_signature",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"unique1\", \"unique2\", \"generate_series\"(1, 10) FROM \"tenk1\" ORDER BY \"tenthous\" ASC LIMIT 7;",
+      "index": 30915,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect unique1, unique2, generate_series(1,10)\n  from tenk1 order by tenthous limit 7;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "set_returning_select",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"unique1\", \"unique2\", \"generate_series\"(1, 10) FROM \"tenk1\" ORDER BY \"unique2\" ASC LIMIT 7;",
+      "index": 30916,
+      "native": {
+        "columns": [],
+        "message": "relation \"tenk1\" does not exist",
+        "state": "42P01"
+      },
+      "sql": "explain (verbose, costs off)\nselect unique1, unique2, generate_series(1,10)\n  from tenk1 order by unique2 limit 7;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Relation 'tenk1' does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "relation",
+          "name": "tenk1",
+          "priorReason": "set_returning_select",
+          "sqlstate": "42P01"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) WITH \"a\" AS (SELECT \"id\" FROM (VALUES (1), (2)) AS \"v\"(\"id\")), \"b\" AS (SELECT MAX((SELECT SUM(\"id\") FROM \"a\")) AS \"agg\") SELECT \"agg\" FROM \"b\";",
+      "index": 30938,
+      "native": {
+        "columns": [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ],
+        "message": null,
+        "state": "00000"
+      },
+      "sql": "explain (verbose, costs off)\nwith a as ( select id from (values (1), (2)) as v(id) ),\n     b as ( select max((select sum(id) from a)) as agg )\nselect agg from b;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "priorReason": "aggregate",
+          "rule": "with-query",
+          "sqlstate": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (VERBOSE, COSTS OFF) SELECT * FROM \"rngfuncbar\"();",
+      "index": 30980,
+      "native": {
+        "columns": [],
+        "message": "function rngfuncbar() does not exist",
+        "state": "42883"
+      },
+      "sql": "explain (verbose, costs off) select * from rngfuncbar();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'rngfuncbar'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "rngfuncbar",
+          "priorReason": "table_function_descriptor",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT (\"first_el_agg_any\"(\"x\") OVER (ORDER BY \"x\" ASC)) FROM \"generate_series\"(1, 10) AS \"x\";",
+      "index": 35179,
+      "native": {
+        "columns": [],
+        "message": "function first_el_agg_any(integer) does not exist",
+        "state": "42883"
+      },
+      "sql": "select first_el_agg_any(x) over(order by x) from generate_series(1,10) x;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'first_el_agg_any'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "first_el_agg_any",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT (\"first_el_agg_f8\"(CAST(\"x\" AS \"float8\")) OVER (ORDER BY \"x\" ASC)) FROM \"generate_series\"(1, 10) AS \"x\";",
+      "index": 35181,
+      "native": {
+        "columns": [],
+        "message": "function first_el_agg_f8(double precision) does not exist",
+        "state": "42883"
+      },
+      "sql": "select first_el_agg_f8(x::float8) over(order by x) from generate_series(1,10) x;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches 'first_el_agg_f8'"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 with stock pg_catalog before an empty public schema, no visible user routines, types, casts, extensions, hooks, session or temporary objects. No shadowing or concurrent catalog changes.",
+          "This checks query analysis and the EXPLAIN result descriptor. Planning, permissions, function execution and rows are external."
+        ],
+        "profile": "sqlean-pg16-window-v0.1",
+        "querySource": {
+          "lookup": "routine-or-type",
+          "name": "first_el_agg_f8",
+          "priorReason": "window.declarations",
+          "sqlstate": "42883"
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "e723d9d5e4dd0e2edef0e3c57d6281d7b9bb158af26599c50df448f6f7ade8ae"
+}

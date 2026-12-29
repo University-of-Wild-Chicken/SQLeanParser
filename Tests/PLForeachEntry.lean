@@ -38,6 +38,27 @@ private def outcome (p : Plan) (input : Json) : String × List String := Id.run 
 #guard outcome ⟨.integer,0⟩ (shape [1] [2147483647] [none]) == ("open",[])
 #guard outcome ⟨.integer,0⟩ (shape [2] [1] [none]) == ("open",[])
 
+private def refusal (decl dest : String) (slice : Nat) (handler := "") : List String := Id.run do
+  let sql := "CREATE FUNCTION fx(anyarray) RETURNS void AS $$ DECLARE " ++ decl ++
+    "; BEGIN FOREACH " ++ dest ++ " SLICE " ++ toString slice ++
+    " IN ARRAY $1 LOOP NULL; END LOOP; " ++ handler ++ " END; $$ LANGUAGE plpgsql"
+  let .ok (.routine r) := Advanced.parse sql | return ["parse"]
+  let some cert := certify r >>= Witness.rejection? | return []
+  return cert.witness.plan.possibleErrors
+
+#guard refusal "n int" "n" 1 == ["22004","2202E","42804"]
+#guard refusal "n int" "n" 0 == []
+#guard refusal "n int[]" "n" 0 == ["22004","42804"]
+#guard refusal "n int[]" "n" 6 == []
+#guard refusal "n int[]" "n" 7 == ["22004","2202E"]
+#guard refusal "x record" "x" 2 == ["22004","2202E","42804"]
+#guard refusal "v int; w int" "v,w" 2 == ["22004","2202E","42804"]
+#guard refusal "x int" "x" 1 "EXCEPTION WHEN OTHERS THEN RETURN;" == []
+#guard refusal "x int := 3" "x" 1 == []
+#guard outcome ⟨.ints,0⟩ (shape [] [] []) == ("42804",[])
+#guard outcome ⟨.ints,7⟩ matrix == ("2202E",[])
+#guard outcome ⟨.record,2⟩ matrix == ("42804",[])
+
 private def pairDescriptor : ArrayInvocation :=
   ⟨16385,16386,16386,16385,"c","public","xy_tuple",16384,
     [⟨16384,1,"x",23,-1,0⟩,⟨16384,2,"y",23,-1,0⟩]⟩

@@ -13,6 +13,8 @@ from check_initial_definitions_cli import typed
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance
+from check_standalone_placement_cli import registration
+from check_table_declaration_actions_cli import legacy_control
 
 
 CASES = [
@@ -206,6 +208,7 @@ def main():
     hashes = [digest(p.read_bytes()) for p in inputs]
     pairs = [(query, typed(args.binary, query)[1], code) for query, code in CASES]
     records = replay(args.local_bin, pairs)
+    declarations = Counter()
     with TemporaryDirectory() as tmp:
         empty = Path(tmp) / "empty.json"
         empty.write_text('{"tables":[]}')
@@ -216,8 +219,50 @@ def main():
                 check(result, record, canonical)
                 for tier in ("contract", "checked"):
                     check(assurance(args.binary, form, tier), record, canonical, tier == "checked")
-                require(typed(args.binary, form, empty)[0]["status"] == "unsupported",
-                        ("fresh cluster used with explicit inventory", form))
+                explicit = typed(args.binary, form, empty)[0]
+                from check_initial_standalone_ddl_cli import previous as before_ddl
+                explicit = before_ddl(explicit, result, form)
+                if query == "CREATE TABLE blank (CHECK (badexpr), CHECK(DEFAULT))":
+                    # The stock cluster fails on badexpr first. DEFAULT in
+                    # CHECK independently rules out every successful CREATE.
+                    plan = explicit["staticContract"]
+                    require(explicit["status"] == plan["status"] == "invalid" and
+                            explicit["diagnostic"]["code"] == "ddl.check_default" and
+                            explicit["refutation"] == "table-declaration" and
+                            plan["kind"] == "table-prerequisites" and
+                            plan["resolution"] == "declaration-refutation" and
+                            "outputCatalog" not in explicit, (form, explicit))
+                elif query in ("CREATE TABLE t(a int DEFAULT length('four'))",
+                               "CREATE TABLE tally(num int DEFAULT pg_catalog.length('words'))"):
+                    # Compare the conditional registration with the table
+                    # whose default expression was checked against pg_attrdef.
+                    placed = registration(explicit, None)["table"]
+                    initial, = result["outputCatalog"]["tables"]
+                    require(placed["name"] == initial["name"] and placed["columns"] == initial["columns"],
+                            (form, placed, initial))
+                elif query in ("CREATE TABLE t(x int4range, y int, EXCLUDE USING gist (x WITH &&) INCLUDE(x))",
+                               "CREATE TABLE blocks(n int, span int4range, EXCLUDE USING gist (span WITH =) INCLUDE(span))"):
+                    placed = registration(explicit, None)
+                    stored, = result["outputCatalog"]["tableStorage"]["stored"]
+                    constraint, = stored["properties"]["constraints"]
+                    require(placed["properties"] == stored["properties"] and constraint["kind"] == "x" and
+                            set(placed["relations"]) == {stored["id"][1], constraint["name"]} and
+                            not placed["table"]["namedKeys"], (form, placed))
+                else:
+                    if "tableDeclarationAction" in explicit:
+                        action = explicit["tableDeclarationAction"]
+                        declarations[action["rule"]] += 1
+                        if record[0] == "00000":
+                            table, = result["outputCatalog"]["tables"]
+                            storage, = result["outputCatalog"]["tableStorage"]["stored"]
+                            require(action["registration"] == dict(name=table["name"],
+                                columns=[col["name"] for col in table["columns"]], primaryKey=table["primaryKey"],
+                                domains=[], persistence=storage["persistence"], onCommit=storage["onCommit"]),
+                                (form, action, table))
+                        explicit = legacy_control(explicit, record[0])
+                    require(explicit["status"] == "unsupported",
+                            ("fresh cluster used with explicit inventory", form, explicit))
+        require(declarations == {"storage-registration": 8, "definition-refusal": 86}, declarations)
         for query, status in GUARDS:
             result, canonical = typed(args.binary, query)
             require(result["status"] == typed(args.binary, canonical)[0]["status"] == status, query)

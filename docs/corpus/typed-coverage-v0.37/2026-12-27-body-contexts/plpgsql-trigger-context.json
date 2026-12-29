@@ -1,0 +1,1445 @@
+{
+  "alternateFirings": {
+    "overflow": "22003",
+    "presentTarget": "00000"
+  },
+  "astSha256": "0988278cd075ccdbdd370be45d5fe69c9329131b610b969dc51ea1447c52ce6b",
+  "authored": {
+    "conflictingFields": "unsupported",
+    "repeatedFields": "00000"
+  },
+  "baseline": false,
+  "formsPerDefinition": 2,
+  "freshFirings": {
+    "00000": 37,
+    "42883": 3,
+    "42P01": 16
+  },
+  "pairSha256": "1db0db3f09a9697a4bca527f0a9fa09e582a2a4dc5d793cb3128e8dae2f93d63",
+  "parserSha256": "e4186dffa2d9559499bf8369deb9f2a474dfe7b23d19d4c99d86b80159f3437a",
+  "postgres": 160015,
+  "priorSha256": "816c6ae17830191d8fa6a0ddea48d231d4c87bf6efe481ff8b10062692fcd90c",
+  "receipts": [
+    {
+      "canonicalSha256": "b0d10238e200dc017755402ecb47fe0c0882340da572a9ffaefcd41215f68dd6",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "e",
+          "text"
+        ]
+      ],
+      "file": "copy2",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "'x'"
+      ],
+      "invocation": "trigger:fn_x_before",
+      "line": 9,
+      "notices": [],
+      "rows": [
+        "1",
+        "before trigger fired"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "94c7f5f1eee83b10f2e4bd966a7ba2107e7221a4471ee41ed63c4cca72802ae9"
+    },
+    {
+      "canonicalSha256": "ad57f96a31b2b0c1190ad220bef423ef4c7165d28839454dbfd4a4e0829d7ac0",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "id",
+          "integer"
+        ]
+      ],
+      "file": "copydml",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:qqq_trig",
+      "line": 74,
+      "notices": [
+        "BEFORE INSERT 1"
+      ],
+      "rows": [
+        "1",
+        "1"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "c6cf3baf500200b46fcf2f53f149d1dc0457a5074435a2ea6b268bd2491ffeb4"
+    },
+    {
+      "canonicalSha256": "e0b8bd304cca85a8563cdabd3372a8600cca62eb544444f080ec02c37bfa1247",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ],
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "generated",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1",
+        "2"
+      ],
+      "invocation": "trigger:gtest_trigger_func4",
+      "line": 626,
+      "notices": [],
+      "rows": [
+        "1",
+        "10|300"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "155d7c8fde6da45ef65deaaa6bf8922f9c9a2f63f483742e887bbb10bcddf749"
+    },
+    {
+      "canonicalSha256": "191ce926c64051651ed75a254f58f9872825b849009fa311a70e8e19778d59f6",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "insert",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:mlparted11_trig_fn",
+      "line": 402,
+      "notices": [],
+      "rows": [
+        "1",
+        "4"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "fcd752fb2fbd12afe546b4eb23d0e3c0dea5fd53cb057823ab736ae06aa60177"
+    },
+    {
+      "canonicalSha256": "cb2d59f96d8c472d0889d117db548ff3f646c0806fd5155499247a6eb1893102",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "c",
+          "text"
+        ]
+      ],
+      "file": "insert",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "'x'"
+      ],
+      "invocation": "trigger:mlparted5abrtrig_func",
+      "line": 453,
+      "notices": [],
+      "rows": [
+        "1",
+        "b"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "60662fab16bcadc136ef355e1a09fdfc11462cd8e9793b8f793364759689c810"
+    },
+    {
+      "canonicalSha256": "1c24203164d060804b9defe9949b01252cf625d37a730a33792d31f73573362e",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ]
+      ],
+      "file": "insert",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:brtrigpartcon1trigf",
+      "line": 592,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "d0453ac39a610730fe7f1f8c68c1f2d085b94bdca34a197e904e2a23dc07b3ac"
+    },
+    {
+      "canonicalSha256": "6424cb2327d9ccaaae5d7c214feb05f0656755e49daacbb3c60864bc8d398016",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "insert",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:donothingbrtrig_func",
+      "line": 622,
+      "notices": [
+        "b: 1"
+      ],
+      "rows": [
+        "0"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "09ab5b482d4deac7c40f565b0c89e12589e8037b5f321cef94038817f3d4ece0"
+    },
+    {
+      "canonicalSha256": "9df068c7b03430f3cc0f583f73f7753daf65f538386baa1057d1d7b1875d8d78",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "i",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"i\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "merge",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:merge_trigfunc",
+      "line": 580,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "BEFORE INSERT ROW trigger row: (2)"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "0013edf0991939ecc7898493cfa4051bc24b6c7d554377564fe1d811552dfc9f"
+    },
+    {
+      "canonicalSha256": "304c5f2acce08bb6f21a4eb93d1ee1306ef1069b714128c21da812df5ab963f2",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "logdate",
+          "date"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"logdate\" date), without trigger arguments, other triggers or transition tables. Each NEW field is DATE '2006-02-10'.",
+      "file": "merge",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:measurement_insert_trigger",
+      "line": 1418,
+      "messages": [],
+      "primary": "relation \"measurement_y2006m02\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "808e7586a98be26eb4204fce9b038acf78fd18efaf2e3c5391692a5ddc6f3ba7"
+    },
+    {
+      "canonicalSha256": "953364ac0e1372df8d3fe05fe800d4cc365876308a770645d1b9d4074a867997",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "roomno",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"roomno\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_room_au",
+      "line": 130,
+      "messages": [],
+      "primary": "relation \"wslot\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "99910f3ef00841939b29e7a38caaef242e05dfad931cb0bdfce240f9f16c3c53"
+    },
+    {
+      "canonicalSha256": "3825ab687c4762f00fcc4706a25d7690c31ebba0ec6a29692e789a8c3a13a631",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "name",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"name\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_pfield_au",
+      "line": 179,
+      "messages": [],
+      "primary": "relation \"pslot\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "def6108bcb862502f0bc1dbcd75dbf21d41ff2b74237fefc1857748257ea361d"
+    },
+    {
+      "canonicalSha256": "688b6d482ba99a4aff14ca455be3ffcb1958677e8d17c41c69636dad8023f875",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "name",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"name\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_system_au",
+      "line": 232,
+      "messages": [],
+      "primary": "relation \"iface\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "64457681939767375e11efc81a2f9560a12e149d769fb6d09270bd8f67500a7b"
+    },
+    {
+      "canonicalSha256": "34ff05a05a90b654db33052f944a6b1fb4f5589439d5c670961180eb99d41de4",
+      "canonicalSqlstate": "42883",
+      "columns": [
+        [
+          "name",
+          "integer"
+        ],
+        [
+          "nslots",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"name\" integer, \"nslots\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:tg_hub_a",
+      "line": 277,
+      "messages": [],
+      "primary": "function tg_hub_adjustslots(integer, integer, integer) does not exist",
+      "sourceSqlstate": "42883",
+      "sqlSha256": "16ec82569febd597850b32961889a2882fe7b7d5fa9eff0121b9c5cecd658b81"
+    },
+    {
+      "canonicalSha256": "e6563c51773c7a0cade12ad3d42911adff68840bbc831e986c998288fee76018",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "slotname",
+          "text"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"slotname\" text), without trigger arguments, other triggers or transition tables. Each NEW field is 'bb'.",
+      "file": "plpgsql",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:tg_chkslotname",
+      "line": 397,
+      "messages": [],
+      "rows": [
+        "1",
+        "bb"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "33087f075e1029b8f435dbaf1826176266db3a761fd14cc52dbe3baa8f88755d"
+    },
+    {
+      "canonicalSha256": "aed1846dd0b54240793f8be86b1079a0154bf0f902f7a82ec329f0ce4db907db",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "slotlink",
+          "text"
+        ]
+      ],
+      "file": "plpgsql",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "NULL"
+      ],
+      "invocation": "trigger:tg_chkslotlink",
+      "line": 426,
+      "notices": [],
+      "rows": [
+        "1",
+        ""
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "84a26ca20be000e7a1caac24a2daf0da80c09e19e5c440e74a826e636f271c2f"
+    },
+    {
+      "canonicalSha256": "3dd82fcd6a6cf3c292a1e3cb9d540e3d4b3adaa73cb29ee459f2591252009b53",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "backlink",
+          "text"
+        ]
+      ],
+      "file": "plpgsql",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "NULL"
+      ],
+      "invocation": "trigger:tg_chkbacklink",
+      "line": 455,
+      "notices": [],
+      "rows": [
+        "1",
+        ""
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "6cc172378b419a19e3c025c3e7075aae3b1b963382e5f3e8427f4028f496f575"
+    },
+    {
+      "canonicalSha256": "a4295823768b116d58fac4f81cfa513f73fe89db6ff6b40e188d769b868d6a1f",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "slotname",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"slotname\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_pslot_bu",
+      "line": 478,
+      "messages": [],
+      "primary": "relation \"pslot\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "cce12f16c0e39398cc0767347c5a4d588e856736559aaf450269d04ad54a38df"
+    },
+    {
+      "canonicalSha256": "817a2e2b5b8a4668469a97901462976a74ef49e8dc6a374e0fee835810a22a97",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "slotname",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"slotname\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_wslot_bu",
+      "line": 507,
+      "messages": [],
+      "primary": "relation \"wslot\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "d68fc5bd5ad3ca51d3710ebb249f313b03382a5becaa6a94f3539d8b548de718"
+    },
+    {
+      "canonicalSha256": "79f6535eadcbc9f5141f3d0d39b4d500b2427d789e779e4754e8bb33fc723634",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "slotname",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"slotname\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_pline_bu",
+      "line": 536,
+      "messages": [],
+      "primary": "relation \"pline\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "89dce362c1ad0c74275ad39377631077cbf7b6318342b462a124a6b0b61115e5"
+    },
+    {
+      "canonicalSha256": "ca2618257ac56b3ced3bab28827caf01df738ceee5a0064148b8f6b702d34c76",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "slotname",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"slotname\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_iface_bu",
+      "line": 565,
+      "messages": [],
+      "primary": "relation \"iface\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "84e78fafcf5a57c95417f8586e03cefcee2916d396a6349c4b2ccd612ef5b4de"
+    },
+    {
+      "canonicalSha256": "a665c435c83f0553909e718cf4d8c386377d273efa15b836d0346433b1446459",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "slotname",
+          "integer"
+        ],
+        [
+          "hubname",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"slotname\" integer, \"hubname\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_hslot_bu",
+      "line": 594,
+      "messages": [],
+      "primary": "relation \"hslot\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "59042b983a997540a10914e494e38157a2ea83304302b6729c9e0e87c41047bf"
+    },
+    {
+      "canonicalSha256": "4ed3883753861026d448268352d721630c3160f118c84c79078fcc6b9b6b4be0",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "slotname",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"slotname\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "plpgsql",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:tg_phone_bu",
+      "line": 623,
+      "messages": [],
+      "primary": "relation \"phone\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "f44b947f310554889a1046c1324bfa97337d953edacf886c0ac0d51524ca98fc"
+    },
+    {
+      "canonicalSha256": "ab8a401eb1313beaf94fc3c36e0b40b855a87682ed2009ea715637eafc999709",
+      "canonicalSqlstate": "42883",
+      "columns": [
+        [
+          "backlink",
+          "text"
+        ],
+        [
+          "slotname",
+          "text"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"backlink\" text, \"slotname\" text), without trigger arguments, other triggers or transition tables. Each NEW field is 'bb'.",
+      "file": "plpgsql",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:tg_backlink_a",
+      "line": 650,
+      "messages": [],
+      "primary": "function tg_backlink_set(text, text) does not exist",
+      "sourceSqlstate": "42883",
+      "sqlSha256": "2d0ce5dbfcf4fc5478df427e887c548372ecad924323f951475a4a100c08d966"
+    },
+    {
+      "canonicalSha256": "6f8872e7d1c4e301b23d0b66c845dcfefa82259f08cf786fecd250f33207753e",
+      "canonicalSqlstate": "42883",
+      "columns": [
+        [
+          "slotlink",
+          "text"
+        ],
+        [
+          "slotname",
+          "text"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"slotlink\" text, \"slotname\" text), without trigger arguments, other triggers or transition tables. Each NEW field is 'bb'.",
+      "file": "plpgsql",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:tg_slotlink_a",
+      "line": 802,
+      "messages": [],
+      "primary": "function tg_slotlink_set(text, text) does not exist",
+      "sourceSqlstate": "42883",
+      "sqlSha256": "e9cb78dfb53c183e9df356e6284ef2b7c30415b55649d3e711c082e7d1809166"
+    },
+    {
+      "canonicalSha256": "0f9873ba16c97d7c8e2788397978b035dd451386e03a8d1414c928f5d9580c3b",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ]
+      ],
+      "file": "postgres_fdw",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:row_before_insupd_trigfunc",
+      "line": 1588,
+      "notices": [],
+      "rows": [
+        "1",
+        "11"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "d07ff8295a4a46b605289c42965b3257eb29ed4a5fad5e9262bb39ff499dee2a"
+    },
+    {
+      "canonicalSha256": "969a1dabf0bbb7bf198217165170e337b4b3a13e13fdf2d4c1d1a473f0b69876",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "i",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"i\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "postgres_fdw",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:trigger_data",
+      "line": 1788,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "t() BEFORE ROW INSERT ON probe"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "NEW: (2)"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "1cfe3dc17e9be06646ba6fc3fda2cc04ad5e9d6fb9da94efc9945a7c781e659e"
+    },
+    {
+      "canonicalSha256": "9cec631f59b0bd56fc7e650f276101531d317dc1cf43a47c90f3d32c51810242",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "f2",
+          "text"
+        ]
+      ],
+      "file": "postgres_fdw",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "'x'"
+      ],
+      "invocation": "trigger:trig_row_before_insupdate",
+      "line": 1915,
+      "notices": [],
+      "rows": [
+        "1",
+        "x triggered !"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "ebd8d655723706f515dbf12429dfb4b12d4444868f9879679845a17b5ed77147"
+    },
+    {
+      "canonicalSha256": "b2620246f0594295f96bdcf6a7d2d789770967c079d4bd7353d71ad31d02de30",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "text"
+        ]
+      ],
+      "file": "postgres_fdw",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "'x'"
+      ],
+      "invocation": "trigger:br_insert_trigfunc",
+      "line": 2444,
+      "notices": [],
+      "rows": [
+        "1",
+        "x triggered !"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "1e052d6e774e8f4184ed8770eb1f4a0a12540546808a48c7294363d09aa0317c"
+    },
+    {
+      "canonicalSha256": "35cde56039e80edb58b55e172b3d9efa7f3c25f6f3254e4894213b9751ffe517",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "f1",
+          "integer"
+        ],
+        [
+          "data",
+          "integer"
+        ]
+      ],
+      "file": "rangefuncs",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1",
+        "2"
+      ],
+      "invocation": "trigger:noticetrigger",
+      "line": 492,
+      "notices": [
+        "noticetrigger 1 2"
+      ],
+      "rows": [
+        "0"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "379ed5bfcef6dfb410f818b4d92c3447b6d01c62d20af085602d6e33a2ce99b6"
+    },
+    {
+      "canonicalSha256": "0233534e0237b27e651bb8f747131ab74dfbcac60fa38ab9eab9306957da40d7",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "f1",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:f1_times_10",
+      "line": 154,
+      "notices": [],
+      "rows": [
+        "1",
+        "10"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "8d7d03c1f81c36f656ed21cfbf0bd04258fef48ff7d3a1b02631407b96394abe"
+    },
+    {
+      "canonicalSha256": "4df3dfaad68ebfce15ad23d79acc5591530f04711f0e127847b86db52ac707e8",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "i",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"i\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:trigger_data",
+      "line": 534,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "TG_NAME: t"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_WHEN: BEFORE"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_LEVEL: ROW"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_OP: INSERT"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_RELID::regclass: probe"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_RELNAME: probe"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_TABLE_NAME: probe"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_TABLE_SCHEMA: public"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_NARGS: 0"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "TG_ARGV: []"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "NEW: (2)"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "da78e5c0accc4d542a718a172cc2773715b060eebaa9f7eb406f9a7010f3e1c3"
+    },
+    {
+      "canonicalSha256": "833dbaa30f245cff81991bb8c3444c593231de36594c40baf8cf92cc4b05891f",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "f1",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"f1\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:mytrigger",
+      "line": 607,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "row 2 changed"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "a49f0cd953216f04a1b54fcf99a7456510339a4b6e391fa77202fca42d8eb2f2"
+    },
+    {
+      "canonicalSha256": "7bf7bb2941ade7548a3865de916cadbac18f783f0b58492c18ece3992219015c",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "f1",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"f1\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:mytrigger",
+      "line": 630,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "row 2 changed"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "b84e4ac5b1b1e2a0228cd7682b6e5603df88a13f007310980b170f827485a0c3"
+    },
+    {
+      "canonicalSha256": "debdf22bdbf6bc2c661f675c13d41c8738dc2d73bcdeb3107c798c636544d247",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "description",
+          "text"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "'x'"
+      ],
+      "invocation": "trigger:serializable_update_trig",
+      "line": 650,
+      "notices": [],
+      "rows": [
+        "1",
+        "updated in trigger"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "25db29713181526bd04da27186b533bcd8b441698914af0d35499117b37428f7"
+    },
+    {
+      "canonicalSha256": "83f1daa6aa402c3f8d49f946148e254e56be661fb199505d2d10f6b722e06ebb",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "country_name",
+          "integer"
+        ],
+        [
+          "continent",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"country_name\" integer, \"continent\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:city_insert",
+      "line": 892,
+      "messages": [],
+      "primary": "relation \"country_table\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "b594612b3385ecaef31b829c7a7c38ac36dbb533af67e8d8389e5c4d59367d7c"
+    },
+    {
+      "canonicalSha256": "717e3adfd2f69f8df563ddc81d05bb935665126d190d5dd9c998da30b3855780",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "country_name",
+          "integer"
+        ],
+        [
+          "continent",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"country_name\" integer, \"continent\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:city_update",
+      "line": 933,
+      "messages": [],
+      "primary": "relation \"country_table\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "f521b3a01e76f42e22e22e93e155006b052b947aac22914775559108d29b0261"
+    },
+    {
+      "canonicalSha256": "31b5756b72a8fdfb8d2460a706a93c174d6034799cc00b01893f26a2e3296f42",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "id",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"id\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:depth_b_tf",
+      "line": 1075,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "t: depth = 1"
+        ]
+      ],
+      "primary": "relation \"depth_c\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "b7992fda1d4f6ff6eedb20f9d40f1079c4cbbdcfed3c0a553226e3eaddd412f6"
+    },
+    {
+      "canonicalSha256": "3f64d756bcf4b2d4ef13f457e65fa73c2d5725f229a03fda8b64f99811cee33e",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "id",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"id\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:depth_c_tf",
+      "line": 1095,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "t: depth = 1"
+        ],
+        [
+          "NOTICE",
+          "00000",
+          "t: depth = 1"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "6f348db14e839c1c5ad0772bc911c66564ad7c3e9236305ac6c75780a8aae74a"
+    },
+    {
+      "canonicalSha256": "e3bf484f42029db8f159c094f58e83a677b57ae5d75a2e936eb7929735e699e2",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "val1",
+          "integer"
+        ],
+        [
+          "val2",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"val1\" integer, \"val2\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:parent_upd_func",
+      "line": 1137,
+      "messages": [],
+      "primary": "relation \"child\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "e13f378e77e0a08266e8e1a9cbed17714fdc2ddcab6ce5225df1028dd7749313"
+    },
+    {
+      "canonicalSha256": "099ba5e516769a3744822ca05bb90860bf4044a8ba4c7440d78b3686b346ef38",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "parent",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"parent\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:self_ref_trigger_ins_func",
+      "line": 1233,
+      "messages": [],
+      "primary": "relation \"self_ref_trigger\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "a575b4493e6becc091d4f504793fd154485c8bebbd06e71c379dd14b4fcdbc51"
+    },
+    {
+      "canonicalSha256": "cc5d8da00d7d42356b75362eeb9100722213c80acde7fd9232c7f90edd6868c7",
+      "canonicalSqlstate": "42P01",
+      "columns": [
+        [
+          "parent",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE DELETE FOR EACH ROW on a fresh public.probe(\"parent\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1.",
+      "file": "triggers",
+      "firing": "BEFORE DELETE FOR EACH ROW",
+      "invocation": "trigger:self_ref_trigger_del_func",
+      "line": 1247,
+      "messages": [],
+      "primary": "relation \"self_ref_trigger\" does not exist",
+      "sourceSqlstate": "42P01",
+      "sqlSha256": "5bc908cf59883cf95fa34a4e3a0a7d966803ad56290cba18347abc2f520bf23a"
+    },
+    {
+      "canonicalSha256": "534a8bf4671ed1f279a743b490539a25d8b2804445a3f69d58929261aaf71f3e",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "i",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"i\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:upsert_before_func",
+      "line": 1343,
+      "messages": [
+        [
+          "WARNING",
+          "01000",
+          "before update (old): (1)"
+        ],
+        [
+          "WARNING",
+          "01000",
+          "before update (new): (2)"
+        ]
+      ],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "2e792cd250c3527286bd34a843229c399e3acb25f3942b1ed09195d69e72da7f"
+    },
+    {
+      "canonicalSha256": "c4dbbc8bfe6e414cf4cb4166d080d9ad29700ec7cb7502a050a1654916129ac5",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "i",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE UPDATE FOR EACH ROW on a fresh public.probe(\"i\" integer), without trigger arguments, other triggers or transition tables. Each OLD field is 1 and each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE UPDATE FOR EACH ROW",
+      "invocation": "trigger:upsert_after_func",
+      "line": 1364,
+      "messages": [
+        [
+          "WARNING",
+          "01000",
+          "after update (old): (1)"
+        ],
+        [
+          "WARNING",
+          "01000",
+          "after update (new): (2)"
+        ]
+      ],
+      "rows": [
+        "1",
+        "1"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "affe053a41e4fe51b7cc755dc8e18ce8956d32e7fd1c25e4130f55cd96373a98"
+    },
+    {
+      "canonicalSha256": "e10ccee8aa425da24d32267dfdd3baba02d4c38b156039e6fc50851d51e4ca9d",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "i",
+          "integer"
+        ]
+      ],
+      "condition": "Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe(\"i\" integer), without trigger arguments, other triggers or transition tables. Each NEW field is 2.",
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "invocation": "trigger:trigger_notice",
+      "line": 1629,
+      "messages": [
+        [
+          "NOTICE",
+          "00000",
+          "trigger t on probe BEFORE INSERT for ROW args <NULL> <NULL>"
+        ]
+      ],
+      "rows": [
+        "0"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "5caad126b54e70416a9acbe8b26e7f793fb567dfc1df2491ee1829e676fcf284"
+    },
+    {
+      "canonicalSha256": "3d84820ddb4f818f795af460f09b60b0f39f0f548cbf32c7de88262bc695c3c8",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ],
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1",
+        "2"
+      ],
+      "invocation": "trigger:trigger_notice_ab",
+      "line": 1653,
+      "notices": [
+        "trigger t on probe BEFORE INSERT for ROW: (a,b)=(1,2)"
+      ],
+      "rows": [
+        "1",
+        "1|2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "a28c672ece1e58b708e42dd8a666fb1481df55d875e8ea4a5e97d8a16c4ff4cf"
+    },
+    {
+      "canonicalSha256": "cd6b5e14b154097892fa351ed3417af900606448f18535ee8effc7777c104f40",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:parted_trigfunc",
+      "line": 1693,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "53c0b49e39ae6441d8ea2f596a6273520f8e0dcb217bcb13d6e21308f001155c"
+    },
+    {
+      "canonicalSha256": "907ebcd4ec1d8acf8daa535d2ed74188219793fdb7e0984cb181e9dd0886cd66",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:parted_trigfunc",
+      "line": 1704,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "76064c5015c8a22eb68a4c203e896445d34f9f9417484e79b950c12e40bf9076"
+    },
+    {
+      "canonicalSha256": "a7eeeff5b52c90c0a2c72da8139cb6dff4902c04cf4499f22967a793957debbe",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "c",
+          "text"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "'x'"
+      ],
+      "invocation": "trigger:parted_trigfunc",
+      "line": 1712,
+      "notices": [],
+      "rows": [
+        "1",
+        "x did INSERT"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "691560d00caa3e718ece64f42e3e0261c027eb05fe92154f86e4a123a0d9d48c"
+    },
+    {
+      "canonicalSha256": "c02c557e74375ede2e0aa4c3defac0a0ef95a7f0ad6ff3d6163a38a2ffa9bcac",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:parted_trigfunc2",
+      "line": 1730,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "2d7d46991337931fc2bb6958268907f580d925b72eff60c961f91dfc832fae09"
+    },
+    {
+      "canonicalSha256": "64101cde45481b9e73fb59cfc70e46c01dc66a1639b1e68bbaf06a8e74401db2",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ],
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1",
+        "2"
+      ],
+      "invocation": "trigger:parted_trigfunc",
+      "line": 1750,
+      "notices": [],
+      "rows": [
+        "1",
+        "3|2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "bb1b6ccb809dffd891235b51b0993e84ea414f7e6d2e30cc5f706834f832cab3"
+    },
+    {
+      "canonicalSha256": "b79e0336028b3911d606a139706600e53bd1e5493ea927daa5b849ba81181a93",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "triggers",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:intercept_insert",
+      "line": 2166,
+      "notices": [],
+      "rows": [
+        "1",
+        "1001"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "3d5ae1a9874ba14018e0130002bd8716a7073bbdc257f6e60e39cb06c50bb0b1"
+    },
+    {
+      "canonicalSha256": "99430867c7ecc9ba47e7ed9ef821bf6f664e7dbecb07bd1d2a7989dae1df959e",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "updatable_views",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:base_tbl_trig_fn",
+      "line": 1089,
+      "notices": [],
+      "rows": [
+        "1",
+        "10"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "0fb044b425a19495207a767ccce86ec87db5f16d77a7f7e388ddb479c02345fa"
+    },
+    {
+      "canonicalSha256": "4448dfcbf9b23cea72639ae7a85d930e2b152b33e3a0071a2dda2335ecfe04cb",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "update",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:func_parted_mod_b",
+      "line": 307,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "214577f00fc63887aab5fefaaca22b70c5cf32e8b2e7de4dc8e2ff06414e8ad0"
+    },
+    {
+      "canonicalSha256": "f245b17365ca7c550e9c6efa4bfaee94c0c7aead4d88d8736b2be7e773e1cb60",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "c",
+          "integer"
+        ]
+      ],
+      "file": "update",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:func_d_1_15",
+      "line": 355,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "45ea319c0ea19b422e4e1bb2c0af84012c2368828822ebd4c5233a56949eb015"
+    },
+    {
+      "canonicalSha256": "de5743af1460ac2b9b5cb398607610ecd582704b1e53c75b6f45b166809c0ad6",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "b",
+          "integer"
+        ]
+      ],
+      "file": "update",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:func_parted_mod_b",
+      "line": 594,
+      "notices": [],
+      "rows": [
+        "1",
+        "2"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "29a55850e14b757a0c3e8c78b0ce69b78336595489cf3828ce4e6ef70b1ace2d"
+    },
+    {
+      "canonicalSha256": "f8a53b90cf8383b27c20ae19cc9343ef8a882dc334a50ab1b0ab317ffe22c381",
+      "canonicalSqlstate": "00000",
+      "columns": [
+        [
+          "a",
+          "integer"
+        ]
+      ],
+      "file": "with",
+      "firing": "BEFORE INSERT FOR EACH ROW",
+      "insertValues": [
+        "1"
+      ],
+      "invocation": "trigger:y_trigger",
+      "line": 1560,
+      "notices": [
+        "y_trigger: a = 1"
+      ],
+      "rows": [
+        "1",
+        "1"
+      ],
+      "sourceSqlstate": "00000",
+      "sqlSha256": "80852f73d984491a068b03f278ae4b3af7c8fe1e9772ff4ec4b6a70532eabaa9"
+    }
+  ],
+  "separateSchema": {
+    "file": "postgres_fdw",
+    "freshCreation": "3F000",
+    "installed": "00000",
+    "line": 1462,
+    "missingField": "42703"
+  }
+}

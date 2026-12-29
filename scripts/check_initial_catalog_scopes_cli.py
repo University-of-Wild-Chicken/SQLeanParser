@@ -17,6 +17,7 @@ from audit_application_contracts import observe, same_type
 from check_assurance_cli import EXE, ROOT
 from check_initial_catalog_select_cli import PROFILE, compare, direct
 from check_initial_expressions_cli import typed
+from check_initial_standalone_calls_cli import previous as previous_call
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 
@@ -391,7 +392,7 @@ def check(conn, binary, explicit):
             require(current == expected and canonical == replay, (spelling, current, expected, replay))
             snapshot, rendered = typed(binary, spelling, explicit)
             require(snapshot["profile"] != PROFILE and rendered == canonical, (spelling, snapshot))
-            snapshots.append(snapshot)
+            snapshots.append(previous_call(snapshot, native))
             for tier in ("contract", "checked"):
                 answer = direct(binary, tier, spelling)
                 if tier == "contract":
@@ -418,8 +419,17 @@ def check(conn, binary, explicit):
     require(decisions == {"valid": 51, "invalid": 67} and
             digest(records) == "68b15a6f20249a80a8800297ae08a78d9c3a8e5727f502c7a4313599b8d4f571",
             ("Unexpected PostgreSQL decisions", decisions, digest(records)))
-    # Every explicit-empty-catalog reply is pinned to the pre-expansion CLI.
-    require(digest(saved) == "7003e99c04e4102ee7e824dffb71486fbaebbbefa81b16aeba93bd85fbd94160",
+    # Keep the exact prior reports outside the new SELECT refutations.
+    missing = {102: ["public", "items"], 111: ["app", "sample"]}
+    kept = [(i, row) for i, row in enumerate(saved) if i not in missing]
+    require(digest(kept) == "ff1205266bd817c4417a6b93c6a9b447eb72ff879615ae63c87ad858139fbf71",
+            ("Unrelated explicit catalog behavior changed", digest(kept)))
+    for i, target in missing.items():
+        row = saved[i]
+        require(row["status"] == "invalid" and row["refutation"] == "select-dependency" and
+                row["diagnostic"]["code"] == "select.missing_regclass" and
+                row["staticContract"]["missingRelation"] == target, (stock[i], row))
+    require(digest(saved) == "1d9574afa3c6c90c740e8a8a5215fbcebbf280dcd1d31a966c2bd1891a43a6e0",
             ("Explicit catalog behavior changed", digest(saved)))
     require(controls == {"valid": 22, "invalid": 29, "existing_valid": 7, "existing_invalid": 4} and
             digest(checks) == "d36bd4e391f958a01157bc0d3595a5992eaf4ac6c47f1c1958018d4affb05b6c",

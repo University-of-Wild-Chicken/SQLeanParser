@@ -71,6 +71,128 @@ NATIVE = "fd60d69f21846d4f8d3b5512ef1097fc0f948f64c5890f333979b13827dcf65a"
 METADATA = "061fd551a9848e603e9b6a7686f5a09b6afd41f5d6f9d6ee75918825afe3d79f"
 
 
+# The same stock commands have a conditional effect when only tables
+# are supplied. Pin the slots independently of the initial ACL replay.
+OWNER_ACTIONS = {
+    "GRANT ALL ON DATABASE postgres TO PUBLIC":
+        ("grant", ("postgres",), ("create", "connect", "temporary"), None),
+    "GRANT CONNECT, TEMPORARY ON DATABASE postgres TO PUBLIC":
+        ("grant", ("postgres",), ("connect", "temporary"), None),
+    "GRANT ALL ON DATABASE absent TO missing":
+        ("grant", ("absent",), ("create", "connect", "temporary"), "missing"),
+    "GRANT ALL ON SCHEMA public TO PUBLIC":
+        ("grant", ("public",), ("usage", "create"), None),
+    "GRANT USAGE ON LANGUAGE sql,plpgsql TO PUBLIC":
+        ("grant", ("sql", "plpgsql"), ("usage",), None),
+    "REVOKE USAGE ON LANGUAGE sql, plpgsql FROM PUBLIC":
+        ("revoke", ("sql", "plpgsql"), ("usage",), None),
+    "REVOKE USAGE ON LANGUAGE sql FROM PUBLIC":
+        ("revoke", ("sql",), ("usage",), None),
+    "GRANT ALL ON TABLESPACE pg_default TO PUBLIC":
+        ("grant", ("pg_default",), ("create",), None),
+    "GRANT CREATE ON TABLESPACE pg_global TO pg_monitor":
+        ("grant", ("pg_global",), ("create",), "pg_monitor"),
+    "GRANT CREATE ON TABLESPACE pg_default TO pg_read_all_data WITH GRANT OPTION":
+        ("grantWithOption", ("pg_default",), ("create",), "pg_read_all_data"),
+}
+
+
+# Bind every overload in order, including the requests whose lookup fails
+# in the separate initial database. These controls all have one argument.
+FUNCTION_EDITS = {
+    "GRANT EXECUTE ON FUNCTION abs(integer) TO PUBLIC": [("abs", "INTEGER")],
+    "GRANT EXECUTE ON FUNCTION pg_catalog.abs(int) TO CURRENT_ROLE": [("pg_catalog.abs", "INTEGER")],
+    "REVOKE EXECUTE ON FUNCTION pg_catalog.abs(int) FROM PUBLIC": [("pg_catalog.abs", "INTEGER")],
+    "GRANT EXECUTE ON FUNCTION absent(int) TO missing": [("absent", "INTEGER")],
+    "GRANT EXECUTE ON FUNCTION absent.f(missing_type) TO missing": [("absent.f", '"missing_type"')],
+    "GRANT EXECUTE ON FUNCTION absent.f(int) TO missing": [("absent.f", "INTEGER")],
+    "REVOKE ALL ON FUNCTION int8(integer) FROM PUBLIC": [("int8", "INTEGER")],
+    "GRANT EXECUTE ON FUNCTION pg_log_backend_memory_contexts(int) TO PUBLIC":
+        [("pg_log_backend_memory_contexts", "INTEGER")],
+    "GRANT EXECUTE ON FUNCTION abs(bigint) TO PUBLIC": [("abs", "BIGINT")],
+    "GRANT EXECUTE ON FUNCTION pg_catalog.abs(real), abs(integer), abs(smallint) TO pg_monitor":
+        [("pg_catalog.abs", "REAL"), ("abs", "INTEGER"), ("abs", "SMALLINT")],
+    "GRANT EXECUTE ON FUNCTION pg_catalog.abs(double precision), abs(numeric) TO PUBLIC":
+        [("pg_catalog.abs", "DOUBLE PRECISION"), ("abs", "NUMERIC")],
+    "GRANT EXECUTE ON FUNCTION pg_catalog.abs(text) TO pg_monitor": [("pg_catalog.abs", "TEXT")],
+    "REVOKE EXECUTE ON FUNCTION abs(numeric) FROM PUBLIC": [("abs", "NUMERIC")],
+}
+PARAMETER_EDITS = {
+    "GRANT SET ON PARAMETER trace_sort TO PUBLIC": "trace_sort",
+    "GRANT SET ON PARAMETER trace_sort TO CURRENT_USER": "trace_sort",
+    "GRANT SET ON PARAMETER missing_variable TO missing": "missing_variable",
+    "REVOKE SET ON PARAMETER missing_variable FROM missing": "missing_variable",
+    "GRANT ALL ON PARAMETER foo.bar TO PUBLIC": "foo.bar",
+    "GRANT SET ON PARAMETER sort_mem TO PUBLIC": "sort_mem",
+    "REVOKE SET ON PARAMETER work_mem FROM PUBLIC": "work_mem",
+    "GRANT SET ON PARAMETER role TO PUBLIC": "role",
+}
+
+
+def check_extended(sql, supplied, target, binding, defaults, rights):
+    from check_extended_privileges_cli import PROFILE
+    role = sql.split()[-1]
+    recipient = role if role in {"PUBLIC", "CURRENT_ROLE", "CURRENT_USER"} else {"name": role}
+    operation = "remove" if sql.startswith("REVOKE ") else "add-preserving-option"
+    effect = dict(binding=binding, operation=operation, ownerDefaults=defaults,
+                  slots=[dict(grantee=recipient, privilege=p) for p in rights])
+    plan = supplied["staticContract"]
+    require(supplied["status"] == plan["status"] == "valid" and supplied["profile"] == PROFILE and
+            supplied["evidence"] == "declarative-derivation" and supplied["outputColumns"] == [] and
+            not {"outputRoutineDropState", "outputExtendedPrivilegeState", "diagnostic"} & supplied.keys() and
+            plan["kind"] == "extended-privilege-prerequisites" and plan["resolution"] == "conditional-owner-edit" and
+            plan["conditions"] == supplied["externalConditions"] and len(plan["conditions"]) == 3 and
+            plan["obligations"] == [dict(field="routineDropState", type="RoutineDropContract.State"),
+                                    dict(field="extendedPrivilegeState", type="ExtendedPrivilegeContract.State")] and
+            plan["target"] == target and plan["grantees"] == [recipient] and plan["grantor"] is None and
+            plan["effect"] == effect, (sql, supplied, effect))
+
+
+def check_compact(sql, supplied, state="00000"):
+    from check_direct_acl_actions_cli import check_action
+    if sql in FUNCTION_EDITS:
+        refs = FUNCTION_EDITS[sql]
+        target = dict(catalog="pg_proc", kind="FUNCTION",
+                      routines=[dict(path=n.split("."), arity=1) for n, _ in refs])
+        binding = dict(defaultPublicExecute=True, inputTypes=[[arg] for _, arg in refs])
+        return check_extended(sql, supplied, target, binding, ["EXECUTE"], ["EXECUTE"])
+    if sql in PARAMETER_EDITS:
+        name = PARAMETER_EDITS[sql]
+        target = dict(catalog="pg_parameter_acl", paths=[name.split(".")], customNames=["." in name])
+        binding = dict(beforeAlias=[name], skipAbsentOnRevoke=True, removeWhenDefault=True)
+        defaults = ["SET", "ALTER SYSTEM"]
+        return check_extended(sql, supplied, target, binding, defaults,
+                              defaults if sql.startswith("GRANT ALL ") else ["SET"])
+    if sql == "GRANT SELECT ON LARGE OBJECT 1234 TO PUBLIC":
+        target = dict(catalog="pg_largeobject", oids=["1234"])
+        return check_extended(sql, supplied, target, dict(objectIds=[1234]), ["SELECT", "UPDATE"], ["SELECT"])
+    if sql not in OWNER_ACTIONS:
+        if sql.startswith(("GRANT ", "REVOKE ")):
+            from check_privilege_lookup_cli import restore
+            restore(supplied, state)
+        elif sql in {"DROP FUNCTION abs", "DROP FUNCTION now"}:
+            from check_role_routine_lookup_cli import restore
+            prior = restore(supplied, state)
+            require(prior["diagnostic"]["code"] == "routine_drop.catalog", (sql, prior))
+        elif sql.startswith("DROP FUNCTION ") and dict(CASES).get(sql) == "42883":
+            require(supplied["status"] == "invalid" and supplied["diagnostic"]["code"] == "postgresql.42883"
+                    and supplied["externalConditions"] and supplied["refutation"] == "initial-catalog"
+                    and supplied["priorDiagnostic"]["code"] == "call_environment"
+                    and supplied["staticContract"], (sql, supplied))
+        elif sql.startswith("DROP FUNCTION ") and dict(CASES).get(sql) == "2BP01":
+            from check_initial_standalone_objects_cli import restore as prior_object
+            prior = prior_object(supplied, "2BP01")
+            require(prior["diagnostic"]["code"] in ("routine_drop.catalog", "call_environment"), (sql, prior))
+        else:
+            require(supplied["status"] == "unsupported", (sql, supplied))
+        return
+    check_action(supplied)
+    operation, names, privileges, grantee = OWNER_ACTIONS[sql]
+    action = supplied["staticContract"]["action"]
+    slots = [dict(name=n, privilege=p, grantee=grantee) for n in names for p in privileges]
+    require(action["onSuccess"] == operation and action["slots"] == slots, (sql, action))
+
+
 def check_promoted(binary, sql):
     code = dict(CASES[:9])[sql]
     model, canonical = typed(binary, sql)
@@ -101,7 +223,7 @@ def metadata(conn):
     """).fetchall()
     require(all(row[3] for row in columns), "expected no preexisting column grants")
     source = (ROOT / "SQLean/InitialCatalog/Access.lean").read_text()
-    projection = source.split("private def stockColumns : List (Name × List Name) :=", 1)[1].split("\n\n", 1)[0]
+    projection = source.split("def stockColumns : List (Name × List Name) :=", 1)[1].split("\n\n", 1)[0]
     expected = json.loads(projection.replace("(", "[").replace(")", "]"))
     actual = {}
     for name, _, field, _ in columns:
@@ -208,7 +330,12 @@ def check(binary, bins, empty):
             current, rendered = typed(binary, text)
             require(stable == canonical == rendered and first == current, text)
             supplied = typed(binary, text, empty)[0]
-            require(supplied["status"] == "unsupported", (text, supplied))
+            if sql.startswith(("CREATE AGGREGATE ", "CREATE OPERATOR ")):
+                from check_standalone_definitions_cli import inspect
+                state, _, op = record
+                inspect(supplied, dict(state=state, effect=dict(operator=op) if op else None))
+            else:
+                check_compact(sql, supplied, dict(CASES)[sql])
             for tier in ("contract", "checked"):
                 result = assurance(binary, text, tier)
                 if tier == "contract":

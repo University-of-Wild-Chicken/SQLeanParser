@@ -1,0 +1,4854 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "changes": [
+    {
+      "canonicalSha256": "d549dee209d95bff4f2f779f00711a3f1f69e65e5df92436e1ab7a5a3c2ef377",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 584,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "00cca5e8555ea87d375594be9723ebaf4b7d81143a534f247a29c35e29ef6c1f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "740d1cabb637c0a94c90491a86ff69162446d415727cc58a1303e08ca24ef84d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 204,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "0165bd101f5de8753b9ac4b894aab129f21467491128b434e69c76c32251e605",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7389d4eda19717bf8e81c2baf7f12b57842e7490f86c7df7f8986e7b8d5ae904",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "polname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 1402,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/rowsecurity.sql",
+      "sqlSha256": "022bbd621bff9bcf03fcf900176f29193b12493d3039a0a51dc0fe252c5ce6e2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "08d4ce1d3bc24dfe44ee62ea1eb5a32aabcdd021b5d7bc31a6fee6f9ab552c1a",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 214,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "027391c2e79096454d82fb717933c359437687ff04dfbb0e9ae5eaa333b1b8b3",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5a806cafda4c8d02a1d761ad22ce24e12bbb0732001839939d886d303c580b61",
+      "collations": [
+        null,
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 361,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/type_sanity.sql",
+      "sqlSha256": "02bcf096a767b1cd1ac1134f25bbd079df8e63baa965b65ee0453d17318ace7c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f528a656f737aa9384b4ad50f71e31482c35fb39d60dcbb5217d1b5854b25fc0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 327,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "0342397c2968a716a2d324eaea22f77b700f32e218ebf6f65478a17f4fb99855",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6caf9d4386206c3fe0da7ceaf411e8bb9a11ca169643fa6f1ee6d4161dda7b51",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 323,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "03fd8b4a9f2bded6829131a2675492c0696648903fd393732d2640ba287433e2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b4786bd69bcfbd1e1bb224b615dfbf469f0ae17beda8c666316135b373ab4251",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 137,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/prepared_xacts.sql",
+      "sqlSha256": "049101f1ad02614ad2b71171a2cfb55421e8180cc0afa514beaf46c54bb1c500",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "76d757336f939c6c7a39866f1ef70eaf2238a8ed8bb7f4fbba2bca5253be1da1",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 255,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "07dc89c1cab3677e85cd7fecc7eba8978f12db74fedb195704e8143a136314da",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "869e1a6d9c7569e823967190e115275b7960cf61d3d315dc9f4544209e308c97",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 150,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/returning.sql",
+      "sqlSha256": "093996f921e3b88d76133abeb960f17cac5c90200347ce249e4601377d9eb583",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8b1cfd1075629d7f55ba99e1124178762a522fbde78608428d5d8905d3851789",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 47,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "09e833b6fc7983fdb7e6f76b19a92978f1209645a89d111129d1cb1ba4416cc5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4c9008591572423e91f995c2347576a2b163d31ccb132cf9b30fe306fa012266",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 233,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "0a1efd38dc9d67ca1c29c1ca155e58dff01690967ae5e0de777ef5465862fa92",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fe1071b51a9b76d80f2303583b31a300c5edb6c3c310e8d81162f61fcc248a2c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 290,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "0a2e732fb9bcf53bc948d9e90c000583a22cc12d49ae227700051fb4fde5b080",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "34086518a3599faf8d456420e4760cc4e378814a42edd3945eb8e62df20bce3f",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "count",
+          "nullable": false,
+          "type": "bigint"
+        }
+      ],
+      "diagnostic": null,
+      "line": 70,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/uuid.sql",
+      "sqlSha256": "0a7cb4ac0cab0d37926ab24bddfadac04c6000b9ec09bb51f2225885fc14733f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "10ac7bb00a7debc949ba3009cd44e4598ecea5a8a173a4ddb826006b1d985a23",
+      "collations": [
+        "C",
+        "C",
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "extname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "extversion",
+          "nullable": false,
+          "type": "text"
+        },
+        {
+          "name": "extrelocatable",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 12,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "0b17504d6e51e14ea5f6d6813e441db45015bcb2e9fce690dd05a7c6787a9f1e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4ed1fb277ca40124eb6646fa87885616e0bafa7f73b0c08e7ac2a67759370e7f",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "prsname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 597,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "0bdd8e23324a528e22095260c8a35f8b2e49cd9c9b6175b9f9dfb634b49db79e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8a315cc9cd0cbcf102abc28dc3cd77a67225384f23a1697137a63f6dfc614b85",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 52,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "0d5cb894be2f964758b6ee5533c5ef647bcbd62c487686ee035f4f49fbc2b14b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7c76de23fa4fb8e13245320fad013688b847e72324bbc829a84a5d9e22cf9e36",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 724,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "0ee06153b9efb50daf6142ad716acbac9c29d52183b968ab49518b21fc897fef",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8012677b8f8f5b0bde8e33a735192eb49bc22330b21962bb34fa5792f1cbc2b3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 143,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/domain.sql",
+      "sqlSha256": "1040a823ad18e0361ee5a00d722d53eabffeccdbd7b4ca8ca91d52bd951e42d5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c461ecdd9a3beab9181081508e0c8e944d8f9c286c7d84a0114c5a6ab412cede",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "count",
+          "nullable": false,
+          "type": "bigint"
+        }
+      ],
+      "diagnostic": null,
+      "line": 230,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "109fe5314a4b599ce8ddfd97ccaf5b5fce6dcadd09ee8a9909a57b937585a7ef",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bd4d9e45e2e59e614eb3dd9b8810a0b4e0e85a5cdc0eb434581686d3ce5bab41",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 346,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "127c49f189dcf15d1d4545a159a9adc42e98aed9c89cac10ea565780c2ea3a35",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "96211ed1546d66db1628f49cc4046d70a81ef7de2c34868045f5c4d66bf49b2e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 261,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "12951b14575fbfe0173fdd5a466941a622d06b730566ff318c6064f48e99c02a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a74f91b79f3ae2a2f1081179e6e48a65afbe05801e99251f7e7f8b82c7749cf7",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 1844,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "12a0da098a63c80063f179b25735413a435a2c9b8e09483ca79d43901ff16b6c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8afdd22e56b7d8c202f0910864a287dd9c4e2395f47735068ce15fb1e19b4f9a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 273,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "13bee7d0e33902718a99e506b58b6a40d661d4d90b81bdabe2627449620fea5a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2af6806f8266dce7e7ee8abfd1c5b7d429ee6514b2ec5acf3a0ef263d487af87",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 838,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "150e277377a00ca518d4c5cbdb77973f0d0b34d90e3b3f1a3eda1936ebb694b9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1b614d96b07bec2ed2b98c9431227a21c455cf9c521397f69185f363dd1b3add",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 355,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "1519f6c5f49e3bb1bf9999c72a9034783e9d331cc191e2ac46e9cccc2a441dd0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "45c008786047e1c077a6a1144442c0cb47471132ee180d0ecfbd32121d1a1a7f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 461,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/event_trigger.sql",
+      "sqlSha256": "1553ceb6967479ce21ba85352e48e479cdf4bceff7d0714df9dc09e2f85f7e84",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "87a0e44be04e93c4e987c3c389451bd7dfa92498d78d078b8d5cf0e5c77fcdb4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 558,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "15eb310980fd22eff1eb07aefb7d59766cb386c230d6af4058ebf2fd34cfb392",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1c84bd3bd2acc8a776bd9a01da045c77ec0a61350cdc5dbfbfb40d997eade41c",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "count",
+          "nullable": false,
+          "type": "bigint"
+        }
+      ],
+      "diagnostic": null,
+      "line": 1665,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "1683856d43842bbc3614190f0e50b0bcdb1f04bcffb6c6291a48c2851399b05f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0b8eb39a5c2e0046c13867596628c3cc494988d9ce756ac795bd034fc3bacaec",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 18,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/sanity_check.sql",
+      "sqlSha256": "170c9c6cf9e3e51184e47d3b01cd4661d496172efe7b1d4fefeaa4aa8f734a22",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5dfa21e3950948b6cc192ddcedbfb5bede608d7e852b4c033ed20490ed3f8af2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 287,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "1731d384d4f461b4da33e23d5c532302820618082bc9011f193a2559d11d47f4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3730094124d5fed15aeec86b2cc508da41cedba2a32239ef805a7e7d23af5c1f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 917,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "18073e84864d3a95a799eb093debbf1b839b374385d62af03cb6aa0ad4491c3e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ba8c87b29dda0987c1323cd6f77d58518b344c8a912fe6ded045e43921a178d4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 363,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "1882dc527be8112ce6d4a1c13ffa7e7ea9cd6196f9d6a6168acec6890ba20031",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3c365a8a152129a05fe986a438c6eb09f83303e6e304a048b37a051b3bd6c650",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 268,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "190016870fb0acf1a5912dd17242e2126d7fc5c96724ac86ed1d53e16672fcb9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7ced452aa67e095fcd7e9ad293e593fb1f166823fca84a8ab7bcda42f17c7506",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 329,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "1be8afcfc07479c64017c0f0c07e544ec8b83fb3acd2ad922a77a608bd024401",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "80b329fc8f500e5cd63a5df406a3378c2d0ac5cce64ea7f0033f8761510e58b9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 53,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "contrib/sepgsql/sql/ddl.sql",
+      "sqlSha256": "1ced2e2ee936fd4ad4f5801d6d0c1c04c8ed4fa368c35e3f676471de7f14b024",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3e7162d309f7e950e880a71ed77d5aa687d160519087522fadbf1f8cb18f7aab",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 80,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "1dbf2d4c08ac7658be522554fc7158ef1799922fcdc3e82a7f530c0043e9466b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c66d873c20041da5388fecea394f1de78899dc191e10359cad1d79abc0090a19",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 396,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "1e540a5c117be5901bbf49692f3931cb321f627873a3aac2890927551f01ee3d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8222d9fa59f3d20c6425aa1baf91a099d4d995e8bb7a84ee179a2e155850f5dd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3233,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "1e70c4e80d42270e1803a4c5ca7d2476ee543dbf1754923b9abadf466feee382",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "42afcf89508b79128e2f09b9b31d6680654568ccb4dd57c1221b343af346eb55",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 54,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "1e755c5255023bb8a9678b3d7e0d43e88543494582f7f4f8345872f8621d01b7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e4a3b5c9c26e77d8582bb26bc8e5f2e6e27428a204c4e32c0810f32bd23abbfd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 584,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "1fa32f43c5aec00e12d96e51588ae5622ff5fa53d043820ab58a127a643ee546",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "32b5db6ca8241c516f508cb0d59be9ba38a2fd61fc0d3ad2724d9df03eb0ba52",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 54,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "1fbae1f5570d9cf1eb6bf72d10be0ca20c221c8fa25825092b38d018c104e1d2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9580b9c98a81d7bded58b304ec0d20c131b850d344d5b676fa6b3a32b275da59",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 210,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "20c2b7b6e2329a1848476169007583fbcad00029e0b860cd8901430cf3e05e43",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1f97f64e9341936896cfb771e99429f929bfd0180eb0683e8187a2e823c51e47",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 795,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "21d7402c000a1d50220e77196490768c0a111a00db473b006c311378d3e925cd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e0e0f147b4b8b0212b6541c06575001c443d90a1d044a2a1b83430cbbe7d1c75",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 276,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "2311c91fd3a6bb9b84b5e34f4eed03bada409982dc1fba5d38e07e9cb4fa08c1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "32e59b3385224dcdb4edcc045ecca87ac75d351ae83bed457a988920286b4e6c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2026,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "2345ed3446149856e8b157a63aeb5a75a8a04e7edcb14a7c27155d5bae904745",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "793cf6b032ffca7b83127d97f2d5a196ba74e9052e9efbc43bfb33c7fb886b47",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2041,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "23f003ccbb3acf06bbd7abd11453cba51affeddfa36edfb29c9b81729ef59f48",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "36b4184164628c4e229972d8039a90c76e9d07bf5484df4c0a17966a538a2bd2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1094,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/partition_prune.sql",
+      "sqlSha256": "24d093b05a804d39509c6d374c267e0df6eeaf964cbaa20b2d960c59aae46204",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4af3914f3c11787ebd01accadc9c06eb1a84f564154655ed77f0655cb0d4c9a2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 274,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "24f3ff65db067b5f9c408ac006c71fb2385ebdc33f8f1882ca70f9ce1d4479b5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d2ee0390299066ae2fad9928dea09ec9bd47d59ed0b38bd3cd6bc681bad68b4b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2963,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "250dcdadf1e3d0b0b8907db7281f6f18c772af90e8819a71800d1f7eb4c1fb84",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c26c1ac5c97d355baf7e07db809770c0da8d045968e0498ff7c2d6ad31a01a5d",
+      "collations": [
+        "C",
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "conname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 132,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "2548561c2f57942030d7274ea2588c0adf48ca7c9331f16492afa61eccb076e8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f904d916c88f023048189b8d5d4a25819301db6738e8d99e6c62f3fb601f5cfb",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3391,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "25afe2b976040dd6a9428d05575df2be2b10e86876326cf76479c40e22743289",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "79a3db08d7702728742299ccd941cf00f046a0f58fc53f62d5494d36ef0fa96c",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "count",
+          "nullable": false,
+          "type": "bigint"
+        }
+      ],
+      "diagnostic": null,
+      "line": 67,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/namespace.sql",
+      "sqlSha256": "25cd2f7d1a7c09418b47dbe6e43e8fef1b15a1f0f80bf6d8f6ecf0610128b9bb",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "24527be28bf01ba7f4382db11e265ea11b146f35a837128b08e5811ca8baebd6",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 140,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "269f3fa373cd593c5f95a7bb2ee8bc6f9ce5f799804a3bd5ab7e6702e9ed9003",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ec185af8fc66c335b884cf33276e84a7e1f56dd8d9d50702c361d45bd61188aa",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 321,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "26ee6b115124b2a0aa167f2ed58b37475f0cf35a8ebe86ff27ee1ef20a35d477",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dd21e6ff8e127a16cdfdbbbf70a3d34eb97c0870f79ef16edfc18cb7b261daf8",
+      "collations": [
+        null,
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 368,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/type_sanity.sql",
+      "sqlSha256": "278adf5efaea92b26d89e58c977dcff0c6d8c38d5c70c65b3cc20a43939e0748",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "80a115f5ec18ec5ef1547ff51aa5b05eb9ed30f9402e5e2e521acf80503e5732",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 165,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "2945fff9e3b999605c343b1583b8ebc6f1f1dae058944b842148dbd7ee152be3",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2b9b2564365d347278dac513df2809d82a380bd573ce29e8ae7d0902df9a1147",
+      "collations": [
+        "C",
+        "C",
+        null,
+        null,
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "conname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "contype",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "conislocal",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "name": "coninhcount",
+          "nullable": false,
+          "type": "smallint"
+        },
+        {
+          "name": "connoinherit",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 244,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/inherit.sql",
+      "sqlSha256": "294973823e669612b4220cf5507a2b30491446bb80770c395efbb59bd411ac22",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c2e4cf612f739b0056765f643289ec3f4f3a82ae527f0d5081151bb10b989ab0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3250,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "29a099ac0a2c30879188d6c61191a00874252420755ac20ec4776542a9a64aff",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6d3da76fa5348beb33ab00004910b389a25f82d6ea3cf8a61b94bdfb92c89567",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/typed_table.sql",
+      "sqlSha256": "29b7b0d4ba15aca2d4da9ed533d636d07a4ac94eaf20fc72e9f24e5082b6a0b7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f5430a28d3667a3db4ed09604df97c046f7e592e8957611cdd4194ca20318d19",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 1841,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "2a8f5ed54d70428ce5c3afd9b3cf7e93f82438662cadf54d96ec727bbf8e893f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cd8f58f57fbee7809920aaadc642224be80aad8247138a4e4f93d4ababc0d2a8",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 28,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "2aece7ecf7ea61048dfd7c3fc75a6993d5eb3a5b6ebe2dcc651b368a7d83215e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "698df3949ef9e27ff17f3d74478443a3b3af5fedadd076a5680de9748fd0a717",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3203,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "2b49d7e3d9027e4048dbc2700d19a899320c6a6b4d88adbc2dc6e91bc7935f91",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "309286102683d0186166ecc34e5fb272a969770dfdd1f119e52b7df2c68e98d3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1008,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "2b58af97129988c75a3e4402ed2de82a54190c49900afb5f7ebd34b337f6e9cf",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "014fc8979865a247a6decbd17aa2ad15d914782dee77d7073460c4c27895a020",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 336,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "2c15dec830e665cf9e1e14b500b9f0e9d7532fadaeeebe09a0f043f0a4bfd11f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a7d82fba9a6e78af20c8ae16208d8074acaf39bb03bc446b6f2a0cd21f14052a",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "spcname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 179,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "2c5286c623cead185226826f4a9fcefc14b090a4dd738b2c59d8d789521d4e90",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ccc26114c9f6a90ad4bf5183cc134ac752fe3e98c9f71aeacbfa8e29702984dd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 557,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "2ce530d41f82877ff05012956e46da183cb4469d7e0ce17bc4fa77d088855dae",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fa0a65893659000fad8400e3b79779e12bc4e8b4129935f76290d97f6baba9dd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 279,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "2dbcd963fbbcf4aaad3cde02cda01b8bf59365c5d8f68a229e9c12dce56b1e73",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a6190a2942a9510d4f90e56fcbc99eeb02232a1870b5d1b8aa6abb4009b00f0c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 252,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "2ddebb3a5f690476b1574b8da102b55f199c8374c04ff44da512003a4d7f332f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2e606cbd265b449c3428bd8d0a5fbe376a3f56794fbbde58d80d5231c25f5d07",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 245,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/temp.sql",
+      "sqlSha256": "2e435d50024ad9bf4670b6a812f2511efea688cdb87107597677933524a1b7e2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6617e5268ef86069318dd4709e113e87cd1b3140d09b6b9887018159824b69db",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 215,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "3014ac361d879841dd58ec0d2ff0d1ce67917ce2fbd6d5239418343c409c11f5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5061d5554da70e19abceeb29775c500508b35e51ee848562ccb6542a4db9d701",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 25,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "305af4f96f281b1786d2ef1ebe44ae77b07d8bdce5704261b06b0cfde2117a1b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cd89c8a6bb7841eaaa4e7309cf97fe0646c8e969843d1829400d823603c873ec",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3269,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "3090e64ff9a02048bf4c255361859289584603b3a8b405a89dc567d6443b8ff2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5cf1f531a8b3c051f16e83e81c0fb0379357dacf57c4b17ca85d2cbd101e7aa2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 250,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/hash_func.sql",
+      "sqlSha256": "30acd5f786248d77cc43d1c88e827ac915f5211d7fe6c64b5faaa7d3e84e9000",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2d7b2aaf9eefecca31d929d7ee2e3962e45afd59e6421d7c578303a535e8c283",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 31,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "362b403bf5a7affc6b1791a9c629fc1290ce0c2f59658ac4c87ab6d91f142daf",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e3db5406b3cbb5f843661a077b00ca5cb0b79a413a43eaab6ce9ee4a67accd52",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "spcname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 160,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "367a455e6c3d2880f3de43db1ce681202ff87defd86e1d5d7b715c40d2cc4d6a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "49c6c39a5a1885a02a4f92650627f7c979e8952dcff4cb202c4dbb3f1fba915d",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 83,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "38fd3edcd4c62aae0dabd4c1bb299aaba10b969c5a7354752579686a5d4e693a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1dbb34501d42ae54bd3d0b87bb2093a1115e2788a69f63335a390a8296b4c971",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 253,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "3b809420799e64b5541ba078014f67cfe59a5e26803eaa1e8ec3bad6d3f409c3",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1f78f27040e216c1dc6f83e2f6f6d3a59fd5711163377b6c34212a8273f9b04f",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 97,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "3dfe50fe3c7983a1e4e64966a4a3a071bc3371b14ff0178a0d856a42c978474a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4cd69885305daabe762cbdf6dab8846aa3c13a3a8cbf4b0478718cad43255109",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 29,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "41d18a711d740ff2f31faffbce380245a7f74607d358d6674a542ed969289d66",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "21dcc072cc1491bffd52c310f18f44af8eeb7d357dd1e979e02b843d83b02f5b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 368,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "43586739a2b0d15cbb12eef53165968e7f33140894577515f2fcc435f52f0c89",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f2a3e6408eadd06022890c36238181b9e80223eda215747f3513fd9ac65563a1",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 135,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "43b6104a0573e741ae34365cdcb0a0b82bb563cc0787c2f7630c4b1ba459e555",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5cfa61d2670588c18bbf9a89df39d452abd2e7ae95ed118d40421db0f60a8db0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 286,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "445b60ef4e4723014a8f08740d6c963eb3bb1db57be74b180c124f2c67331d51",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "53a88a411e409d842da8ed8861d836a1f295514b147175090bafb5668cd492f8",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3414,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "44654f44a617b89e0ef6d5df445ca57bc9a201aa2173cb7c6eef15ebe92a4b51",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "90a213fbac61467d7ecaae73f1ff3496c8b3524cfe9204a6c5102047e4d4740f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1896,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "45b78896cb3ec04ae8063691b3b40cba6dfa57e1150f54284119e93c2d81f3b1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "08083098de77753204ccd3416ebc142aff935a2f208d149ad3b95d6e6083ee74",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 33,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "47c2084edbb9720a77513227167ac9d223bb0ed9b2db9e54630d53f3dbf5a495",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8e334b0d7470c9cb447a01625d66fc7b9b78de4ba1391019485e49460df4ee46",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3241,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "49c5c5f12ad2dd7425b8f592addc9f44bbebe9474f68c87930883d0a6ffdac5f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ac836cd452640d90f8a32e2caaa3dc5081cf7668561e5917df727df7763aba68",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 241,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/generated.sql",
+      "sqlSha256": "4a3f9145d1151f016bb9c7da0caae2bfae7b71a93312c91d362ce4f85054d901",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bd20110aa64ac0e336880bf82e56d69d89c7ca4e01f4947f24402dbbb9db51fb",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2874,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "4acf3e1ad197891de1ed5dfb8b3431813a9360bdd4353b84aa4d2cf364001277",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a670bd9466f47fdd125256399b029accaeda2869a3515f86142c9ed89d005ef0",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "spcname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 225,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "4ae515f64cd5e1a7aed4d1633ab349cb4a62b16586bf2b19176c58205c496045",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0479ebdc395f28e394071cdfcd3a649b1946355c18905f65fed21067b35ccd6e",
+      "collations": [
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "opcname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "amname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 275,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "4c82eb281271edca5caada756f30ad517225dbc27c8dff187599a6699e3227bf",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cd54d90e995395265c19f7a8a43987c85310585385e2343cdaba4d0f5be043cd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 679,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "4e6d0d702d11735e78fa49bc6546c36b30154cdf82173750529d46948bea2a53",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2a134ffd118f752e68f9daceb989afe4db65d380159be35db305b24571966963",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "unnest",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "diagnostic": null,
+      "line": 12,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/modules/dummy_index_am/sql/reloptions.sql",
+      "sqlSha256": "4f4ea62fbcf9dd42d8f792597a18ae6358116dd72600012305d307d6bf8c3d8d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c221764075a45057bd65c54033cd7589cfed5147551251d9aafb509eed4c5db9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2447,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "527e1f769a5bdfa1622c8c5e10859be3dbe31a1fd1a53e21e57476f9fa406838",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2a26c1162c55917a62f0c6a0aa94652a25cbb040d8c25445fe05f8b88319edda",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 350,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "5297ec6501b53365bce92b22fb40686395c9b84c59fc2276ceb4c4045ffd0394",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d128ca57bc2c0b74834cfc5ce7d974dcacaad56aa4a6d8d1eaaa475873c445bd",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 28,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "535a28bb3bbe498ade71a2aa1e7dd142c9337b8c7cdaba19ffe49fcf67794aec",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c8b3ccfc05192757d871723724a4f075c87606462b2f250242d641c267a84fea",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 68,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/insert.sql",
+      "sqlSha256": "5376d1b39a08fc428f9a331f999e0ae9aadb1c15e108cbc77ab93a5875f58f23",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "906081ce0492eb51818aca25a72c7d489219523682263055cdc6381576fb24df",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 280,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "53fa88a920a62592c6e58f5b968bebe821072314734a512a951277b66c18d03b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a424219d7973fdd16e51033eb581ebc263cd6ac3911ca5372b67bd318d404a03",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relhasindex",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 213,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/vacuum.sql",
+      "sqlSha256": "5443f9960a578d7a6c72c7a3110f1fa340f15ab2fd5d79ace1d77f7a3c392ee2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "eb02a9e0c72d514664529b54c5293468033d16b1129f20cc6b313c62b18dd783",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 369,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "546da05267aba59e86b16a463c0654fa6fa034cb300a4b5829126555ebd7ecdf",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3508550f8903dd4f0528b7c8fe1a9a8d2116206091aa59214d10e3bc6aef3a2a",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 232,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/temp.sql",
+      "sqlSha256": "54707d4a3d8fbf6ecc54b32d25db00f76356b3f81b0a8d90d8cf4d590d19a3a2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d313fc55f1c9f003883321230230cb2e6d2c893ff06eab0631920ad7511edf38",
+      "collations": [
+        null,
+        "C",
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "amname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "amtype",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 386,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/type_sanity.sql",
+      "sqlSha256": "5489d42f0dcc6d7ef148aa591804e0310a279563767157d306dd9d8d3b9834db",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "45715409dca27ed41356f9480a7f6714b8b90682ac957498b9f87a62f6470096",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1984,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "54dcaf4d2ce7d0addf92c14ce744286fed13b07a1739b37afb03c7866071d7a5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0f541092c0dcfbe98f9a80fac4536419809f910f73270f13cca56444f4a03216",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 522,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "54f1f80c0b776013e19e9cc98da7a19bac511587ce059dd5d0e4b670d8599acd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "653a598df15de5b3550aee086d9293a5682d12f7486221673b005cee994af60d",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": true,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 1735,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "55463020a0032074651016b9ddd3f8f9d7899f99951ff8c6e1159bd25d0aac69",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d23417bdbeee62f675e32bcf0f7aeef82624eb9108923624c2d82e51476b6e10",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 241,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "55d213b57830ccca7156549399ff85b5928b4dddacf1d37edabf158350fa1b24",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1eac96bf5bf16c5d37530518c13de548930beb3f2f5bfcae8de0620827b204a6",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 486,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "56417161cedd408d0160fec26ef7b88146c229ba84a843f7634589a0f9464b80",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "80a115f5ec18ec5ef1547ff51aa5b05eb9ed30f9402e5e2e521acf80503e5732",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 153,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "5772d7c21f8e0e16afc822f0aa72393e48b08e7b7d4a03a7dd3cd02c138b9b74",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a0504dd6bb9ede8b8c7ad4043d46c8deaa5ccb96f203bd921ed067d6d22532a5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 208,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "58d278e10486bd9e35e9cac76c14f559c60baba484f8ad22a9f6d25e76e846b9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f79b2dec45ecc358eba864b86c2c5b7a2520797f5745f87423b4495b73caf5ec",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 325,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "5c4c979242721f767f795a9bb34f4758e99a8006ccb685d7100d389513977aca",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c26961782af1796086867e54345371f8e485f4a0089921278e717c24151b48e8",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 285,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "5e12c4bd29d0d1f4b078f89b36d12729fac04c2f362575c26703d5312f151a9b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "63cdf8fd91b3dd2150a0da449d7fdc8cd80ce8b78d9d6c47cfcca3107c58610c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1952,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "5e539f4ecb51b49efd5f0386f49d659e6919e5eb2f1d914f2f987ccb20082835",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ab994458fc899ccb3193fc0b2ef2025c5aeb38ce46466dc72cd97cebf7a07df7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 43,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/modules/test_ddl_deparse/sql/opfamily.sql",
+      "sqlSha256": "5fd2150f5db8adc92f24d1fc8759e0d8b3da9b48f22f103e2ba251eb9c9a2685",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8e6c9c5ea4bed12a80d26dfff0094c2eaf96d285ecbe1bdcc1e7698f31437004",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "toast_filenode",
+          "nullable": false,
+          "type": "oid"
+        }
+      ],
+      "diagnostic": null,
+      "line": 75,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "60da81cab8a6878d6ea1e99913ebbae69a5db12f5d86edbf8f783f584e40ce44",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "de700f6025db3c6466ab9e60e11b17561cdb7a90385cc8d5db88ffb347b6f9b2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 222,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "638846eb91bbc5202f686d6e286d40a7e2ab526646c5559bd1d3f4595615c5c7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "787a6ac0ad45c70f00a8d9d4d68a0fc0b4c29626c45a40faad99e909212efdbb",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 835,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "65236483e55a769d6f3ef2034d0fa2a3984fabecc5ab4ebfdec525db9e591a97",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5a2cb8d7167617fedf780d109229f7bde8c0db28426c886fed878d0d7efcd903",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 338,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "654cffdcdce51f33165321511f0ca343a715a0cdb650879b2aa46b92fb77e7d2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dffdae1824f0a3566391711e3c09ec410660837554e288c95952e35fc8ad25a8",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "main_filenode",
+          "nullable": false,
+          "type": "oid"
+        }
+      ],
+      "diagnostic": null,
+      "line": 292,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/vacuum.sql",
+      "sqlSha256": "66f20dfccceed7155cc5c131fb89d7fb79e1f164ae5ae4f0415e2dedc8dc846f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9163eb9fe8784d73f04881a4e1dc396f81f017e5e81727e455d8e62497109ba0",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 216,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "66f96fd49caf970a37b356765ac95f2f80e43afe7e48a92a3ee4b11ba5309c2e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fbd2a2b2cf6facd5ff602ce4d639117006f35cb4ecaa321be78fe83a00fb458c",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 34,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "68983765ee88d4ee15eb9281b8b3c3fb83bcfa3ad56f8434b9c305174d6b0c36",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d83f46570a4c040b61d8f9e8ff33147f847c0c65674ff2407f618c6afbe74f0b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 244,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "68dec7b9df55c571ee3d69f1fa170f07069dbcc706b434b84332f5cf7199baf4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "071ed694a3d08b3c58f4eadec490cacf23d8efde8775e2302bb51759727fda24",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 326,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "69d2ee9e6e152c8da20e1872cf564d4f5bef42308b44ef02fb4259bdad2448a0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b76526cf39eb0c48f976d9fd75a7e7bedbd85bf660ccf35a122dd77f95b00c30",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2190,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "6a16c12a4b8c0a6c864549e0fef2f9b37392b309cd0e88c7d691a50a25239ef5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e2980da2579250310bbda8d9af885c6fe73290f77bfe0e1288abe3bd81934ae9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 139,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "6aeb377e62962d83027a6adb625cd8f574556cd9b68ca53c01738593019c420c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4003491237c9c267a09ea2900a8aa177fcbe2ed86e5584b2c25a45ed8200f11d",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "spcname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 168,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "6fa9509caac45c0d0df8c5152b97893f7c9219c869bdd529672d650907f7680d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e234b35f7b8b867b257ff5258a0623b5ebd6a4e93484ec77b1cb10bba309fa91",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 122,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "7136909c50a6f09241cdf86305c58de10d1e7ab6f0876a006842ddbd199e57f4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ac4e97dd8b1cfa6bec371f29482cedef082a7f95a81f61fa1c6ecd348ea63134",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 262,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "71ba615312f3be26e592d35406d6a9f69f04728acc91def257169c1d92bf03ec",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cd8393878d15be2362e584abdcf3c83da6a65ebc760badc00071470582c796ac",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 328,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "730d88d28e8f465d6b713a41ccc4c9580463998cc8b4f4ed479f41f0f0b251ed",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "86cdb7671186313483629a87f6e4e60e2da0a61b2324162c73d47897c4400b3a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 229,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/union.sql",
+      "sqlSha256": "74f5579483c160e4867c9239aa83a72963fb5efefb847b8707fa3a88da7a14a4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3be155470123556dcebebf9c4f18677a43d000539565b7054375cc2598ed303e",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 32,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "74f9ffeda8ef28594e5161b81d25696745e57852793f15a83aadad27461642c2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "07e60ed5f4974404e1ce5252ee8af9f9120cb2ebff582f943296e52f3ff231ad",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relpersistence",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 429,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/identity.sql",
+      "sqlSha256": "75067309faad3a1da6f5d2c3902a757a8f6ed08419587efa1518576fd98da2ed",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cba24aaaa35b03bb68ccced65f67eaad01a04808bf6e008235e88244bd3f06a9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 260,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "752d5c9274c29519ad19c4c82dc0672acf872589f19a595433e6f30aa30a4c52",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d1170e5b35580fed6b72670eb21fbbc503aae0365a00aa4da3e8d018c5654b6a",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 300,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/temp.sql",
+      "sqlSha256": "7546ceab426c0118ce3969e6a3e6182fb9edc228e024945b5c69f097936da5ae",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f79c3412110dcc956d0e22331ddc652f9781566e08c36b32f23870495c547e92",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 288,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "759addbfd3f7f36fd08f01e2a20088b1b5696ea17e2a9d11e412be6151c88a76",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "09400297aed4a59e4e8cdbe52a704972d254cbb48ddaf5deca3d0744b81c18b4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2048,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "75ada6efa830e363b465d198ac66473168cca1f6e99fe4f9c78104ee79618dbb",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b2c7ebb3ef803ba230933984e50d1be4dcc14d3dda19a79d78a9ba6c4eafb90b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 144,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "75f72e4d258bbc74c46466ee5ab836a9b58a2d03679b3960300cf4725232e9a2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7f4b8abbf0d67b1ff46ee733b60bc471f2237b519c094426350cb008abb398c2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 400,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "77fabed6780af1691586aacf345ccc80343e7f0eb80d66e44c6ddf4271724fd9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c471ba8e4b987db18982b6102c162cb6ce7d44b46e8e9e561867f37fb16e5865",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 4026,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "780041f3ad8d9a569e71872bb348c7866a36b00a842d6aee42a971cf78c75cc4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c8ad50d304948acd8b6d2a84c3e55d2431c07ae1173838661c5854ad5391f22e",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "main_filenode",
+          "nullable": false,
+          "type": "oid"
+        }
+      ],
+      "diagnostic": null,
+      "line": 73,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "79ec4ed370e2d2b45711642d4461ba3cd6084d6589fbb1342d6f35b4ca169377",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6364e9bd828c3813cd2d21bc780740a35c6bd577480aa42736923a089add087e",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "tmplname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 572,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "79f2d91499d2afb342d7740abb805d018fc1952d91bd902dd64c14f2561e7105",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ea2f3240d903f5e6f51c01d81ec60d8bea5521030d8b9bde15ee33928fa75824",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 249,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "7aa6b43f353dc2d46abd9ccd0cbc8e2d7b0fa21b7f54fa950d740f49ecd1c476",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "81bf805316c2756a95ac2d561606439799b9fb5b461015fb38844208e8fb2b68",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 247,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "7c0da420a2590c42a319759f69558c35103a75ac34551d0c4b669383d4bf24c4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e8773261738a0d012d29dc8ec83863b2bebeab4ed6e29cb731d835d4502475a5",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "toast_filenode",
+          "nullable": false,
+          "type": "oid"
+        }
+      ],
+      "diagnostic": null,
+      "line": 294,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/vacuum.sql",
+      "sqlSha256": "7ca101eda68afe4ec350d6e9d1b47eed78a42b0edf1b5e057cadcdd85fa5b80b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5f86d5541ead0ed094833a9dca673e4c2daae35c10183f232fcdb197ca1dc9c3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 281,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "7ce5e5a63f7dfe712847db1775af0332d31795f8bb03a7c38186807f8c9a19e6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c9e504d0c56912798ae02fc13559ceb2f2bca527d33ddac4af07ac55caea11e0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 240,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "7da30a2ebae771f4719ec22261b69d144b1c5084b05b7faf3297b40af8cf1b5f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e2f3b9cf2b8a38c6ca5dc6762b3d087146192493f3c088e9fc81dbcf9d579e14",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 43,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "7e21af7ac8260c8e95f749068bb38a2cbef1957fb3459bd4a2f4758041978707",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "def214f3ed478f87a28462eea4519f3e2200547c75e07b69cccd898b748e4f40",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "spcname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 174,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "7eef608856c50cac469c586ebc0e114b8493f194aca8ad8b54a1d915d04f479d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e1fe7e33b0004e9e40f8283dd0aba20b3dcb8382808bf516bf686aa0a2ca1a49",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 40,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "7f8bfe42c19115ddf7a9dd5745d70ba682b3e139ab8012a02a4e2559229c163a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2f2c07e20332c8f46a9e9e7521fb319c71fcc709bd7bf63cc6d5c9e08ff113c4",
+      "collations": [
+        "C",
+        "C",
+        null,
+        null,
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "proname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "prorettype",
+          "nullable": false,
+          "type": "regtype"
+        },
+        {
+          "name": "prokind",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 95,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "8062f8c9940753229713423b7e7a9d5a701b288a6f551eb0486b9d2e815a14ea",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dcfc88c20c84378e634d932568d587e26c7c4e6f1b08854d09731b7827944746",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 7,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "81ea2e96b5acfb87239b7cb3b07ab82ab5bc1103050a8c50630a4063ea00ce5a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "667de192e3b9da3e045e5157ccdf864e745f7fd96086888fffeedebe423c687c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 344,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "83e374ba2bb7eb0a00920a351d7e5e203908b699d8434fa898aa41dd665ef8ff",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "792720b4cc13d35be889fc462a1a08d4359ce72b29b758925610f2f6cf4b6bbd",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 107,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "849007597071493b63fead03eb5b689b3512996b33b2c5595524e2cf94d84e6b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5184e033d33ca362dba59e2533bbdf66a1e976d795c8648df9e526b5beefbd56",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 275,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "8635674670af6cad8e38e8fc61a075573b4e817f078941f557d6763548663450",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "138e4c61af2278732cd6a4372506957a4a6d29e67456624d36ed1fe6b738a5d3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 97,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/dependency.sql",
+      "sqlSha256": "866da0e0f82f62d579638db4ea033246d288b4d4ec3d2a4b619f13885c468b19",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "581b2a33876d7a1b4b14e0375f2b6d1ee2be2b1b3b59bcc8cd626c770389b435",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 570,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "86c781b160dc5b2889160f7d4c8257721de53120dead332c3b7b6f55094748b0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6ed1e2231a3fa51baa2bec99425170728a0c655f4f00e51216264ec7c8277114",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 340,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "87437bfe4f475ae12e0060a0dc45c65f341825b4b8b223bb98c4586abc823403",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b118fc39227c9fdcb6e74c1f9cb675d5223d02d7263b733fc35de3c43cba24fc",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": true,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 217,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "879145fd2b2e592d3fb7bd9314e6819fa0c9cd9645dff37997c75530469833f6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0700a5d442e54b7f81e7c3a3413f2e72a171a1136fece2bb2cad090b956cf90a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 342,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "8878737ac861a28c40020e1791ddedbe8de352e24f0dc458203fe7f911200b28",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6e597dfa4ad98e807587e5f20c0283bccd06dbf8488e0dcdb1e35af2b0be9a9c",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 45,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "8930bbae2235adb35516f8020c73b9e671f7e12dd19bcb989203b3c477ea5af5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "95bda238d9c62854faa4b07b71d4277953e69d942c21dc0d54aa96e941e0ef78",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 254,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "8935cf5b65dac39c0f9fcc38476d38087ecbc9df701f5e152ff47cdb449cf066",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "24c4c0a6e92e0a2a7e82b8d1f67667c00076e34efd4e27a2825e7f5a9ba02c73",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 67,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/drop_if_exists.sql",
+      "sqlSha256": "89a6b199f7189b1bfd969a5785c79f35a8f40f48477c2c1f81c4389d3e9c6a9f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "22defc5a463a77b6d3bfd0208b74c93985a89389ae742551c9e31e5ddef2e6fc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 367,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "8a0d97f0a700b4a7e7808531ec4aadb755f80927332d9d2133bc147debf4ce96",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5aa6b4b73b745c6f9bb2ee3793b5a94219955b29d01baeef29842567644edf3b",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 1838,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "8b111bf60aa2a1267171c98fde0ddfda38ddb8f3be5755bec25b1ea447ce8ee1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b58096ba1b58b84c50b91d13cf65783c680966aa2586459b29bb6359893702ef",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 259,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "8bf4a001be844e053f3c86554cf2a5e289e8937636cb4a3d9ecdfa9546ba3785",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f9de78bfb29f31e9f4822c9fd128ce666ba5d9076e271a1599accaa9324aac0b",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 177,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "8db5090dfdabf0bd0e94ee1e51642d192530d7057f04046452451578c60b0f9b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3fc68e77f23c130daf4b37ce12a589002c096cfcd7b2e6abe458f0efb95868ba",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 113,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "8f8c00f4d611eb4648215dc9bfc5be729fe60570d4555cd4893da90589318194",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3dd08886ff8cfc7aafb899f852a5525f8568e8707e43d5875aa71440cd3561a1",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 132,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "908116b0c348e6c59fa451b0bc481727d38bddf214a82027ca45120cd37b72e7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "02a9d62b38094517efde3eceaab80842c60adb14fdae725a9953a7e23eb744da",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        }
+      ],
+      "diagnostic": null,
+      "line": 33,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/transactions.sql",
+      "sqlSha256": "90cb164992a397a6c9e7cde69e8628a67310a4fc8eae23b3146376af8e0bb969",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1a127da8d0beeebc6e552ab5b4735cf4cecbeca42935e27618660b26b69f5e78",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 768,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "91444309bc36375826ab30c4c0de980ce22a3d4b863058c7930854b223ce2143",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "70ab8c6cd2313cfdd1337d3bc1fb00f8d02bd288e9fd6392d2f1b1ae53d86598",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 85,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/cluster.sql",
+      "sqlSha256": "92676d236b083909656c712e3b64142708dd011bc27a6514855d5925abf595ee",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "38cede2da0de1d16ec0a578018d3b78fd3ce975a9755fb94e852adc3abffa675",
+      "collations": [
+        null,
+        "C",
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "amname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "amtype",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 380,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/type_sanity.sql",
+      "sqlSha256": "9344514d3881e21fef3c310f187dff2ae053cc449de9234c9fb5412f892c5196",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "705fdf5c69a3c76daf3a6346e34823769f31478f16b7742835a7f81a752e6f96",
+      "collations": [
+        "C",
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "relpersistence",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 19,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_table.sql",
+      "sqlSha256": "95e2f79f94e4925bd7413627d604c78a1a2171d0f66f68330b8e8350a1050230",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "96ff3bf9cac3be4cea3935df382412ffe0ec67203d225cb48ce49f1744b563d5",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 73,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "96c19d1afb6bdf8a6342c0d7aac132498a0bc53eb4a4fcef1df76c35555c9462",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "54d5d7d870fe0a09f98fa0d4d2aef968ddb80e4f62d0574466377f7f4903e140",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 398,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "96e5de81f2a01174c986717f01f5724deb9106c8eb0c5978428441051186224b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a6567dd67c094eb6e48d07b0b55495a0c7a26abcac13313e7acc9ec591e50a61",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 390,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/generated.sql",
+      "sqlSha256": "97b03c1fa51f1c74c0cee7d7e424c6059a04b40845743033cea6f1f0830a947c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2289b55f37ecc4dffe8e19ee5c69b5931dd709256637f025b71834af26081ff3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 371,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "9916ac25d6371a60839418450151304bf5efeb0cdf1d1e02fc7c0d567ff01252",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "aecdb48bdb5b73ca8c40c523fdeeef17ea5b30a0892bee39dfe603e16784576e",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 87,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "993565fd1d896d7324e66b0c418b959b4cfc553bcb9f97d6db2ce6c125849a0d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "55689d2a344c6531ac399501d4a3669ba4e3d9e427175afcea5baf9d8a7d2431",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 540,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "9b4e58e2091d9bf82533887163e9c43790e6f1bc39cd11763345256bedee8b7a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "818540173b3f34c4dee2810da7191dd640cc938c745f847f2e805bcf4893bee6",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 531,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "9b4fdd3e49af61aceb78ecf549f92f6bee013276afa60422b08a89face3e25f9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b1f37f62abb225455d42e84ee1fee14e00e926867402125ec3a69df08053b632",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1013,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "9c09c987d899a53a2b921a3b03dc0efb0e43cd52193b01e36df7f01af947cbb0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "534cdf0293081bd535364e23d22425fdedba761561fe7c1cd786901cc96381a9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 416,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "9c102a8a73c1504ff89f10fd08f2e60e344a48239e32bfd315dee7b7e9b6b3bb",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c32d5850de5766cd5f81868e5e577ed4525cc0846c4d12811dd6aa1712bbb52d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 219,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/create_table_like.sql",
+      "sqlSha256": "9d2d8de28b65e0f35cc5b35030c0f1d8aa957d166f68ef570104b85efde8f98c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b15a6bee85d33b41bd025ee8c108f9ca286364f6a92a849c783554a7084cb88d",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 185,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "9d46e826d0fb29524b469ab7c2781a5869a29e9517323cf78cb0a8686142725d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e57c6c1cda82f1f6f5e3c1029a8472db56cbeee7f2db79de11f75d20bf733651",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 42,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "9dfc181d8394376a954f9487a379b44ece2e97341f80bb042d6f0765ce1e1a95",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4c0c5a8fd3862faae120d33358b15679adf8ae4b251de9eadb9abf6fe1400505",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 347,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/identity.sql",
+      "sqlSha256": "9e1caaac955a456ebbf4f1cba2bea530540027dd4b0d9b3e13f203f4a7debc4d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "85c500038ac81871114c487320355fb1008fe407e61fd1a2572a832a8418701a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 267,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "a087db3c7e629cc221c8fab8b85a7b16117e38ede88351877c809e3fac72f889",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5ead38548c1d18bdfcf7464d0c49ca03c12f77af525c537d630fb31d8fc86487",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 331,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "a1815c822cc34cfd1350e35397d1c09cc0992cfff239658e809bc5c51840263b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3b55dc4a55685d95cb44eec92822f4ec9cc98eda65f1c80cb33f95921dcc4531",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 324,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "a39a95342c3ffba12dddc3946d26eedbf67287fa3b5e393585733f3e80401efe",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ec91f606a693ace6a509d662aeb2ce50d62eb3cdfc6a56c23635183eb712b0ea",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "indisvalid",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 235,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "a3a062e6ab2008222a6f30d2611524401b98aac37f7f5ac18410b24569e4ce4d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "85f68538dea1f50b068542da116d041a13d50ceefc44eb820c5fac2c9ead60c4",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 214,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/temp.sql",
+      "sqlSha256": "a3cacd0626264eb62d211e5de277d6e9a5fb82374059c817999820e95479b45c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "13f0d1033780da010c11e01b8d1506e40cb5af248a6f5db69aa4aeebf19e5b29",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 55,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/create_aggregate.sql",
+      "sqlSha256": "a5f85af1ff6d229fd39c125454ae7f2d33efa9cd3696a5a5d735baf257e43d81",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "784c01997e272d4ea5cbf8696b580fe174fe1602d66ab9ff0896d9c3d8efc2a4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 573,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "a60d953a2d5d4b0a182094f908c9150278f21cb842bc5d0dcd55466d79a8dbca",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1d51435628419db1342a88bc37bb523b9e9d0a0f102ef4190ab61a7719dc3d89",
+      "collations": [
+        "C",
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "stxname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 486,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "a6e523d62766c2997509fff2c9ec472d4d0c2c7ff97154ab120a8d8c42fe1bbb",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "563b9640efbc1b4ab22b0b2509e27413d0ce3de81360bec4d28ed253a3576ae3",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "sample_tbl_oid",
+          "nullable": false,
+          "type": "oid"
+        }
+      ],
+      "diagnostic": null,
+      "line": 58,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "contrib/pg_walinspect/sql/pg_walinspect.sql",
+      "sqlSha256": "a74372d0589bde4ac8f8199b9ed6d1fa7ccf5fc6cfacd632543d7a00761f3d1a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fb9266f235473c233a1e4d698ff604836e4637e9e3fdc267ebb4c46e4b2382dc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 352,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "a757df93159799c778cc9b56c04989d944d59057f166508d77166eba4da291d1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f15f82e784f3978f5f08ed4e1def68b10c388bf405be5b7c1697c8dd73975434",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 212,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "a99a8d6b2d6d9ea32b829cfca04ffe5493f37f740ccf47d9d4a72f0972bfedbe",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9b149a12e291d9e12d3ee562342cc54198b1ca0d3a59b35c3eaef84e73e195e4",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "relhassubclass",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 8,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "a9e190cc6077c7ac6cbf991abe67103b8539e5ea76d8253c0820e01e29d96b17",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c0b7eb38a9a35719cf6b16e025a5a177746ed240c0da71e0693b13609a78cc77",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1996,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "ab223bc40aead954b710058c0c469b6556da512883381749fdd1cfc4a5bbc952",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "79f2c53207d4917934cd56683dc887e7d73ca7b1e4ee2b4a4a2a1f8067d26247",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 291,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "ab61f4dcddb4eb4bf8a2761772abd06871e6c042c96bbc6310a2b584fa2b9e29",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "390504e97c1e93f2ebd98f474112e62313c0ac7b971d47a5c941e97c817482de",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 340,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "adc1c3b33825506534ebf7a2ff12a3b10c7e268266d691c8a55cc37125dddc4e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4ee76536c31ec05ae32bdfd180fc8f06f1399a241011cac0cfd905a11e150641",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 390,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "aeb1443e93ddf3fac19b73da3e3670b41930c3370ba9b5c28e075dccc1fd8d56",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "74236071b36c66b9ddd4474a553dd53d6d973271f9d347297a67403ec956c4b9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 27,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "af403dc0c7293a55a520fbaf0e60be75ed29a9ca16c660f45debd707f0d34008",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "42b1b26da1ded3ed7a707f26b805ee1c69aa464d63b5a14ad63acf3fcefd6fb8",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 289,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "b072a78aedd309deee4bab1ffff6f80ce64a2e6353a42d3e395820b2c7e6a0d1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7e031f011074e95cb9f9126ae6dd58c689bb43ab06edf81cc6efd8de33c0b017",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 67,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "b207a349a160deb295fc71f9e5498fc681b79f776ef515ef8880f6395b1f86f9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7da5eca4e8069da41a8f2d125507c2133e09c3dccc4032d04d7bec5d245ffebc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3202,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "b29d7dd69ec1b4ec9c9a91d693e13f92ae2752bd5b22d056dcc2b56742e67aa7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4354c040caa20f474ba2a817254ef09880bee591146fd89e0b3c3355ad2c2c03",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 771,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "b2ec46b9f938bcbf76b9f223c2c080fc6c268f278cecd963557be819c313d0cc",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0910da5eb3a2f4e7d2c1074389dfbad0cf4874181a98aa19e8d20596d6c737e7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 335,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "b395c66a2952d0d3b690fa415cff7aade278ceea23cbc6524c26a79b5278ba15",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8e403f75e9f05563c66ee6e88bdc0ff4b3efebf2a84eed616ad7a2698cea30ad",
+      "collations": [
+        "C",
+        "C",
+        null,
+        null,
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "conname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "contype",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "conislocal",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "name": "coninhcount",
+          "nullable": false,
+          "type": "smallint"
+        },
+        {
+          "name": "connoinherit",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 718,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "b56d475096cd3a87774ad4eba9bb95eaae1840fdd9f24231b68d12ec90b4e592",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "80d1dbd2ddd5567f27b5e3c16dbbf7b09c8e64cc682d63199a16f1955ecf1bd7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 484,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "b72211172c29a3b84c18b867452832bd03b7e328712072468b833d93c900713b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fdf3254b9ed5fee3b5229368623b5c172e9a6b0b0af82cf1e104351899384bc8",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 41,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "b744866c2c92da80ce59108341b062ca3a0a5a130d1dc6832a16725a72b56bd6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cfa9eb4c500acc3417befc58514309d136b586c37589b67e0cf4096ae334d186",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3252,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "b7ebce12b1acc17d70a5b1ea871c890cda9e69abfa88d7cf6b3c75cabec41038",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c8adf4e065fa97d1f3385992c0e0dcc53388113ac9cf0d0aa0d1b15d006e9d61",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 361,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "b91b68fe1b3cdbd87293eadcb4ef4a41dd8544183ba802e9eb52b4ca5a4cb438",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9f38b6c4d76964d8590b097af0f432b26d06ce8b66d96b066460d67ffb5a8265",
+      "collations": [
+        "C",
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "relpersistence",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 2248,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "b97b2d5809f938605b6a48de8381ff0ed3d2b00c6cfe0f3e543d6bb0982f49c2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "20768740c22737bae12f437483301f82fe5faf4ef590cf62d6c300022dd1b71a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3415,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "bb0798cca9050b8e44a60301aa25fc5dd28f6236b70d2c367f138dbc1045455a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "14a51ca3657d1cde49172d3959ff34755c6f0c5eb0d778f7ef140b7b65e63dfa",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 66,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "bc4a667403c7be886e08180f904a04dde366d873594e36bc6a72e06a528b07f6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "50f8d5c6cc5828fba1761f098d0fd0d7af6b5471e55a6771fe7f0a372723a14d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 468,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "bcc68cfee4c6b3887a4b0a98e616d6807153624562d7796ed6d859e0fb809279",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5290fa9cb249af7856d634c95b7934597b9e46183cec3b434297d98affbc2a95",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "spcname",
+          "nullable": true,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 213,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "bceea8c550f243a24086bd234c8b8d52b9d656ca6dbc048bedc702171623baf1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8e02b30c51e5f400b3798642681a1484aaf596e5ba64a33a469eb2935f57e8c9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 213,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "bf572c8f948e171fe0b3d07aa120e1709611bce3df350c36b41a86853cac06ed",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "470dc66639e6ff8adb2dab3a91b44977a4b53f39c74ceaf36cc7dec4a7480bba",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 189,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "bfb26e8e6786e9a7a9d131088d1a6b3f1593ea8af857728b5c3aa5e2a491ea54",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4ab4bb038629d89b4b8c607818ff215e4923b4f1b425bc0d8382992b5202e9a7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 585,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "bfd9de8234194c8b7be747420f2cf7424e7f1b91b573aa3588209f02ef3ae60c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7cfa2f8b134499904c0ad78f226b46899f3335b617b41bf44512fb50e8b4caf9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 524,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "c0020996074ee0a6f569b5f940e6b77f782dc6be3a83e320e3d8503d518f9c60",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "afb73a51f24a2ef5ef7979d32e4c65e82dd606cd20d0c5d84b6623323a3422f9",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 30,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "c114dbb95196b0662e65bd6d413954b4f4ac7c41a9161d1f94f2c658873f7536",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3c487188d75912853a0ae1338978587c69c2a0567311f6037156c039d8e97866",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "count",
+          "nullable": false,
+          "type": "bigint"
+        }
+      ],
+      "diagnostic": null,
+      "line": 239,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "c28701dc8c21945a17d9b3dd2642bea14b4a186de11b1430d434c78bf3d37c8a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "14710e51ec97fec1d6ced63d22f0323403f9961746da9fa1e7ea7aa7ffc784a6",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 216,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/create_table.sql",
+      "sqlSha256": "c2924fad88ca6692232c223b11e4237652c250f8f752bcb3ead73fc31e88121b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "279a35b7759c75d08c553fd241ef23d9749fc90a54b5743e7906082d18e5592d",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": true,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 265,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "c40eee53551947ebcf7287696b69bde79fefbb4d02cf578a738fb6086801c432",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8ff58d842cc6cc2ad82b3dfcec3d265b5ee92bafeb38da5537d69195c0aad758",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 172,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "c4ca3192b996878beb3c99bca915dd269f48149a0ae613694eb83c18a8e996bd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "867c789cfd60f76c80d2b8a492f21be14200350c9b97e1ebb8387aab7684bb04",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 362,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "c7b500b46cbb0e533185cd65f42e18c1ea54d5dce6ef0e2976907e137183d6eb",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "848aa42632efda28003824d8282135c9382bb1a828b3671ed93ad233cda01bed",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 676,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "c7c57f77556df1e276384fa7880ad6f9b7aec573e7c6adbc24695e98da6a6ef7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f1e3552a4a09f99b030396ecb08f9f400171063f1b7592a469e6c8e7bf0f3aca",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3228,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "c822102bcfcdb00a312d5105597c700984c87b93b0f84a5d7d5cd21037382e6c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a523fd0fd46a65be775bf63c0b8c9c7b78ec300c7fe851ceff51041c1c4bb537",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 240,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/hash_func.sql",
+      "sqlSha256": "c9d59eeb719741893e5483dd44a2145e60c341e68514c2dd3060b9cae32b2c37",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f1de26e3887cf17064378f749135924ae6b217e6f423d72e17090fd465c07dc9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 294,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "ca3f64194ec6320cf27d29fd0622e1f16a52d0fddd74f80427571101714456c6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "630d26305c765f3821a78ac16464b0e50a3e4f4743db4f6d04ad9eef05bc8b5f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 116,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "contrib/tablefunc/sql/tablefunc.sql",
+      "sqlSha256": "cadf38c999f626f58662a36290e9f1cab13ce78c369d06c992ff50cb9aedb76f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9838af919d27199e4dea74400dd80cbe037f45ddeddd3507ca38f18b5f1d38a5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 297,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "cbf594ec5fed8820c581add991f511eb0646f7b9335dcf9f536aa0ea37c7da8b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "833b41ab6f3b712f1ae1a9cb474203fa4131b6b9e8830ea31c4e1ec40361ecd7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 137,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "cc82dc9a7ba3d0f7350cb07146b45ecea1ed6e52f46a9d77ea6ae572e0a5482e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "85eaa5eaef5f7499c61aa2784eb06be65111059014a4fe6760d9eaccd8a820bd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 805,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "ce8dccd3bde55fb6503a77875bbf5a2ba86341e5305ece51a0044bb6e659c74a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a1f13cca8c1d563ed5b38b7132e248760a8d61d151a0e994ac760ea18007f9f1",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 62,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "contrib/pg_stat_statements/sql/utility.sql",
+      "sqlSha256": "cea6028c6d9f1fbc0b1fe7e59977476d4422b485898f2b06ee6edcb2b3fec860",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9fae905f1744ca0d68e2b6d76bb41f81d52fb423bc407673be3f05b60a7178c9",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "haspriv",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 473,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "ceee7d8020d3deb288d25a8a4fa309b26451d28267a3d6d484b49c2bde79765d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "81a3f53f7a61e8abd2f76e6b0a728039b8416db03172eb27a9772b6138952bee",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 365,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "cef0e8ac9f5ade2408ec173c61416c639440704763099bb21a1eedf5625c5116",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a2a9118bcf4527759139ec382e76fa36c3c3784856974b23a462e45f0b2a7f27",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 44,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "cf225485eacd74f10ef84e8bb37980282c6463c409e9f8f4f92dfe9e9278a98c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "57d4eed6f222502a3e360a3af3d60ef68591cd47d05fec04f524d6a0b0264e25",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 35,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "cf8ab4501a51f3fe5abcb99add854ee7bbf566e32440090e244a518b405e2764",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8600bbcb013575e09a6433435cc34b38322f2675f554483966405ef50cd09e82",
+      "collations": [
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "opfname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "amname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 268,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "cfe308a4e19b45cf4e775209a4f6768f44b658a98ca7803db78c5695f530e8d8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "009fb555be31e30444a8c6a087721d2fe7d09b0e0d9898dd114c5944a1d719ee",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 44,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "cfe851aac89b26ec418b9859c23030ad6c1f723ee0555cd3c9be0e3c7b4d5b76",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4835acbdbb0c46ed9a446192d6d3b8d1e5ac53309fcf2e2b2a8bc2d391690ed9",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "?column?",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 98,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/dependency.sql",
+      "sqlSha256": "d0126e12de47b4bff22a97cd7e309a5ae3cd914bb7334b16e53ba6811f0749c2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "736ee64981036d25fcbaa2bdc3c6badc61ca6e7fd32dae3a7459f24f405b8232",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 200,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "d104dc6cfad9bc5ab7fd34a9ef1f60275a279ab7538ba80e28d8853b9aaff11a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f73903672c49b64bcd8d9026114ee12ac4f1f546f84b8fb0c0624d25413dcf8e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 277,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "d1214419dcea667fa16da9398d81ca910d66d467cf1507a57e68a1d6545476a2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d6d640ec4ba419b542ea79829c6fbc004836a6e654466791790cfa82cee4242e",
+      "collations": [
+        "C",
+        "C",
+        null,
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "conname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "coninhcount",
+          "nullable": false,
+          "type": "smallint"
+        },
+        {
+          "name": "conislocal",
+          "nullable": false,
+          "type": "bool"
+        },
+        {
+          "name": "connoinherit",
+          "nullable": false,
+          "type": "bool"
+        }
+      ],
+      "diagnostic": null,
+      "line": 1558,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "d1513d82715e58267cac51488b38b2710047c1659eeaecbd5560a27e071a372b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e4c30c824d9be07c535da62905f800d5010b531a4cfb7fefc4636bb5db9b4241",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 439,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/rangetypes.sql",
+      "sqlSha256": "d20bf7c2bfd4166df67135e7efc4df0515edfcdcdde863e3e4def18c8080d45f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "27f84b0200b11b328bc890b353b35e17dbc8c888a869be7d912d9d660234847b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 422,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "d3bf0501f5a89c032606276dfd72dcdc97562e3be5a75dd76511ed675b98177d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e0d439da0c471df7b138fb4ad76d50a6c59d753383d4f43d824b83aac5135eff",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 729,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "d4afa8c4dacc2135547e9360793e5720cc7b6a9f6a47e945f56f85236ab80ff1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e3644b390df201b87d1eb16c72255cd5ba91dbb6cf4eb780d6677222400e016c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 386,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "d4d630d5ba92779623bf53e211f74c3c4b98adc6a4a5fe57acf78bb1f95e1716",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1868f7717d678936307dc4ef7a386a67a15f996010e5de4fabdb4cd7c7a5fe6e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 366,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "d64165738552c626aaad82437aa45b48c7609955cfcfb9ba7872cd54426a2f73",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "141a145cd53d20c556dbfe4382f8f75bd6c165f274a4cf35544f502124235239",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 279,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "d6edd3360fd7a60c3724b36ba09682be4f763b21dc0fe93d63800002d758a307",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d601222880ed61f3f571829476fb187c006924adacb0e4b993fb40fe4c7494dc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 251,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "d9694558febd1e427a8073d6cefec28bdba5d97d37040942bb3098d5e1bce74d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dd77f398b89458ecc1b04d0525203c9c4f296d73d5c2a8482ccb369dd8ce4bda",
+      "collations": [
+        "C",
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "relpersistence",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 2222,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "dacb8f0c5a817deea889484218407daa0ac839407047a5ea96c6c253c47c3966",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e242302434645783bd2b5b4cf7b82799f26bcdcade39b44d1c201dec4089c818",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3256,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "dbcc5842dbbd17861817732a55d31e27487460d38287f7e7146a7af809d9d213",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "73461550f8810a60f77347c6185c9307696d9232c52089ddb7d1745da89edaf0",
+      "collations": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "defaclrole",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "defaclnamespace",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "defaclobjtype",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "defaclacl",
+          "nullable": false,
+          "type": "aclitem[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 1675,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "dcb1d4230ba09c2f4844bf612484202ba754e108ec2f2689209d30e89dd50c4c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "17cfc1a5d3e99afb777e96327f6a3fef23c1063e35bc35127b87dd4f4a206a3a",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 46,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "dd096929fcb82364682a0a53852a26bea08abb8f676db3681cc758fe15bf3f37",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "465cfc15b2cc39350bc1a00159a96b7e80651649584000c870e28b60bf68bbd4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 348,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "dee24eb0b6480c6a724402507400c1bcbdadaa8ef8f846176d29b80df50ea2ed",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "82bbcfba1be960edae38bf8dff5e5dcd269f5df6592ff52e05af36e2df5d700f",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 74,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/create_am.sql",
+      "sqlSha256": "deffae896bd4870b87e6b4645fcb547123a4f0b741f9cb99d6b5e1d366adee68",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ceb67007622223f400a162b862e926a42b07f6c242ab9e67ca404839d5ee74e4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 945,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "e0ca84ab73d6463914f5b8a26eba6ca46908d18d3b2110a4e56d7f6e259c6ae5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fac92f8a9a33db192da2b0029c4befbb85d4dbfe3a519ecedb5c76463b8f2c79",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 55,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "e1cd17a6e2ec2f8726af244c715b06565672d3c484621f7afaa4a5bb0532f936",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ed2c9e751fc9eebbf758f38273b3c3ceb62484855fe6d72da6d8b7c5cd01d1bd",
+      "collations": [
+        "C",
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "dictname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 518,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "e1d693e93e61a23f008879853124171998e0d53d6a29544f7ac51c6895a0d0aa",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f18247aaa2de4d75c1dc07b4f234aab53f90a5392e5ea2a5562919f98e58c415",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 74,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/modules/test_ddl_deparse/sql/alter_table.sql",
+      "sqlSha256": "e200c9537d183bbcc279ac7f48b2a206ce86e93887655a7f4af8fe3d1062d371",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "62007ef558819ecd64f683bfb9af6380813bf97677ca83cad01063feae560950",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 41,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/object_address.sql",
+      "sqlSha256": "e205d03c399e2a76082e6f7a43993fe4f7dc9a7b2d35239e281b28f1cd830d04",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2b252ed9a29d298c82c052872640bbe63e4d0afb63995de9097e26898867aacf",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2037,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "e36b2024216ea04f555c3c0cf618415d12250397708d7bf92fc9c5a623a416d8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8043d87d387513557e810aee8a76eac9477fcd61e6b1b95ab50028fb5bac2cbc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 29,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "e3cf85861d3cdda153ac99ca5d8d5173f2ffd4f2f3dc56651eff6c137fc24080",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "094cb9f0d47b39c985bee532fb3176996b18b26b2d8e7ccbd87cf2b168ebeaa7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 402,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "e485e9d3103609b67b48ab44137d3ef3523002cd46a37c515c1fb379074f4af3",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "84e6a081f9d271eed4f6d6f0164b67f54403086d5b3f68e139462a7f160e7e13",
+      "collations": [
+        "C",
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "nspname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "cfgname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "rolname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 550,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "e546af6bf4b217d644f630c399a1b246c1bb55c766b7f39a8016990001c46bd9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1149eebba007ea58db2c262992bf567c66bced1b906b4128546ef9556af58ca1",
+      "collations": [
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 198,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "e63268c19016b4bc7eff0eec555f4d8431b4532b37f2e2af2093f93a061c6d63",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "566c8eba97002f80e6dd2f4a8d98306a5c315f4e3d925a22406f5491394f9369",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 237,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "e68a3590e047ca047a0d00f06b59674d1b8f7b12292b2d87370a474fd9a6621e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0f9c80f0b80d4299f63d90676a236ca913105126474b074a4fb9bfae79fb7104",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 539,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "e6f0beee4b180b8d5a318921f75eaee8a2ff5a3ce28954b8b7be16985d8a4197",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3dd08886ff8cfc7aafb899f852a5525f8568e8707e43d5875aa71440cd3561a1",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 138,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "e72cafcabaa5bc7a5c6e575f849cb7ab739fb883e09d02826501655d6cac1c00",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1f78f27040e216c1dc6f83e2f6f6d3a59fd5711163377b6c34212a8273f9b04f",
+      "collations": [
+        "C",
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 317,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "e791b656bcc663b787349c1382990fc72c97c3008fe388bd1050a9003590754f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9f38b6c4d76964d8590b097af0f432b26d06ce8b66d96b066460d67ffb5a8265",
+      "collations": [
+        "C",
+        null,
+        null
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relkind",
+          "nullable": false,
+          "type": "\"char\""
+        },
+        {
+          "name": "relpersistence",
+          "nullable": false,
+          "type": "\"char\""
+        }
+      ],
+      "diagnostic": null,
+      "line": 2261,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "e796d791f7090e710829e44e72f5048fa05763ba2f87a5eb42f539463f83a6b5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a1f481561f9155448047737897183d26bc602ca9574791285da0b12cb6eeb1d6",
+      "collations": [
+        "C",
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        },
+        {
+          "name": "relpartbound",
+          "nullable": true,
+          "type": "pg_node_tree"
+        }
+      ],
+      "diagnostic": null,
+      "line": 72,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "e7eec07ab53951f8224c928c7747c311f17a0ab5a7397be38c361dab16c67b5e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b4ff3207f3d7df35cd239962bf2bf95ae9338f06f29351522d4864098d7327c5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 963,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "e8b06becdda70e40a86258edfa395c67d1b3923ece323752ada12afc284f830c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4c0c98c97cdb0f2f8d4169c5088599d5644bb46241e2c6cec67d6b9caf01cb56",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 322,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "e94cd945b1c433d517da5e7f3ffa8511bb030b7f0f16ebf4cdb0cfb23e554a4e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d7c30107cfa896320f254b55991b6b93848ae5e59bed7ec86d3c4d135a92a8a8",
+      "collations": [
+        null,
+        "C"
+      ],
+      "columns": [
+        {
+          "name": "oid",
+          "nullable": false,
+          "type": "oid"
+        },
+        {
+          "name": "relname",
+          "nullable": false,
+          "type": "name"
+        }
+      ],
+      "diagnostic": null,
+      "line": 374,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/type_sanity.sql",
+      "sqlSha256": "eafd89d3f8e5c6370a8cb4cea8fa8dbedc1ae54f337259c40b7c1ab853e4f164",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0711b6b31370cf9d0ff0df1cf8476827ca5d3e68995104e7a9ee0020e791bb8e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 31,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/object_address.sql",
+      "sqlSha256": "ecaf133c0c6eba789bee9879aa4e93962a8557c288c26885a57af888c7031c78",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "330435aee934220d3786f346419b2444e6e93e0915d375d680770a457d1aeabe",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 59,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "edb4715ed5985d35f54409ee8c8f418836d85f9552090bf661e0a79d90ba735b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e6d370455a970afba699c2e9aacff16d4148abfd26de570331763902c5559c2d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 300,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/domain.sql",
+      "sqlSha256": "ee6290156a3b9375edcfbc7b05a7314e8efbbaccf042b418abfd4cb8ac19c674",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "63123298a55f8aca34eaf94abac096c24096b7358451e550dbcd35b227099bdc",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 100,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "f09b0ec243904fc3bc7fa5e7cd7561be5c7949ff1b000a55b897b33851011a78",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "118e6b83413ae1c531e490df67348e9c8d7bf7b40094c24e2b220606730ef92c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 392,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f10a08a54bd475dd9ac4b51ed50838189976d177afb284673380065863b13c3e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dd82ec01700c347c341897e3bf53ad75749734e456b633c2886b570fdb09e2b1",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 388,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f189d05ae758ff31af173221ee47be0f593b4e300403ec5385db8544728c696e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "584b4e26569670e2089fdc58bc63db6d12a005f1430d94363957ec94cbf2cbc1",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 541,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "f18eada564acbfbcc34106e6223d50c96aadf8dff5e203d1bc1d4a09e8a40a26",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "75857d39a019738ca9c75160aae1b10d9bec6ea83902b9a322c9c181b9b0c4cf",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3251,
+      "node": "AlterUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "f1a06279330527c1b394bdf9e5da9b8610fdab4060d70456eefc11af16c4eb24",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "428d383304689afa730ca4b1951a292523e4cfee704a92727cb1b568695cb908",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 364,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f1f548353e97315a0871c9c729483b4968343a792a292fa8fd2dc1709f77cba6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d601222880ed61f3f571829476fb187c006924adacb0e4b993fb40fe4c7494dc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 252,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "f7f8b9a3093c21a3d2e03a913eeec9981ce0f522671a5ec6192e472dce13c994",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bd0acdbaf48a36590beeb97fecc4a587dbb7489e7872acf1a398fc16b135ac4a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 405,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f87932e08f455892e2e72510c5329bdc30c6cc43346a334d0125b8688c193ca4",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "96ae95741efed1ac7f98a2a077b3ff751f7693e37eed512ac09e675ac31044d9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 142,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/regress/sql/event_trigger.sql",
+      "sqlSha256": "f95906b1f7aee264a620c8c10a1d5acd767cb4c274376eea41d548bf834e32af",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bb88aafd34f60944cd136fe30eefa3c8376ca13e69aa95accbf9aca75d690788",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 394,
+      "node": "DropUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f97738ff934fe67f5d44ee433e7d213094931a36d55530945908042abbbe1413",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2259830ba619935fee80bff843e80fe23258e3acf4fffe3cfd2fdfcfcd166e8d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3083,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "sqlSha256": "fa1486947284554c7b80008bf3d0936b338d4e5de091916a9faca534cfb6eeaf",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "81019d92c5f9c8c0b7b58559dea9db4f7eb8824e5b995db72eeaa32a76ac9c2b",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 116,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "fc048c318d333258a2265caa16f4ed04370e0d7b355040b3f6781b35ba32c2ea",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "80d552791eab852a7c9a638d2e931fd6d0a122afd79c48c55e81ba645d18f040",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "count",
+          "nullable": false,
+          "type": "bigint"
+        }
+      ],
+      "diagnostic": null,
+      "line": 41,
+      "node": "SelectStmt",
+      "priorDiagnostic": "system_catalog_snapshot",
+      "source": "src/test/regress/sql/namespace.sql",
+      "sqlSha256": "fc9e3d510c3abf81ab44ca07d04c8cbd0674f77e99192d1e45b993e450d2a622",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1ca3cea952f165555d7d5f4b626d255f2c6d3642ea3c6dbb2e7b78c40eca2f4e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 138,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/file_fdw/sql/file_fdw.sql",
+      "sqlSha256": "fcb37b7dccfb8668cca2ae2d48f499ec70f6c0c4e443047ab7bada100dec9162",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4964c1c8be455a801dd555df096217fc3406ece6da081488dcfad38170a1d003",
+      "collations": null,
+      "columns": [],
+      "diagnostic": null,
+      "line": 252,
+      "node": "LockStmt",
+      "priorDiagnostic": "transaction_control_environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "fd9805bd55b499b4da825ea54a951d2658fa57fe03dff7bdff7453bc799e16e9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7440f494dd4318347437daa3f48f06801a0162e3184134041c573700347a8fc6",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2069,
+      "node": "CompositeTypeStmt",
+      "priorDiagnostic": "type_definition.catalog",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "fda63a7feb891af489e37e997cfd4ecac149a18656a0ee7ab0aa545c7c3eae2e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "540a87bcc36a3953bb0304a2428b08051a7f3fbf941457f660a1b412650c4f1f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3392,
+      "node": "CreateUserMappingStmt",
+      "priorDiagnostic": "foreign.catalog",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "ff97deb425180222c3d76cd806348e9967aead9efb7a9c673578b26474416766",
+      "status": "valid"
+    }
+  ],
+  "current": {
+    "counts": {
+      "invalid": 19878,
+      "unsupported": 8086,
+      "valid": 9421
+    },
+    "decisionsSha256": "98c6104c22eb38e2c113966214bc769b2501eac5b3eb884f18af2cd4604e821e",
+    "deferredByReason": {
+      "acl.state": 29,
+      "aggregate": 8,
+      "aggregate_item": 1,
+      "aggregate_query": 7,
+      "aggregate_representation": 3,
+      "alter_object.state": 12,
+      "alter_system.catalog": 33,
+      "base_type.coverage": 32,
+      "call_environment": 91,
+      "callable_definition.coverage": 188,
+      "cast_type": 998,
+      "collation_environment": 41,
+      "collation_version.state": 2,
+      "comment.catalog": 6,
+      "composite_field": 7,
+      "conversion.catalog": 48,
+      "create_collation.catalog": 40,
+      "create_text_search.catalog": 42,
+      "cursor_environment": 13,
+      "database.inventory": 21,
+      "ddl_shape": 277,
+      "default_privileges.catalog": 26,
+      "domain.catalog": 55,
+      "environment_type": 61,
+      "event_trigger.catalog": 23,
+      "execute_into.coverage": 13,
+      "extended_privilege.catalog": 125,
+      "extension.catalog": 101,
+      "foreign.catalog": 147,
+      "foreign_table.catalog": 100,
+      "function_signature": 1213,
+      "geometric_input": 5,
+      "group_by": 1,
+      "guc_catalog": 23,
+      "guc_name": 3,
+      "handler.catalog": 16,
+      "index_environment": 1,
+      "index_maintenance.state": 35,
+      "language_routine.catalog": 86,
+      "lateral_source": 11,
+      "literal_input": 152,
+      "load.session": 6,
+      "maintenance.catalog": 17,
+      "materialization.catalog": 91,
+      "named_function_signature": 24,
+      "object_address.catalog": 81,
+      "object_drop.catalog": 4,
+      "object_owner.catalog": 82,
+      "operator_object.catalog": 55,
+      "opfamily.catalog": 107,
+      "ownership.state": 34,
+      "pg_scalar_operands": 71,
+      "plpgsql.creation_catalog": 494,
+      "plpgsql_dynamic_sql": 11,
+      "plpgsql_local_type": 8,
+      "policy.catalog": 1,
+      "prepare_type": 4,
+      "query_materialization.coverage": 24,
+      "recursive_body_with": 1,
+      "relation_alter.catalog": 4,
+      "relation_settings.catalog": 1,
+      "relation_source": 1,
+      "rename.catalog": 83,
+      "replication.catalog": 114,
+      "role.catalog": 242,
+      "routine.default_operand": 2,
+      "routine_drop.catalog": 83,
+      "routine_property": 4,
+      "routine_property.state": 22,
+      "routine_signature": 67,
+      "routine_utility_execution": 4,
+      "rule.catalog": 2,
+      "schema.environment": 28,
+      "schema_move.catalog": 34,
+      "security_label.catalog": 23,
+      "sequence.catalog": 2,
+      "set_returning_select": 9,
+      "statistics.catalog": 3,
+      "structured_type.coverage": 24,
+      "subquery": 1,
+      "subquery_correlation": 1,
+      "system_catalog_snapshot": 53,
+      "system_view_snapshot": 13,
+      "table_function_call": 38,
+      "table_function_descriptor": 1241,
+      "tablespace.catalog": 15,
+      "textsearch.catalog": 31,
+      "transaction_control_environment": 6,
+      "trigger.catalog": 1,
+      "two_phase.inventory": 17,
+      "type_catalog_missing": 521,
+      "type_definition.catalog": 130,
+      "unknown_string_context": 2,
+      "window.declarations": 7,
+      "window_query": 41,
+      "with_recursive_dependency": 1,
+      "xmltable_input": 4
+    },
+    "parserSha256": "0acbdffa90db0829357d782cf0ce100a14fc3fce86795317e3dafa1c894a3d9b"
+  },
+  "inputs": 37385,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "prior": {
+    "counts": {
+      "invalid": 19878,
+      "unsupported": 8384,
+      "valid": 9123
+    },
+    "decisionsSha256": "85175bcc86601a4f45eb304dc6d9fdc78a58d93a9ebbcd7a88131b3ad14d5051",
+    "deferredByReason": {
+      "acl.state": 29,
+      "aggregate": 8,
+      "aggregate_item": 1,
+      "aggregate_query": 7,
+      "aggregate_representation": 3,
+      "alter_object.state": 12,
+      "alter_system.catalog": 33,
+      "base_type.coverage": 32,
+      "call_environment": 91,
+      "callable_definition.coverage": 188,
+      "cast_type": 998,
+      "collation_environment": 41,
+      "collation_version.state": 2,
+      "comment.catalog": 6,
+      "composite_field": 7,
+      "conversion.catalog": 48,
+      "create_collation.catalog": 40,
+      "create_text_search.catalog": 42,
+      "cursor_environment": 13,
+      "database.inventory": 21,
+      "ddl_shape": 277,
+      "default_privileges.catalog": 26,
+      "domain.catalog": 55,
+      "environment_type": 61,
+      "event_trigger.catalog": 23,
+      "execute_into.coverage": 13,
+      "extended_privilege.catalog": 125,
+      "extension.catalog": 101,
+      "foreign.catalog": 265,
+      "foreign_table.catalog": 100,
+      "function_signature": 1213,
+      "geometric_input": 5,
+      "group_by": 1,
+      "guc_catalog": 23,
+      "guc_name": 3,
+      "handler.catalog": 16,
+      "index_environment": 1,
+      "index_maintenance.state": 35,
+      "language_routine.catalog": 86,
+      "lateral_source": 11,
+      "literal_input": 152,
+      "load.session": 6,
+      "maintenance.catalog": 17,
+      "materialization.catalog": 91,
+      "named_function_signature": 24,
+      "object_address.catalog": 81,
+      "object_drop.catalog": 4,
+      "object_owner.catalog": 82,
+      "operator_object.catalog": 55,
+      "opfamily.catalog": 107,
+      "ownership.state": 34,
+      "pg_scalar_operands": 71,
+      "plpgsql.creation_catalog": 494,
+      "plpgsql_dynamic_sql": 11,
+      "plpgsql_local_type": 8,
+      "policy.catalog": 1,
+      "prepare_type": 4,
+      "query_materialization.coverage": 24,
+      "recursive_body_with": 1,
+      "relation_alter.catalog": 4,
+      "relation_settings.catalog": 1,
+      "relation_source": 1,
+      "rename.catalog": 83,
+      "replication.catalog": 114,
+      "role.catalog": 242,
+      "routine.default_operand": 2,
+      "routine_drop.catalog": 83,
+      "routine_property": 4,
+      "routine_property.state": 22,
+      "routine_signature": 67,
+      "routine_utility_execution": 4,
+      "rule.catalog": 2,
+      "schema.environment": 28,
+      "schema_move.catalog": 34,
+      "security_label.catalog": 23,
+      "sequence.catalog": 2,
+      "set_returning_select": 9,
+      "statistics.catalog": 3,
+      "structured_type.coverage": 24,
+      "subquery": 1,
+      "subquery_correlation": 1,
+      "system_catalog_snapshot": 127,
+      "system_view_snapshot": 13,
+      "table_function_call": 38,
+      "table_function_descriptor": 1241,
+      "tablespace.catalog": 15,
+      "textsearch.catalog": 31,
+      "transaction_control_environment": 46,
+      "trigger.catalog": 1,
+      "two_phase.inventory": 17,
+      "type_catalog_missing": 521,
+      "type_definition.catalog": 196,
+      "unknown_string_context": 2,
+      "window.declarations": 7,
+      "window_query": 41,
+      "with_recursive_dependency": 1,
+      "xmltable_input": 4
+    },
+    "parserSha256": "cdf49e1ac8ab1905cfc324a38730e87cf855052e06e9a2e208104a1cc7f2fcd2"
+  },
+  "resolved": {
+    "valid": 298
+  },
+  "schema": {
+    "tables": []
+  },
+  "unchanged": 37087
+}

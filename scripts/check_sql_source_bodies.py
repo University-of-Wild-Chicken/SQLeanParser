@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit typed SQL-language routine bodies and their public static contracts."""
 import argparse
+from sql_family_context import invocation
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -58,7 +59,7 @@ def replay(binary, item):
     path, index, line, sql = item
     report = typed_script(binary, sql)
     status = report["status"]
-    initial = {}
+    initial, conditional = {}, {}
     if status == "typed":
         (item,) = report["statements"]
         ast = item["ast"]
@@ -82,12 +83,18 @@ def replay(binary, item):
             assert printed["definitionBody"] == item["definitionBody"]
             initial = {"source": result, "canonical": printed["static"]}
             result = result["bodyAssurance"]
+            if "familyContext" in result:
+                caller = invocation(result)
+                assert result == printed["static"]["bodyAssurance"]
+                conditional = {"familyContext": result["familyContext"],
+                               "invocationContract": {"contract": caller["status"],
+                                                      "diagnostic": caller["diagnostic"]["code"]}}
     else:
         body, result, stage, canonical = "rejected", {"status": status}, None, None
     return {"source": path, "statement": index, "line": line, "sqlSha256": hashlib.sha256(sql.encode()).hexdigest(),
             "name": name if status == "typed" else None, "body": body, "contract": result["status"], "contractProfile": result.get("profile"),
             **({"definitionBody": stage} if stage else {}),
-            **({"initialCreationContract": initial} if initial else {}),
+            **({"initialCreationContract": initial} if initial else {}), **conditional,
             **({"diagnostic": result["diagnostic"]["code"]} if result.get("diagnostic") else {}),
             **({"parseError": report.get("diagnostic", status)} if body == "rejected" else {})}, canonical
 
@@ -236,7 +243,7 @@ def compare_creations(binary, sqls, states, records, catalog, rows):
         else:
             status = "unsupported"
             comparison = {"status": status, "diagnostic": {"code": "sql.inline_registration"}}
-        if row.get("diagnostic") == "routine_polymorphic_invocation":
+        if "invocationContract" in row:
             # The implicit fresh-cluster registration and the explicit
             # snapshot must independently reproduce the same pg_proc row.
             fresh = row["initialCreationContract"][form]
@@ -244,12 +251,13 @@ def compare_creations(binary, sqls, states, records, catalog, rows):
             assert fresh["stage"] == result["stage"] == "sql-creation"
             assert fresh["status"] == status == "valid" and fresh["outputRoutine"] == observed
             assert fresh["profile"] == result["profile"] and fresh["evidence"] == result["evidence"]
-            body = dict(fresh["bodyAssurance"])
+            assert row["contract"] == fresh["bodyAssurance"]["status"] == "valid"
+            body = dict(invocation(fresh["bodyAssurance"]))
             # The invocation judgment and explicit creation catalog remain
             # unchanged. Compare the conditional type derivation separately.
             obligation = body.pop("staticContract")
             if form == "source":
-                rendered = row["initialCreationContract"]["canonical"]["bodyAssurance"]
+                rendered = invocation(row["initialCreationContract"]["canonical"]["bodyAssurance"])
                 assert obligation == rendered.get("staticContract"), (sqls[index], obligation, rendered)
             assert obligation["kind"] == "polymorphic" and obligation["stage"] == "conditional-sql-body"
             assert obligation["conditions"] and obligation["obligations"]
@@ -263,8 +271,8 @@ def compare_creations(binary, sqls, states, records, catalog, rows):
             if form == "canonical":
                 assert family == row["initialPolymorphicFamily"]["source"]
             assert body == result["bodyAssurance"] and body["stage"] == "sql-body"
-            assert body["status"] == row["contract"] == "unsupported"
-            assert body["profile"] == row["contractProfile"] and body["diagnostic"]["code"] == row["diagnostic"]
+            assert body["status"] == row["invocationContract"]["contract"] == "unsupported"
+            assert body["profile"] == row["contractProfile"] and body["diagnostic"]["code"] == row["invocationContract"]["diagnostic"]
             row["initialCreationContract"][form] = {
                 k: fresh.get(k) for k in ("stage", "status", "profile", "evidence", "diagnostic")}
         else:
@@ -432,6 +440,11 @@ def main():
                   "contractAndNativeCreate": dict(sorted(Counter(
                       r["contract"] + "/" + r["nativeCreateSqlstate"] for r in rows).items())),
                   "differences": changes}}
+    contexts = [r["familyContext"] for r in rows if "familyContext" in r]
+    totals = Counter(c["policy"] for c in contexts)
+    totals.update({k: sum(c[k] for c in contexts) for k in ("count", "admitted", "refused")})
+    assert totals == dict(uniform=68, partitioned=22, count=678, admitted=621, refused=57), totals
+    report["initialFamilyContexts"] = dict(totals)
     declaration_only = {(r["source"], r["originalStatement"]) for r in rows if r["body"] != "typed"}
     expected = {("contrib/amcheck/sql/check_btree.sql", 74),
                 ("src/test/regress/sql/create_function_sql.sql", 141),
@@ -446,6 +459,7 @@ def main():
         args.report_json.parent.mkdir(parents=True, exist_ok=True)
         args.report_json.write_text(json.dumps(report, indent=2) + "\n")
     assert not changes, changes
+    print(f"Conditional SQL body contexts: {dict(totals)}")
     print(f"SQL creation comparisons: {dict(registration)}")
     print(f"PostgreSQL 16.15 CREATE validated {len(rows)} source and {len(rows)} canonical forms: "
           f"{report['definitionReplay']['sourceSqlstates']}")

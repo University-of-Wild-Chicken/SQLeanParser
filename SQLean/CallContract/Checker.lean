@@ -16,7 +16,7 @@ private def definitions (profile : Profile) (catalog : Catalog) (reg : Registry)
       · subst x; exact head.down
       · exact tail.down x member⟩
 
-private def checkRegistry (profile : Profile) (catalog : Catalog) (reg : Registry) (fuel : Nat) :
+def checkRegistry (profile : Profile) (catalog : Catalog) (reg : Registry) (fuel : Nat) :
     Except Failure (PLift (RegistryValid profile catalog reg)) := do
   if wf : reg.wellFormed = true then return ⟨⟨wf, (← definitions profile catalog reg fuel reg.definitions).down⟩⟩
   throw (unsupported "call_registry" "Require schema-qualified definitions with distinct concrete IN signatures and a declared search path")

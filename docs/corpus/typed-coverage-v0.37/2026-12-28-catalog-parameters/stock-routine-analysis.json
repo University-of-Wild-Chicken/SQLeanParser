@@ -1,0 +1,937 @@
+{
+  "assuranceChecks": 380,
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "calls": 62,
+  "driverSha256": "f333e3928e6adab8747eef47d8cfb9e0824d14985109ba2b65ca7b9c272dd765",
+  "observations": {
+    "0f38d44fc75d4c3e11b601305d4796ece1f98b9e1b2efe0c07469da60c2c6871:1": {
+      "outer": "42883"
+    },
+    "121f7b50fa346d974fac6b4ff33df98043d7a5ccd61a6d494cc34456212a09ca:4": {
+      "outer": "42883"
+    },
+    "1509ee1846225551168a2b8a1389e9ae2ed6634e3945147d2e8919f7070022cd:1": {
+      "inline": "42704",
+      "outer": "42704"
+    },
+    "16d30270859c8220e2956cca7dd2a3d9a566d1eb97a4bce1701db27969d115c4:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          25,
+          23,
+          23
+        ],
+        "name": "rum_page_items_info",
+        "result": 2249,
+        "setResult": true
+      }
+    },
+    "192412b2ab3379bb5c6ed5e7865c7bf8357fe5087782a7d92c1c2290441840df:11": {
+      "outer": "3F000"
+    },
+    "192412b2ab3379bb5c6ed5e7865c7bf8357fe5087782a7d92c1c2290441840df:12": {
+      "outer": "3F000"
+    },
+    "192412b2ab3379bb5c6ed5e7865c7bf8357fe5087782a7d92c1c2290441840df:13": {
+      "outer": "3F000"
+    },
+    "1bd9b81420182d45fb7e96c202aa5bab8250574e0306b86ed5e0102b92f8beb5:1": {
+      "outer": "42601"
+    },
+    "1c40f701d5c86ed814a04a832f0f0cc9cefca4d877746f5646968141d8910211:1": {
+      "calls": {
+        "daterange": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "int4range": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "int8range": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "numrange": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "tsrange": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "tstzrange": {
+          "fields": [],
+          "state": "42P13"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          3831
+        ],
+        "name": "bad_span",
+        "result": 3831,
+        "setResult": false
+      }
+    },
+    "1dd128e3c816cdc1393e590642de8aaba78ff517111fc332be6a7f4fe8c46f0d:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          83
+        ],
+        "name": "f",
+        "result": 25,
+        "setResult": false
+      }
+    },
+    "1e1623af3994dae22b1aa888226989247d1daf8327eebf4fe2bcbee4d44a89a0:1": {
+      "outer": "3F000"
+    },
+    "27826904baa27dc1a0894ad21c867dc4ede46738e18ddf0fe09c8e877bc1e09a:1": {
+      "inline": "42704",
+      "outer": "42704"
+    },
+    "313a5c3602a2c38073e3656dbead0f5cb279ca70a3ccb8ff627c7be753b98d39:10": {
+      "outer": "3F000"
+    },
+    "313a5c3602a2c38073e3656dbead0f5cb279ca70a3ccb8ff627c7be753b98d39:4": {
+      "outer": "3F000"
+    },
+    "313a5c3602a2c38073e3656dbead0f5cb279ca70a3ccb8ff627c7be753b98d39:5": {
+      "outer": "3F000"
+    },
+    "313a5c3602a2c38073e3656dbead0f5cb279ca70a3ccb8ff627c7be753b98d39:7": {
+      "outer": "3F000"
+    },
+    "313a5c3602a2c38073e3656dbead0f5cb279ca70a3ccb8ff627c7be753b98d39:8": {
+      "outer": "3F000"
+    },
+    "313a5c3602a2c38073e3656dbead0f5cb279ca70a3ccb8ff627c7be753b98d39:9": {
+      "outer": "3F000"
+    },
+    "331e868c4cacab72411141b405421a740bd76d36d6f31f68e74fc3bd6ba6400e:1": {
+      "outer": "42883"
+    },
+    "35ea87618de833808b1aaa43aba5e842565defca412e5eeb58a01777831b2c5c:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          1248
+        ],
+        "name": "f",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "4614dfd57eeb05058b2abb1a8753c34f4a6377b9017aae37040f821f3af1be58:24": {
+      "outer": "3F000"
+    },
+    "4832b20d9bac87247b10d5e75f77cd151e58650ac005c4addc286a95a7d407c9:10": {
+      "outer": "3F000"
+    },
+    "4832b20d9bac87247b10d5e75f77cd151e58650ac005c4addc286a95a7d407c9:12": {
+      "outer": "3F000"
+    },
+    "4923d3642605ef75b88f60dd69c1b557a020c2c4d1d1d18a41083349f94b5023:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "f",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "4d226f3384a80bdadfd53b7a390c5f01d204f4e1fcb339832ef4ee36542e0cb7:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          13530
+        ],
+        "name": "f",
+        "result": 13530,
+        "setResult": false
+      }
+    },
+    "4f1ca48c8d2e4767a5a0f4dd97fb149e1d22db52da62788cb92740ce936d3ea6:1": {
+      "inline": "00000",
+      "outer": "00000"
+    },
+    "5035d30376ad73bcb859cc9a9ad24a5b58bbf0aa37113dde021a609458346768:1": {
+      "inline": "00000",
+      "outer": "42883"
+    },
+    "5290f5a8693d826a778026d57f4d4466da8f1e5f546196f6cce3e7328c953bcd:1": {
+      "calls": {
+        "daterange": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "int4range": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "int8range": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "numrange": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "tsrange": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "tstzrange": {
+          "fields": [],
+          "state": "42P13"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          5080
+        ],
+        "name": "bad_vector",
+        "result": 5078,
+        "setResult": false
+      }
+    },
+    "534e1210586a9a76f436ecf7dea7396491bbb7f1e8b3565e5123ec95585c90dd:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          1009
+        ],
+        "name": "sqlean_opts",
+        "result": 3802,
+        "setResult": false
+      }
+    },
+    "56b245c03529aa2566176c85bc476c68fa57551c02eb841930a6749826fd2c1d:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "f",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "5b555c9389375f79c62beb345e6db8b6e5e0ed3a8c034381e9dcca431773df79:1": {
+      "outer": "3F000"
+    },
+    "641a712534e97a1af8203a7e8c994cba7aea773a4886ef7159fb23b1d13afac3:2": {
+      "calls": {
+        "initializer": {
+          "fields": [],
+          "state": "42883"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          25
+        ],
+        "name": "try_conversion",
+        "result": 25,
+        "setResult": false
+      }
+    },
+    "6f32f85674be5fce65cb082cd90b4d1b0bfcd8356fc7ade47b073e9c07af4af4:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          23
+        ],
+        "name": "rf_record",
+        "result": 2249,
+        "setResult": false
+      }
+    },
+    "6f6288b4947ed3367590c1fb6592ec495d1f743c7001588df6c51a8750a9982d:1": {
+      "inline": "00000",
+      "outer": "34000"
+    },
+    "7c42cde31eaa791c3e61516e5d967d46a7e09342b2cd73999f666fb17083637c:1": {
+      "calls": {
+        "-2147483648": {
+          "fields": [
+            23,
+            25
+          ],
+          "state": "00000"
+        },
+        "1": {
+          "fields": [
+            23,
+            25
+          ],
+          "state": "00000"
+        },
+        "2147483647": {
+          "fields": [
+            23,
+            25
+          ],
+          "state": "00000"
+        },
+        "NULL": {
+          "fields": [
+            23,
+            25
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          23
+        ],
+        "name": "lookup",
+        "result": 2249,
+        "setResult": false
+      }
+    },
+    "7d6fc80535ea3377b1af1159bfe5025fd0fc5e8e0ccc9b34fd66e3c352d5ce12:38": {
+      "outer": "3F000"
+    },
+    "7d6fc80535ea3377b1af1159bfe5025fd0fc5e8e0ccc9b34fd66e3c352d5ce12:39": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          25
+        ],
+        "name": "shadowed",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "83a534667ae18995f5aea4293babb5ec63e4abcab5fa7b4525ef262305f51373:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          1248
+        ],
+        "name": "f",
+        "result": 1248,
+        "setResult": false
+      }
+    },
+    "83cff6ddd905c329b2eeeca57bd429bdc22e9a5e96ebfffdac3a6e0e61f54432:1": {
+      "inline": "42P01",
+      "outer": "42P01"
+    },
+    "863b6f3ed707231da82d6d508e1170e981479c34b4b7c9d15fcd01c28cc0dd8a:1": {
+      "calls": {
+        "guard": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "no_changes",
+        "result": 2278,
+        "setResult": false
+      }
+    },
+    "87b57a3778619b122920a5a98e3f06940548ac23401dc98f6629dc030ff220d9:1": {
+      "calls": {
+        "daterange": {
+          "fields": [
+            1082,
+            1182,
+            3912,
+            4535,
+            16
+          ],
+          "state": "00000"
+        },
+        "int4range": {
+          "fields": [
+            23,
+            1007,
+            3904,
+            4451,
+            16
+          ],
+          "state": "00000"
+        },
+        "int8range": {
+          "fields": [
+            20,
+            1016,
+            3926,
+            4536,
+            16
+          ],
+          "state": "00000"
+        },
+        "numrange": {
+          "fields": [
+            1700,
+            1231,
+            3906,
+            4532,
+            16
+          ],
+          "state": "00000"
+        },
+        "tsrange": {
+          "fields": [
+            1114,
+            1115,
+            3908,
+            4533,
+            16
+          ],
+          "state": "00000"
+        },
+        "tstzrange": {
+          "fields": [
+            1184,
+            1185,
+            3910,
+            4534,
+            16
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          3831
+        ],
+        "name": "bounds",
+        "result": 2249,
+        "setResult": false
+      }
+    },
+    "87ee597b8c63b6dcc8db6fd2a8e4a11450e1f4b7bcab7022094320b155a805cb:1": {
+      "outer": "42P01"
+    },
+    "8df52bd5bcd64017f6464c68e8dbf47fca9e2fbba40decb5589b6795df2389fd:1": {
+      "outer": "42P01"
+    },
+    "8e0c72c13a388bfef7f21b2dcbc41a13f32972efa07390020437809943ce019d:1": {
+      "calls": {
+        "bigint": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "boolean": {
+          "fields": [
+            16
+          ],
+          "state": "00000"
+        },
+        "date": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "integer": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "json": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "numeric": {
+          "fields": [],
+          "state": "42P13"
+        },
+        "text": {
+          "fields": [
+            25
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          2283
+        ],
+        "name": "vary",
+        "result": 2283,
+        "setResult": false
+      }
+    },
+    "8ecf4c6df45766bcd4b922b26e27924ac1f8a5bb12e62ac449b0f8c40e82ec09:1": {
+      "outer": "3F000"
+    },
+    "912fa29d3eb14bf36ff1d3bc073a3204e457786c0b07992b3dba9dd4727b749e:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "f",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "936c247c56d3055f25237ba9edd453dea4c940f7bda12699f33407a19d8e3810:1": {
+      "outer": "42704"
+    },
+    "94cbbdb213ca829308ea1d9f6fc051c3df6f4d6ece459fadb2dba16ddef85158:1": {
+      "inline": "42704",
+      "outer": "42704"
+    },
+    "968a195c817e6061c4cc868e279c43ea2d1ce7089f84d663f7c77a6deb5dbe0f:1": {
+      "outer": "42883"
+    },
+    "9704af49fca4e3ba3ea49669e2701bbe9132a15f84148c429cb26a7b70d6d358:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          26
+        ],
+        "name": "sqlean_password_free",
+        "result": 16,
+        "setResult": false
+      }
+    },
+    "9b0f2db8c6633062a7dd469c9d57d8442257f526d271788d29db2bc4e054d364:1": {
+      "outer": "42704"
+    },
+    "9c69a0bc2bc2ec647d8b8ed49112c9514e6249b93c3e8ef305f2fb87529292a4:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "f",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "a60642121b65afd47d11fa55069ea4dd4bf12e70b6fe88cf31b671de16506c42:1": {
+      "outer": "42883"
+    },
+    "a712d0bebee4afaedab00722310c73c734a76c310acb6fdcdad9ac0bd2536957:1": {
+      "calls": {
+        "-2147483648": {
+          "fields": [
+            23,
+            23
+          ],
+          "state": "00000"
+        },
+        "1": {
+          "fields": [
+            23,
+            23
+          ],
+          "state": "00000"
+        },
+        "2147483647": {
+          "fields": [
+            23,
+            23
+          ],
+          "state": "00000"
+        },
+        "NULL": {
+          "fields": [
+            23,
+            23
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          23
+        ],
+        "name": "lookup",
+        "result": 2249,
+        "setResult": false
+      }
+    },
+    "ae151b20956acca4b59b70530c04bfc613bae10400aca266708cecd56f43a35d:1": {
+      "outer": "42704"
+    },
+    "b73e472478e6c9840ad9c5f51d14220377f5109b971882f3edf978ec7929db41:1": {
+      "calls": {
+        "guard": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "safe_return",
+        "result": 2278,
+        "setResult": false
+      }
+    },
+    "b90780f356b8a05dc69f2080f1f0b689f2b0d2a8bd383cef9caa18d866409916:1": {
+      "outer": "3F000"
+    },
+    "babe39bc24e2aed076fb763eb9def324ebcd11be9ec0698f8bf2ea3f3d9caa8a:1": {
+      "calls": {
+        "NULL": {
+          "fields": [],
+          "state": "42883"
+        },
+        "false": {
+          "fields": [],
+          "state": "42883"
+        },
+        "true": {
+          "fields": [],
+          "state": "42883"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          16
+        ],
+        "name": "f",
+        "result": 2278,
+        "setResult": false
+      }
+    },
+    "bcb19813b55757edc3b09bed067e4b0bdd274cbf80c42d0477cf8e20ddacf596:1": {
+      "inline": "00000",
+      "outer": "00000"
+    },
+    "bf588268c1d299708b61e08d91ee71f5e969729510e8f859e8fbe7e84e5aa4c6:1": {
+      "outer": "42883"
+    },
+    "cecbd272d30e5e57bb33e3a2ad781c25866c9a560dfe85d7c5e6f03e2f8b2819:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          10021
+        ],
+        "name": "f",
+        "result": 16,
+        "setResult": false
+      }
+    },
+    "cf07c6d6bc617b108891c3f270c069882af5e9e427e31bbbfdbdc19f43db604d:1": {
+      "inline": "42704",
+      "outer": "42704"
+    },
+    "cfa5836db586078db4b07b5d17c9528be12f663d1a8d69c2cea5578ae0de530a:1": {
+      "calls": {
+        "guard": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "plan_check",
+        "result": 2278,
+        "setResult": false
+      }
+    },
+    "db07057538a05dd7882d02df54e22216caad6e2ded0b45ee19e214f43e831866:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [
+          26
+        ],
+        "name": "probe_missing",
+        "result": 26,
+        "setResult": false
+      }
+    },
+    "db3be060648b491d239b6e3c107ad750d0f6ef8c4273330b70f1560e6131dc75:1": {
+      "inline": "42704",
+      "outer": "42704"
+    },
+    "dbe7eb183e5dacb99c94d0ab9ec918d9d1d517ce50eead7bd81fab628d9a734f:1": {
+      "calls": {},
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "f",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "e033e5469ab8de7a71efb289324db1277caf19681061638b3633918cec95cde7:1": {
+      "calls": {
+        "bigint": {
+          "fields": [
+            20
+          ],
+          "state": "00000"
+        },
+        "boolean": {
+          "fields": [
+            16
+          ],
+          "state": "00000"
+        },
+        "date": {
+          "fields": [
+            1082
+          ],
+          "state": "00000"
+        },
+        "integer": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "json": {
+          "fields": [
+            114
+          ],
+          "state": "00000"
+        },
+        "numeric": {
+          "fields": [
+            1700
+          ],
+          "state": "00000"
+        },
+        "text": {
+          "fields": [
+            25
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          2283
+        ],
+        "name": "single_col",
+        "result": 2249,
+        "setResult": false
+      }
+    },
+    "e553799e978445eec7dfed5e0d543ed25804f3baf99726f8d967d6515d2bbca9:45": {
+      "calls": {
+        "bigint[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        },
+        "boolean[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        },
+        "date[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        },
+        "integer[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        },
+        "json[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        },
+        "numeric[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        },
+        "text[]": {
+          "fields": [
+            2278
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          2277
+        ],
+        "name": "foreach_test",
+        "result": 2278,
+        "setResult": false
+      }
+    },
+    "f02243e8b502f3dcf67e56fec2a1300c90ddc4a044c8c05cd629d825e44ad240:1": {
+      "outer": "42704"
+    },
+    "f5cd232b931166a98c11b455e56ec4fae77b9a70001edd953ceaf20f8caadd00:1": {
+      "calls": {
+        "bigint": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "boolean": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "date": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "integer": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "json": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "numeric": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        },
+        "text": {
+          "fields": [
+            23
+          ],
+          "state": "00000"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [
+          2283
+        ],
+        "name": "f3",
+        "result": 23,
+        "setResult": false
+      }
+    },
+    "f622e54b8ea14af95fdffd7db0afd7f9d1bdeadcc44debfc8616deb17c2e1b6f:1": {
+      "calls": {
+        "show": {
+          "fields": [],
+          "state": "42704"
+        }
+      },
+      "outer": "00000",
+      "registration": {
+        "args": [],
+        "name": "p",
+        "result": 2278,
+        "setResult": false
+      }
+    },
+    "fc68e5a56829dac85a51d3aea27065b57aac4ea7e86abbd3951a7167366fc181:1": {
+      "inline": "00000",
+      "outer": "42883"
+    }
+  },
+  "observationsSha256": "b3d2451d84e1935d95855a2195f4e3f8a71b598b271a5ca3996d64b74bc88fd1",
+  "openStatementsSha256": "16105c93f004b0ee7a46fd6f8b73b9c8eb162cd3a3894f367d96c538090eac60",
+  "outer": {
+    "00000": 33,
+    "34000": 1,
+    "3F000": 17,
+    "42601": 1,
+    "42704": 9,
+    "42883": 8,
+    "42P01": 3
+  },
+  "pairs": 157,
+  "pairsSha256": "7322afd01ba2a79ea1be8289f50d94c0c9324b016f3a64f097e22dc1902f1f44",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "refinedByEntry": 8,
+      "resolved": 69,
+      "retained": 80,
+      "stages": {
+        "body/00000": 8,
+        "body/42601": 1,
+        "body/42704": 3,
+        "body/42883": 2,
+        "body/42P01": 1,
+        "body/42P13": 2,
+        "inline/00000": 3,
+        "inline/42704": 5,
+        "inline/42P01": 1,
+        "outer/00000": 24,
+        "outer/3F000": 17,
+        "outer/42601": 1,
+        "outer/42704": 7,
+        "outer/42883": 7,
+        "outer/42P01": 2
+      }
+    },
+    "fresh": {
+      "refinedByEntry": 8,
+      "resolved": 26,
+      "retained": 123,
+      "stages": {
+        "body/00000": 7,
+        "body/42601": 1,
+        "body/42704": 5,
+        "body/42883": 1,
+        "body/42P01": 1,
+        "body/42P13": 2,
+        "inline/00000": 3,
+        "outer/00000": 1,
+        "outer/42601": 1,
+        "outer/42883": 4,
+        "outer/42P01": 1
+      }
+    },
+    "rich": {
+      "refinedByEntry": 0,
+      "resolved": 0,
+      "retained": 157,
+      "stages": {}
+    }
+  },
+  "reviewed": 72,
+  "serverVersion": 160015
+}

@@ -1,0 +1,1963 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "changes": [
+    {
+      "canonicalSha256": "4cc1910b998f794219074f2d0e6f7bd00987a550b51758b14f699ae89b445291",
+      "collations": [
+        "default"
+      ],
+      "columns": [
+        {
+          "name": "array_replace",
+          "nullable": true,
+          "type": "text[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 681,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "01478d9ad0e3c28f617ca46144a09f194d4de8a5d21e69fec023b48b50da5283",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "33031deedc8bf0a68a48bce5b11b919b630eebb2ad1a0510e2ff955e3017baf4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 183,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "04ba0e131f0134171e62524d5e53c578c3174fbf9851d153a6180d2c87e1b671",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dd6f9d92f32a765a4ab46b1e3f97f52dd0ba4ba41488b51a5b13f0ba2d03e9a7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 126,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_role.sql",
+      "sqlSha256": "0507bf72e4ccd996fd846ebf778b9b2e5512a9358a5a8e506d1eb1a80fbed98d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "86b2c8afe1798a14fb854d9f1a67b165a96d7c7923541887fb39a0d4fbf8f638",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2093,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "05ff559c7b449b7bdd75cc3cdcaac9f8e1d0096cc33a7ee00183cb27256623de",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1157fd4b8519e9ed7fee3183b67f7d78cba29a8c41a8bfc9711604f0b8b6e7cd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 22,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/sepgsql/sql/alter.sql",
+      "sqlSha256": "06f958ba7ad3c0840a3f561a990cd3efaef5407e291ed26b6fd3ebdf92901330",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "95098c835e07d91fe1245915ca513705a4e8925533b0192fc97e1e32cfda03dd",
+      "collations": null,
+      "columns": null,
+      "diagnostic": "select.range_argument_order",
+      "line": 869,
+      "node": "SelectStmt",
+      "priorDiagnostic": "table_function_call",
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "08c5964daf6966bd6b926e7802b56db67eb08e8ef5770ba6a472b038d9c41375",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "0bb13f85c2be2b9c52ebb1ca92eebe08bbbb6af326f630b429fb3c30362a858d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 35,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "0bb13f85c2be2b9c52ebb1ca92eebe08bbbb6af326f630b429fb3c30362a858d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8ddc1fd818f93f9b9b2d1cec283dfc73e992b972297c15be068012e21d271ff0",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 148,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "0d24082551dcd4c60dbabc9976ae073601b08b9a7e71c438e500e3f5fceb9a52",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "089adb478ac79ae0e192d04c0c40a765487a6b9dec5a96e368d3f50c01a10bee",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 215,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "11a5e432a829418a7d5748a40372fa5467a027b5ab593d06e8afe12f9c27311a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1b44aee3c33198095abc94ef148a26794ff563d43b1a483cad0a5b2da4844d4f",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 155,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "144097633e282e528c6412a49d40849951d3c2de19a1cedab9d352e39bfd9164",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "478830e814e880bf8a6ae6664f354d4c1b8d51a7946e265f90a5b6755be4209d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 226,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "160dbf14a342e9449973a09b8f6ce2972aa11ae262a8cd5b2454cc739296f5ab",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e5788a0a68bfdd938a19313b12917d2d077d07000344bdecb89bc011b1e2221b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 10,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_pg_dump/sql/test_pg_dump.sql",
+      "sqlSha256": "1a8b5bf7df3878bba40268c3b33c9cf8285fa349f3cd61b27de89972b928b130",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2d70aa3c5ad3b0c1c3fa82b0428d673df5d619ad37d0de1c758866063e893ac5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 9,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/seg/sql/security.sql",
+      "sqlSha256": "1b835478db094f4fd2657e05e60e94d16db4882601f2598508c9b4e44d397896",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2812ec539aba2aaa59941341b72be81c2d79e928bd0f9de4d9d7679a52593af7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1052,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "1ba3a104791b1fac65c1372091d6f0fb4a6bc36fa332b4efb305d9a3c809c8b7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9d63489bc5a0b9d799c37938aea52f60e0e36b7978a93cfa36d83b3d33effb44",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 208,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "1d69b13732ea534864fae3ed454527c416322d98f737943bf101a06868d8c52e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "66bbe6cd6a421c8285f395e6200f0c2f38dc50fa552bf3a47f5c800e72a74ba2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2986,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "1e0ed95d5c78d1fcfd35c2f912f9a8a601ea81ee46d9cb5dcc5cc33ea8d0092e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "543ed9feeed8878652765814a4f935d72a1b6580771eb687e40e1111eb11d7db",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 175,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/event_trigger.sql",
+      "sqlSha256": "223e0bfea3014717fdeff4b1f7c4df3f22b79d0b72349313e7046a6c4cafe757",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b04e9de9d397b319e6b3dba6da5ceb49acb32a6c5a94c06dafb138ed4458d1ea",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1633,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_key.sql",
+      "sqlSha256": "2256b1d8ef1886f91626b2adbd09ffdffdb7214ccfcbdf7e19485a6709e4c52f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "7013696f3f09e3180d974e76dffe49adf284d2e8731c5fc77ca5bdd24a4a7791",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 23,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/sepgsql/sql/ddl.sql",
+      "sqlSha256": "22f4527c1f6dd51a41aa17efadbb93727cd5b14e3ca88d80e4e63b24d2d4c15f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1daa1a63fd8a5aaec6b610b859b0803bf8d4d174ef8472885493e37ec36a348e",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 156,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "25f244516c635a52ea0d4f87e765637831fc3b0b61bb3c534d5322bfda09d754",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d7a8b13b4af5cd624c936fddf4c2bdf25459aae220ed3806d5cead10abd67ef7",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 153,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "279a5bf87fe7c3bd606dceed9b36e6bc6c2dc1c2cc90975bea4d83a612c3e1d2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3acf1c2dc93c631e6e6bd323ecf565b8931b05eca946d01c882e69f017dd2b41",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 15,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/citext/sql/create_index_acl.sql",
+      "sqlSha256": "28ebbca28b36fbc34700f16c43e8ddfcb00a72f9cfe4904c4e2f44f2659d56f9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "892196e9f8543e2c254cd3ddd5d8eca0736c6baf3fc699190c2b22ae974b49a5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2981,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "29cab26adc71fa6908ce5708f4eca014bcd930ea00b34008eea6466e5f7411de",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3707faa1b4031559fc383da131f8fe22cf7a1564d349e94eb53ab2ed923ffee0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 13,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/object_address.sql",
+      "sqlSha256": "2aba3ad9013092cd2d897a4a8eb2bdd80c48a6cab49ce30548e65782e01c2e9b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2fea4d47d0b0af87d5d05a2fdaece924eea3dffd339c22394c953a4e934d2a01",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 11,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_function_sql.sql",
+      "sqlSha256": "2c468fad4d9506ae8fe514b50192f0c961c719613943458fb87fe98ca88daf13",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8b505597c994ffc1da1d59398f416ef75bbf689078ae924a2c1d162e4c4516bc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 227,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "2d039b87a7efb2af42d20f562831331739dd9aaedf45e48be660b7d574049ab6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "39ccd97a80fad6bd05adca6ed49454551bc68165a2be8ffccce53cbdecae826d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 331,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/earthdistance/sql/earthdistance.sql",
+      "sqlSha256": "317f66bc2dfd1e923159bf03ab9716826bf87264a4efee4230b3c1e81fed3b63",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "75456ae3cc79c5e341eb5b75ca5675b8e58faf8d9d91be5bf37044435d40cc8d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1603,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "339ead5cfe396e7205e494346c456c0fe4cd3ef82af3200b7e1af9bc52936ac2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "93a04da4d837d3d806ced784e6777677357ea713a3129bc8c8ef95150788b62f",
+      "collations": [
+        "default"
+      ],
+      "columns": [
+        {
+          "name": "array_replace",
+          "nullable": true,
+          "type": "text[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 683,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "340eb9f02b84dff8e78b1e6c6f86f8d1032987f3978cbfbc3ef3e7a8b5d311a1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d047f64f6e6b0fdf8ea454bdd8461a9b0ad0948353e418989e60b1c27a5dbde2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 232,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "344cc6c01a89791b42f9171ed7cd6bfeea8d2b667a6d5a73455a99ca525fe790",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9415050089faaee48d36d37d7667d8e8a1be54a94da3e3ada74f06831a042306",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 21,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/sepgsql/sql/alter.sql",
+      "sqlSha256": "36e11ce81f40b4e018369ab9563072b445fe0911a03a67794811b49c50f104b6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e934e7e99f5e07eb4399077b2009769cd84de55de796bfba03f73e626e424b5d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 160,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "373176845bb6caffe17d7552813c559cf8b5ae279a919f0ce02d5e114668df13",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "37fa9eaa3ad449dd3b6fda343254bd325085a150a42e904b12f6b85ccb141f88",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 844,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "37c57fb89c79118ad22b2571a1f6497701570727c62ed0a464b013fea1566bee",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "61ca2585a5639378f6b53edef4129f7c1a5794dcbb259bb9ea17379a1345c5c4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1604,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "39cdcd6fa4d3aef52a63d846e777d561393ae19b03f2ca3b36a9f52b1f31734c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fe0735c01c745711f1fb5ded789827a42066a0e8f2d430e44b99ba189d82feea",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 55,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/drop_if_exists.sql",
+      "sqlSha256": "3a1f9ca98d63ee919ce0ccf056394d123eb83baada0cf6d6d43d6bd423b6231b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f666af8bbe579b9fddc69f68e64eaaae42be33a310bc4ef6c547a9c442efb6f7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 977,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "3aa16177a6aa1ee8b809ffe3c6741cbbb9aa246783158b67e2075e3a7d08b9bd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "222300d8c4bee04fb4f91847e044f49240636fd73d54226e7651ef28eaf24ef3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 85,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "3c93740fd07b5874cdc429068dda505f1d91af177e3fb43748596019fdf72c90",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "03b12e6a5098eb3906747d50d59e3c3cef3f7425fb42234c0bd05a53ff33441c",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 158,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "3cdc390cbeaedb18f96600e83d6325d13110cbad86eab3fca9e136f7c61231a3",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "01b6ec456f874e2d08d37e46b1dfcebdc0f64558558b7948ce38627e9d7c347a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 204,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "3ee2a51e886a7897c5ed1759cefe294fb9c08960cd422d40b4fa59ede124ed9c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b7db944528ada28974b4a8509af21c32560ae01fd63ba27e35ef89fb064ecf4a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 173,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/event_trigger.sql",
+      "sqlSha256": "45046998f17a2d93109ce856e9bf98bf4a4d4546f89b72b5f703074d5d6c2263",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f93b14df5cb8a807410a73311148e9e2749b146e357b8e00f57440413bc2c1cc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 207,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "45b9f6a5c72e0c8075d0c84564fa80595d22f8777c827dc0d316769962e4b966",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "b17b4eb36b3a78d7e8f7bb2455c9af2b6ff264cb64f4b03f1fecdf61b2202a73",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 5,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_ddl_deparse/sql/create_schema.sql",
+      "sqlSha256": "45d1fe69fca5870484f2430be1d2266d4b07f500356d36c7547b4a53b0689834",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "69fc022aab8a8fc2b6cca57e215ae0d7dc0c3dbdc29642217e21df2f5b231b64",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 260,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "48b72639aa6d0b5c136a935ac1ba48511fe81d399f9ccd7c43ce370b673b2995",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "752ba4644b3dcbad80ceecbedf4d0098d9a431f482aef44cea2be9985a0976c5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 217,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/guc.sql",
+      "sqlSha256": "48c402cb08c789922ddfaa8aa01f978d35c357b841884567c6dece360ba5869a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "613151ab9b1eec5b72d33a1b78aeea2db7479686483fe942fef4a6c1b3380ec0",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 159,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "4983cd80a42577071c01be226431b4495a280831dff5ec354171466c5594ba9c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5c8cb63be902e8f71667d5c628563184ec865462bc566c40dbc2ca052199ef82",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 29,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "4e314205625244febcaea4a54f20a65f1e5b5eb0044d9fecdac3405a0c2ad49c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "191b501f6ae667ff19aad5050a6dde347a9b20b4c1f932a272b299525e080d1b",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 144,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "4ee851cc4612ae9fb7281d2d0c18d978f865acd7f474f0c89369569454c660a1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1ba0cea530c412e4a156a5fdfb6feaf421b5a76b110572613032bb0d2ac20fa7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 158,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "4f13f7144871f5608c28bfae16eacabc18c660aaa4540cf7766ef91bc1f543e0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "69ab097b1128bfd222220766525855673e340e0964c55f8d9ab0447f5eb02ee3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 707,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/multirangetypes.sql",
+      "sqlSha256": "52da767ef59ff39bcffe3a6c9e77a213117b3447ae6a65e4916ae767ba29f8b8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a4af4c8ff69e6b02b639080072144353e086bf69ff0db218e8680df18102b5d2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 56,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/namespace.sql",
+      "sqlSha256": "56e79640b7a7a3fdc9b72c202ac50afc9db4b2f80c1ffc335c18eb032327a1bb",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "19c4569dbd4a3fa0c0117ab9a25e7308e0d1bceded7f78a31d888584070e826c",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "{{3,4},{5,6},{1,2}}",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 285,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "5e14a813f229746bd63f70115f3499b752c1c79fc7b6cff2a0c828e6c106bec6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "329e8dac46ec66338c3df592b0b6530b11b04b29cb79d6c3844cb25c35b0b9ec",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 12,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/lock.sql",
+      "sqlSha256": "5f0d9c6c6889378af4f6a5e8f90049f6c998d62140f8ab1e5d54f01e5ac8358d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6ef38138ec6750a12f8f14ec1fee00e68caa70ad0e624b71d2d49f7529408274",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 174,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/event_trigger.sql",
+      "sqlSha256": "5f2bd6c9fd309c2c5e84ae088d07bce66199d4297e5327f7f2d6f64552e94cf0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "cc40094d793f0c26840371e08741b32a70466b652c94b5add82c2607223a01b2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 225,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "5f8628af86c443ee1a8743008141b0dd7579c81b690b9b5a94a113ca544ca4d0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8edee9ae6b14f76c6f273f2b09e7bc09802f9da32574a7080f03339e06b8fd2c",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 143,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_role.sql",
+      "sqlSha256": "60a56384a93525270638149b78b56d2692d59ab4c381872377c15159dd4f2c78",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4ed38885069c22ec197af1b7f457fae570a4deb4a606527772f8980fab8c23a2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 35,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "60ad89330f557ed1446ff609e8a2364889554223df0538214adf8b1aef9cb643",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "400d4d0b19c4ef13e7a9f45875e5b71dabf563b634cf175341c9fb27f7573e46",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 9,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_ddl_deparse/sql/create_schema.sql",
+      "sqlSha256": "60bfebe4c85c00afef2de98ab3a98258fea313fe0d0d7a4e50df4e38c87975f7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4d2f63ed3559a8ddc83e10943348922f7bfec8d07541010b15623b13ccdbd2b4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 206,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "61637c984ec07f041a940a4f11129e7df2a178d4c7f4bb56947be138752de517",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fa1c88f2abc522d12ada92448cdf7723101f9a30ce573a3bdb50c1927220deff",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2960,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "62650c6cfbe72609190bb7c66fb7e6e7ef0fa21f6c3dee470ae25d58d663e7cd",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5d13d2b9647e7add0ceea00ce3612ba2ff22f844fb1be7d9e3f83b41db072c06",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 77,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_operator.sql",
+      "sqlSha256": "63cbb775d8e2dac89e44d076667e1a8f592ed45ee116d855c6d1c6dbbe2ef3ca",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "033371476cd1855daf96d2e96e1cc1be5860709dff9f5d0790be125aa8eafeb6",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 156,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/tablespace.sql",
+      "sqlSha256": "64abe0c30581439f9b79a78f0bcf9c48e8145d30b102b987c347e22792b724b6",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "67630e9639c522b39e61c824fa4aa869d8cd30813d760e7e8ceb3a13e34183e0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 103,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/dblink/sql/dblink.sql",
+      "sqlSha256": "67630e9639c522b39e61c824fa4aa869d8cd30813d760e7e8ceb3a13e34183e0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "08bc3a05e4bc6359cb6fe019d8efb52ffee5cd809c5d450951181eccb779c4d0",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "684aa2a6b5f6e9e803297daee4a032a528cae9ac2ed7d5422d71b0f3a43cade0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e4ae13dfc0d575b39d03ff975da9baf76f7bef45cda3e82b58575f8130bf4711",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 30,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "690f8ce6b4010976f5ede30ddb03503a7506a8021fe6f648d3204e117f30d309",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "52d297a9ace76c6c021b484f699beb6b402ce7b1fb1da6bd48fbf4397713d2eb",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1499,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "6aff8430b2068a3e5ae79843a183026eaaccec4c0783cc818acadf4e18d07432",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0e5602bd3b4b3dd96d1ebc0ed74ba0625abca9e0a026b158fe1acf12878e9616",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 225,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "71d32e3ed92e90752e6001616d2b3f50350918f56e0f36a3dc41f87e037e8951",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "628f664f638a73e87b75774ddadcd47f33fe204fac835c69cefd8bb977762619",
+      "collations": null,
+      "columns": null,
+      "diagnostic": "select.range_argument_order",
+      "line": 868,
+      "node": "SelectStmt",
+      "priorDiagnostic": "table_function_call",
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "7a8851b5a09e30abb368ca2d79bf5ae1a808241736e4ac2ba9f12ec28280849f",
+      "status": "invalid"
+    },
+    {
+      "canonicalSha256": "1bf70337e9e85e08a44b477d2ce188c0063facc3cbd3be11ffabe51e36a73311",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 49,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/matview.sql",
+      "sqlSha256": "7b7109c7cae0f609cc554cd09e6e453d498bc5a39586a134b2da741a95277203",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d8129b06b5550a3cb790c72c5a5e29d4dd9fe59403637fb19cd59156d0a9b39a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 330,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/alter_generic.sql",
+      "sqlSha256": "7bf6ae1f98e2b16b85a9c21b10ffa3d71a1bc33a518dfd47dfc63026227671d2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6dcd20d2f73f779bb5605b6cec59807e93a5388cbaa9eaf4d6dfbd4009f51704",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 222,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "7d964dc59abdec92b11b9f02048485936df842bfbd6eb272da3d7ec1d2f6c7c7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3a96a66f0d7aa08353181e26ee5cfc0030891c27bb773396bb62b7e942fb0379",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 80,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/dependency.sql",
+      "sqlSha256": "7df56e2535e73cacefb8c47254b7ed67232cdcdd0ab35d06504fe01b2709d3b9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "99879b27359d090257334dcc648a4ad915532ff3aef48e8d3e672e9c19795fa6",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/xmlmap.sql",
+      "sqlSha256": "7f6bacca02987d0e0b729dcb632d080e0a6582a78314e19084c03ccb5668aa71",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "1a9cf0ba92c95c1f3ed642de06767b9bf07c20e39990a229458b1c1f21663107",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1875,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_key.sql",
+      "sqlSha256": "7f744f65ae866e1058fe4b5b4bb909d376b302df03ed0fa62a3d33b184b0b4f2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d267f21416af24a3ea2d6ba7feaa6e35d4e573ba3ed18291b0313939934abeb2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 205,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "7ffdc735bdc1cea429573e1d4dd89009d69bd9cbb6a233519f6fcffb3d5a9964",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "43ef3f333bc459cd3c5ff3c86333aa5e6c61c38b9476bb01b95a35381fe7c274",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 15,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "826b7e5711ccdd55b1996fb25c0355841925d3fe2e07d70ae48c1e099422c623",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "102b68b4bc292a87c949e8f8bc6cf0475debd60840a68f6ed3e6836d5cecf0a5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 412,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "83ada6bc3151bc78a7e36c25745c3793a9cc9be4a4603b854274193c010ccf45",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2d134f917597ef0e6fdda4ec1e0b2e6ee011d8ca33c2e6ccf13a4977912bf6ce",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2189,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_key.sql",
+      "sqlSha256": "8477c6d31c7231a731e508f210f9a30120216489dbe29d1d454970197b7f164c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "64f3ed1c0ee40641fdfb699402dca118fcd147ea4ec6c75303d96dea9c1b14bc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2975,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "86e2c36945489fdd1ba100113aadc95a776d96dcad6fe4905ea0f10f8978021e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c3bde300168d182023513200d1b6933c0579066512f521b6f5ffc0cb7cf2cc49",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "array_replace",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 679,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "86f0945dbe11e21954e426bc5da2b496e9677be8ed20dcd21c3677e1cd02f8c8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c83a162424faece04e370349441a38fdcfd09f35f043a08ee4e5c65ad46e96ba",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1885,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "89191edabbe7e920518a951980eff112b121f0093edd0edae4ff7ea99e13e6d2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "2025a03009d9648365b2d7d2e738e00a0439e95a2e516f8807ac8274ea188734",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1747,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "8af44449e0417498b116d4462005724ba504e43c071468e6c07661ab1656b2ce",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "96cf4c36065c7aca413dc39e304408f77f2a2911688a28e6e2bd55a079f2620d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 13,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_ddl_deparse/sql/create_schema.sql",
+      "sqlSha256": "8bb86d3bd7fb9be62a8dc052d3b6e67d80572b4048267fd5f7b06918bc7a3cd8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6b548c2c3379e3a4a2e5bc2fab7b521ea183cd1d2ec2a6477a9d18d2acdcea2f",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "{1,2,3,4}",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 283,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "8fe725a73d78d070b95b7a62085e1b9284e6224547eba412a66acf0abd4b050c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bdf2e4c5d15f2ebe3b6ad135bee015cd9b40cd24ac2dafcf6b45eba5c9eff43f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 188,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_table_like.sql",
+      "sqlSha256": "90229b21d1bfa2660b1b293eecf7c531ef23bf4bb9c50d6a33c1709b99e8538f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3639e9d426069f022d244f512c86482e852cdc5953182e4ea4514634f5464fd5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 509,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/psql.sql",
+      "sqlSha256": "916cc4c146014109fb429cddef228e520b71b8ed9de00d6c4e80e76cdb4ec36b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "19bc0ca460972f7907577af8a716c999ff033b38f94b9fbb076df68b323b621f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 771,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/indexing.sql",
+      "sqlSha256": "91db240f4525ccfe63b1f0388c9d48ae9b3e21ad45b1102e44c600ae39b3832d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "235636adccc86b635fc59479970c86e8da54c497d92098f93fb5c6c7df15e6f7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 7,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_ddl_deparse/sql/create_schema.sql",
+      "sqlSha256": "91fe7d194740f1cf87e003c8d1245e410885d217466234a3f5d463bed46a2726",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "54bdeef1b7a410f7327dd99c50fb2153369f7f4a7aaddf0fbe3dccade7f0a87d",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1709,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_key.sql",
+      "sqlSha256": "9583da402ba36b97e306eb8f24c9138a257d7a29958d77dc0684a121eead0483",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e9ee8430fcc27f76743e58e5881e8a5d7bbcf90ac9a8d43f4076f5a7fa45c687",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 75,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/dummy_seclabel/sql/dummy_seclabel.sql",
+      "sqlSha256": "95da5456cc741576741fa553bc2d172af95d8f4dc49c959bea29482c17fad862",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4b9b682a0c6c47dd38e333fbbaa7eff83559f6ea589105801864818c678c1562",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1211,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_index.sql",
+      "sqlSha256": "9e40f4e33a0353e0741efca42413c472f61194aa3b6f5112ed24ac25ae0da427",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3023daf9eb16d9974954db264d45cd3f02e3e44dccf3a0ee43a3a63c0d42876e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 978,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "9e4a8a3e241cfec7c8452420cba19ea76a77d622804428ba5054c7b69e48c32e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a5c3647d62332b32eb47a79fbfd7c4ba835071751d7dbad6224f4ac35b83af0e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 357,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/collate.icu.utf8.sql",
+      "sqlSha256": "a3419a48994fd13a668befcaab23c4d0d7e9e08e6e6a9093effb3c85b7e953d9",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a548e63458bfbfc55842482ae443b18e9fbad1b3cd6fb3ab47691a64b5a46cdc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 218,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "a548e63458bfbfc55842482ae443b18e9fbad1b3cd6fb3ab47691a64b5a46cdc",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c2a7fb5f2f01315e4aa98d0722e73b156dff87cb4c6e29494b80c68bd8e8b189",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1051,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "a9237e00b8047740f08129db4b596a304fc693409cbf05010dbebcac542f4f96",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e62eed2bbc64774543fa47d081eba1d39e74c18ba19374c71976b5d827a890cf",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1572,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "aa046c37a46f610c7de55e64911bb51d26c137ea30867a19006e82445670b1f1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "86b2c8afe1798a14fb854d9f1a67b165a96d7c7923541887fb39a0d4fbf8f638",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1886,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/alter_table.sql",
+      "sqlSha256": "abd671c2ce40c1c6c4c023a550099428f00cf8a2b9e9c8bd1cf34554791d676d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "61c02a4e3d5d27da08f0c226d2edcbef8ff4254ad8edb94f3cd800c8eaa9f52f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 194,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "ad435fc0f5a80dda66c5a87cc8030052435cff7ef5d6a0cd5d8fe3a6b4ad2e88",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "c3a1e7ce15f1be8cb7711e8c783b2671618f2bac074fe72d4a92f3a5e0d8b92b",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1200,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/psql.sql",
+      "sqlSha256": "b26e646ef7f0bfef8e50df15799c60e5d6211c9c837ab406be0330b14ce15f5c",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ff33f5df8e56478f0547091c2b1e5f91f95ce25eed9a42749da6d043af6e14a2",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1775,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_key.sql",
+      "sqlSha256": "b2b553b2890af31c402e7de175fd51011ef1d36520acb490ac40ec8c0ec84495",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6489069bca0b9ddc39f9449da92186fe7ecf0f70b8102cd5bcf14c32d46ba086",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 300,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_data.sql",
+      "sqlSha256": "b3ae4846523f82fc77644b03bdd390635c9686eff602c634ad747575a2d8283b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "be510810d2b311b93c586974b2d30ff41c8286ecb4426ff7172d69cb79056d63",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "array_replace",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 682,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "b3af1cb434a5237f797f2956e5df5a7405f15fab9e18460df98b8cc32d088f6a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "297568587d74752a52945fc79094afaa8457f6b77969f9a48a5e4dac04dbf9fb",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 266,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/matview.sql",
+      "sqlSha256": "b4d03a27e8f7416a7f899773d45c9d6b1d5dd2e744f080cd05e5bb1a2c9b74b5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "dad18ed8563bb31c2db656f8bc6e258781b93c189d6a0b5d00b128b8b565d035",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1745,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/foreign_key.sql",
+      "sqlSha256": "b6eec6609d14b329e9880fc3c8f2d85d5ab1f441adde2a0b46bdbaee138478e7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bbfc5d3a8f73f20a500d75fd12194dc338115a41520a2067c64fdc9347f2caa5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1576,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "bc7ee4248e5798a7989fc27091fe40877b5e54b1178d5e10a8f93388580dd41b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "5ea07de6624f90c3f36d5d0a581802cb6d06ded2cb4669bcfcc6ea12d75e81d3",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "array_replace",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 678,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "bc95caec1fdb19e6a75b028fd839501bc9e1f0e1c85a112f4b72bb03ec6d396a",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "6d0ff1642b268ac23649323b6333d743f578760a31fd62df9b85ab9195a732b4",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 2993,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "bf8679076544ff83f818a313dbe32878f83bc8adf7305220991bb5c5441453f7",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f042b1f312ebf4eab3a071d5eb96364e47203252564c7cf1f74fa47823e1d0a1",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 22,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/select_into.sql",
+      "sqlSha256": "c42ce92875ba23cdce27de8bdbff675034c4e80c80944c02dd7f16ad44b6b124",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a21a66f5f97fe12e6beee6aabe86bfa25f0e4984cb373ee1ee47f3393b6709ea",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 209,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "c42ff6d88a3bbceae3a7612c0ffefd0fde4bb7c40348d1d119e9f60d0704aeff",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0afaed95d8705dcd18734b765742b988ce8b93f1355ac2c959f8b8c7cadf57bd",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 141,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/amcheck/sql/check_btree.sql",
+      "sqlSha256": "c629f15a97d49b3e4ed560e35094cbdab76dfe21b98af7bf925630ad338665a1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "725fb1fb53c26544263031cbd19290a85b8e95a6e6b6ddb8178471025c93ab94",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 6,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/fast_default.sql",
+      "sqlSha256": "c65a4296cd85ecdcd3db90c8370a97ca655d939619bdb3279c1001c7e38da34f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "10aa0d8bed49dde3fd17e33a393fa6a9e88b49eab661114ee183f551ea5b96e3",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 3012,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      "sqlSha256": "c6af9c2a6fc07420853863b9f1a4fda9ccdd3329845508794bdd7b3314f8b616",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "3da5686a1ce87065448bb34921eb0bd9ec58dcb0803378bcdde2d893651be37a",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1967,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "cc87ee2ff5a0e75dd484500e520496a2fb87f15f9dce3a9191bc1d7979e06172",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0b3fb74fccefd1f98207327f13389e7b83ec24c3c5070c832564dfd4874b087f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 57,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/namespace.sql",
+      "sqlSha256": "cdb95cd0fa46df11edcc8ff2f91a806fdf670b03473875a39141380c42eac1a1",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "502908b1f348caca4f1d9b5092272db8985c2d38a2fa835a1f91a2a374ee20a7",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 843,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "d152b46b6f7f32ff479e5978c1d58ad4dfa2fbc232b343a30e8ccd08a3d76d02",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "143c8b96b0c9c3c34468539c6108bf2362e0377d2e64f7dd1a0ad16d80557cc1",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 267,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "d54834ef202e820e7ed6042913fc9b512837cb21c1b34d7854e4562a4e4cf9a2",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "fe53a23efd0f9dd2e81fc33d20fcd0426d3846d26e0a038238a1c00721c46e2e",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 845,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "d754a025b2bf6edbbcf4ca208786569645cb338c2d51a09d018965c0851a38ca",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "60352ba17b832f8dc868f25cd1a1182d71d27b9b1e613299b74887ef3f0261ad",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1616,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "d9d6495bf2c1416ca7cd7ed43e893f2d58a8cfd76d58cdcf95ac75c735bfe4a0",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e8e1e48dc07935c76dd79e6932402aff860d4a8961d4817bb5e8a222103070b9",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1580,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "dbb24199dd9dc54daf99e90cd537074a7d9e616ad8280e8de7afc38d0ab112a5",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "0f1706aa7faf6795983043e401fdd6acdc086e15c5eaebdb23517f34628df660",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 34,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/rowsecurity.sql",
+      "sqlSha256": "ddb6fb0ca51ad69217840d7ba0161028b78be0c68a49ebdd06b3d373d8f016ed",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "4410b8780d37610828a5d1c4b11151737197aa731cd58f4af2f9e142ee70eedb",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "{{1,2},{3,4},{5,6}}",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 284,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "e5e61199b30a134696380a79d2ebbc780feb35ea33cd42422603a67f4439a2e8",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8603acd28f587e0cf073691145f99f7ecfa9c4feceb881e9367189c6e972f795",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 1587,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/privileges.sql",
+      "sqlSha256": "e96e7ee9aa19d1122ae20b18fb619cb8a0e001f5d6152af51c19fa2a375fcd89",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "e61feac0f624681349ecb8b9cdbf2999e89855a1e6f63e69c720d563f4d89c9f",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 224,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "ef241cc1109c4ddcbc9d2917c6a0d1c2e9ed31e5c050e0bdf9b6c52e11e52363",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "ab54b5c4427163e47ddf637b7f83903feb99f8f88126a289a7bdd55e13da02bc",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 226,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/test_extensions/sql/test_extensions.sql",
+      "sqlSha256": "efa7ec5d95c4bf8bacd59f3d639d39818f2c79113effc7d695b783c0bc6d221b",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f153079e309b89f0c9674760bc2503e678d6df5ef51ea8a8b6b5535a3fd33957",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 846,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/publication.sql",
+      "sqlSha256": "f153079e309b89f0c9674760bc2503e678d6df5ef51ea8a8b6b5535a3fd33957",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "9fa3f875b78a1942969c138d2603b364c1f11ff4a5e023204599dc60f7fa0027",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 160,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "f1b8c4061a9495c0f9eeaa1cf8e036d7879a01ffcc6317d28f6791eb2714d217",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "28e323e9b5f152f83a851264d1d6b442127706fd9801fd05914e7c110a673755",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 221,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f2033daed1ffdad255a55d94d5bd2a895be8b3a66a315b9d1fe7cb7a25fca458",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "d4793a8ee585f87327f78faef744b8ae597a1088d9583e06505187474116d196",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 223,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/modules/unsafe_tests/sql/rolenames.sql",
+      "sqlSha256": "f213421fa5db1362c8e36190d9cbe20baef0b3c9adb89106e2f70de56504204e",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "f485b137cec27067bd5f82d4fc1d2992dcbe3837efe3539417e6562f31666fda",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 72,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/sepgsql/sql/dml.sql",
+      "sqlSha256": "f3d6ecaaa51ce3505a3d073a069d4bcb9bf5d954725e6bdc1b72894b0940161d",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "602ab89de1e8a479905823f1d242df4709042bf28d9684ba0b81472699af2d50",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 77,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "contrib/sepgsql/sql/dml.sql",
+      "sqlSha256": "f883c9ab700a4723e4917f31dbfe53d9b58c0211273b2e7f7d1c433ffcc20ef3",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "bbfc5d3a8f73f20a500d75fd12194dc338115a41520a2067c64fdc9347f2caa5",
+      "collations": [],
+      "columns": [],
+      "diagnostic": null,
+      "line": 208,
+      "node": "CreateSchemaStmt",
+      "priorDiagnostic": "schema.environment",
+      "source": "src/test/regress/sql/stats_ext.sql",
+      "sqlSha256": "f8e52d6f76109b178a705ee06a103c1489eba148af4d352a9b5f5c046faf8120",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "a8e7159b5b003fa2f6fb1d9ddf21bf818e0a1831b955758c1c754bdece42e6a7",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "array_replace",
+          "nullable": true,
+          "type": "integer[]"
+        }
+      ],
+      "diagnostic": null,
+      "line": 680,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/arrays.sql",
+      "sqlSha256": "fcb6f1acfd32064df774b739547b0b24d2129f429e9374610f532dbcd08f177f",
+      "status": "valid"
+    },
+    {
+      "canonicalSha256": "8ec0eb8d8dc130fdc9105280e996faa3302290115ec8ed9c3e51b9df3268da31",
+      "collations": [
+        null
+      ],
+      "columns": [
+        {
+          "name": "to_json",
+          "nullable": true,
+          "type": "json"
+        }
+      ],
+      "diagnostic": null,
+      "line": 157,
+      "node": "SelectStmt",
+      "priorDiagnostic": "function_signature",
+      "source": "src/test/regress/sql/json.sql",
+      "sqlSha256": "fdb215ff610a5506dc9952b6f58c1efa96b73687e488db2621a547dfe8f57a8a",
+      "status": "valid"
+    }
+  ],
+  "current": {
+    "counts": {
+      "invalid": 19868,
+      "unsupported": 10033,
+      "valid": 7484
+    },
+    "decisionsSha256": "b89e3e6177d47a3d55a4fa8c04eb8fb9f96e7947029916618717f5a93b9cd56b",
+    "deferredByReason": {
+      "acl.state": 95,
+      "aggregate": 9,
+      "aggregate_item": 1,
+      "aggregate_query": 7,
+      "aggregate_representation": 3,
+      "alter_object.state": 12,
+      "alter_system.catalog": 33,
+      "base_type.coverage": 32,
+      "call_environment": 314,
+      "callable_definition.coverage": 188,
+      "cast_type": 1000,
+      "collation_environment": 43,
+      "collation_version.state": 2,
+      "comment.catalog": 6,
+      "composite_field": 7,
+      "conversion.catalog": 48,
+      "create_collation.catalog": 40,
+      "create_text_search.catalog": 42,
+      "cursor_environment": 197,
+      "database.inventory": 21,
+      "ddl_shape": 285,
+      "default_privileges.catalog": 26,
+      "domain.catalog": 55,
+      "environment_type": 61,
+      "event_trigger.catalog": 23,
+      "execute_into.coverage": 13,
+      "extended_privilege.catalog": 125,
+      "extension.catalog": 101,
+      "foreign.catalog": 265,
+      "foreign_table.catalog": 100,
+      "function_signature": 1213,
+      "geometric_input": 5,
+      "group_by": 1,
+      "guc_catalog": 248,
+      "guc_name": 9,
+      "handler.catalog": 16,
+      "index_environment": 1,
+      "index_maintenance.state": 35,
+      "language_routine.catalog": 86,
+      "lateral_source": 11,
+      "literal_input": 152,
+      "load.session": 6,
+      "maintenance.catalog": 17,
+      "materialization.catalog": 91,
+      "mutation_target.coverage": 1,
+      "named_function_signature": 24,
+      "object_address.catalog": 81,
+      "object_drop.catalog": 392,
+      "object_owner.catalog": 82,
+      "operator_object.catalog": 55,
+      "opfamily.catalog": 107,
+      "ownership.state": 34,
+      "pg_scalar_operands": 71,
+      "plpgsql.creation_catalog": 494,
+      "plpgsql_dynamic_sql": 11,
+      "plpgsql_local_type": 8,
+      "policy.catalog": 1,
+      "prepare_type": 4,
+      "query_materialization.coverage": 24,
+      "recursive_body_with": 1,
+      "recursive_dependency": 2,
+      "relation_alter.catalog": 4,
+      "relation_settings.catalog": 1,
+      "relation_source": 1,
+      "rename.catalog": 83,
+      "replication.catalog": 114,
+      "role.catalog": 724,
+      "routine.default_operand": 2,
+      "routine_drop.catalog": 83,
+      "routine_property": 4,
+      "routine_property.state": 22,
+      "routine_signature": 67,
+      "routine_utility_execution": 4,
+      "rule.catalog": 2,
+      "schema.environment": 28,
+      "schema_move.catalog": 34,
+      "security_label.catalog": 23,
+      "sequence.catalog": 59,
+      "set_returning_select": 9,
+      "statistics.catalog": 3,
+      "structured_type.coverage": 24,
+      "subquery": 1,
+      "subquery_correlation": 1,
+      "system_catalog_snapshot": 127,
+      "system_view_snapshot": 13,
+      "table_function_call": 38,
+      "table_function_descriptor": 1241,
+      "tablespace.catalog": 15,
+      "textsearch.catalog": 31,
+      "transaction_control_environment": 46,
+      "trigger.catalog": 1,
+      "two_phase.inventory": 17,
+      "type_catalog_missing": 523,
+      "type_definition.catalog": 196,
+      "unknown_string_context": 2,
+      "window.declarations": 7,
+      "window_query": 41,
+      "with_recursive_dependency": 1,
+      "xmltable_input": 4
+    },
+    "parserSha256": "0f4f1617dd371c0a3e83251508eefa85d47e8041743649d72657820422b9fce4"
+  },
+  "inputs": 37385,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "prior": {
+    "counts": {
+      "invalid": 19866,
+      "unsupported": 10165,
+      "valid": 7354
+    },
+    "decisionsSha256": "eddfc2c1345e48363c7428c32948f410725e9254321f650d7fb372a9b0d775e1",
+    "deferredByReason": {
+      "acl.state": 95,
+      "aggregate": 9,
+      "aggregate_item": 1,
+      "aggregate_query": 7,
+      "aggregate_representation": 3,
+      "alter_object.state": 12,
+      "alter_system.catalog": 33,
+      "base_type.coverage": 32,
+      "call_environment": 314,
+      "callable_definition.coverage": 188,
+      "cast_type": 1000,
+      "collation_environment": 43,
+      "collation_version.state": 2,
+      "comment.catalog": 6,
+      "composite_field": 7,
+      "conversion.catalog": 48,
+      "create_collation.catalog": 40,
+      "create_text_search.catalog": 42,
+      "cursor_environment": 197,
+      "database.inventory": 21,
+      "ddl_shape": 285,
+      "default_privileges.catalog": 26,
+      "domain.catalog": 55,
+      "environment_type": 61,
+      "event_trigger.catalog": 23,
+      "execute_into.coverage": 13,
+      "extended_privilege.catalog": 125,
+      "extension.catalog": 101,
+      "foreign.catalog": 265,
+      "foreign_table.catalog": 100,
+      "function_signature": 1231,
+      "geometric_input": 5,
+      "group_by": 1,
+      "guc_catalog": 248,
+      "guc_name": 9,
+      "handler.catalog": 16,
+      "index_environment": 1,
+      "index_maintenance.state": 35,
+      "language_routine.catalog": 86,
+      "lateral_source": 11,
+      "literal_input": 152,
+      "load.session": 6,
+      "maintenance.catalog": 17,
+      "materialization.catalog": 91,
+      "mutation_target.coverage": 1,
+      "named_function_signature": 24,
+      "object_address.catalog": 81,
+      "object_drop.catalog": 392,
+      "object_owner.catalog": 82,
+      "operator_object.catalog": 55,
+      "opfamily.catalog": 107,
+      "ownership.state": 34,
+      "pg_scalar_operands": 71,
+      "plpgsql.creation_catalog": 494,
+      "plpgsql_dynamic_sql": 11,
+      "plpgsql_local_type": 8,
+      "policy.catalog": 1,
+      "prepare_type": 4,
+      "query_materialization.coverage": 24,
+      "recursive_body_with": 1,
+      "recursive_dependency": 2,
+      "relation_alter.catalog": 4,
+      "relation_settings.catalog": 1,
+      "relation_source": 1,
+      "rename.catalog": 83,
+      "replication.catalog": 114,
+      "role.catalog": 724,
+      "routine.default_operand": 2,
+      "routine_drop.catalog": 83,
+      "routine_property": 4,
+      "routine_property.state": 22,
+      "routine_signature": 67,
+      "routine_utility_execution": 4,
+      "rule.catalog": 2,
+      "schema.environment": 140,
+      "schema_move.catalog": 34,
+      "security_label.catalog": 23,
+      "sequence.catalog": 59,
+      "set_returning_select": 9,
+      "statistics.catalog": 3,
+      "structured_type.coverage": 24,
+      "subquery": 1,
+      "subquery_correlation": 1,
+      "system_catalog_snapshot": 127,
+      "system_view_snapshot": 13,
+      "table_function_call": 40,
+      "table_function_descriptor": 1241,
+      "tablespace.catalog": 15,
+      "textsearch.catalog": 31,
+      "transaction_control_environment": 46,
+      "trigger.catalog": 1,
+      "two_phase.inventory": 17,
+      "type_catalog_missing": 523,
+      "type_definition.catalog": 196,
+      "unknown_string_context": 2,
+      "window.declarations": 7,
+      "window_query": 41,
+      "with_recursive_dependency": 1,
+      "xmltable_input": 4
+    },
+    "parserSha256": "b892e3bf4979a40f69b3cc032b46745bc8047a3ab37acb15b38d6f8876bd0bcc"
+  },
+  "resolved": {
+    "invalid": 2,
+    "valid": 130
+  },
+  "schema": {
+    "tables": []
+  },
+  "unchanged": 37253
+}

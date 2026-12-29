@@ -1,0 +1,369 @@
+{
+  "binarySha256": "95f331b7423e3e3a9a9d8b04f494d91eb940ac807283ff8701adca818e40309b",
+  "literalPairs": 6,
+  "observations": [
+    {
+      "boundary": "\r",
+      "canonical": "SELECT (1 + 1);",
+      "kind": "query",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "SELECT 1 -- note\r + 1\n;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT (1 + 1)';",
+      "kind": "sql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1 -- note\r + 1\n$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN (1 + 1); END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1 -- note\r + 1\n; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW((1 + 1), CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          2,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1 -- note\r + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\n",
+      "canonical": "SELECT (1 + 1);",
+      "kind": "query",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "SELECT 1 -- note\n + 1\n;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\n",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT (1 + 1)';",
+      "kind": "sql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1 -- note\n + 1\n$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\n",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN (1 + 1); END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1 -- note\n + 1\n; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\n",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW((1 + 1), CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          2,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1 -- note\n + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r\n",
+      "canonical": "SELECT (1 + 1);",
+      "kind": "query",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "SELECT 1 -- note\r\n + 1\n;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r\n",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT (1 + 1)';",
+      "kind": "sql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1 -- note\r\n + 1\n$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r\n",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN (1 + 1); END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1 -- note\r\n + 1\n; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\r\n",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW((1 + 1), CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          2,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1 -- note\r\n + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": " ",
+      "canonical": "SELECT 1;",
+      "kind": "query",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "SELECT 1 -- note  + 1\n;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": " ",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT 1';",
+      "kind": "sql",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1 -- note  + 1\n$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": " ",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN 1; END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1 -- note  + 1\n; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": " ",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW(1, CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          1,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1 -- note  + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\t",
+      "canonical": "SELECT 1;",
+      "kind": "query",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "SELECT 1 -- note\t + 1\n;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\t",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT 1';",
+      "kind": "sql",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1 -- note\t + 1\n$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\t",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN 1; END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1 -- note\t + 1\n; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\t",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW(1, CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          1,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1 -- note\t + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\f",
+      "canonical": "SELECT 1;",
+      "kind": "query",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "SELECT 1 -- note\f + 1\n;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\f",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT 1';",
+      "kind": "sql",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1 -- note\f + 1\n$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\f",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN 1; END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1 -- note\f + 1\n; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "\f",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW(1, CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          1,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1 -- note\f + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "form-feed-whitespace",
+      "canonical": "SELECT (1 + 1);",
+      "kind": "query",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "SELECT 1\f+\f1;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "form-feed-whitespace",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE sql AS 'SELECT (1 + 1)';",
+      "kind": "sql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE sql AS $$SELECT 1\f+\f1$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "form-feed-whitespace",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN (1 + 1); END';",
+      "kind": "plpgsql",
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS int LANGUAGE plpgsql AS $$BEGIN RETURN 1\f+\f1; END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "boundary": "form-feed-whitespace",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW((1 + 1), CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "row",
+      "rows": [
+        [
+          2,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(1\f+\f1, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW((2147483646 + 1), CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "limit",
+      "rows": [
+        [
+          2147483647,
+          "abc"
+        ]
+      ],
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(2147483646 -- note\r + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "00000"
+    },
+    {
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW((2147483647 + 1), CAST(''abc'' AS VARCHAR)); END';",
+      "kind": "limit",
+      "sql": "CREATE FUNCTION probe() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN ROW(2147483647 -- note\r + 1\n, 'abc'::varchar); END;$$;",
+      "sqlstate": "22003"
+    }
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "serverVersion": 160015
+}

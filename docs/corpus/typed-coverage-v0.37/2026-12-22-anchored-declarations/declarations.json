@@ -1,0 +1,647 @@
+{
+  "scope": "Twenty hand-written anonymous PL/pgSQL blocks. Counts apply only to these examples.",
+  "serverVersionNum": 160015,
+  "postgresqlCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "nativeSetup": [
+    "SET search_path = pg_catalog, public",
+    "SET plpgsql.check_asserts = on",
+    "CREATE TABLE public.probe_source(id integer, tag text)"
+  ],
+  "nativeMode": "Each DO block executes in its own rolled-back transaction with assertions enabled.",
+  "parserMode": "Outer PostgreSQL grammar, then --postgres-typed with the supplied table projection.",
+  "schema": {
+    "tables": [
+      {
+        "name": "probe_source",
+        "schema": "public",
+        "exposeUnqualified": true,
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "tag",
+            "type": "text"
+          }
+        ]
+      }
+    ]
+  },
+  "casesSha256": "38a431e25c1f99dd85701e8a910e4a190eb2549d06ed1f38dc761b3a4ca7bd90",
+  "probeSha256": "e40ab90f74f6855f3e88d21005d3fa649bb5e80fa72b7b8af2a13a2f9621da8c",
+  "binarySha256": {
+    "prior": "b78ada8eb90f8c8f8eb4abbcef35611da73510ec81b79db44c5eb9af491dc33a",
+    "first": "ca3aed83e06196f293e06c187910191102c2797a51c5ef6f33c660c3f772b938"
+  },
+  "nativeAccepted": 20,
+  "typedCounts": {
+    "prior": {
+      "typed": 4,
+      "typed-unavailable": 16
+    },
+    "first": {
+      "typed": 20
+    }
+  },
+  "groups": {
+    "rowDeclaration": {
+      "nativeAccepted": 10,
+      "controls": 2,
+      "prior": {
+        "typed": 2,
+        "typed-unavailable": 8
+      },
+      "first": {
+        "typed": 10
+      }
+    },
+    "cursorFormal": {
+      "nativeAccepted": 10,
+      "controls": 2,
+      "prior": {
+        "typed": 2,
+        "typed-unavailable": 8
+      },
+      "first": {
+        "typed": 10
+      }
+    }
+  },
+  "changed": [
+    "row-default-null",
+    "row-constant-null",
+    "row-assignment",
+    "row-default-qualified",
+    "row-equal",
+    "row-not-null",
+    "row-constant",
+    "row-modifiers",
+    "cursor-argument-local",
+    "cursor-argument-column",
+    "cursor-argument-qualified",
+    "cursor-argument-catalog",
+    "cursor-argument-two",
+    "cursor-argument-row",
+    "cursor-argument-row-qualified",
+    "cursor-argument-loop"
+  ],
+  "cases": [
+    {
+      "id": "row-basic",
+      "group": "rowDeclaration",
+      "control": true,
+      "sql": "DO $q$ DECLARE r probe_source%ROWTYPE; BEGIN r.id := 5; ASSERT r.id = 5; END; $q$;",
+      "sqlSha256": "4ce3036a26a77eec8ceae08cede72b7a1a73753ddd513821aa9b449813c109ae",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"probe_source\"%ROWTYPE; BEGIN \"r\".\"id\" := 5; ASSERT (\"r\".\"id\" = 5); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"probe_source\"%ROWTYPE; BEGIN \"r\".\"id\" := 5; ASSERT (\"r\".\"id\" = 5); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-qualified",
+      "group": "rowDeclaration",
+      "control": true,
+      "sql": "DO $q$ DECLARE r public.probe_source%ROWTYPE; BEGIN r.tag := 'label'; ASSERT r.tag = 'label'; END; $q$;",
+      "sqlSha256": "a1d48d5074b02862e604480abb98dfdcefdb0d9d8eafc30ef2d42a8572deab68",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"public\".\"probe_source\"%ROWTYPE; BEGIN \"r\".\"tag\" := ''label''; ASSERT (\"r\".\"tag\" = ''label''); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"public\".\"probe_source\"%ROWTYPE; BEGIN \"r\".\"tag\" := ''label''; ASSERT (\"r\".\"tag\" = ''label''); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-default-null",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r pg_type%ROWTYPE DEFAULT NULL; BEGIN ASSERT r.oid IS NULL; END; $q$;",
+      "sqlSha256": "d6d7b6eddab17ff030d93f4ddaa69bba393966ee508ef6100bd4e5d45dc2cd1c",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 83 }\n  { position := { offset := 27, line := 1, column := 28 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"pg_type\"%ROWTYPE := NULL; BEGIN ASSERT (\"r\".\"oid\" IS NULL); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-constant-null",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r CONSTANT pg_catalog.pg_class%ROWTYPE := NULL; BEGIN ASSERT r.oid IS NULL; END; $q$;",
+      "sqlSha256": "04daa1e1360d4073812d4e4819b98c333e7668a2e03b69ff910b9bd3b921a783",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 99 }\n  { position := { offset := 39, line := 1, column := 40 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" CONSTANT \"pg_catalog\".\"pg_class\"%ROWTYPE := NULL; BEGIN ASSERT (\"r\".\"oid\" IS NULL); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-assignment",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r probe_source%ROWTYPE := ROW(7, 'seven'); BEGIN ASSERT r.id = 7; END; $q$;",
+      "sqlSha256": "0f85654b7e68394a1a50a3fad0906dc9ad90acabf2063e06c7632815e4ce942d",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 89 }\n  { position := { offset := 32, line := 1, column := 33 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"probe_source\"%ROWTYPE := ROW(7, ''seven''); BEGIN ASSERT (\"r\".\"id\" = 7); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-default-qualified",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r public.probe_source%ROWTYPE DEFAULT ROW(8, 'eight'); BEGIN ASSERT r.tag = 'eight'; END; $q$;",
+      "sqlSha256": "5499ee6427734f5bdff59c0f4d1b7e849dbff8e83ce4646f00df0a293e6b6f1e",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 108 }\n  { position := { offset := 39, line := 1, column := 40 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"public\".\"probe_source\"%ROWTYPE := ROW(8, ''eight''); BEGIN ASSERT (\"r\".\"tag\" = ''eight''); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-equal",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r probe_source%ROWTYPE = ROW(9, 'nine'); BEGIN ASSERT r.id = 9; END; $q$;",
+      "sqlSha256": "1cb02a36e944811e1ebb1e24f2b5b3033f2e83f6b41c18c42fb0cff3455c0ff0",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 87 }\n  { position := { offset := 32, line := 1, column := 33 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"probe_source\"%ROWTYPE := ROW(9, ''nine''); BEGIN ASSERT (\"r\".\"id\" = 9); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-not-null",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r probe_source%ROWTYPE NOT NULL := ROW(10, 'ten'); BEGIN ASSERT r.id = 10; END; $q$;",
+      "sqlSha256": "c7be3abd5cfaa19d8f8acd189e5b63ee16a6a7e06a981afa9898dc3b15e0282e",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 98 }\n  { position := { offset := 32, line := 1, column := 33 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" \"probe_source\"%ROWTYPE NOT NULL := ROW(10, ''ten''); BEGIN ASSERT (\"r\".\"id\" = 10); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-constant",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r CONSTANT probe_source%ROWTYPE := ROW(11, 'eleven'); BEGIN ASSERT r.tag = 'eleven'; END; $q$;",
+      "sqlSha256": "5fd6292e0e3ead04c5f9b173f71104541bde4654389d9ccf30b3dd6ceb821a76",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 108 }\n  { position := { offset := 32, line := 1, column := 33 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" CONSTANT \"probe_source\"%ROWTYPE := ROW(11, ''eleven''); BEGIN ASSERT (\"r\".\"tag\" = ''eleven''); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "row-modifiers",
+      "group": "rowDeclaration",
+      "control": false,
+      "sql": "DO $q$ DECLARE r CONSTANT public.probe_source%ROWTYPE NOT NULL DEFAULT ROW(12, 'twelve'); BEGIN ASSERT r.id = 12; END; $q$;",
+      "sqlSha256": "c7d852209b557d44550e82aa51568260c8ad8b044384212b1450d2aa08760bb3",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 122 }\n  { position := { offset := 39, line := 1, column := 40 }, message := \"in PL/pgSQL body: expected ;\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" CONSTANT \"public\".\"probe_source\"%ROWTYPE NOT NULL := ROW(12, ''twelve''); BEGIN ASSERT (\"r\".\"id\" = 12); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-basic",
+      "group": "cursorFormal",
+      "control": true,
+      "sql": "DO $q$ DECLARE n integer; c CURSOR(arg integer) FOR VALUES (arg); BEGIN OPEN c(17); FETCH c INTO n; CLOSE c; ASSERT n = 17; END; $q$;",
+      "sqlSha256": "da07d1324094c679123c1eaa73e225edfc2308978e4f10e0fe34fe62bfca290a",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER; \"c\" CURSOR(\"arg\" INTEGER) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(17); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 17); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER; \"c\" CURSOR(\"arg\" INTEGER) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(17); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 17); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-local-type",
+      "group": "cursorFormal",
+      "control": true,
+      "sql": "DO $q$ DECLARE n probe_source.id%TYPE; c CURSOR(arg integer) FOR VALUES (arg); BEGIN OPEN c(18); FETCH c INTO n; CLOSE c; ASSERT n = 18; END; $q$;",
+      "sqlSha256": "6f7877c95f5fb93a1f052394b41d263cc727c3ddbfdca6a81e900d6e2423d739",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" \"probe_source\".\"id\"%TYPE; \"c\" CURSOR(\"arg\" INTEGER) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(18); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 18); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" \"probe_source\".\"id\"%TYPE; \"c\" CURSOR(\"arg\" INTEGER) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(18); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 18); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-local",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE n integer; c CURSOR(arg n%TYPE) FOR VALUES (arg); BEGIN OPEN c(19); FETCH c INTO n; CLOSE c; ASSERT n = 19; END; $q$;",
+      "sqlSha256": "399d91313e32fc1b1169cb1492016df87dfd83a5f8a96f109e8683f7cbdb6476",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 131 }\n  { position := { offset := 34, line := 1, column := 35 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER; \"c\" CURSOR(\"arg\" \"n\"%TYPE) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(19); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 19); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-column",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE n integer; c NO SCROLL CURSOR(arg probe_source.id%TYPE) FOR VALUES (arg); BEGIN OPEN c(20); FETCH c INTO n; CLOSE c; ASSERT n = 20; END; $q$;",
+      "sqlSha256": "8f79da2e0259694a34555c39d133181f5eff0f432dcc87dfafaa6900d3d43e38",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 155 }\n  { position := { offset := 58, line := 1, column := 59 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER; \"c\" NO SCROLL CURSOR(\"arg\" \"probe_source\".\"id\"%TYPE) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(20); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 20); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-qualified",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE s text; c SCROLL CURSOR(arg public.probe_source.tag%TYPE) FOR VALUES (arg); BEGIN OPEN c('tag'); FETCH c INTO s; CLOSE c; ASSERT s = 'tag'; END; $q$;",
+      "sqlSha256": "390de1b4613505f7be815873b31d418d8421c5244684342ff6c84b778e2e7ee6",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 163 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"s\" TEXT; \"c\" SCROLL CURSOR(\"arg\" \"public\".\"probe_source\".\"tag\"%TYPE) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(''tag''); FETCH NEXT FROM \"c\" INTO \"s\"; CLOSE \"c\"; ASSERT (\"s\" = ''tag''); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-catalog",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE n oid; c CURSOR(arg pg_catalog.pg_class.oid%TYPE) FOR VALUES (arg); BEGIN OPEN c(21); FETCH c INTO n; CLOSE c; ASSERT n = 21; END; $q$;",
+      "sqlSha256": "d4b7fd935475e6fc82faa62ca7636811ef9b0ba0b9f7fc677927a9bc4b13eefb",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 149 }\n  { position := { offset := 48, line := 1, column := 49 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" \"oid\"; \"c\" CURSOR(\"arg\" \"pg_catalog\".\"pg_class\".\"oid\"%TYPE) FOR VALUES (\"arg\"); BEGIN OPEN \"c\"(21); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 21); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-two",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE n integer; s text; c CURSOR(a n%TYPE, b probe_source.tag%TYPE) FOR VALUES (a,b); BEGIN OPEN c(22,'seen'); FETCH c INTO n,s; CLOSE c; ASSERT n = 22 AND s = 'seen'; END; $q$;",
+      "sqlSha256": "3fdd71361233cf9746488124bae449718976874f86af4a36e2aa1da07d196151",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 186 }\n  { position := { offset := 40, line := 1, column := 41 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER; \"s\" TEXT; \"c\" CURSOR(\"a\" \"n\"%TYPE, \"b\" \"probe_source\".\"tag\"%TYPE) FOR VALUES (\"a\", \"b\"); BEGIN OPEN \"c\"(22, ''seen''); FETCH NEXT FROM \"c\" INTO \"n\", \"s\"; CLOSE \"c\"; ASSERT ((\"n\" = 22) AND (\"s\" = ''seen'')); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-row",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE n integer; v probe_source%ROWTYPE; c CURSOR(arg probe_source%ROWTYPE) FOR SELECT arg.id; BEGIN v.id := 23; OPEN c(v); FETCH c INTO n; CLOSE c; ASSERT n = 23; END; $q$;",
+      "sqlSha256": "47b302ed06c5306e1eadda62c0fc5cd7524efe3056085c85531ea49a7b720c24",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 181 }\n  { position := { offset := 69, line := 1, column := 70 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER; \"v\" \"probe_source\"%ROWTYPE; \"c\" CURSOR(\"arg\" \"probe_source\"%ROWTYPE) FOR SELECT \"arg\".\"id\"; BEGIN \"v\".\"id\" := 23; OPEN \"c\"(\"v\"); FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; ASSERT (\"n\" = 23); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-row-qualified",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE s text; v probe_source%ROWTYPE; c CURSOR(arg public.probe_source%ROWTYPE) IS SELECT arg.tag; BEGIN v.tag := 'kept'; OPEN c(v); FETCH c INTO s; CLOSE c; ASSERT s = 'kept'; END; $q$;",
+      "sqlSha256": "a88d8541e23ee1c7e79ee36ee48febcb2c75ab330bbd45c6905c6774ff233d26",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 194 }\n  { position := { offset := 73, line := 1, column := 74 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"s\" TEXT; \"v\" \"probe_source\"%ROWTYPE; \"c\" CURSOR(\"arg\" \"public\".\"probe_source\"%ROWTYPE) FOR SELECT \"arg\".\"tag\"; BEGIN \"v\".\"tag\" := ''kept''; OPEN \"c\"(\"v\"); FETCH NEXT FROM \"c\" INTO \"s\"; CLOSE \"c\"; ASSERT (\"s\" = ''kept''); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    },
+    {
+      "id": "cursor-argument-loop",
+      "group": "cursorFormal",
+      "control": false,
+      "sql": "DO $q$ DECLARE n integer := 0; c CURSOR(arg n%TYPE) FOR SELECT arg AS x; BEGIN FOR rec IN c(24) LOOP n := rec.x; END LOOP; ASSERT n = 24; END; $q$;",
+      "sqlSha256": "b48d052000b0c912801ffa7cee3c8734621d05081445b6842cb861fcb5bfd302",
+      "native": {
+        "status": "DO",
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed-unavailable",
+        "exitCode": 3,
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 146 }\n  { position := { offset := 39, line := 1, column := 40 }, message := \"in PL/pgSQL body: expected )\" }"
+      },
+      "first": {
+        "outerGrammar": "grammar-accepted",
+        "typedStatus": "typed",
+        "exitCode": 0,
+        "constructor": "doBlock",
+        "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"n\" INTEGER := 0; \"c\" CURSOR(\"arg\" \"n\"%TYPE) FOR SELECT \"arg\" AS \"x\"; BEGIN FOR \"rec\" IN \"c\"(24) LOOP \"n\" := \"rec\".\"x\"; END LOOP; ASSERT (\"n\" = 24); END; END';",
+        "roundTrip": true,
+        "staticStatus": "valid",
+        "staticCode": null
+      }
+    }
+  ]
+}

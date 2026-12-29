@@ -57,6 +57,8 @@ structure CastRow where
   pinned : Bool
   extension : Bool
   dependents : Bool
+  oid? : Option Nat := none
+  dependentCount? : Option Nat := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 structure Transform where
@@ -68,6 +70,7 @@ structure Transform where
   pinned : Bool
   extension : Bool
   dependents : Bool
+  oid? : Option Nat := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- One observed, live pg_attribute row and the visibility of its relation. -/
@@ -101,7 +104,7 @@ structure State where
 def nameOk (n : Name) := !n.isEmpty && n.utf8ByteSize ≤ 63 && !n.contains (Char.ofNat 0)
 def oidOk (n : Nat) := n > 0 && n < 4294967296
 
-def legal (s : State) := Id.run do
+def wellFormedInventory (s : State) := Id.run do
   let typeIds := s.types.map (·.oid)
   let procIds := s.functions.map (·.oid)
   let langs := s.languages.map (·.oid)
@@ -112,7 +115,7 @@ def legal (s : State) := Id.run do
         (!a.visible || s.searchPath.contains a.schema) &&
         scope.anchors.all (fun b => a.relation != b.relation ||
           (if a.schema == b.schema then a.visible == b.visible else !(a.visible && b.visible))))
-  return anchorsOk && s.searchPath.head? == some "pg_catalog" && s.searchPath.Nodup && s.searchPath.all s.usableSchemas.contains &&
+  return anchorsOk && s.searchPath.Nodup && s.searchPath.all s.usableSchemas.contains &&
     (s.usableSchemas ++ s.closedTypes ++ s.closedFunctions).all nameOk && typeIds.Nodup && procIds.Nodup && langs.Nodup &&
     (s.types.map (fun t => (t.schema,t.name))).Nodup && s.types.all (fun t => oidOk t.oid && nameOk t.name && nameOk t.schema &&
       ["b","p","c","d","e","r","m"].contains t.kind && ["c","s","i","d"].contains t.alignment && t.arrayOid.all oidOk) &&
@@ -120,12 +123,22 @@ def legal (s : State) := Id.run do
       (fun f => oidOk f.oid && nameOk f.name && nameOk f.schema && ["f","p","w","a"].contains f.kind &&
         ["s","i","v"].contains f.volatility && f.args.all oidOk && oidOk f.result) &&
     (s.languages.map (·.name)).Nodup && s.languages.all (fun l => nameOk l.name && oidOk l.oid) &&
-    (s.casts.map (fun c => (c.source,c.target))).Nodup && s.casts.all (fun c => typeIds.contains c.source &&
+    (s.casts.filterMap (·.oid?)).Nodup && (s.casts.map (fun c => (c.source,c.target))).Nodup &&
+    s.casts.all (fun c => c.oid?.all (fun oid =>
+        let link : Dependency := ⟨"pg_cast",oid⟩
+        let known := (s.casts.filter (·.dependencies.contains link)).length
+        oidOk oid && !c.dependencies.contains link && (known == 0 || c.dependents) &&
+          c.dependentCount?.all (known ≤ ·)) &&
+      c.dependentCount?.all (fun n => c.dependents == (n != 0)) &&
+      typeIds.contains c.source &&
       typeIds.contains c.target && ["f","b","i"].contains c.method && ["e","a","i"].contains c.context &&
       c.function.isSome == (c.method == "f") && c.function.all oidOk && c.dependencies.all depOk) &&
+    (s.transforms.filterMap (·.oid?)).Nodup && s.transforms.all (fun t => t.oid?.all oidOk) &&
     (s.transforms.map (fun c => (c.type,c.language))).Nodup && s.transforms.all (fun c => typeIds.contains c.type &&
       langs.contains c.language && (c.fromSql.isSome || c.toSql.isSome) && c.fromSql.all oidOk && c.toSql.all oidOk &&
       c.dependencies.all depOk)
+
+def legal (s : State) := s.searchPath.head? == some "pg_catalog" && wellFormedInventory s
 
 def typeName : TypeName → Option (Option Name × Name)
   | .named ns n => some (ns,n)
@@ -285,12 +298,8 @@ def typeMissing (s : State) (t : RoutineTargetType) :=
 
 def typeClassified (s : State) (t : RoutineTargetType) := (resolveType s t).isOk || typeMissing s t
 
-/-- Bare function identities require a unique visible input signature.
-OUT arguments are absent from pg_proc.proargtypes. Names and input modes do
-not affect identity lookup in CREATE CAST and CREATE TRANSFORM. -/
-def resolveFunction (s : State) (f : RoutineTarget) : Lookup Proc := do
-  lookupRequire f.indirection.isEmpty "42601"
-  let (ns,n) ← match f.path with
+private def visibleFunctions (s : State) (name : List Name) : Lookup (List Proc) := do
+  let (ns,n) ← match name with
     | [n] => pure (none,n)
     | [ns,n] => pure (some ns,n)
     | [db,ns,n] => do currentDatabase s db; pure (some ns,n)
@@ -298,7 +307,17 @@ def resolveFunction (s : State) (f : RoutineTarget) : Lookup Proc := do
   lookupWithin (s.closedFunctions.contains n && ns.all s.usableSchemas.contains)
   let path := ns.map List.singleton |>.getD s.searchPath
   lookupWithin (ns.isSome || !path.any (·.startsWith "pg_temp_"))
-  let visible := path.flatMap fun schema => s.functions.filter fun p => p.schema == schema && p.name == n
+  return path.flatMap fun schema => s.functions.filter fun p => p.schema == schema && p.name == n
+
+private def addVisible (rows : List Proc) (p : Proc) :=
+  if rows.any (·.args == p.args) then rows else rows ++ [p]
+
+/-- Bare function identities require a unique visible input signature.
+OUT arguments are absent from pg_proc.proargtypes. Names and input modes do
+not affect identity lookup in CREATE CAST and CREATE TRANSFORM. -/
+def resolveFunction (s : State) (f : RoutineTarget) : Lookup Proc := do
+  lookupRequire f.indirection.isEmpty "42601"
+  let visible ← visibleFunctions s f.path
   if let some written := f.arguments then
     let input := written.filter (·.mode != .output)
     lookupRequire (input.length ≤ 100) "54023"
@@ -306,12 +325,114 @@ def resolveFunction (s : State) (f : RoutineTarget) : Lookup Proc := do
     let some p := visible.find? (·.args == args) | throw (.sql "42883")
     lookupRequire (p.kind != "p") "42809"
     return p
-  let unshadowed := visible.foldl (fun (rows : List Proc) p =>
-    if rows.any (·.args == p.args) then rows else rows ++ [p]) []
+  let unshadowed := visible.foldl addVisible []
   match unshadowed.filter (·.kind != "p") with
   | [] => throw (.sql "42883")
   | [p] => return p
   | _ => throw (.sql "42725")
+
+/-- SETOF and declared bounds have no effect on named type identity
+when the element and the resulting scalar/array lookup agree. -/
+theorem sameNamed (s : State) {a b : ObjectTypeName} (elem : a.base = b.base)
+    (lookup : a.lookupType = b.lookupType) :
+    resolveType s (.named a) = resolveType s (.named b) := by
+  simp only [resolveType, typeReference, Bind.bind, Except.bind, pure, Except.pure, elem, lookup]
+
+private theorem lookup_error (e : LookupIssue) : (throw e : Lookup α) = .error e := rfl
+
+theorem namedArray {a : ObjectTypeName} (ar : a.lookupType.name.isArray = true)
+    (ok : resolveType s (.named a) = .ok row) : row.isArray = true := by
+  simp only [resolveType, typeReference, Bind.bind, Except.bind, pure, Except.pure, ar,
+    lookupWithin, lookup_error, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at ok
+  repeat' first | contradiction | split at ok
+  all_goals cases ok
+  all_goals
+    rename_i legalArray
+    by_cases valid : row.isArray = true
+    · exact valid
+    · simp [valid] at legalArray
+
+private theorem map_length {α β : Type} {xs : List α} {f : α → Lookup β} {ys : List β}
+    (ok : xs.mapM f = .ok ys) : ys.length = xs.length := by
+  induction xs generalizing ys with
+  | nil => cases ok; rfl
+  | cons head rest ih =>
+    simp only [List.mapM_cons, Bind.bind, Except.bind, pure, Except.pure] at ok
+    split at ok <;> try contradiction
+    split at ok <;> try contradiction
+    rename_i ys' tail
+    cases ok
+    exact congrArg Nat.succ (ih tail)
+
+/-- Type lookup may fail earlier. If an explicit handler identity binds,
+its proargtypes length agrees with the written input modes. -/
+theorem functionArity (bound : resolveFunction s f = .ok p) (given : f.arguments = some args) :
+    p.args.length = (args.filter (·.mode != .output)).length := by
+  simp only [resolveFunction, given, Bind.bind, Except.bind, pure, Except.pure, lookup_error] at bound
+  repeat' first | contradiction | split at bound
+  all_goals
+    cases bound
+    rename_i ids mapped _ _ _ matched _
+    have equal : p.args = ids := by simpa using List.find?_some matched
+    rw [equal]
+    exact map_length mapped
+
+private theorem firstNamed (p : Proc) (rows prior : List Proc)
+    (m : p ∈ rows.foldl addVisible prior) :
+    p ∈ prior ∨ (prior.any (·.args == p.args) = false ∧
+      rows.find? (·.args == p.args) = some p) := by
+  induction rows generalizing prior with
+  | nil => exact .inl m
+  | cons head tail ih =>
+    rcases ih (addVisible prior head) m with prior' | ⟨fresh,found⟩
+    · unfold addVisible at prior'
+      split at prior'
+      · exact .inl prior'
+      · rename_i fresh
+        rcases List.mem_append.mp prior' with old | new
+        · exact .inl old
+        · have e : p = head := List.mem_singleton.mp new
+          simp [e, fresh]
+    · right
+      unfold addVisible at fresh
+      split at fresh
+      · rename_i old
+        have ne : head.args ≠ p.args := by
+          intro eq
+          rw [eq,fresh] at old
+          contradiction
+        simp [fresh, ne, found]
+      · simp at fresh
+        simpa [fresh.2, found] using fresh.1
+
+private theorem firstBound (bound : resolveFunction s f = .ok p) :
+    (visibleFunctions s f.path).toOption.bind (fun visible => visible.find? (·.args == p.args)) = some p := by
+  cases env : visibleFunctions s f.path with
+  | error e =>
+    simp only [resolveFunction, env, Bind.bind, Except.bind] at bound
+    split at bound <;> contradiction
+  | ok visible =>
+    simp only [Except.toOption, Option.bind_some]
+    simp only [resolveFunction, env, Bind.bind, Except.bind, pure, Except.pure, lookup_error] at bound
+    repeat' first | contradiction | split at bound
+    all_goals
+      cases bound
+      first
+      | rename_i ids mapped _ _ _ matched _
+        have equal : p.args = ids := by simpa using List.find?_some matched
+        rw [equal, matched]
+      | rename_i one
+        have mem : p ∈ (visible.foldl addVisible []).filter (·.kind != "p") := by rw [one]; simp
+        have found := firstNamed p visible [] (List.mem_filter.mp mem).1
+        exact (found.resolve_left List.not_mem_nil).2
+
+/-- Once resolved, bare and explicit references sharing a path and
+the same input OIDs select the same unshadowed procedure. -/
+theorem sameFunction (left : resolveFunction s f = .ok p) (right : resolveFunction s g = .ok q)
+    (path : f.path = g.path) (args : p.args = q.args) : p = q := by
+  have a := firstBound left
+  rw [path,args,firstBound right] at a
+  exact (Option.some.inj a).symm
 
 def contextCode : CastContext → String
   | .explicit => "e" | .assignment => "a" | .implicit => "i"
@@ -322,11 +443,47 @@ def binaryCompatible (a b : TypeEntry) := a.length == b.length && a.byValue == b
 def exactCastFunction (a b : TypeEntry) (p : Proc) := p.kind == "f" && !p.setResult && p.result == b.oid &&
   (p.args == [a.oid] || p.args == [a.oid,23] || p.args == [a.oid,23,16])
 
+inductive Signature where
+  | valid | wrong | unknown
+  deriving DecidableEq, BEq, Repr
+
+/-- An exact input or result, or one implicit binary cast recorded in
+pg_cast. A dependency on a pinned system cast is omitted by PostgreSQL.
+An unpinned cast needs its OID for the additional dependency. Domains and
+polymorphic pseudotypes require separate coercion rules. -/
+def coercion (s : State) (src dst : Nat) : Signature := Id.run do
+  if src == dst then return .valid
+  let known := fun oid => s.types.any (fun t => t.oid == oid && t.defined &&
+    (["b","c","e","m","r"].contains t.kind || t.oid == 2281))
+  unless known src && known dst do return .unknown
+  let some c := s.casts.find? (fun c => c.source == src && c.target == dst) | return .wrong
+  unless c.method == "b" && c.context == "i" do return .wrong
+  return if c.pinned || c.oid?.isSome then .valid else .unknown
+
+def castSignature (s : State) (a b : TypeEntry) (p : Proc) : Signature :=
+  if p.kind != "f" || p.setResult || p.args.length == 0 || p.args.length > 3 then .wrong
+  else
+    match p.args with
+    | [src] | [src,23] | [src,23,16] =>
+      match coercion s a.oid src, coercion s p.result b.oid with
+      | .valid, .valid => .valid
+      | .wrong, _ | _, .wrong => .wrong
+      | _, _ => .unknown
+    | _ => .wrong
+
+/-- Every previously recognized exact signature remains admissible,
+independently of any additional binary casts in the inventory. -/
+theorem castSignature_exact (exact : exactCastFunction a b p = true) :
+    castSignature s a b p = .valid := by
+  simp only [exactCastFunction, Bool.and_eq_true, Bool.or_eq_true, Bool.not_eq_true', beq_iff_eq] at exact
+  rcases exact with ⟨⟨⟨kind,one⟩,ret⟩,(args|args)|args⟩ <;>
+    simp [castSignature, kind, one, args, ret, coercion]
+
 inductive MethodValid (s : State) (a b : TypeEntry) : CastMethod → String → Option Proc → Prop where
   | inout (different : a.oid ≠ b.oid) : MethodValid s a b .inout "i" none
   | binary (admin : s.superuser = true) (layout : binaryCompatible a b = true)
       (different : a.oid ≠ b.oid) : MethodValid s a b .binary "b" none
-  | function (resolve : resolveFunction s f = .ok p) (signature : exactCastFunction a b p = true)
+  | function (resolve : resolveFunction s f = .ok p) (signature : castSignature s a b p = .valid)
       (lengthCast : a.oid ≠ b.oid ∨ p.args.length ≥ 2) : MethodValid s a b (.function f) "f" (some p)
 
 def dep (cl : String) (oid : Nat) (pinned : Bool) : List Dependency := if pinned then [] else [⟨cl,oid⟩]
@@ -334,7 +491,55 @@ def procDep (p : Option Proc) := p.toList.flatMap fun f => dep "pg_proc" f.oid f
 
 def newCast (a b : TypeEntry) (method : String) (ctx : CastContext) (f : Option Proc) : CastRow :=
   ⟨a.oid,b.oid,method,contextCode ctx,f.map (·.oid),
-    (dep "pg_type" a.oid a.pinned ++ dep "pg_type" b.oid b.pinned ++ procDep f).eraseDups,false,false,false⟩
+    (dep "pg_type" a.oid a.pinned ++ dep "pg_type" b.oid b.pinned ++ procDep f).eraseDups,false,false,false,none,none⟩
+
+private def coercionDeps (s : State) (src dst : Nat) : List Dependency :=
+  if src == dst then []
+  else match s.casts.find? (fun c => c.source == src && c.target == dst) with
+    | some c => if c.pinned then [] else c.oid?.toList.map (⟨"pg_cast",·⟩)
+    | none => []
+
+/-- Preserve the reverse dependency projection of an implicit cast used
+to bind an argument or result. A newly registered cast has no assigned
+OID in this static description. -/
+private def updateReferences (ds : List Dependency) (add : Bool) (c : CastRow) : CastRow :=
+  if c.oid?.any (fun id => ds.contains ⟨"pg_cast",id⟩) then
+    let count := c.dependentCount?.map (fun n => if add then n+1 else n-1)
+    {c with dependentCount? := count, dependents := add || count.any (· > 0)}
+  else c
+
+def putCast (s : State) (a b : TypeEntry) (method : String) (ctx : CastContext)
+    (f : Option Proc) : State :=
+  let row := newCast a b method ctx f
+  let ds := match f with
+    | some p => p.args.head?.toList.flatMap (coercionDeps s a.oid) ++ coercionDeps s p.result b.oid
+    | none => []
+  let row := {row with dependencies := (row.dependencies ++ ds).eraseDups}
+  {s with casts := s.casts.map (updateReferences ds true) ++ [row]}
+
+/-- A boolean dependent flag is insufficient to determine if this was
+the last reference. Require an observed count for each supporting cast. -/
+def referencesKnown (s : State) (row : CastRow) : Bool :=
+  row.dependencies.all fun d => d.catalog != "pg_cast" ||
+    s.casts.any (fun c => c.oid? == some d.oid && c.dependentCount?.any (· > 0))
+
+def eraseCast (s : State) (row : CastRow) : State :=
+  {s with casts := (s.casts.erase row).map (updateReferences row.dependencies false)}
+
+/-- A one-level CASCADE is closed when the incoming dependency count
+matches the registered leaf casts and none of those leaves has additional
+dependents. Other dependency graphs remain unmodeled. -/
+def cascadeCasts (s : State) (row : CastRow) : Option State := do
+  guard (row.dependents && !row.pinned && !row.extension && referencesKnown s row)
+  let oid ← row.oid?
+  let count ← row.dependentCount?
+  let children := s.casts.filter (·.dependencies.contains ⟨"pg_cast",oid⟩)
+  guard (count > 0 && count == children.length)
+  guard (children.all fun c => !(c.dependents || c.pinned || c.extension) && referencesKnown s c)
+  let remaining := children.foldl eraseCast s
+  let root ← remaining.casts.find? (·.oid? == some oid)
+  guard (!root.dependents)
+  return eraseCast remaining root
 
 def castEntry (s : State) (a b : TypeEntry) := s.casts.find? (fun c => c.source == a.oid && c.target == b.oid)
 def transformEntry (s : State) (t : TypeEntry) (l : Language) := s.transforms.find? (fun c => c.type == t.oid && c.language == l.oid)
@@ -343,14 +548,15 @@ def languageEntry (s : State) (n : Name) := s.languages.find? (·.name == n)
 def transformFn (s : State) (ret : Nat) (f : Option RoutineTarget) (result : Option Proc) : Bool :=
   match f,result with
   | none,none => true
-  | some ref,some p => (resolveFunction s ref).toOption == some p && p.owned && p.executable && p.args == [2281] &&
+  | some ref,some p => decide ((resolveFunction s ref).toOption = some p) && p.owned && p.executable && p.args == [2281] &&
     p.result == ret && p.volatility != "v" && p.kind == "f" && !p.setResult
   | _,_ => false
 
 def putTransform (s : State) (t : TypeEntry) (l : Language) (fr toFn : Option Proc) : State := Id.run do
   let prev := transformEntry s t l
   let ds := (dep "pg_type" t.oid t.pinned ++ dep "pg_language" l.oid l.pinned ++ procDep fr ++ procDep toFn).eraseDups
-  let row : Transform := ⟨t.oid,l.oid,fr.map (·.oid),toFn.map (·.oid),ds,false,false,prev.any (·.dependents)⟩
+  let row : Transform := ⟨t.oid,l.oid,fr.map (·.oid),toFn.map (·.oid),ds,false,prev.any (·.extension),prev.any (·.dependents),
+    prev.bind (·.oid?)⟩
   if prev.isSome then return {s with transforms := s.transforms.map fun o => if some o == prev then row else o}
   return {s with transforms := s.transforms ++ [row]}
 
@@ -364,10 +570,15 @@ inductive Transition (s : State) : ConversionDDL → State → Prop where
       (src : resolveType s source = .ok a) (dst : resolveType s target = .ok b)
       (owner : a.owned || b.owned) (usage : a.usage && b.usage) (types : a.kind != "p" && b.kind != "p")
       (fresh : castEntry s a b = none) (method : MethodValid s a b m kind f) :
-      Transition s (.createCast source target m ctx) {s with casts := s.casts ++ [newCast a b kind ctx f]}
+      Transition s (.createCast source target m ctx) (putCast s a b kind ctx f)
   | dropCast (src : resolveType s source = .ok a) (dst : resolveType s target = .ok b) (found : castEntry s a b = some c)
-      (owner : a.owned || b.owned) (clear : !(c.pinned || c.extension || c.dependents)) :
-      Transition s (.dropCast g source target cas) {s with casts := s.casts.erase c}
+      (owner : a.owned || b.owned) (clear : !(c.pinned || c.extension || c.dependents))
+      (references : referencesKnown s c) :
+      Transition s (.dropCast g source target cas) (eraseCast s c)
+  | cascadeCast (src : resolveType s source = .ok a) (dst : resolveType s target = .ok b)
+      (found : castEntry s a b = some c) (owner : a.owned || b.owned) (unpinned : c.pinned = false)
+      (closed : cascadeCasts s c = some out) :
+      Transition s (.dropCast g source target true) out
   | absentCast (src : resolveType s source = .ok a) (dst : resolveType s target = .ok b) (fresh : castEntry s a b = none) :
       Transition s (.dropCast true source target cas) s
   | missingTypeCast (known : typeClassified s source && typeClassified s target)
@@ -376,8 +587,8 @@ inductive Transition (s : State) : ConversionDDL → State → Prop where
       Transition s (.dropTransform true ty n cas) s
   | createTransform (syntaxOK : malformedRoutine (.createTransform replace ty n fr toFn) = false)
       (src : resolveType s ty = .ok t) (lang : languageEntry s n = some l)
-      (rights : t.owned && t.usage && l.usage) (kind : t.kind != "p" && t.kind != "d")
-      (available : (transformEntry s t l).all (fun x => replace && !x.extension && !x.pinned))
+      (rights : t.owned && t.usage && l.usage) (kind : t.kind != "p" && t.kind != "d" && t.oid != 2281)
+      (available : (transformEntry s t l).all (fun x => replace && !x.pinned))
       (arms : fr.isSome || toFn.isSome)
       (fromHandler : transformFn s 2281 fr f = true) (toHandler : transformFn s t.oid toFn g = true) :
       Transition s (.createTransform replace ty n fr toFn) (putTransform s t l f g)

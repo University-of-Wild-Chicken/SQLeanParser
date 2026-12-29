@@ -1,0 +1,591 @@
+{
+  "parserSha256": "cdf49e1ac8ab1905cfc324a38730e87cf855052e06e9a2e208104a1cc7f2fcd2",
+  "priorSha256": "266e31d225e722b5a5b5ee56ad2004173cce9542c2c2393bf8264b4fe9e00014",
+  "records": [
+    {
+      "astSha256": "538999876e5570cb806b05ff0060073b4725e3548716b7f3e2f49019c66e1315",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5));"
+    },
+    {
+      "astSha256": "b50852911570e77641692965ad988f84ee8a18cc7726ec7687e9049658b5fe6f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5 INCREMENT BY 3 CYCLE));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5 INCREMENT BY 3 CYCLE));"
+    },
+    {
+      "astSha256": "d1af1c3e12543497e2790aa087298ed77676053f95f45ce2626ba34a83e1740f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (NO CYCLE));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (NO CYCLE));"
+    },
+    {
+      "astSha256": "7e0d04d2ada312674deeb8ff2676de68f9501bad855568b7a75b48ca720b8a34",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME \"t_s\"));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME t_s));"
+    },
+    {
+      "astSha256": "417ea4466d70e1a3672ac0986be8de0fede4466f7293e6801ce4f3b1f802f709",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME \"t_s\" START WITH 5));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME t_s START WITH 5));"
+    },
+    {
+      "astSha256": "f70db62aecc0532bdd03387e5c7b4c1fa81909172e9c6696f0c84cd3a6d40c4f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME \"public\".\"MiX.ed\"));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME public.\"MiX.ed\"));"
+    },
+    {
+      "astSha256": "493021cd45d1039beb202a3825a5d6ee9a7e745cf91e92b79f3150cd6dbcf044",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (MINVALUE 1));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (MINVALUE 1));"
+    },
+    {
+      "astSha256": "95c31829045ee0bb1197a956cc8ec3bab3ff56542a082cb24d6570d88b790286",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (MAXVALUE 20));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (MAXVALUE 20));"
+    },
+    {
+      "astSha256": "fa7093c205005e3b1932b6e7b533b462c54f1123d0b5124b36e37c0168f74b58",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (NO MINVALUE));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (NO MINVALUE));"
+    },
+    {
+      "astSha256": "0b8713a51b6c925b8bdfd17426a1ae0b5b34fe5c51249b35c54cc42e1a60df0a",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (CACHE 5));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (CACHE 5));"
+    },
+    {
+      "astSha256": "017661b199b9cabe155eabbc5aaab6e60ccceb7f7d7646d2400f2348e127f795",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5 CACHE 3));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5 CACHE 3));"
+    },
+    {
+      "astSha256": "af2e45ef042abfd02f012512d84d2a3ad457e658681bbad25d74c17132569ca0",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (UNLOGGED));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (UNLOGGED));"
+    },
+    {
+      "astSha256": "acf5a57a3e721fd16028b29fc77e5f49272dba243d70efc176157467896afba1",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (LOGGED));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (LOGGED));"
+    },
+    {
+      "astSha256": "76c0604aa746084acb35c89cc9410b640f76d46ffc5b29defb7e671b32710057",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY;"
+    },
+    {
+      "astSha256": "62cd4cf78cd358ebc7c1aed4010710a351e75321485abfdd5a8e280028cbdefa",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax",
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5;"
+    },
+    {
+      "astSha256": "80e093013cd391f11e8b7879cc1a063706f7aee96eeceacaa18683d95babc97c",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y SET STATISTICS 5;"
+    },
+    {
+      "astSha256": "7ddb1c4e5a3472f186f12348cac87adf476522f49c3318d3fda026f56497ae79",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STATISTICS 5, ALTER COLUMN \"x\" DROP IDENTITY;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5, ALTER x DROP IDENTITY;"
+    },
+    {
+      "astSha256": "80e093013cd391f11e8b7879cc1a063706f7aee96eeceacaa18683d95babc97c",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER COLUMN x DROP IDENTITY, ALTER COLUMN y SET STATISTICS 5;"
+    },
+    {
+      "astSha256": "48f0b42eeb166378b8acf95b56444c9ad2a2da46fd4840fd52216f0a2ce69673",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET NOT NULL;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y SET NOT NULL;"
+    },
+    {
+      "astSha256": "3d96292058e3fbace1d52574c7a9ae9bd0a91fa77f93a0915ddb3f05b457409e",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET GENERATED BY DEFAULT, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET GENERATED BY DEFAULT, ALTER y SET STATISTICS 5;"
+    },
+    {
+      "astSha256": "63a0ab744608bce642469c60787b136bb86c4350279ae417886334e1eee01941",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" DROP DEFAULT;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y DROP DEFAULT;"
+    },
+    {
+      "astSha256": "0013e6b667d6f648b4bac0bf37fd4f9aae20c2161039944ea0e2f3e1a1ddd9e9",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax",
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET STATISTICS 5;"
+    },
+    {
+      "astSha256": "1090c3726155d383efdd5a957f43884c11eb14a71c26c4a2606adecb2a4be146",
+      "canonical": "ALTER TABLE \"t\" ADD COLUMN \"z\" INTEGER, ADD COLUMN \"d\" INTEGER;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ADD COLUMN z int, ADD COLUMN d int;"
+    },
+    {
+      "astSha256": "46b6f6782f7bc7775dbcb7a322165c8aec1de01bece1ae9e05534db0784c2108",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET GENERATED BY DEFAULT;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET GENERATED BY DEFAULT;"
+    },
+    {
+      "astSha256": "18acbb7ba81dcd5a6c927ed762706dd92da4637692e19d01b3dad451e6dea7da",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" RESTART WITH 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x RESTART WITH 5;"
+    },
+    {
+      "astSha256": "e8b4366de0615b5e4cd5b4b1f0886d9038466705e0ea214fb8d617658c7ba084",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" RESTART WITH 5, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x RESTART WITH 5, ALTER y SET STATISTICS 5;"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+    },
+    {
+      "astSha256": "e42cc2178990bfb200308d778e5fde108f2d8052f5391cda1a4708ec436ebc6d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD (CASE WHEN TRUE THEN 1 ELSE 0 END) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE CASE WHEN true THEN 1 ELSE 0 END IN c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+    },
+    {
+      "astSha256": "462c852043847ba45ed310b14b66757bd6487b9615ce99b1103ec1c062e07f70",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD CAST(''1'' AS INTEGER) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE '1'::int FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+    },
+    {
+      "astSha256": "47e199cb71d258c2758b836fcc760af3192a77bfe71988bad12461bbc27925b4",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD 1 FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE 1 FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE FORWARD abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "syntax"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE (abs(-1)) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+    },
+    {
+      "astSha256": "339e59ca19f14d90095881d412a785b3af998b70c86807b0486fb77d4d143ff7",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL;"
+    },
+    {
+      "astSha256": "b8bef01678578acfacb31962ee0c06b4e67249bf87ee3249203f324208207572",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STORAGE \"main\";",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER y SET STORAGE MAIN;"
+    },
+    {
+      "astSha256": "59dc64fd13b9e27628cdd42de8fd5fe660a123d63f51fa13b74aa3deb87e0948",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, ALTER COLUMN \"y\" SET STORAGE \"main\";",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET STORAGE MAIN;"
+    },
+    {
+      "astSha256": "f490a28bec42fb1c82739754728e9440d9a9c927fbb7158574810d42b243f85e",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET COMPRESSION \"pglz\";",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER y SET COMPRESSION pglz;"
+    },
+    {
+      "astSha256": "70d54ac59910c4879b78b38d4538701d4aa14a6208a3707d62dcc41094c560b7",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, ALTER COLUMN \"y\" SET COMPRESSION \"pglz\";",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET COMPRESSION pglz;"
+    },
+    {
+      "astSha256": "e9963cb120b86ef9b365e25e25ddbdc40fae411658839f15fc9d3485ed422301",
+      "canonical": "ALTER TABLE \"t\" ENABLE ROW LEVEL SECURITY;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ENABLE ROW LEVEL SECURITY;"
+    },
+    {
+      "astSha256": "e26041d22a6927de268aeeed820ec55cffc01ba9242c70cb8dea4c64d37cf439",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, ENABLE ROW LEVEL SECURITY;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ENABLE ROW LEVEL SECURITY;"
+    },
+    {
+      "astSha256": "d47571b8faa78cf2013a9f9e3b5004e6e45fcf403d1e8c9c6d8f36644cbdc090",
+      "canonical": "ALTER TABLE \"t\" REPLICA IDENTITY FULL;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t REPLICA IDENTITY FULL;"
+    },
+    {
+      "astSha256": "6d6113661e4a54b71f0e8588dc4943fe1c56339a5fc50d85b1ca4fdaa007f3dc",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, REPLICA IDENTITY FULL;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, REPLICA IDENTITY FULL;"
+    },
+    {
+      "astSha256": "e9ffa6427312e4be0b132f4a89d49988e612258fd10c568541db3226a9212c2e",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STORAGE \"main\", ALTER COLUMN \"x\" SET NOT NULL;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "alter-composition"
+      ],
+      "prior": "typed",
+      "sql": "ALTER TABLE t ALTER y SET STORAGE MAIN, ALTER x SET NOT NULL;"
+    },
+    {
+      "astSha256": "6b37332a577ef8a3c942b92a8ccf99129052069a73f5abd86c846b84aa96864b",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.select INTO n; CLOSE select; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "6b37332a577ef8a3c942b92a8ccf99129052069a73f5abd86c846b84aa96864b",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"src\".\"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH src.\"select\" INTO n; CLOSE select; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "ff0be4ccbda3f30352ca90016262a95c23406a7da12956992f2caf772bcb20e7",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH select INTO n; CLOSE select; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "fb903102c8b8b382e7a22499a18b91f11a30b318c029e9f12cb7b8b953fafd7e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"c\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"c\"; FETCH NEXT FROM \"src\".\"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE c CURSOR FOR VALUES (10); n int; BEGIN OPEN c; FETCH src.c INTO n; CLOSE c; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "a062d7b37f80cf033d8b80cd3552daf9ca4319cb7f58fa05ed0e867c85961f6f",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"src\".\"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"select\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN src.select; FETCH select INTO n; CLOSE select; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "1c9919ef467620e5da5196c2b2cdc5a423e0d795138148394abb1a0d149992f8",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"select\"; FETCH NEXT FROM \"select\" INTO \"n\"; CLOSE \"src\".\"select\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); n int; BEGIN OPEN select; FETCH select INTO n; CLOSE src.select; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "274c08620f057098e27ce4c8a128d65e4b002f9013a3d3ed722fe116e28807e7",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"fetch\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"fetch\"; FETCH NEXT FROM \"src\".\"fetch\" INTO \"n\"; CLOSE \"fetch\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE fetch CURSOR FOR VALUES (10); n int; BEGIN OPEN fetch; FETCH src.fetch INTO n; CLOSE fetch; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "e3b6888047fd7e62fe4fa6b8d0abcdc48e779a1554cca2894346763571af02fe",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"limit\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"limit\"; FETCH NEXT FROM \"src\".\"limit\" INTO \"n\"; CLOSE \"limit\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE limit CURSOR FOR VALUES (10); n int; BEGIN OPEN limit; FETCH src.limit INTO n; CLOSE limit; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "ad7f859aa1a1e22fceb485203b00e990dc273b6920538f0ba5217306df511018",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"from\" CURSOR FOR VALUES (10); \"n\" INTEGER; BEGIN OPEN \"from\"; FETCH NEXT FROM \"src\".\"from\" INTO \"n\"; CLOSE \"from\"; RETURN \"n\"; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE \"from\" CURSOR FOR VALUES (10); n int; BEGIN OPEN \"from\"; FETCH src.\"from\" INTO n; CLOSE \"from\"; RETURN n; END src $$;"
+    },
+    {
+      "astSha256": "9a31fd3d949a42204fd01e9e725dbc5783cd9bbfec15188fb0d1a31c0454e07d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.select LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;"
+    },
+    {
+      "astSha256": "9a31fd3d949a42204fd01e9e725dbc5783cd9bbfec15188fb0d1a31c0454e07d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"select\" CURSOR FOR VALUES (10); BEGIN FOR \"r\" IN \"src\".\"select\" LOOP RETURN \"r\".\"column1\"; END LOOP; RETURN 0; END \"src\"; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "inputs": [
+        "labelled-cursor-probe"
+      ],
+      "prior": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ <<src>> DECLARE select CURSOR FOR VALUES (10); BEGIN FOR r IN src.\"select\" LOOP RETURN r.column1; END LOOP; RETURN 0; END src $$;"
+    }
+  ]
+}

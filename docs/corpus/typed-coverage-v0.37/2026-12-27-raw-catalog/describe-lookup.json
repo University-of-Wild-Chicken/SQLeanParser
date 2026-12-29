@@ -1,0 +1,806 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "canonical": "SELECT (\"relkind\" = $1) FROM \"pg_class\" WHERE (\"relname\" = $1);",
+      "id": "c0",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "\"char\""
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT relkind = $1 FROM pg_class WHERE relname = $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"relname\" = $1) FROM \"pg_class\" WHERE (\"relkind\" = $1);",
+      "id": "c1",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT relname = $1 FROM pg_class WHERE relkind = $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"relname\" = $1) FROM \"pg_class\" WHERE (\"relpersistence\" = $1);",
+      "id": "c2",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT relname = $1 FROM pg_class WHERE relpersistence = $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"relname\" = $1) FROM \"pg_class\" WHERE (\"relreplident\" = $1);",
+      "id": "c3",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT relname = $1 FROM pg_class WHERE relreplident = $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"relpersistence\" = $1) FROM \"pg_class\" WHERE (\"relname\" = $1);",
+      "id": "c4",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "\"char\""
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT relpersistence = $1 FROM pg_class WHERE relname = $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"pg_advisory_xact_lock\"($1) AS \"acquired\";",
+      "id": "c5",
+      "native": {
+        "columns": [
+          [
+            "acquired",
+            "void"
+          ]
+        ],
+        "parameters": [
+          "bigint"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT pg_advisory_xact_lock($1) AS acquired",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT COUNT(*) AS \"objects\" FROM \"pg_class\" WHERE (\"relname\" = $1);",
+      "id": "c6",
+      "native": {
+        "columns": [
+          [
+            "objects",
+            "bigint"
+          ]
+        ],
+        "parameters": [
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT count(*) AS objects FROM pg_class WHERE relname = $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"table_name\" AS \"label\" FROM \"information_schema\".\"columns\" WHERE (\"column_name\" LIKE $1);",
+      "id": "c7",
+      "native": {
+        "columns": [
+          [
+            "label",
+            "name"
+          ]
+        ],
+        "parameters": [
+          "text"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT table_name AS label FROM information_schema.columns WHERE column_name LIKE $1",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"nonexistent_application_routine\"(\"x\" => 12, \"abc\" => TRUE);",
+      "id": "c8",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT nonexistent_application_routine(x => 12, abc => true)",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"absent_proc_p\"(\"right_arg\" => $2, \"left_arg\" => $1);",
+      "id": "c9",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "CALL absent_proc_p(right_arg => $2, left_arg => $1)",
+      "state": "42883"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"seq\"(\"n\") AS ((SELECT 10) UNION ALL (SELECT (\"n\" + 2) FROM \"seq\" WHERE (\"n\" < 18))) SELECT MIN(\"n\") FROM \"seq\";",
+      "id": "c10",
+      "native": {
+        "columns": [
+          [
+            "min",
+            "integer"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "WITH RECURSIVE seq(n) AS (SELECT 10 UNION ALL SELECT n+2 FROM seq WHERE n<18) SELECT min(n) FROM seq",
+      "state": "00000"
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN SET \"effective_io_concurrency\" TO 7; END';",
+      "id": "c11",
+      "native": {
+        "committed": "7",
+        "current": "7",
+        "state": "00000"
+      },
+      "sql": "DO $$BEGIN SET effective_io_concurrency = 7; END$$",
+      "state": "00000"
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN SET LOCAL \"effective_io_concurrency\" TO 17; END';",
+      "id": "c12",
+      "native": {
+        "committed": "1",
+        "current": "17",
+        "state": "00000"
+      },
+      "sql": "DO $$BEGIN SET LOCAL effective_io_concurrency = 17; END$$",
+      "state": "00000"
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN SET \"effective_io_concurrency\" TO 1001; END';",
+      "id": "c13",
+      "native": {
+        "current": "1",
+        "state": "22023"
+      },
+      "sql": "DO $$BEGIN SET effective_io_concurrency = 1001; END$$",
+      "state": "22023"
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN BEGIN SET \"effective_io_concurrency\" TO 1001; EXCEPTION WHEN \"invalid_parameter_value\" THEN END; END';",
+      "id": "c14",
+      "native": {
+        "committed": "1",
+        "current": "1",
+        "state": "00000"
+      },
+      "sql": "DO $$BEGIN SET effective_io_concurrency = 1001; EXCEPTION WHEN invalid_parameter_value THEN END$$",
+      "state": "00000"
+    }
+  ],
+  "parserSha256": "c95d1d2c5d507afe32c25da42bc55df7bafc148c34f41781a9d79e7a8b2b4f96",
+  "postgres": 160015,
+  "priorSha256": "288377be31ac5475c0118a17fdcaa4490c9e211856b74680b44342e2a99e7861",
+  "records": [
+    {
+      "canonical": "SELECT \"pg_terminate_backend\"(\"pid\") FROM \"pg_stat_activity\" WHERE ((\"datname\" = $1) AND (\"pid\" <> \"pg_backend_pid\"()));",
+      "id": "r6249",
+      "native": {
+        "columns": [
+          [
+            "pg_terminate_backend",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"pg_advisory_xact_lock\"($1);",
+      "id": "r6360",
+      "native": {
+        "columns": [
+          [
+            "pg_advisory_xact_lock",
+            "void"
+          ]
+        ],
+        "parameters": [
+          "bigint"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: PGAdvisoryXactLock :exec\nSELECT pg_advisory_xact_lock($1)\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH \"topic_to_notify\" AS (SELECT \"concat\"(COALESCE(CAST($1 AS TEXT), \"current_schema\"()), '.', CAST($2 AS TEXT)) AS \"topic\", \"unnest\"(CAST($3 AS TEXT[])) AS \"payload\") SELECT \"pg_notify\"(\"topic_to_notify\".\"topic\", \"topic_to_notify\".\"payload\") FROM \"topic_to_notify\";",
+      "id": "r6362",
+      "native": {
+        "columns": [
+          [
+            "pg_notify",
+            "void"
+          ]
+        ],
+        "parameters": [
+          "text",
+          "text",
+          "text[]"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: PGNotifyMany :exec\nWITH topic_to_notify AS (\n    SELECT\n        concat(coalesce($1::text, current_schema()), '.', $2::text) AS topic,\n        unnest($3::text[]) AS payload\n)\nSELECT pg_notify(\n    topic_to_notify.topic,\n    topic_to_notify.payload\n  )\nFROM topic_to_notify\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT EXISTS (SELECT \"column_name\" FROM \"information_schema\".\"columns\" WHERE (((\"table_name\" = CAST($1 AS TEXT)) AND (\"table_schema\" = CURRENT_SCHEMA)) AND (\"column_name\" = CAST($2 AS TEXT))));",
+      "id": "r6410",
+      "native": {
+        "columns": [
+          [
+            "exists",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "text",
+          "text"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: ColumnExists :one\nSELECT EXISTS (\n    SELECT column_name\n    FROM information_schema.columns \n    WHERE table_name = $1::text\n        AND table_schema = /* TEMPLATE_BEGIN: schema */ CURRENT_SCHEMA /* TEMPLATE_END */\n        AND column_name = $2::text\n)\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT EXISTS (SELECT 1 FROM (\"pg_catalog\".\"pg_class\" INNER JOIN \"pg_catalog\".\"pg_namespace\" ON (\"pg_namespace\".\"oid\" = \"pg_class\".\"relnamespace\")) WHERE (((\"pg_class\".\"relname\" = CAST($1 AS TEXT)) AND (\"pg_namespace\".\"nspname\" = COALESCE(CAST($2 AS TEXT), \"current_schema\"()))) AND (\"pg_class\".\"relkind\" = 'i')));",
+      "id": "r6411",
+      "native": {
+        "columns": [
+          [
+            "exists",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "text",
+          "text"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: IndexExists :one\nSELECT EXISTS (\n    SELECT 1\n    FROM pg_catalog.pg_class\n        JOIN pg_catalog.pg_namespace ON pg_namespace.oid = pg_class.relnamespace\n    WHERE pg_class.relname = $1::text\n        AND pg_namespace.nspname = coalesce($2::text, current_schema())\n        AND pg_class.relkind = 'i'\n)\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH \"index_artifacts\" AS (SELECT CAST(\"c\".\"relname\" AS TEXT) AS \"index_name\", SUBSTRING(\"c\".\"relname\" FROM (\"length\"(CAST($1 AS TEXT)) + 1)) AS \"suffix\" FROM (\"pg_catalog\".\"pg_class\" AS \"c\" INNER JOIN \"pg_catalog\".\"pg_namespace\" AS \"n\" ON (\"n\".\"oid\" = \"c\".\"relnamespace\")) WHERE (((\"n\".\"nspname\" = COALESCE(CAST($2 AS TEXT), \"current_schema\"())) AND (\"c\".\"relkind\" = 'i')) AND (\"left\"(\"c\".\"relname\", \"length\"(CAST($1 AS TEXT))) = CAST($1 AS TEXT)))) SELECT \"index_name\" FROM \"index_artifacts\" WHERE (\"suffix\" ~ '^_cc(new|old)[0-9]*$') ORDER BY \"index_name\" ASC;",
+      "id": "r6412",
+      "native": {
+        "columns": [
+          [
+            "index_name",
+            "text"
+          ]
+        ],
+        "parameters": [
+          "text",
+          "text"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: IndexReindexArtifacts :many\nWITH index_artifacts AS (\n    SELECT\n        c.relname::text AS index_name,\n        substring(c.relname FROM length($1::text) + 1) AS suffix\n    FROM pg_catalog.pg_class c\n        JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace\n    WHERE n.nspname = coalesce($2::text, current_schema())\n        AND c.relkind = 'i'\n        AND left(c.relname, length($1::text)) = $1::text\n)\nSELECT index_name\nFROM index_artifacts\nWHERE suffix ~ '^_cc(new|old)[0-9]*$'\nORDER BY index_name\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH \"index_names\" AS (SELECT \"unnest\"(CAST($2 AS TEXT[])) AS \"index_name\") SELECT CAST(\"index_names\".\"index_name\" AS TEXT) AS \"index_name\", EXISTS (SELECT 1 FROM (\"pg_catalog\".\"pg_class\" AS \"c\" INNER JOIN \"pg_catalog\".\"pg_namespace\" AS \"n\" ON (\"n\".\"oid\" = \"c\".\"relnamespace\")) WHERE (((\"n\".\"nspname\" = COALESCE(CAST($1 AS TEXT), \"current_schema\"())) AND (\"c\".\"relname\" = \"index_names\".\"index_name\")) AND (\"c\".\"relkind\" = 'i'))) AS \"exists\" FROM \"index_names\";",
+      "id": "r6413",
+      "native": {
+        "columns": [
+          [
+            "index_name",
+            "text"
+          ],
+          [
+            "exists",
+            "boolean"
+          ]
+        ],
+        "parameters": [
+          "text",
+          "text[]"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: IndexesExist :many\nWITH index_names AS (\n    SELECT unnest($2::text[]) as index_name\n)\nSELECT index_names.index_name::text AS index_name,\n       EXISTS (\n         SELECT 1\n         FROM pg_catalog.pg_class c\n         JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace\n         WHERE n.nspname = coalesce($1::text, current_schema())\n         AND c.relname = index_names.index_name\n         AND c.relkind = 'i'\n       ) AS exists\nFROM index_names\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT CAST(\"schema_name\" AS TEXT) FROM \"information_schema\".\"schemata\" WHERE ((\"schema_name\" LIKE $1) AND (\"schema_name\" < $2)) ORDER BY \"schema_name\" ASC;",
+      "id": "r6414",
+      "native": {
+        "columns": [
+          [
+            "schema_name",
+            "text"
+          ]
+        ],
+        "parameters": [
+          "text",
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: SchemaGetExpired :many\nSELECT schema_name::text\nFROM information_schema.schemata\nWHERE schema_name LIKE $1\n    AND schema_name < $2\nORDER BY schema_name\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"pg_advisory_xact_lock\"(CAST($1 AS BIGINT));",
+      "id": "r6420",
+      "native": {
+        "columns": [
+          [
+            "pg_advisory_xact_lock",
+            "void"
+          ]
+        ],
+        "parameters": [
+          "bigint"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: AdvisoryLock :exec\nSELECT pg_advisory_xact_lock($1::bigint)\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"pg_column_size\"((CAST('{}' AS JSONB) || CAST('{}' AS JSONB))) = \"pg_column_size\"(CAST('{}' AS JSONB)));",
+      "id": "r7093",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select pg_column_size('{}'::jsonb || '{}'::jsonb) = pg_column_size('{}'::jsonb);",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"pg_column_size\"((CAST('{\"aa\":1}' AS JSONB) || CAST('{\"b\":2}' AS JSONB))) = \"pg_column_size\"(CAST('{\"aa\":1, \"b\":2}' AS JSONB)));",
+      "id": "r7094",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select pg_column_size('{\"aa\":1}'::jsonb || '{\"b\":2}'::jsonb) = pg_column_size('{\"aa\":1, \"b\":2}'::jsonb);",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"pg_column_size\"((CAST('{\"aa\":1, \"b\":2}' AS JSONB) || CAST('{}' AS JSONB))) = \"pg_column_size\"(CAST('{\"aa\":1, \"b\":2}' AS JSONB)));",
+      "id": "r7095",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select pg_column_size('{\"aa\":1, \"b\":2}'::jsonb || '{}'::jsonb) = pg_column_size('{\"aa\":1, \"b\":2}'::jsonb);",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT (\"pg_column_size\"((CAST('{}' AS JSONB) || CAST('{\"aa\":1, \"b\":2}' AS JSONB))) = \"pg_column_size\"(CAST('{\"aa\":1, \"b\":2}' AS JSONB)));",
+      "id": "r7096",
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "boolean"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select pg_column_size('{}'::jsonb || '{\"aa\":1, \"b\":2}'::jsonb) = pg_column_size('{\"aa\":1, \"b\":2}'::jsonb);",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"table_name\", \"column_name\", \"data_type\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1);",
+      "id": "r7625",
+      "native": {
+        "columns": [
+          [
+            "table_name",
+            "name"
+          ],
+          [
+            "column_name",
+            "name"
+          ],
+          [
+            "data_type",
+            "character varying"
+          ]
+        ],
+        "parameters": [
+          "name"
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT table_name, column_name, data_type\nFROM information_schema.columns\nWHERE table_schema = $1;",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT COUNT(*) AS \"total\" FROM \"pg_catalog\".\"pg_class\" WHERE (\"relkind\" = $1);",
+      "id": "r7626",
+      "native": {
+        "columns": [
+          [
+            "total",
+            "bigint"
+          ]
+        ],
+        "parameters": [
+          "\"char\""
+        ],
+        "status": "described"
+      },
+      "sql": "SELECT count(*) AS total FROM pg_catalog.pg_class WHERE relkind = $1;",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT SESSION_USER, CURRENT_USER, \"current_database\"(), \"current_schemas\"(FALSE), \"inet_client_addr\"(), \"inet_client_port\"(), \"inet_server_addr\"(), \"inet_server_port\"(), \"version\"();",
+      "id": "r7759",
+      "native": {
+        "columns": [
+          [
+            "session_user",
+            "name"
+          ],
+          [
+            "current_user",
+            "name"
+          ],
+          [
+            "current_database",
+            "name"
+          ],
+          [
+            "current_schemas",
+            "name[]"
+          ],
+          [
+            "inet_client_addr",
+            "inet"
+          ],
+          [
+            "inet_client_port",
+            "integer"
+          ],
+          [
+            "inet_server_addr",
+            "inet"
+          ],
+          [
+            "inet_server_port",
+            "integer"
+          ],
+          [
+            "version",
+            "text"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "SELECT\n  session_user,\n  current_user,\n  current_database(),\n  current_schemas(false),\n  inet_client_addr(),\n  inet_client_port(),\n  inet_server_addr(),\n  inet_server_port(),\n  version()\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"plus\"(\"b\" => $2, \"a\" => $1);",
+      "id": "r7789",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT plus(b => $2, a => $1);",
+      "state": "42883"
+    },
+    {
+      "canonical": "SELECT \"table_args\"(\"x\" => $1);",
+      "id": "r7792",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT table_args(x => $1);",
+      "state": "42883"
+    },
+    {
+      "canonical": "SELECT \"concat_lower_or_upper\"(\"a\" => 'Hello', \"b\" => 'World');",
+      "id": "r7793",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT concat_lower_or_upper(a => 'Hello', b => 'World');",
+      "state": "42883"
+    },
+    {
+      "canonical": "SELECT \"concat_lower_or_upper\"(\"a\" => 'Hello', \"b\" => 'World', \"uppercase\" => TRUE);",
+      "id": "r7794",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT concat_lower_or_upper(a => 'Hello', b => 'World', uppercase => true);",
+      "state": "42883"
+    },
+    {
+      "canonical": "SELECT \"concat_lower_or_upper\"(\"a\" => 'Hello', \"uppercase\" => TRUE, \"b\" => 'World');",
+      "id": "r7795",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT concat_lower_or_upper(a => 'Hello', uppercase => true, b => 'World');",
+      "state": "42883"
+    },
+    {
+      "canonical": "SELECT \"concat_lower_or_upper\"('Hello', 'World', \"uppercase\" => TRUE);",
+      "id": "r7796",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "SELECT concat_lower_or_upper('Hello', 'World', uppercase => true);",
+      "state": "42883"
+    },
+    {
+      "canonical": "SELECT \"jsonb_set_lax\"('{\"a\":1,\"b\":2}', '{b}', NULL, \"null_value_treatment\" => 'return_target') AS \"return_target\";",
+      "id": "r7797",
+      "native": {
+        "columns": [
+          [
+            "return_target",
+            "jsonb"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select jsonb_set_lax('{\"a\":1,\"b\":2}', '{b}', null, null_value_treatment => 'return_target') as return_target;",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"jsonb_set_lax\"('{\"a\":1,\"b\":2}', '{b}', NULL, \"null_value_treatment\" => 'delete_key') AS \"delete_key\";",
+      "id": "r7798",
+      "native": {
+        "columns": [
+          [
+            "delete_key",
+            "jsonb"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select jsonb_set_lax('{\"a\":1,\"b\":2}', '{b}', null, null_value_treatment => 'delete_key') as delete_key;",
+      "state": "00000"
+    },
+    {
+      "canonical": "SELECT \"jsonb_set_lax\"('{\"a\":1,\"b\":2}', '{b}', NULL, \"null_value_treatment\" => 'use_json_null') AS \"use_json_null\";",
+      "id": "r7799",
+      "native": {
+        "columns": [
+          [
+            "use_json_null",
+            "jsonb"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "select jsonb_set_lax('{\"a\":1,\"b\":2}', '{b}', null, null_value_treatment => 'use_json_null') as use_json_null;",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"t\" AS ((SELECT 1 AS \"x\") UNION (SELECT (\"x\" + 1) FROM \"t\" WHERE (\"x\" < 3))) SELECT MIN(\"a1\".\"x\") FROM (\"t\" AS \"a1\" CROSS JOIN \"t\" AS \"a2\");",
+      "id": "r8168",
+      "native": {
+        "columns": [
+          [
+            "min",
+            "integer"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "with recursive t as (select 1 as x union select x+1 from t where x < 3) select min(a1.x) from t a1, t a2;\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"t\"(\"i\", \"identity_payload\") AS ((SELECT 1, 0) UNION (SELECT \"i\", (\"identity_payload\" + 1) FROM \"t\" WHERE (\"identity_payload\" < 3))) SELECT COUNT(\"i\") FROM \"t\";",
+      "id": "r8185",
+      "native": {
+        "columns": [
+          [
+            "count",
+            "bigint"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "WITH RECURSIVE t(i, identity_payload) AS (\n\tSELECT 1, 0\n\tUNION\n\tSELECT i, identity_payload + 1 FROM t WHERE identity_payload < 3\n)\nSELECT count(i) FROM t;\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH RECURSIVE \"t\" AS ((SELECT 1 AS \"x\") UNION ALL (SELECT (\"x\" + 1) FROM \"t\" WHERE (\"x\" < 3))) SELECT MIN(\"a1\".\"x\") FROM (\"t\" AS \"a1\" CROSS JOIN \"t\" AS \"a2\");",
+      "id": "r8204",
+      "native": {
+        "columns": [
+          [
+            "min",
+            "integer"
+          ]
+        ],
+        "parameters": [],
+        "status": "described"
+      },
+      "sql": "with recursive t as (select 1 as x union all select x+1 from t where x < 3) select min(a1.x) from t a1, t a2;\n",
+      "state": "00000"
+    },
+    {
+      "canonical": "CALL \"insert_data\"(\"sqlc\".\"arg\"('foo'), \"sqlc\".\"arg\"('bar'));",
+      "id": "r9783",
+      "native": {
+        "sqlstate": "3F000",
+        "status": "prepare_error"
+      },
+      "sql": "CALL insert_data(sqlc.arg('foo'), sqlc.arg('bar'));",
+      "state": "3F000"
+    },
+    {
+      "canonical": "CALL \"insert_data\"(\"b\" => $1, \"a\" => $2);",
+      "id": "r9784",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "CALL insert_data(b => $1, a => $2);",
+      "state": "42883"
+    },
+    {
+      "canonical": "CALL \"insert_data\"($1, $2);",
+      "id": "r9791",
+      "native": {
+        "sqlstate": "42883",
+        "status": "prepare_error"
+      },
+      "sql": "CALL insert_data($1, $2);",
+      "state": "42883"
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN BEGIN SET \"effective_io_concurrency\" TO 50; EXCEPTION WHEN \"invalid_parameter_value\" THEN END; END';",
+      "id": "r11250",
+      "native": {
+        "committed": "50",
+        "current": "50",
+        "state": "00000"
+      },
+      "sql": "DO $$\nBEGIN\n SET effective_io_concurrency = 50;\nEXCEPTION WHEN invalid_parameter_value THEN\nEND $$;",
+      "state": "00000"
+    },
+    {
+      "canonical": "WITH \"inputs\" AS (SELECT DISTINCT \"unnest\"(CAST($1 AS BIGINT[])) AS \"id\", \"unnest\"(CAST($2 AS \"timestamptz\"[])) AS \"inserted_at\", \"unnest\"(CAST($3 AS UUID[])) AS \"external_id\", \"unnest\"(CAST(CAST($4 AS TEXT[]) AS \"v1_payload_type\"[])) AS \"type\", \"unnest\"(CAST(CAST($5 AS TEXT[]) AS \"v1_payload_location\"[])) AS \"location\", \"unnest\"(CAST($6 AS TEXT[])) AS \"external_location_key\", \"unnest\"(CAST($7 AS JSONB[])) AS \"inline_content\", \"unnest\"(CAST($8 AS UUID[])) AS \"tenant_id\") INSERT INTO \"v1_payload\" (\"tenant_id\", \"id\", \"inserted_at\", \"external_id\", \"type\", \"location\", \"external_location_key\", \"inline_content\") SELECT \"i\".\"tenant_id\", \"i\".\"id\", \"i\".\"inserted_at\", \"i\".\"external_id\", \"i\".\"type\", \"i\".\"location\", (CASE WHEN ((\"i\".\"external_location_key\" = '') OR (\"i\".\"location\" <> 'EXTERNAL')) THEN NULL ELSE \"i\".\"external_location_key\" END), \"i\".\"inline_content\" FROM \"inputs\" AS \"i\" ORDER BY \"i\".\"tenant_id\" ASC, \"i\".\"inserted_at\" ASC, \"i\".\"id\" ASC, \"i\".\"type\" ASC ON CONFLICT DO NOTHING;",
+      "id": "r11826",
+      "native": {
+        "sqlstate": "42704",
+        "status": "prepare_error"
+      },
+      "sql": "-- name: WritePayloads :exec\nWITH inputs AS (\n    SELECT DISTINCT\n        UNNEST($1::BIGINT[]) AS id,\n        UNNEST($2::TIMESTAMPTZ[]) AS inserted_at,\n        UNNEST($3::UUID[]) AS external_id,\n        UNNEST(CAST($4::TEXT[] AS v1_payload_type[])) AS type,\n        UNNEST(CAST($5::TEXT[] AS v1_payload_location[])) AS location,\n        UNNEST($6::TEXT[]) AS external_location_key,\n        UNNEST($7::JSONB[]) AS inline_content,\n        UNNEST($8::UUID[]) AS tenant_id\n)\n\nINSERT INTO v1_payload (\n    tenant_id,\n    id,\n    inserted_at,\n    external_id,\n    type,\n    location,\n    external_location_key,\n    inline_content\n)\nSELECT\n    i.tenant_id,\n    i.id,\n    i.inserted_at,\n    i.external_id,\n    i.type,\n    i.location,\n    CASE WHEN i.external_location_key = '' OR i.location != 'EXTERNAL' THEN NULL ELSE i.external_location_key END,\n    i.inline_content\nFROM\n    inputs i\nORDER BY i.tenant_id, i.inserted_at, i.id, i.type\nON CONFLICT DO NOTHING\n",
+      "state": "42704"
+    },
+    {
+      "canonical": "WITH \"ordered_names\" AS (SELECT \"unnest\"(CAST($2 AS TEXT[])) AS \"name\" ORDER BY \"name\" ASC), \"existing_queues\" AS (SELECT \"tenant_id\", \"name\", \"last_active\" FROM \"v1_queue\" WHERE ((\"tenant_id\" = $1) AND (\"name\" = ANY(CAST($2 AS TEXT[]))))), \"locked_existing_queues\" AS (SELECT \"tenant_id\", \"name\", \"last_active\" FROM \"v1_queue\" WHERE ((\"tenant_id\" = $1) AND (\"name\" IN (SELECT \"name\" FROM \"existing_queues\"))) ORDER BY \"name\" ASC FOR UPDATE SKIP LOCKED), \"names_to_insert\" AS (SELECT \"on1\".\"name\" FROM (\"ordered_names\" AS \"on1\" LEFT JOIN \"existing_queues\" AS \"eq\" ON (\"eq\".\"name\" = \"on1\".\"name\")) WHERE (\"eq\".\"name\" IS NULL)), \"updated_queues\" AS (UPDATE \"v1_queue\" SET \"last_active\" = \"now\"() WHERE ((\"tenant_id\" = $1) AND (\"name\" IN (SELECT \"name\" FROM \"locked_existing_queues\")))) INSERT INTO \"v1_queue\" (\"tenant_id\", \"name\", \"last_active\") SELECT $1, \"name\", \"now\"() FROM \"names_to_insert\" ON CONFLICT (\"tenant_id\", \"name\") DO NOTHING;",
+      "id": "r11860",
+      "native": {
+        "sqlstate": "42P01",
+        "status": "prepare_error"
+      },
+      "sql": "-- name: UpsertQueues :exec\nWITH ordered_names AS (\n    SELECT unnest($2::text[]) AS name\n    ORDER BY name ASC\n), existing_queues AS (\n    SELECT tenant_id, name, last_active\n    FROM v1_queue\n    WHERE tenant_id = $1\n      AND name = ANY($2::text[])\n), locked_existing_queues AS (\n    SELECT tenant_id, name, last_active\n    FROM v1_queue\n    WHERE\n        tenant_id = $1\n        AND name IN (SELECT name FROM existing_queues)\n    ORDER BY name ASC\n    FOR UPDATE SKIP LOCKED\n), names_to_insert AS (\n    SELECT on1.name\n    FROM ordered_names on1\n    LEFT JOIN existing_queues eq ON eq.name = on1.name\n    WHERE eq.name IS NULL\n), updated_queues AS (\n    UPDATE v1_queue\n    SET last_active = NOW()\n    WHERE tenant_id = $1\n      AND name IN (SELECT name FROM locked_existing_queues)\n)\nINSERT INTO v1_queue (tenant_id, name, last_active)\nSELECT $1, name, NOW()\nFROM names_to_insert\nON CONFLICT (tenant_id, name) DO NOTHING\n",
+      "state": "42P01"
+    },
+    {
+      "canonical": "SELECT \"parent_table\".\"relname\" AS \"parent_table_name\", \"parent_index\".\"relname\" AS \"parent_index_name\", CAST(MIN(\"child_index\".\"relname\") AS NAME) AS \"example_child_index_name\" FROM ((((((\"pg_catalog\".\"pg_index\" AS \"parent_idx\" INNER JOIN \"pg_catalog\".\"pg_class\" AS \"parent_index\" ON (\"parent_index\".\"oid\" = \"parent_idx\".\"indexrelid\")) INNER JOIN \"pg_catalog\".\"pg_class\" AS \"parent_table\" ON (\"parent_table\".\"oid\" = \"parent_idx\".\"indrelid\")) INNER JOIN \"pg_catalog\".\"pg_namespace\" AS \"parent_namespace\" ON (\"parent_namespace\".\"oid\" = \"parent_table\".\"relnamespace\")) INNER JOIN \"pg_catalog\".\"pg_inherits\" AS \"child_inh\" ON (\"child_inh\".\"inhparent\" = \"parent_index\".\"oid\")) INNER JOIN \"pg_catalog\".\"pg_class\" AS \"child_index\" ON (\"child_index\".\"oid\" = \"child_inh\".\"inhrelid\")) INNER JOIN \"pg_catalog\".\"pg_index\" AS \"child_idx\" ON (\"child_idx\".\"indexrelid\" = \"child_index\".\"oid\")) WHERE ((((NOT \"parent_idx\".\"indisvalid\") AND (\"parent_table\".\"relkind\" = 'p')) AND (NOT (\"parent_namespace\".\"nspname\" IN ('pg_catalog', 'information_schema', 'pg_toast')))) AND ((\"parent_table\".\"relname\" LIKE '%olap%') = CAST($1 AS BOOLEAN))) GROUP BY \"parent_table\".\"oid\", \"parent_table\".\"relname\", \"parent_index\".\"relname\" HAVING (COUNT(*) FILTER (WHERE \"child_idx\".\"indisvalid\") = (SELECT COUNT(*) FROM \"pg_catalog\".\"pg_inherits\" AS \"table_inh\" WHERE (\"table_inh\".\"inhparent\" = \"parent_table\".\"oid\"))) ORDER BY \"parent_index\".\"relname\" ASC;",
+      "id": "r12457",
+      "native": {
+        "columns": [
+          [
+            "parent_table_name",
+            "name"
+          ],
+          [
+            "parent_index_name",
+            "name"
+          ],
+          [
+            "example_child_index_name",
+            "name"
+          ]
+        ],
+        "parameters": [
+          "boolean"
+        ],
+        "status": "described"
+      },
+      "sql": "-- name: FindInvalidIndexes :many\nSELECT\n    parent_table.relname AS parent_table_name,\n    parent_index.relname AS parent_index_name,\n    MIN(child_index.relname)::name AS example_child_index_name\nFROM pg_catalog.pg_index parent_idx\nJOIN pg_catalog.pg_class parent_index ON parent_index.oid = parent_idx.indexrelid\nJOIN pg_catalog.pg_class parent_table ON parent_table.oid = parent_idx.indrelid\nJOIN pg_catalog.pg_namespace parent_namespace ON parent_namespace.oid = parent_table.relnamespace\nJOIN pg_catalog.pg_inherits child_inh ON child_inh.inhparent = parent_index.oid\nJOIN pg_catalog.pg_class child_index ON child_index.oid = child_inh.inhrelid\nJOIN pg_catalog.pg_index child_idx ON child_idx.indexrelid = child_index.oid\nWHERE NOT parent_idx.indisvalid\n  AND parent_table.relkind = 'p'\n  AND parent_namespace.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast')\n  AND (parent_table.relname LIKE '%olap%') = $1::boolean\nGROUP BY parent_table.oid, parent_table.relname, parent_index.relname\nHAVING COUNT(*) FILTER (WHERE child_idx.indisvalid) = (\n    SELECT COUNT(*)\n    FROM pg_catalog.pg_inherits table_inh\n    WHERE table_inh.inhparent = parent_table.oid\n)\nORDER BY parent_index.relname\n",
+      "state": "00000"
+    }
+  ],
+  "syntaxSha256": "33094958db7074de44fe062c63b35a555820a4ddcbd5d6d2c75bf9ffe895b77c"
+}

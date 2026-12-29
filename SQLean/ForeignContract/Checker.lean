@@ -17,7 +17,7 @@ def decode (source : String) : Except String (Option State) := do
   unless toJson s == doc do throw "Unexpected foreignState fields"
   return some s
 
-private def failure : Error → Failure
+def failure : Error → Failure
   | .function => unsupported "foreign.function" "A named handler or validator requires a catalog routine binding"
   | .validator => unsupported "foreign.validator" "This wrapper invokes an external options validator"
   | .permission => invalid "postgresql.42501" "Current role lacks the required owner, USAGE or superuser privilege"

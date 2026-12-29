@@ -10,14 +10,14 @@ open Lean (Json toJson)
 inductive Requirement where
   | impossible (state : String)
   | opening (name : Name) (hold readOnly : Bool) (columns : List OutputColumn)
-  | scan (name : Name) (move : Bool) (need : Position → BackwardScan)
+  | scan (name : Name) (move : Bool) (direction : CursorDirection)
   | close (name : Option Name)
 
 def Requirement.allows (s : State) : Requirement → Prop
   | .impossible _ => False
   | .opening n hold readOnly _ =>
     named s n = [] ∧ (s.transaction = .active ∨ hold = true) ∧ (s.readOnly = false ∨ readOnly = true)
-  | .scan n _ need => ∃ e, named s n = [e] ∧ (need e.position = .no ∨ e.scrollable = some true)
+  | .scan n move dir => ∃ e, named s n = [e] ∧ (e.scan move dir = .no ∨ e.scrollable = some true)
   | .close (some n) => ∃ e, named s n = [e]
   | .close none => True
 
@@ -72,7 +72,7 @@ def opening (q : DefinitionValid p catalog params d output) :
     · intro s facts
       simp only [Requirement.allows, Bool.and_eq_true, beq_iff_eq] at facts
       obtain ⟨fresh,tx,lock⟩ := facts
-      refine ⟨_,_,.declare q fresh tx lock,rfl,⟨d, params, output, .before, declaredScroll d, s.transaction == .idle⟩,?_,rfl⟩
+      refine ⟨_,_,.declare q fresh tx lock,rfl,⟨d, params, output, .before, declaredScroll d, s.transaction == .idle, none, none, none⟩,?_,rfl⟩
       simpa [named,opened] using fresh
     · intro _ _ _ step
       cases step with
@@ -93,7 +93,7 @@ def derive? (p : Profile) (catalog : Catalog) (params : SelectContract.Parameter
   | .fetch move dir n => do
     guard (nameValid n)
     if count : countValid dir = true then
-      return ⟨.scan n move (fun pos => backwardScan move pos dir), by
+      return ⟨.scan n move dir, by
         constructor
         · rintro s ⟨e,binding,scroll⟩
           exact ⟨_,_,.fetch binding count scroll,e,binding,rfl⟩
@@ -127,10 +127,13 @@ def Requirement.report (column : OutputColumn → Json) (r : Requirement) : Json
       [("command","declare"),("unusedName",toJson n),("needsActiveTransaction",toJson (!hold)),
        ("readOnlyAdmitted",toJson readOnly),("portalColumns",toJson (cols.map column)),
        ("portalCollations",toJson (cols.map fun c => c.collation.map CollationId.label))]
-    | .scan n move need =>
+    | .scan n move dir =>
       [("command",toJson (if move then "move" else "fetch")),("requiresPortal",toJson n),
        ("returnsPortalColumns",toJson (!move)),("scan",Json.mkObj
-          ([Position.before,.onRow,.after,.unknown].map fun pos => (pos.label,toJson (scanLabel (need pos)))))]
+          ([Position.before,.onRow,.after,.unknown].map fun pos => (pos.label,toJson (scanLabel (backwardScan move pos dir)))))] ++
+      (match dir with
+       | .absolute n => if n > 1 then [("forwardIfOrdinalBelow",toJson n)] else []
+       | _ => [])
     | .close (some n) => [("command","close"),("requiresPortal",toJson n)]
     | .close none => [("command","close-all")]
   Json.mkObj ([("kind",toJson "cursor-transition"),("requiresLiveSession",toJson true),

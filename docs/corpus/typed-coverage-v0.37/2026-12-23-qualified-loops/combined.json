@@ -1,0 +1,342 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "canonicalSha256": "da40ccdc33d04464697a4c838ffe61cf4406ec19d055037a8ebc4fdd967740ec",
+  "changed": 626,
+  "changedInputsSha256": "5c0856fb52599741238503395eadcd6beecb3ae0d8a4a90fa0e665df2fd7487c",
+  "changesSha256": "59277869f81f5b6d2b4dab45103178968d0d1627f9077ff3b79c679487efbdb9",
+  "compactControls": {
+    "changed": 4,
+    "changedInputsSha256": "614c2bc7625429e4a6708ffc0c0cda34cc51d6bd69b81b5542a06757330f691d",
+    "changesSha256": "0e12c2836f740142724db95c16aba4147fdfea333cc0b92e4c7c9a70158d2ebb",
+    "current": {
+      "counts": {
+        "invalid": 220,
+        "unsupported": 2434,
+        "valid": 406
+      },
+      "decisionsSha256": "5b285d05fb3c4e07b56fcbce65d700bf879a273ef98713d919a2d70f938908a1",
+      "deferredByReason": {
+        "function_signature": 1176,
+        "named_function_signature": 23,
+        "table_function_call": 36,
+        "table_function_descriptor": 1199
+      },
+      "parserSha256": "9c534c3fbb282576e7e255fe0838e66e80d004c2c8c180ddee72b7bcd199e1ea"
+    },
+    "currentDiagnostic": {
+      "none": 4
+    },
+    "inputs": 3060,
+    "metadataOnlyInputs": 2434,
+    "metadataOnlyInputsSha256": "dd8a620aa2e2142934d0a1a4dfd43582333479f0a092f4d044baf857572b9d40",
+    "prior": {
+      "counts": {
+        "invalid": 220,
+        "unsupported": 2438,
+        "valid": 402
+      },
+      "decisionsSha256": "5d25a307c36b4e467ad896e3838c46cf6219df7f3cd2068e9e2b747e129b61da",
+      "deferredByReason": {
+        "cast_type": 2,
+        "function_signature": 1176,
+        "named_function_signature": 23,
+        "table_function_call": 36,
+        "table_function_descriptor": 1199,
+        "type_catalog_missing": 2
+      },
+      "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+    },
+    "priorDiagnostic": {
+      "cast_type": 2,
+      "type_catalog_missing": 2
+    },
+    "schema": {
+      "tables": []
+    },
+    "transitions": {
+      "unsupported to valid": 4
+    },
+    "unchanged": 3056,
+    "unexpected": []
+  },
+  "current": {
+    "counts": {
+      "invalid": 8420,
+      "unsupported": 464,
+      "valid": 4369
+    },
+    "decisionsSha256": "450b49d19597b8d073e8c77c02b166620092ae2ef7157f28640e441ffb8aab4e",
+    "deferredByReason": {
+      "aggregate": 3,
+      "aggregate_query": 2,
+      "cast_type": 26,
+      "catalog_type": 10,
+      "collation_environment": 40,
+      "composite_field": 1,
+      "function_signature": 28,
+      "geometric_input": 3,
+      "lateral_source": 2,
+      "literal_input": 152,
+      "pg_scalar_operands": 42,
+      "recursive_body_with": 1,
+      "set_returning_select": 1,
+      "subquery": 1,
+      "system_catalog_snapshot": 123,
+      "system_view_snapshot": 13,
+      "table_function_call": 2,
+      "table_function_descriptor": 8,
+      "unknown_string_context": 2,
+      "xmltable_input": 4
+    },
+    "parserSha256": "9c534c3fbb282576e7e255fe0838e66e80d004c2c8c180ddee72b7bcd199e1ea"
+  },
+  "currentDiagnostic": {
+    "none": 406,
+    "postgresql.42803": 2,
+    "postgresql.42809": 2,
+    "postgresql.54000": 1,
+    "select.cte_cycle": 1,
+    "select.missing_call_relation": 54,
+    "select.missing_regclass": 70,
+    "select.missing_relation": 78,
+    "select.missing_with_regclass": 1,
+    "select.missing_with_relation": 3,
+    "select.missing_with_target": 4,
+    "select.recursive_collation": 2,
+    "select.recursive_count": 1,
+    "select.recursive_write": 1
+  },
+  "decisionFields": [
+    "status",
+    "diagnostic.code",
+    "outputColumns",
+    "outputCollations"
+  ],
+  "inputs": 13253,
+  "inputsSha256": "40e7db6affa02e0025b9aebfe549e13cad429c7f99b5b5c3044e164bd1977a2e",
+  "overlap": {
+    "inputs": 626,
+    "jointAndCurrentTablesSha256": "927cec957642a65b41ea0b8ee731eba231acaa752c0ed7a8fcca77e0820b2e17",
+    "newToBoth": 4,
+    "newToBothInputs": [
+      "57d74b2aaa5f27c20a9bb42f74633286aba22a67c30e2373ee84bb8e9fd622bf",
+      "c69b3e352b68d1d1bc071b61dd0105d5e4de87eed6f4246e1bd37d6182db38fe",
+      "c9b63f55d078d75cf18dbbf3797fe610f8bd1c6d47c80c85cfff8db328d212e1",
+      "e7ce590cad334615d66901a56bd17378ac13dbaa9419716e5a3caa79cafac192"
+    ],
+    "priorTableDecided": 622,
+    "priorTableDecision": {
+      "invalid": 220,
+      "unsupported": 4,
+      "valid": 402
+    },
+    "unexpected": []
+  },
+  "population": "Distinct accepted PostgreSQL SelectStmt slices",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresVersion": "16.15",
+  "prior": {
+    "counts": {
+      "invalid": 8200,
+      "unsupported": 1090,
+      "valid": 3963
+    },
+    "decisionsSha256": "eaf8e1483fb92e7a7a8631768f6ca3998733e0abc352b32f928996ae852c934c",
+    "deferredByReason": {
+      "aggregate": 9,
+      "aggregate_arithmetic": 2,
+      "aggregate_query": 9,
+      "aggregate_representation": 18,
+      "aggregate_signature": 1,
+      "cast_type": 73,
+      "catalog_type": 17,
+      "collation_environment": 42,
+      "composite_field": 3,
+      "function_signature": 403,
+      "geometric_input": 3,
+      "group_by": 19,
+      "group_key": 1,
+      "lateral_source": 29,
+      "literal_input": 152,
+      "mutation_target.coverage": 1,
+      "pg_scalar_operands": 53,
+      "recursive_body_with": 1,
+      "recursive_dependency": 2,
+      "relation_source": 1,
+      "set_returning_select": 5,
+      "subquery": 4,
+      "subquery_correlation": 3,
+      "subscript_dimensions": 1,
+      "system_catalog_snapshot": 166,
+      "system_view_snapshot": 13,
+      "table_function_call": 2,
+      "table_function_descriptor": 28,
+      "table_function_outer_scope": 1,
+      "unknown_string_context": 3,
+      "window_query": 17,
+      "with_recursive_dependency": 4,
+      "xmltable_input": 4
+    },
+    "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+  },
+  "priorDiagnostic": {
+    "aggregate": 6,
+    "aggregate_arithmetic": 2,
+    "aggregate_query": 7,
+    "aggregate_representation": 18,
+    "aggregate_signature": 1,
+    "cast_type": 47,
+    "catalog_type": 7,
+    "collation_environment": 2,
+    "composite_field": 2,
+    "function_signature": 375,
+    "group_by": 19,
+    "group_key": 1,
+    "lateral_source": 27,
+    "mutation_target.coverage": 1,
+    "pg_scalar_operands": 11,
+    "recursive_dependency": 2,
+    "relation_source": 1,
+    "set_returning_select": 4,
+    "subquery": 3,
+    "subquery_correlation": 3,
+    "subscript_dimensions": 1,
+    "system_catalog_snapshot": 43,
+    "table_function_descriptor": 20,
+    "table_function_outer_scope": 1,
+    "unknown_string_context": 1,
+    "window_query": 17,
+    "with_recursive_dependency": 4
+  },
+  "priorSeparateInventoriesOnNewCompact": {
+    "routines": {
+      "decisions": {
+        "57d74b2aaa5f27c20a9bb42f74633286aba22a67c30e2373ee84bb8e9fd622bf": [
+          "unsupported",
+          "cast_type",
+          null,
+          null
+        ],
+        "c69b3e352b68d1d1bc071b61dd0105d5e4de87eed6f4246e1bd37d6182db38fe": [
+          "unsupported",
+          "type_catalog_missing",
+          null,
+          null
+        ],
+        "c9b63f55d078d75cf18dbbf3797fe610f8bd1c6d47c80c85cfff8db328d212e1": [
+          "unsupported",
+          "type_catalog_missing",
+          null,
+          null
+        ],
+        "e7ce590cad334615d66901a56bd17378ac13dbaa9419716e5a3caa79cafac192": [
+          "unsupported",
+          "cast_type",
+          null,
+          null
+        ]
+      },
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "summary": {
+        "counts": {
+          "unsupported": 4
+        },
+        "decisionsSha256": "87736afa10427e06190442e6fc9a136c96068cee4ac0247abc2957423b30b99e",
+        "deferredByReason": {
+          "cast_type": 2,
+          "type_catalog_missing": 2
+        },
+        "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+      }
+    },
+    "types": {
+      "decisions": {
+        "57d74b2aaa5f27c20a9bb42f74633286aba22a67c30e2373ee84bb8e9fd622bf": [
+          "unsupported",
+          "cast_type",
+          null,
+          null
+        ],
+        "c69b3e352b68d1d1bc071b61dd0105d5e4de87eed6f4246e1bd37d6182db38fe": [
+          "unsupported",
+          "catalog_type",
+          null,
+          null
+        ],
+        "c9b63f55d078d75cf18dbbf3797fe610f8bd1c6d47c80c85cfff8db328d212e1": [
+          "unsupported",
+          "catalog_type",
+          null,
+          null
+        ],
+        "e7ce590cad334615d66901a56bd17378ac13dbaa9419716e5a3caa79cafac192": [
+          "unsupported",
+          "cast_type",
+          null,
+          null
+        ]
+      },
+      "schema": {
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        }
+      },
+      "summary": {
+        "counts": {
+          "unsupported": 4
+        },
+        "decisionsSha256": "2365930782fb856f509d59769ed72d16632a330b0450c1e63b56eee33198cfc2",
+        "deferredByReason": {
+          "cast_type": 2,
+          "catalog_type": 2
+        },
+        "parserSha256": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+      }
+    }
+  },
+  "schema": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tables": [],
+    "typeCatalog": {
+      "closedNamespaces": [
+        "pg_catalog",
+        "public"
+      ],
+      "enums": [],
+      "relations": [],
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ]
+    }
+  },
+  "transitions": {
+    "unsupported to invalid": 220,
+    "unsupported to valid": 406
+  },
+  "unchanged": 12627,
+  "unexpected": []
+}

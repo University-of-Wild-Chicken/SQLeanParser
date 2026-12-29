@@ -371,8 +371,45 @@ def name_controls(conn, pg, binary, explicit):
     for code, source, canonical in pairs:
         for text in (source, canonical):
             result, rendered = typed(binary, text)
-            require(rendered == canonical and typed(binary, text, explicit)[0]["status"] == "unsupported",
-                    "wrong scope or rendering")
+            require(rendered == canonical, "wrong name rendering")
+            supplied = typed(binary, text, explicit)[0]
+            from check_initial_standalone_ddl_cli import previous as before_ddl
+            supplied = before_ddl(supplied, result, text)
+            if source.startswith("COMMENT ON COLUMN ") and code == "42601":
+                require(supplied["status"] == "invalid" and supplied["diagnostic"]["code"] == "postgresql.42601",
+                        ("unqualified column", text, supplied))
+            elif source.startswith("COMMENT "):
+                from check_object_visibility_cli import restore
+                prior = restore(supplied, code)
+                report = supplied["staticContract"]
+                require(prior["status"] == "unsupported" and prior["diagnostic"]["code"] == "comment.catalog"
+                        and report["kind"] == "comment-prerequisites" and report["resolution"] == "registration"
+                        and report["warnIfAbsent"] == source.startswith("COMMENT ON DATABASE ")
+                        and "outputCommentState" not in supplied, ("comment registration", text, supplied))
+            elif source.startswith(("DROP OWNED BY ", "REASSIGN OWNED BY ")):
+                from check_privilege_lookup_cli import restore
+                restore(supplied, code)
+            elif source.startswith("ALTER DEFAULT PRIVILEGES "):
+                # A missing recipient can precede the disallowed column list.
+                conflict = "scope" if code == "42601" else "privilege"
+                require(supplied["status"] == "invalid" and
+                        supplied["diagnostic"]["code"] == "default_privileges." + conflict and
+                        supplied["staticContract"]["resolution"] == "template-refutation",
+                        ("default privilege scope", text, supplied))
+            elif source.startswith(("ALTER ROLE CURRENT_ROLE ", "ALTER ROLE CURRENT_USER ")):
+                # Changing one's own password has a symbolic effect even when
+                # the actor is unnamed. SESSION_USER still needs identity facts.
+                require(supplied["status"] == "valid" and supplied["externalConditions"]
+                        and supplied.get("roleAction") == {"kind": "setOwnPassword"}
+                        and supplied["outputColumns"] == [] and "outputCatalog" not in supplied
+                        and "outputRoleRegistration" not in supplied,
+                        ("wrong self password action", text, supplied))
+            elif source.startswith("DROP FUNCTION "):
+                from check_role_routine_lookup_cli import restore
+                require(restore(supplied, code)["diagnostic"]["code"] == "routine_drop.catalog",
+                        ("name-only DROP", text, supplied))
+            else:
+                require(supplied["status"] == "unsupported", ("wrong name scope", text, supplied))
             actual, observed = native_name(conn, text)
             require(actual == code, ("wrong first native state", source, actual, code))
             if code != "00000":
@@ -386,6 +423,21 @@ def name_controls(conn, pg, binary, explicit):
                 require(result["status"] == "valid" and result["skipped"] and result["catalogUnchanged"] and
                         observed == [result["warningSqlstate"]], ("missing database warning", result))
     check_names(conn, pg)
+
+
+def check_missing_policy_target(binary, source, canonical, empty, target, supplied):
+    """The complete table inventory can exclude success even if role lookup fails first."""
+    from check_definition_prerequisites_cli import direct
+    from check_rule_policy_targets_cli import inspect as check_policy_target
+
+    pair = [(0, source, canonical)]
+    check_policy_target(source, supplied, True, [target])
+    direct(binary, empty, pair, [supplied])
+    known = empty.with_name("policy-target.json")
+    known.write_text(json.dumps({"tables": [{"name": target, "columns": []}]}))
+    pending = typed(binary, source, known)[0]
+    check_policy_target(source, pending, False, [target])
+    direct(binary, known, pair, [pending])
 
 
 def main():
@@ -408,7 +460,52 @@ def main():
                 results = []
                 for text in (source, canonical):
                     result, _ = typed(args.binary, text)
-                    require(typed(args.binary, text, explicit)[0]["status"] == "unsupported", text)
+                    partial, _ = typed(args.binary, text, explicit)
+                    from check_initial_standalone_ddl_cli import previous as before_ddl
+                    partial = before_ddl(partial, result, text)
+                    if node in FAMILIES["row-policy"] and code == "42704":
+                        if text == source:
+                            check_missing_policy_target(args.binary, source, canonical, explicit, "absent", partial)
+                        else:
+                            require(partial == typed(args.binary, source, explicit)[0], (text, partial))
+                    elif node in FAMILIES["row-policy"] and code == "42501":
+                        from check_system_protection_cli import confirm
+                        confirm(partial)
+                    elif node == "GrantStmt" and " ON TABLE missing " in source:
+                        # A bad explicit grantor changes the native SQLSTATE.
+                        # The same named table is required in both commands.
+                        from check_privilege_targets_cli import missing, pending
+                        missing(partial, ["missing"])
+                        known = explicit.with_name("grant-target.json")
+                        known.write_text(json.dumps({"tables": [{"name": "missing", "columns": []}]}))
+                        pending(typed(args.binary, text, known)[0])
+                    elif node == "GrantStmt" and code == "22003":
+                        # The first large object OID overflows before any object lookup.
+                        require(partial["status"] == "invalid" and partial["evidence"] == "none"
+                                and partial["diagnostic"]["code"] == "postgresql.22003"
+                                and "outputCatalog" not in partial, (text, partial))
+                    elif node == "GrantStmt":
+                        from check_initial_privilege_controls_cli import check_compact
+                        check_compact(source, partial, code)
+                        if text != source:
+                            require(partial == typed(args.binary, source, explicit)[0],
+                                    ("compact privilege rendering drift", source, text))
+                    elif node in FAMILIES["object-owner"]:
+                        from check_domain_production_pairs_cli import typed as batch
+                        from check_object_transitions_cli import compare, witness
+                        doc, = batch(args.binary, Path(tmp) / "owner.json", [text], dict(tables=[]))
+                        require(partial == doc["static"], text)
+                        observation = witness(conn, text, doc["ast"])
+                        require(observation["initial"] == code, (text, observation))
+                        compare(partial, observation, text)
+                    elif node in FAMILIES["default-privileges"] | FAMILIES["bulk-ownership"]:
+                        from check_privilege_lookup_cli import restore
+                        restore(partial, code)
+                        if code == "00000":
+                            require(partial["privilegeLookup"]["after"]["rows"] ==
+                                    result["outputInitialPrivileges"]["templates"], (source, partial, result))
+                    else:
+                        require(partial["status"] == "unsupported", (text, partial))
                     expected = "valid" if code == "00000" else "invalid"
                     require(result["status"] == expected and
                             (expected == "valid" or result["diagnostic"]["code"] == "postgresql." + code), result)
@@ -420,7 +517,10 @@ def main():
     from check_initial_privilege_controls_cli import check_promoted
     for sql in OUTSIDE:
         if sql.startswith("ALTER ROLE "):
-            require(typed(args.binary, sql)[0]["status"] == "unsupported", sql)
+            from check_initial_standalone_ddl_cli import role_login
+            fresh, canonical = typed(args.binary, sql)
+            role_login(fresh)
+            require(typed(args.binary, canonical)[0] == fresh, "role round trip")
         else:
             check_promoted(args.binary, sql)
     print(f"PASS: {len(CASES)} paired access commands, {len(NAME_CASES)} initial name controls and {len(OUTSIDE)} controls")

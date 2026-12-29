@@ -1,0 +1,58 @@
+{
+  "assuranceChecks": 152,
+  "binarySha256": "079de68f80a4cc165c0291cbdef3451dca329d14441d4ed6b4fb6e78b3b2138d",
+  "decisionsSha256": "7646c2136afa78cc03164f04eb044be46fa5404c1a67537d841d21ef5b2c0a83",
+  "driverSha256": "0d3bb533bc81cff1268a207cb73bc5c775c4616c103ca2e0475cb4fed06aafa8",
+  "inputsSha256": "787a6b68f836142a5e916b599c86a6e744ef43693e3dfdff1bdeae54d6597aba",
+  "nativeSha256": "45b274fbf838bfe8a9d28cf4f4b3e2b0c5bffd85a7dcf7392799357705183af5",
+  "openStatementsSha256": "39dd6ed9f5932acc19bf82c0b7e87b6487c882f699d7b12cd738ca30586a0156",
+  "pairs": 19,
+  "pgClassKindsSha256": "95a8f0bedf1a3a3a508dab249dfac999a5568085459b1ce7361e10147c73e47c",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "35136b6f693f226e829e05ef208892e824b564957920719d8401c2f72142b675",
+  "profiles": {
+    "explicit": {
+      "resolved": 19,
+      "retained": 0,
+      "rules": {
+        "cross-database": 2,
+        "missing-relation": 2,
+        "missing-schema": 9,
+        "protected-heap": 4,
+        "protected-index": 2
+      },
+      "states": {
+        "00000": 6,
+        "0A000": 2,
+        "3F000": 3,
+        "42501": 6,
+        "42P01": 2
+      }
+    },
+    "fresh": {
+      "resolved": 14,
+      "retained": 5,
+      "rules": {
+        "cross-database": 2,
+        "missing-relation": 2,
+        "missing-schema": 4,
+        "protected-heap": 4,
+        "protected-index": 2
+      },
+      "states": {
+        "00000": 1,
+        "0A000": 2,
+        "3F000": 3,
+        "42501": 6,
+        "42P01": 2
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 19,
+      "rules": {},
+      "states": {}
+    }
+  },
+  "serverVersion": 160015
+}

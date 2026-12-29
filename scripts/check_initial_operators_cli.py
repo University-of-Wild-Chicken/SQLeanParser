@@ -160,6 +160,9 @@ EXTRA = [
     'ALTER OPERATOR FAMILY integer_ops USING hash DROP FUNCTION 1 (int)',
 ]
 REVIEWED = "af75a3bc6c1d8c28022f06e63d3eb6f3aab58a2479acefa6461dc13b5d3edf5d"
+COMPACT_PRIOR = "366687e5a2b265cdede4bd0e723f4b288b5f64556b2da8f6e9ce80646a12bc7e"
+COMPACT_TREES = "d375f56e44fa7efe9ab2fd93b8057bc0df9c3c6aef9d9a4cbd95b92cdab72b55"
+CONDITIONAL = {*range(13), 15, 16, 17, *range(21, 28), 29, 31}
 
 
 def typed(binary, text, path=None):
@@ -171,6 +174,8 @@ def typed(binary, text, path=None):
 
 def main():
     import psycopg
+    import check_family_transitions_cli as families
+    from check_initial_standalone_operators_cli import LOOKUPS, confirm
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
@@ -180,19 +185,48 @@ def main():
     with connection(args) as pg, TemporaryDirectory() as tmp:
         explicit = Path(tmp) / "empty.json"
         explicit.write_text('{"tables":[]}')
+        # A preexisting class, a supplied family, and public.=== respectively
+        # turn three missing-object errors into successful operations.
+        prepared = families.conditional_cases(args, explicit, [r[1:] for r in pairs], CONDITIONAL,
+                                              COMPACT_TREES, {17: "00000", 29: "00000", 31: "00000"})
+        prior = []
         with psycopg.connect(host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1], dbname="postgres",
                              autocommit=True) as conn:
             inventory(conn)
-            for node, source, canonical, code in pairs:
+            for i, (node, source, canonical, code) in enumerate(pairs):
                 results = []
                 for text in (source, canonical):
                     contract, _ = typed(args.binary, text)
-                    require(typed(args.binary, text, explicit)[0]["status"] == "unsupported", text)
+                    compact = typed(args.binary, text, explicit)[0]
+                    if i in LOOKUPS:
+                        compact = confirm(compact, contract)
+                    elif i == 18:
+                        # A missing family is checked before the support function.
+                        old = families.previous(compact)
+                        require(code == "42704" and compact["status"] == "invalid" and
+                                compact["diagnostic"]["code"] == "postgresql." + code and
+                                compact["initialOpClass"] == dict(stage="family", object=["f"],
+                                    method="btree", inputOid=None, priorDiagnostic=old["diagnostic"]),
+                                ("missing family", text, compact))
+                        compact = old
+                    elif i in prepared:
+                        native = prepared[i]
+                        families.inspect(compact, native)
+                        state = native["state"]
+                        require(compact["externalConditions"] and compact["status"] ==
+                                ("valid" if state == "00000" else "invalid") and
+                                compact.get("diagnostic", {}).get("code", "postgresql.00000") == "postgresql." + state,
+                                ("conditional family", text, state))
+                        compact = families.previous(compact)
+                    require(compact["status"] == "unsupported", text)
+                    prior.append(compact)
                     require((code == "00000" and contract["status"] == "valid") or
                             (code != "00000" and contract["status"] == "invalid" and
                              contract["diagnostic"]["code"] == "postgresql." + code), (text, contract))
                     results.append(probe(conn, node, text, contract, code))
                 require(results[0] == results[1], (source, results))
+        require(prior[::2] == prior[1::2] and families.digest(prior[::2]) == COMPACT_PRIOR,
+                "historical class and family prerequisites changed")
     for text, code in zip(EXTRA, ["00000", "00000", "2BP01"], strict=True):
         _, rendered = typed(args.binary, text)
         for form in (text, rendered):

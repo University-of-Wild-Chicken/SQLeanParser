@@ -1,0 +1,1274 @@
+{
+  "controls": [
+    "CREATE TABLE e(i int, EXCLUDE USING gist (i WITH &&))",
+    "CREATE TABLE e(i int, EXCLUDE USING btree(i WITH <>))",
+    "CREATE TABLE e(i int, CONSTRAINT e EXCLUDE (i WITH =))"
+  ],
+  "native": [
+    [
+      "circles",
+      "p",
+      "r",
+      [
+        [
+          "c1",
+          "circle",
+          true
+        ],
+        [
+          "c2",
+          "text",
+          true
+        ]
+      ],
+      {
+        "c2": "default"
+      },
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            1,
+            0
+          ],
+          "kind": "x",
+          "name": "circles_c1_c2_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "circles",
+        "_circles",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "circles",
+          "circles_c1_c2_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "concur_reindex_tab3",
+      "p",
+      "r",
+      [
+        [
+          "c1",
+          "integer",
+          true
+        ],
+        [
+          "c2",
+          "int4range",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            2
+          ],
+          "kind": "x",
+          "name": "concur_reindex_tab3_c2_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "concur_reindex_tab3",
+        "_concur_reindex_tab3",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "concur_reindex_tab3",
+          "concur_reindex_tab3_c2_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "deferred_excl",
+      "p",
+      "r",
+      [
+        [
+          "f1",
+          "integer",
+          true
+        ],
+        [
+          "f2",
+          "integer",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": true,
+          "deferred": true,
+          "keys": [
+            1
+          ],
+          "kind": "x",
+          "name": "deferred_excl_con",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "deferred_excl",
+        "_deferred_excl",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "deferred_excl",
+          "deferred_excl_con"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "tbl",
+      "p",
+      "r",
+      [
+        [
+          "c1",
+          "integer",
+          true
+        ],
+        [
+          "c2",
+          "integer",
+          true
+        ],
+        [
+          "c3",
+          "integer",
+          true
+        ],
+        [
+          "c4",
+          "box",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            1
+          ],
+          "kind": "x",
+          "name": "tbl_c1_c3_c4_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "tbl",
+        "_tbl",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "tbl",
+          "tbl_c1_c3_c4_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "tbl_gist",
+      "p",
+      "r",
+      [
+        [
+          "c1",
+          "integer",
+          true
+        ],
+        [
+          "c2",
+          "integer",
+          true
+        ],
+        [
+          "c3",
+          "integer",
+          true
+        ],
+        [
+          "c4",
+          "box",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            4
+          ],
+          "kind": "x",
+          "name": "tbl_gist_c4_c1_c2_c3_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "tbl_gist",
+        "_tbl_gist",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "tbl_gist",
+          "tbl_gist_c4_c1_c2_c3_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "test_ex_constraints",
+      "p",
+      "r",
+      [
+        [
+          "c",
+          "circle",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            1
+          ],
+          "kind": "x",
+          "name": "test_ex_constraints_c_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "test_ex_constraints",
+        "_test_ex_constraints",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "test_ex_constraints",
+          "test_ex_constraints_c_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "test_range_excl",
+      "p",
+      "r",
+      [
+        [
+          "room",
+          "int4range",
+          true
+        ],
+        [
+          "speaker",
+          "int4range",
+          true
+        ],
+        [
+          "during",
+          "tsrange",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            1,
+            3
+          ],
+          "kind": "x",
+          "name": "test_range_excl_room_during_excl",
+          "noInherit": true,
+          "valid": true
+        },
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            2,
+            3
+          ],
+          "kind": "x",
+          "name": "test_range_excl_speaker_during_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "test_range_excl",
+        "_test_range_excl",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "test_range_excl",
+          "test_range_excl_room_during_excl",
+          "test_range_excl_speaker_during_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ],
+    [
+      "twoconstraints",
+      "p",
+      "r",
+      [
+        [
+          "f1",
+          "integer",
+          true
+        ],
+        [
+          "f2",
+          "box",
+          true
+        ]
+      ],
+      {},
+      null,
+      [],
+      [
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            1
+          ],
+          "kind": "u",
+          "name": "twoconstraints_f1_key",
+          "noInherit": true,
+          "valid": true
+        },
+        {
+          "deferrable": false,
+          "deferred": false,
+          "keys": [
+            2
+          ],
+          "kind": "x",
+          "name": "twoconstraints_f2_excl",
+          "noInherit": true,
+          "valid": true
+        }
+      ],
+      [
+        "twoconstraints",
+        "_twoconstraints",
+        "heap",
+        false,
+        false,
+        null,
+        [
+          "twoconstraints",
+          "twoconstraints_f1_key",
+          "twoconstraints_f2_excl"
+        ],
+        false,
+        true
+      ],
+      null
+    ]
+  ],
+  "observedSQLStates": [
+    "42704",
+    "42809",
+    "42P07"
+  ],
+  "pairs": [
+    [
+      288,
+      "CREATE TABLE circles (\n  c1 CIRCLE,\n  c2 TEXT,\n  EXCLUDE USING gist\n    (c1 WITH &&, (c2::circle) WITH &&)\n    WHERE (circle_center(c1) <> '(0,0)')\n);",
+      "CREATE TABLE \"circles\" (\"c1\" \"circle\", \"c2\" TEXT, EXCLUDE USING \"gist\" (\"c1\" WITH &&, (CAST(\"c2\" AS \"circle\")) WITH &&) WHERE ((\"circle_center\"(\"c1\") <> '(0,0)')));"
+    ],
+    [
+      375,
+      "CREATE TABLE concur_reindex_tab3 (c1 int, c2 int4range, EXCLUDE USING gist (c2 WITH &&));",
+      "CREATE TABLE \"concur_reindex_tab3\" (\"c1\" INTEGER, \"c2\" \"int4range\", EXCLUDE USING \"gist\" (\"c2\" WITH &&));"
+    ],
+    [
+      457,
+      "CREATE TABLE deferred_excl (\n  f1 int,\n  f2 int,\n  CONSTRAINT deferred_excl_con EXCLUDE (f1 WITH =) INITIALLY DEFERRED\n);",
+      "CREATE TABLE \"deferred_excl\" (\"f1\" INTEGER, \"f2\" INTEGER, CONSTRAINT \"deferred_excl_con\" EXCLUDE (\"f1\" WITH =) INITIALLY DEFERRED);"
+    ],
+    [
+      1708,
+      "CREATE TABLE tbl (c1 int,c2 int, c3 int, c4 box,\n\t\t\t\tEXCLUDE USING btree (c1 WITH =) INCLUDE(c3,c4));",
+      "CREATE TABLE \"tbl\" (\"c1\" INTEGER, \"c2\" INTEGER, \"c3\" INTEGER, \"c4\" \"box\", EXCLUDE USING \"btree\" (\"c1\" WITH =) INCLUDE (\"c3\", \"c4\"));"
+    ],
+    [
+      1719,
+      "CREATE TABLE tbl_gist (c1 int, c2 int, c3 int, c4 box, EXCLUDE USING gist (c4 WITH &&) INCLUDE (c1, c2, c3));",
+      "CREATE TABLE \"tbl_gist\" (\"c1\" INTEGER, \"c2\" INTEGER, \"c3\" INTEGER, \"c4\" \"box\", EXCLUDE USING \"gist\" (\"c4\" WITH &&) INCLUDE (\"c1\", \"c2\", \"c3\"));"
+    ],
+    [
+      1818,
+      "CREATE TABLE test_ex_constraints (\n    c circle,\n    EXCLUDE USING gist (c WITH &&)\n);",
+      "CREATE TABLE \"test_ex_constraints\" (\"c\" \"circle\", EXCLUDE USING \"gist\" (\"c\" WITH &&));"
+    ],
+    [
+      3391,
+      "create table test_range_excl(\n  room int4range,\n  speaker int4range,\n  during tsrange,\n  exclude using gist (room with =, during with &&),\n  exclude using gist (speaker with =, during with &&)\n);",
+      "CREATE TABLE \"test_range_excl\" (\"room\" \"int4range\", \"speaker\" \"int4range\", \"during\" \"tsrange\", EXCLUDE USING \"gist\" (\"room\" WITH =, \"during\" WITH &&), EXCLUDE USING \"gist\" (\"speaker\" WITH =, \"during\" WITH &&));"
+    ],
+    [
+      3456,
+      "create table twoconstraints (f1 int unique, f2 box,\n                             exclude using gist(f2 with &&));",
+      "CREATE TABLE \"twoconstraints\" (\"f1\" INTEGER UNIQUE, \"f2\" \"box\", EXCLUDE USING \"gist\" (\"f2\" WITH &&));"
+    ]
+  ],
+  "refused": [
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl_shape",
+        "message": "Supply the table namespace and storage inventory for this declaration."
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-table-ddl-v0.1",
+      "staticContract": {
+        "accessMethod": null,
+        "conditions": [
+          "PostgreSQL 16.15 with the stock heap option inventory, a stable search path and no intervening DDL or event triggers.",
+          "Lookup, permissions and existing names can fail first. These declaration checks do not select the first SQLSTATE."
+        ],
+        "guarded": false,
+        "kind": "table-prerequisites",
+        "obligations": [
+          {
+            "field": "tableNamespace",
+            "type": "TableNamespace.State"
+          },
+          {
+            "field": "tableStorage",
+            "type": "DDLContract.TableStorage.State"
+          }
+        ],
+        "origin": "ordinary",
+        "requiresTemporary": false,
+        "resolution": "registration",
+        "sources": [],
+        "stage": "catalog-check",
+        "status": "unsupported",
+        "tablespace": null,
+        "target": [
+          "e"
+        ]
+      },
+      "status": "unsupported"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl_shape",
+        "message": "Supply the table namespace and storage inventory for this declaration."
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-table-ddl-v0.1",
+      "staticContract": {
+        "accessMethod": null,
+        "conditions": [
+          "PostgreSQL 16.15 with the stock heap option inventory, a stable search path and no intervening DDL or event triggers.",
+          "Lookup, permissions and existing names can fail first. These declaration checks do not select the first SQLSTATE."
+        ],
+        "guarded": false,
+        "kind": "table-prerequisites",
+        "obligations": [
+          {
+            "field": "tableNamespace",
+            "type": "TableNamespace.State"
+          },
+          {
+            "field": "tableStorage",
+            "type": "DDLContract.TableStorage.State"
+          }
+        ],
+        "origin": "ordinary",
+        "requiresTemporary": false,
+        "resolution": "registration",
+        "sources": [],
+        "stage": "catalog-check",
+        "status": "unsupported",
+        "tablespace": null,
+        "target": [
+          "e"
+        ]
+      },
+      "status": "unsupported"
+    },
+    {
+      "assurance": "declarative",
+      "diagnostic": {
+        "code": "ddl_shape",
+        "message": "Supply the table namespace and storage inventory for this declaration."
+      },
+      "evidence": "none",
+      "profile": "sqlean-pg16-table-ddl-v0.1",
+      "staticContract": {
+        "accessMethod": null,
+        "conditions": [
+          "PostgreSQL 16.15 with the stock heap option inventory, a stable search path and no intervening DDL or event triggers.",
+          "Lookup, permissions and existing names can fail first. These declaration checks do not select the first SQLSTATE."
+        ],
+        "guarded": false,
+        "kind": "table-prerequisites",
+        "obligations": [
+          {
+            "field": "tableNamespace",
+            "type": "TableNamespace.State"
+          },
+          {
+            "field": "tableStorage",
+            "type": "DDLContract.TableStorage.State"
+          }
+        ],
+        "origin": "ordinary",
+        "requiresTemporary": false,
+        "resolution": "registration",
+        "sources": [],
+        "stage": "catalog-check",
+        "status": "unsupported",
+        "tablespace": null,
+        "target": [
+          "e"
+        ]
+      },
+      "status": "unsupported"
+    }
+  ],
+  "reports": [
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_circles",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "1",
+                "&&",
+                "circle",
+                "2",
+                "&&",
+                "center-ne",
+                "1",
+                "0",
+                "0"
+              ],
+              "kind": "x",
+              "name": "circles_c1_c2_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "circles_c1_c2_excl",
+          "circles"
+        ],
+        "requiredSchema": null,
+        "rowType": "circles",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "c1",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"circle\"",
+              "unique": false
+            },
+            {
+              "name": "c2",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "TEXT",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "circles",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_concur_reindex_tab3",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "2",
+                "&&"
+              ],
+              "kind": "x",
+              "name": "concur_reindex_tab3_c2_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "concur_reindex_tab3_c2_excl",
+          "concur_reindex_tab3"
+        ],
+        "requiredSchema": null,
+        "rowType": "concur_reindex_tab3",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "c1",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c2",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"int4range\"",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "concur_reindex_tab3",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_deferred_excl",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": true,
+              "deferred": true,
+              "definition": [
+                "btree",
+                "var",
+                "1",
+                "="
+              ],
+              "kind": "x",
+              "name": "deferred_excl_con",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "deferred_excl_con",
+          "deferred_excl"
+        ],
+        "requiredSchema": null,
+        "rowType": "deferred_excl",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "f1",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "f2",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "deferred_excl",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_tbl",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "btree",
+                "var",
+                "1",
+                "=",
+                "include",
+                "3",
+                "4"
+              ],
+              "kind": "x",
+              "name": "tbl_c1_c3_c4_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "tbl_c1_c3_c4_excl",
+          "tbl"
+        ],
+        "requiredSchema": null,
+        "rowType": "tbl",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "c1",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c2",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c3",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c4",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"box\"",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "tbl",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_tbl_gist",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "4",
+                "&&",
+                "include",
+                "1",
+                "2",
+                "3"
+              ],
+              "kind": "x",
+              "name": "tbl_gist_c4_c1_c2_c3_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "tbl_gist_c4_c1_c2_c3_excl",
+          "tbl_gist"
+        ],
+        "requiredSchema": null,
+        "rowType": "tbl_gist",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "c1",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c2",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c3",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "c4",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"box\"",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "tbl_gist",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_test_ex_constraints",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "1",
+                "&&"
+              ],
+              "kind": "x",
+              "name": "test_ex_constraints_c_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "test_ex_constraints_c_excl",
+          "test_ex_constraints"
+        ],
+        "requiredSchema": null,
+        "rowType": "test_ex_constraints",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "c",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"circle\"",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "test_ex_constraints",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_test_range_excl",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "1",
+                "=",
+                "var",
+                "3",
+                "&&"
+              ],
+              "kind": "x",
+              "name": "test_range_excl_room_during_excl",
+              "noInherit": true
+            },
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "2",
+                "=",
+                "var",
+                "3",
+                "&&"
+              ],
+              "kind": "x",
+              "name": "test_range_excl_speaker_during_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "test_range_excl_room_during_excl",
+          "test_range_excl_speaker_during_excl",
+          "test_range_excl"
+        ],
+        "requiredSchema": null,
+        "rowType": "test_range_excl",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "room",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"int4range\"",
+              "unique": false
+            },
+            {
+              "name": "speaker",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"int4range\"",
+              "unique": false
+            },
+            {
+              "name": "during",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"tsrange\"",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "test_range_excl",
+          "namedKeys": {},
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": []
+        }
+      },
+      "typePrecision": "exact"
+    },
+    {
+      "assurance": "declarative",
+      "catalogUnchanged": false,
+      "evidence": "declarative-derivation",
+      "externalConditions": [
+        "The ordinary creation schema exists and is selected by the effective search path. It is empty, writable and visible. An explicitly qualified identity sequence names this same schema. All required privileges are available.",
+        "PostgreSQL 16.15 stock types, functions, operators, casts, collations and operator classes apply. No additional objects or schema shadowing affect lookup. The default heap and tablespaces apply.",
+        "This registration records the table and its dependencies before commit actions. Row operations, default evaluation, sequence values, concurrent changes, locks and hooks are external."
+      ],
+      "outputCollations": [],
+      "outputColumns": [],
+      "profile": "sqlean-pg16-standalone-placement-v0.1",
+      "status": "valid",
+      "tableRegistration": {
+        "arrayType": "_twoconstraints",
+        "onCommit": null,
+        "persistence": "p",
+        "properties": {
+          "attributes": [],
+          "bound": null,
+          "constraints": [
+            {
+              "deferrable": false,
+              "deferred": false,
+              "definition": [
+                "gist",
+                "var",
+                "2",
+                "&&"
+              ],
+              "kind": "x",
+              "name": "twoconstraints_f2_excl",
+              "noInherit": true
+            }
+          ],
+          "options": [],
+          "partition": null,
+          "sequences": []
+        },
+        "relations": [
+          "twoconstraints_f2_excl",
+          "twoconstraints",
+          "twoconstraints_f1_key"
+        ],
+        "requiredSchema": null,
+        "rowType": "twoconstraints",
+        "sessionTemporary": false,
+        "table": {
+          "columnCollations": [],
+          "columns": [
+            {
+              "name": "f1",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "INTEGER",
+              "unique": false
+            },
+            {
+              "name": "f2",
+              "nullable": true,
+              "primaryKey": false,
+              "type": "\"pg_catalog\".\"box\"",
+              "unique": false
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "twoconstraints",
+          "namedKeys": {
+            "twoconstraints_f1_key": [
+              "f1"
+            ]
+          },
+          "primaryKey": [],
+          "schema": null,
+          "uniqueKeys": [
+            [
+              "f1"
+            ]
+          ]
+        }
+      },
+      "typePrecision": "exact"
+    }
+  ],
+  "serverVersion": 160015
+}

@@ -56,7 +56,7 @@ def original_hash_partition():
     return next(r["sql"] for r in rows if r["id"].endswith("postgres_fdw.sql:statement-1610"))
 
 
-def hierarchy(pg):
+def hierarchy(pg, *, schema="app", names=PARENT_NAMES):
     tables = json.loads(native(pg, PREFIX + f"""
       SELECT json_agg(json_build_object('id',json_build_array(n.nspname,c.relname),
         'owned',pg_has_role(c.relowner,'USAGE'),'method',p.partstrat,'key',a.attname,
@@ -80,7 +80,7 @@ def hierarchy(pg):
       FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
         LEFT JOIN pg_partitioned_table p ON p.partrelid=c.oid
         LEFT JOIN pg_attribute a ON a.attrelid=c.oid AND a.attnum=p.partattrs[0]
-      WHERE n.nspname='app' AND c.relname IN {PARENT_NAMES}
+      WHERE n.nspname={sql_literal(schema)} AND c.relname IN {names}
       """))
     links = json.loads(native(pg, PREFIX + f"""
       SELECT coalesce(json_agg(json_build_object('child',json_build_array(n.nspname,c.relname),
@@ -92,7 +92,7 @@ def hierarchy(pg):
         ORDER BY c.relname),'[]'::json)
       FROM pg_inherits i JOIN pg_class c ON c.oid=i.inhrelid JOIN pg_class p ON p.oid=i.inhparent
         JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_namespace pn ON pn.oid=p.relnamespace
-      WHERE c.relkind='f' AND pn.nspname='app' AND p.relname IN {PARENT_NAMES}"""))
+      WHERE c.relkind='f' AND pn.nspname={sql_literal(schema)} AND p.relname IN {names}"""))
     return {"parents": tables, "links": links}
 
 

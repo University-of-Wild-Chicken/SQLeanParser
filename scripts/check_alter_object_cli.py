@@ -94,7 +94,7 @@ CASES = [
     ("sqlean_test", "ALTER MATERIALIZED VIEW a.m DEPENDS ON EXTENSION plpgsql", "valid", None, None),
     ("sqlean_test", "ALTER INDEX a.t_second DEPENDS ON EXTENSION absent", "invalid", "postgresql.42704", "42704"),
     ("observer", "ALTER TRIGGER check_t ON a.t DEPENDS ON EXTENSION plpgsql", "invalid", "postgresql.42501", "42501"),
-    ("sqlean_test", "ALTER TRIGGER missing ON a.t DEPENDS ON EXTENSION plpgsql", "invalid", "alter_object.trigger", "42704"),
+    ("sqlean_test", "ALTER TRIGGER missing ON a.t DEPENDS ON EXTENSION plpgsql", "invalid", "postgresql.42704", "42704"),
     ("sqlean_test", "ALTER INDEX a.t DEPENDS ON EXTENSION plpgsql", "invalid", "postgresql.42809", "42809"),
     ("sqlean_test", "ALTER PROCEDURE a.f(int) DEPENDS ON EXTENSION plpgsql", "invalid", "postgresql.42809", "42809"),
 ]

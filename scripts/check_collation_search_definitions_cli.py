@@ -63,9 +63,9 @@ def json_rows(query):
 def aggregate(*parts):
     return 'SELECT jsonb_build_object('+','.join("'"+n+"',"+q for n,q in parts)+')'
 
-def snapshot(coll):
+def snapshot(coll, object_names=NAMES):
     schemas=sql_names(SPACES)
-    names=sql_names(NAMES)
+    names=sql_names(object_names)
     functions=sql_names(PROCS)
     names_expr = aggregate(('database','current_database()'),('actor','current_user'),
         ('superuser',"(SELECT rolsuper FROM pg_roles WHERE rolname=current_user)"),

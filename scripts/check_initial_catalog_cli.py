@@ -50,16 +50,38 @@ def contract(sql, status, code=None, supplied=None):
     return result
 
 
+def check_missing_relation(sql, empty, with_table, *, attached=None, guarded=False):
+    absent = contract(sql, "valid" if guarded else "invalid", supplied=empty)
+    plan = absent["staticContract"]
+    if attached:
+        assert plan["missingRelation"] == ["missing"] and plan["resolution"] == "closed-tables", absent
+        assert absent["diagnostic"]["code"] == attached + ".missing_relation", absent
+        assert absent["refutation"] == "closed-" + attached + "-target", absent
+    else:
+        assert plan["absentPaths"] == [["missing"]] and plan["resolution"] == "closed-relations", absent
+        if guarded:
+            assert absent["catalogUnchanged"] and absent["skipped"] and absent["removedAddresses"] == [], absent
+        else:
+            assert absent["diagnostic"]["code"] == "object_drop.missing_relation", absent
+            assert absent["refutation"] == "closed-drop-target", absent
+    # Supplying the name leaves ownership and attached-object metadata open.
+    present = contract(sql, "unsupported", supplied=with_table)
+    assert present["diagnostic"]["code"] == (attached or "object_drop") + ".catalog", present
+    assert "refutation" not in present and "skipped" not in present, present
+
+
 def check_scoping(pg):
     with TemporaryDirectory() as directory:
         empty = Path(directory) / "open.json"
         empty.write_text('{"tables":[]}')
+        with_table = Path(directory) / "table.json"
+        with_table.write_text(json.dumps({"tables": [{"schema": "public", "name": "missing",
+            "exposeUnqualified": True, "columns": [{"name": "i", "type": "int", "nullable": True}]}]}))
         for source, code in [
             ("DROP FUNCTION missing_ns.f(missing_type)", "42704"),
             ("DROP FUNCTION f(missing_ns.t)", "3F000"),
             ("DROP FUNCTION f(internal[])", "42704"),
             ("DROP FUNCTION f(OUT missing_type)", "42883"),
-            ("DROP PROCEDURE absent(bigint)", "42883"),
             ("DROP ROUTINE pg_temp.absent()", "3F000"),
             ("DROP FUNCTION concat(text,anyarray)", "42883"),
             ("DROP FUNCTION f(varchar(0))", "22023"),
@@ -77,8 +99,80 @@ def check_scoping(pg):
         ]:
             for sql in (source, canonical(source)):
                 contract(sql, "invalid", code)
-                contract(sql, "unsupported", supplied=empty)
+                if source in {"CALL random()", "CALL version()", "CALL sum(1)"}:
+                    compact = contract(sql, "invalid", code, supplied=empty)
+                    action = compact["procedureTransition"]
+                    kind = "a" if source == "CALL sum(1)" else "f"
+                    assert action["issue"] == "42809" and action["signature"]["kind"] == kind
+                    assert action["signature"]["schema"] == "pg_catalog" and compact["externalConditions"]
+                    contract(sql, "unsupported", supplied=with_table)
+                elif source in {"DROP ROUTINE pg_temp.absent()", "DROP FUNCTION concat(text,anyarray)"}:
+                    compact = contract(sql, "valid", supplied=empty)
+                    action = compact["procedureTransition"]
+                    ns, inputs = ("pg_temp", []) if code == "3F000" else ("public", [25, 2277])
+                    assert action["schema"] == ns and action["inputOids"] == inputs
+                    assert action["targets"] == [32768] and compact["externalConditions"]
+                    assert action["removed"] == [dict(catalog="pg_proc", oid=32768, subId=0)]
+                    contract(sql, "unsupported", supplied=with_table)
+                elif "AS EXECUTE missing" in source:
+                    # The compact registry supplies a typed definition. No such entry exists at startup.
+                    outcome = "42704" if "TABLESPACE absent" in source else None
+                    compact = contract(sql, "invalid" if outcome else "valid", outcome, supplied=empty)
+                    cert = compact["preparedProjection"]
+                    assert cert["prepared"] == "missing" and cert["sqlstate"] == outcome
+                    assert cert["run"] == (not source.startswith("EXPLAIN")) and compact["externalConditions"]
+                    contract(sql, "unsupported", supplied=with_table)
+                elif source.startswith("CALL ") or source in {
+                        "DROP FUNCTION f(varchar(0))", "DROP FUNCTION IF EXISTS pg_catalog.concat"}:
+                    from check_role_routine_lookup_cli import restore
+                    compact = contract(sql, "invalid", code, supplied=empty)
+                    restore(compact, code)
+                    contract(sql, "unsupported", supplied=with_table)
+                elif source == "DROP FUNCTION f(OUT missing_type)":
+                    # OUT arguments do not participate in the input identity.
+                    compact = contract(sql, "valid", supplied=empty)
+                    assert compact["externalConditions"] and compact["routineDropAction"]["remove"] == [
+                        dict(inputTypes=[], kind="f", name="f", signatureOmitted=False)]
+                    contract(sql, "unsupported", supplied=with_table)
+                elif source == "DROP FUNCTION f(missing_ns.t)":
+                    # Resolve the argument type's namespace before routine lookup.
+                    from check_initial_standalone_objects_cli import restore
+                    compact = contract(sql, "invalid", code, supplied=empty)
+                    assert compact["standaloneObjects"]["rule"] == "namespace", compact
+                    prior = restore(compact, code)
+                    assert prior["diagnostic"]["code"] == "call_environment" and prior["staticContract"]
+                    assert prior == contract(sql, "unsupported", supplied=with_table)
+                elif source in {"DROP FUNCTION missing_ns.f(missing_type)", "DROP FUNCTION f(internal[])"}:
+                    # The stock signature rejects the type before routine lookup.
+                    compact = contract(sql, "invalid", code, supplied=empty)
+                    assert compact["externalConditions"] and compact["refutation"] == "initial-catalog"
+                    assert compact["priorDiagnostic"]["code"] == "call_environment" and compact["staticContract"]
+                    contract(sql, "unsupported", supplied=with_table)
+                else:
+                    contract(sql, "unsupported", supplied=empty)
                 native(pg, "BEGIN;" + sql.rstrip(";") + ";ROLLBACK", code)
+        # Only the initial catalog and a closed registry establish absence.
+        closed = Path(directory) / "empty-registry.json"
+        closed.write_text(json.dumps({"tables": [], "routineRegistry": {
+            "searchPath": ["public"], "definitions": [],
+            "dropConditions": {"mayDropAll": True, "noDependents": True}}}))
+        source = "DROP PROCEDURE absent(bigint)"
+        for sql in (source, canonical(source)):
+            contract(sql, "invalid", "42883")
+            native(pg, "BEGIN;" + sql.rstrip(";") + ";ROLLBACK", "42883")
+            result = contract(sql, "valid", supplied=empty)
+            assert result["profile"] == "sqlean-pg16-drop-routine-v0.1", result
+            assert result["routineEffect"] == {
+                "kind": "conditional-routine-removal", "target": "procedure",
+                "name": "absent", "schema": None, "inputTypes": ["BIGINT"],
+                "whenAbsent": "excluded", "whenPresent": "remove-exact-identity",
+                "requiresNoDependents": True, "survivors": "preserve-order-and-revalidate"}, result
+            assert result["staticContract"]["obligations"] == [
+                "routineRegistry", "exact-input-identity", "routine-kind",
+                "dropConditions.mayDropAll", "dropConditions.noDependents"], result
+            assert not {"routineDropped", "outputRoutineRegistry", "outputCatalog"} & result.keys(), result
+            absent = contract(sql, "invalid", supplied=closed)
+            assert absent["diagnostic"]["code"] == "drop_routine_missing", absent
         # The zero-argument now() function is pinned in the bootstrap catalog.
         contract("DROP FUNCTION pg_catalog.now()", "invalid", "2BP01")
         # Standalone execution matters for VACUUM and concurrent REINDEX.
@@ -94,7 +188,23 @@ def check_scoping(pg):
         ]:
             for sql in (source, canonical(source)):
                 contract(sql, "invalid", code)
-                contract(sql, "unsupported", supplied=empty)
+                if source == "REINDEX SYSTEM CONCURRENTLY postgres":
+                    rejected = contract(sql, "invalid", supplied=empty)
+                    assert rejected["diagnostic"]["code"] == "index_maintenance.concurrent_system", rejected
+                    assert rejected["staticContract"]["obstruction"] == "concurrent_system", rejected
+                elif source.startswith(("ANALYZE ", "VACUUM ", "REINDEX TABLE ", "REINDEX (TABLESPACE ")):
+                    absent = contract(sql, "invalid", supplied=empty)
+                    family = "index_maintenance" if source.startswith("REINDEX ") else "maintenance"
+                    assert absent["diagnostic"]["code"] == family + ".missing_relation", absent
+                    target = ["nowhere", "t"] if source.startswith("VACUUM ") else ["missing"]
+                    assert absent["staticContract"]["missingRelation"] == target, absent
+                    if target == ["missing"]:
+                        contract(sql, "unsupported", supplied=with_table)
+                else:
+                    rejected = contract(sql, "invalid", code, supplied=empty)
+                    plan = rejected["catalogMaintenance"]
+                    assert plan["target"] == source.split()[-1] and plan["sqlstate"] == code
+                    assert rejected["externalConditions"]
                 native(pg, sql, code)
         for source, action, target in [
             ("VACUUM pg_class", "vacuum", "pg_class"),
@@ -105,7 +215,9 @@ def check_scoping(pg):
             for sql in (source, canonical(source)):
                 result = contract(sql, "valid")
                 assert result["initialAdministration"] == {"maintenance": {"action": action, "target": target}}
-                contract(sql, "unsupported", supplied=empty)
+                compact = contract(sql, "valid", supplied=empty)
+                plan = compact["catalogMaintenance"]
+                assert plan["target"] == target and plan["sqlstate"] is None and compact["externalConditions"]
                 native(pg, sql)
         for source, code in [
             ("CREATE STATISTICS pg_temp.control ON x,y FROM missing_table", "42P01"),
@@ -129,7 +241,49 @@ def check_scoping(pg):
         ]:
             for sql in (source, canonical(source)):
                 contract(sql, "invalid", code)
-                contract(sql, "unsupported", supplied=empty)
+                if source.startswith(("CREATE INDEX ", "CREATE STATISTICS ")) and code in {"42P01", "3F000"}:
+                    # The target is absent in both cases. Only the initial
+                    # catalog can identify which namespace lookup fails first.
+                    reply = contract(sql, "invalid", supplied=empty)
+                    assert reply["diagnostic"]["code"] == "stored.missing_table", (sql, reply)
+                    assert reply["refutation"] == "closed-table-binding", (sql, reply)
+                    assert reply["staticContract"]["resolution"] == "closed-tables", (sql, reply)
+                elif source.startswith("CREATE INDEX ") and code == "42501":
+                    compact = contract(sql, "invalid", code, supplied=empty)
+                    assert compact["controlQuery"] == dict(rule="system-catalog", sqlstate=code), compact
+                    assert compact["externalConditions"] and compact["priorDiagnostic"]["code"] == "index_environment"
+                    plan = compact["staticContract"]
+                    assert (plan["schema"], plan["table"]) == ("pg_catalog", "pg_class"), plan
+                    supplied = contract(sql, "unsupported", supplied=with_table)
+                    assert supplied["diagnostic"]["code"] == "index_environment" and "controlQuery" not in supplied
+                elif source.startswith(("DROP INDEX ", "DROP TRIGGER ")):
+                    check_missing_relation(sql, empty, with_table)
+                elif source.startswith(("CREATE RULE ", "CREATE TRIGGER ")):
+                    check_missing_relation(sql, empty, with_table, attached=source.split()[1].lower())
+                elif source.startswith("ALTER STATISTICS "):
+                    from check_maintenance_lookup_cli import inspect
+                    compact = contract(sql, "invalid", code, supplied=empty)
+                    inspect(compact, dict(kind="statistics", state=code))
+                    assert compact["externalConditions"], compact
+                elif source in {"DROP TABLE public.pg_attrdef CASCADE",
+                                "DROP TYPE IF EXISTS no_such_type,pg_catalog.int4"}:
+                    from check_object_visibility_cli import restore
+                    restore(contract(sql, "invalid", code, supplied=empty), code)
+                elif source == "DROP TYPE no_such_type":
+                    # The initial catalog proves absence. Tables alone leave type lookup open.
+                    reply = contract(sql, "valid", supplied=empty)
+                    effect = reply["objectEffect"]
+                    assert effect["kind"] == "conditional-object-removal" and effect["catalog"] == "pg_type", reply
+                    assert effect["paths"] == [["no_such_type"]] and effect["whenAbsent"] == "excluded", reply
+                    assert effect["whenPresent"] == "resolve-authorize-delete" and not effect["ifExists"], reply
+                    assert "catalogUnchanged" not in reply and "removedAddresses" not in reply, reply
+                elif source.startswith("ALTER TABLE "):
+                    reply = contract(sql, "invalid", supplied=empty)
+                    assert reply["diagnostic"]["code"] == "alter.missing_table", (sql, reply)
+                    assert reply["refutation"] == "closed-alter-target", (sql, reply)
+                    assert reply["staticContract"]["missingTable"] == "missing", (sql, reply)
+                else:
+                    contract(sql, "unsupported", supplied=empty)
                 native(pg, "BEGIN;" + sql.rstrip(";") + ";ROLLBACK", code)
         for sql in ("DROP ROUTINE IF EXISTS missing(), missing2(int)",
                     "DROP FUNCTION IF EXISTS f(missing_type)", "DROP PROCEDURE IF EXISTS missing_ns.p()",
@@ -141,7 +295,44 @@ def check_scoping(pg):
             for form in (sql, canonical(sql)):
                 out = contract(form, "valid")
                 assert out["catalogUnchanged"] and out["skipped"] and out["outputCatalog"] == {"tables": []}
-                contract(form, "unsupported", supplied=empty)
+                if sql.startswith("ALTER TABLE IF EXISTS"):
+                    absent = contract(form, "valid", supplied=empty)
+                    assert absent["catalogUnchanged"] and absent["skipped"], absent
+                    assert absent["staticContract"]["missingTable"] == "missing", absent
+                elif sql.startswith(("DROP INDEX ", "DROP TRIGGER ")):
+                    check_missing_relation(form, empty, with_table, guarded=True)
+                elif sql.startswith("ALTER STATISTICS IF EXISTS "):
+                    from check_maintenance_lookup_cli import inspect
+                    compact = contract(form, "valid", supplied=empty)
+                    inspect(compact, dict(kind="statistics", state="00000"))
+                    assert compact["externalConditions"], compact
+                elif sql.startswith("DROP ROUTINE IF EXISTS"):
+                    compact = contract(form, "valid", supplied=empty)
+                    action = compact["routineDropAction"]
+                    assert action["remove"] == [
+                        dict(name="missing", inputTypes=[], kind="f", signatureOmitted=False),
+                        dict(name="missing2", inputTypes=["int4"], kind="f", signatureOmitted=False)]
+                    assert action["routineDropState"]["closed"] == [
+                        dict(catalog="pg_proc", oid=i, subId=0) for i in (32768, 32769)]
+                    contract(form, "unsupported", supplied=with_table)
+                elif sql.startswith("DROP FUNCTION IF EXISTS"):
+                    compact = contract(form, "valid", supplied=empty)
+                    assert compact["contextRoutine"] == dict(rule="guarded-function", sqlstate=None,
+                                                              absence="42704"), compact
+                    assert compact["externalConditions"] and compact["catalogUnchanged"] and compact["skipped"]
+                    assert compact["priorDiagnostic"]["code"] == "call_environment"
+                    rich = contract(form, "unsupported", supplied=with_table)
+                    assert rich["diagnostic"] == compact["priorDiagnostic"] and "contextRoutine" not in rich
+                elif sql.startswith("DROP PROCEDURE IF EXISTS"):
+                    compact = contract(form, "valid", supplied=empty)
+                    assert compact["catalogUnchanged"] and compact["skipped"], compact
+                    assert compact["outputCatalog"] == out["outputCatalog"] and compact["externalConditions"]
+                    assert compact["staticContract"]["kind"] == "registry-drop-prerequisites"
+                    rich = contract(form, "unsupported", supplied=with_table)
+                    assert rich["diagnostic"]["code"] == "call_environment"
+                    assert compact["snapshotObligation"] == rich["diagnostic"] and "skipped" not in rich
+                else:
+                    contract(form, "unsupported", supplied=empty)
                 native(pg, "BEGIN;" + form.rstrip(";") + ";ROLLBACK")
         # Neither the system namespace nor mixed lists of absent and
         # existing objects allow the all-missing IF EXISTS rule.
@@ -151,11 +342,15 @@ def check_scoping(pg):
         contract("DROP EXTENSION plpgsql CASCADE", "valid")
         # A supplied relation changes how the application statement binds.
         sql = "CREATE INDEX g ON missing(i)"
-        with_table = Path(directory) / "table.json"
-        with_table.write_text(json.dumps({"tables": [{"schema": "public", "name": "missing",
-            "exposeUnqualified": True, "columns": [{"name": "i", "type": "int", "nullable": True}]}]}))
         contract(sql, "unsupported", supplied=with_table)
         native(pg, "BEGIN; CREATE TABLE missing(i int);" + sql + ";ROLLBACK")
+        sql = "CREATE STATISTICS st ON x,y FROM ONLY (public.items)"
+        with_table.write_text(json.dumps({"tables": [{"schema": "public", "name": "items",
+            "exposeUnqualified": True, "columns": [{"name": n, "type": "int"} for n in ("x", "y")]}]}))
+        for form in (sql, canonical(sql)):
+            reply = contract(form, "unsupported", supplied=with_table)
+            assert "refutation" not in reply and reply["diagnostic"]["code"] == "statistics.catalog", reply
+            native(pg, "BEGIN; CREATE TABLE public.items(x int, y int);" + form.rstrip(";") + ";ROLLBACK")
 
 
 def check_regclass_signatures(pg):
@@ -236,8 +431,35 @@ def check_query_order(pg):
         snapshot.write_text('{"tables":[]}')
         for source in ("SELECT public.abs(1)", "SELECT nextval('missing')", "SELECT 1::no_type"):
             for sql in (source, canonical(source)):
-                reply = json.loads(invoke(["--assurance", "contract", "--schema", str(snapshot)], stdin=sql).stdout)
-                assert reply["status"] == "unsupported" and "refutation" not in reply, (sql, reply)
+                if source == "SELECT nextval('missing')":
+                    # A compact stock binding resolves the regclass argument at parse time.
+                    from check_call_actions_cli import inspect
+                    reply = contract(sql, "invalid", "42P01", supplied=snapshot)
+                    plan, _, _ = inspect(reply, True)
+                    assert plan["missingRelation"] == ["missing"] and "refutation" not in reply
+                    assert plan["bindings"] == [dict(provider="pg_catalog", name="nextval", actual=["unknown"],
+                                                    arguments=["regclass"], result="int8", returnsSet=False,
+                                                    defaults=0, omitted=0)]
+                elif source == "SELECT 1::no_type":
+                    reply = contract(sql, "invalid", "42704", supplied=snapshot)
+                    assert reply["expressionResolution"]["name"] == "no_type" and reply["externalConditions"]
+                else:
+                    # The empty-public premise rules out public.abs, while
+                    # a nonempty snapshot retains the signature obligation.
+                    reply = contract(sql, "invalid", "42883", supplied=snapshot)
+                    proof = reply["standaloneCalls"]
+                    assert proof["rule"] == "name-lookup" and proof["sqlstate"] == "42883"
+                    assert proof["priorDiagnostic"]["code"] == "function_signature"
+                    assert reply["externalConditions"] and "refutation" not in reply
+                    rich = Path(directory) / "nonempty.json"
+                    rich.write_text('{"tables":[{"name":"u","columns":[{"name":"v","type":"int"}]}]}')
+                    pending = json.loads(invoke(["--assurance", "contract", "--schema", str(rich)], stdin=sql).stdout)
+                    assert pending["status"] == "unsupported" and "standaloneCalls" not in pending
+                    assert pending["diagnostic"] == proof["priorDiagnostic"]
+                    assert "staticContract" not in pending
+                    obligation = reply["staticContract"]
+                    assert obligation["kind"] == "select-application" and obligation["path"] == ["public", "abs"]
+                    assert obligation["actualArity"] == 1 and obligation["status"] == "conditional"
         native(pg, "BEGIN; CREATE FUNCTION public.abs(i int) RETURNS int LANGUAGE sql RETURN i; "
                    "CREATE SEQUENCE missing; CREATE DOMAIN no_type AS int; "
                    "SELECT public.abs(1),nextval('missing'),1::no_type; ROLLBACK")

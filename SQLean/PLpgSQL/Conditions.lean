@@ -266,10 +266,12 @@ def conditionKnown : PLCondition → Bool
   | .named n => conditionCodes.any (fun (name, _) => name == n)
 
 def stateMatches (pattern state : String) : Bool :=
-  pattern == state || (pattern.endsWith "000" && pattern.take 2 == state.take 2)
+  -- exception_matches_conditions treats a zero handler code as OTHERS.
+  if pattern == "00000" then state != "57014" && state != "P0004"
+  else pattern == state || (pattern.endsWith "000" && pattern.take 2 == state.take 2)
 
 def conditionMatches (state : String) : PLCondition → Bool
-  | .others => state != "57014" && state != "P0004"
+  | .others => stateMatches "00000" state
   | .sqlstate code => stateMatches code state
   | .named n => conditionCodes.any (fun (name, code) => n == name && stateMatches code state)
 

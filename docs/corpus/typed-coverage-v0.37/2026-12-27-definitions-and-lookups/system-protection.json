@@ -1,0 +1,737 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 12
+  },
+  "generated": [],
+  "nativeSha256": "8cebef4945fdbd2d53dfc95feb079465b2c8b24c54f7a88a7f2bbe75ed9e3f03",
+  "pairSha256": "c237608a100e25db05afa70f3dc1875e911688eaaf73da12ab0f1375c2dfd6c5",
+  "parserSha256": "aad5966d2ea1cd778c87b1e0113b206a3f1a909943c13cff81c84ca9a66cd843",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER TABLE \"pg_description\" ALTER COLUMN \"description\" SET NOT NULL;",
+      "index": 1624,
+      "native": {
+        "function": "RangeVarCallbackForAlterRelation",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "ALTER TABLE pg_description ALTER COLUMN description SET NOT NULL;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-table-ddl-v0.1",
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "ddl_shape",
+            "message": "This table declaration or alteration needs an additional catalog rule"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TABLE \"pg_description\" ALTER COLUMN \"description\" SET STATISTICS -1;",
+      "index": 1625,
+      "native": {
+        "function": "RangeVarCallbackForAlterRelation",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "ALTER TABLE pg_description ALTER COLUMN description SET STATISTICS -1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-relation-settings-v0.1",
+        "staticContract": {
+          "actions": [
+            "statistics"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 relation kinds and setting methods with a stable namespace.",
+            "An exclusion rules out a successful change without predicting which lookup or privilege check fails first."
+          ],
+          "database": null,
+          "eligibleKinds": [
+            "r",
+            "p",
+            "f",
+            "m",
+            "i",
+            "I"
+          ],
+          "ifExists": false,
+          "kind": "relation-setting-prerequisites",
+          "name": "pg_description",
+          "obligations": [
+            {
+              "field": "relationSettings",
+              "type": "RelationSettingsContract.State"
+            }
+          ],
+          "resolution": "lookup",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "relation_settings.catalog",
+            "message": "Supply the relation settings, attributes, indexes, triggers and rules"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TABLE \"pg_namespace\" ADD CONSTRAINT \"foo\" UNIQUE USING INDEX \"pg_namespace_nspname_index\";",
+      "index": 1629,
+      "native": {
+        "function": "RangeVarCallbackForAlterRelation",
+        "name": "pg_namespace",
+        "oid": 2615,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "ALTER TABLE pg_namespace ADD CONSTRAINT foo UNIQUE USING INDEX pg_namespace_nspname_index;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-relation-alterations-v0.1",
+        "staticContract": {
+          "actions": [
+            "add-constraint"
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock relation options, access methods and scalar casts, stable lookup and no intervening DDL or hooks.",
+            "Object lookup, privileges and dependencies may fail first. A prerequisite failure does not select the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "relation-alter-prerequisites",
+          "obligations": [
+            {
+              "field": "relationAlterState",
+              "type": "RelationAlterContract.State"
+            }
+          ],
+          "only": false,
+          "relationKind": "table",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "pg_namespace"
+          ]
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_namespace",
+          "priorDiagnostic": {
+            "code": "relation_alter.catalog",
+            "message": "Supply the relation, schema and tablespace inventory"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE INDEX \"pg_description_test_index\" ON \"pg_description\" (\"description\");",
+      "index": 3961,
+      "native": {
+        "function": "RangeVarCallbackOwnsRelation",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "CREATE INDEX pg_description_test_index ON pg_description (description);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-column-index-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Complete ordinary permanent tables, relation names, standalone indexes, index access methods and visible collations. The actor owns the target and can create an index. Stock B-tree operator classes are unshadowed.",
+            "Named int4 classes use the stated PostgreSQL handler, operators and support functions for integer comparison or hashing. Their definition admission yields no catalog successor.",
+            "Concurrent admission assumes a top-level command with no conflicting build. It does not certify execution, uniqueness of existing rows, lock acquisition or a concurrent catalog successor."
+          ],
+          "ifNotExists": false,
+          "includes": [],
+          "keys": [
+            {
+              "collation": null,
+              "descending": null,
+              "name": "description",
+              "nullsFirst": null,
+              "opclass": null
+            }
+          ],
+          "kind": "column-index-prerequisites",
+          "method": "btree",
+          "name": "pg_description_test_index",
+          "nullsNotDistinct": null,
+          "obligations": [
+            "indexState",
+            "storedNames",
+            "indexLookup",
+            "column-and-opclass-binding",
+            "fresh-relation-name"
+          ],
+          "obstruction": null,
+          "only": false,
+          "schema": null,
+          "table": "pg_description",
+          "unique": false
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "index_environment",
+            "message": "Supply indexState with indexes and otherRelations"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE POLICY \"foo\" ON \"pg_description\" AS PERMISSIVE FOR SELECT USING ((NOT (\"description\" LIKE 'secret%')));",
+      "index": 4301,
+      "native": {
+        "function": "RangeVarCallbackForPolicy",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "CREATE POLICY foo ON pg_description FOR SELECT USING (description NOT LIKE 'secret%');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-row-policy-v0.1",
+        "staticContract": {
+          "check": false,
+          "create": true,
+          "kind": "policy-prerequisites",
+          "name": "foo",
+          "obligations": [
+            {
+              "field": "privilegeState",
+              "type": "PrivilegeContract.State"
+            },
+            {
+              "field": "policyState",
+              "type": "RowPolicyContract.Registry"
+            }
+          ],
+          "resolution": "lookup",
+          "roles": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "pg_description"
+          ],
+          "using": true
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "policy.catalog",
+            "message": "Supply effective roles and target ownership"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE RULE \"r1\" AS ON INSERT TO \"pg_description\" DO INSTEAD NOTHING;",
+      "index": 4729,
+      "native": {
+        "function": "DefineQueryRewrite",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "CREATE RULE r1 AS ON INSERT TO pg_description DO INSTEAD NOTHING;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-rule-v0.1",
+        "staticContract": {
+          "actions": 0,
+          "event": "INSERT",
+          "instead": true,
+          "kind": "rule-prerequisites",
+          "name": "r1",
+          "obligations": [
+            {
+              "field": "ruleState",
+              "type": "RuleContract.State"
+            }
+          ],
+          "qualified": false,
+          "replace": false,
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "pg_description"
+          ]
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "rule.catalog",
+            "message": "Supply the rule catalog and target relations"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE RULE \"r2\" AS ON INSERT TO \"pg_description\" DO INSTEAD NOTHING;",
+      "index": 4730,
+      "native": {
+        "function": "DefineQueryRewrite",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "CREATE RULE r2 AS ON INSERT TO pg_description DO INSTEAD NOTHING;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-rule-v0.1",
+        "staticContract": {
+          "actions": 0,
+          "event": "INSERT",
+          "instead": true,
+          "kind": "rule-prerequisites",
+          "name": "r2",
+          "obligations": [
+            {
+              "field": "ruleState",
+              "type": "RuleContract.State"
+            }
+          ],
+          "qualified": false,
+          "replace": false,
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "pg_description"
+          ]
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "rule.catalog",
+            "message": "Supply the rule catalog and target relations"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE SEQUENCE \"sequence_testx\" OWNED BY \"pg_class\".\"relname\";",
+      "index": 4953,
+      "native": {
+        "function": "process_owned_by",
+        "name": "pg_class",
+        "oid": 1259,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "55000"
+      },
+      "sql": "CREATE SEQUENCE sequence_testx OWNED BY pg_class.relname;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.55000",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-sequence-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "Standalone PostgreSQL 16.15 sequences with stock pg_catalog identities, a stable search path and no concurrent changes or event triggers.",
+            "Namespace, privilege or target checks can fail before parameter validation. A structural rejection does not identify the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "sequence-prerequisites",
+          "lookup": "creation-namespace",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "typeCatalog",
+              "type": "NominalContract.Snapshot"
+            },
+            {
+              "field": "sequenceState",
+              "type": "SequenceContract.Inventory"
+            }
+          ],
+          "operation": "create",
+          "ownedColumn": [
+            "pg_class",
+            "relname"
+          ],
+          "resolution": "registration",
+          "skipWhen": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "sequence_testx"
+          ],
+          "typeNames": []
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_class",
+          "priorDiagnostic": {
+            "code": "sequence.catalog",
+            "message": "Supply consistent sequence, role, namespace, type and relation inventories"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "55000"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE SEQUENCE \"sequence_testx\" OWNED BY \"pg_class_oid_index\".\"oid\";",
+      "index": 4954,
+      "native": {
+        "function": "process_owned_by",
+        "name": "pg_class_oid_index",
+        "oid": 2662,
+        "owner": "sqlean_test",
+        "relkind": "i",
+        "schema": "pg_catalog",
+        "state": "42809"
+      },
+      "sql": "CREATE SEQUENCE sequence_testx OWNED BY pg_class_oid_index.oid;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42809",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-sequence-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "Standalone PostgreSQL 16.15 sequences with stock pg_catalog identities, a stable search path and no concurrent changes or event triggers.",
+            "Namespace, privilege or target checks can fail before parameter validation. A structural rejection does not identify the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "sequence-prerequisites",
+          "lookup": "creation-namespace",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "typeCatalog",
+              "type": "NominalContract.Snapshot"
+            },
+            {
+              "field": "sequenceState",
+              "type": "SequenceContract.Inventory"
+            }
+          ],
+          "operation": "create",
+          "ownedColumn": [
+            "pg_class_oid_index",
+            "oid"
+          ],
+          "resolution": "registration",
+          "skipWhen": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "sequence_testx"
+          ],
+          "typeNames": []
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_class_oid_index",
+          "priorDiagnostic": {
+            "code": "sequence.catalog",
+            "message": "Supply consistent sequence, role, namespace, type and relation inventories"
+          },
+          "relkind": "i",
+          "schema": "pg_catalog",
+          "sqlstate": "42809"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE TRIGGER \"t1\" BEFORE INSERT ON \"pg_description\" FOR EACH STATEMENT EXECUTE FUNCTION \"tf1\"();",
+      "index": 7648,
+      "native": {
+        "function": "CreateTriggerFiringOn",
+        "name": "pg_description",
+        "oid": 2609,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "CREATE TRIGGER t1 BEFORE INSERT ON pg_description EXECUTE FUNCTION tf1();",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-create-trigger-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 ordinary trigger registration under stock expression typing. Earlier relation, privilege or handler lookup errors may select the first SQLSTATE. Handler invocation is separate."
+          ],
+          "events": [
+            "insert"
+          ],
+          "fromRelation": null,
+          "handler": [
+            "tf1"
+          ],
+          "handlerArguments": [],
+          "kind": "trigger-prerequisites",
+          "name": "t1",
+          "obligations": [
+            "triggerState",
+            "trigger-privilege",
+            "zero-input-trigger-handler",
+            "execute-privilege",
+            "fresh-identity"
+          ],
+          "obstruction": null,
+          "relation": [
+            "pg_description"
+          ],
+          "rowLevel": false,
+          "timing": "before",
+          "transitionNames": [],
+          "updateColumns": []
+        },
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_description",
+          "priorDiagnostic": {
+            "code": "trigger.catalog",
+            "message": "Supply the trigger target, procedure and privilege inventory"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TABLE \"pg_class\" ALTER COLUMN \"relname\" DROP NOT NULL;",
+      "index": 25797,
+      "native": {
+        "function": "RangeVarCallbackForAlterRelation",
+        "name": "pg_class",
+        "oid": 1259,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "alter table pg_class alter column relname drop not null;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-table-ddl-v0.1",
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_class",
+          "priorDiagnostic": {
+            "code": "ddl_shape",
+            "message": "This table declaration or alteration needs an additional catalog rule"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER TABLE \"pg_class\" ALTER COLUMN \"relname\" SET NOT NULL;",
+      "index": 25798,
+      "native": {
+        "function": "RangeVarCallbackForAlterRelation",
+        "name": "pg_class",
+        "oid": 1259,
+        "owner": "sqlean_test",
+        "relkind": "r",
+        "schema": "pg_catalog",
+        "state": "42501"
+      },
+      "sql": "alter table pg_class alter relname set not null;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42501",
+          "message": "The target is a protected system relation or an ineligible sequence owner."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15 in postgres as bootstrap superuser sqlean_test. The search path is pg_catalog, public, with fresh public and temporary namespaces, stock pg_class objects and descriptors, and allow_system_table_mods off.",
+          "Sequences are created in public. The system relations belong to the bootstrap superuser. No extensions, event triggers or concurrent catalog edits intervene."
+        ],
+        "profile": "sqlean-pg16-table-ddl-v0.1",
+        "status": "invalid",
+        "systemProtection": {
+          "name": "pg_class",
+          "priorDiagnostic": {
+            "code": "ddl_shape",
+            "message": "This table declaration or alteration needs an additional catalog rule"
+          },
+          "relkind": "r",
+          "schema": "pg_catalog",
+          "sqlstate": "42501"
+        }
+      }
+    }
+  ],
+  "treeSha256": "351231e119ffbe5eb529d0caff652fccfde74ccdc0ef949f1e4a60cd421dc888"
+}

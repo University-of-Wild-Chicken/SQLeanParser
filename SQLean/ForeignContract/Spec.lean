@@ -80,25 +80,43 @@ def bindRole (s : State) : SchemaRole → Except Error (Option Name)
 def permitted (s : State) (server : Server) (r : Option Name) :=
   s.superuser || s.actor == server.owner || (r == some s.actor && server.usage)
 
-def wrapper (s : State) (create : Bool) (n : Name) (fs : List ForeignFunction) (ops : List ForeignOption) : Except Error State := do
+def wrapperTarget (s : State) (create : Bool) (n : Name) : Except Error Wrapper := do
   unless s.superuser do throw .permission
   let existing := s.wrappers.find? (·.name == n)
   if existing.isSome && create then throw .duplicate
-  let w ← if create then pure (Wrapper.mk n s.actor none none [] true) else lookup existing
-  unless (fs.map ForeignFunction.validator).Nodup do throw .conflict
-  if fs.any (·.function.isSome) then throw .function
+  if create then return Wrapper.mk n s.actor none none [] true
+  lookup existing
+
+def installWrapper (s : State) (create : Bool) (w : Wrapper)
+    (h v : Option (List Name)) (validatorChanged : Bool) (ops : List ForeignOption) :
+    Except Error State := do
+  let opts ← if create || !ops.isEmpty || validatorChanged then applyOptions v.isNone w.options ops else pure w.options
+  let next := {w with handler := h, validator := v, options := opts}
+  return {s with wrappers := if create then s.wrappers ++ [next] else s.wrappers.map (fun old => if old.name == w.name then next else old)}
+
+/-- A duplicate is rejected on reaching the second clause. A preceding
+named function must be looked up before a later duplicate can be diagnosed. -/
+def unnamed : List Bool → List ForeignFunction → Except Error Unit
+  | _,[] => .ok ()
+  | seen,f::fs =>
+    if seen.contains f.validator then .error .conflict
+    else if f.function.isSome then .error .function
+    else unnamed (f.validator::seen) fs
+
+def wrapper (s : State) (create : Bool) (n : Name) (fs : List ForeignFunction) (ops : List ForeignOption) : Except Error State := do
+  let w ← wrapperTarget s create n
+  unnamed [] fs
   let h := if fs.any (!·.validator) then none else w.handler
   let v := if fs.any (·.validator) then none else w.validator
-  let opts ← if create || !ops.isEmpty || fs.any (·.validator) then applyOptions v.isNone w.options ops else pure w.options
-  let next := {w with handler := h, validator := v, options := opts}
-  return {s with wrappers := if create then s.wrappers ++ [next] else s.wrappers.map (fun old => if old.name == n then next else old)}
+  installWrapper s create w h v (fs.any (·.validator)) ops
 
 def transition (s : State) : ForeignDDL → Except Error State
   | .wrapper create n fs options => wrapper s create n fs options
   | .serverCreate n skip k v fdw options => do
     if s.servers.any (·.name == n) then if skip then return s else throw .duplicate
     let w ← lookup (s.wrappers.find? (·.name == fdw))
-    unless s.superuser || s.actor == w.owner || w.usage do throw .permission
+    -- Even an owner can revoke its own ordinary USAGE privilege.
+    unless s.superuser || w.usage do throw .permission
     let opts ← applyOptions w.validator.isNone [] options
     return {s with servers := s.servers ++ [⟨n,s.actor,fdw,k,v,opts,true⟩]}
   | .serverAlter n ver options => do

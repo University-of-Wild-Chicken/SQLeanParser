@@ -1,0 +1,160 @@
+{
+  "resolvedDefault": [
+    {
+      "id": "602",
+      "sql": "SET SESSION AUTHORIZATION DEFAULT",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restoreIdentity",
+        "sessionAuthorization": true
+      }
+    },
+    {
+      "id": "665",
+      "sql": "RESET SESSION AUTHORIZATION",
+      "priorDiagnostic": "guc_name",
+      "result": "valid",
+      "action": {
+        "kind": "restoreIdentity",
+        "sessionAuthorization": true
+      }
+    }
+  ],
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 594,
+        "unsupported": 2439,
+        "ofUnsupportedWithContract": 2439,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 594,
+        "unsupported": 2439,
+        "ofUnsupportedWithContract": 2439,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "8b5e61c6185c50fe92899c01b6e76ccdcaf15c8b21e8271abd9e222b65d5fa51",
+    "tablesSha256": "8b5e61c6185c50fe92899c01b6e76ccdcaf15c8b21e8271abd9e222b65d5fa51"
+  },
+  "after": {
+    "parserSha256": "f3a8809cf9ce3ff5fce48adb83e1c54dcc597dc862078dcfbd644efbf055cedd",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 596,
+        "unsupported": 2437,
+        "ofUnsupportedWithContract": 2437,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 596,
+        "unsupported": 2437,
+        "ofUnsupportedWithContract": 2437,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "8c071dad2ed05192d92ce183fc50d74b5e4444c01053a6aea6b1ff602aa2f46f",
+    "tablesSha256": "8c071dad2ed05192d92ce183fc50d74b5e4444c01053a6aea6b1ff602aa2f46f"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 2,
+      "transitions": [
+        [
+          "guc_catalog",
+          "valid",
+          1
+        ],
+        [
+          "guc_name",
+          "valid",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 2,
+      "transitions": [
+        [
+          "guc_catalog",
+          "valid",
+          1
+        ],
+        [
+          "guc_name",
+          "valid",
+          1
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

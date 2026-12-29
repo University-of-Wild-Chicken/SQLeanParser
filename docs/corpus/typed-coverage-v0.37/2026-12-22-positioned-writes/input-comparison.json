@@ -1,0 +1,54 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 63,
+  "transitions": [
+   [
+    "trigger.catalog",
+    "invalid",
+    35
+   ],
+   [
+    "object_drop.catalog",
+    "invalid",
+    16
+   ],
+   [
+    "object_drop.catalog",
+    "valid",
+    12
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 63,
+  "transitions": [
+   [
+    "trigger.catalog",
+    "invalid",
+    35
+   ],
+   [
+    "object_drop.catalog",
+    "invalid",
+    16
+   ],
+   [
+    "object_drop.catalog",
+    "valid",
+    12
+   ]
+  ],
+  "diagnostics": []
+ }
+}

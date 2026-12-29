@@ -32,10 +32,10 @@ def native(psql, sql, state=None):
     return result.stdout.strip()
 
 
-def cert(sql, path, tier="contract", status="valid"):
+def cert(sql, path, tier="contract", status="valid", profile=PROFILE):
     proc = invoke(["--assurance", tier, "--schema", str(path)], stdin=sql)
     report = json.loads(proc.stdout)
-    if (report["status"], report["profile"], proc.returncode) != (status, PROFILE, EXIT_CODES[status]):
+    if (report["status"], report["profile"], proc.returncode) != (status, profile, EXIT_CODES[status]):
         raise AssertionError((sql, tier, report))
     if status in ("valid", "checked") and report["outputColumns"] != []:
         raise AssertionError((sql, report))
@@ -131,6 +131,9 @@ def main():
                         if report["schemaCreated"] != created or sorted(report["outputNamespaces"], key=lambda e: e["name"]) != after:
                             raise AssertionError((spelling, report, after))
         path.write_text('{"tables":[]}')
+        from check_schema_creation_effects_cli import PROFILE as CONDITIONAL, effect
+        effect(cert("CREATE SCHEMA x", path, profile=CONDITIONAL), "x", "IMPLICIT_CURRENT_USER", False)
+        path.write_text('{"tables":[{"name":"t","columns":[]}]}')
         cert("CREATE SCHEMA x", path, status="unsupported")
         path.write_text('{"tables":[],"schemaState":{"databaseCreate":"yes"}}')
         cert("CREATE SCHEMA x", path, status="invalid")

@@ -117,7 +117,7 @@ def validate_query(source, ast, result, observed, checked):
                 [(c["name"], oid[c["type"]]) for c in result["outputColumns"]] == observed[1], result)
 
 
-def validate_body(source, ast, result, checked):
+def validate_body(source, ast, result, checked, compact=False):
     name, inner, names = BODIES[source]
     program = ast["routine"]["definition"]["body"]["plpgsql"]["block"]
     branch = program["body"]["next"] if names else program
@@ -136,7 +136,14 @@ def validate_body(source, ast, result, checked):
     registration = result.get("creationAssurance", result)
     body = result.get("bodyAssurance", result)
     require(registration["status"] == body["status"] == ("checked" if checked else "valid") and
-            registration["outputRoutine"]["name"] == name and body["stage"] == "plpgsql-body", result)
+            registration["stage"] == "plpgsql-creation" and body["stage"] == "plpgsql-body", result)
+    if compact:
+        effect = registration["staticContract"]["effect"]
+        require(effect["kind"] == "insertRoutine" and effect["language"] == "plpgsql" and
+                effect["checkFunctionBodies"] and effect["registration"] ==
+                dict(args=[], kind="f", name=name, result=2278, schema="public", set=False), effect)
+    else:
+        require(registration["outputRoutine"]["name"] == name, registration)
     flow = body["entryFlow"]
     expected = [{"kind": "sql-routine", "name": inner, "schema": "public", "argumentCount": int(source != DIRECT),
                  "form": "return" if source == DIRECT else "quoted"}]
@@ -170,6 +177,8 @@ def main():
     with TemporaryDirectory() as tmp:
         empty = Path(tmp) / "empty.json"
         empty.write_text('{"tables":[]}')
+        supplied = Path(tmp) / "variables.json"
+        supplied.write_text('{"tables":[],"rawModeVariables":["v"]}')
         for (source, row), obs in zip(rows, observations, strict=True):
             for text in (source, row["canonical"]):
                 again = item(args.binary, text)
@@ -186,7 +195,36 @@ def main():
                     else:
                         validate_query(source, row["ast"], result, obs, tier == "checked")
                     binding = explicit.get("bodyAssurance", explicit)
-                    require(binding["status"] == "unsupported" and "entryFlow" not in binding, (source, explicit))
+                    if source in RANGES and RANGES[source][1] != "pg_catalog":
+                        code = RANGES[source][-1]
+                        require(binding["status"] == ("rejected" if tier == "checked" else "invalid")
+                                and binding["controlPrincipal"] == dict(rule="database-range", sqlstate=code)
+                                and binding["diagnostic"]["code"] == "postgresql." + code
+                                and binding["priorDiagnostic"]["code"] == "database_reference"
+                                and binding["externalConditions"] and "outputColumns" not in binding,
+                                (source, explicit))
+                    elif source in RANGES:
+                        code = RANGES[source][-1]
+                        expected = (dict(rule="catalog-descriptor", sqlstate=None) if code == "00000"
+                                    else dict(rule="database-lookup", sqlstate=code))
+                        require(binding["contextQuery"] == expected and binding["externalConditions"] and
+                                binding["priorDiagnostic"]["code"] == "system_catalog_snapshot" and
+                                binding["status"] == result["status"], (source, binding))
+                        if code == "00000":
+                            require(binding["catalogUnchanged"] and binding["outputColumns"] == result["outputColumns"]
+                                    and binding["outputCollations"] == result["outputCollations"], (source, binding))
+                        else:
+                            require(binding["diagnostic"]["code"] == "postgresql." + code and
+                                    "outputColumns" not in binding, (source, binding))
+                    else:
+                        validate_body(source, row["ast"], explicit, tier == "checked", compact=True)
+                        require(binding["entryFlow"] == result.get("bodyAssurance", result)["entryFlow"],
+                                (text, tier, binding))
+                        rich = (item(args.binary, text, supplied)["static"] if tier == "typed" else
+                                assurance(args.binary, text, tier, supplied))
+                        pending = rich.get("bodyAssurance", rich)
+                        require(pending["status"] == "unsupported" and "entryFlow" not in pending,
+                                (source, rich))
     # These controls are never executed.
     for source in GUARDS:
         for text in (source, item(args.binary, source)["canonical"]):

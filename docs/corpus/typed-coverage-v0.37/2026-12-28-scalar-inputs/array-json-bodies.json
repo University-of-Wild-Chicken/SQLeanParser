@@ -1,0 +1,91 @@
+{
+  "binarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+  "callsPerSpelling": 318,
+  "driverSha256": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+  "helpers": {
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "nativeTypeOids": {
+    "bigint[]": 1016,
+    "bool[]": 1000,
+    "date[]": 1182,
+    "integer": 23,
+    "integer[]": 1007,
+    "json": 114,
+    "jsonb": 3802,
+    "text[]": 1009
+  },
+  "observationsSha256": "3424976bb22551e5c96c934a8b948b3cb9e811db45b67879357719ef6be5b099",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "byFunction": {
+        "array_cat": 35,
+        "array_replace": 35,
+        "jsonb_insert": 7,
+        "jsonb_set_lax": 7,
+        "to_json": 35,
+        "to_jsonb": 35
+      },
+      "canonicalReportsSha256": "6a6b4e806a6e3662a617002b6892b5acc3090668582e9fb27e50524b8d53a793",
+      "pending": 154,
+      "pendingSha256": "2313a866bf2feafd7abfb059514b706243147c8d177c5e75f15e72b784ff09ab",
+      "sourceReportsSha256": "6f5497f887ed3748c4c75c46a6d8f1e30b5fb9e93d1c58a47d2d3ec60cfb4d25",
+      "stages": {
+        "do/function_signature": 22,
+        "do/valid": 31,
+        "plpgsql-function/function_signature": 22,
+        "plpgsql-function/valid": 31,
+        "plpgsql-procedure/function_signature": 22,
+        "plpgsql-procedure/valid": 31,
+        "select/valid": 53,
+        "sql-atomic-procedure/function_signature": 22,
+        "sql-atomic-procedure/valid": 31,
+        "sql-procedure/function_signature": 22,
+        "sql-procedure/valid": 31,
+        "sql-return/function_signature": 22,
+        "sql-return/valid": 31,
+        "sql-string/function_signature": 22,
+        "sql-string/valid": 31
+      },
+      "valid": 270
+    },
+    "fresh": {
+      "byFunction": {
+        "array_cat": 35,
+        "array_replace": 35,
+        "jsonb_insert": 7,
+        "jsonb_set_lax": 7,
+        "to_json": 35,
+        "to_jsonb": 35
+      },
+      "canonicalReportsSha256": "ac2576eff28e801ad2c71024ef0b2e83b014cff9dc629cf9b9006647efe2e414",
+      "pending": 154,
+      "pendingSha256": "2313a866bf2feafd7abfb059514b706243147c8d177c5e75f15e72b784ff09ab",
+      "sourceReportsSha256": "3aeddd186bff48e37b0719a584f71d6849328c04d7febbb4a575820336544498",
+      "stages": {
+        "do/function_signature": 22,
+        "do/valid": 31,
+        "plpgsql-function/function_signature": 22,
+        "plpgsql-function/valid": 31,
+        "plpgsql-procedure/function_signature": 22,
+        "plpgsql-procedure/valid": 31,
+        "select/valid": 53,
+        "sql-atomic-procedure/function_signature": 22,
+        "sql-atomic-procedure/valid": 31,
+        "sql-procedure/function_signature": 22,
+        "sql-procedure/valid": 31,
+        "sql-return/function_signature": 22,
+        "sql-return/valid": 31,
+        "sql-string/function_signature": 22,
+        "sql-string/valid": 31
+      },
+      "valid": 270
+    }
+  },
+  "programs": 424,
+  "serverVersion": 160015,
+  "sourcesSha256": "27b55afd5e7e80efc80dc187d6aea36f8208c908b121613d03f451d179cb472d",
+  "syntaxSha256": "ffff771fe1da2f54340e3b85d76006d83218874d3ebe4d5e5cedde513af30dc1"
+}

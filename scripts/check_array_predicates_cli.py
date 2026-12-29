@@ -182,7 +182,7 @@ def boundaries():
             1, "invalid", "input.parse"), report
     for operator in ("@>", "<@", "&&"):
         assert_report(["--assurance", "checked", f"SELECT ARRAY[1] {operator} ARRAY[1]"],
-                      "rejected", "checked")
+                      "checked", "checked", (("?column?", "bool", False),))
     return open_count + len(invalid) + len(unsupported) + len(valid) + len(scalar_arrays) + len(syntax) + len(operator_forms) + 3
 
 

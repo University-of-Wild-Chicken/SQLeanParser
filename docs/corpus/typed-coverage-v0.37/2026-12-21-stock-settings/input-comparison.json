@@ -1,0 +1,293 @@
+{
+  "resolvedDefault": [
+    {
+      "id": "136",
+      "sql": "SET NAMES",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "461",
+      "sql": "SET LOCAL NAMES",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "462",
+      "sql": "SET SESSION NAMES",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "599",
+      "sql": "SET SCHEMA 'value_1'",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "identifier",
+        "name": "value_1"
+      }
+    },
+    {
+      "id": "603",
+      "sql": "SET XML OPTION DOCUMENT",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "document"
+      }
+    },
+    {
+      "id": "618",
+      "sql": "SET TIME ZONE 1.25",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "<+01:15>-01:15"
+      }
+    },
+    {
+      "id": "619",
+      "sql": "SET TIME ZONE DEFAULT",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "620",
+      "sql": "SET TIME ZONE LOCAL",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "622",
+      "sql": "SET NAMES DEFAULT",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "625",
+      "sql": "SET XML OPTION CONTENT",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "content"
+      }
+    },
+    {
+      "id": "655",
+      "sql": "SET TIME ZONE + 1.25",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "<+01:15>-01:15"
+      }
+    },
+    {
+      "id": "656",
+      "sql": "SET TIME ZONE - 1.25",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "<-01:15>+01:15"
+      }
+    },
+    {
+      "id": "657",
+      "sql": "SET TIME ZONE 1",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "<+01>-01"
+      }
+    },
+    {
+      "id": "663",
+      "sql": "RESET TIME ZONE",
+      "priorDiagnostic": "guc_name",
+      "result": "valid",
+      "action": {
+        "kind": "restore"
+      }
+    },
+    {
+      "id": "2120",
+      "sql": "SET TIME ZONE + 1",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "<+01>-01"
+      }
+    },
+    {
+      "id": "2121",
+      "sql": "SET TIME ZONE - 1",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "kind": "display",
+        "value": "<-01>+01"
+      }
+    }
+  ],
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "4d4fb847579106f504dee5c2733ad4b7542a2ff006ba212283be8d33d7182f3e",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 571,
+        "unsupported": 2462,
+        "ofUnsupportedWithContract": 2462,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 571,
+        "unsupported": 2462,
+        "ofUnsupportedWithContract": 2462,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "acbb6676aa3fe9c9862dfb44971777a591c26ce17d021d42bd5a1d2873d5a3a3",
+    "tablesSha256": "acbb6676aa3fe9c9862dfb44971777a591c26ce17d021d42bd5a1d2873d5a3a3"
+  },
+  "after": {
+    "parserSha256": "a60e13f7828e67f90bdfbd2aa053b72e9f68fff75f6802159e2b71228ddce219",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 587,
+        "unsupported": 2446,
+        "ofUnsupportedWithContract": 2446,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 587,
+        "unsupported": 2446,
+        "ofUnsupportedWithContract": 2446,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "e387cc9da5bcaec9d504d97e461e0e46d16d50b41e2fcfb2cf28172ac36e8db2",
+    "tablesSha256": "e387cc9da5bcaec9d504d97e461e0e46d16d50b41e2fcfb2cf28172ac36e8db2"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 16,
+      "transitions": [
+        [
+          "guc_catalog",
+          "valid",
+          15
+        ],
+        [
+          "guc_name",
+          "valid",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 16,
+      "transitions": [
+        [
+          "guc_catalog",
+          "valid",
+          15
+        ],
+        [
+          "guc_name",
+          "valid",
+          1
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

@@ -1,0 +1,1207 @@
+{
+  "argumentsSha256": "33df3f7f22d8ef944b8948e441c3a3b2e79e8bf15d8e8e4008aefdeb24f4a2cf",
+  "declarationsSha256": "3bfcf68e60e02456962808b117f24da51ee3a8fcb8981f5f32217be3ad3dd365",
+  "parserSha256": "3c4c75761d2e1c95b8ac15ac2d776405abed4a0a3fa79b51a3654e6b0755cf57",
+  "postgres": 160015,
+  "priorCompact": "00880dcfa38f1fa690cba70a9993a5c41ff7398fbee5f3a973f27e6f8650b6ef",
+  "priorFresh": "f025fcec07447d550d73b6b84e0cc5c8b5d1943d70fcb773d3cda47e92cbc787",
+  "records": [
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observe",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85",
+      "statementSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": {
+            "rows": [
+              {
+                "a": 3
+              }
+            ],
+            "sqlstate": "00000"
+          }
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": {
+            "rows": [
+              {
+                "a": 7
+              }
+            ],
+            "sqlstate": "00000"
+          }
+        }
+      ],
+      "name": "values_capture",
+      "ordinal": 1,
+      "rule": "jsonb-capture",
+      "schema": "pg_temp",
+      "scriptSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf",
+      "statementSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": {
+            "execute": "00000",
+            "plan": "00000",
+            "prepare": "00000"
+          }
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": {
+            "execute": "00000",
+            "plan": "00000",
+            "prepare": "00000"
+          }
+        }
+      ],
+      "name": "subquery_stage",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7",
+      "statementSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "body_state",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2",
+      "statementSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            "a",
+            "integer",
+            null,
+            "00000",
+            "3"
+          ]
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            "a",
+            "integer",
+            null,
+            "00000",
+            "7"
+          ]
+        }
+      ],
+      "name": "observe",
+      "ordinal": 1,
+      "rule": "view",
+      "schema": "pg_temp",
+      "scriptSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea",
+      "statementSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "probe",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c",
+      "statementSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "42704"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "42704"
+        }
+      ],
+      "name": "test_tag",
+      "ordinal": 1,
+      "rule": "stock-probe",
+      "schema": "pg_temp",
+      "scriptSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83",
+      "statementSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "subquery_guard_prepare",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7",
+      "statementSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observe",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058",
+      "statementSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            [
+              {
+                "collation": null,
+                "name": "a",
+                "nullable": true,
+                "type": "integer"
+              }
+            ],
+            "00000",
+            [
+              {
+                "a": 3
+              }
+            ]
+          ]
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            [
+              {
+                "collation": null,
+                "name": "a",
+                "nullable": true,
+                "type": "integer"
+              }
+            ],
+            "00000",
+            [
+              {
+                "a": 7
+              }
+            ]
+          ]
+        }
+      ],
+      "name": "inspect_sql",
+      "ordinal": 1,
+      "rule": "view",
+      "schema": "pg_temp",
+      "scriptSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7",
+      "statementSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            "a",
+            "integer",
+            "00000",
+            "3"
+          ]
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            "a",
+            "integer",
+            "00000",
+            "7"
+          ]
+        }
+      ],
+      "name": "observe",
+      "ordinal": 1,
+      "rule": "view",
+      "schema": "pg_temp",
+      "scriptSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5",
+      "statementSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000|integer"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000|integer"
+        }
+      ],
+      "name": "describe_sql",
+      "ordinal": 1,
+      "rule": "view",
+      "schema": "pg_temp",
+      "scriptSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e",
+      "statementSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "command",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4",
+      "statementSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": {
+            "execute": "00000",
+            "plan": "00000",
+            "prepare": "00000"
+          }
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": {
+            "execute": "00000",
+            "plan": "00000",
+            "prepare": "00000"
+          }
+        }
+      ],
+      "name": "values_stages",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f",
+      "statementSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "ddl",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba",
+      "statementSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observe_create",
+      "ordinal": 5,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "63a758ef735d813913e97d7aa10dd55be0d258a65823d6284a994225947d0616",
+      "statementSha256": "b755762c324b942871c45989754e9371ef45652a3998f21cc4c77930eda3494c"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "recursive_analysis",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc",
+      "statementSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": true,
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": false,
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": true,
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": false,
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "set_stage",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+      "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "analyze_literal",
+      "ordinal": 5,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "701a1c102f4b955d3ab4258a7e024f7589a604be1afabde15725ba3d680b4bc7",
+      "statementSha256": "8c5ecd94b811fd59d45c1d671c00be6207174431292bb98cba84316352df1bbb"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "state",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "82823f631831b0b80b98e81bbf75cfae4f35a1cbe9a352a57d56c0d96707b5c7",
+      "statementSha256": "834fbd307c27a29472366ee94410ab778f6dbc9235bc2bdf46cda2f55f5b2cfc"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "explain_state",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b",
+      "statementSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": "",
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": "(integer)",
+            "plpgsqlCommandText": "SELECT $1 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": "",
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "sort_analysis",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+      "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "set_analysis",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df",
+      "statementSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observe",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a",
+      "statementSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": {
+            "rows": [
+              {
+                "a": 3
+              }
+            ],
+            "sqlstate": "00000"
+          }
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": {
+            "rows": [
+              {
+                "a": 7
+              }
+            ],
+            "sqlstate": "00000"
+          }
+        }
+      ],
+      "name": "signed_capture",
+      "ordinal": 1,
+      "rule": "jsonb-capture",
+      "schema": "pg_temp",
+      "scriptSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55",
+      "statementSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observe",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510",
+      "statementSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "sequence_analysis",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096",
+      "statementSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "try_foreign_ddl",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e",
+      "statementSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 1 AS id, 3 AS val",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            "val",
+            "integer",
+            null,
+            "00000",
+            [
+              3
+            ]
+          ]
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 1 AS id, 7 AS val",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            "val",
+            "integer",
+            null,
+            "00000",
+            [
+              7
+            ]
+          ]
+        }
+      ],
+      "name": "frame_observe",
+      "ordinal": 1,
+      "rule": "view",
+      "schema": "pg_temp",
+      "scriptSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d",
+      "statementSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "state",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee",
+      "statementSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            []
+          ]
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": [
+            "00000",
+            []
+          ]
+        }
+      ],
+      "name": "inspect_foreign",
+      "ordinal": 1,
+      "rule": "stock-probe",
+      "schema": "pg_temp",
+      "scriptSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56",
+      "statementSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": true,
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": false,
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": true,
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandSecondArgument": false,
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "plpgsqlInitialCatalog": true,
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "cte_stage",
+      "ordinal": 1,
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "scriptSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+      "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "p",
+      "ordinal": 1,
+      "rule": "procedure-discard",
+      "schema": "public",
+      "scriptSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+      "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "try_sql",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68",
+      "statementSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observed",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294",
+      "statementSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "prepare_state",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936",
+      "statementSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "test",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d",
+      "statementSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "routine_state",
+      "ordinal": 1,
+      "rule": "discard",
+      "schema": "pg_temp",
+      "scriptSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb",
+      "statementSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb"
+    },
+    {
+      "caller": "unsupported",
+      "evidence": [
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 3 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        },
+        {
+          "binding": {
+            "plpgsqlCommandText": "SELECT 7 AS a",
+            "tables": []
+          },
+          "observed": "00000"
+        }
+      ],
+      "name": "observe",
+      "ordinal": 2,
+      "rule": "discard",
+      "schema": "enum_test",
+      "scriptSha256": "febd26c8f495f185cf5eedd798fad5d78397ad54bf3e6a0b5796599403e2d0a6",
+      "statementSha256": "0778087b60bd73a636438fe15abc4673b3f4e9089f3d5d0380a8e209e916ca55"
+    }
+  ],
+  "richer": "f4eebe6efe2a91829b2caf12023a774cdf3ec67b2f03cec067c1903e528089e7",
+  "rules": {
+    "discard": 18,
+    "jsonb-capture": 2,
+    "prepare": 11,
+    "procedure-discard": 1,
+    "stock-probe": 2,
+    "view": 5
+  }
+}

@@ -120,11 +120,24 @@ def reviewed(binary, path):
     pairs = [(str(i),sql,x['canonical']) for i,sql,x in zip(ids,texts,left,strict=True)]
     require(digest(pairs) == REVIEWED, ('unreviewed domain probes', digest(pairs)))
     right = typed(binary, path, [c for _,_,c in pairs], {'tables':[]})
+    from check_domain_transitions_cli import prerequisites
+    closed = []
     for (i,sql,_),a,b in zip(pairs,left,right,strict=True):
+        row = prerequisites(i, a['static'])
+        contract = row['staticContract']
         require(a['ast'] == b['ast'] and a['canonical'] == b['canonical'] and
-                a['static'] == b['static'] and a['static']['status'] == 'unsupported' and
-                a['static']['diagnostic']['code'] == 'domain.catalog' and
-                'outputDomainState' not in a['static'], (i,sql,a['static']))
+                a['static'] == b['static'] and row['status'] == contract['status'] and
+                contract['kind'] == 'type-prerequisites' and 'outputDomainState' not in row, (i,sql,row))
+        if row['status'] == 'unsupported':
+            require(row['diagnostic']['code'] == 'domain.catalog' and
+                    contract['resolution'] == 'registration' and 'refutation' not in row, row)
+            closed.append((i,'pending',False))
+        else:
+            require(row['status'] == 'invalid' and row['refutation'] == 'all-domain-catalogs' and
+                    contract['resolution'] == 'catalog-independent-refutation', row)
+            closed.append((i,row['diagnostic']['code'],contract['markerExcludesTyping']))
+    require(digest(closed) == 'be27c9f4e544fe00a6c07dc69ed82f1a70192308f09eaf602464974c298e8047',
+            ('domain prerequisites drift', digest(closed)))
     return pairs
 
 

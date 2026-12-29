@@ -85,7 +85,17 @@ private def own (s : State) (o : Object) : Result Role := do
   need (a.superuser || a.name == r.name || r.inherited) "42501"
   return a
 
+def ownerLookup (r : Except ObjectOwnerContract.Error α) : Result α :=
+  r.mapError (fun | .sql code => .sql code | _ => .outside)
+
+/-- Explicit per-name closure narrows the inventory. Legacy snapshots
+retain their existing all-visible-objects premise. -/
+def covered (s : State) (cat : String) (n : Name) : Bool :=
+  s.owners.closedNames?.isNone || closed s.owners cat n
+
 private def scopePath (s : State) (ns : List Name) : Result Unit := do
+  if s.owners.closedNames?.isSome then
+    let _ ← ownerLookup (checkedScopes s.owners true ns)
   if let [db,_,_] := ns then need (db == s.owners.database) "0A000"
   if let _ :: schema :: _ := ns.reverse then inside (s.owners.usableSchemas.contains schema)
   inside (ns.length ≤ 3 && !ns.isEmpty)
@@ -101,6 +111,7 @@ private def collides (out : Output) (o : Object) (n : Name) : Bool :=
 /-- Derived array names in the untruncated, unoccupied underscore case.
 An occupied name can invoke PostgreSQL's more general array relocation. -/
 private def typeNameUpdate (s : State) (out : Output) (o : Object) (n : Name) : Result Output := do
+  inside (covered s "pg_type" n)
   if collides out o n then
     inside (!out.objects.any (fun x => x.catalog == "pg_type" && x.schema == o.schema && x.name == n && x.implicitArray))
     throw (.sql "42710")
@@ -108,7 +119,7 @@ private def typeNameUpdate (s : State) (out : Output) (o : Object) (n : Name) : 
   let some id := o.arrayOid | return u
   let ar ← byId s "pg_type" id
   let next := "_" ++ n
-  inside (ar.implicitArray && ar.schema == o.schema && next.utf8ByteSize ≤ 63 && !collides u ar next)
+  inside (covered s "pg_type" next && ar.implicitArray && ar.schema == o.schema && next.utf8ByteSize ≤ 63 && !collides u ar next)
   return setName u ar next
 
 private def memberUpdate (out : Output) (m : Member) (n : Name) (duplicate : String) : Result Output := do
@@ -117,6 +128,7 @@ private def memberUpdate (out : Output) (m : Member) (n : Name) (duplicate : Str
   return {out with members := out.members.map (fun x => if (x.catalog,x.oid,x.subId) == (m.catalog,m.oid,m.subId) then {x with name := n} else x)}
 
 private def classUpdate (s : State) (r : Relation) (o : Object) (n : Name) : Result Output := do
+  inside (covered s "pg_class" n)
   let out := project s
   need (!collides out o n) "42P07"
   let mut next := setName out o n
@@ -130,6 +142,7 @@ private def relational (s : State) (k : RelationCommandKind) (guarded : Bool)
     (ref : TruncateTarget) (member : RenameMember) (n : Name) : Result Output := do
   let path := ref.database.toList ++ ref.schema.toList ++ [ref.name]
   scopePath s path
+  inside (path.getLast?.any (covered s "pg_class"))
   let some o := lookup s.owners "pg_class" true path (fun _ => true) |
     if guarded then return project s else throw (.sql "42P01")
   let some r := s.relations.find? (·.oid == o.oid) | throw .outside
@@ -179,6 +192,7 @@ private def relational (s : State) (k : RelationCommandKind) (guarded : Bool)
 private def renameAttached (s : State) (k : RenameAttachment) (_g : Bool) (path : List Name)
     (old n : Name) : Result Output := do
   scopePath s path
+  inside (path.getLast?.any (covered s "pg_class"))
   let some o := lookup s.owners "pg_class" true path (fun _ => true) | throw (.sql "42P01")
   let some r := s.relations.find? (·.oid == o.oid) | throw .outside
   inside (!r.systemProtected && (k != .trigger || o.kind != "p" || !s.relations.any (·.parents.contains o.oid)))
@@ -197,7 +211,13 @@ private def renameAttached (s : State) (k : RenameAttachment) (_g : Bool) (path 
 
 private def typeMember (s : State) (domain : Bool) (ns : List Name) (old n : Name) : Result Output := do
   scopePath s ns
-  let some o := resolve s.owners (.typeName domain ns) | throw .outside
+  -- ALTER TYPE ... RENAME ATTRIBUTE opens a relation by RangeVar,
+  -- even when the name also belongs to a domain or a table row type.
+  if !domain && s.owners.closedNames?.isSome then
+    let c ← ownerLookup (closedObject s.owners "pg_class" true ns)
+    inside (["r","c"].contains c.kind)
+    return ← relational s .table false ⟨c.name,c.schema,none,.descendants⟩ (.column old) n
+  let o ← ownerLookup (resolveOwner s.owners (.typeName domain ns))
   let _ ← own s o
   if domain then
     need (o.kind == "d") "42809"
@@ -226,18 +246,109 @@ def actionError : RenameCommand → Option String
   | .rename (.routine .aggregate _ args ordered) _ => aggregateArgumentError args ordered
   | _ => none
 
+def acceptsRoutine (k : LabelRoutineKind) (o : Object) : Bool :=
+  match k with
+  | .routine => true | .procedure => o.kind == "p" | _ => o.kind != "p"
+
+/-- proargtypes is obtained by dropping OUT and TABLE columns from
+proallargtypes, preserving order and multiplicity. Aggregate arguments
+are inputs. Do not infer the locations of unknown output positions. -/
+def possibleFull (ids : List Nat) (o : Object) : Bool :=
+  if o.kind == "a" then o.args == ids else decide (o.args.Sublist ids)
+
+/-- If a full-signature match is possible at only one row, it cannot
+alter the input lookup when it selects that row again or has the wrong
+kind. Multiple matching rows can conflict even before kind checking. -/
+def independentFull (k : LabelRoutineKind) (selected : Option Object) : List Object → Bool
+  | [] => true
+  | [o] => !acceptsRoutine k o || selected.any (·.oid == o.oid)
+  | _ => false
+
+def combineFull (k : LabelRoutineKind) (selected : Option Object)
+    (exact : List Object) : Result (Option Object) := do
+  if let some first := exact.head? then
+    let tier := exact.filter (·.schema == first.schema)
+    need (tier.length ≤ 1) "42725"
+    if acceptsRoutine k first then
+      need (selected.all (·.oid == first.oid)) "42725"
+      return selected.or (some first)
+  return selected
+
+/-- A matching full row survives the necessary input-order test. -/
+theorem possibleFull_of_match (o : Object) (allArgs : List Nat)
+    (order : o.args.Sublist allArgs) (agg : o.kind = "a" → allArgs = o.args)
+    (found : allArgs = ids) : possibleFull ids o = true := by
+  subst ids
+  by_cases h : o.kind = "a"
+  · simp [possibleFull,h,agg h]
+  · simp [possibleFull,h,order]
+
+theorem sublist_full {rows : List Object} {hit : Object → Bool}
+    (ok : ∀ o ∈ rows, hit o = true → possibleFull ids o = true) :
+    (rows.filter hit).Sublist (rows.filter (possibleFull ids)) := by
+  induction rows with
+  | nil => exact .slnil
+  | cons o os ih =>
+    have step := ih (fun x hx => ok x (List.mem_cons_of_mem o hx))
+    cases h : hit o
+    · cases p : possibleFull ids o <;> simp only [List.filter_cons,h,p,Bool.false_eq_true,ite_false,ite_true]
+      · exact step
+      · exact step.cons _
+    · simp only [List.filter_cons,h,ok o (by simp) h,ite_true]
+      exact step.cons_cons _
+
+/-- Even if the unobserved output positions change which full rows
+match, this test preserves the selected row or its absence. -/
+theorem independentFull_sound {rows : List Object} {hit : Object → Bool}
+    (ok : ∀ o ∈ rows, hit o = true → possibleFull ids o = true)
+    (fixed : independentFull k input (rows.filter (possibleFull ids)) = true) :
+    combineFull k input (rows.filter hit) = .ok input := by
+  have sub := sublist_full ok
+  generalize rows.filter hit = actual at sub ⊢
+  generalize rows.filter (possibleFull ids) = possible at fixed sub
+  cases possible with
+  | nil => cases sub; rfl
+  | cons x xs =>
+    cases xs with
+    | cons => contradiction
+    | nil =>
+      cases sub with
+      | cons _ nil => cases nil; rfl
+      | cons_cons _ nil =>
+        cases nil
+        cases input <;> cases h : acceptsRoutine k x <;>
+          simp [independentFull,h,combineFull,need,bind,Except.bind,pure,Except.pure] at fixed ⊢
+        simp [fixed]
+
+/-- In any catalog with PostgreSQL's ordered input projection, the
+full-signature pass can be skipped on an independent candidate list.
+This also covers missing and interleaved OUT positions. -/
+theorem combineFull_independent {rows : List Object} {signatures : List RoutineSignature}
+    (layout : ∀ o ∈ rows, ∀ sig ∈ signatures, sig.oid = o.oid →
+      o.args.Sublist sig.allArgs ∧ (o.kind = "a" → sig.allArgs = o.args))
+    (fixed : independentFull k input (rows.filter (possibleFull ids)) = true) :
+    combineFull k input (rows.filter fun o => signatures.any
+      (fun sig => sig.oid == o.oid && sig.allArgs == ids)) = .ok input := by
+  apply independentFull_sound _ fixed
+  intro o present hit
+  obtain ⟨sig,registered,matchId⟩ := List.any_eq_true.mp hit
+  simp at matchId
+  obtain ⟨order,aggregate⟩ := layout o present sig registered matchId.1
+  exact possibleFull_of_match o sig.allArgs order aggregate matchId.2
+
 /-- pg_proc input/full signature selection after the caller has resolved each input type OID. -/
 def resolveRoutineOids (s : State) (k : LabelRoutineKind) (ns : List Name)
     (ids : List Nat) (explicit considerFull : Bool) : Result Object := do
   scopePath s ns
   let name ← known ns.getLast?
+  inside (covered s "pg_proc" name)
+  inside (s.owners.closedNames?.isNone || ns.length != 1 || !s.owners.searchPath.any (·.startsWith "pg_temp_"))
   let namespaces := match ns.reverse with
     | _ :: sc :: _ => [sc]
     | _ => s.owners.searchPath
   let all := namespaces.flatMap (fun sc => s.owners.objects.filter (fun x =>
     x.catalog == "pg_proc" && x.name == name && x.schema == some sc))
-  let acceptsKind := fun (o : Object) => match k with
-    | .routine => true | .procedure => o.kind == "p" | _ => o.kind != "p"
+  let acceptsKind := acceptsRoutine k
   let inputMatch ← if explicit then pure (all.find? (·.args == ids))
     else do
       -- FuncnameGetCandidates masks equal signatures in later schemas before
@@ -246,33 +357,34 @@ def resolveRoutineOids (s : State) (k : LabelRoutineKind) (ns : List Name)
       let candidates := visible.filter acceptsKind
       need (candidates.length ≤ 1) "42725"
       pure candidates.head?
-  let mut selected := inputMatch
-  if (k == .procedure || k == .routine) && considerFull then
+  let selected ← if (k == .procedure || k == .routine) && considerFull &&
+      !independentFull k inputMatch (all.filter (possibleFull ids)) then do
     inside (all.all (fun o => s.signatures.any (·.oid == o.oid)))
     let exact := all.filter (fun o => s.signatures.any (fun sig => sig.oid == o.oid && sig.allArgs == ids))
-    if let some first := exact.head? then
-      let tier := exact.filter (·.schema == first.schema)
-      need (tier.length ≤ 1) "42725"
-      if acceptsKind first then
-        need (selected.all (·.oid == first.oid)) "42725"
-        selected := some first
+    combineFull k inputMatch exact
+  else pure inputMatch
   let some o := selected | throw (.sql "42883")
   need (acceptsKind o && (k != .aggregate || o.kind == "a")) "42809"
   return o
 
 def resolveRoutine (s : State) (k : LabelRoutineKind) (ns : List Name)
     (direct ordered : Option (List RenameArgument)) : Result Object := do
-  scopePath s ns
   let mut args := direct.getD []
   if let some os := ordered then
     unless args.getLast?.any (·.mode == .variadic) do args := args ++ os
   let inputs := args.filter (·.mode != .output)
   need (inputs.length ≤ 100) "54023"
-  let ids ← inputs.mapM (fun a => known (bindType s.owners a.type))
+  let ids ← inputs.mapM fun a => do
+    if s.owners.closedNames?.isSome then return (← ownerLookup (closedType s.owners a.type)).oid
+    known (bindType s.owners a.type)
   let explicit := direct.isSome
   resolveRoutineOids s k ns ids explicit (!args.isEmpty && args.all (·.mode == .unspecified))
 
-def typeObject (s : State) (t : RoutineTargetType) : Result Object :=
+def typeObject (s : State) (t : RoutineTargetType) : Result Object := do
+  if s.owners.closedNames?.isSome then
+    if let .named ref := t then
+      if ref.base.modifierValues.isEmpty then
+        return ← ownerLookup (closedType s.owners ref.lookupType)
   let bind := fun (ty : DataType) => do
     let oid ← ObjectOwnerContract.bindType s.owners ty
     object? s "pg_type" oid
@@ -281,7 +393,6 @@ def typeObject (s : State) (t : RoutineTargetType) : Result Object :=
 
 def resolveWrittenRoutine (s : State) (k : LabelRoutineKind) (ids : List Name)
     (ds os : Option (List RoutineTargetArg)) : Result Object := do
-  scopePath s ids
   let args := ds.getD [] ++ os.getD []
   inside (os.isNone || !args.any (·.mode == .variadic))
   if k == .aggregate then need (!args.any (fun a => a.mode == .output || a.mode == .inout)) "0A000"
@@ -290,18 +401,81 @@ def resolveWrittenRoutine (s : State) (k : LabelRoutineKind) (ids : List Name)
   let types ← inputs.mapM fun a => return (← typeObject s a.type).oid
   resolveRoutineOids s k ids types ds.isSome (!args.isEmpty && args.all (·.mode == .unspecified))
 
+/-- Dropping a signature table may lose a result, but it cannot turn an
+acceptance into a rejection, change the chosen OID or change SQLSTATE. -/
+def Refines (x y : Result α) : Prop := x = .error .outside ∨ x = y
+
+theorem Refines.prefix {x : Result α} {f g : α → Result β} (h : ∀ a, Refines (f a) (g a)) :
+    Refines (x >>= f) (x >>= g) := by
+  cases x with
+  | error => exact .inr rfl
+  | ok a => exact h a
+
+theorem Refines.bind {x y : Result α} {f : α → Result β} (h : Refines x y) :
+    Refines (x >>= f) (y >>= f) := by
+  rcases h with e | e
+  · rw [e]; exact .inl rfl
+  · rw [e]; exact .inr rfl
+
+theorem Refines.settled {x y : Result α} (h : Refines x y) (done : x ≠ .error .outside) :
+    y = x := (h.resolve_left done).symm
+
+theorem routineOids_refine (s : State) (k : LabelRoutineKind) (ns : List Name)
+    (ids : List Nat) (explicit considerFull : Bool) :
+    Refines (resolveRoutineOids {s with signatures := []} k ns ids explicit considerFull)
+      (resolveRoutineOids s k ns ids explicit considerFull) := by
+  unfold resolveRoutineOids
+  apply Refines.prefix
+  intro _
+  apply Refines.prefix
+  intro name
+  apply Refines.prefix
+  intro _
+  apply Refines.prefix
+  intro _
+  simp only
+  generalize (List.flatMap _ _) = rows
+  cases rows
+  · exact .inr rfl
+  cases explicit <;> simp only [Bool.false_eq_true,ite_false,ite_true]
+  all_goals repeat (apply Refines.prefix; intro)
+  all_goals split <;> first | exact .inr rfl | exact .inl rfl
+
+theorem routine_refine (s : State) (k : LabelRoutineKind) (ns : List Name)
+    (ds os : Option (List RenameArgument)) :
+    Refines (resolveRoutine {s with signatures := []} k ns ds os) (resolveRoutine s k ns ds os) := by
+  unfold resolveRoutine
+  simp only
+  split
+  all_goals try split
+  all_goals repeat first | exact routineOids_refine s k ns _ _ _ | apply Refines.prefix; intro
+
+theorem written_refine (s : State) (k : LabelRoutineKind) (ns : List Name)
+    (ds os : Option (List RoutineTargetArg)) :
+    Refines (resolveWrittenRoutine {s with signatures := []} k ns ds os)
+      (resolveWrittenRoutine s k ns ds os) := by
+  unfold resolveWrittenRoutine
+  apply Refines.prefix
+  intro _
+  simp only
+  split
+  all_goals repeat first | exact routineOids_refine s k ns _ _ _ | apply Refines.prefix; intro
+
 private def generic (s : State) (target : RenameTarget) (n : Name) : Result Output := do
   let o ← match target with
     | .routine k ns args ordered => resolveRoutine s k ns args ordered
     | .writtenRoutine k ns ds os => resolveWrittenRoutine s k ns ds os
     | .catalog (.named k ns) =>
       if [.tsParser,.tsTemplate].contains k then
-        known (lookup s.owners (SecurityLabelContract.catalogOf k) true ns (fun _ => true))
+        if s.owners.closedNames?.isSome then
+          ownerLookup (closedObject s.owners (SecurityLabelContract.catalogOf k) true ns)
+        else known (lookup s.owners (SecurityLabelContract.catalogOf k) true ns (fun _ => true))
       else do
         inside ([.collation,.conversion,.eventTrigger,.fdw,.server,.schema,.publication,.subscription,.statistics,.tsConfig,.tsDictionary,.language].contains k)
-        known (resolve s.owners (.named k ns))
-    | .catalog t@(.typeName ..) | .catalog t@(.operatorGroup ..) => known (resolve s.owners t)
+        ownerLookup (resolveOwner s.owners (.named k ns))
+    | .catalog t@(.typeName ..) | .catalog t@(.operatorGroup ..) => ownerLookup (resolveOwner s.owners t)
     | _ => throw .outside
+  inside (covered s o.catalog n)
   if o.catalog == "pg_namespace" then need (!collides (project s) o n) "42P06"
   let a ← own s o
   if let .catalog (.typeName domain _) := target then
@@ -347,11 +521,129 @@ def transition (s : State) : RenameCommand → Result Output
     | .typeMember d ns old _ => typeMember s d ns old n
     | _ => generic s target n
 
+/-- The two names refer to one namespace. For a routine this fixes the
+input signature, for a relation member the parent, and for an operator
+class or family the access method. Only a missing relation skips the rename. -/
+structure Slot where
+  old : Name
+  fresh : Name
+  guarded : Bool
+  deriving Repr, BEq
+
+private def memberName (ref : TruncateTarget) : RenameMember → Name
+  | .relation => ref.name
+  | .column n | .constraint n => n
+
+def slot? : RenameCommand → Option Slot
+  | .reservedRole .. => none
+  | .rename target fresh => do
+    let old ← match target with
+      | .routine _ ns .. | .writtenRoutine _ ns ..
+      | .catalog (.named _ ns) | .catalog (.typeName _ ns) => ns.getLast?
+      | .catalog (.operatorGroup _ ref _) => some ref.name
+      | .relation _ _ ref m => some (memberName ref m)
+      | .attached _ _ _ old | .typeMember _ _ old _ => some old
+      | _ => none
+    let guarded := match target with | .relation _ g .. => g | _ => false
+    return ⟨old,fresh,guarded⟩
+
+/-- A necessary condition for a rename, independent of lookup and
+privileges. A slot can be skipped only under the relation argument of
+IF EXISTS. A write needs a source and an unoccupied destination. -/
+inductive Allocation (s : Slot) : Prop where
+  | absent (guard : s.guarded = true)
+  | present (occupied : List Name) (source : s.old ∈ occupied) (vacant : s.fresh ∉ occupied)
+
+def Slot.conflict (s : Slot) : Bool := !s.guarded && s.old == s.fresh
+
+theorem allocation_iff (s : Slot) : Allocation s ↔ s.conflict = false := by
+  constructor
+  · intro h
+    cases h with
+    | absent h => simp [Slot.conflict, h]
+    | present _ src dst =>
+      have diff : s.old ≠ s.fresh := fun eq => dst (eq ▸ src)
+      simp [Slot.conflict, diff]
+  · intro h
+    by_cases guard : s.guarded = true
+    · exact .absent guard
+    have diff : s.old ≠ s.fresh := by simpa [Slot.conflict, guard] using h
+    exact .present [s.old] (by simp) (by simp [Ne.symm diff])
+
+def collision (cmd : RenameCommand) := (slot? cmd).any Slot.conflict
+
+theorem slots_of_no_collision {cmd : RenameCommand} (ok : collision cmd = false) :
+    ∀ s, slot? cmd = some s → Allocation s := by
+  intro s found
+  apply (allocation_iff s).mpr
+  simpa [collision, found] using ok
+
 structure Certificate (state : Option State) (cmd : RenameCommand) where
   before : State
   after : Output
   supplied : state = some before
   input : legal before = true
   written : transition before cmd = .ok after
+  allocation : ∀ s, slot? cmd = some s → Allocation s
+
+theorem no_certificate_of_collision {cmd : RenameCommand} (h : collision cmd = true)
+    (state : Option State) : ¬ Nonempty (Certificate state cmd) := by
+  rintro ⟨cert⟩
+  cases hs : slot? cmd with
+  | none => simp [collision, hs] at h
+  | some s =>
+    have ok := (allocation_iff s).mp (cert.allocation s hs)
+    simp [collision, hs, ok] at h
+
+
+theorem noCertificate {s : State} {cmd : RenameCommand} {e : Issue}
+    (failed : transition s cmd = .error e) : ¬ Nonempty (Certificate (some s) cmd) := by
+  rintro ⟨cert⟩
+  have eq : s = cert.before := Option.some.inj cert.supplied
+  rw [eq,cert.written] at failed
+  contradiction
+
+/-- Only IF EXISTS on the relation itself can skip the lookup. -/
+theorem missingRelation {s : State} {ref : TruncateTarget} {k : RelationCommandKind}
+    {m : RenameMember} {n : Name}
+    (miss : lookup s.owners "pg_class" true (ref.database.toList ++ ref.schema.toList ++ [ref.name])
+      (fun _ => true) = none) :
+    ¬ Nonempty (Certificate (some s) (.rename (.relation k false ref m) n)) := by
+  rintro ⟨cert⟩
+  have ok := cert.written
+  rw [← Option.some.inj cert.supplied] at ok
+  simp only [transition, actionError, relational, Bind.bind, Except.bind, miss] at ok
+  split at ok
+  · contradiction
+  split at ok
+  · contradiction
+  split at ok <;> contradiction
+
+/-- A policy guard still requires its parent to resolve. -/
+theorem missingParent {s : State} {k : RenameAttachment} {g : Bool}
+    {path : List Name} {old n : Name}
+    (miss : lookup s.owners "pg_class" true path (fun _ => true) = none) :
+    ¬ Nonempty (Certificate (some s) (.rename (.attached k g path old) n)) := by
+  rintro ⟨cert⟩
+  have ok := cert.written
+  rw [← Option.some.inj cert.supplied] at ok
+  simp only [transition, actionError, renameAttached, Bind.bind, Except.bind, miss] at ok
+  split at ok
+  · contradiction
+  split at ok
+  · contradiction
+  split at ok <;> contradiction
+
+theorem skipMissing {s : State} {k : RelationCommandKind} {m : RenameMember}
+    {name n : Name} {inh : TruncateInheritance}
+    (miss : lookup s.owners "pg_class" true [name] (fun _ => true) = none)
+    (closed : covered s "pg_class" name = true)
+    (fresh : (!n.isEmpty && n.utf8ByteSize ≤ 63) = true) :
+    transition s (.rename (.relation k true ⟨name,none,none,inh⟩ m) n) = .ok (project s) := by
+  have scope : scopePath s [name] = .ok () := by
+    cases e : s.owners.closedNames? <;>
+      simp [scopePath,e,inside,checkedScopes,ownerLookup,Except.mapError,Bind.bind,Except.bind,pure,Except.pure]
+  simp at fresh
+  simp [transition,actionError,fresh.1,fresh.2,relational,scope,closed,miss,inside,Bind.bind,Except.bind,pure,Except.pure]
 
 end SQLean.RenameContract

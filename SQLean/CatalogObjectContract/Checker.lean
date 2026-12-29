@@ -48,14 +48,18 @@ private def write (s : State) : (cmd : CatalogObjectCommand) →
           else throw (failure (.sql "42501"))
       else throw (failure (.sql "42501"))
 
-def check (snapshot : Option State) (cmd : CatalogObjectCommand) (fuel : Nat := 1024) :
+def check (snapshot : Option State) (cmd : CatalogObjectCommand) (fuel : Nat := 1024) (early : Bool := true) :
     Except Failure (Certificate snapshot cmd) := do
   if fuel = 0 then throw exhausted
   match action : actionError cmd with
   | some code => throw (failure (.sql code))
   | none =>
     match hs : snapshot with
-    | none => throw missing
+    | none =>
+      if early then
+        if let .comment (.largeObject token) _ := cmd then
+          if let .error e := largeObjectOid token then throw (failure e)
+      throw missing
     | some s =>
       if wf : legal s then
         let ⟨addr,out,proof⟩ ← write s cmd

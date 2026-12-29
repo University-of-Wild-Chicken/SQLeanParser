@@ -309,9 +309,19 @@ def resolveAttribute (s : State) (a : CompositeAttributeDefinition) (parent : Op
       | .error (.sql code) => throw (.sql code)
       | .error .outside => throw (.outside "attribute type modifier input function")
     | _ => throw (.outside "column-anchored or qualified type modifier")
-  covered (!t.setOf && !t.lookupType.name.isArray) "ordinary scalar composite attribute"
+  -- ALTER TYPE resolves the declared type even for a SETOF spelling.
+  -- Array bounds select the companion type, not a new type per dimension.
+  let array := t.lookupType.name.isArray
+  covered (parent.isSome || (!t.setOf && !array)) "ordinary scalar composite attribute"
   let some (ns,n) := ConversionContract.typeName t.base.name | throw (.outside "composite field type")
-  let ty ← BaseTypeContract.lookupType s.catalog (ns.toList ++ [n])
+  let element ← BaseTypeContract.lookupType s.catalog (ns.toList ++ [n])
+  let ty ← if array then do
+      covered (["b","e"].contains element.kind && element.element == 0) "nonrecursive array element"
+      let some row := s.catalog.types.find? (·.oid == element.arrayOid) |
+        throw (.outside "registered companion array")
+      covered (row.defined && row.kind == "b" && row.element == element.oid) "consistent companion array"
+      pure row
+    else pure element
   let modifier ← match t.base.name,t.base.modifiers with
     | .negativeScaleNumeric ..,_ | _,_ :: _ =>
       match WrittenDomainContract.readModifier t.base.name t.base.modifiers with
@@ -322,7 +332,7 @@ def resolveAttribute (s : State) (a : CompositeAttributeDefinition) (parent : Op
   let c := (← a.collation.mapM (collation s)).getD ty.collation
   need (a.collation.isNone || ty.collation != 0) "42804"
   need (ty.kind != "p" && parent != some ty.oid) "42P16"
-  if parent.isSome then
+  if parent.isSome && !array then
     covered (["b","e"].contains ty.kind && ty.element == 0) "nonrecursive attribute type dependencies"
   return ⟨a.name,ty.oid,modifier,c⟩
 
@@ -402,11 +412,50 @@ theorem alter_error_excludes_transition (failed : alterComposite s ns cmds = .er
   intro step
   cases step with | alterComposite success => simp [failed] at success
 
+/-- Range definitions require one subtype and distinct, recognized keys.
+Composite alterations run all drops before changes and all additions last.
+A later guarded drop may skip an already removed name. -/
+def dropEdits (cmds : List CompositeAttributeCommand) : List (Name × Bool) :=
+  cmds.filterMap fun c => match c.edit with
+  | .drop n g => some (n,g)
+  | _ => none
+
+def compatibleDrops (first second : Name × Bool) : Prop :=
+  first.1 ≠ second.1 ∨ second.2 = true
+
+instance (a b) : Decidable (compatibleDrops a b) := by unfold compatibleDrops; infer_instance
+
+def fieldAllowed (a : CompositeAttributeDefinition) : Bool :=
+  match a.type with
+  | .named t => t.base.name != .int || a.collation.isNone
+  | _ => true
+
+def compatibleEdit (drops : List Name) (c : CompositeAttributeCommand) : Bool :=
+  match c.edit with
+  | .drop .. => true
+  | .change a => !drops.contains a.name && fieldAllowed a
+  | .add a => fieldAllowed a
+
+def rangeKeys : List Name :=
+  ["subtype", "subtype_opclass", "collation", "canonical", "subtype_diff", "multirange_type_name"]
+
+def WellShaped : StructuredTypeDDL → Prop
+  | .range _ opts =>
+    let keys := opts.map (·.name)
+    "subtype" ∈ keys ∧ keys.Nodup ∧ keys.all rangeKeys.contains = true
+  | .alterComposite _ cmds =>
+    let drops := dropEdits cmds
+    drops.Pairwise compatibleDrops ∧ cmds.all (compatibleEdit (drops.map Prod.fst)) = true
+  | .composite .. => True
+
+instance (cmd) : Decidable (WellShaped cmd) := by cases cmd <;> unfold WellShaped <;> infer_instance
+
 structure Certificate (input : Option State) (cmd : StructuredTypeDDL) where
   before : State
   supplied : input = some before
   inputValid : legal before = true
   after : State
+  shape : WellShaped cmd
   step : Transition before cmd after
   outputValid : legal after = true
 

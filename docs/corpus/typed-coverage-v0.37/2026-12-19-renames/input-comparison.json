@@ -1,0 +1,281 @@
+{
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "b3734e9923064482cd5e8b12436331115bbed145010d6f7b418798412b2c196a",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 558,
+        "unsupported": 2977,
+        "ofUnsupportedWithContract": 1098,
+        "invalid": 2669
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 562,
+        "unsupported": 2941,
+        "ofUnsupportedWithContract": 1098,
+        "invalid": 2701
+      }
+    },
+    "rawSha256": "b3c82e59f5d0f7361e42817589e2a181d41378deffdc7efdb239a6440a20b943",
+    "tablesSha256": "cc915c9799197328123ecc568556c1531800bb9a92671e2b75c5376be2ac823a"
+  },
+  "after": {
+    "parserSha256": "690c33ee0d7ddfa7e8ac515d0f123aeff7a308e28c8745d50d6d83061f534d36",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 562,
+        "unsupported": 2808,
+        "ofUnsupportedWithContract": 1546,
+        "invalid": 2834
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 562,
+        "unsupported": 2808,
+        "ofUnsupportedWithContract": 1546,
+        "invalid": 2834
+      }
+    },
+    "rawSha256": "3ec81d7f616a296cdc3996ee085fd69923c49762a64e7b751eec45fa8e0277a3",
+    "tablesSha256": "3ec81d7f616a296cdc3996ee085fd69923c49762a64e7b751eec45fa8e0277a3"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 36,
+      "transitions": [
+        [
+          "truncate_catalog",
+          "invalid",
+          7
+        ],
+        [
+          "guc_all",
+          "valid",
+          1
+        ],
+        [
+          "index_maintenance.state",
+          "invalid",
+          14
+        ],
+        [
+          "create_text_search.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "guc_name",
+          "valid",
+          3
+        ],
+        [
+          "guc_catalog",
+          "invalid",
+          6
+        ],
+        [
+          "sequence.catalog",
+          "invalid",
+          1
+        ],
+        [
+          "foreign_table.catalog",
+          "invalid",
+          1
+        ],
+        [
+          "routine_return",
+          "invalid",
+          1
+        ]
+      ],
+      "diagnostics": [
+        [
+          "callable_definition.state_type",
+          "postgresql.42P13",
+          4
+        ]
+      ]
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 169,
+      "transitions": [
+        [
+          "rename.catalog",
+          "invalid",
+          64
+        ],
+        [
+          "truncate_catalog",
+          "invalid",
+          7
+        ],
+        [
+          "guc_all",
+          "valid",
+          1
+        ],
+        [
+          "routine_property.state",
+          "invalid",
+          19
+        ],
+        [
+          "index_maintenance.state",
+          "invalid",
+          14
+        ],
+        [
+          "create_text_search.catalog",
+          "invalid",
+          2
+        ],
+        [
+          "guc_name",
+          "valid",
+          3
+        ],
+        [
+          "guc_catalog",
+          "invalid",
+          6
+        ],
+        [
+          "sequence.catalog",
+          "invalid",
+          1
+        ],
+        [
+          "object_address.catalog",
+          "invalid",
+          8
+        ],
+        [
+          "foreign_table.catalog",
+          "invalid",
+          1
+        ],
+        [
+          "object_drop.catalog",
+          "invalid",
+          8
+        ],
+        [
+          "routine_return",
+          "invalid",
+          1
+        ],
+        [
+          "object_owner.catalog",
+          "invalid",
+          1
+        ],
+        [
+          "database.inventory",
+          "invalid",
+          33
+        ]
+      ],
+      "diagnostics": [
+        [
+          "callable_definition.state_type",
+          "postgresql.42P13",
+          4
+        ]
+      ]
+    },
+    "tables": {
+      "changed": 133,
+      "transitions": [
+        [
+          "rename.catalog",
+          "invalid",
+          64
+        ],
+        [
+          "routine_property.state",
+          "invalid",
+          19
+        ],
+        [
+          "object_address.catalog",
+          "invalid",
+          8
+        ],
+        [
+          "object_drop.catalog",
+          "invalid",
+          8
+        ],
+        [
+          "object_owner.catalog",
+          "invalid",
+          1
+        ],
+        [
+          "database.inventory",
+          "invalid",
+          33
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": {
+    "tables": []
+  },
+  "priorSha256": "b78ada8eb90f8c8f8eb4abbcef35611da73510ec81b79db44c5eb9af491dc33a",
+  "currentSha256": "ca3aed83e06196f293e06c187910191102c2797a51c5ef6f33c660c3f772b938",
+  "sql": {
+    "declarations": 434,
+    "orderSha256": "fed164ad62f3274bd4506d3192b0a12a4be56d50e1f71249700c70c5cef6d86a",
+    "priorCounts": {
+      "invalid": 85,
+      "valid": 251,
+      "unsupported": 98
+    },
+    "currentCounts": {
+      "invalid": 85,
+      "valid": 251,
+      "unsupported": 98
+    },
+    "unchanged": 434,
+    "changed": []
+  },
+  "plpgsql": {
+    "directDefinitionsAndBlocks": 585,
+    "excludedPsqlTemplates": 2,
+    "orderSha256": "b5b250e75cce18f541f953c8d3a0c85fe2b60f06b634c1ac797de17644038b6b",
+    "priorCounts": {
+      "valid": 219,
+      "unsupported": 204,
+      "invalid": 162
+    },
+    "currentCounts": {
+      "valid": 219,
+      "unsupported": 204,
+      "invalid": 162
+    },
+    "unchanged": 585,
+    "changed": []
+  }
+}

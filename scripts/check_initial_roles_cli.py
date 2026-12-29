@@ -175,6 +175,38 @@ def typed(binary, sql, schema=None):
     return item["static"], item["canonical"]
 
 
+def empty_password(conn, binary, path):
+    # PostgreSQL clears an empty password without removing LOGIN. Keep this
+    # single reviewed pair separate from the NOLOGIN registration projection.
+    sql = "CREATE ROLE new_reader LOGIN PASSWORD ''"
+    row, canonical = typed(binary, sql)
+    require(sha(json.dumps((sha(sql), sha(canonical)))) ==
+            "5c71ff0ef6bf0b810422d7ae489d4500f4caeaa6e5c090e0ab59922c1bd91d7a",
+            "unreviewed empty password control")
+    require(row["status"] == "valid" and row["profile"] == PROFILE
+            and row["controlPrincipal"] == dict(rule="role-attributes", sqlstate="00000")
+            and row["evidence"] == "declarative-derivation" and row["externalConditions"]
+            and row["priorDiagnostic"]["code"] == "role.catalog" and row["catalogUnchanged"] is False,
+            "expected a conditional stock role registration")
+    for text in (sql, canonical):
+        require(typed(binary, text) == (row, canonical), "empty password rendering changed")
+        compact, form = typed(binary, text, path)
+        plan = compact.pop("staticContract")
+        require(form == canonical and compact == row and plan["kind"] == "role-resolution"
+                and plan["resolution"]["operation"] == "create"
+                and [o["field"] for o in plan["obligations"]] ==
+                ["schemaState", "roleCatalog", "roleCatalog.entries", "roleCatalog.selfGrant"],
+                "changed compact role assumptions")
+        check_initial(conn)
+        with conn.transaction(force_rollback=True):
+            conn.execute(text, prepare=True)
+            after = inventory(conn)
+            new, = [entry for entry in after["roleCatalog"]["entries"] if entry["name"] == "new_reader"]
+            require(new["passwordFree"] is True and "LOGIN" in new["flags"]
+                    and comparable(row["outputCatalog"]) == after, "wrong empty password role successor")
+        check_initial(conn)
+
+
 def controls(conn, binary, path):
     check_initial(conn)
     cases = [(sql, state, *typed(binary, sql)) for sql, state in CONTROLS]
@@ -193,13 +225,25 @@ def controls(conn, binary, path):
                     (sql, result.get("diagnostic")))
         source = probe(conn, sql, result, expected)
         require(source == probe(conn, canonical, rendered, expected), ("different role successors", sql))
-    omitted, _ = typed(binary, "CREATE ROLE new_reader LOGIN PASSWORD ''")
-    require(omitted["status"] == "unsupported", "unexpected implicit password policy")
-    # Explicitly empty metadata must not silently obtain bootstrap privileges.
     path.write_text('{"tables":[]}')
-    for sql in ["CREATE ROLE newcomer", "DROP ROLE new_reader"] + [q for q, _ in REGISTRATION_CONTROLS]:
+    empty_password(conn, binary, path)
+    # Existing conditional judgments must retain their explicit authority requirements.
+    conditional, _ = typed(binary, "CREATE ROLE newcomer", path)
+    require(conditional["status"] == "valid" and conditional["roleEffect"]["requiresAbsent"]
+            and conditional["roleEffect"]["creatorFlagsOrSuperuser"] == ["CREATEROLE"]
+            and "outputCatalog" not in conditional and "catalogUnchanged" not in conditional,
+            "role creation needs explicit name and authority conditions")
+    removal, _ = typed(binary, "DROP ROLE new_reader", path)
+    require(removal["status"] == "valid" and removal["roleEffect"]["whenAbsent"] == "excluded"
+            and removal["roleEffect"]["requiresAny"] == ["SUPERUSER", "CREATEROLE"]
+            and "outputCatalog" not in removal and "catalogUnchanged" not in removal,
+            "role removal needs explicit name, authority and dependency conditions")
+    for sql, _ in REGISTRATION_CONTROLS:
         unbound, _ = typed(binary, sql, path)
-        require(unbound["status"] == "unsupported" and unbound["diagnostic"]["code"] == "role.catalog", sql)
+        added = [] if sql.startswith("CREATE") else ["regress_missing"]
+        require(unbound["status"] == "valid" and unbound["roleTransition"]["kind"] == "registration"
+                and unbound["roleTransition"]["additionalRoles"] == added and "outputCatalog" not in unbound
+                and "passwordFree" not in json.dumps(unbound["roleTransition"]), "conditional role registration")
     # A real explicit catalog reverses the absent-role result.
     with conn.transaction(force_rollback=True):
         conn.execute("CREATE ROLE new_reader NOLOGIN")
@@ -221,7 +265,7 @@ def main():
         with psycopg.connect(host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1],
                              dbname="postgres", autocommit=True) as conn:
             controls(conn, args.binary, Path(temp) / "explicit.json")
-    print(f"PASS: {len(CONTROLS) + len(REGISTRATION_CONTROLS)} PG16 role controls in both spellings and explicit catalog precedence")
+    print(f"PASS: {len(CONTROLS) + len(REGISTRATION_CONTROLS) + 1} PG16 role controls in both spellings and explicit catalog precedence")
 
 
 if __name__ == "__main__":

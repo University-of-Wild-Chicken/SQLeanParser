@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -612,6 +613,40 @@ ADDITIONAL_DECISIONS = [
 ]
 
 
+# In the initial database both names are absent. With only tables supplied,
+# IF EXISTS can still encounter a live object or fail a permission check.
+CONDITIONAL_DROPS = {
+    "DROP COLLATION IF EXISTS public.missing": ("pg_collation", ["public", "missing"]),
+    "DROP TEXT SEARCH TEMPLATE IF EXISTS absent.demo": ("pg_ts_template", ["absent", "demo"]),
+}
+
+
+def check_registration(report, native):
+    from check_handler_registration_cli import inspect
+    from transition_replay import verdict
+    require(report["externalConditions"] and
+            (report["status"], report.get("diagnostic", {}).get("code")) == verdict(native["state"]),
+            (native, report))
+    inspect(report, native)
+
+
+def record_binding(observations, source, report, sqlstate):
+    """Record both spellings before comparing the compact projection with its pin."""
+    key = "searchBinding" if "searchBinding" in report else "collationBinding"
+    require(report[key] and report["externalConditions"] and
+            report["status"] == ("valid" if sqlstate == "00000" else "invalid") and
+            report.get("diagnostic", {}).get("code") == (None if sqlstate == "00000" else "postgresql." + sqlstate),
+            (source, sqlstate, report))
+    observations.setdefault(source, []).append(report)
+
+
+def check_bindings(observations, count, pin):
+    from check_domain_production_pairs_cli import digest
+    require(len(observations) == count and all(len(v) == 2 and v[0] == v[1] for v in observations.values()),
+            "compact search or collation control coverage changed")
+    require(digest([(q, v[0]) for q, v in observations.items()]) == pin, "compact catalog binding drift")
+
+
 def main():
     import psycopg
     parser = argparse.ArgumentParser(description=__doc__)
@@ -643,12 +678,196 @@ def main():
             check_drop_targets(conn)
             check_handler_targets(conn, pg)
             original = description_snapshot(conn)
+            transitions = []
+            projected_owners = set()
+            bindings = {}
             for (node, source, canonical), (_, _, code) in zip(
                     pairs, CASES + ADDITIONAL + ADDRESS_CASES + DROP_CASES + HANDLER_CASES, strict=True):
                 results = []
                 for text in (source, canonical):
                     result, _ = typed(args.binary, text)
-                    require(typed(args.binary, text, explicit)[0]["status"] == "unsupported", text)
+                    supplied = typed(args.binary, text, explicit)[0]
+                    if source.startswith(("ALTER LARGE OBJECT ", "COMMENT ON LARGE OBJECT ")) and code in {"22003","22P02"}:
+                        require(supplied["status"] == "invalid" and supplied["diagnostic"]["code"] == "postgresql."+code,
+                                ("large object input", text, supplied))
+                    elif re.fullmatch(r"COMMENT ON DOMAIN (?:SETOF )?INT ARRAY(?: \[ 1 \])? IS NULL", source):
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "object_address.array_domain", (text, supplied))
+                    elif source == "DROP TRANSFORM IF EXISTS FOR int4 LANGUAGE plpgsql":
+                        from check_initial_standalone_objects_cli import restore as prior_object
+                        prior = prior_object(supplied, code, fresh=result)
+                        require(prior["diagnostic"]["code"] == "conversion.catalog"
+                                and supplied["catalogUnchanged"], supplied)
+                    elif source in CONDITIONAL_DROPS:
+                        catalog, path = CONDITIONAL_DROPS[source]
+                        effect = supplied.get("objectEffect", {})
+                        require(supplied["status"] == "valid" and effect.get("kind") == "conditional-object-removal"
+                                and effect["catalog"] == catalog and effect["paths"] == [path]
+                                and effect["ifExists"] and effect["whenAbsent"] == "skip"
+                                and effect["whenPresent"] == "resolve-authorize-delete"
+                                and not {"catalogUnchanged", "removedAddresses", "skipped"} & supplied.keys(),
+                                ("conditional object drop", text, supplied))
+                    elif re.fullmatch(r"DROP TYPE (?:SETOF )?INT ARRAY(?: \[ 1 \])?", source):
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "object_drop.impossible", (text, supplied))
+                    elif source.startswith(("DROP TYPE ", "DROP DOMAIN ")):
+                        from check_object_visibility_cli import restore
+                        require(restore(supplied, code)["status"] == "unsupported", text)
+                    elif node == "CreateConversionStmt" and code == "42704":
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "handler.encoding" and
+                                supplied.get("refutation") == "all-handler-catalogs",
+                                ("unknown conversion encoding", text, supplied))
+                    elif node in ("CreateConversionStmt", "CreatePLangStmt", "CreateAmStmt"):
+                        # The initial projection checks names. Verify the conditional
+                        # registration's OIDs and full added row in a second rollback.
+                        native = dict(state=code)
+                        if code == "00000":
+                            from check_domain_production_pairs_cli import typed as documents
+                            from check_handler_registration_cli import observe as registration
+                            doc, = documents(args.binary, explicit, [text], dict(tables=[]))
+                            require(doc["static"] == supplied and text in approved, text)
+                            native = registration(conn, doc["ast"], text)
+                            require(native["state"] == code, (text, native))
+                        check_registration(supplied, native)
+                    elif source.startswith("DROP OPERATOR ") and code == "42601":
+                        require(supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "operator_object.postfix" and
+                                supplied["staticContract"]["resolution"] == "postfix", (text, supplied))
+                    elif node == "AlterObjectDependsStmt" and source == "ALTER INDEX missing DEPENDS ON EXTENSION absent":
+                        proof = supplied["staticContract"]
+                        require(code == "42P01" and supplied["status"] == "invalid" and
+                                supplied["diagnostic"]["code"] == "alter_object.missing_relation" and
+                                supplied["refutation"] == "closed-alter-relation" and
+                                proof["resolution"] == "closed-relations" and proof["missingRelation"] == ["missing"] and
+                                proof["operation"] == "extensionDependency" and proof["targetKind"] == "index" and
+                                proof["extensionName"] == "absent" and not proof["skipIfAbsent"],
+                                ("missing index dependency", text, supplied))
+                    elif node == "AlterOpFamilyStmt" and (" ADD STORAGE " in source or " ADD OPERATOR 1 ~ FOR ORDER BY " in source):
+                        issue = "family_storage" if " ADD STORAGE " in source else "operator_types"
+                        require(supplied["status"] == "invalid" and supplied["diagnostic"]["code"] == "opfamily."+issue
+                                and supplied.get("refutation") == "operator-family-members",
+                                ("family member declaration", text, supplied))
+                    elif node == "AlterOwnerStmt" and "objectTransition" in supplied:
+                        projected_owners.add(source)
+                        action = supplied["objectTransition"]
+                        missing = source.startswith("ALTER STATISTICS ")
+                        require(code in {"42704", "3F000", "42883"} and
+                                action["sqlstate"] == ("42704" if missing else None) and
+                                supplied["status"] == ("invalid" if missing else "valid") and
+                                action["before"] == action["after"] and
+                                (missing or action["after"]["owner"] == "sqlean_test"), (text, action))
+                    elif source == "ALTER CONVERSION absent RENAME TO demo":
+                        change = supplied["objectTransition"]
+                        require(code == "42704" and supplied["status"] == "valid" and
+                                change["before"]["catalog"] == "pg_conversion" and
+                                change["before"]["name"] == "absent" and
+                                change["after"] == dict(change["before"], name="demo"), (text, supplied))
+                    elif source == "DROP CAST IF EXISTS (text AS text)":
+                        action = supplied["conversionTransition"]
+                        require(code == "00000" and supplied["status"] == "valid" and supplied["catalogUnchanged"]
+                                and action["before"] == action["after"] and action["before"]["casts"] == []
+                                and supplied["externalConditions"], supplied)
+                    elif node == "CreateCastStmt":
+                        action = supplied["conversionTransition"]
+                        # The fresh catalog has no application routine. The compact
+                        # inventory specifies the exact unary function it requires.
+                        require(code == "42883" and supplied["status"] == "valid" and supplied["externalConditions"]
+                                and action["after"]["casts"][0]["function"] == action["before"]["functions"][0]["oid"]
+                                and action["before"]["functions"][0]["name"] == "absent", supplied)
+                    elif node == "CreateTransformStmt":
+                        action = supplied["conversionTransition"]
+                        trf, = action["after"]["transforms"]
+                        require(code == "00000" and supplied["status"] == "valid" and supplied["externalConditions"]
+                                and (trf["type"], trf["language"], trf["fromSql"], trf["toSql"]) ==
+                                (23, 14, 3721, 2406), supplied)
+                    elif node == "AlterObjectSchemaStmt":
+                        # The initial catalog lacks the operator. The conditional move
+                        # gives it a stable address and one ordinary namespace edge.
+                        old, new = {
+                            "ALTER OPERATOR absent.###(int4, int4) SET SCHEMA public": (16390, 2200),
+                            "ALTER OPERATOR ###(int4, int4) SET SCHEMA absent": (2200, 16391),
+                            "ALTER OPERATOR @-@(integer, integer) SET SCHEMA public": (2200, 2200),
+                        }[source]
+                        move = supplied["moveTransition"]
+                        address = dict(catalog="pg_operator", oid=16384, subId=0)
+                        require(code == "42883" and supplied["status"] == "valid" and
+                                supplied["externalConditions"] and move["sqlstate"] is None and
+                                move["address"] == address, (text, supplied))
+                        for phase, oid in (("before", old), ("after", new)):
+                            location = [dict(address=address, schemaOid=oid)]
+                            require(move[phase] == dict(locations=location, dependencies=location), (text, move))
+                    elif any(k in supplied for k in ("operatorTransition", "familyTransition", "addressTransition")):
+                        # Keep the initial SQLSTATE below independent of the conditional inventory.
+                        # Both spellings must agree on the entire compact report.
+                        transition, = (supplied[k] for k in ("operatorTransition", "familyTransition", "addressTransition")
+                                       if k in supplied)
+                        state = transition["sqlstate"]
+                        require(supplied["externalConditions"] and
+                                (supplied["status"], supplied.get("diagnostic", {}).get("code")) ==
+                                (("invalid", "postgresql." + state) if state else ("valid", None)), text)
+                        if not results:
+                            transitions.append((source, supplied))
+                        else:
+                            require(transitions[-1] == (source, supplied), text)
+                    elif source == "DROP AGGREGATE IF EXISTS witness_1 ( * ) , witness_1 ( * )":
+                        from check_role_routine_lookup_cli import restore
+                        restore(supplied, code)
+                        require(code == "00000" and supplied["roleRoutineLookup"]["skipped"] == 2, text)
+                    elif source == "DROP AGGREGATE IF EXISTS absent_a(*), absent_b(int)":
+                        # The stock projection skips both targets. The original
+                        # overload and dependency requirements remain attached.
+                        prior = dict(assurance="declarative", status="unsupported", evidence="none",
+                                     profile="sqlean-pg16-operator-aggregate-ddl-v0.1",
+                                     diagnostic=supplied["priorDiagnostic"], staticContract=supplied["staticContract"])
+                        require(sha(json.dumps(prior, sort_keys=True, separators=(",", ":"))) ==
+                                "266d8b836fabe3f1603412116d5d4b9a4398447b00e7bbcff2f15ca5099ca484",
+                                ("aggregate prerequisites changed", text, prior))
+                        require(code == "00000" and supplied["status"] == "valid" and
+                                supplied["profile"] == "sqlean-pg16-control-definitions-v0.1" and
+                                supplied["controlDefinition"] == dict(rule="guarded-aggregate", sqlstate=None, effect=None)
+                                and supplied["externalConditions"] and supplied["catalogUnchanged"] and
+                                result["outputInitialObject"]["skipped"], (text, supplied))
+                    elif "addressLookup" in supplied:
+                        from check_stock_addresses_cli import restore
+                        restore(supplied, code)
+                        if code == "00000":
+                            lookup = supplied["addressLookup"]
+                            change = result["outputInitialDescription"]
+                            require(lookup["kind"] == "description" and
+                                    all(lookup[k] == v for k, v in change["address"].items()) and
+                                    (lookup["before"], lookup["after"]) == (change["before"], change["after"])
+                                    and supplied["catalogUnchanged"] == (change["before"] == change["after"]),
+                                    (text, lookup, change))
+                    elif "maintenanceLookup" in supplied:
+                        lookup = supplied["maintenanceLookup"]
+                        require(lookup["kind"] == "collation" and supplied["externalConditions"]
+                                and (lookup["sqlstate"] or "00000") == code, (text, supplied))
+                        if code == "00000":
+                            from check_maintenance_lookup_cli import version
+                            before = version(conn, lookup["name"])
+                            require(before[2] == before[3] == lookup["stored"], (text, supplied, before))
+                    elif "definitionLookup" in supplied:
+                        from check_definition_lookup_cli import refusal
+                        require(node == "AlterTSDictionaryStmt" and code == "42704", (node, text, code))
+                        require(refusal(supplied, "dictionary", code)["status"] == "unsupported", text)
+                    elif "eventRegistration" in supplied:
+                        from check_event_registration_cli import inspect, observe
+                        event = json.loads(subprocess.run([args.binary, "--postgres-typed"], input=text, text=True,
+                                                          capture_output=True, check=True).stdout)["statements"][0]
+                        inspect(supplied, observe(conn, event["ast"], text))
+                    elif "searchBinding" in supplied or "collationBinding" in supplied:
+                        # The compact declaration presumes its target schema exists.
+                        if source == 'CREATE COLLATION unavailable.demo FROM "C"':
+                            require(code == "3F000", source)
+                            with conn.transaction(force_rollback=True):
+                                conn.execute("CREATE SCHEMA unavailable")
+                                conn.execute(text)
+                            record_binding(bindings, source, supplied, "00000")
+                        else:
+                            record_binding(bindings, source, supplied, code)
+                    else:
+                        require(supplied["status"] == "unsupported", text)
                     expected = "valid" if code == "00000" else "invalid"
                     require(result["status"] == expected and
                             (expected == "valid" or result["diagnostic"]["code"] == "postgresql." + code), result)
@@ -660,6 +879,11 @@ def main():
                     count = 2 if source.startswith("DROP AGGREGATE IF EXISTS") else None
                     results.append(probe(conn, approved, text, result, code, count))
                 require(results[0] == results[1], (node, source, results))
+            require(len(transitions) == 46 and sha(json.dumps(transitions, separators=(",", ":"))) ==
+                    "0a282d4aef2969157762170cf3df87a11a4e341a22036ff0fc785f56fd2a6765",
+                    "compact address, operator or family controls changed")
+            check_bindings(bindings, 26, "9aa40b607e599ac6174a0da0ed62fce848016d7ba356e46727ce731cef878b74")
+            require(len(projected_owners) == 42, "owner projection changed")
             check_initial(conn)
             check_drop_targets(conn)
             require(description_snapshot(conn) == original, "rollback left a changed pg_description")

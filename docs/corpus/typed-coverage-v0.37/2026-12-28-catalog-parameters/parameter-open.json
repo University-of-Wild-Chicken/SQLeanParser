@@ -1,0 +1,26 @@
+{
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "counts": {
+    "query": 1
+  },
+  "driverSha256": "277669e222d91359551f97b2a127e163a50363dd8e1d9068beceb31498130412",
+  "records": [
+    {
+      "astSha256": "4dc62384871f103f094f2e629ee696e7b0e29d371660a453c438ce274c5e4899",
+      "canonical": "SELECT \"pg_collation_for\"(\"current_setting\"(CURRENT_USER, TRUE)), \"pg_collation_for\"(\"current_setting\"(\"current_database\"(), TRUE)), \"pg_collation_for\"(\"current_setting\"('server_version'));",
+      "drivers": [
+        "check_session_parameters_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT pg_collation_for(current_setting(current_user,true)),\n                    pg_collation_for(current_setting(current_database(),true)),\n                    pg_collation_for(current_setting('server_version'))",
+      "sqlSha256": "6500d4899c350eab67816799909b6df2b1da08e36c02e428ebc23fefa2632d27",
+      "statementSha256": "6500d4899c350eab67816799909b6df2b1da08e36c02e428ebc23fefa2632d27"
+    }
+  ],
+  "replaySha256": "04c7b9fcc89af0dc36861017ac33125a6d2598e3905e26a98f9ad5f4c56d1958"
+}

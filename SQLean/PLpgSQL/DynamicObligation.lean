@@ -322,7 +322,7 @@ theorem Frame.instantiate {r : Routine} (frame : Frame r) {schema : String}
     obtain ⟨call⟩ := ready
     exact ⟨call.instantiate⟩
 
-private def frame? (r : Routine) : Option (Frame r) := do
+def frame? (r : Routine) : Option (Frame r) := do
   match capture : CommandBinding.captureFrame r with
   | some () => return .capture capture
   | none => pure ()
@@ -404,8 +404,9 @@ private def details {r : Routine} : Frame r → String × String × List String 
         ("inspection",toJson mode),("columnTypes",toJson ["bool","int32","int64","text"]),
         ("cleanup","drop-view")] ++ fields))
 
-def report? (source : String) (stmt : Advanced.Statement) : Option Json := do
-  let proof ← certify? source stmt
+def Frame.rule (f : Frame r) : String := (details f).1
+
+def Certificate.report (proof : Certificate source stmt) : Json :=
   let r := proof.routine
   let (rule,binding,needs,detail) := details proof.frame
   let inputs := r.arguments.zipIdx.map fun (arg,i) =>
@@ -420,12 +421,15 @@ def report? (source : String) (stmt : Advanced.Statement) : Option Json := do
     "Reparse the entire supplied command and any concatenated utility statements. Privileges, data, planning, side effects and runtime exceptions remain external."] ++
     (if initial then ["Set plpgsqlInitialCatalog to true. The temporary namespace, prepared registry, foreign tables and event triggers start empty. Cleanup describes normal completion."] else [])
   let obligations := ["registered-declaration","non-null-inputs","command-resolution"] ++ needs
-  return Json.mkObj [
+  Json.mkObj [
     ("kind","dynamic"),("stage","conditional-plpgsql-body"),("rule",toJson rule),
     ("conditions",toJson conditions),("obligations",toJson obligations),
     ("inputs",toJson inputs),("routineKind","function"),("resultTypes",toJson [result]),
     ("derivation",detail),("specialization",Json.mkObj [
       ("schema",toJson r.schema),("routine",toJson r.name),("binding",toJson binding),
       ("initialCatalog",toJson initial),("callerSupplied",false)])]
+
+def report? (source : String) (stmt : Advanced.Statement) : Option Json := do
+  return (← certify? source stmt).report
 
 end SQLean.PLpgSQL.DynamicObligation

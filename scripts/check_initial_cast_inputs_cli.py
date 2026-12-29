@@ -117,15 +117,35 @@ def replay(bins, pairs):
     return rows
 
 
+def check_ddl(result, state, truncate, checked=False):
+    from check_supplied_catalog_checks_cli import check
+    marker = result["standaloneDDL"]
+    require(result["status"] == ("rejected" if checked else "invalid") and result["externalConditions"]
+            and result["diagnostic"]["code"] == "postgresql." + state and result["evidence"] == "none"
+            and marker == dict(rule="administration" if truncate else "foreign-column", sqlstate=state)
+            and result["priorDiagnostic"]["code"] == ("truncate_namespace" if truncate else "foreign_table.catalog"),
+            result)
+    if state in ("42804", "42809"):
+        check(dict(status="unsupported", staticContract=result["staticContract"]), state, conditional=True)
+    elif not truncate:
+        require(result["staticContract"]["kind"] == "foreign-table-prerequisites", result)
+
+
 def check_supplied(query, result, state, checked=False):
     from check_supplied_catalog_checks_cli import check
-    if ((state == "42P17" and query.startswith("CREATE CAST")) or
-            (state in ("42701", "42804") and query.startswith("CREATE FOREIGN TABLE")) or
+    if state == "42804" or query.startswith("TRUNCATE postgres."):
+        check_ddl(result, state, query.startswith("TRUNCATE"), checked)
+    elif ((state == "42P17" and query.startswith("CREATE CAST")) or
+            (state == "42701" and query.startswith("CREATE FOREIGN TABLE")) or
             (state == "42809" and query.startswith("TRUNCATE"))):
-        pending = state == "42804" or query.startswith("TRUNCATE postgres.")
-        check(result, state, checked=checked, conditional=pending)
-    elif not checked:
-        require(result["status"] == "unsupported", ("supplied environment inherited stock inputs", query, result))
+        check(result, state, checked=checked)
+    elif state == "42704" and query.startswith("CREATE FOREIGN TABLE"):
+        from check_foreign_server_lookup_cli import restore
+        request = restore(result, False)["staticContract"]
+        require(request["server"] == "absent_server" and request["target"] == ["f"], (query, result))
+    else:
+        from check_initial_standalone_objects_cli import restore as prior_object
+        prior_object(result, state, checked=checked)
 
 
 def main():

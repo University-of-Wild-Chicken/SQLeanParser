@@ -13,6 +13,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from audit_application_contracts import observe as describe
+import check_plpgsql_delayed_compilation_cli as delayed
+from plpgsql_argument_context import argument_caller
 from check_assurance_cli import EXE
 from check_initial_database_transitions_cli import initial, local_cluster
 from check_initial_definitions_cli import typed as explicit
@@ -20,6 +22,7 @@ from check_initial_routine_options_cli import assurance, fingerprint, typed
 from check_plpgsql_source_bodies import complete_definitions
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
+from plpgsql_composite_context import composite_caller, same
 
 PIN = "3503efbed1dada7190521bc15800369231fa8a9d7b6b9fe85bae867af3d96b52"
 NATIVE = "b89abffb48f6dc6abf36b2f5e6385c1c95ad80f778adf7b0d62d6d31dbdf5461"
@@ -143,7 +146,12 @@ def check(key, text, fact, observed):
 def inspect(binary, key, text, empty, observed):
     item = typed(binary, text)
     model = item["static"]
-    body = dict(model["bodyAssurance"])
+    origin = (delayed.PL, 4058) if key == (PL, 4058) else key
+    judgment = model["bodyAssurance"]
+    require(("compositeReturn" in judgment) == (key in TARGETS), ("unexpected composite call", key))
+    installed_domain = key in OTHER and key != (PL, 4058)
+    require(("argumentEntry" in judgment) == installed_domain, ("unexpected domain coverage", key))
+    body = dict(delayed.prior_entry(origin, argument_caller(composite_caller(judgment))))
     fact = body.pop("staticContract", {})
     require(model["status"] == "invalid" and model["diagnostic"]["code"] == "postgresql.42704"
             and body["status"] == "unsupported" and body["diagnostic"]["code"] == "routine_plpgsql_arguments"
@@ -151,12 +159,28 @@ def inspect(binary, key, text, empty, observed):
     for tier in ("contract", "checked"):
         direct = assurance(binary, text, tier)
         creation = direct.pop("creationAssurance")
+        if key in TARGETS or installed_domain:
+            field = "argumentEntry" if installed_domain else "compositeReturn"
+            require(same(direct[field], judgment[field]), ("changed invocation", key))
+            direct = argument_caller(composite_caller(direct))
+            require(same(direct.pop("staticContract"), fact), ("changed caller", key))
+        direct = delayed.prior_entry(origin, direct, tier)
         require(creation["status"] == ("invalid" if tier == "contract" else "rejected") and
                 creation["diagnostic"] == model["diagnostic"] and direct["status"] == "unsupported" and
                 direct["diagnostic"] == body["diagnostic"] and direct["independentBody"] == body["independentBody"]
                 and "staticContract" not in direct, ("changed existing standalone verdict", key, direct))
+    from check_plpgsql_signature_actions_cli import inspect_action
+    from plpgsql_body_context import symbolic_body
     other = explicit(binary, text, empty)[0]
-    require(other["status"] == "unsupported" and other["bodyAssurance"]["status"] == "unsupported",
+    inspect_action(other)
+    require(other["plpgsqlSignatureAction"]["stockDiagnostic"] == model["diagnostic"]["code"], (key, other))
+    if key in TARGETS:
+        require(same(judgment["compositeReturn"], other["bodyAssurance"]["bodyContext"]["facts"]),
+                ("inconsistent composite facts", key))
+    # Compare the open invocation with the original entry obligation.
+    # check_plpgsql_row_invocation_cli.py replays the separate concrete call.
+    other["bodyAssurance"] = symbolic_body(other["bodyAssurance"])
+    require(other["bodyAssurance"]["status"] == "unsupported",
             ("unjustified result in supplied schema", key, other))
     if key == (PL, 4058):
         proof = other["bodyAssurance"]["staticContract"]
@@ -164,9 +188,18 @@ def inspect(binary, key, text, empty, observed):
                 proof["slice"] == 1 and proof["invocation"] == "unresolved" and
                 "registration" not in proof and "foreachInvocation" not in other["bodyAssurance"],
                 ("unexpected composite array binding", key, other))
+    elif key in OTHER:
+        pending = other["bodyAssurance"]["staticContract"]
+        require(fact["kind"] == "domain-entry" and pending["kind"] == "domain-input" and
+                pending["domain"] == fact["domain"] and pending["baseOid"] == fact["baseOid"] and
+                pending["invocation"] == "unresolved" and "registration" not in pending and
+                "domainInvocation" not in other["bodyAssurance"], ("unjustified domain binding", key, other))
     else:
-        require("staticContract" not in other["bodyAssurance"],
-                ("stock result lookup leaked into supplied schema", key))
+        pending = other["bodyAssurance"]["staticContract"]
+        require(pending["kind"] == "row-result" and pending["invocation"] == "unresolved" and
+                pending["type"] == fact["registration"]["missingType"] and
+                pending["returnsSet"] == fact["returnsSet"] and "registration" not in pending and
+                "rowInvocation" not in other["bodyAssurance"], ("unexpected row binding", key, other))
     check(key, text, fact, observed)
     return fact
 

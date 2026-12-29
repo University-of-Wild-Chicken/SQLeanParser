@@ -1,0 +1,81 @@
+{
+  "argumentVectors": 657,
+  "binarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "driverSha256": "416659ff42a918aa6590dde8054b0d742890173ae7e98d678b55f54b847baf1c",
+  "fixtureSha256": "20c6cbcb8f037aa732175663c5850b7ccf267902740d8cafc6cd46bd636d75a3",
+  "implicitCasts": 34,
+  "inventorySha256": "1102d1a8203a9b89b2db4339ff32e9e2018ba00795a61594dc8d1944128de0c0",
+  "names": 29,
+  "nativeSha256": "112a587cf34d3924895bc14680ec3fce541f02d6383b14218306ff8d98f7b342",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "counts": {
+          "absentRelation": 598,
+          "sourceFree": 716
+        },
+        "priorCounts": {
+          "cast_type": 350,
+          "function_signature": 16,
+          "pg_scalar_operands": 160,
+          "retained": 788
+        },
+        "priorReportsSha256": "277423607fa69518cde0ca82dd2d945bb0a24695528e53c7092d42ab251ab339",
+        "reportsSha256": "74768f610ebea98d886f90d7126d1db65f841068e13c03238ed9c9046757ea05"
+      },
+      "source": {
+        "counts": {
+          "absentRelation": 598,
+          "sourceFree": 716
+        },
+        "priorCounts": {
+          "cast_type": 350,
+          "function_signature": 16,
+          "pg_scalar_operands": 160,
+          "retained": 788
+        },
+        "priorReportsSha256": "277423607fa69518cde0ca82dd2d945bb0a24695528e53c7092d42ab251ab339",
+        "reportsSha256": "74768f610ebea98d886f90d7126d1db65f841068e13c03238ed9c9046757ea05"
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "counts": {
+          "catalog": 598,
+          "sourceFree": 716
+        },
+        "priorCounts": {
+          "cast_type": 350,
+          "function_signature": 16,
+          "pg_scalar_operands": 160,
+          "retained": 201,
+          "system_catalog_snapshot": 587
+        },
+        "priorReportsSha256": "a130de9f87b97995dabfb8cf0fce4fda1aeae620afc38072561e873e0f9fd029",
+        "reportsSha256": "04fa30c60e3a263bc0a56870ef816a7e742d0b18325e662a74b372399cd3f3d0"
+      },
+      "source": {
+        "counts": {
+          "catalog": 598,
+          "sourceFree": 716
+        },
+        "priorCounts": {
+          "cast_type": 350,
+          "function_signature": 16,
+          "pg_scalar_operands": 160,
+          "retained": 201,
+          "system_catalog_snapshot": 587
+        },
+        "priorReportsSha256": "a130de9f87b97995dabfb8cf0fce4fda1aeae620afc38072561e873e0f9fd029",
+        "reportsSha256": "04fa30c60e3a263bc0a56870ef816a7e742d0b18325e662a74b372399cd3f3d0"
+      }
+    }
+  },
+  "programs": 1314,
+  "serverVersion": 160015,
+  "signatures": 37,
+  "sourcesSha256": "a2b0830db9d3810a8323f9b97f540e4258cdb4d6b729c40c75a847ca299314fe",
+  "syntaxSha256": "35b81987741d9325438eeb4c17e0ab668b03436a233817f977a523e0b9a804ab"
+}

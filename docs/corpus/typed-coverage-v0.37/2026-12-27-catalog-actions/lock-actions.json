@@ -1,0 +1,2954 @@
+{
+  "baseline": false,
+  "cases": [
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" * IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "explicitDescendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 * IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"atestc\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "atestc"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK atestc;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN SHARE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN SHARE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE ONLY \"lock_tbl1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "only",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE ONLY lock_tbl1;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ROW SHARE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ROW SHARE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK lock_tbl1 IN ROW SHARE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ACCESS SHARE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "select",
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS SHARE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ACCESS SHARE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ROW EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ROW EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ROW EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN SHARE ROW EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE ROW EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK lock_tbl1 IN SHARE ROW EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN SHARE UPDATE EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE UPDATE EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN SHARE UPDATE EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"atestp1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "atestp1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK atestp1;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl2\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl2"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl2;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view1;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view8\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view8"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view8;"
+    },
+    {
+      "canonical": "LOCK TABLE \"fast_emp4000\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "fast_emp4000"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE fast_emp4000;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN SHARE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN SHARE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"atest1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "atest1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK atest1 IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"atest2\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "atest2"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK atest2 IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view1\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view1 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view2\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view2"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view2 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view3\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view3"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view3 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view4\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view4"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view4 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view5\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view5"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view5 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view6\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view6"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view6 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view7\" IN EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view7"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view7 IN EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_table\" IN ACCESS SHARE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "select",
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS SHARE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_table"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_table IN ACCESS SHARE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"twophase_tab\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "twophase_tab"
+            ]
+          }
+        ]
+      },
+      "sql": "lock twophase_tab in access exclusive mode;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_table\" IN ROW EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ROW EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_table"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_table IN ROW EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ROW SHARE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ROW SHARE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ROW SHARE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN EXCLUSIVE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "EXCLUSIVE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN EXCLUSIVE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view8\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view8"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view8 IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_view1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_view1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_view1 IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"pxtest3\" IN ACCESS SHARE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "select",
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS SHARE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "pxtest3"
+            ]
+          }
+        ]
+      },
+      "sql": "lock table pxtest3 in access share mode nowait;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_table\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_table"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_table IN ACCESS EXCLUSIVE MODE;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ACCESS SHARE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "select",
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS SHARE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ACCESS SHARE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ROW EXCLUSIVE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ROW EXCLUSIVE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ROW EXCLUSIVE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN ACCESS EXCLUSIVE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN ACCESS EXCLUSIVE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN SHARE ROW EXCLUSIVE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE ROW EXCLUSIVE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN SHARE ROW EXCLUSIVE MODE NOWAIT;"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\" IN SHARE UPDATE EXCLUSIVE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE UPDATE EXCLUSIVE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1 IN SHARE UPDATE EXCLUSIVE MODE NOWAIT;"
+    }
+  ],
+  "controlStates": [
+    "00000",
+    "0A000",
+    "3F000",
+    "42P01",
+    "42809",
+    "42501",
+    "3F000",
+    "00000",
+    "0A000"
+  ],
+  "controls": [
+    {
+      "canonical": "LOCK TABLE ONLY \"postgres\".\"public\".\"lock_tbl1\", \"public\".\"lock_tbl2\" *, \"lock_tbl1\" IN SHARE MODE NOWAIT;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "55P03",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "SHARE",
+        "nowait": true,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "only",
+            "path": [
+              "postgres",
+              "public",
+              "lock_tbl1"
+            ]
+          },
+          {
+            "inheritance": "explicitDescendants",
+            "path": [
+              "public",
+              "lock_tbl2"
+            ]
+          },
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE ONLY (postgres.public.lock_tbl1), public.lock_tbl2 *, lock_tbl1 IN SHARE MODE NOWAIT"
+    },
+    {
+      "canonical": "LOCK TABLE \"otherdb\".\"public\".\"lock_tbl1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "otherdb",
+              "public",
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE otherdb.public.lock_tbl1"
+    },
+    {
+      "canonical": "LOCK TABLE \"missing_schema\".\"t\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "missing_schema",
+              "t"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK missing_schema.t"
+    },
+    {
+      "canonical": "LOCK TABLE \"absent\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "absent"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK absent"
+    },
+    {
+      "canonical": "LOCK TABLE \"seq\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "seq"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK seq"
+    },
+    {
+      "canonical": "LOCK TABLE \"denied\".\"lock_tbl1\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "denied",
+              "lock_tbl1"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE denied.lock_tbl1"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\", \"missing_schema\".\"t\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          },
+          {
+            "inheritance": "descendants",
+            "path": [
+              "missing_schema",
+              "t"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1, missing_schema.t"
+    },
+    {
+      "canonical": "LOCK TABLE \"v\" IN ACCESS EXCLUSIVE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS SHARE",
+            "ROW SHARE",
+            "ROW EXCLUSIVE",
+            "SHARE UPDATE EXCLUSIVE",
+            "SHARE",
+            "SHARE ROW EXCLUSIVE",
+            "EXCLUSIVE",
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS EXCLUSIVE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "v"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE v"
+    },
+    {
+      "canonical": "LOCK TABLE \"lock_tbl1\", \"otherdb\".\"public\".\"t\" IN ACCESS SHARE MODE;",
+      "plan": {
+        "action": {
+          "anyPrivilege": [
+            "select",
+            "insert",
+            "update",
+            "delete",
+            "truncate"
+          ],
+          "conflictingModes": [
+            "ACCESS EXCLUSIVE"
+          ],
+          "denied": "42501",
+          "failed": "25P02",
+          "idle": "25P01",
+          "kind": "acquireTableLocks",
+          "missingRelation": "42P01",
+          "missingSchema": "3F000",
+          "onConflict": "wait",
+          "onSuccess": "addModeOnce",
+          "otherDatabase": "0A000",
+          "requiredPhase": "active",
+          "wrongKind": "42809"
+        },
+        "conditions": [
+          "PostgreSQL 16.15 on a primary. Supply transactionControl with matching ordinary-table descriptors, effective namespaces, grants and existing locks. The compact input leaves that registry open.",
+          "After checking the transaction phase, resolve targets in order. Each needs schema USAGE and one listed table privilege. Acquire the requested mode once per resolved ordinary table.",
+          "No queued waiters, concurrent changes, recovery, hooks or parallel workers. Views, partitions and inherited lock expansion need additional evidence. Waiting requires scheduling evidence."
+        ],
+        "kind": "transaction-prerequisites",
+        "mode": "ACCESS SHARE",
+        "nowait": false,
+        "obligations": [
+          {
+            "field": "transactionControl",
+            "type": "TransactionControlContract.State"
+          }
+        ],
+        "operation": "lock",
+        "resolution": "conditional-lock",
+        "stage": "catalog-check",
+        "status": "valid",
+        "targets": [
+          {
+            "inheritance": "descendants",
+            "path": [
+              "lock_tbl1"
+            ]
+          },
+          {
+            "inheritance": "descendants",
+            "path": [
+              "otherdb",
+              "public",
+              "t"
+            ]
+          }
+        ]
+      },
+      "sql": "LOCK TABLE lock_tbl1, otherdb.public.t IN ACCESS SHARE MODE"
+    }
+  ],
+  "matrices": {
+    "conflicts": {
+      "00000": 26,
+      "55P03": 38
+    },
+    "privileges": {
+      "00000": 28,
+      "42501": 20
+    }
+  },
+  "names": [
+    "atest1",
+    "atest2",
+    "atestc",
+    "atestp1",
+    "fast_emp4000",
+    "lock_table",
+    "lock_tbl1",
+    "lock_tbl2",
+    "lock_view1",
+    "lock_view2",
+    "lock_view3",
+    "lock_view4",
+    "lock_view5",
+    "lock_view6",
+    "lock_view7",
+    "lock_view8",
+    "pxtest3",
+    "twophase_tab"
+  ],
+  "pairSha256": "e67b6340860f97c6e3a269f160ee0b5453ea12901f18af7f0a1507c08f2147ec",
+  "parserSha256": "0acbdffa90db0829357d782cf0ce100a14fc3fce86795317e3dafa1c894a3d9b",
+  "postgres": 160015,
+  "treesSha256": "7c9d7719a7033d1b67f599dfa0ae798cc1e4a7614f648fbb4766ba618c8bf216"
+}

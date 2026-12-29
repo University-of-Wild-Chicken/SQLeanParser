@@ -164,9 +164,19 @@ def controls(binary, conn, explicit):
         if source in independent:
             require(scoped["status"] == "invalid" and
                     scoped["diagnostic"]["code"] == "postgresql." + independent[source], (source, scoped))
-        else:
-            require(scoped["status"] == "unsupported" and scoped["diagnostic"]["code"] == "call_environment",
+        elif source == "CALL no_matching_proc(*)":
+            require(scoped["status"] == "invalid" and scoped["diagnostic"]["code"] == "call.aggregate_form"
+                    and scoped["refutation"] == "all-call-registries" and "resolvedProcedure" not in scoped,
                     (source, scoped))
+        elif source == "CALL widen($1::integer)":
+            from check_initial_standalone_objects_cli import restore as prior_object
+            prior = prior_object(scoped, "42883")
+            require(prior["diagnostic"]["code"] == "call_environment"
+                    and scoped["standaloneObjects"]["parameterOids"] == [23], (source, scoped))
+        else:
+            from check_role_routine_lookup_cli import restore
+            prior = restore(scoped, dict(EARLY)[source])
+            require(prior["diagnostic"]["code"] == "call_environment", (source, scoped))
     bound_cast(binary,conn,explicit)
     return len(invalid)+len(EARLY)
 

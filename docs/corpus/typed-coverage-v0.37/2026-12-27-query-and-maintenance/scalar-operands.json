@@ -1,0 +1,5123 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 8,
+    "valid": 63
+  },
+  "generated": [],
+  "nativeSha256": "9361b0205aa5b573ef750f4dd06a79ea096999f92d45960a38fa66b3b92f45f3",
+  "pairSha256": "f844d22c13ce19f461407ba51bef07c9b08e5b833503e07df3ea977242206c15",
+  "parserSha256": "6563ebb87596140fa131bdfeed4d8ebcf76f10c97f997f981412f44982c92a13",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE VIEW \"xmlview2\" AS SELECT XMLCONCAT('hello', 'you');",
+      "index": 8257,
+      "native": {
+        "columns": [
+          [
+            "xmlconcat",
+            "xml",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "xmlview2"
+      },
+      "sql": "CREATE VIEW xmlview2 AS SELECT xmlconcat('hello', 'you');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-v0.1",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "xmlconcat",
+              "nullable": false,
+              "type": "xml"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": "xmlview2"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE VIEW \"xmlview8\" AS SELECT XMLSERIALIZE(CONTENT 'good' AS CHAR(10));",
+      "index": 8263,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "char(10)",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": "xmlview8"
+      },
+      "sql": "CREATE VIEW xmlview8 AS SELECT xmlserialize(content 'good' as char(10));",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-v0.1",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "char(10)"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": "xmlview8"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE VIEW \"xmlview9\" AS SELECT XMLSERIALIZE(CONTENT 'good' AS TEXT);",
+      "index": 8264,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": "xmlview9"
+      },
+      "sql": "CREATE VIEW xmlview9 AS SELECT xmlserialize(content 'good' as text);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-v0.1",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": "xmlview9"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (!=- 10);",
+      "index": 15390,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "numeric",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT !=- 10;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "numeric"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "int8"
+              ],
+              "operator": "!=-",
+              "result": "numeric"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "numeric"
+            }
+          ],
+          "rule": "prefix-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (# CAST('{1234234,234234}' AS INTEGER[]));",
+      "index": 15392,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT #'{1234234,234234}'::int[];",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4"
+              ],
+              "operator": "#",
+              "result": "int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "prefix-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT ('<>' IS NOT DOCUMENT);",
+      "index": 15943,
+      "native": {
+        "columns": [],
+        "state": "2200N",
+        "view": null
+      },
+      "sql": "SELECT '<>' IS NOT DOCUMENT;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.2200N",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [],
+          "fields": [],
+          "rule": "xml-input",
+          "sqlstate": "2200N",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT (CAST('{-1,3,1}' AS INTEGER[]) & '{1,2}');",
+      "index": 16388,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT '{-1,3,1}'::int[] & '{1,2}';",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "&",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32[]"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (CAST('{123,623,445}' AS INTEGER[]) & '{1623,623}');",
+      "index": 16398,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT '{123,623,445}'::int[] & '{1623,623}';",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "&",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32[]"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (CAST('{123,623,445}' AS INTEGER[]) | '{1623,623}');",
+      "index": 16404,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT '{123,623,445}'::int[] | '{1623,623}';",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "|",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32[]"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (CAST('{123,623,445}' AS INTEGER[]) | 1623);",
+      "index": 16405,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT '{123,623,445}'::int[] | 1623;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "int4"
+              ],
+              "operator": "|",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32[]"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (CAST('{123,623,445}' AS INTEGER[]) | 623);",
+      "index": 16406,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT '{123,623,445}'::int[] | 623;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "int4"
+              ],
+              "operator": "|",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32[]"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (CAST('{1}' AS INTEGER[]) & CAST('{2}' AS INTEGER[]));",
+      "index": 16409,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "int32[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT '{1}'::int[] & '{2}'::int[];",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "int32[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "&",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "int32[]"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,0)' AS \"point\") <@> CAST('(0,0)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16466,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,0)'::point <@> '(0,0)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,0)' AS \"point\") <@> CAST('(0,1)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16467,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,0)'::point <@> '(0,1)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,0)' AS \"point\") <@> CAST('(0,90)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16468,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,0)'::point <@> '(0,90)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,0)' AS \"point\") <@> CAST('(1,0)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16469,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,0)'::point <@> '(1,0)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,0)' AS \"point\") <@> CAST('(180,0)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16470,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,0)'::point <@> '(180,0)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,0)' AS \"point\") <@> CAST('(90,0)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16471,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,0)'::point <@> '(90,0)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,30)' AS \"point\") <@> CAST('(0,31)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16472,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,30)'::point <@> '(0,31)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,30)' AS \"point\") <@> CAST('(1,30)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16473,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,30)'::point <@> '(1,30)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,60)' AS \"point\") <@> CAST('(0,61)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16474,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,60)'::point <@> '(0,61)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT CAST((CAST('(0,60)' AS \"point\") <@> CAST('(1,60)' AS \"point\")) AS NUMERIC(20, 5));",
+      "index": 16475,
+      "native": {
+        "columns": [
+          [
+            "numeric",
+            "numeric(20,5)",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('(0,60)'::point <@> '(1,60)'::point)::numeric(20,5);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "numeric",
+            "nullable": true,
+            "type": "numeric(20,5)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "point",
+                "point"
+              ],
+              "operator": "<@>",
+              "result": "float8"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "numeric",
+              "nullable": true,
+              "type": "numeric(20,5)"
+            }
+          ],
+          "rule": "point-distance",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT ((CAST('{1}' AS INTEGER[]) & CAST('{2}' AS INTEGER[])) = CAST('{}' AS INTEGER[]));",
+      "index": 16479,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "bool",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('{1}'::int[] & '{2}'::int[]) = '{}'::int[];",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "&",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "bool"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT ((CAST('{}' AS INTEGER[]) & CAST('{}' AS INTEGER[])) = CAST('{}' AS INTEGER[]));",
+      "index": 16486,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "bool",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT ('{}'::int[] & '{}'::int[]) = '{}'::int[];",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "&",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "bool"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (@#@ 24);",
+      "index": 18084,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "numeric",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT @#@ 24;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "numeric"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "int8"
+              ],
+              "operator": "@#@",
+              "result": "numeric"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "numeric"
+            }
+          ],
+          "rule": "prefix-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"array_dims\"((CAST('{1}' AS INTEGER[]) & CAST('{2}' AS INTEGER[])));",
+      "index": 18808,
+      "native": {
+        "columns": [
+          [
+            "array_dims",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT array_dims('{1}'::int[] & '{2}'::int[]);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "array_dims",
+            "nullable": true,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4",
+                "_int4"
+              ],
+              "operator": "&",
+              "result": "_int4"
+            }
+          ],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "array_dims",
+              "nullable": true,
+              "type": "text"
+            }
+          ],
+          "rule": "intarray-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLCONCAT('bad', '<wrong></syntax>  ');",
+      "index": 23633,
+      "native": {
+        "columns": [],
+        "state": "2200N",
+        "view": null
+      },
+      "sql": "SELECT xmlconcat('bad', '<wrong></syntax>  ');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.2200N",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [],
+          "fields": [],
+          "rule": "xml-input",
+          "sqlstate": "2200N",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT XMLCONCAT('hello', 'you');",
+      "index": 23634,
+      "native": {
+        "columns": [
+          [
+            "xmlconcat",
+            "xml",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlconcat('hello', 'you');",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlconcat",
+            "nullable": false,
+            "type": "xml"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "xmlconcat",
+              "nullable": false,
+              "type": "xml"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(CONTENT '  ' AS TEXT INDENT);",
+      "index": 23700,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(CONTENT  '  ' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(CONTENT '' AS TEXT INDENT);",
+      "index": 23701,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(CONTENT  '' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(CONTENT '<foo>73</foo><bar><val x=\"y\">42</val></bar>' AS TEXT INDENT);",
+      "index": 23704,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(CONTENT  '<foo>73</foo><bar><val x=\"y\">42</val></bar>' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(CONTENT 'text node<foo>    <bar></bar>   </foo>' AS TEXT INDENT);",
+      "index": 23710,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(CONTENT  'text node<foo>    <bar></bar>   </foo>' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(CONTENT 'text node<foo>73</foo>text node<bar><val x=\"y\">42</val></bar>' AS TEXT INDENT);",
+      "index": 23711,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(CONTENT  'text node<foo>73</foo>text node<bar><val x=\"y\">42</val></bar>' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(DOCUMENT '  ' AS TEXT INDENT);",
+      "index": 23713,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(DOCUMENT '  ' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(DOCUMENT '' AS TEXT INDENT);",
+      "index": 23714,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(DOCUMENT '' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(DOCUMENT '<foo>73</foo><bar><val x=\"y\">42</val></bar>' AS TEXT INDENT);",
+      "index": 23718,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(DOCUMENT '<foo>73</foo><bar><val x=\"y\">42</val></bar>' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(DOCUMENT 'text node<foo>73</foo>text node<bar><val x=\"y\">42</val></bar>' AS TEXT INDENT);",
+      "index": 23724,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(DOCUMENT 'text node<foo>73</foo>text node<bar><val x=\"y\">42</val></bar>' AS text INDENT);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(CONTENT 'good' AS CHAR(10));",
+      "index": 23726,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "char(10)",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(content 'good' as char(10));",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "char(10)"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "char(10)"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT XMLSERIALIZE(DOCUMENT 'bad' AS TEXT);",
+      "index": 23728,
+      "native": {
+        "columns": [
+          [
+            "xmlserialize",
+            "text",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "SELECT xmlserialize(document 'bad' as text);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "PostgreSQL XML support with UTF8 encoding, xmloption=CONTENT and stock pg_catalog types. Cursor availability, XML operation results and XPath evaluation are external."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "xmlserialize",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "xmlserialize",
+              "nullable": false,
+              "type": "text"
+            }
+          ],
+          "rule": "xml-input",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "WITH RECURSIVE \"tab\"(\"id_key\", \"link\") AS (VALUES (1, 17), (2, 17), (3, 17), (4, 17), (6, 17), (5, 17)), \"iter\"(\"id_key\", \"row_type\", \"link\") AS ((SELECT 0, 'base', 17) UNION (WITH \"remaining\"(\"id_key\", \"row_type\", \"link\", \"min\") AS (SELECT \"tab\".\"id_key\", CAST('true' AS TEXT), \"iter\".\"link\", (min(\"tab\".\"id_key\") OVER ()) FROM (\"tab\" INNER JOIN \"iter\" USING (\"link\")) WHERE (\"tab\".\"id_key\" > \"iter\".\"id_key\")), \"first_remaining\" AS (SELECT \"id_key\", \"row_type\", \"link\" FROM \"remaining\" WHERE (\"id_key\" = \"min\")), \"effect\" AS (SELECT \"tab\".\"id_key\", CAST('new' AS TEXT), \"tab\".\"link\" FROM (\"first_remaining\" AS \"e\" INNER JOIN \"tab\" ON (\"e\".\"id_key\" = \"tab\".\"id_key\")) WHERE (\"e\".\"row_type\" = 'false')) (SELECT * FROM \"first_remaining\") UNION ALL (SELECT * FROM \"effect\"))) SELECT * FROM \"iter\";",
+      "index": 25079,
+      "native": {
+        "columns": [
+          [
+            "id_key",
+            "int32",
+            null
+          ],
+          [
+            "row_type",
+            "text",
+            "default"
+          ],
+          [
+            "link",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "WITH RECURSIVE\n  tab(id_key,link) AS (VALUES (1,17), (2,17), (3,17), (4,17), (6,17), (5,17)),\n  iter (id_key, row_type, link) AS (\n      SELECT 0, 'base', 17\n    UNION (\n      WITH remaining(id_key, row_type, link, min) AS (\n        SELECT tab.id_key, 'true'::text, iter.link, MIN(tab.id_key) OVER ()\n        FROM tab INNER JOIN iter USING (link)\n        WHERE tab.id_key > iter.id_key\n      ),\n      first_remaining AS (\n        SELECT id_key, row_type, link\n        FROM remaining\n        WHERE id_key=min\n      ),\n      effect AS (\n        SELECT tab.id_key, 'new'::text, tab.link\n        FROM first_remaining e INNER JOIN tab ON e.id_key=tab.id_key\n        WHERE e.row_type = 'false'\n      )\n      SELECT * FROM first_remaining\n      UNION ALL SELECT * FROM effect\n    )\n  )\nSELECT * FROM iter;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination."
+        ],
+        "outputCollations": [
+          null,
+          "default",
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "id_key",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "row_type",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "link",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            null,
+            "default",
+            null
+          ],
+          "fields": [
+            {
+              "name": "id_key",
+              "nullable": true,
+              "type": "int32"
+            },
+            {
+              "name": "row_type",
+              "nullable": true,
+              "type": "text"
+            },
+            {
+              "name": "link",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "recursive-window",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "WITH RECURSIVE \"tab\"(\"id_key\", \"link\") AS (VALUES (1, 17), (2, 17), (3, 17), (4, 17), (6, 17), (5, 17)), \"iter\"(\"id_key\", \"row_type\", \"link\") AS ((SELECT 0, 'base', 17) UNION ALL (WITH \"remaining\"(\"id_key\", \"row_type\", \"link\", \"min\") AS (SELECT \"tab\".\"id_key\", CAST('true' AS TEXT), \"iter\".\"link\", (min(\"tab\".\"id_key\") OVER ()) FROM (\"tab\" INNER JOIN \"iter\" USING (\"link\")) WHERE (\"tab\".\"id_key\" > \"iter\".\"id_key\")), \"first_remaining\" AS (SELECT \"id_key\", \"row_type\", \"link\" FROM \"remaining\" WHERE (\"id_key\" = \"min\")), \"effect\" AS (SELECT \"tab\".\"id_key\", CAST('new' AS TEXT), \"tab\".\"link\" FROM (\"first_remaining\" AS \"e\" INNER JOIN \"tab\" ON (\"e\".\"id_key\" = \"tab\".\"id_key\")) WHERE (\"e\".\"row_type\" = 'false')) (SELECT * FROM \"first_remaining\") UNION ALL (SELECT * FROM \"effect\"))) SELECT * FROM \"iter\";",
+      "index": 25080,
+      "native": {
+        "columns": [
+          [
+            "id_key",
+            "int32",
+            null
+          ],
+          [
+            "row_type",
+            "text",
+            "default"
+          ],
+          [
+            "link",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "WITH RECURSIVE\n  tab(id_key,link) AS (VALUES (1,17), (2,17), (3,17), (4,17), (6,17), (5,17)),\n  iter (id_key, row_type, link) AS (\n      SELECT 0, 'base', 17\n    UNION ALL (\n      WITH remaining(id_key, row_type, link, min) AS (\n        SELECT tab.id_key, 'true'::text, iter.link, MIN(tab.id_key) OVER ()\n        FROM tab INNER JOIN iter USING (link)\n        WHERE tab.id_key > iter.id_key\n      ),\n      first_remaining AS (\n        SELECT id_key, row_type, link\n        FROM remaining\n        WHERE id_key=min\n      ),\n      effect AS (\n        SELECT tab.id_key, 'new'::text, tab.link\n        FROM first_remaining e INNER JOIN tab ON e.id_key=tab.id_key\n        WHERE e.row_type = 'false'\n      )\n      SELECT * FROM first_remaining\n      UNION ALL SELECT * FROM effect\n    )\n  )\nSELECT * FROM iter;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination."
+        ],
+        "outputCollations": [
+          null,
+          "default",
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "id_key",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "row_type",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "link",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [],
+          "collations": [
+            null,
+            "default",
+            null
+          ],
+          "fields": [
+            {
+              "name": "id_key",
+              "nullable": true,
+              "type": "int32"
+            },
+            {
+              "name": "row_type",
+              "nullable": true,
+              "type": "text"
+            },
+            {
+              "name": "link",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "recursive-window",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE VIEW \"agg_view1\" AS SELECT \"aggfns\"(\"a\", \"a\", \"c\" ORDER BY \"b\" ASC) FROM (VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\");",
+      "index": 27071,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "agg_view1"
+      },
+      "sql": "create or replace view agg_view1 as\n  select aggfns(a,a,c order by b)\n    from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-definition-v0.1",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": false,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": "agg_view1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE VIEW \"agg_view1\" AS SELECT \"aggfns\"(\"a\", \"b\", \"c\" ORDER BY (\"b\" + 1) ASC) FROM (VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\");",
+      "index": 27072,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "agg_view1"
+      },
+      "sql": "create or replace view agg_view1 as\n  select aggfns(a,b,c order by b+1)\n    from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-definition-v0.1",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": false,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": "agg_view1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE VIEW \"agg_view1\" AS SELECT \"aggfns\"(\"a\", \"b\", \"c\" ORDER BY \"c\" USING ~<~) FROM (VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\");",
+      "index": 27073,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "agg_view1"
+      },
+      "sql": "create or replace view agg_view1 as\n  select aggfns(a,b,c order by c using ~<~)\n    from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-definition-v0.1",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": false,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "text"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": "agg_view1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE VIEW \"agg_view1\" AS SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"a\" ASC, \"c\" USING ~<~, \"b\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 27074,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "agg_view1"
+      },
+      "sql": "create or replace view agg_view1 as\n  select aggfns(distinct a,b,c order by a,c using ~<~,b)\n    from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n         generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-definition-v0.1",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4",
+                "text",
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": "agg_view1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE VIEW \"agg_view1\" AS SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"b\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 3) AS \"i\");",
+      "index": 27075,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "agg_view1"
+      },
+      "sql": "create or replace view agg_view1 as\n  select aggfns(distinct a,b,c order by b)\n    from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n         generate_series(1,3) i;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-definition-v0.1",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": "agg_view1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE VIEW \"agg_view1\" AS SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\") FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 3) AS \"i\");",
+      "index": 27076,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": "agg_view1"
+      },
+      "sql": "create or replace view agg_view1 as\n  select aggfns(distinct a,b,c)\n    from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n         generate_series(1,3) i;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators.",
+          "The named view and its row type are absent in public, the current role can create them, and there are no DDL hooks or other namespace conflicts. The displayed target columns describe a fresh view."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-view-definition-v0.1",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": "agg_view1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (%# 'aa=>1, cq=>l, b=>g, fg=>NULL');",
+      "index": 32580,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "text[]",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select %# 'aa=>1, cq=>l, b=>g, fg=>NULL';",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "text[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "hstore"
+              ],
+              "operator": "%#",
+              "result": "_text"
+            }
+          ],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "text[]"
+            }
+          ],
+          "rule": "prefix-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (%% 'aa=>1, cq=>l, b=>g, fg=>NULL');",
+      "index": 32581,
+      "native": {
+        "columns": [
+          [
+            "?column?",
+            "text[]",
+            "default"
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select %% 'aa=>1, cq=>l, b=>g, fg=>NULL';",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "Public has the indicated operator signatures from earthdistance 1.2, cube 1.5, hstore 1.8 and intarray 1.5. The two application prefix operators on bigint use pg_catalog.factorial."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "?column?",
+            "nullable": true,
+            "type": "text[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "hstore"
+              ],
+              "operator": "%%",
+              "result": "_text"
+            }
+          ],
+          "collations": [
+            "default"
+          ],
+          "fields": [
+            {
+              "name": "?column?",
+              "nullable": true,
+              "type": "text[]"
+            }
+          ],
+          "rule": "prefix-operator",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT (ROW('ABC', 'DEF') ~~ ROW('DEF', 'ABC')) AS \"fail\";",
+      "index": 34401,
+      "native": {
+        "columns": [],
+        "state": "0A000",
+        "view": null
+      },
+      "sql": "select ROW('ABC','DEF') ~~ ROW('DEF','ABC') as fail;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "text",
+                "text"
+              ],
+              "operator": "~~",
+              "result": "bool"
+            }
+          ],
+          "collations": [],
+          "fields": [],
+          "rule": "row-comparison-strategy",
+          "sqlstate": "0A000",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"a\", \"c\" ORDER BY \"a\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34471,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,a,c order by a)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfns",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"a\", \"c\" ORDER BY \"a\" ASC, \"b\" ASC) FROM ((VALUES (1, 1, 'foo')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34472,
+      "native": {
+        "columns": [],
+        "state": "42P10",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,a,c order by a,b)\n  from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P10",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": false,
+              "sortTypes": [
+                "int4",
+                "int4"
+              ]
+            }
+          ],
+          "collations": [],
+          "fields": [],
+          "rule": "aggregate-inputs",
+          "sqlstate": "42P10",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"a\", \"c\" ORDER BY \"c\" USING ~<~) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34473,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,a,c order by c using ~<~)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfns",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "text"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"a\", \"c\" ORDER BY \"c\" USING ~<~, \"a\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34474,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,a,c order by c using ~<~,a)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfns",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "text",
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"a\" ASC, (\"b\" + 1) ASC) FROM ((VALUES (1, 1, 'foo')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34475,
+      "native": {
+        "columns": [],
+        "state": "42P10",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,b,c order by a,b+1)\n  from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P10",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": false,
+              "sortTypes": [
+                "int4",
+                "int4"
+              ]
+            }
+          ],
+          "collations": [],
+          "fields": [],
+          "rule": "aggregate-inputs",
+          "sqlstate": "42P10",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"a\" ASC, \"b\" ASC, \"i\" ASC, \"c\" ASC) FROM ((VALUES (1, 1, 'foo')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34476,
+      "native": {
+        "columns": [],
+        "state": "42P10",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,b,c order by a,b,i,c)\n  from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P10",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": false,
+              "sortTypes": [
+                "int4",
+                "int4",
+                "int4",
+                "text"
+              ]
+            }
+          ],
+          "collations": [],
+          "fields": [],
+          "rule": "aggregate-inputs",
+          "sqlstate": "42P10",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"a\" ASC, \"c\" USING ~<~, \"b\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34477,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,b,c order by a,c using ~<~,b)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfns",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4",
+                "text",
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"b\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 3) AS \"i\");",
+      "index": 34479,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,b,c order by b)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,3) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfns",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"i\" ASC) FROM ((VALUES (1, 1, 'foo')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 2) AS \"i\");",
+      "index": 34480,
+      "native": {
+        "columns": [],
+        "state": "42P10",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,b,c order by i)\n  from (values (1,1,'foo')) v(a,b,c), generate_series(1,2) i;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P10",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": false,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [],
+          "fields": [],
+          "rule": "aggregate-inputs",
+          "sqlstate": "42P10",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfns\"(DISTINCT \"a\", \"b\", \"c\") FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 3) AS \"i\");",
+      "index": 34481,
+      "native": {
+        "columns": [
+          [
+            "aggfns",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfns(distinct a,b,c)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,3) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfns",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfns",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfns",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfstr\"(DISTINCT \"a\", \"b\", \"c\" ORDER BY \"b\" ASC) FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 3) AS \"i\");",
+      "index": 34483,
+      "native": {
+        "columns": [
+          [
+            "aggfstr",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfstr(distinct a,b,c order by b)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,3) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfstr",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfstr",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": [
+                "int4"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfstr",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"aggfstr\"(DISTINCT \"a\", \"b\", \"c\") FROM ((VALUES (1, 3, 'foo'), (0, NULL, NULL), (2, 2, 'bar'), (3, 1, 'baz')) AS \"v\"(\"a\", \"b\", \"c\") CROSS JOIN \"generate_series\"(1, 3) AS \"i\");",
+      "index": 34484,
+      "native": {
+        "columns": [
+          [
+            "aggfstr",
+            "public.aggtype[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select aggfstr(distinct a,b,c)\n  from (values (1,3,'foo'),(0,null,null),(2,2,'bar'),(3,1,'baz')) v(a,b,c),\n       generate_series(1,3) i;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "aggfstr",
+            "nullable": true,
+            "type": "public.aggtype[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4",
+                  "int4",
+                  "text"
+                ],
+                "defaulted": [],
+                "names": [
+                  null,
+                  null,
+                  null
+                ],
+                "positions": [
+                  0,
+                  1,
+                  2
+                ],
+                "result": "_aggtype",
+                "signature": {
+                  "declaredResult": "_aggtype",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "int4"
+                    ],
+                    [
+                      "",
+                      "text"
+                    ]
+                  ],
+                  "name": "aggfstr",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4",
+                  "int4",
+                  "text"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "aggfstr",
+              "nullable": true,
+              "type": "public.aggtype[]"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"formarray\"(1, VARIADIC ARRAY[CAST('x' AS TEXT)]);",
+      "index": 35207,
+      "native": {
+        "columns": [],
+        "state": "42883",
+        "view": null
+      },
+      "sql": "select formarray(1, variadic array['x'::text]);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Scalar operand analysis failed under the displayed catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The public variadic functions vari(int4[]) returning void, myleast(anyarray) returning anyelement and formarray(anyelement,anyarray) returning anyarray are visible as indicated."
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "int4",
+                "_text"
+              ],
+              "array": "_text",
+              "element": "text",
+              "function": "formarray"
+            }
+          ],
+          "collations": [],
+          "fields": [],
+          "rule": "variadic-array",
+          "sqlstate": "42883",
+          "view": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "SELECT \"formarray\"(1.1, VARIADIC ARRAY[1.2, 55.5]);",
+      "index": 35210,
+      "native": {
+        "columns": [
+          [
+            "formarray",
+            "numeric[]",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select formarray(1.1, variadic array[1.2,55.5]);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The public variadic functions vari(int4[]) returning void, myleast(anyarray) returning anyelement and formarray(anyelement,anyarray) returning anyarray are visible as indicated."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "formarray",
+            "nullable": true,
+            "type": "numeric[]"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "numeric",
+                "_numeric"
+              ],
+              "array": "_numeric",
+              "element": "numeric",
+              "function": "formarray"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "formarray",
+              "nullable": true,
+              "type": "numeric[]"
+            }
+          ],
+          "rule": "variadic-array",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"my_avg\"(DISTINCT \"one\"), \"my_sum\"(DISTINCT \"one\") FROM (VALUES (1), (3), (1)) AS \"t\"(\"one\");",
+      "index": 36136,
+      "native": {
+        "columns": [
+          [
+            "my_avg",
+            "int32",
+            null
+          ],
+          [
+            "my_sum",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select my_avg(distinct one),my_sum(distinct one) from (values(1),(3),(1)) t(one);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null,
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "my_avg",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "my_sum",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4"
+                ],
+                "defaulted": [],
+                "names": [
+                  null
+                ],
+                "positions": [
+                  0
+                ],
+                "result": "int4",
+                "signature": {
+                  "declaredResult": "int4",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ]
+                  ],
+                  "name": "my_avg",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            },
+            {
+              "binding": {
+                "actual": [
+                  "int4"
+                ],
+                "defaulted": [],
+                "names": [
+                  null
+                ],
+                "positions": [
+                  0
+                ],
+                "result": "int4",
+                "signature": {
+                  "declaredResult": "int4",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ]
+                  ],
+                  "name": "my_sum",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            }
+          ],
+          "collations": [
+            null,
+            null
+          ],
+          "fields": [
+            {
+              "name": "my_avg",
+              "nullable": true,
+              "type": "int32"
+            },
+            {
+              "name": "my_sum",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"my_avg\"(DISTINCT \"one\"), \"my_sum\"(\"one\") FROM (VALUES (1), (3)) AS \"t\"(\"one\");",
+      "index": 36137,
+      "native": {
+        "columns": [
+          [
+            "my_avg",
+            "int32",
+            null
+          ],
+          [
+            "my_sum",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select my_avg(distinct one),my_sum(one) from (values(1),(3)) t(one);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The named public aggregates and their argument and result types agree with the reported signatures. Ordered inputs use stock btree ordering, including the text pattern operators."
+        ],
+        "outputCollations": [
+          null,
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "my_avg",
+            "nullable": true,
+            "type": "int32"
+          },
+          {
+            "name": "my_sum",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "binding": {
+                "actual": [
+                  "int4"
+                ],
+                "defaulted": [],
+                "names": [
+                  null
+                ],
+                "positions": [
+                  0
+                ],
+                "result": "int4",
+                "signature": {
+                  "declaredResult": "int4",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ]
+                  ],
+                  "name": "my_avg",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4"
+                ]
+              },
+              "distinct": true,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            },
+            {
+              "binding": {
+                "actual": [
+                  "int4"
+                ],
+                "defaulted": [],
+                "names": [
+                  null
+                ],
+                "positions": [
+                  0
+                ],
+                "result": "int4",
+                "signature": {
+                  "declaredResult": "int4",
+                  "defaults": 0,
+                  "inputs": [
+                    [
+                      "",
+                      "int4"
+                    ]
+                  ],
+                  "name": "my_sum",
+                  "outputs": [],
+                  "returnsSet": false,
+                  "routineKind": "a",
+                  "schema": "public"
+                },
+                "targets": [
+                  "int4"
+                ]
+              },
+              "distinct": false,
+              "distinctOrderSatisfied": true,
+              "sortTypes": []
+            }
+          ],
+          "collations": [
+            null,
+            null
+          ],
+          "fields": [
+            {
+              "name": "my_avg",
+              "nullable": true,
+              "type": "int32"
+            },
+            {
+              "name": "my_sum",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "aggregate-inputs",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"myleast\"(VARIADIC ARRAY[1, 2, 3, 4, (-1)]);",
+      "index": 36152,
+      "native": {
+        "columns": [
+          [
+            "myleast",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select myleast(variadic array[1,2,3,4,-1]);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The public variadic functions vari(int4[]) returning void, myleast(anyarray) returning anyelement and formarray(anyelement,anyarray) returning anyarray are visible as indicated."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "myleast",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4"
+              ],
+              "array": "_int4",
+              "element": "int4",
+              "function": "myleast"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "myleast",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "variadic-array",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"myleast\"(VARIADIC ARRAY[1.1, (-5.5)]);",
+      "index": 36153,
+      "native": {
+        "columns": [
+          [
+            "myleast",
+            "numeric",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select myleast(variadic array[1.1, -5.5]);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The public variadic functions vari(int4[]) returning void, myleast(anyarray) returning anyelement and formarray(anyelement,anyarray) returning anyarray are visible as indicated."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "myleast",
+            "nullable": true,
+            "type": "numeric"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_numeric"
+              ],
+              "array": "_numeric",
+              "element": "numeric",
+              "function": "myleast"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "myleast",
+              "nullable": true,
+              "type": "numeric"
+            }
+          ],
+          "rule": "variadic-array",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"myleast\"(VARIADIC CAST(ARRAY[] AS INTEGER[]));",
+      "index": 36154,
+      "native": {
+        "columns": [
+          [
+            "myleast",
+            "int32",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select myleast(variadic array[]::int[]);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The public variadic functions vari(int4[]) returning void, myleast(anyarray) returning anyelement and formarray(anyelement,anyarray) returning anyarray are visible as indicated."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "myleast",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4"
+              ],
+              "array": "_int4",
+              "element": "int4",
+              "function": "myleast"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "myleast",
+              "nullable": true,
+              "type": "int32"
+            }
+          ],
+          "rule": "variadic-array",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"row_to_json\"(\"s\".*) FROM \"generate_series\"(11, 14) WITH ORDINALITY AS \"s\";",
+      "index": 36692,
+      "native": {
+        "columns": [
+          [
+            "row_to_json",
+            "json",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select row_to_json(s.*) from generate_series(11,14) with ordinality s;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "row_to_json",
+            "nullable": true,
+            "type": "json"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "range": "s",
+              "record": [
+                "int4",
+                "int8"
+              ]
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "row_to_json",
+              "nullable": true,
+              "type": "json"
+            }
+          ],
+          "rule": "ordinality-record",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "SELECT \"vari\"(VARIADIC ARRAY[5, 6, 7]);",
+      "index": 37133,
+      "native": {
+        "columns": [
+          [
+            "vari",
+            "void",
+            null
+          ]
+        ],
+        "state": "00000",
+        "view": null
+      },
+      "sql": "select vari(variadic array[5,6,7]);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, UTF8 database postgres, effective search path pg_catalog then public with stock input functions, casts, operators and collations. No competing overloads, temporary objects or intervening DDL. Analysis excludes execution, data, arithmetic errors and termination.",
+          "The public variadic functions vari(int4[]) returning void, myleast(anyarray) returning anyelement and formarray(anyelement,anyarray) returning anyarray are visible as indicated."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "vari",
+            "nullable": true,
+            "type": "void"
+          }
+        ],
+        "profile": "sqlean-basic-select-v0.37",
+        "scalarOperands": {
+          "bindings": [
+            {
+              "arguments": [
+                "_int4"
+              ],
+              "array": "_int4",
+              "element": "int4",
+              "function": "vari"
+            }
+          ],
+          "collations": [
+            null
+          ],
+          "fields": [
+            {
+              "name": "vari",
+              "nullable": true,
+              "type": "void"
+            }
+          ],
+          "rule": "variadic-array",
+          "sqlstate": null,
+          "view": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "22b3684c9aa833d7180cb0d2d6e6ce3ded8adb97633891ed42d717e3c3da3cb4"
+}

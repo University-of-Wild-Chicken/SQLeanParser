@@ -1,0 +1,128 @@
+{
+  "afterParserSha256": "a17d90d081d84376550c695f5ec191b09f1877d92ded8e9d80bdc4c383587ba9",
+  "beforeParserSha256": "896b2d998830bcbe5a9f5d6f274e446fe6ea75de5d8101a228b8815b629fe141",
+  "checks": {
+    "plpgsql_aggregate_numeric": {
+      "after": {
+        "invalid": 142,
+        "unsupported": 0,
+        "valid": 338
+      },
+      "aggregates": 108,
+      "baselineObservations": [
+        "PL/pgSQL aggregate numeric 480 {('divide', 'final', '00000'): 164, ('divide', 'final', '22003'): 10, ('divide', 'final', '22012'): 18, ('divide', 'transition', '22003'): 48, ('narrow', 'final', '00000'): 174, ('narrow', 'final', '22003'): 18, ('narrow', 'transition', '22003'): 48} guards 23 aggregates 108 217c381e49125dc7ae293a253d68b6c3443863091bd0f74665a2e367348612f2"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 480,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL aggregate numeric 480 {('divide', 'final', '00000'): 164, ('divide', 'final', '22003'): 10, ('divide', 'final', '22012'): 18, ('divide', 'transition', '22003'): 48, ('narrow', 'final', '00000'): 174, ('narrow', 'final', '22003'): 18, ('narrow', 'transition', '22003'): 48} guards 23 aggregates 108 217c381e49125dc7ae293a253d68b6c3443863091bd0f74665a2e367348612f2"
+      ],
+      "errorLocations": {
+        "final": 46,
+        "transition": 96
+      },
+      "groups": 240,
+      "guards": 23,
+      "resolved": 480,
+      "script": "scripts/check_plpgsql_aggregate_numeric_cli.py",
+      "scriptSha256": "febb2ebf21f6ec2f593071f16727cd3f4c891e34d88cb8e22fc12e77e7b07bdd",
+      "sqlstates": {
+        "00000": 338,
+        "22003": 124,
+        "22012": 18
+      }
+    },
+    "polymorphic_helper_calls": {
+      "after": {
+        "invalid": 116,
+        "unsupported": 0,
+        "valid": 83
+      },
+      "baselineObservations": [
+        "SQL helper calls 199 9 2 {'00000': 83, '42883': 53, '42P10': 63} a9140328ad682bb6066eb2d06f2f703a3d2ba868d28e8d8aba7011427927fb01 4df6c523658fd1bf6f27495f0447a431fb249f88e6ea79178cccac650b45e1bf"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 199,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL helper calls 199 9 2 {'00000': 83, '42883': 53, '42P10': 63} a9140328ad682bb6066eb2d06f2f703a3d2ba868d28e8d8aba7011427927fb01 4df6c523658fd1bf6f27495f0447a431fb249f88e6ea79178cccac650b45e1bf"
+      ],
+      "declarations": 9,
+      "resolved": 199,
+      "script": "scripts/check_polymorphic_helper_calls_cli.py",
+      "scriptSha256": "82568097dac24065a173415584d7d88865d1c6f16488fca903845c70f5b51cbe",
+      "sqlstates": {
+        "00000": 83,
+        "42883": 53,
+        "42P10": 63
+      },
+      "upstream": 2
+    },
+    "relation_identity_lookup": {
+      "after": {
+        "invalid": 124,
+        "unsupported": 15,
+        "valid": 24
+      },
+      "baselineObservations": [
+        "Relation identity guards 163 {'55000': 124, '00000': 24, 'held': 15} 2899b89b8104c5d7949f0c1cc772e85a3978c40a35787b21a8c497a415a281fa"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 163,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Relation identity guards 163 {'55000': 124, '00000': 24, 'held': 15} 2899b89b8104c5d7949f0c1cc772e85a3978c40a35787b21a8c497a415a281fa"
+      ],
+      "resolved": 148,
+      "script": "scripts/check_relation_identity_lookup_cli.py",
+      "scriptSha256": "eaf5ea925c309c5752bb3caffa5e9808b03604f570774e29d7b486cb254d8f96",
+      "unchanged": 24
+    },
+    "role_enum_settings": {
+      "after": {
+        "invalid": 126,
+        "unsupported": 0,
+        "valid": 1678
+      },
+      "baselineObservations": [
+        "Role enum settings 1791 {'00000': 1667, '22023': 124, 'changed': 1667} ca772dd60e1a530edb75cfc74995123f19b9c97468e3f8d0e3686e8915ba6bb3 session 11 2"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1804,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Role enum settings 1791 {'00000': 1667, '22023': 124, 'changed': 1667} ca772dd60e1a530edb75cfc74995123f19b9c97468e3f8d0e3686e8915ba6bb3 session 11 2"
+      ],
+      "catalogWrites": 1667,
+      "enumKeys": 16,
+      "persistentCommands": 1791,
+      "resetKeysAdded": 95,
+      "resolved": 1804,
+      "script": "scripts/check_role_enum_settings_cli.py",
+      "scriptSha256": "e4e8507561592ad43228b128045f54a6e7a61d977ed91a6936844fca9bde10c9",
+      "sessionCommands": 13,
+      "visibleLabels": 59
+    }
+  },
+  "countedChecks": [
+    "role_enum_settings",
+    "relation_identity_lookup",
+    "polymorphic_helper_calls",
+    "plpgsql_aggregate_numeric"
+  ],
+  "netReduction": 2631,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 2631,
+  "scope": "Role edits use several catalog projections. The same checker exercises 13 session commands separately. ALTER TABLE uses sequence dependencies and retains incomplete inventories. SQL helper lookup uses an explicit routine registry. Each PL/pgSQL aggregate group is checked once from each of two declarations. Separate boundary controls are excluded.",
+  "unit": "One statement or body per test context. Source and canonical spellings count together."
+}

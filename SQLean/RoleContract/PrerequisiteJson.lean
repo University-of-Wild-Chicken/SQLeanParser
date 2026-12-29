@@ -60,6 +60,7 @@ def detail : String → String
   | "22023" => "Invalid role command parameter"
   | "42601" => "Conflicting or redundant role attributes"
   | "42939" => "PostgreSQL reserves role names beginning with pg_"
+  | "25006" => "ALTER ROLE cannot execute in a read-only transaction"
   | "42501" => "Insufficient privilege for the requested role change"
   | _ => "A role prerequisite failed"
 

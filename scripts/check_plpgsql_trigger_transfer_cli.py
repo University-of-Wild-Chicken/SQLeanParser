@@ -8,11 +8,12 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_plpgsql_trigger_bodies_cli import TRIGGER_BINDING, trigger_output
 from check_postgresql_cli import connection, sql_literal
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
+from plpgsql_body_context import symbolic_body
 
 # Vendored SQL and its independently pinned PostgreSQL rendering. Every
 # firing uses a simple ordinary relation in an isolated transaction.
@@ -636,7 +637,9 @@ def descriptor_outcome(key, schema):
     return "valid", None
 
 
-def verify(path, key, sql, schema, kind, expected):
+def verify(path, key, sql, schema, kind, expected, *, expected_descriptor=None):
+    from check_plpgsql_creation_actions_cli import check_registration
+
     path.write_text(json.dumps(schema))
     flags = ["--schema", str(path)]
     for tier, good, bad in (("contract", "valid", "invalid"), ("checked", "checked", "rejected")):
@@ -644,7 +647,7 @@ def verify(path, key, sql, schema, kind, expected):
         model = json.loads(proc.stdout)
         assert proc.returncode == EXIT_CODES[model["status"]]
         install = model.pop("creationAssurance")
-        assert install["status"] == "unsupported" and install["stage"] == "plpgsql-creation"
+        check_registration(EXE, schema, sql, install)
         assert model["stage"] == "plpgsql-body"
         if kind == "firing":
             ok = expected["sqlstate"] == "00000"
@@ -655,36 +658,43 @@ def verify(path, key, sql, schema, kind, expected):
             report = model["triggerTransfer"].copy()
             descriptor = report.pop("descriptorStatus")
             code = report.pop("descriptorDiagnostic")
-            assert (descriptor, code) == descriptor_outcome(key, schema), (key, model)
+            assert (descriptor, code) == (expected_descriptor or descriptor_outcome(key, schema)), (key, model)
             if "outputRelation" in report:
                 report = deepcopy(report)
                 rel = report["outputRelation"]
                 rel["rows"] = sorted_rows(rel["rows"])
             assert report == expected, (key, report, expected)
+        elif kind == "open" and descriptor_outcome(key, schema)[1] == "routine_plpgsql_fallthrough":
+            assert model["status"] == bad and model["diagnostic"]["code"] == "postgresql.2F005"
+            assert model["externalConditions"] and "triggerInvocationChecked" not in model
+            assert "staticContract" not in model and "triggerTransfer" not in model
+            assert model["triggerFallthrough"] == dict(stage="trigger-firing", scope="every-entry",
+                                                       sqlstate="2F005", control=[], frameUnchanged=True)
         elif kind == "descriptor":
             assert model["status"] == good and model["triggerInvocationChecked"]
             assert "triggerTransfer" not in model
-        else:
+        elif kind == "guard":
             assert model["status"] == "unsupported" and "triggerTransfer" not in model, (key, model)
-            if kind == "guard":
-                assert model["diagnostic"]["code"] == "plpgsql_trigger_transfer"
+            assert model["diagnostic"]["code"] == "plpgsql_trigger_transfer"
+            assert "bodyContext" not in model
+        else:
+            assert kind == "open" and "triggerTransfer" not in model
+            assert model["bodyContext"]["site"] == ("descriptor" if key == ("postgres_fdw", 1462) else "trigger")
+            prior = symbolic_body(model)
+            assert prior["status"] == "unsupported"
+            fact = prior["staticContract"]
+            if key in WRITES or key in {("generated", 626), ("triggers", 1750)}:
+                assert fact["kind"] == "trigger-fields"
             else:
-                assert kind == "open"
-                if key in WRITES or key in {("generated", 626), ("triggers", 1750)}:
-                    assert model["staticContract"]["kind"] == "trigger-fields"
-                else:
-                    fact = model["staticContract"]
-                    assert fact["kind"] == "trigger-transfer" and fact["stage"] == "trigger-firing"
-                    assert fact["conditions"] and fact["obligations"]
-                    if descriptor_outcome(key, schema)[1] == "routine_plpgsql_fallthrough":
-                        assert fact["control"] == [] and fact["conditionalSqlstate"] == "2F005"
-                    else:
-                        assert fact["control"] and "conditionalSqlstate" not in fact
+                assert fact["kind"] == "trigger-transfer" and fact["stage"] == "trigger-firing"
+                assert fact["conditions"] and fact["obligations"]
+                assert fact["control"] and "conditionalSqlstate" not in fact
         if tier == "contract":
             body, registration = model, install
         else:
             assert model.get("triggerTransfer") == body.get("triggerTransfer")
             assert model.get("staticContract") == body.get("staticContract")
+            assert model.get("bodyContext") == body.get("bodyContext")
     typed = invoke(["--postgres-typed", *flags], stdin=sql)
     assert typed.returncode == 0
     statement, = json.loads(typed.stdout)["statements"]

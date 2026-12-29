@@ -1,0 +1,1338 @@
+{
+  "binarySha256": "b88eb3e67a614f02614a0de0c6559715cdd83521fb4fa8084734b70c282d081f",
+  "distinctTexts": 62,
+  "outcomes": {
+    "invalid": 32,
+    "valid": 64
+  },
+  "pairsSha256": "d84ebf2f87bda012bf658a28a3cbefc292409b07d865d4e2f00ab25d0a60d5eb",
+  "postgresql": 160015,
+  "rows": [
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d6849882bc195b5256aeaed80a686c85e3964503d16c614557a8c27f518ecbe8",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "begin",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "a1a656bb96b1f1833111b04f8529a6167eb589c7e0fddb941d2cdd8750c5471b",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d6849882bc195b5256aeaed80a686c85e3964503d16c614557a8c27f518ecbe8",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "begin",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "9a22480eba10139c31465271e789c4ae22c6f00045ce787400299729206e52da",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d6849882bc195b5256aeaed80a686c85e3964503d16c614557a8c27f518ecbe8",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "begin",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d637244e96feed48c4d371aeb762cbbf6a1d73c3683dd643cc500c42f2b9abc1",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d6849882bc195b5256aeaed80a686c85e3964503d16c614557a8c27f518ecbe8",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "begin",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "74c0df968b67be4d6a0378d1886a8aad8fdbb34c6f0b24681181a43943bedd4e",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "7b8eede1fe4d1b6b51696dc6a43dc330be37790e8b0058aaf0b130dabbabc32d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "by",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "3e2a364229b4722bee3c7abea9dda4125608ea5ea4defe3c798fc2c629f74257",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "7b8eede1fe4d1b6b51696dc6a43dc330be37790e8b0058aaf0b130dabbabc32d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "by",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "06371c2e49f9d276751957f548339f02eae5e7b014c6f160629fc21c3ba40437",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "7b8eede1fe4d1b6b51696dc6a43dc330be37790e8b0058aaf0b130dabbabc32d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "by",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "362cb3cc174a8771912ac052fd3f213133fa53d0a570cc0705178a80acf15646",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "7b8eede1fe4d1b6b51696dc6a43dc330be37790e8b0058aaf0b130dabbabc32d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "by",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "31a4e83b5e4e2ef9e11a062b30a3e7bfa83122f9cdc0310af9215a7f7d028990",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "207e48fd611fb409c9859d9837c7400cc27ff604c04569992420d3b981c7892d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "declare",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "0ca00cb791640ee4376a554de53c54463b973dc8792704fe1e3b8aea274bc6bf",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "207e48fd611fb409c9859d9837c7400cc27ff604c04569992420d3b981c7892d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "declare",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "fcd7083ccfccf6f13bf358a87a4ae344f96f96f9eeb4bfd6616a3fb6136fc518",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "207e48fd611fb409c9859d9837c7400cc27ff604c04569992420d3b981c7892d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "declare",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "3d8f27ba1fea0e3165708ad0d0c842dd502558de091ae9bb8efd6181893b2129",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "207e48fd611fb409c9859d9837c7400cc27ff604c04569992420d3b981c7892d",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "declare",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "43727a4a9ef934894e989c379e927e8043d0092b8d03d802a2fb440537609fc0",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "3e024f77ed446001d9ba39fb41f361fbd1c1ae123085c320d45f3cafc3eb80b5",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "execute",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "c9678af729eb87129fb814798d43cd3c27f812c3f436416184f07d3855ed3af5",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "3e024f77ed446001d9ba39fb41f361fbd1c1ae123085c320d45f3cafc3eb80b5",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "execute",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "a6ec6eb2f43911e2fcc2456f36100aeeb957436338e568c6535f8e6bab312a85",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "3e024f77ed446001d9ba39fb41f361fbd1c1ae123085c320d45f3cafc3eb80b5",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "execute",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "16985403d232c1bf06608ce09ca0be842804d6437f61e058d70b989698c8069b",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "3e024f77ed446001d9ba39fb41f361fbd1c1ae123085c320d45f3cafc3eb80b5",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "execute",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "a177be3e36b695bb48646f1f86513c894cb207da67a6f9a71f0bdfca95659740",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "c2f11f33df722bc9caa743e4df3052b95a02daf7cb32124333be8d7cf80ee95f",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "foreach",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "a7a858cac2e37eb4c51b6f2d94aed6a6028a5bc60e80edb3c86d7b167d4f53fd",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "c2f11f33df722bc9caa743e4df3052b95a02daf7cb32124333be8d7cf80ee95f",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "foreach",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "410d34296e4ad0c0066448f8077c9976f0e03153b94429163e8909271592007e",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "c2f11f33df722bc9caa743e4df3052b95a02daf7cb32124333be8d7cf80ee95f",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "foreach",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "b928b0d076d3a919832b18e482138843c75d5a72616b4b28503abaecc29b4974",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "c2f11f33df722bc9caa743e4df3052b95a02daf7cb32124333be8d7cf80ee95f",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "foreach",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "29beff38b471c93493bbc61fa3c6c0ed27655947d26d6fe07f8fd4dd701d90c2",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "20db66f4b5fc780283c0ef043f441a2f53bc2876487786f78d7937faf6657ba3",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "if",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "9fd0244920be66e0aefd53d0dc2c893f854cb70657cfc43d8a9c4f2a92a7ba74",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "20db66f4b5fc780283c0ef043f441a2f53bc2876487786f78d7937faf6657ba3",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "if",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "eed660dc89de3de7900b27bb9545560fcc58bba7dcd9cf08c0f86b184d72b50f",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "20db66f4b5fc780283c0ef043f441a2f53bc2876487786f78d7937faf6657ba3",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "if",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d8448eb036fa7ba651f7679c24b2b38e5de4a8731c111b29dfe1813cac6395bc",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "20db66f4b5fc780283c0ef043f441a2f53bc2876487786f78d7937faf6657ba3",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "if",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "acd57782f4e157ee5c97d30333bdf04305f87b90f82580c17b59369d37626aee",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "9bbbaf3e560fcf3a010ffe537948f70fc7bf82a544a6d38e1f20b154dd129e01",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "loop",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "2d87470c934fd5d7bca6d31b712a39a0c7b9f19f6469cccb7e3459428f60985d",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "9bbbaf3e560fcf3a010ffe537948f70fc7bf82a544a6d38e1f20b154dd129e01",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "loop",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "210819a9ebf4b881201c53d164d3286f9a65695acfa8df38892cfd6f5883605a",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "9bbbaf3e560fcf3a010ffe537948f70fc7bf82a544a6d38e1f20b154dd129e01",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "loop",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "2022ce634ff9845cae4e621e5ed4e4412414dc8b64b2c27839df462941f4b163",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "9bbbaf3e560fcf3a010ffe537948f70fc7bf82a544a6d38e1f20b154dd129e01",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "loop",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "0a11a16626ceefccf992f1f1bef17c492c1fbb610c071ecef9e86b45ff2f9898",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "1a22bb459922f4bbba77a85d6dbd4fd17d5d521fbf9ac0bd94d8fd700ea9594e",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "strict",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "c4a2f70df29da1ac3d469bee332e960547655e0447a6e26a64616a6a5fc6db33",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "1a22bb459922f4bbba77a85d6dbd4fd17d5d521fbf9ac0bd94d8fd700ea9594e",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "strict",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "bb6ad880b0e04058c5af71e0da78f742c5be1df1ab458e893ccddf7366c79484",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "1a22bb459922f4bbba77a85d6dbd4fd17d5d521fbf9ac0bd94d8fd700ea9594e",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "strict",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "403ede48364955eef839fb247a8077b05109cc4e69a51de513ccd94d75c6a783",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "1a22bb459922f4bbba77a85d6dbd4fd17d5d521fbf9ac0bd94d8fd700ea9594e",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "strict",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "4ac51803947f1eea4ad1ea60e1110609155f9fb88dd0862787fc9e4620dc95f7",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "55809d63b3299b28d9e7ca4aa3c382647b3fe54598c8b6d553d0982ce8092f02",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "bare",
+      "name": "while",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "c0815dda0274a6cac6278b7e10af77fb5e378e8869b33262466491beab23e692",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "55809d63b3299b28d9e7ca4aa3c382647b3fe54598c8b6d553d0982ce8092f02",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "write",
+      "name": "while",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "0a813a1e0f94c47733962fe5a343a8dd26d1e1990d795232c8c1cc6d206abb05",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "55809d63b3299b28d9e7ca4aa3c382647b3fe54598c8b6d553d0982ce8092f02",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "read",
+      "name": "while",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "75e0bbc7b39e5c1602c3d8461e2f578242710ede100a3f898686074db1d5f750",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "55809d63b3299b28d9e7ca4aa3c382647b3fe54598c8b6d553d0982ce8092f02",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "both",
+      "name": "while",
+      "source": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "d9615715245c44c0ac9737e35025e2a75cd72445ff92e52bc30af98e95b92bfa",
+        "status": "valid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "results": [
+            null,
+            "\u96eax"
+          ],
+          "state": null,
+          "stock": "3F000"
+        },
+        "sqlSha256": "1a22bb459922f4bbba77a85d6dbd4fd17d5d521fbf9ac0bd94d8fd700ea9594e",
+        "status": "valid"
+      },
+      "kind": "append",
+      "mode": "comment",
+      "name": "strict",
+      "source": {
+        "observation": {
+          "results": [],
+          "state": "42703",
+          "stock": "3F000"
+        },
+        "sqlSha256": "c2915d0170f300be61b97fb817d00cbc34ef66a3db19fd2577020c6c6cd2616a",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "45d5cd94315bcfca4fefce84ea8e2d89c917a75550d927b5e164cba028393823",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "plain",
+      "name": "diagnostics",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "97981efc1f503e1c87d21b026d49d14b09824b51e8f6e95de848cec7261e3114",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "45d5cd94315bcfca4fefce84ea8e2d89c917a75550d927b5e164cba028393823",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "explicit",
+      "name": "diagnostics",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "9c1c98426daf30daac902fb64e04f07ff012828ef7799483ee3897c18e3e7e79",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "45d5cd94315bcfca4fefce84ea8e2d89c917a75550d927b5e164cba028393823",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "comment",
+      "name": "diagnostics",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "65347f9688548f8585086a07dd9f26b32432353af75159b5e8208dac255e8cfb",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "e0151e8fa142e757978a720c8bcf634ee26f48b04ecfe5f0c1fc080eb6fb5c41",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "plain",
+      "name": "current",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "4fecd9dbb4e3ea0e12646932addbb0430a5acf21b1f686c43fb4e869c9def6c5",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "e0151e8fa142e757978a720c8bcf634ee26f48b04ecfe5f0c1fc080eb6fb5c41",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "explicit",
+      "name": "current",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "8a637ab3782144054c16fc48094d445b4dc69f4f2921150f5ae39d6ec055b759",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "e0151e8fa142e757978a720c8bcf634ee26f48b04ecfe5f0c1fc080eb6fb5c41",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "comment",
+      "name": "current",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyerror",
+          "scalar": "42601",
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "b6fcf86812fb587842f1d0042317fc2ec40f41471aaa06ef5a4708e10fd0e906",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "7e7f5f2646bd452a65355fd7fa4e7edf9c1d9110ce9739f517c61508e260a5c4",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "plain",
+      "name": "x",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "0472111a9b0b1c8f86f8bb52748ed0c1b8d46e08b033f209e33191ec36632c14",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "7e7f5f2646bd452a65355fd7fa4e7edf9c1d9110ce9739f517c61508e260a5c4",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "explicit",
+      "name": "x",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "0ec1d1a4dbf8c3f08ae99c4dd4fc153e48189092cd7789cad7e732798b4fe23b",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "7e7f5f2646bd452a65355fd7fa4e7edf9c1d9110ce9739f517c61508e260a5c4",
+        "status": "invalid"
+      },
+      "kind": "target",
+      "mode": "comment",
+      "name": "x",
+      "source": {
+        "observation": {
+          "origin": "plpgsql_yyparse",
+          "scalar": null,
+          "state": "42601",
+          "stock": "42704"
+        },
+        "sqlSha256": "62536c43c4862d297ed3a89facb652f827ec1a7d96f7ee9b31c6d1189be2962d",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "events": [
+            "insert",
+            "update"
+          ],
+          "state": "2F005",
+          "stock": "3F000"
+        },
+        "sqlSha256": "d1c42a88f4ba87fe251cb4dadc9c9628cda41d613390757557f5cf3fe98eec2a",
+        "status": "invalid"
+      },
+      "kind": "silent",
+      "mode": "skip",
+      "name": "record_event",
+      "source": {
+        "observation": {
+          "events": [
+            "insert",
+            "update"
+          ],
+          "state": "2F005",
+          "stock": "3F000"
+        },
+        "sqlSha256": "cc488e8fd2b7d2c3273a196ee52b0d803c722246a0c92857bb25a84910c6089b",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": {
+        "observation": {
+          "events": [
+            "insert",
+            "update"
+          ],
+          "state": "2F005",
+          "stock": "3F000"
+        },
+        "sqlSha256": "5655d40163ccca8503875aee16739cf8ec6df8a6286478cc6e378f69918efdea",
+        "status": "invalid"
+      },
+      "kind": "silent",
+      "mode": "branch",
+      "name": "record_event",
+      "source": {
+        "observation": {
+          "events": [
+            "insert",
+            "update"
+          ],
+          "state": "2F005",
+          "stock": "3F000"
+        },
+        "sqlSha256": "8dc33968bc2000be0703817317677d0545a19f233daf5e908e427c6215f786cd",
+        "status": "invalid"
+      }
+    }
+  ]
+}

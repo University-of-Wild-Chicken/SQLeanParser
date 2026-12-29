@@ -68,10 +68,45 @@ private def ns (s : State) (name : Name) : Result Object := do
     | throw (.sql "3F000")
   return row
 
+/-- The effective search path from current_schemas(true) includes the
+session's temporary namespace whenever one has been allocated. A path
+mentioning another temporary namespace cannot prove the alias absent. -/
+def inactiveTemp (s : State) : Bool :=
+  let owners := s.catalog.inventory.owners
+  owners.searchPath.contains "pg_catalog" &&
+    !owners.searchPath.any (fun n => n.startsWith "pg_temp_" || n == "pg_temp") &&
+    !owners.usableSchemas.contains "pg_temp" &&
+    !owners.objects.any (fun o => o.catalog == "pg_namespace" && o.name == "pg_temp")
+
+/-- In a matching session, an allocated temporary namespace must appear
+in the effective path. A schema alias is never a permanent schema. -/
+theorem inactiveTemp_excludes (s : State) (session : Option Name)
+    (effective : ∀ n, session = some n →
+      n ∈ s.catalog.inventory.owners.searchPath ∧ n.startsWith "pg_temp_" = true)
+    (inactive : inactiveTemp s = true) : session = none := by
+  cases session with
+  | none => rfl
+  | some n =>
+    obtain ⟨here,tmp⟩ := effective n rfl
+    have used : s.catalog.inventory.owners.searchPath.any
+        (fun n => n.startsWith "pg_temp_" || n == "pg_temp") = true :=
+      List.any_eq_true.mpr ⟨n,here,by simp [tmp]⟩
+    simp [inactiveTemp,used] at inactive
+
+def sessionConditions (cmd : SchemaMove) : List String :=
+  if cmd.destination == "pg_temp" || (match cmd.target with
+      | .typePath _ ns | .catalog (.named _ ns) | .catalog (.routine _ ns ..) => ns.contains "pg_temp"
+      | .catalog (.operator op) => op.ref.schema == some "pg_temp"
+      | .catalog (.operatorGroup _ r _) => r.schema == some "pg_temp"
+      | _ => false)
+    then ["The search path is current_schemas(true) in a writable session with standard reserved namespaces. Normal temporary namespace initialization and stock privileges apply."]
+    else []
+
 private def path (s : State) (ids : List Name) : Result Unit := do
   inside (!ids.isEmpty && ids.length ≤ 3)
   if let [db,_,_] := ids then need (db == s.catalog.inventory.owners.database) "0A000"
   if let _ :: name :: _ := ids.reverse then
+    if name == "pg_temp" && inactiveTemp s then throw (.sql "3F000")
     let _ ← ns s name
     need (s.catalog.inventory.owners.usableSchemas.contains name) "42501"
 
@@ -85,7 +120,9 @@ private def argumentType (s : State) (t : DataType) : Result Nat := do
     | .text => pure (none,"text") | .json => pure (none,"json") | .name => pure (none,"name")
     | base => known (ConversionContract.typeName base)
   let names := sc.toList ++ [n]
-  path s names
+  -- A usable schema is positive namespace evidence even when the
+  -- registration closes the type name but omits the namespace row.
+  unless sc.any s.catalog.inventory.owners.usableSchemas.contains do path s names
   inside (s.catalog.closedNames.contains ("pg_type",n))
   let some o := ObjectOwnerContract.lookup s.catalog.inventory.owners "pg_type" true names (fun _ => true)
     | throw (.sql "42704")
@@ -121,21 +158,27 @@ def resolve (s : State) (target : SchemaMoveTarget) : Result CatalogObjectContra
     | .routine k ids args ordered =>
       if k == .aggregate then
         if let some e := RenameContract.aggregateArgumentError args ordered then throw (.sql e)
-      path s ids
-      let n ← known ids.getLast?
-      inside (s.catalog.closedNames.contains ("pg_proc",n))
       let direct := args.getD []
       let all := if direct.getLast?.any (·.mode == .variadic) then direct else direct ++ ordered.getD []
       let inputs := all.filter (·.mode != .output)
       need (inputs.length ≤ 100) "54023"
       let types ← inputs.mapM (fun a => argumentType s a.type)
+      path s ids
+      let n ← known ids.getLast?
+      inside (s.catalog.closedNames.contains ("pg_proc",n))
       let o ← RenameContract.resolveRoutineOids s.catalog.inventory k ids types args.isSome
         (!all.isEmpty && all.all (·.mode == .unspecified))
       return ⟨CatalogObjectContract.address o,CatalogObjectContract.owns s.catalog o⟩
+    | .writtenRoutine .. =>
+      -- Preserve SETOF, array bounds and type modifiers during identity
+      -- lookup. The owner ledger must cover the input types as well.
+      inside s.catalog.inventory.owners.closedNames?.isSome
     | .operator id =>
       let left ← id.left.mapM (argumentType s)
       let right ← id.right.mapM (argumentType s)
       if let some sc := id.ref.schema then
+        -- Missing operator namespaces are reported as undefined operators.
+        if sc == "pg_temp" && inactiveTemp s then throw (.sql "42883")
         inside (sc != "pg_temp" && s.catalog.closedNames.contains ("pg_namespace",sc))
         if !s.catalog.inventory.owners.objects.any (fun o => o.catalog == "pg_namespace" && o.name == sc) then
           throw (.sql "42883")
@@ -146,6 +189,17 @@ def resolve (s : State) (target : SchemaMoveTarget) : Result CatalogObjectContra
         | throw (.sql "42883")
       return ⟨CatalogObjectContract.address o,CatalogObjectContract.owns s.catalog o⟩
     | .operatorGroup cls r method =>
+      if s.catalog.inventory.owners.closedNames?.isSome then
+        let owners := s.catalog.inventory.owners
+        let am ← RenameContract.ownerLookup (ObjectOwnerContract.closedObject owners "pg_am" false [method])
+        need (am.kind != "t") "55000"
+        inside (am.kind == "i")
+        -- An observed but inaccessible namespace fails after method lookup.
+        if let some sc := r.schema then
+          if !owners.usableSchemas.contains sc then path s [sc,r.name]
+        let o ← RenameContract.ownerLookup (ObjectOwnerContract.closedGroup owners cls r method)
+        inside (s.accessMethods.contains method && s.catalog.closedNames.contains (o.catalog,o.name))
+        return ⟨CatalogObjectContract.address o,CatalogObjectContract.owns s.catalog o⟩
       need (s.accessMethods.contains method) "42704"
       path s (r.schema.toList ++ [r.name])
       inside (s.catalog.closedNames.contains (if cls then "pg_opclass" else "pg_opfamily",r.name))
@@ -159,7 +213,7 @@ def resolve (s : State) (target : SchemaMoveTarget) : Result CatalogObjectContra
 private def genericCatalogs := ["pg_proc","pg_operator","pg_opclass","pg_opfamily","pg_collation",
   "pg_conversion","pg_statistic_ext","pg_ts_parser","pg_ts_template","pg_ts_dict","pg_ts_config"]
 
-private def scopeChange (s : State) (old dst : Nat) : Result Unit := do
+def scopeChange (s : State) (old dst : Nat) : Result Unit := do
   for id in [old,dst] do
     let key ← known (schema? s id)
     need (!key.name.startsWith "pg_temp_" && !key.name.startsWith "pg_toast_temp_" && key.name != "pg_toast") "0A000"
@@ -172,21 +226,21 @@ private def whereObject (s : State) (o : Object) : Result Location := do
   inside (o.schema == some sc.name)
   return l
 
-private def collisions (s : State) (o dst : Object) : Result Unit := do
+def peers (s : State) (o dst : Object) :=
+  s.catalog.inventory.owners.objects.filter fun x =>
+    x.catalog == o.catalog && x.oid != o.oid && x.schema == some dst.name && x.name == o.name
+
+/-- SET SCHEMA checks object keys. The pg_conversion default index includes
+the OID, so distinct conversion names can keep the same encoding pair. -/
+def collisions (s : State) (o dst : Object) : Result Unit := do
   inside (s.catalog.closedNames.contains (o.catalog,o.name))
-  let others := s.catalog.inventory.owners.objects.filter (fun x =>
-    x.catalog == o.catalog && x.oid != o.oid && x.schema == some dst.name)
-  let keyMatch := fun (x : Object) => x.name == o.name &&
+  let others := peers s o dst
+  let keyMatch := fun (x : Object) =>
     (!["pg_operator","pg_proc"].contains o.catalog || x.args == o.args) &&
     (!["pg_opclass","pg_opfamily"].contains o.catalog || x.method == o.method)
   let code := match o.catalog with
     | "pg_proc" => "42723" | "pg_operator" => "23505" | "pg_class" => "42P07" | _ => "42710"
   need (!others.any keyMatch) code
-  if o.catalog == "pg_conversion" then
-    if let some entry := s.defaultConversions.find? (·.1 == o.oid) then
-      -- The backend's con_default index includes OID. CREATE prevents ambiguous defaults,
-      -- but SET SCHEMA uses the generic namespace update.
-      inside (!others.any fun x => s.defaultConversions.any fun c => c.1 == x.oid && c.2 == entry.2)
 
 private def generic (s : State) (o dst : Object) (auth : Bool) : Result (List Address) := do
   inside (genericCatalogs.contains o.catalog)
@@ -251,16 +305,196 @@ private def extensionObjects (s : State) (o dst : Object) (auth : Bool) : Result
     moves := moves ++ (← generic s row dst allowed)
   return moves
 
-def plan (s : State) (cmd : SchemaMove) (found : CatalogObjectContract.Bound) : Result (Nat × List Address) := do
+/-- Destination lookup and CREATE precede all relocation-specific work,
+including dependency reads and same-namespace shortcuts. -/
+def destination (s : State) (cmd : SchemaMove) : Result Object := do
   let dst ← ns s cmd.destination
   let role ← known (s.catalog.inventory.owners.roles.find? (·.name == s.catalog.inventory.owners.actor))
   need (role.superuser || role.createSchemas.contains dst.name) "42501"
+  return dst
+
+/-- A temporary destination is initialized at use, unlike a source
+qualification. With TEMP privilege, type ownership and the implicit
+array check precede the namespace barrier. Generic objects encounter
+the barrier before the owner test. -/
+def temporaryError (o : Object) (authorized canTemp : Bool) : String :=
+  if !canTemp then "42501"
+  else if o.catalog == "pg_type" && !authorized then "42501"
+  else if o.catalog == "pg_type" && o.implicitArray then "42809"
+  else "0A000"
+
+/-- TEMP is not a schema CREATE privilege. Only a superuser has TEMP
+by construction. For everyone else, both possibilities must agree. -/
+def tempVerdict (o : Object) (authorized superuser : Bool) : Option String :=
+  let code := temporaryError o authorized true
+  if superuser || temporaryError o authorized false == code then some code else none
+
+theorem tempVerdict_iff :
+    tempVerdict o authorized superuser = some code ↔
+      ∀ canTemp : Bool, (superuser = true → canTemp = true) →
+        temporaryError o authorized canTemp = code := by
+  constructor
+  · intro h can compatible
+    dsimp only [tempVerdict] at h
+    split at h
+    · rename_i agree
+      cases can
+      · have no : superuser ≠ true := fun e => Bool.noConfusion (compatible e)
+        simp [no] at agree
+        exact agree.trans (Option.some.inj h)
+      · exact Option.some.inj h
+    · contradiction
+  · intro every
+    have yes := every true (fun _ => rfl)
+    cases superuser
+    · have no := every false (by simp)
+      simp [tempVerdict,yes,no]
+    · simp [tempVerdict,yes]
+
+def temporaryIssue (s : State) (cmd : SchemaMove)
+    (b : CatalogObjectContract.Bound) : RenameContract.Issue := Id.run do
+  unless cmd.destination == "pg_temp" && inactiveTemp s do return .outside
+  let .ok o := byId s b.address | return .outside
+  unless (o.catalog == "pg_type" || genericCatalogs.contains o.catalog) &&
+      o.schema.any (fun n => n != "pg_temp" && !n.startsWith "pg_temp_" &&
+        n != "pg_toast" && !n.startsWith "pg_toast_temp_") do return .outside
+  let owners := s.catalog.inventory.owners
+  let some role := owners.roles.find? (·.name == owners.actor) | return .outside
+  let some code := tempVerdict o b.authorized role.superuser | return .outside
+  return .sql code
+
+def placement (s : State) (cmd : SchemaMove) (b : CatalogObjectContract.Bound) : Result Object :=
+  match destination s cmd with
+  | .error .outside => .error (temporaryIssue s cmd b)
+  | other => other
+
+theorem placement_ok (ok : placement s cmd b = .ok dst) : destination s cmd = .ok dst := by
+  unfold placement at ok
+  cases h : destination s cmd with
+  | error e => cases e <;> rw [h] at ok <;> contradiction
+  | ok d => rw [h] at ok; exact ok
+
+def plan (s : State) (cmd : SchemaMove) (found : CatalogObjectContract.Bound) : Result (Nat × List Address) := do
+  let dst ← placement s cmd found
   let o ← byId s found.address
   let moved ← match o.catalog with
     | "pg_extension" => extensionObjects s o dst found.authorized
     | "pg_type" => typeObjects s o dst found.authorized
     | _ => generic s o dst found.authorized
   return (dst.oid,moved)
+
+/-- For a same-namespace move the ordinary and type paths can both
+finish before inspecting collisions or dependent locations. -/
+def addressed (s : State) (b : CatalogObjectContract.Bound) := byId s b.address
+
+def stationary (o : Object) (auth : Bool) : Bool :=
+  o.catalog != "pg_extension" &&
+  (if o.catalog == "pg_type" then auth && !o.implicitArray && !o.relationRow
+   else genericCatalogs.contains o.catalog)
+
+def Located (s : State) (o dst : Object) : Prop :=
+  whereObject s o = .ok ⟨CatalogObjectContract.address o, dst.oid⟩
+
+theorem stays (source : addressed s b = .ok o) (found : destination s cmd = .ok dst)
+    (ok : stationary o b.authorized = true) (location : Located s o dst) :
+    plan s cmd b = .ok (dst.oid,[]) := by
+  unfold addressed at source
+  unfold Located at location
+  simp only [stationary,Bool.and_eq_true,bne_iff_ne] at ok
+  obtain ⟨ext,kind⟩ := ok
+  simp only [plan,placement,found,bind,Except.bind,source]
+  split
+  · contradiction
+  · rename_i ty
+    simp [ty] at kind
+    obtain ⟨⟨auth,arr⟩,row⟩ := kind
+    simp [typeObjects,need,auth,arr,row,location,pure,Except.pure,bind,Except.bind]
+  · rename_i _ ty
+    have notType : o.catalog ≠ "pg_type" := ty
+    simp [notType] at kind
+    simp [generic,inside,kind,location,pure,Except.pure,bind,Except.bind]
+
+theorem Located.present {s : State} {o old : Object} (w : Located s o old) :
+    ∃ l, s.locations.find? (·.address == CatalogObjectContract.address o) = some l := by
+  unfold Located whereObject loc at w
+  cases f : s.locations.find? (·.address == CatalogObjectContract.address o) with
+  | some l => exact ⟨l,rfl⟩
+  | none =>
+    rw [f] at w
+    contradiction
+
+/-- An ordinary namespace with an unpinned catalog dependency. The physical
+OID of a public schema is not inferred from the name. -/
+def ordinary (sc : Object) : Bool :=
+  (!sc.name.startsWith "pg_temp_" && !sc.name.startsWith "pg_toast_temp_" && sc.name != "pg_toast") &&
+    (sc.oid ≥ 16384 || sc.name == "public")
+
+theorem scope_ordinary (fromRow : schema? s old.oid = some old)
+    (toRow : schema? s dst.oid = some dst) (src : ordinary old = true) (tgt : ordinary dst = true) :
+    scopeChange s old.oid dst.oid = .ok () := by
+  simp [ordinary] at src tgt
+  simp [scopeChange,fromRow,toRow,src,tgt,known,inside,need,bind,Except.bind,pure,Except.pure]
+
+/-- Only the primary type checks can be decided without type satellites.
+An ordinary catalog row needs a single namespace update on success. -/
+def primary (s : State) (o dst : Object) (auth : Bool) : Result Unit := do
+  if o.catalog = "pg_type" then
+    need auth "42501"
+    need (!o.implicitArray) "42809"
+    if o.schema != some dst.name then collisions s o dst
+    need (!o.relationRow) "42809"
+    throw .outside
+  inside (genericCatalogs.contains o.catalog && o.schema != some dst.name)
+  need auth "42501"
+  collisions s o dst
+
+/-- The primary checks predict either a refusal or an update of one
+address. Extensions and successful type relocations need more facts. -/
+def primaryResult (o dst : Object) : Result Unit → Result (Nat × List Address)
+  | .ok _ => .ok (dst.oid,[CatalogObjectContract.address o])
+  | .error e => .error e
+
+private theorem throw_error (e : RenameContract.Issue) : (throw e : Result α) = .error e := rfl
+
+set_option maxHeartbeats 1800000 in
+theorem primary_plan {s : State} {b : CatalogObjectContract.Bound} {cmd : SchemaMove}
+    {o old dst : Object} {result : Result Unit}
+    (source : addressed s b = .ok o) (found : destination s cmd = .ok dst)
+    (position : Located s o old) (name : o.schema = some old.name)
+    (identity : old.name = dst.name ↔ old.oid = dst.oid)
+    (scope : scopeChange s old.oid dst.oid = .ok ())
+    (knownResult : primary s o dst b.authorized = result) (decided : result ≠ .error .outside) :
+    plan s cmd b = primaryResult o dst result := by
+  unfold addressed at source
+  unfold Located at position
+  subst result
+  simp only [plan,placement,found,bind,Except.bind,source]
+  split
+  · rename_i ext
+    simp [primary,ext,genericCatalogs,inside,bind,Except.bind,throw_error] at decided
+  · rename_i ty
+    by_cases eq : old.oid = dst.oid
+    · have eqName := identity.mpr eq
+      cases au : b.authorized <;> cases ar : o.implicitArray <;> cases ro : o.relationRow <;>
+        simp [primary,ty,typeObjects,need,bind,Except.bind,pure,Except.pure,position,name,eqName,eq,
+          primaryResult,au,ar,ro,throw_error] at decided ⊢
+    · have diff := mt identity.mp eq
+      cases au : b.authorized <;> cases ar : o.implicitArray <;> cases ro : o.relationRow <;>
+        cases c : collisions s o dst <;>
+        simp [primary,ty,typeObjects,need,bind,Except.bind,pure,Except.pure,position,name,
+          diff,eq,scope,c,primaryResult,au,ar,ro,throw_error] at decided ⊢
+  · rename_i ext ty
+    have nt : o.catalog ≠ "pg_type" := ty
+    have can : o.catalog ∈ genericCatalogs ∧ old.oid ≠ dst.oid := by
+      by_cases h : o.catalog ∈ genericCatalogs
+      · refine ⟨h,?_⟩
+        intro eq
+        simp [primary,nt,h,name,identity.mpr eq,inside,bind,Except.bind,throw_error] at decided
+      · simp [primary,nt,h,inside,bind,Except.bind,throw_error] at decided
+    have diff := mt identity.mp can.2
+    cases au : b.authorized <;> cases c : collisions s o dst <;>
+      simp [generic,primary,nt,inside,can.1,can.2,scope,position,name,diff,need,
+        bind,Except.bind,pure,Except.pure,c,throw_error,primaryResult]
 
 def relocate (s : State) (destination : Nat) (moved : List Address) : Output :=
   let update := fun (l : Location) => if moved.contains l.address then {l with schemaOid := destination} else l
@@ -300,5 +534,66 @@ structure Certificate (snapshot : Option State) (cmd : SchemaMove) where
 theorem not_certified_of_actionError (err : actionError cmd = some code) : ¬ Nonempty (Certificate snapshot cmd) := by
   rintro ⟨c⟩
   simp [c.grammarAction] at err
+
+
+theorem noSource {s : State} {cmd : SchemaMove} {e : RenameContract.Issue}
+    (failed : resolve s cmd.target = .error e) : ¬ Nonempty (Certificate (some s) cmd) := by
+  rintro ⟨cert⟩
+  have eq : s = cert.before := Option.some.inj cert.supplied
+  rw [eq,cert.resolved] at failed
+  contradiction
+
+theorem noMove {s : State} {cmd : SchemaMove} {b : CatalogObjectContract.Bound} {e : RenameContract.Issue}
+    (source : resolve s cmd.target = .ok b) (failed : plan s cmd b = .error e) :
+    ¬ Nonempty (Certificate (some s) cmd) := by
+  rintro ⟨cert⟩
+  have eq : s = cert.before := Option.some.inj cert.supplied
+  rw [eq,cert.resolved] at source
+  rw [eq,← Except.ok.inj source,cert.permitted] at failed
+  contradiction
+
+/-- A successful move binds a registered destination and verifies CREATE there. -/
+def Destination (s : State) (cmd : SchemaMove) (oid : Nat) : Prop :=
+  cmd.destination ≠ "pg_temp" ∧ ("pg_namespace",cmd.destination) ∈ s.catalog.closedNames ∧
+  (∃ row ∈ s.catalog.inventory.owners.objects,
+    row.catalog = "pg_namespace" ∧ row.name = cmd.destination ∧ row.oid = oid) ∧
+  ∃ role ∈ s.catalog.inventory.owners.roles, role.name = s.catalog.inventory.owners.actor ∧
+    (role.superuser = true ∨ cmd.destination ∈ role.createSchemas)
+
+theorem destination_required (cert : Certificate state cmd) :
+    Destination cert.before cmd cert.destination := by
+  have h := cert.permitted
+  let s := cert.before
+  change plan s cmd cert.target = .ok (cert.destination,cert.moved) at h
+  have normal : placement s cmd cert.target = destination s cmd := by
+    cases e : destination s cmd with
+    | ok => simp [placement,e]
+    | error x => cases x <;> simp [plan,placement,e,bind,Except.bind] at h
+  simp only [plan,normal,destination,ns,inside,known,need,bind,Except.bind,pure,Except.pure] at h
+  cases closed : (cmd.destination != "pg_temp" &&
+      s.catalog.closedNames.contains ("pg_namespace",cmd.destination)) <;>
+    simp only [closed,Bool.false_eq_true,ite_false,ite_true] at h
+  · contradiction
+  cases dst : s.catalog.inventory.owners.objects.find?
+      (fun o => o.catalog == "pg_namespace" && o.name == cmd.destination) with
+  | none => rw [dst] at h; contradiction
+  | some row =>
+    rw [dst] at h
+    cases actor : s.catalog.inventory.owners.roles.find? (·.name == s.catalog.inventory.owners.actor) with
+    | none => rw [actor] at h; contradiction
+    | some r =>
+      rw [actor] at h
+      cases auth : (r.superuser || r.createSchemas.contains row.name) <;>
+        simp only [auth,Bool.false_eq_true,ite_false,ite_true] at h
+      · contradiction
+      have key := List.find?_some dst
+      have who := List.find?_some actor
+      simp at closed key who
+      simp [key.2] at auth
+      refine ⟨closed.1,closed.2,
+        ⟨row,List.mem_of_find?_eq_some dst,key.1,key.2,?_⟩,
+        r,List.mem_of_find?_eq_some actor,who,auth⟩
+      repeat' first | contradiction | split at h
+      all_goals exact congrArg Prod.fst (Except.ok.inj h)
 
 end SQLean.SchemaMoveContract

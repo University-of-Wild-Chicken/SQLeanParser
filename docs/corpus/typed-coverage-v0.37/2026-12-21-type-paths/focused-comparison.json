@@ -1,0 +1,225 @@
+{
+  "afterParserSha256": "0426e27793da1070fec88f39965dfac3bf02d1bb63542537417833752888b41c",
+  "beforeParserSha256": "abbee819ebc52b22b1348feddeaf263086df965abf96b05438140ab622715485",
+  "checks": {
+    "partial_privileges": {
+      "after": {
+        "invalid": 1699,
+        "unsupported": 346,
+        "valid": 756
+      },
+      "baselineObservations": [
+        "ACL projection precedence {'objectOwners': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'renameState': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'catalogObjects': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1})}",
+        "ACL projection restricted {'objectOwners': Counter({'42501': 2, '0A000': 1}), 'renameState': Counter({'42501': 2, '0A000': 1}), 'catalogObjects': Counter({'42501': 2, '0A000': 1})}",
+        "ACL projection absent {'objectOwners': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'renameState': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4})}",
+        "ACL projection main {'objectOwners': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4})}",
+        "ACL projection sequence {'objectOwners': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'renameState': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'catalogObjects': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4})}",
+        "ACL projection reader {'objectOwners': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4})}",
+        "Role projection absent {'renameState': Counter({'42704': 421, 'deferred': 26, '00000': 2}), 'catalogObjects': Counter({'42704': 421, 'deferred': 26, '00000': 2})}",
+        "Role projection installed {'renameState': Counter({'00000': 259, '42501': 130}), 'catalogObjects': Counter({'00000': 259, '42501': 130})}"
+      ],
+      "before": {
+        "invalid": 1675,
+        "unsupported": 370,
+        "valid": 756
+      },
+      "candidateObservations": [
+        "ACL projection precedence {'objectOwners': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'renameState': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'catalogObjects': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1})}",
+        "ACL projection restricted {'objectOwners': Counter({'42501': 2, '0A000': 1}), 'renameState': Counter({'42501': 2, '0A000': 1}), 'catalogObjects': Counter({'42501': 2, '0A000': 1})}",
+        "ACL projection absent {'objectOwners': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'renameState': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4})}",
+        "ACL projection main {'objectOwners': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4})}",
+        "ACL projection sequence {'objectOwners': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'renameState': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'catalogObjects': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4})}",
+        "ACL projection reader {'objectOwners': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4})}",
+        "Role projection absent {'renameState': Counter({'42704': 421, 'deferred': 26, '00000': 2}), 'catalogObjects': Counter({'42704': 421, 'deferred': 26, '00000': 2})}",
+        "Role projection installed {'renameState': Counter({'00000': 259, '42501': 130}), 'catalogObjects': Counter({'00000': 259, '42501': 130})}"
+      ],
+      "priorScriptSha256": "5d9049326853490acdd220e71b521c12a9d8eb7b31a8c66a8ebad2af51606780",
+      "readerDenials": [
+        3187,
+        3196,
+        3213,
+        3223,
+        3241,
+        3251,
+        3294,
+        3302
+      ],
+      "resolved": 24,
+      "script": "scripts/check_partial_privileges_cli.py",
+      "scriptSha256": "2f2038aa598473b19b36826836316327fcd47bd07dadf45059ad39fd9ba6ecc1"
+    },
+    "plpgsql_range": {
+      "after": {
+        "invalid": 148,
+        "unsupported": 0,
+        "valid": 121
+      },
+      "baselineObservations": [
+        "PL/pgSQL FROM pairs 269 {'00000': 121, '22000': 3, '22003': 6, '42601': 49, '42704': 11, '42804': 24, '42883': 36, '42P10': 19}"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 269,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL FROM pairs 269 {'00000': 121, '22000': 3, '22003': 6, '42601': 49, '42704': 11, '42804': 24, '42883': 36, '42P10': 19}"
+      ],
+      "native": {
+        "00000": 121,
+        "22000": 3,
+        "22003": 6,
+        "42601": 49,
+        "42704": 11,
+        "42804": 24,
+        "42883": 36,
+        "42P10": 19
+      },
+      "resolved": 269,
+      "script": "scripts/check_plpgsql_range_cli.py",
+      "scriptSha256": "78fffd05fea86064546037a36a4cb89b7d32229ff41fe1aaec7d8d3d803226de"
+    },
+    "polymorphic_targets": {
+      "after": {
+        "invalid": 397,
+        "unsupported": 0,
+        "valid": 778
+      },
+      "baselineObservations": [
+        "SQL targets 1175 {'00000': 778, '42704': 4, '42804': 43, '42883': 349, '54023': 1} 24aab519cfa5aadfe7109309d094ae14b91aebee7448254db6bad3c1147cd542"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1175,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL targets 1175 {'00000': 778, '42704': 4, '42804': 43, '42883': 349, '54023': 1} 24aab519cfa5aadfe7109309d094ae14b91aebee7448254db6bad3c1147cd542"
+      ],
+      "native": {
+        "00000": 778,
+        "42704": 4,
+        "42804": 43,
+        "42883": 349,
+        "54023": 1
+      },
+      "resolved": 1175,
+      "script": "scripts/check_polymorphic_targets_cli.py",
+      "scriptSha256": "0d29d8a909ecc3a47067fee3428ad443aded688801f8abe6420e32aa6fff152a"
+    },
+    "privilege_authority": {
+      "after": {
+        "invalid": 315,
+        "unsupported": 0,
+        "valid": 501
+      },
+      "baselineObservations": [
+        "Privilege authority 816 {'00000': 501, '0LP01': 111, '42501': 204} 78"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 816,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Privilege authority 816 {'00000': 501, '0LP01': 111, '42501': 204} 78"
+      ],
+      "native": {
+        "00000": 501,
+        "0LP01": 111,
+        "42501": 204
+      },
+      "resolved": 816,
+      "script": "scripts/check_privilege_authority_cli.py",
+      "scriptSha256": "3eb7ae723f3a0a60277bd8018b0e1a2409e8812c35d97e21cebf547f03ee39ea"
+    },
+    "type_paths": {
+      "after": {
+        "invalid": 596,
+        "unsupported": 6,
+        "valid": 432
+      },
+      "baselineObservations": [
+        "Type ownership 240 {'00000': 60, '42501': 60, '42704': 48, '42809': 72}",
+        "Type path controls passed",
+        "Type comments 96 {'00000': 26, '42501': 26, '42704': 16, '42809': 28}",
+        "Type paths {'00000': 3, '42704': 346} {'00000': 349}"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1034,
+        "valid": 0
+      },
+      "byContext": {
+        "comments": {
+          "after": {
+            "invalid": 70,
+            "unsupported": 0,
+            "valid": 26
+          },
+          "native": {
+            "00000": 26,
+            "42501": 26,
+            "42704": 16,
+            "42809": 28
+          }
+        },
+        "owners": {
+          "after": {
+            "invalid": 180,
+            "unsupported": 6,
+            "valid": 54
+          },
+          "native": {
+            "00000": 60,
+            "42501": 60,
+            "42704": 48,
+            "42809": 72
+          }
+        },
+        "populated": {
+          "after": {
+            "invalid": 0,
+            "unsupported": 0,
+            "valid": 349
+          },
+          "native": {
+            "00000": 349
+          }
+        },
+        "vacant": {
+          "after": {
+            "invalid": 346,
+            "unsupported": 0,
+            "valid": 3
+          },
+          "native": {
+            "00000": 3,
+            "42704": 346
+          }
+        }
+      },
+      "candidateObservations": [
+        "Type ownership 240 {'00000': 60, '42501': 60, '42704': 48, '42809': 72}",
+        "Type path controls passed",
+        "Type comments 96 {'00000': 26, '42501': 26, '42704': 16, '42809': 28}",
+        "Type paths {'00000': 3, '42704': 346} {'00000': 349}"
+      ],
+      "native": {
+        "00000": 438,
+        "42501": 86,
+        "42704": 410,
+        "42809": 100
+      },
+      "resolved": 1028,
+      "script": "scripts/check_type_paths_cli.py",
+      "scriptSha256": "86e2e9199656ea9dff48be2a352dc643b484045ebcf58d80d7822ab750c974d2"
+    }
+  },
+  "netReduction": 3312,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 3312,
+  "scope": "Five paired checks. Additional controls and initial database body counts are separate.",
+  "unit": "One statement, type reference or call per supplied test context. Original and canonical spellings count together. Inputs may recur across contexts."
+}

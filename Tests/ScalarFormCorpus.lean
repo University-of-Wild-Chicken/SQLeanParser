@@ -11,6 +11,127 @@ Runtime values and PostgreSQL's native output types are checked separately by
 the native corpus runner; these tests do not imply execution success. -/
 namespace SQLean.Tests
 
+section FixedScalarCalls
+open SelectContract
+
+-- Neither branch of the fixed catalog lookup can invent a signature.
+-- Known inputs agree by OID and unknown positions bind only to text.
+example {name : String} {args : List ScalarInput} {row : ExactBuiltin}
+    (h : ((resolveExactBuiltin name args).orElse fun _ => resolvePreferredTextBuiltin name args) = some row) :
+    row ∈ exactBuiltinCatalog name ∧
+      (exactBuiltinInputs args = some row.inputs ∨ KnownOrTextInputs args row.inputs) := by
+  cases exactMatch : resolveExactBuiltin name args with
+  | none =>
+    have selected : resolvePreferredTextBuiltin name args = some row := by
+      simpa [exactMatch, Option.orElse] using h
+    obtain ⟨member, inputs⟩ := resolvePreferredTextBuiltin_sound selected
+    exact ⟨member, .inr inputs⟩
+  | some fact =>
+    have equal : fact = row := by simpa [exactMatch, Option.orElse] using h
+    subst fact
+    obtain ⟨member, inputs⟩ := resolveExactBuiltin_sound exactMatch
+    exact ⟨member, .inl inputs⟩
+
+private def markedScalar (name : String) (n : Nat) : Advanced.PgScalarForm :=
+  .quantifiedCall .variadic ["pg_catalog", name] (List.replicate n none) []
+
+#guard pgFormSelection (markedScalar "abs" 1) [.known ⟨.int64,false⟩] [none] matches
+  .ok ⟨[.int64],⟨.int64,false⟩⟩
+#guard pgFormSelection (markedScalar "trunc" 1) [.unknown true] [none] matches
+  .error (.inputFailure "42725")
+#guard pgFormSelection (markedScalar "mod" 2) [.unknown false,.unknown false] [some "1",some "3"] matches
+  .error (.inputFailure "42725")
+#guard callSignature ["trunc"] [.known ⟨.catalogAtom .macaddr8,true⟩] ==
+  some ⟨.catalogAtom .macaddr8,true⟩
+#guard pgFormSelection (markedScalar "repeat" 2) [.unknown false,.unknown false] [some "a",some "bad"] matches
+  .error (.inputFailure "22P02")
+#guard pgFormSelection (markedScalar "sha256" 1) [.known ⟨.bytea,true⟩] [none] matches
+  .ok ⟨[.bytea],⟨.bytea,true⟩⟩
+#guard pgFormSelection (markedScalar "starts_with" 2) [.unknown false,.known ⟨.text,false⟩] [some "a",none] matches
+  .ok ⟨[.text,.text],⟨.bool,true⟩⟩
+#guard pgFormSelection (markedScalar "sha256" 1) [.known ⟨.bool,false⟩] [none] matches
+  .error .unsupported
+#guard pgFormSelection (markedScalar "sin" 1) [.known ⟨.int32,false⟩] [none] matches
+  .ok ⟨[.doublePrecision],⟨.doublePrecision,true⟩⟩
+#guard pgFormSelection (markedScalar "log10" 1) [.known ⟨.numeric [6,1],false⟩] [none] matches
+  .ok ⟨[.numeric []],⟨.numeric [],true⟩⟩
+#guard pgFormSelection (markedScalar "log10" 1) [.unknown false] [some "bad"] matches
+  .error (.inputFailure "22P02")
+#guard pgFormSelection (markedScalar "to_char" 2) [.unknown true,.known ⟨.bool,false⟩] [none,none] matches
+  .error (.inputFailure "42883")
+#guard pgFormSelection (markedScalar "to_char" 2) [.unknown true,.unknown false] [none,some "99"] matches
+  .error (.inputFailure "42725")
+
+-- The result type of every to_char overload is text. Check the selected
+-- input types too, so a wrong date/time or numeric preference is visible.
+private def formatInput (arg : ScalarType) : Option (List ScalarType) :=
+  (scalarCallOverload "to_char" [.known ⟨arg,true⟩,.known ⟨.varchar [4],false⟩]).map (·.inputs)
+
+#guard formatInput .smallInt == some [.doublePrecision,.text]
+#guard formatInput .int32 == some [.int32,.text]
+#guard formatInput (.numeric [8,2]) == some [.numeric [],.text]
+#guard formatInput .date == some [.timestampTZ [],.text]
+#guard formatInput (.timestamp [3]) == some [.timestamp [],.text]
+#guard formatInput (.time []) == some [.interval [],.text]
+#guard formatInput .text == none
+
+-- Unknown NULL can use a sole declared type, even NAME with its C
+-- collation. A non-NULL string or an overloaded arity needs other rules.
+#guard (resolveNullableBuiltin "convert_from" [.unknown true,.unknown true]).map (·.inputs) ==
+  some [.bytea,.name]
+#guard (resolveNullableBuiltin "convert_from" [.unknown false,.unknown true]).isNone
+#guard (resolveNullableBuiltin "to_hex" [.unknown true]).isNone
+#guard (resolveNullableBuiltin "quote_literal" [.unknown true]).isNone
+#guard (generatedCallOverload "quote_literal" [.known ⟨.catalogAtom .internalChar,false⟩]).isNone
+
+-- Map the pg_type column names in the native overload fixture directly
+-- to argument identities. The statistics types enter through bound fields.
+private def fixtureBase (name : String) : IO ScalarType := do
+  match name with
+  | "oid" => return .catalogAtom .oid
+  | "xid" => return .catalogAtom .xid
+  | "pg_dependencies" => return .catalogAtom .pgDependencies
+  | "pg_ndistinct" => return .catalogAtom .pgNdistinct
+  | "pg_mcv_list" => return .catalogAtom .pgMcvList
+  | _ =>
+    let some t := expressionScalarType ⟨.named (some "pg_catalog") name,[]⟩
+      | throw (IO.userError s!"Missing built-in scalar type {name}")
+    return t
+
+private def fixtureScalar (name : String) : IO ScalarType := do
+  if name.startsWith "_" then return (← fixtureBase (name.drop 1).toString).asArray
+  fixtureBase name
+
+private def implicitCallFixtureTests (fixture : String) (count : Nat) : IO Unit := do
+  let data ← IO.FS.readFile s!"fixtures/functions/{fixture}.tsv"
+  let header :: rows := data.trimAscii.toString.splitOn "\n"
+    | throw (IO.userError "Empty scalar coercion fixture")
+  SQLean.Tests.assert (header == "name\targuments\tselectedInputs\tresult\toid" && rows.length == count)
+    s!"Changed scalar coercion fixture {fixture}"
+  for row in rows do
+    let [name,actual,formals,output,oid] := row.splitOn "\t"
+      | throw (IO.userError s!"Malformed scalar case {row}")
+    let args ← (actual.splitOn ",").mapM fun t => do
+      if t == "?" then return ScalarInput.unknown true
+      return ScalarInput.known ⟨← fixtureScalar t,true⟩
+    let marked := pgFormSelection (markedScalar name args.length) args (args.map fun _ => none)
+    if oid == "-" then
+      SQLean.Tests.assert (formals == "-" && output == "-" && (scalarCallOverload name args).isNone &&
+        (stockCallFailure? [name] args).any (·.1 == "42725") &&
+        (marked matches .error (.inputFailure "42725"))) s!"Missing ambiguity for {row}"
+      continue
+    let expected : FunctionOverload := ⟨← (formals.splitOn ",").mapM fixtureScalar, ← fixtureScalar output⟩
+    let idMatches := if name == "to_date" then oid == "1780" else
+      (catalogCallFacts name args).any fun f => some f.oid == oid.toNat? &&
+        f.inputs == expected.inputs && f.output == expected.output
+    SQLean.Tests.assert (idMatches && scalarCallOverload name args == some expected)
+      s!"Wrong ordinary overload for {row}"
+    let .ok selected := marked
+      | throw (IO.userError s!"No marked overload for {row}")
+    SQLean.Tests.assert (selected.inputs == expected.inputs && selected.result.base == expected.output)
+      s!"Wrong marked overload for {row}"
+end FixedScalarCalls
+
 private def scalarLabel : SelectContract.ScalarType → String
   | .int32 => "int32"
   | .text => "text"
@@ -53,7 +174,7 @@ private def signatureFixtureTests : IO Unit := do
   let expected := SelectContract.functionNames.flatMap fun name =>
     (SelectContract.functionCatalog name).map fun signature =>
       (name, signature.inputs.map label, label signature.output)
-  SQLean.Tests.assert (actual.length == 100 && actual == expected)
+  SQLean.Tests.assert (actual.length == 102 && actual == expected)
     "native signature fixture differs from the normative function inventory"
 
 private def scalarFormCategoryTests (category : String) : IO Nat := do
@@ -106,6 +227,10 @@ private def scalarFormCategoryTests (category : String) : IO Nat := do
 /-- Both fixed factors must receive all 50 complete static certificates. -/
 def scalarFormCorpusTests : IO Nat := do
   signatureFixtureTests
+  implicitCallFixtureTests "implicit_calls" 657
+  implicitCallFixtureTests "catalog_coercions" 14824
+  implicitCallFixtureTests "catalog_nulls" 3439
+  implicitCallFixtureTests "catalog_mixed_nulls" 5536
   let functions ← scalarFormCategoryTests "functions"
   let conditional ← scalarFormCategoryTests "conditional"
   pure (functions + conditional)

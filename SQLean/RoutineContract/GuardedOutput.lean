@@ -68,12 +68,16 @@ private def generator (r : Routine) (src : Advanced.From) : Option (Name × Name
       i < 2147483648 && j < 2147483648 && (inputShape r (.parameter p) matches some (.array _)) &&
       (inputShape r (.parameter q) matches some (.array _)))
   | _, _ => none
+  -- PostgreSQL clips identifiers on a character boundary at 63 bytes.
+  -- Compare names only when clipping cannot introduce a shadowing column.
+  guard (exactIdentifier alias && exactIdentifier col)
   guard (!(inputArgs r).any (fun a => a.name == some alias || a.name == some col))
   return (alias,col)
 
 def scoped? (r : Routine) : Option (List Name × List Advanced.SelectItem) := do
   guard (signatureNamesValid r && !r.arguments.isEmpty &&
     r.typeColumns.isEmpty && r.writtenTypes.isEmpty && hasPolySignature r)
+  guard ((inputArgs r).all fun a => a.name.all exactIdentifier)
   let .quoted [.query ⟨.select ⟨items,src,none,[],none,false,[]⟩,
           [],false,[],limit,none,[],false⟩] := r.body | none
   guard (limit.isNone || (limit matches some (.literal (.int 1))))

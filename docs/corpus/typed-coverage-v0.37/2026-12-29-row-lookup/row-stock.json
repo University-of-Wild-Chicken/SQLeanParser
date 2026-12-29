@@ -1,0 +1,374 @@
+{
+  "candidates": {
+    "any_out": {
+      "aggregate": null,
+      "declaredResult": 2275,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 2295,
+      "variadic": 0
+    },
+    "any_value": {
+      "aggregate": "n",
+      "declaredResult": 2283,
+      "effectiveInput": 2283,
+      "kind": "a",
+      "oid": 6291,
+      "variadic": 0
+    },
+    "anycompatible_out": {
+      "aggregate": null,
+      "declaredResult": 2275,
+      "effectiveInput": 5077,
+      "kind": "f",
+      "oid": 5087,
+      "variadic": 0
+    },
+    "anycompatiblenonarray_out": {
+      "aggregate": null,
+      "declaredResult": 2275,
+      "effectiveInput": 5079,
+      "kind": "f",
+      "oid": 5093,
+      "variadic": 0
+    },
+    "anyelement_out": {
+      "aggregate": null,
+      "declaredResult": 2275,
+      "effectiveInput": 2283,
+      "kind": "f",
+      "oid": 2313,
+      "variadic": 0
+    },
+    "anynonarray_out": {
+      "aggregate": null,
+      "declaredResult": 2275,
+      "effectiveInput": 2776,
+      "kind": "f",
+      "oid": 2778,
+      "variadic": 0
+    },
+    "array_agg": {
+      "aggregate": "n",
+      "declaredResult": 2277,
+      "effectiveInput": 2776,
+      "kind": "a",
+      "oid": 2335,
+      "variadic": 0
+    },
+    "concat": {
+      "aggregate": null,
+      "declaredResult": 25,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 3058,
+      "variadic": 2276
+    },
+    "count": {
+      "aggregate": "n",
+      "declaredResult": 20,
+      "effectiveInput": 2276,
+      "kind": "a",
+      "oid": 2147,
+      "variadic": 0
+    },
+    "cume_dist": {
+      "aggregate": "h",
+      "declaredResult": 701,
+      "effectiveInput": 2276,
+      "kind": "a",
+      "oid": 3990,
+      "variadic": 2276
+    },
+    "dense_rank": {
+      "aggregate": "h",
+      "declaredResult": 20,
+      "effectiveInput": 2276,
+      "kind": "a",
+      "oid": 3992,
+      "variadic": 2276
+    },
+    "first_value": {
+      "aggregate": null,
+      "declaredResult": 2283,
+      "effectiveInput": 2283,
+      "kind": "w",
+      "oid": 3112,
+      "variadic": 0
+    },
+    "hash_record": {
+      "aggregate": null,
+      "declaredResult": 23,
+      "effectiveInput": 2249,
+      "kind": "f",
+      "oid": 6192,
+      "variadic": 0
+    },
+    "json_agg": {
+      "aggregate": "n",
+      "declaredResult": 114,
+      "effectiveInput": 2283,
+      "kind": "a",
+      "oid": 3175,
+      "variadic": 0
+    },
+    "json_agg_strict": {
+      "aggregate": "n",
+      "declaredResult": 114,
+      "effectiveInput": 2283,
+      "kind": "a",
+      "oid": 6276,
+      "variadic": 0
+    },
+    "json_build_array": {
+      "aggregate": null,
+      "declaredResult": 114,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 3198,
+      "variadic": 2276
+    },
+    "json_build_object": {
+      "aggregate": null,
+      "declaredResult": 114,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 3200,
+      "variadic": 2276
+    },
+    "jsonb_agg": {
+      "aggregate": "n",
+      "declaredResult": 3802,
+      "effectiveInput": 2283,
+      "kind": "a",
+      "oid": 3267,
+      "variadic": 0
+    },
+    "jsonb_agg_strict": {
+      "aggregate": "n",
+      "declaredResult": 3802,
+      "effectiveInput": 2283,
+      "kind": "a",
+      "oid": 6284,
+      "variadic": 0
+    },
+    "jsonb_build_array": {
+      "aggregate": null,
+      "declaredResult": 3802,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 3271,
+      "variadic": 2276
+    },
+    "jsonb_build_object": {
+      "aggregate": null,
+      "declaredResult": 3802,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 3273,
+      "variadic": 2276
+    },
+    "lag": {
+      "aggregate": null,
+      "declaredResult": 2283,
+      "effectiveInput": 2283,
+      "kind": "w",
+      "oid": 3106,
+      "variadic": 0
+    },
+    "last_value": {
+      "aggregate": null,
+      "declaredResult": 2283,
+      "effectiveInput": 2283,
+      "kind": "w",
+      "oid": 3113,
+      "variadic": 0
+    },
+    "lead": {
+      "aggregate": null,
+      "declaredResult": 2283,
+      "effectiveInput": 2283,
+      "kind": "w",
+      "oid": 3109,
+      "variadic": 0
+    },
+    "mode": {
+      "aggregate": "o",
+      "declaredResult": 2283,
+      "effectiveInput": 2283,
+      "kind": "a",
+      "oid": 3984,
+      "variadic": 0
+    },
+    "num_nonnulls": {
+      "aggregate": null,
+      "declaredResult": 23,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 440,
+      "variadic": 2276
+    },
+    "num_nulls": {
+      "aggregate": null,
+      "declaredResult": 23,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 438,
+      "variadic": 2276
+    },
+    "percent_rank": {
+      "aggregate": "h",
+      "declaredResult": 701,
+      "effectiveInput": 2276,
+      "kind": "a",
+      "oid": 3988,
+      "variadic": 2276
+    },
+    "pg_collation_for": {
+      "aggregate": null,
+      "declaredResult": 25,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 3162,
+      "variadic": 0
+    },
+    "pg_column_compression": {
+      "aggregate": null,
+      "declaredResult": 25,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 2121,
+      "variadic": 0
+    },
+    "pg_column_size": {
+      "aggregate": null,
+      "declaredResult": 23,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 1269,
+      "variadic": 0
+    },
+    "pg_typeof": {
+      "aggregate": null,
+      "declaredResult": 2206,
+      "effectiveInput": 2276,
+      "kind": "f",
+      "oid": 1619,
+      "variadic": 0
+    },
+    "quote_literal": {
+      "aggregate": null,
+      "declaredResult": 25,
+      "effectiveInput": 2283,
+      "kind": "f",
+      "oid": 1285,
+      "variadic": 0
+    },
+    "quote_nullable": {
+      "aggregate": null,
+      "declaredResult": 25,
+      "effectiveInput": 2283,
+      "kind": "f",
+      "oid": 1290,
+      "variadic": 0
+    },
+    "rank": {
+      "aggregate": "h",
+      "declaredResult": 20,
+      "effectiveInput": 2276,
+      "kind": "a",
+      "oid": 3986,
+      "variadic": 2276
+    },
+    "record_out": {
+      "aggregate": null,
+      "declaredResult": 2275,
+      "effectiveInput": 2249,
+      "kind": "f",
+      "oid": 2291,
+      "variadic": 0
+    },
+    "record_send": {
+      "aggregate": null,
+      "declaredResult": 17,
+      "effectiveInput": 2249,
+      "kind": "f",
+      "oid": 2403,
+      "variadic": 0
+    },
+    "row_to_json": {
+      "aggregate": null,
+      "declaredResult": 114,
+      "effectiveInput": 2249,
+      "kind": "f",
+      "oid": 3155,
+      "variadic": 0
+    },
+    "to_json": {
+      "aggregate": null,
+      "declaredResult": 114,
+      "effectiveInput": 2283,
+      "kind": "f",
+      "oid": 3176,
+      "variadic": 0
+    },
+    "to_jsonb": {
+      "aggregate": null,
+      "declaredResult": 3802,
+      "effectiveInput": 2283,
+      "kind": "f",
+      "oid": 3787,
+      "variadic": 0
+    }
+  },
+  "candidatesSha256": "173f30b5064bb75b570a957ba244f8748c44143efea59ec0a8215760a348ef1c",
+  "castsSha256": "0991462b7794f8006966e513f5a10752bd0f73f9886db9ea8038254787b74c7e",
+  "defaultedSignatures": 30,
+  "generatedSha256": "4611453e092bb4c77b75a675629d2a1e0399bdb4a90a9d1e02cd98749c4a17bb",
+  "generatorSha256": "d4f5d6c84cff77d8574b65dedc1daa6da5754a0c2c984fd86d9469a158314a52",
+  "implicitCasts": 117,
+  "installedHandlers": 5,
+  "inventorySha256": "e22b0338f8adb4b131c0c1fb653c79b0e675a43403ed82111705af1d447bc907",
+  "kinds": {
+    "aggregate": 7,
+    "hypothetical": 4,
+    "ordered": 1,
+    "scalar": 24,
+    "window": 4
+  },
+  "missing": 2654,
+  "names": 2694,
+  "namesSha256": "5a0586faf04958408869a86621922d6f3bdb37c42a8d702f088d37d976483813",
+  "nativeChecks": 2694,
+  "nativeSha256": "11e7385b50cae257e836593e1320c689db43821883b9da1d188a4801bb8ea208",
+  "nativeStates": {
+    "00000": 31,
+    "42703": 2654,
+    "42809": 9
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "routineNamesSha256": "0b766414dc74f7056c3a0a9d8d98c07be8a97495d903334d3237d10afa05173b",
+  "rowInputTypes": {
+    "any": 2276,
+    "anycompatible": 5077,
+    "anycompatiblenonarray": 5079,
+    "anyelement": 2283,
+    "anynonarray": 2776,
+    "record": 2249
+  },
+  "rows": 3286,
+  "scalarGeneratorSha256": "feb4ba00370b08f5272f7220a4691d9664769b284a2fe6f1db4b4b367675b726",
+  "serverVersion": 160015,
+  "sources": {
+    "src/backend/catalog/system_functions.sql": "56b935b41d653a9dd7282b7d0871b37a4ecccd72bbfe03e79a89e05e0131347c",
+    "src/include/catalog/pg_proc.dat": "18399cd7414c40469e4e1786f69d70d75c4ffbe1bcf915825b24659f3231e5fd",
+    "src/include/catalog/pg_proc.h": "deb57a6965ed698dc4528de7252757d4fa11b646c3a7e84bea4222a3c5c5fbbe"
+  },
+  "stockSha256": "5785c0ac5d319e3c0e7a264d08a2a116c99c475a194342e9e22ad0718ae30c89",
+  "typesSha256": "c1cf4ef735e4884ef27e200140a0657738b17a927e3716d79740fb6dfd984655",
+  "unary": 1292,
+  "verifiedRows": 3286,
+  "verifiedTypes": 125,
+  "viewChecks": 31
+}

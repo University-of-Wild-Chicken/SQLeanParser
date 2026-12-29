@@ -1,0 +1,100 @@
+{
+  "assuranceChecks": 208,
+  "binarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "driverSha256": "7efed44bc3e2df60b43eb38c4022ae09ccdc56cb88f15993c452aaf795b29611",
+  "groups": {
+    "closed": 77,
+    "constructors": 2199,
+    "quantified": 1998
+  },
+  "inventoryControls": {
+    "assuranceChecks": 16,
+    "descriptions": {
+      "SELECT $1,ARRAY[$2]": [
+        [
+          25,
+          25
+        ],
+        [
+          [
+            "?column?",
+            25
+          ],
+          [
+            "array",
+            1009
+          ]
+        ]
+      ],
+      "SELECT ARRAY[$1]": [
+        [
+          25
+        ],
+        [
+          [
+            "array",
+            1009
+          ]
+        ]
+      ]
+    },
+    "nativeParseAttempts": 4
+  },
+  "nativeParseAttempts": 8548,
+  "nativeSha256": "b6739b01c9ba5f7818b95a33f52b43c01375a9465473f793285679612117bbec",
+  "pairs": 4274,
+  "pairsSha256": "71b2f97081261e121e91a1afc60808a0b502478e97b5601d9f07c0f30f3e9d68",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "1774aa23ff5143a374d96a178dffdfbad82dae61e6e878868b00e0f2cd5f40f8",
+  "profiles": {
+    "explicit": {
+      "assuranceChecks": 104,
+      "changes": {
+        "binding/invalid": 2337,
+        "binding/valid": 1236,
+        "deferred/invalid": 471,
+        "deferred/valid": 208,
+        "unchanged": 22
+      },
+      "comparisons": {
+        "descriptor": 1452,
+        "generic": 13,
+        "sqlstate": 2809
+      },
+      "priorReportsSha256": "c1ed6719c156d1d4026e2c8472d19be1dc0a7b78b3c8a221a26761cc1555e3ff",
+      "reportsSha256": "9072809246d832548d85801be8f315b7aa761c39a1712cadbd59254a7f605c01"
+    },
+    "fresh": {
+      "assuranceChecks": 104,
+      "changes": {
+        "binding/invalid": 2337,
+        "binding/valid": 1236,
+        "deferred/invalid": 471,
+        "deferred/valid": 208,
+        "unchanged": 22
+      },
+      "comparisons": {
+        "descriptor": 1452,
+        "generic": 13,
+        "sqlstate": 2809
+      },
+      "priorReportsSha256": "4b6f923486699162843e3ffd80853686f3ea6392d35589460f19a544dd40b9ab",
+      "reportsSha256": "ebaa415c3ab1374c3787362000b0a5fee6a2371e06adb3336f875cbde95d1797"
+    }
+  },
+  "richerReports": 4274,
+  "richerSha256": "34da33f68abb87d439e49e7c59cd4782c2a867ed28bba97a12b29a3a6a4db073",
+  "serverVersion": 160015,
+  "states": {
+    "00000": 1452,
+    "22P02": 361,
+    "42704": 36,
+    "42725": 14,
+    "42804": 175,
+    "42809": 180,
+    "42846": 72,
+    "42883": 1498,
+    "42P08": 54,
+    "42P18": 432
+  }
+}

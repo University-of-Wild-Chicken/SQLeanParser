@@ -1,0 +1,45 @@
+{
+  "binarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "contexts": 69326,
+  "distinctSourceSql": 34645,
+  "inputsSha256": "f324b253b4fe08f5a1ca15265b474196f62c6aa4a1439dd33a26bc6ba0d9db01",
+  "newInvalid": 380,
+  "newValid": 68938,
+  "overlap": {
+    "implicit": {
+      "nativeSha256": "bf6995f96be27bb0df3979a03796282ce75da89251b6531b88b180acb5676063",
+      "nativeStates": {
+        "00000": 1791,
+        "42725": 12
+      },
+      "priorReportsSha256": "0fc400830661f0f8c19fb70cb9c72d42441cde9a61e542d1d9e00e9835e93130",
+      "reportsSha256": "1e332e8f318a39abdc7c965662ea1f85c922a771413eaed34c44e369a4276da2",
+      "statuses": {
+        "invalid": 12,
+        "valid": 1791
+      },
+      "syntaxSha256": "3eaf01b9e428dc18b958d94789edc24067d3866cf347cb1eeb056a8ca1c4f201"
+    },
+    "publicFirst": {
+      "nativeSha256": "560bee1486fe94eee120c2a5225adb852de9041cc811fcae84f13df92f0b06a9",
+      "nativeStates": {
+        "00000": 1791,
+        "42725": 12
+      },
+      "priorReportsSha256": "0fc400830661f0f8c19fb70cb9c72d42441cde9a61e542d1d9e00e9835e93130",
+      "reportsSha256": "9804ebbf4e2ac13645512367677794124e6a387ea078349571b07b4a5427679d",
+      "statuses": {
+        "invalid": 12,
+        "valid": 1791
+      },
+      "syntaxSha256": "3eaf01b9e428dc18b958d94789edc24067d3866cf347cb1eeb056a8ca1c4f201"
+    }
+  },
+  "overlapPairs": 1803,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "programRegistryPairs": 34663,
+  "retainedInvalid": 4,
+  "retainedValid": 4,
+  "serverVersion": 160015
+}

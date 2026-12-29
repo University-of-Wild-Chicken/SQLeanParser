@@ -1,0 +1,3133 @@
+{
+  "schema": {
+    "tables": []
+  },
+  "priorSha256": "d27fbceeac7c2480f984c27474d645e573d9a92724d674e3c8349a810bf5ce42",
+  "currentSha256": "7759cd3b5f48d3950f4071a5541412e44c907d7e4d7ca44895a2a676d653bab5",
+  "sql": {
+    "declarations": 434,
+    "orderSha256": "fed164ad62f3274bd4506d3192b0a12a4be56d50e1f71249700c70c5cef6d86a",
+    "priorCounts": {
+      "invalid": 85,
+      "valid": 235,
+      "unsupported": 114
+    },
+    "currentCounts": {
+      "invalid": 85,
+      "valid": 251,
+      "unsupported": 98
+    },
+    "unchanged": 418,
+    "changed": [
+      {
+        "source": "src/test/regress/sql/create_function_sql.sql",
+        "line": 394,
+        "statement": 138,
+        "sqlSha256": "80afd1e0fd5e8f7220442b907b3f4aac865c0cc1e4f235f53fc50ffb3c74e391",
+        "canonicalSha256": "9184aa0638803315a916a42e4970c15d3b790fad7a995bd545e9af7d2e95a447",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "concat",
+                  [
+                    "append",
+                    [
+                      "input",
+                      2
+                    ],
+                    1
+                  ],
+                  [
+                    "append",
+                    [
+                      "input",
+                      2
+                    ],
+                    1
+                  ]
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyarray",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "anyarray"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": true,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "double_append",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Entered array edits require NULL, empty or one-dimensional arrays. No vectors or domains over arrays. Higher ranks need a separate runtime shape check.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "concat",
+                    [
+                      "append",
+                      [
+                        "input",
+                        2
+                      ],
+                      1
+                    ],
+                    [
+                      "append",
+                      [
+                        "input",
+                        2
+                      ],
+                      1
+                    ]
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyarray",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "anyarray"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": true,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "double_append",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anyarray",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "concat",
+                [
+                  "append",
+                  [
+                    "input",
+                    2
+                  ],
+                  1
+                ],
+                [
+                  "append",
+                  [
+                    "input",
+                    2
+                  ],
+                  1
+                ]
+              ]
+            ],
+            "outputs": [
+              "anyarray"
+            ],
+            "scope": "ordinary-vectors",
+            "setReturning": true,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 110,
+        "statement": 39,
+        "sqlSha256": "cc2860ed8cc925f596ec391e81b5a72565126c856335aab660cb26ffc9cca564",
+        "canonicalSha256": "63ef06ad8861b5134f2a03da8b8ad3ae7d86137406e6c06440b1c929dcc42292",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [
+              "x",
+              "y"
+            ],
+            "derivation": {
+              "operations": [
+                [
+                  "prepend",
+                  [
+                    "input",
+                    1
+                  ],
+                  2
+                ],
+                [
+                  "array",
+                  [
+                    "input",
+                    3
+                  ],
+                  [
+                    "input",
+                    4
+                  ]
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": "a",
+                "position": 1,
+                "type": "anyelement",
+                "variadic": false
+              },
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": "b",
+                "position": 2,
+                "type": "anyarray",
+                "variadic": false
+              },
+              {
+                "declared": "anycompatible",
+                "default": false,
+                "inout": false,
+                "name": "c",
+                "position": 3,
+                "type": "anycompatible",
+                "variadic": false
+              },
+              {
+                "declared": "anycompatible",
+                "default": false,
+                "inout": false,
+                "name": "d",
+                "position": 4,
+                "type": "anycompatible",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "common-type-coercions",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "anyarray",
+              "anycompatiblearray"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "polyf",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Entered array edits require NULL, empty or one-dimensional arrays. No vectors or domains over arrays. Higher ranks need a separate runtime shape check.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [
+                "x",
+                "y"
+              ],
+              "derivation": {
+                "operations": [
+                  [
+                    "prepend",
+                    [
+                      "input",
+                      1
+                    ],
+                    2
+                  ],
+                  [
+                    "array",
+                    [
+                      "input",
+                      3
+                    ],
+                    [
+                      "input",
+                      4
+                    ]
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": "a",
+                  "position": 1,
+                  "type": "anyelement",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": "b",
+                  "position": 2,
+                  "type": "anyarray",
+                  "variadic": false
+                },
+                {
+                  "declared": "anycompatible",
+                  "default": false,
+                  "inout": false,
+                  "name": "c",
+                  "position": 3,
+                  "type": "anycompatible",
+                  "variadic": false
+                },
+                {
+                  "declared": "anycompatible",
+                  "default": false,
+                  "inout": false,
+                  "name": "d",
+                  "position": 4,
+                  "type": "anycompatible",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "common-type-coercions",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "anyarray",
+                "anycompatiblearray"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "polyf",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anyelement",
+              "anyarray",
+              "anycompatible",
+              "anycompatible"
+            ],
+            "operations": [
+              [
+                "prepend",
+                [
+                  "input",
+                  1
+                ],
+                2
+              ],
+              [
+                "array",
+                [
+                  "input",
+                  3
+                ],
+                [
+                  "input",
+                  4
+                ]
+              ]
+            ],
+            "outputs": [
+              "anyarray",
+              "anycompatiblearray"
+            ],
+            "scope": "ordinary-vectors",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 223,
+        "statement": 71,
+        "sqlSha256": "52fa0e7a629837c5cc885346627ce9105856081257166da284c9ee6f2cafc878",
+        "canonicalSha256": "fd245b716df9c1341dbf027eadc912f3846bbe45c61fbd560a81781288d8afd5",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "append",
+                  [
+                    "input",
+                    2
+                  ],
+                  1
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyarray",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "anyarray"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "tfp",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Entered array edits require NULL, empty or one-dimensional arrays. No vectors or domains over arrays. Higher ranks need a separate runtime shape check.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "append",
+                    [
+                      "input",
+                      2
+                    ],
+                    1
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyarray",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "anyarray"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "tfp",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anyarray",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "append",
+                [
+                  "input",
+                  2
+                ],
+                1
+              ]
+            ],
+            "outputs": [
+              "anyarray"
+            ],
+            "scope": "ordinary-vectors",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 623,
+        "statement": 184,
+        "sqlSha256": "a3036ca4bcf75cb1ec8a6f8bdaf9e9a6eea2e07d7588f6aee6465e8bae6ac96a",
+        "canonicalSha256": "2974506cc62610b996019f04bf839e1e88fe1e585110fba64f07f4846bd9b030",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "append",
+                  [
+                    "input",
+                    2
+                  ],
+                  1
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyarray",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "anyarray"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "first_el_transfn",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Entered array edits require NULL, empty or one-dimensional arrays. No vectors or domains over arrays. Higher ranks need a separate runtime shape check.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "append",
+                    [
+                      "input",
+                      2
+                    ],
+                    1
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyarray",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "anyarray"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "first_el_transfn",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anyarray",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "append",
+                [
+                  "input",
+                  2
+                ],
+                1
+              ]
+            ],
+            "outputs": [
+              "anyarray"
+            ],
+            "scope": "ordinary-vectors",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 678,
+        "statement": 205,
+        "sqlSha256": "2a7421f30abe7b37c7d2024c47f91ed3eb42e4a1fbaa476ac5474279e5281bac",
+        "canonicalSha256": "1e787f77d78c935843513fc61f6c8c6cbd2def5d5fdd59caf0bfd37651160e6f",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "array_to_string",
+                  2,
+                  1
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyarray",
+                "variadic": true
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "packed-variadic",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "concat",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "array_to_string",
+                    2,
+                    1
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyarray",
+                  "variadic": true
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "packed-variadic",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "concat",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyarray"
+            ],
+            "operations": [
+              [
+                "array_to_string",
+                2,
+                1
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": true
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 690,
+        "statement": 211,
+        "sqlSha256": "5ae79dcf80b65328adca6c95cdfe6f3dfc57e9f3755f7bbe027bf437cc3a68fd",
+        "canonicalSha256": "f9b1625eee1a5437925d9b8543dda79f7caf738270df021dfb8ebb6a6fa03a2f",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "prepend",
+                  [
+                    "input",
+                    1
+                  ],
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyelement",
+                "variadic": false
+              },
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyarray",
+                "variadic": true
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "packed-variadic",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "anyarray"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "formarray",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Entered array edits require NULL, empty or one-dimensional arrays. No vectors or domains over arrays. Higher ranks need a separate runtime shape check.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "prepend",
+                    [
+                      "input",
+                      1
+                    ],
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyelement",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyarray",
+                  "variadic": true
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "packed-variadic",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "anyarray"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "formarray",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anyelement",
+              "anyarray"
+            ],
+            "operations": [
+              [
+                "prepend",
+                [
+                  "input",
+                  1
+                ],
+                2
+              ]
+            ],
+            "outputs": [
+              "anyarray"
+            ],
+            "scope": "ordinary-vectors",
+            "setReturning": false,
+            "strict": true
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 791,
+        "statement": 259,
+        "sqlSha256": "ad7950d1e3d5e93a7504f51156677d43c23c3734555c7fafc368fdc46009eaad",
+        "canonicalSha256": "2ff5c51f273bded1a794c35b04fcbdc80492d5a15d629858c55f21b0968c866f",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "prefixText",
+                  "Hello, ",
+                  1
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyelement",
+                "default": true,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "default-or-supplied",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "dfunc",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "prefixText",
+                    "Hello, ",
+                    1
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyelement",
+                  "default": true,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "default-or-supplied",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "dfunc",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "prefixText",
+                "Hello, ",
+                1
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/polymorphism.sql",
+        "line": 1028,
+        "statement": 373,
+        "sqlSha256": "b630022ba0002e7a819db99535a777e2b816ee0b8849dd57fe4f3ada91d16c99",
+        "canonicalSha256": "2c4d7ccc94453a2dd9d33b740757095ecf5ecada5d6dee77ba7cdcbccbfe66ea",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "concat",
+                  [
+                    "array",
+                    [
+                      "input",
+                      1
+                    ]
+                  ],
+                  [
+                    "input",
+                    2
+                  ]
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anycompatible",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anycompatible",
+                "variadic": false
+              },
+              {
+                "declared": "anycompatiblearray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anycompatiblearray",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "common-type-coercions",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "anycompatiblearray"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "anyctest",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Entered array edits require NULL, empty or one-dimensional arrays. No vectors or domains over arrays. Higher ranks need a separate runtime shape check.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "concat",
+                    [
+                      "array",
+                      [
+                        "input",
+                        1
+                      ]
+                    ],
+                    [
+                      "input",
+                      2
+                    ]
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anycompatible",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anycompatible",
+                  "variadic": false
+                },
+                {
+                  "declared": "anycompatiblearray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anycompatiblearray",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "common-type-coercions",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "anycompatiblearray"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "anyctest",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "anycompatible",
+              "anycompatiblearray"
+            ],
+            "operations": [
+              [
+                "concat",
+                [
+                  "array",
+                  [
+                    "input",
+                    1
+                  ]
+                ],
+                [
+                  "input",
+                  2
+                ]
+              ]
+            ],
+            "outputs": [
+              "anycompatiblearray"
+            ],
+            "scope": "ordinary-vectors",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/rangefuncs.sql",
+        "line": 532,
+        "statement": 308,
+        "sqlSha256": "8ac5fa4bcb9d4b0365d4ec19ad4b74b6d60d9460deff3c0bc060a0e294283eea",
+        "canonicalSha256": "6ddd06fe20fbb3cf69e38b9e4ca5acc419a1aaf1299f194fec839a033cded260",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": true,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "compatible": false,
+              "generatorColumns": [
+                "i"
+              ],
+              "operation": [
+                "indexed",
+                1
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyarray",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "caller-record-descriptor"
+            ],
+            "resultTypes": [
+              "integer",
+              "anyelement"
+            ],
+            "routineKind": "function",
+            "rule": "guarded",
+            "setReturning": true,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "array_to_set",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "The caller must supply an anonymous record descriptor with integer then the resolved scalar element, without type modifiers. Index bounds fit int4. Generated rows are unordered.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": true,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "compatible": false,
+                "generatorColumns": [
+                  "i"
+                ],
+                "operation": [
+                  "indexed",
+                  1
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyarray",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "caller-record-descriptor"
+              ],
+              "resultTypes": [
+                "integer",
+                "anyelement"
+              ],
+              "routineKind": "function",
+              "rule": "guarded",
+              "setReturning": true,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "array_to_set",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": true,
+            "inputs": [
+              "anyarray"
+            ],
+            "operations": [
+              [
+                "indexed",
+                1
+              ]
+            ],
+            "outputs": [
+              "integer",
+              "anyelement"
+            ],
+            "scope": "indexed-record",
+            "setReturning": true,
+            "strict": true
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/rangefuncs.sql",
+        "line": 550,
+        "statement": 315,
+        "sqlSha256": "8a193b76b0789a47c0ed6d658678c5e558bf81632a92cd1f90936d572284d3b1",
+        "canonicalSha256": "a97594589701c177a2c41ecc3036dbefefa2994fc8deaa4b2751ac2ebdcf4d66",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": true,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "compatible": false,
+              "generatorColumns": [
+                "i"
+              ],
+              "operation": [
+                "indexed",
+                1
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "anyarray",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "anyarray",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "caller-record-descriptor"
+            ],
+            "resultTypes": [
+              "integer",
+              "anyelement"
+            ],
+            "routineKind": "function",
+            "rule": "guarded",
+            "setReturning": true,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "array_to_set",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "The caller must supply an anonymous record descriptor with integer then the resolved scalar element, without type modifiers. Index bounds fit int4. Generated rows are unordered.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": true,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "compatible": false,
+                "generatorColumns": [
+                  "i"
+                ],
+                "operation": [
+                  "indexed",
+                  1
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "anyarray",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "anyarray",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "caller-record-descriptor"
+              ],
+              "resultTypes": [
+                "integer",
+                "anyelement"
+              ],
+              "routineKind": "function",
+              "rule": "guarded",
+              "setReturning": true,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "array_to_set",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": true,
+            "inputs": [
+              "anyarray"
+            ],
+            "operations": [
+              [
+                "indexed",
+                1
+              ]
+            ],
+            "outputs": [
+              "integer",
+              "anyelement"
+            ],
+            "scope": "indexed-record",
+            "setReturning": true,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/window.sql",
+        "line": 1551,
+        "statement": 303,
+        "sqlSha256": "32b65cf637f23f54dd31473214f2ffcc292c73276af360ac08d172bef3eb1199",
+        "canonicalSha256": "126ac1d6c2dfdd20683ca3ab3843c11be2be5f0f518a99114df495a0fdce150c",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "quote",
+                  1,
+                  "",
+                  "*",
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "logging_sfunc_nonstrict",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "quote",
+                    1,
+                    "",
+                    "*",
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "logging_sfunc_nonstrict",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "quote",
+                1,
+                "",
+                "*",
+                2
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/window.sql",
+        "line": 1555,
+        "statement": 304,
+        "sqlSha256": "4b940e3a140d48ceabde67c09ffaa549b34755c291961488679ba66435d4573f",
+        "canonicalSha256": "adc90e823b5d62d63cb43cbcce99e10d79cad6a6be6711bc9af33cf45d7b1d88",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "quote",
+                  1,
+                  "",
+                  "+",
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "logging_msfunc_nonstrict",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "quote",
+                    1,
+                    "",
+                    "+",
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "logging_msfunc_nonstrict",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "quote",
+                1,
+                "",
+                "+",
+                2
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/window.sql",
+        "line": 1559,
+        "statement": 305,
+        "sqlSha256": "7bcc93e8bf7f6973fdde23d437581409379bb8e8174de5f9bbe7e0a4fbdfba64",
+        "canonicalSha256": "b441cd7548f1dfab00a66ff73a8682464b0888db7aedb3645de05e12898464e6",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "quote",
+                  1,
+                  null,
+                  "-",
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "logging_minvfunc_nonstrict",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "quote",
+                    1,
+                    null,
+                    "-",
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "logging_minvfunc_nonstrict",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "quote",
+                1,
+                null,
+                "-",
+                2
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": false
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/window.sql",
+        "line": 1583,
+        "statement": 308,
+        "sqlSha256": "4a315be75f006b8598b152d438f3ed66b1f2bd49332935f16e7b6a90bd1f2c18",
+        "canonicalSha256": "56b607b2209c16a6a6eb2b9ada4a76ccf6098f446bfcd130891bdbac5d9c7a90",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "quote",
+                  1,
+                  null,
+                  "*",
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "logging_sfunc_strict",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "quote",
+                    1,
+                    null,
+                    "*",
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "logging_sfunc_strict",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "quote",
+                1,
+                null,
+                "*",
+                2
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": true
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/window.sql",
+        "line": 1587,
+        "statement": 309,
+        "sqlSha256": "8cc17592a5d30009d28d6ed707d7aa2b66e36f162707be1bb2549322b8b07310",
+        "canonicalSha256": "aca3255d2796defd9b3ddcb7c2c1337f029e08203ab47e5355e09f7145e09449",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "quote",
+                  1,
+                  null,
+                  "+",
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "logging_msfunc_strict",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "quote",
+                    1,
+                    null,
+                    "+",
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "logging_msfunc_strict",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "quote",
+                1,
+                null,
+                "+",
+                2
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": true
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/window.sql",
+        "line": 1591,
+        "statement": 310,
+        "sqlSha256": "2c610bde677cda0d5611c8f2b8892dc1c3a80d5759f394dec5a8c61e8f100432",
+        "canonicalSha256": "74b833b6d8dd3388041a5be6608401e8573db09f23b58bad2ac2ec37d6aff525",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "callerRecord": false,
+            "conditions": [
+              "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+              "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+            ],
+            "declaredOutputs": [],
+            "derivation": {
+              "operations": [
+                [
+                  "quote",
+                  1,
+                  null,
+                  "-",
+                  2
+                ]
+              ]
+            },
+            "inputs": [
+              {
+                "declared": "text",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 1,
+                "type": "text",
+                "variadic": false
+              },
+              {
+                "declared": "anyelement",
+                "default": false,
+                "inout": false,
+                "name": null,
+                "position": 2,
+                "type": "anyelement",
+                "variadic": false
+              }
+            ],
+            "kind": "polymorphic",
+            "obligations": [
+              "registered-declaration",
+              "resolved-input-types",
+              "simple-family-oid",
+              "stock-container-operations"
+            ],
+            "resultTypes": [
+              "text"
+            ],
+            "routineKind": "function",
+            "rule": "container",
+            "setReturning": false,
+            "specialization": {
+              "callerSupplied": false,
+              "inputOrder": "declaration",
+              "provenance": "resolved-declaration-slots",
+              "resolver": "invocationRoutine",
+              "routine": "logging_minvfunc_strict",
+              "schema": null,
+              "scope": "For every legal substitution satisfying the residual obligations."
+            },
+            "stage": "conditional-sql-body"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "The installed SQL function has a legal PostgreSQL 16.15 binding after defaults, coercions, variadic packing and argument evaluation. Scalar elements have ordinary stock array types. Stock operations are unshadowed, collations compatible, and bounds and sizes representable. STRICT can bypass entry.",
+            "Text casts and element output functions must succeed. A join displays non-NULL cells in storage order across all dimensions. An explicit NULL does not insert a default.",
+            "Registration, call resolution and execution are separate from this body judgment."
+          ],
+          "invocationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "routine_polymorphic_invocation",
+              "message": "Supply the invocation's positional input types"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-routine-body-v0.1",
+            "staticContract": {
+              "callerRecord": false,
+              "conditions": [
+                "The selected SQL declaration is installed and entered with a legal PostgreSQL 16.15 argument binding, scalar element types, stock array and range identities, compatible collations and the indicated stock operations.",
+                "Specialization uses resolved input types in declaration order after defaults, compatible coercions and variadic packing. Execution and the existence of a caller are outside the judgment."
+              ],
+              "declaredOutputs": [],
+              "derivation": {
+                "operations": [
+                  [
+                    "quote",
+                    1,
+                    null,
+                    "-",
+                    2
+                  ]
+                ]
+              },
+              "inputs": [
+                {
+                  "declared": "text",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 1,
+                  "type": "text",
+                  "variadic": false
+                },
+                {
+                  "declared": "anyelement",
+                  "default": false,
+                  "inout": false,
+                  "name": null,
+                  "position": 2,
+                  "type": "anyelement",
+                  "variadic": false
+                }
+              ],
+              "kind": "polymorphic",
+              "obligations": [
+                "registered-declaration",
+                "resolved-input-types",
+                "simple-family-oid",
+                "stock-container-operations"
+              ],
+              "resultTypes": [
+                "text"
+              ],
+              "routineKind": "function",
+              "rule": "container",
+              "setReturning": false,
+              "specialization": {
+                "callerSupplied": false,
+                "inputOrder": "declaration",
+                "provenance": "resolved-declaration-slots",
+                "resolver": "invocationRoutine",
+                "routine": "logging_minvfunc_strict",
+                "schema": null,
+                "scope": "For every legal substitution satisfying the residual obligations."
+              },
+              "stage": "conditional-sql-body"
+            },
+            "status": "unsupported"
+          },
+          "outputCollations": [],
+          "outputColumns": [],
+          "polymorphicFrames": {
+            "callerRecord": false,
+            "inputs": [
+              "text",
+              "anyelement"
+            ],
+            "operations": [
+              [
+                "quote",
+                1,
+                null,
+                "-",
+                2
+              ]
+            ],
+            "outputs": [
+              "text"
+            ],
+            "scope": "stock-text-conversions",
+            "setReturning": false,
+            "strict": true
+          },
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      }
+    ]
+  },
+  "plpgsql": {
+    "directDefinitionsAndBlocks": 585,
+    "excludedPsqlTemplates": 2,
+    "orderSha256": "b5b250e75cce18f541f953c8d3a0c85fe2b60f06b634c1ac797de17644038b6b",
+    "priorCounts": {
+      "valid": 219,
+      "unsupported": 204,
+      "invalid": 162
+    },
+    "currentCounts": {
+      "valid": 219,
+      "unsupported": 204,
+      "invalid": 162
+    },
+    "unchanged": 585,
+    "changed": []
+  }
+}

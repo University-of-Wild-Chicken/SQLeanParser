@@ -1,3 +1,4 @@
+import SQLean.RoutinePropertyContract.Estimate
 import SQLean.BackendEffectContract.Checker
 import SQLean.PostgresGrammar.Generated.Symbols
 import SQLean.BoundaryContract
@@ -400,6 +401,7 @@ private def resolveCollation? (path : List Name) : Option (Resolved CollationId)
     | _ => none
   if db != "postgres" then
     return .error ("0A000",s!"Cross-database reference to '{db}'")
+  if ns == "pg_temp" then return .error ("3F000","No temporary namespace has been allocated")
   if unknownSchema ns then return .error ("3F000",s!"Schema '{ns}' does not exist")
   guard (schemas.contains ns)
   if ns != "pg_catalog" || !collationNames.contains n then
@@ -423,6 +425,15 @@ private def integerRangeFailure? (raw : String) : Option String := do
   let before ← (String.ofList digits.dropLast).toNat?
   return if before > 214748364 then "22003" else "22P02"
 
+/-- float8in accepts nonzero subnormals. Compare a decimal input exactly
+with the two binary64 midpoints that round to zero and infinity. Unlike
+a real GUC, a tiny inexact value is allowed if its rounded value is nonzero. -/
+private def floatEdge? (raw : String) : Option Bool := do
+  let text := raw.trimAscii.toString
+  let token := if text.startsWith "+" || text.startsWith "-" then (text.drop 1).toString else text
+  let (n,d) ← RoutinePropertyContract.Estimate.decimal token
+  return n == 0 || (d < n * 2^1075 && n < d * (2^54 - 1) * 2^970)
+
 private def coerceString? (e : E) (input output : ScalarType) : Option (Resolved ScalarType) := do
   let (raw,path) ← untypedString? e
   if let some ns := path then
@@ -436,7 +447,10 @@ private def coerceString? (e : E) (input output : ScalarType) : Option (Resolved
     let first ← if input == .int32 && state == "22003" then integerRangeFailure? raw
       else some state
     return .error (first,"Invalid literal input for the inferred operand type")
-  | .outside => none
+  | .outside =>
+    guard (input == .doublePrecision)
+    if ← floatEdge? raw then return .ok output
+    return .error ("22003","The input rounds to zero or overflows double precision")
 
 /-- A derivation records which sign reaches the untyped literal first.
 All surrounding operators must themselves be unary signs. -/
@@ -496,8 +510,11 @@ keys as expressions, never as SQL92 ordinal constants. Restrict the
 projection to scalar literals and the contextual cases above. -/
 private def contextualLiterals? (q : Q) : Option Verdict := do
   let .select s := q.body | none
-  guard (q == {plainQuery s.items with orderBy := q.orderBy} &&
+  guard (q == {plainQuery s.items s.whereClause with orderBy := q.orderBy} &&
     !s.items.isEmpty && s.items.length ≤ 1664)
+  if let some predicate := s.whereClause then
+    let .column none n none := predicate | none
+    guard (plain n)
   let mut extended := !q.orderBy.isEmpty
   let mut output := []
   for i in s.items do
@@ -523,6 +540,11 @@ private def contextualLiterals? (q : Q) : Option Verdict := do
       match ← contextual? e with
       | .error (state,detail) => return .failure state detail
       | .ok t => output := item e a t :: output
+  -- WHERE cannot bind a select-list alias. Analyze the entire target
+  -- list first so an earlier input error wins over an absent column.
+  if s.whereClause.isSome then
+    guard extended
+    return .failure "42703" "The source-free WHERE clause cannot bind a column"
   for key in q.orderBy do
     let .basic _ := key.direction | none
     if let .error (state,detail) ← signedValue? key.expr then return .failure state detail
@@ -818,6 +840,37 @@ structure Decision where
   rule : String
   result : Verdict
 
+/-- A stock call can contain a timestamp that is valid only for some
+session offsets. Check literal casts in argument order and use UTC only
+for the unresolved timestamp bounds. Require an exact built-in overload
+so no implicit input conversion or user-defined call is assumed. -/
+private def utcCall? (e : E) (a : Option Name) : Option Verdict := do
+  let .call path args := e | none
+  let name ← builtinName path
+  let mut inputs := []
+  let mut boundary := false
+  for arg in args do
+    let .cast (.literal (.text raw)) target := arg | none
+    if named target "timestamptz" || target == ⟨.timestampTZ,[]⟩ then
+      if let some result := LiteralInput.utcTimestampLimit raw then
+        match result with
+        | .accepted =>
+          inputs := .known ⟨.timestampTZ [],false⟩ :: inputs
+          boundary := true
+          continue
+        | .refused code => return .failure code "Timestamp outside the UTC range"
+        | .outside => return ← none
+    let cert ← (checkCompleteExpr 256 .basicV37 [] .empty arg).toOption
+    guard cert.uses.isEmpty
+    let some ty := cert.type | none
+    guard (ty.base matches .interval _ | .date | .timestamp _ | .timestampTZ _)
+    inputs := .known ty :: inputs
+  guard boundary
+  let exact ← resolveExactBuiltin name inputs.reverse
+  let result ← callSignature path inputs.reverse
+  guard (result.base == exact.output && result.base.defaultCollation.isNone)
+  return projected e a result.base result.nullable
+
 private def single? (e : E) (a : Option Name) : Option Decision := do
   match e with
   | .subscript .. =>
@@ -839,6 +892,7 @@ private def single? (e : E) (a : Option Name) : Option Decision := do
   | .pgScalar (.modifiedCast ..) _ | .pgScalar (.modifiedTreat ..) _ =>
     return ⟨"written-type",← written? e⟩
   | .call .. =>
+    if let some v := utcCall? e a then return ⟨"utc-limit",v⟩
     if let some v := formatted? e a then return ⟨"formatted-aggregate",v⟩
     return ⟨"call-input",← routine? e⟩
   | _ => none
@@ -879,7 +933,9 @@ def check? (q : Q) : Option (Certificate q) :=
 def conditions (d : Decision) : List String :=
   ["Extended Parse and Describe with no supplied parameter OIDs, stock PostgreSQL 16.15 signatures and casts, UTF8, bootstrap privileges and default settings. Functions and statements are not executed."] ++
     match d.rule with
-    | "contextual-literals" => ["The current database is postgres and its deterministic pg_catalog ICU and libc collations match the pinned UTF8 inventory."]
+    | "contextual-literals" =>
+      ["The current database is postgres and its deterministic pg_catalog ICU and libc collations match the pinned UTF8 inventory."] ++
+      (if d.result matches .failure "3F000" "No temporary namespace has been allocated" then ["No temporary namespace has been allocated."] else [])
     | "collation-order" => ["The deterministic pg_catalog ICU and libc collations match the pinned UTF8 inventory."]
     | "contextual-float" => ["Use the C monetary locale."]
     | "utc-limit" => ["Use TimeZone UTC for the unzoned boundary clock."]

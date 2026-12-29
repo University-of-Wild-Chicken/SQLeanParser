@@ -1,0 +1,88 @@
+{
+  "allPairs": true,
+  "batchSize": 128,
+  "binarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "callsPerPath": 205147,
+  "contexts": 202630,
+  "directChecks": 3168,
+  "driverSha256": "2be802ccca955dd49e7871dac805e7e588d0d7845e18b848f732a0cf9a89e6f6",
+  "inventory": {
+    "childIdentities": 954,
+    "eligiblePairs": 99886,
+    "eligibleSlots": 1616,
+    "identities": 989,
+    "multiArgumentParents": 722,
+    "parentSlots": 1631,
+    "representedParents": 715
+  },
+  "inventorySha256": "77a8229701eba2f0da167d156129a1a63728b26fe817cc1a65aceb609f4ae6c0",
+  "nativeChecks": 405260,
+  "nativeSha256": "7520a49fed01d55d6de173bf30d6cbcada56d10f34435ca9658a11dd31f70d2e",
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "priorTypedChecks": 202630,
+  "profiles": {
+    "implicit": {
+      "decisions": {
+        "matched": 101315
+      },
+      "examples": {},
+      "priorReportsSha256": "d48628e1797e5becbdd473c498df9329ad8768845c57302680b6ab7d4c67db70",
+      "reasons": {},
+      "reportsSha256": "8605c502eb5a3b67e26d5ed00e03538200eeab42331433b819b8c1f8061fd355",
+      "shapes": {
+        "child/matched": 305,
+        "deep/matched": 715,
+        "pair/matched": 97965,
+        "siblings/matched": 714,
+        "slot/matched": 1616
+      },
+      "transitions": {
+        "deferred/matched": 101315
+      }
+    },
+    "publicFirst": {
+      "decisions": {
+        "matched": 101315
+      },
+      "examples": {},
+      "priorReportsSha256": "d48628e1797e5becbdd473c498df9329ad8768845c57302680b6ab7d4c67db70",
+      "reasons": {},
+      "reportsSha256": "b44394b1ca46e580827237d05d65bbc7ee4f55328edbfbf6256e4e5c43e01301",
+      "shapes": {
+        "child/matched": 305,
+        "deep/matched": 715,
+        "pair/matched": 97965,
+        "siblings/matched": 714,
+        "slot/matched": 1616
+      },
+      "transitions": {
+        "deferred/matched": 101315
+      }
+    }
+  },
+  "programs": 101315,
+  "rootTypeChanges": 100770,
+  "samplePrograms": 3350,
+  "sampleSha256": "ee40cee10109bbee7d1dfcfaee242181a03a9f24b456d6608fde3caee9955a49",
+  "serverVersion": 160015,
+  "shapes": {
+    "child": 305,
+    "deep": 715,
+    "pair": 97965,
+    "siblings": 714,
+    "slot": 1616
+  },
+  "sourcesSha256": "52a6912845412b4d115838294d7ef645ac6284897eaad30f74b2e228ef3d94b9",
+  "syntaxSha256": "59db6304d0d020a7de3049cff5c26ca4f25168ba44809a6ed042d4d2f0658bca",
+  "typedChecks": 405260
+}

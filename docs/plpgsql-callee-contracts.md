@@ -1,0 +1,28 @@
+# PL/pgSQL callees, casts and polling
+
+For 26 direct PostgreSQL 16.15 source statements (23 functions and three DO blocks), `{"tables":[]}` now gives a `staticContract` alongside the prior `unsupported` diagnostic. Fourteen describe the first callee lookup, two describe recursive invocations and one describes the float8 branch that may reach another function. The other nine cover two query input limits, three catalog lookups, a conversion handler, backend polling, an inline range argument and a row trigger. Function installation and inline compilation remain separate judgments. Original and canonical spellings count once per source location.
+
+| Program | Additional facts | Execution judgment |
+| --- | --- | --- |
+| First callee in a function | `routineInvocationArguments`, a public self definition in `routineRegistry` and `plpgsqlRoutineAbsence` | A complete negative lookup produces 42883. A selected exception handler can return a literal or inspect stacked diagnostics. |
+| JSON descent, integer countdown and guarded float8 calls | Actual arguments, a visible self definition when recursion is reached, and a closed negative lookup if the guarded callee is reached | Ordered traversal stops at a match or a reached invalid array (22023). Countdown preserves strict NULL propagation. The guarded base arm returns without lookup. |
+| Installed PL/pgSQL callees | Actual arguments and `plpgsqlCallStack` | Typed calls through context readers, handled exception diagnostics and an OUT field projection. |
+| `dblink.sql:144` and `privileges.sql:1288` | Complete absence of the reached callee. The trigger also needs a table, enabled BEFORE INSERT row binding, firing and depth one. | The range argument fails before dblink executes. The inline handler rethrows after reading empty detail. The trigger fails at PERFORM before it can return NULL. |
+| `_int.sql:80` and `ltree.sql:257` | `plpgsqlQueryType` with a complete search path and either an absent target or the extension's actual type and input function descriptor | Missing type (42704), left offset overflow (54000) or successful input. |
+| `test_extensions.sql:79`, `plpgsql.sql:3211` and `stats.sql:779` | Empty arguments and `plpgsqlTypeResolution` with `operation`, `name`, `complete` and `target` | A generated extension command, a composite cast followed by int4 assignment, or a table lookup followed by HOT-update polling. |
+| `conversion.sql:60` | Byte values and encoding arguments plus `plpgsqlConversionAttempts` | A missing function fails twice. An installed function either succeeds immediately or retries once and reports the unconverted suffix or escaping error. |
+| `postgres_fdw.sql:4212` | A pid, plus `plpgsqlBackendCounts` for a positive pid | The WHILE loop clears the snapshot once per matching observation and stops at the first zero. |
+
+For example, a positive pid observed twice before disappearing supplies three counts. The Lean stopping derivation identifies exactly two snapshot clears. NULL and nonpositive pids need no observations.
+
+```json
+{"tables": [], "routineInvocationArguments": [12345], "plpgsqlBackendCounts": [1, 1, 0]}
+```
+
+The call stack uses `searchPath: ["pg_catalog","public"]` and two to eight public CREATE FUNCTION strings in `definitions`, ordered from caller to callee. Lean checks the first definition against the source, enforces distinct names and matches the complete typed bodies. The context-reader path doubles an int4 argument. NULL propagates, and overflow (22003) suppresses the return notices. Two other paths catch division by zero or a structured RAISE and report the selected diagnostics. The field projection calls a two-OUT function inside a protected block. A true argument raises P0001, while false and NULL select the first or second OUT attribute by name. Context text, client delivery and resource failures remain external.
+
+The doubling DO blocks build a balanced AND expression and prepend a single operand and OR. Lean proves the item and byte counts and the offset bound. PostgreSQL stores a signed 16-bit relative offset. The [intarray parser](https://github.com/postgres/postgres/blob/REL_16_15/contrib/intarray/_int_bool.c#L463-L479) accepts −32768 after 14 doublings and rejects −65536 after 15. The [ltree parser](https://github.com/postgres/postgres/blob/REL_16_15/contrib/ltree/ltxtquery_io.c#L323-L339) rejects +32768 after 14. The native checks use intarray 1.5 and ltree 1.2 and include both adjacent successful boundaries.
+
+For the temporary namespace, the zero OID renders as `-` and causes 42601. With a live temporary namespace the command parses and an unavailable extension gives 0A000. Composite cases distinguish missing type, wrong arity and invalid int4 input at either a field or the final conversion. HOT polling stops at the first positive count or exhausts the bounded loop. Its observation trace, like the backend counts, is supplied by the caller. The conversion profile checks byte ranges, input and output descriptors, retry flags, lengths and reached results. The native test uses a private deterministic PL/pgSQL conversion fixture. The actual encoding conversion implementation is external.
+
+`scripts/check_plpgsql_callee_contracts_cli.py --local-bin PATH` pins the 26 source statements and five helper definitions in both spellings. Its 336 cases cover 146 native execution observations (80 successful and 66 failed), 52 open contracts and 138 controls through both assurance tiers and typed scripts. The 64 Lean guards in `Tests/PLCallContracts.lean` include malformed traces, offset boundaries, overflow and altered definitions.

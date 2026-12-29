@@ -1,4 +1,5 @@
 import SQLean.SelectContract.Spec
+import SQLean.ReplicationContract.Declaration
 
 /-! Database-local publication definitions and disconnected subscription changes.
 The publication relation inventory distinguishes permanent independent tables,
@@ -96,11 +97,45 @@ private def word (v : String) :=
 
 def connOK (v : String) := v.isEmpty || (v.startsWith "dbname=" && word (v.drop 7).toString)
 
-/-- A disabled subscription stores the original text. The optional second
-assignment is a single unquoted value. This is a lexical check only. -/
-def disconnectedConnOK (v : String) := connOK v || match v.splitOn " password=" with
-  | [db,value] => !db.isEmpty && connOK db && word value
-  | _ => false
+private def hostToken (s : String) : Bool :=
+  nameOK s && s.toList.all fun c => c.toNat < 128 && (c.isAlphanum || c == '_' || c == '-' || c == '.')
+
+/-- libpq replaces earlier host options with the last one. Accept simple
+unquoted repeated hosts only after validating each assignment. The public
+plan retains the option class, never the address. -/
+def connectionEndpoint? (c : String) : Option (Option String × Option Nat) := do
+  if c.isEmpty then return (none,none)
+  if c.contains ' ' then
+    let entries := c.splitOn " "
+    guard (entries.length ≤ 16 && entries.all fun entry =>
+      match entry.splitOn "=" with
+      | ["host",v] => hostToken v
+      | _ => false)
+    return (some "host",none)
+  let [key,v] := c.splitOn "=" | none
+  guard (nameOK v)
+  match key with
+  | "port" =>
+    guard (v.length ≤ 5 && v.toList.all Char.isDigit)
+    let p ← v.toNat?
+    guard (0 < p && p ≤ 65535)
+    return (some key,some p)
+  | "dbname" | "host" =>
+    guard (hostToken v)
+    return (some key,none)
+  | "requiressl" =>
+    guard (v == "0" || v == "1")
+    return (some key,none)
+  | _ => none
+
+/-- A disconnected subscription stores the original text. For endpoint
+options only the simple host and port forms are included. Parsing them
+does not try to resolve a host, open a socket or create a slot. -/
+def disconnectedConnOK (v : String) : Bool :=
+  connOK v || (connectionEndpoint? v).any (fun (k,_) => k == some "host" || k == some "port") ||
+    match v.splitOn " password=" with
+    | [db,value] => !db.isEmpty && connOK db && word value
+    | _ => false
 
 def wellFormed (s : State) : Bool :=
   nameOK s.actor && nameOK s.database && namesOK s.ownedRoles && s.ownedRoles.contains s.actor &&
@@ -129,12 +164,10 @@ abbrev Result := Except Error
 private def bad {α : Type} (code : String) : Result α := .error (.invalid code)
 private def gap {α : Type} (reason : String) : Result α := .error (.outside reason)
 
-private def optionBool (o : ReplicationOption) : Result Bool := match o.value.map String.toLower with
-  | none | some "true" | some "on" => .ok true
-  | some "1" => if o.integer then .ok true else bad "42601"
-  | some "false" | some "off" => .ok false
-  | some "0" => if o.integer then .ok false else bad "42601"
-  | _ => bad "42601"
+private def optionBool (o : ReplicationOption) : Result Bool :=
+  match Declaration.boolean o with
+  | some v => .ok v
+  | none => bad "42601"
 
 private def allowedOptions (names : List Name) (os : List ReplicationOption) : Result Unit := do
   unless os.all (fun o => !o.integer || o.value.any (fun v => v.toNat?.any (fun n => toString n == v))) do gap "Malformed integer option"
@@ -148,7 +181,9 @@ private def publishOptions (p : Publication) (opts : List ReplicationOption) : R
     let some v := o.value | bad "42601"
     -- Quoted identifier-list items have different case folding.
     if v.contains '"' then gap "Quoted publish action lists require identifier-list decoding"
-    let xs := if v.trimAscii.isEmpty then [] else (v.splitOn ",").map (·.trimAscii.toString.toLower)
+    -- PostgreSQL scanner_isspace also includes a form feed.
+    let unquoted := v.replace "\u000c" " "
+    let xs := if unquoted.trimAscii.isEmpty then [] else (unquoted.splitOn ",").map (·.trimAscii.toString.toLower)
     unless xs.all (["insert","update","delete","truncate"].contains ·) do bad "42601"
     return {old with
       insert := xs.contains "insert"
@@ -219,6 +254,12 @@ private def resolveMembers (s : State) (action : ReplicationMembershipEdit) (obj
   return (members,schemas)
 
 private def membership (s : State) (p : Publication) (a : ReplicationMembershipEdit) (objs : List PublicationObject) : Result Publication := do
+  -- PostgreSQL resolves explicit schema names before the FOR ALL TABLES
+  -- exclusion. Table lookup follows that exclusion.
+  if p.allTables && s.superuser then
+    for obj in objs do
+      if let .schema (some ns) := obj then
+        unless s.schemas.contains ns do bad "3F000"
   if p.allTables then bad "55000"
   if objs.isEmpty then gap "A membership change requires at least one object"
   let (ms,ns) ← resolveMembers s a objs
@@ -236,10 +277,13 @@ private def membership (s : State) (p : Publication) (a : ReplicationMembershipE
   if !next.schemas.isEmpty && next.members.any (fun m => !m.columns.isEmpty) then bad "22023"
   return next
 
-private def publication (s : State) (n : Name) (change : Publication → Result Publication) : Result State := do
+private def publicationLookup (s : State) (n : Name) : Result Publication := do
   let some p := s.publications.find? (·.name == n) | bad "42704"
   unless owns s p.owner do bad "42501"
-  let next ← change p
+  return p
+
+private def publication (s : State) (n : Name) (change : Publication → Result Publication) : Result State := do
+  let next ← change (← publicationLookup s n)
   return {s with publications := s.publications.map fun v => if v.name == n then next else v}
 
 private def slot (v : String) : Result (Option Name) := do
@@ -299,9 +343,12 @@ def slotConflict (os : List ReplicationOption) : Bool :=
   ["enabled","create_slot"].any (fun key =>
     !(os.any (fun o => o.name == key && o.value.map String.toLower == some "false")))
 
-private def createSubscription (s : State) (n c : String) (pubs : List Name) (os : List ReplicationOption) : Result State := do
+private def subscriptionAuthority (s : State) : Result Unit := do
   unless s.superuser || (s.mayCreateSubscription && s.databaseCreate) do bad "42501"
   unless s.superuser do gap "Nonsuperuser subscription connection password validation"
+
+private def createSubscription (s : State) (n c : String) (pubs : List Name) (os : List ReplicationOption) : Result State := do
+  subscriptionAuthority s
   let (extra,passwordRequired) ← localOptions os
   allowedOptions (["connect","enabled","create_slot","copy_data","slot_name","binary"] ++ extraNames) os
   if slotConflict os then bad "42601"
@@ -319,11 +366,14 @@ private def createSubscription (s : State) (n c : String) (pubs : List Name) (os
                                 binary, passwordRequired, localOptions := extra}
   return {s with subscriptions := s.subscriptions ++ [sub]}
 
-private def subscription (s : State) (n : Name) (change : Subscription → Result Subscription) : Result State := do
+private def subscriptionLookup (s : State) (n : Name) : Result Subscription := do
   let some sub := s.subscriptions.find? (·.name == n) | bad "42704"
   unless owns s sub.owner && (sub.passwordRequired || s.superuser) do bad "42501"
   unless s.superuser do gap "Nonsuperuser subscription changes require additional connection privilege metadata"
-  let next ← change sub
+  return sub
+
+private def subscription (s : State) (n : Name) (change : Subscription → Result Subscription) : Result State := do
+  let next ← change (← subscriptionLookup s n)
   return {s with subscriptions := s.subscriptions.map fun v => if v.name == n then next else v}
 
 private def hexWord? (word : String) : Option Nat := do
@@ -350,7 +400,7 @@ private def skipOptions (os : List ReplicationOption) : Result Nat := do
 
 private def subMembers (sub : Subscription) (a : ReplicationMembershipEdit) (pubs : List Name) (os : List ReplicationOption) : Result Subscription := do
   allowedOptions ["refresh","copy_data"] os
-  if (← selectOpt os "refresh" true) then gap "Refreshing requires publisher state"
+  let refresh ← selectOpt os "refresh" true
   let _ ← selectOpt os "copy_data" false
   valuesOK pubs
   let ns ← match a with
@@ -363,14 +413,20 @@ private def subMembers (sub : Subscription) (a : ReplicationMembershipEdit) (pub
       let kept := sub.publications.filter (!pubs.contains ·)
       if kept.isEmpty then bad "42P17"
       pure kept
+  if refresh then
+    if !sub.enabled then bad "55000"
+    gap "Refreshing requires publisher state"
   return {sub with publications := ns}
+
+private def publicationAuthority (s : State) (n : Name) (allTables : Bool) : Result Unit := do
+  unless nameOK n do gap "Publication name length"
+  unless s.superuser || s.databaseCreate do bad "42501"
+  if s.publications.any (·.name == n) then bad "42710"
+  if allTables && !s.superuser then bad "42501"
 
 private def catalogTransition (s : State) : ReplicationDDL → Result State
   | .publicationCreate n allTables objs os => do
-    unless nameOK n do gap "Publication name length"
-    unless s.superuser || s.databaseCreate do bad "42501"
-    if s.publications.any (·.name == n) then bad "42710"
-    if allTables && !s.superuser then bad "42501"
+    publicationAuthority s n allTables
     if allTables && !objs.isEmpty then gap "FOR ALL TABLES cannot include explicit objects"
     let p ← publishOptions {name := n, owner := s.actor, allTables} os
     -- ObjectsInPublicationToOids resolves every schema before OpenTableList.
@@ -385,6 +441,7 @@ private def catalogTransition (s : State) : ReplicationDDL → Result State
     unless connOK c do gap "This libpq connection string is outside the validated syntax"
     return {sub with connection := c}
   | .subscriptionEnabled n yes => subscription s n fun sub => do
+    if yes && sub.slotName.isNone then bad "55000"
     if yes then gap "Enabling a subscription schedules a replication worker"
     return {sub with enabled := false}
   | .subscriptionSkip n os => subscription s n fun sub => do
@@ -392,8 +449,9 @@ private def catalogTransition (s : State) : ReplicationDDL → Result State
     let some pos := sub.wal | gap "Supply the subscription skip and replication origin WAL positions"
     if lsn != 0 && lsn < pos.origin then bad "22023"
     return {sub with wal := some {pos with skip := lsn}}
-  | .subscriptionRefresh n _ => subscription s n fun _ =>
-      gap "REFRESH PUBLICATION requires connecting to the publisher"
+  | .subscriptionRefresh n _ => subscription s n fun sub => do
+    if !sub.enabled then bad "55000"
+    gap "REFRESH PUBLICATION requires connecting to the publisher"
   | .subscriptionMembers n a pubs os => subscription s n (subMembers · a pubs os)
   | .subscriptionOptions n os => subscription s n fun sub => do
     allowedOptions ["slot_name","binary"] os
@@ -414,8 +472,157 @@ def invalidObjectList : ReplicationDDL → Bool
     objs.any (fun o => o matches .invalidContinuation ..)
   | _ => false
 
+/-- A single unrecognized option, a bare nonempty libpq keyword and
+duplicate publication names have no successful local transition. The
+first SQLSTATE still depends on which catalog lookup runs first. -/
+inductive Defect where
+  | option | connection | publications | defaultFilter
+  | declaration (issue : Declaration.Issue)
+  deriving BEq, DecidableEq, Repr
+
+private def bareKeyword (info : String) : Bool :=
+  !info.isEmpty && info.toList.all (fun c => c.toNat < 128 && (c.isAlphanum || c == '_'))
+
+private def publicationKeys := ["publish","publish_via_partition_root"]
+private def subscriptionKeys :=
+  ["connect","enabled","create_slot","copy_data","slot_name","binary","refresh","synchronous_commit","lsn"] ++ extraNames
+
+private def unknown (keys : List Name) : List ReplicationOption → Bool
+  | [o] => nameOK o.name && !keys.contains o.name
+  | _ => false
+
+def defect : ReplicationDDL → Option Defect
+  | .publicationCreate _ _ [] os | .publicationOptions _ os =>
+    if unknown publicationKeys os then some .option else none
+  | .publicationMembers _ .add [.table _ [] (some .setToDefault)] => some .defaultFilter
+  | .subscriptionCreate _ c _ os =>
+    if unknown subscriptionKeys os then some .option
+    else if os.isEmpty && bareKeyword c then some .connection else none
+  | .subscriptionConnection _ c => if bareKeyword c then some .connection else none
+  | .subscriptionMembers _ _ ns os =>
+    if unknown subscriptionKeys os then some .option
+    else if !decide ns.Nodup && ns.all nameOK && os.isEmpty then some .publications else none
+  | .subscriptionOptions _ os | .subscriptionRefresh _ os | .subscriptionSkip _ os =>
+    if unknown subscriptionKeys os then some .option else none
+  | _ => none
+
+namespace Declaration
+
+/-- An unrepresented option value may require a future proof. Only
+a positive local validation error excludes the declaration. -/
+private def possible : Result α → Bool
+  | .error (.invalid _) => false
+  | _ => true
+
+private def publishes (os : List ReplicationOption) : Checks :=
+  [(.publish,possible (publishOptions {name := "",owner := "",allTables := false} os))]
+
+def requirements : ReplicationDDL → Checks
+  | .publicationCreate _ _ xs os => publishes os ++ members .set xs
+  | .publicationMembers _ a xs => members a xs
+  | .publicationOptions _ os => publishes os
+  | .subscriptionCreate _ conn ns os =>
+    [(.connection,!malformed conn),(.publications,decide ns.Nodup),
+     (.settings,settings os),(.slot,(startup os).compatible)]
+  | .subscriptionConnection _ conn => [(.connection,!malformed conn)]
+  | .subscriptionMembers _ _ ns os =>
+    [(.publications,decide ns.Nodup),(.settings,settings os)]
+  | .subscriptionOptions _ os =>
+    [(.settings,settings os && !os.any (fun o =>
+      ["create_slot","connect","enabled","copy_data","two_phase"].contains o.name))]
+  | .subscriptionSkip _ os => [(.skip,possible (skipOptions os))]
+  | .subscriptionRefresh _ os => [(.settings,settings os)]
+  | _ => []
+
+theorem compatible {n c pubs os}
+    (admitted : Passed (requirements (.subscriptionCreate n c pubs os))) :
+    (startup os).compatible = true :=
+  admitted .slot _ (by simp [requirements])
+
+end Declaration
+
+def obstruction (cmd : ReplicationDDL) : Option Defect :=
+  defect cmd <|> (Declaration.first (Declaration.requirements cmd)).map Defect.declaration
+
+/-- Check only the lookups preceding a guaranteed local failure.
+Disabled subscriptions cannot refresh, even when REFRESH options are
+unrecognized. In contrast, ADD, DROP and SET check options and names first. -/
+private def rejection (s : State) (d : Defect) : ReplicationDDL → Result Empty
+  | .publicationCreate n allTables .. => do
+    publicationAuthority s n allTables
+    bad "42601"
+  | .publicationOptions n _ => do
+    let _ ← publicationLookup s n
+    bad "42601"
+  | .publicationMembers n .add [.table ref [] (some .setToDefault)] => do
+    let p ← publicationLookup s n
+    if p.allTables then bad "55000"
+    let r ← relation s ref
+    unless s.superuser || r.owned do bad "42501"
+    bad "42601"
+  | .subscriptionCreate n .. => do
+    unless nameOK n do gap "Subscription name length"
+    subscriptionAuthority s
+    if d == .connection && s.subscriptions.any (·.name == n) then bad "42710"
+    bad "42601"
+  | .subscriptionRefresh n _ => do
+    let sub ← subscriptionLookup s n
+    bad (if sub.enabled then "42601" else "55000")
+  | .subscriptionConnection n _ | .subscriptionOptions n _ |
+    .subscriptionMembers n .. | .subscriptionSkip n _ => do
+    let _ ← subscriptionLookup s n
+    bad (if d == .publications then "42710" else "42601")
+  | _ => gap "The local replication check does not identify the first error"
+
 def transition (s : State) (cmd : ReplicationDDL) : Result State :=
-  if invalidObjectList cmd then bad "42601" else catalogTransition s cmd
+  if invalidObjectList cmd then bad "42601"
+  else match defect cmd with
+    | some d => match rejection s d cmd with
+      | .error e => .error e
+      | .ok impossible => nomatch impossible
+    | none =>
+      -- Keep PostgreSQL's ordered lookup errors. A successful local
+      -- transition must also satisfy every declaration requirement.
+      match catalogTransition s cmd with
+      | .error e => .error e
+      | .ok after =>
+        match Declaration.first (Declaration.requirements cmd) with
+        | none => .ok after
+        | some _ => gap "The local publication or subscription requirements conflict"
+
+theorem transition_requires {s cmd after} (step : transition s cmd = .ok after) :
+    Declaration.Passed (Declaration.requirements cmd) := by
+  unfold transition at step
+  split at step
+  · contradiction
+  split at step
+  · split at step
+    · contradiction
+    · contradiction
+  split at step
+  · contradiction
+  apply (Declaration.clear_iff _).mp
+  split at step
+  · assumption
+  · contradiction
+
+theorem defect_no_successor {cmd d} (h : defect cmd = some d) (s after : State) :
+    transition s cmd ≠ .ok after := by
+  unfold transition
+  split
+  · simp [bad]
+  rw [h]
+  cases hr : rejection s d cmd with
+  | error => simp [hr]
+  | ok impossible => cases impossible
+
+theorem obstruction_no_successor {cmd d} (h : obstruction cmd = some d) (s after : State) :
+    transition s cmd ≠ .ok after := by
+  intro step
+  have clear := (Declaration.clear_iff _).mpr (transition_requires step)
+  cases old : defect cmd with
+  | some _ => exact defect_no_successor old s after step
+  | none => simp [obstruction,old,clear] at h
 
 theorem invalidObjectList_no_successor {cmd : ReplicationDDL} (h : invalidObjectList cmd = true)
     (s after : State) : transition s cmd ≠ .ok after := by
@@ -428,5 +635,167 @@ structure Certificate (state : Option State) (cmd : ReplicationDDL) where
   input : wellFormed before = true
   step : transition before cmd = .ok after
   output : wellFormed after = true
+
+namespace PublicationTargets
+
+/-- A membership change has to resolve *every* explicit table, including
+DROP members and the table items interleaved with schema specifications. -/
+def objects : ReplicationDDL → List PublicationObject
+  | .publicationCreate _ _ xs _ | .publicationMembers _ _ xs => xs
+  | _ => []
+
+private def Fails (r : Result α) : Prop := ∃ e, r = .error e
+
+private theorem first {r : Result α} {k : α → Result β}
+    (h : Fails r) : Fails (r >>= k) := by
+  obtain ⟨e,rfl⟩ := h
+  exact ⟨e,rfl⟩
+
+private theorem later {r : Result α} {k : α → Result β}
+    (h : ∀ x, Fails (k x)) : Fails (r >>= k) := by
+  cases r with
+  | error e => exact ⟨e,rfl⟩
+  | ok x => exact h x
+
+private theorem reaches {xs : List α} {init : β} {f : α → β → Result (ForInStep β)}
+    (member : x ∈ xs) (stop : ∀ b, Fails (f x b))
+    (continues : ∀ y b b', f y b ≠ .ok (.done b')) :
+    Fails (forIn xs init f) := by
+  induction xs generalizing init with
+  | nil => contradiction
+  | cons y ys ih =>
+    rw [List.forIn_cons]
+    rcases List.mem_cons.mp member with rfl|mem
+    · exact first (stop init)
+    cases eq : f y init with
+    | error e => exact ⟨e,rfl⟩
+    | ok step =>
+      cases step with
+      | done b => exact False.elim (continues _ _ _ eq)
+      | yield b => exact ih mem
+
+private theorem noEarly {r : Result α} {k : α → Result β} {y : β}
+    (h : ∀ x, k x ≠ .ok y) : (r >>= k) ≠ .ok y := by
+  cases r with
+  | error => intro; contradiction
+  | ok x => exact h x
+
+private theorem yielded {a b : α} : (pure (.yield a) : Result (ForInStep α)) ≠ .ok (.done b) := by
+  simp [pure,Except.pure]
+
+private theorem missingTable {s : State} {t : TruncateTarget}
+    (absent : ∀ r ∈ s.relations, r.id.schema ∈ (t.schema.map List.singleton).getD s.searchPath →
+        r.id.name ≠ t.name) :
+    Fails (relation s t) := by
+  have no : ∀ k ∈ (t.schema.map List.singleton).getD s.searchPath,
+      s.relations.find? (·.id == ⟨k,t.name⟩) = none := by
+    intro k mem
+    apply List.find?_eq_none.mpr
+    intro r present hit
+    change (r.id.schema == k && r.id.name == t.name) = true at hit
+    simp only [Bool.and_eq_true,beq_iff_eq] at hit
+    exact absent r present (by rw [hit.1]; exact mem) hit.2
+  unfold relation
+  dsimp only
+  split
+  · exact ⟨_,rfl⟩
+  cases hs : t.schema with
+  | none =>
+    rw [hs] at no
+    simp only [Option.map_none,Option.getD_none] at no
+    rw [List.findSome?_eq_none_iff.mpr no]
+    exact ⟨_,rfl⟩
+  | some k =>
+    rw [hs] at no
+    dsimp only
+    rw [no k (by simp [List.singleton])]
+    split
+    · split <;> exact ⟨_,rfl⟩
+    · exact ⟨_,rfl⟩
+
+private theorem eitherFails {c : Prop} [Decidable c] {a b : Result α}
+    (l : Fails a) (r : Fails b) : Fails (if c then a else b) := by
+  split <;> assumption
+
+private theorem neitherOk {c : Prop} [Decidable c] {a b : Result α} {y : α}
+    (l : a ≠ .ok y) (r : b ≠ .ok y) : (if c then a else b) ≠ .ok y := by
+  split <;> assumption
+
+private theorem unresolved {s : State} {objs : List PublicationObject}
+    (member : .table t cols pred ∈ objs) (miss : Fails (relation s t)) :
+    Fails (resolveMembers s action objs) := by
+  unfold resolveMembers
+  apply first
+  apply reaches member
+  · intro b
+    apply eitherFails
+    · exact ⟨_,rfl⟩
+    · exact first miss
+  · intro obj acc next
+    cases obj <;> dsimp only
+    all_goals repeat' first | exact yielded | apply neitherOk | (apply noEarly; intro _) | split
+
+private theorem noMembership {s : State} {objs : List PublicationObject}
+    (member : .table t cols pred ∈ objs) (miss : Fails (relation s t)) :
+    Fails (membership s p action objs) := by
+  unfold membership
+  dsimp only
+  have impossible : Fails (resolveMembers s action objs) := unresolved member miss
+  split
+  · apply later
+    intro
+    split
+    · exact ⟨_,rfl⟩
+    · split
+      · exact ⟨_,rfl⟩
+      · exact first impossible
+  · split
+    · exact ⟨_,rfl⟩
+    · split
+      · exact ⟨_,rfl⟩
+      · exact first impossible
+
+private theorem noTransition {s : State} {cmd : ReplicationDDL}
+    (member : .table t cols pred ∈ objects cmd) (miss : Fails (relation s t)) :
+    Fails (catalogTransition s cmd) := by
+  cases cmd <;> simp only [objects,List.not_mem_nil] at member
+  · unfold catalogTransition
+    dsimp only
+    apply later
+    intro
+    split
+    · exact ⟨_,rfl⟩
+    apply later
+    intro
+    split
+    · rename_i h
+      simp [List.isEmpty_iff.mp h] at member
+    · apply first
+      apply noMembership (cols := cols) (pred := pred) _ miss
+      apply List.mem_append_right
+      apply List.mem_filter.mpr
+      exact ⟨member,rfl⟩
+  · unfold catalogTransition publication
+    apply later
+    intro
+    exact first (noMembership member miss)
+
+/-- The result is independent of error order, permissions, row filters
+and publication state. It uses only the input relation projection. -/
+theorem noCertificate {s : State} {cmd : ReplicationDDL} {t : TruncateTarget}
+    (member : .table t cols pred ∈ objects cmd)
+    (absent : ∀ r ∈ s.relations, r.id.schema ∈ (t.schema.map List.singleton).getD s.searchPath →
+        r.id.name ≠ t.name) :
+    ¬ Nonempty (Certificate (some s) cmd) := by
+  rintro ⟨c⟩
+  have eq : s = c.before := Option.some.inj c.supplied
+  have step := c.step
+  rw [← eq] at step
+  obtain ⟨e,failed⟩ := noTransition member (missingTable absent)
+  cases h : defect cmd with
+  | some d => exact defect_no_successor h _ _ step
+  | none => simp [transition,h,failed,bad] at step; split at step <;> contradiction
+
+end PublicationTargets
 
 end SQLean.ReplicationContract

@@ -87,6 +87,8 @@ private def indexExpr : Advanced.Expr → Bool
 
 private def seriesField : Advanced.SelectItem → Bool
   | .expression (.cast e ⟨.text,[]⟩) _ => indexExpr e || literal e
+  | .expression (.cast (.literal (.text s)) ⟨.name,[]⟩) _ =>
+    s.utf8ByteSize < 64 && !s.toList.contains '\u0000'
   | .expression (.caseExpr (some e) branches (some fallback)) _ =>
     indexExpr e && branches.all (fun pair => literal pair.1 && literal pair.2) &&
       (literal fallback || indexExpr fallback)
@@ -173,6 +175,15 @@ private def source (q : Advanced.Query) : Option (List OutputColumn) := do
     return (← (SelectContract.checkQuery .basicV37 [] [] q 1024).toOption).output
   | none =>
     guard (s.whereClause.isNone && !s.distinct)
+    -- Preserve the explicit target alias. Strip only a proven int4 identity
+    -- cast on a single two-argument generator with bounded int4 endpoints.
+    if let [.expression (.cast call ⟨.int,[]⟩) (some label)] := s.items then
+      if generator call then
+        let query : Advanced.Query := {body := .select {items := [.expression call (some label)]}}
+        let cert ← (SetReturningContract.check 1024 .basicV37 [] [] query).toOption
+        let [col] := cert.output | none
+        guard (col.type.base == .int32 && col.collation.isNone && col.name == label)
+        return [col]
     if SetReturningContract.handles q then
       guard (s.items.all seriesField && (s.items.filter SetReturningContract.direct).length == 1)
       return (← (SetReturningContract.check 1024 .basicV37 [] [] q).toOption).output

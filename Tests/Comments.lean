@@ -1,3 +1,4 @@
+import SQLean.CommentContract.PrerequisiteJson
 import SQLean.CommentContract.Checker
 import SQLean.CommentParser
 import SQLean.AdvancedPretty
@@ -7,6 +8,15 @@ open Advanced CommentContract
 
 example (cert : Certificate s roles snapshot cmd) : Transition cert.before cert.ctx cert.actor cmd cert.address cert.after :=
   cert.transition
+
+example (r : Prerequisites.Report source cmd) (cert : Certificate schema roles inventory cmd) :
+    Prerequisites.Required cert.before cert.ctx cert.actor cmd r.ref cert.address cert.after := r.required cert
+
+example (r : Prerequisites.Report source cmd) (cert : Certificate schema roles inventory cmd)
+    (warning : cert.address = none) : cmd.kind = .database ∧ cert.after = cert.before := by
+  have h := (r.required cert).2
+  rw [warning] at h
+  exact ⟨h.1,h.2.2⟩
 
 def commentTests : IO Nat := do
   let schema : SchemaContract.Context := ⟨["r"],"r","r",true,["r"],[⟨"app","r"⟩]⟩

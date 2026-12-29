@@ -9,8 +9,11 @@ from check_initial_catalog_inputs_cli import check as check_domain, observe as d
 from check_initial_database_transitions_cli import local_cluster
 from check_initial_definitions_cli import typed
 from check_initial_routine_options_cli import assurance, fingerprint
+from check_initial_session_cli import previous_prepared
 from check_initial_table_inputs_cli import assumptions, observe as table
+from check_postgresql_bootstrap_cli import fingerprint as report_fingerprint
 from check_postgresql_grammar_cli import require
+from check_initial_standalone_ddl_cli import previous as before_ddl
 
 
 CASES = [
@@ -112,14 +115,37 @@ def main():
     with TemporaryDirectory() as directory:
         empty = Path(directory)/"empty.json"
         empty.write_text('{"tables":[]}')
+        prior = []
         for pair,observation in zip(pairs,observations,strict=True):
+            prior.append([])
             for sql in pair:
                 result, stable = typed(args.binary,sql)
                 require(stable == pair[1], ("render",sql,stable))
                 compare(result,sql,observation)
                 for tier in ("contract","checked"):
                     compare(assurance(args.binary,sql,tier),sql,observation,tier == "checked")
-                require(typed(args.binary,sql,empty)[0]["status"] == "unsupported", ("explicit snapshot",sql))
+                supplied = typed(args.binary, sql, empty)[0]
+                if sql.startswith("PREPARE "):
+                    prior[-1].append(previous_prepared(supplied, result))
+                    compare(supplied, sql, observation)
+                    checked = assurance(args.binary, sql, "checked", empty)
+                    compare(checked, sql, observation, checked=True)
+                    continue
+                prior[-1].append(before_ddl(supplied, result, sql))
+                require(supplied["status"] == result["status"] and supplied["staticContract"], (sql, supplied))
+                if pair[0].startswith("CREATE DOMAIN ") and "absent_column AT TIME ZONE" in pair[0]:
+                    require(supplied["status"] == "invalid" and
+                            supplied["diagnostic"]["code"] == "domain.check_column" and
+                            supplied["refutation"] == "all-domain-catalogs" and
+                            supplied["staticContract"]["clauseSqlstate"] == "42703", (sql, supplied))
+                elif observation[0] != "00000":
+                    require(supplied["diagnostic"]["code"] == "postgresql." + observation[0], (sql, supplied))
+                elif sql.startswith("CREATE DOMAIN "):
+                    require(supplied["domainTransition"]["after"]["domains"], (sql, supplied))
+                else:
+                    require(supplied["tableDeclarationAction"]["registration"]["name"] == "flags", supplied)
+        require(report_fingerprint(prior) == "193c0100efa796b290b5c16eb17c9276847cd1a80f92a74cc574833a8bbe082a",
+                "previous explicit table and domain reports changed")
     print("Checked 14 additional pairs against PostgreSQL 16.15, including first errors and catalog effects.")
 
 

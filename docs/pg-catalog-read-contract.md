@@ -1,5 +1,10 @@
 # PostgreSQL catalog reads and backend function descriptors
 
+With just `{"tables":[]}`, the checker can derive [conditional catalog
+reads](catalog-projection.md) if the named stock relations are visible
+and unshadowed. The explicit inventory described below takes precedence
+whenever it is supplied.
+
 The `sqlean-pg16-system-catalog-v0.1` judgment checks SELECTs over the 33 live
 attributes of `pg_class`, four of `pg_namespace` and 22 of `pg_stat_activity`.
 The caller supplies `postgresSystemCatalog` with the relation kinds and ordered
@@ -15,8 +20,9 @@ operator names in application schemas produce `unsupported`. A successful read
 carries a SELECT derivation over the registered relations and its own CTEs.
 
 A wildcard returns every registered attribute. OID 26 and the internal
-one-byte `"char"` (OID 18) preserve their wire identities. OID equality
-requires known OID operands. The internal char comparison distinguishes
+one-byte `"char"` (OID 18) preserve their wire identities. For equality with a known
+OID, an unknown literal can take the OID type subject to input validation.
+The internal char comparison distinguishes
 unknown string coercion to char from the implicit char-to-text cast for a
 known TEXT operand. Fields such as `xid`, `aclitem[]`, `inet` and
 `pg_node_tree` keep their native types. Operations without a modeled signature

@@ -1,0 +1,213 @@
+{
+  "afterParserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e",
+  "beforeParserSha256": "9181115c9b438e43bf3206249db2e26ac40e177fa582f5dee25e70cadfca40e1",
+  "checks": {
+    "creation_lookup": {
+      "afterCounts": {
+        "42501": 288,
+        "42704": 12,
+        "42809": 84,
+        "42P01": 6,
+        "42P07": 16,
+        "42P16": 6,
+        "created": 106,
+        "ddl.declaration": 38,
+        "ddl.occupied": 76,
+        "ddl.permanent_commit": 6,
+        "ddl.repeated_column": 9,
+        "deferred": 336,
+        "prior": 257,
+        "skipped": 36
+      },
+      "baselineObservations": [
+        "PostgreSQL 16.15 CREATE TABLE with partial placement facts 116 1276 Counter({'deferred': 465, '42501': 288, 'prior': 257, 'created': 106, '42809': 84, 'skipped': 36, '42P07': 16, '42704': 12, '42P01': 6, '42P16': 6})"
+      ],
+      "beforeCounts": {
+        "42501": 288,
+        "42704": 12,
+        "42809": 84,
+        "42P01": 6,
+        "42P07": 16,
+        "42P16": 6,
+        "created": 106,
+        "deferred": 465,
+        "prior": 257,
+        "skipped": 36
+      },
+      "candidateObservations": [
+        "PostgreSQL 16.15 CREATE TABLE with partial placement facts 116 1276 Counter({'deferred': 336, '42501': 288, 'prior': 257, 'created': 106, '42809': 84, 'ddl.occupied': 76, 'ddl.declaration': 38, 'skipped': 36, '42P07': 16, '42704': 12, 'ddl.repeated_column': 9, '42P01': 6, 'ddl.permanent_commit': 6, '42P16': 6})"
+      ],
+      "obstructions": {
+        "ddl.declaration": 38,
+        "ddl.occupied": 76,
+        "ddl.permanent_commit": 6,
+        "ddl.repeated_column": 9
+      },
+      "priorScriptSha256": "0049d15910d5d99c69410b23149438ba76e18259282e18863a0e3761d2ebfa09",
+      "resolved": 129,
+      "script": "scripts/check_creation_lookup_cli.py",
+      "scriptSha256": "32742f10d35ffdb273ebb07fd9a019aa7fba5fb06467f8964bfe2cb90078093d"
+    },
+    "creation_shape": {
+      "after": {
+        "invalid": 51,
+        "unsupported": 7,
+        "valid": 3
+      },
+      "baselineObservations": [
+        "CREATE TABLE registration 61 {'created': 3, 'ddl.declaration': 4, 'ddl.occupied': 38, 'ddl.permanent_commit': 6, 'ddl.repeated_column': 3, 'deferred': 7} 7b953424c4ad24cb3f153bb3e4a594b078ef64ceb225c614029609f8ca639823"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 61,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "CREATE TABLE registration 61 {'created': 3, 'ddl.declaration': 4, 'ddl.occupied': 38, 'ddl.permanent_commit': 6, 'ddl.repeated_column': 3, 'deferred': 7} 7b953424c4ad24cb3f153bb3e4a594b078ef64ceb225c614029609f8ca639823"
+      ],
+      "outcomes": {
+        "created": 3,
+        "ddl.declaration": 4,
+        "ddl.occupied": 38,
+        "ddl.permanent_commit": 6,
+        "ddl.repeated_column": 3,
+        "deferred": 7
+      },
+      "resolved": 54,
+      "script": "scripts/check_creation_shape_cli.py",
+      "scriptSha256": "f817be9a6554ffd9c4cdd2faecec48474096d43425bb8cd7f7ec4526ca5f83c4"
+    },
+    "plpgsql_domain_layers": {
+      "additionalControls": 98,
+      "after": {
+        "invalid": 262,
+        "unsupported": 0,
+        "valid": 257
+      },
+      "baselineObservations": [
+        "519 PL/pgSQL inherited domain inputs {'00000': 257, '23502': 133, '23514': 123, '22003': 6} input guard refusals 83 other guards 15 sha256 f6c60e316763b60fbb1956de9ecc6cf30ef941de1be6f585e5b3b50b7a513bed"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 519,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "519 PL/pgSQL inherited domain inputs {'00000': 257, '23502': 133, '23514': 123, '22003': 6} input guard refusals 83 other guards 15 sha256 f6c60e316763b60fbb1956de9ecc6cf30ef941de1be6f585e5b3b50b7a513bed"
+      ],
+      "native": {
+        "00000": 257,
+        "22003": 6,
+        "23502": 133,
+        "23514": 123
+      },
+      "resolved": 519,
+      "script": "scripts/check_plpgsql_domain_layers_cli.py",
+      "scriptSha256": "01c29f55fed7b0f9c220866244f2ef35e283edfc7c4be949e763ee7de326993f"
+    },
+    "polymorphic_grouping": {
+      "after": {
+        "invalid": 1872,
+        "unsupported": 0,
+        "valid": 517
+      },
+      "baselineObservations": [
+        "Range grouping 2389 {'sql': {'00000': 400, '42601': 80, '42702': 80, '42703': 160, '42803': 560, '42804': 160, '42P01': 80, '42P10': 320}, 'plpgsql': {'00000': 89, '22003': 2, '42601': 17, '42702': 17, '42703': 34, '42803': 121, '42804': 34, '42883': 2, '42P01': 17, '42P10': 68}, 'record': {'00000': 28, '42701': 12, '42702': 12, '42703': 12, '42803': 74, '42P13': 10}} 2bbf087275dc34960e0fcd54d95e790fe09f73c7d9f4809e5ced46b43f015ada"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 2389,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 89,
+          "22003": 2,
+          "42601": 17,
+          "42702": 17,
+          "42703": 34,
+          "42803": 121,
+          "42804": 34,
+          "42883": 2,
+          "42P01": 17,
+          "42P10": 68
+        },
+        "record": {
+          "00000": 28,
+          "42701": 12,
+          "42702": 12,
+          "42703": 12,
+          "42803": 74,
+          "42P13": 10
+        },
+        "sql": {
+          "00000": 400,
+          "42601": 80,
+          "42702": 80,
+          "42703": 160,
+          "42803": 560,
+          "42804": 160,
+          "42P01": 80,
+          "42P10": 320
+        }
+      },
+      "candidateObservations": [
+        "Range grouping 2389 {'sql': {'00000': 400, '42601': 80, '42702': 80, '42703': 160, '42803': 560, '42804': 160, '42P01': 80, '42P10': 320}, 'plpgsql': {'00000': 89, '22003': 2, '42601': 17, '42702': 17, '42703': 34, '42803': 121, '42804': 34, '42883': 2, '42P01': 17, '42P10': 68}, 'record': {'00000': 28, '42701': 12, '42702': 12, '42703': 12, '42803': 74, '42P13': 10}} 2bbf087275dc34960e0fcd54d95e790fe09f73c7d9f4809e5ced46b43f015ada"
+      ],
+      "native": {
+        "00000": 517,
+        "22003": 2,
+        "42601": 97,
+        "42701": 12,
+        "42702": 109,
+        "42703": 206,
+        "42803": 755,
+        "42804": 194,
+        "42883": 2,
+        "42P01": 97,
+        "42P10": 388,
+        "42P13": 10
+      },
+      "resolved": 2389,
+      "script": "scripts/check_polymorphic_grouping_cli.py",
+      "scriptSha256": "947c20afc958cf9254269acc3c409067ffae66438cd311df1feb2961e2cdcf06"
+    },
+    "transaction_mode_actions": {
+      "after": {
+        "invalid": 18,
+        "unsupported": 0,
+        "valid": 309
+      },
+      "baselineObservations": [
+        "Transaction mode actions 327 {'00000': 309, '22023': 18} 1731c457b62159b8ab0f23204e78d15c0f1c0c22356750f6578793c149e8aaec"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 327,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Transaction mode actions 327 {'00000': 309, '22023': 18} 1731c457b62159b8ab0f23204e78d15c0f1c0c22356750f6578793c149e8aaec"
+      ],
+      "native": {
+        "00000": 309,
+        "22023": 18
+      },
+      "resolved": 327,
+      "script": "scripts/check_transaction_mode_actions_cli.py",
+      "scriptSha256": "b0983b6757f4cfb2f5ee310bce690d6a2ef84aaa0446bd707edc68a3133ae4af"
+    }
+  },
+  "countedChecks": [
+    "transaction_mode_actions",
+    "creation_shape",
+    "polymorphic_grouping",
+    "plpgsql_domain_layers"
+  ],
+  "netReduction": 3289,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 3289,
+  "scope": "Transaction modes use an empty table list. Table declarations use partial registration facts. Function calls assume installation and supplied inputs. The separate creation_lookup comparison overlaps creation_shape.",
+  "unit": "One invocation or statement per test context in each comparison. Source and canonical spellings count together."
+}

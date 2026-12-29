@@ -1,0 +1,156 @@
+{
+  "acceptedScripts": 8891,
+  "binarySha256": "079de68f80a4cc165c0291cbdef3451dca329d14441d4ed6b4fb6e78b3b2138d",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 11455,
+  "decisionsSha256": "6a772b4174a794da9aa6147c1529315b7513506caf4dca3a996f4e9a754188a6",
+  "deferredAcrossStages": 160,
+  "deferredScripts": 81,
+  "deferredSha256": "09beb44dc99406bde940334e9ae28e2bbf3309e2b3f938ee074443f557214f02",
+  "deferredStages": 144,
+  "deferredStatements": 83,
+  "deferredTexts": 82,
+  "driverSha256": "04f260e3c653a66e63c9b84aecb70aa6904eb2e6bc36481dfe9d1f034466b33d",
+  "drivers": 806,
+  "indexSha256": "c3f124a4f98685dce625ad70ff2c690392d80b355bc2a3fab3407c913868ce09",
+  "multiStatementScripts": 695,
+  "nativeStatements": 11026,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "35136b6f693f226e829e05ef208892e824b564957920719d8401c2f72142b675",
+    "changedStatements": 86,
+    "changesSha256": "cb533a97336ae1d745eb5c197d100567ec0507a14114ec61b20c3e199b90116a",
+    "decisionsSha256": "592813a0172a7da0b096f907abaae3cf7816ca35706cb2d3bfc371fee7476f1d",
+    "newlyTyped": 0,
+    "profiles": {
+      "explicit": {
+        "outer/unsupported/invalid": 50,
+        "outer/unsupported/valid": 21,
+        "unchanged": 10955
+      },
+      "fresh": {
+        "outer/unsupported/invalid": 49,
+        "outer/unsupported/valid": 10,
+        "unchanged": 10967
+      }
+    },
+    "syntax": {
+      "typed": 8891
+    },
+    "typedStatements": 11026
+  },
+  "profiles": {
+    "explicit": {
+      "additionalStages": {
+        "bodyInvocation": {
+          "unsupported": 40
+        },
+        "inline": {
+          "invalid": 7,
+          "valid": 43
+        },
+        "invocation": {
+          "unsupported": 28
+        }
+      },
+      "bodies": {
+        "invalid": 27,
+        "unsupported": 8,
+        "valid": 116
+      },
+      "outer": {
+        "invalid": 5816,
+        "unsupported": 67,
+        "valid": 5143
+      },
+      "reasons": {
+        "alter_system.catalog": 1,
+        "call_environment": 1,
+        "callable_definition.coverage": 1,
+        "conversion.catalog": 7,
+        "copy.catalog": 9,
+        "create_collation.catalog": 7,
+        "database.inventory": 3,
+        "explain.creation_namespace": 1,
+        "function_signature": 3,
+        "guc_catalog": 3,
+        "handler.catalog": 2,
+        "language_routine.catalog": 1,
+        "materialization.catalog": 5,
+        "rename.catalog": 8,
+        "replication.catalog": 8,
+        "routine_drop.catalog": 1,
+        "routine_plpgsql_arguments": 1,
+        "routine_property.state": 3,
+        "routine_signature": 2,
+        "schema_move.catalog": 3,
+        "table_function_descriptor": 2,
+        "textsearch.catalog": 1,
+        "type_catalog_missing": 1,
+        "type_definition.catalog": 1
+      }
+    },
+    "fresh": {
+      "additionalStages": {
+        "bodyInvocation": {
+          "unsupported": 76
+        },
+        "inline": {
+          "invalid": 8,
+          "valid": 42
+        }
+      },
+      "bodies": {
+        "invalid": 34,
+        "unsupported": 8,
+        "valid": 143
+      },
+      "outer": {
+        "invalid": 6398,
+        "unsupported": 56,
+        "valid": 4572
+      },
+      "reasons": {
+        "alter_system.catalog": 1,
+        "call_environment": 1,
+        "callable_definition.coverage": 1,
+        "conversion.catalog": 5,
+        "copy.catalog": 4,
+        "create_collation.catalog": 4,
+        "database.inventory": 8,
+        "explain.creation_namespace": 1,
+        "foreign.catalog": 1,
+        "function_signature": 3,
+        "guc_catalog": 2,
+        "handler.catalog": 2,
+        "language_routine.catalog": 1,
+        "materialization.catalog": 5,
+        "rename.catalog": 7,
+        "replication.catalog": 5,
+        "routine_drop.catalog": 1,
+        "routine_plpgsql_arguments": 1,
+        "routine_property.state": 3,
+        "routine_signature": 2,
+        "schema_move.catalog": 1,
+        "table_function_descriptor": 2,
+        "textsearch.catalog": 1,
+        "type_catalog_missing": 1,
+        "type_definition.catalog": 1
+      }
+    }
+  },
+  "raw": {
+    "00000": 8891,
+    "0A000": 8,
+    "22021": 1,
+    "22023": 10,
+    "42601": 2540,
+    "42939": 5
+  },
+  "serverVersion": 160015,
+  "stagesSha256": "62dbfa27ce626d14590231ff13293f934d638012d71920ea394772856057b6e0",
+  "syntax": {
+    "typed": 8891
+  },
+  "typedStatements": 11026
+}

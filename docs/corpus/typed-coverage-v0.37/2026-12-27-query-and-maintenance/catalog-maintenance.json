@@ -1,0 +1,4606 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 17,
+    "valid": 35
+  },
+  "generated": [
+    {
+      "index": 51,
+      "native": {
+        "action": "cluster",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "all",
+        "state": "00000",
+        "target": null
+      }
+    },
+    {
+      "index": 120,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "system",
+        "state": "00000",
+        "target": "postgres"
+      }
+    },
+    {
+      "index": 374,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "schema",
+        "state": "3F000",
+        "target": "witness_1"
+      }
+    },
+    {
+      "index": 470,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "system",
+        "state": "0A000",
+        "target": "witness_1"
+      }
+    },
+    {
+      "index": 471,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "system",
+        "state": "0A000",
+        "target": "abort"
+      }
+    },
+    {
+      "index": 472,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "system",
+        "state": "0A000",
+        "target": "between"
+      }
+    },
+    {
+      "index": 4232,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "schema",
+        "state": "3F000",
+        "target": "witness_1"
+      }
+    },
+    {
+      "index": 4234,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "database",
+        "state": "00000",
+        "target": "postgres"
+      }
+    },
+    {
+      "index": 4820,
+      "native": {
+        "action": "cluster",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "all",
+        "state": "00000",
+        "target": null
+      }
+    }
+  ],
+  "nativeSha256": "1c1bd10ab37c9af214ef2db58c39cae6cfc8f56b6be08437b7e62985fecdfeda",
+  "pairSha256": "d9cd75a4e97aa394799dfc4036e9abaa485713db53cb1e24901b62b9eeb96709",
+  "parserSha256": "6563ebb87596140fa131bdfeed4d8ebcf76f10c97f997f981412f44982c92a13",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ANALYZE \"pg_catalog\".\"pg_authid\";",
+      "index": 2364,
+      "native": {
+        "action": "analyze",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_authid_rolname_index",
+              "oid": 2676
+            },
+            {
+              "name": "pg_authid_oid_index",
+              "oid": 2677
+            }
+          ],
+          "name": "pg_authid",
+          "oid": 1260,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_authid"
+      },
+      "sql": "ANALYZE pg_catalog.pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "analyze",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_authid_rolname_index",
+                "oid": 2676
+              },
+              {
+                "name": "pg_authid_oid_index",
+                "oid": 2677
+              }
+            ],
+            "name": "pg_authid",
+            "oid": 1260,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_authid"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_authid",
+                  "schema": "pg_catalog"
+                }
+              }
+            ],
+            "vacuum": false
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "nonfailed-transaction"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ANALYZE \"pg_catalog\".\"pg_class\";",
+      "index": 2365,
+      "native": {
+        "action": "analyze",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_class"
+      },
+      "sql": "ANALYZE pg_catalog.pg_class;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "analyze",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_class"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_class",
+                  "schema": "pg_catalog"
+                }
+              }
+            ],
+            "vacuum": false
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "nonfailed-transaction"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CLUSTER \"pg_class\" USING \"pg_class_oid_index\";",
+      "index": 2533,
+      "native": {
+        "action": "cluster",
+        "clusteredAfter": 2662,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_class_oid_index",
+          "oid": 2662
+        },
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_class"
+      },
+      "sql": "CLUSTER pg_class USING pg_class_oid_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "cluster",
+          "clusteredAfter": 2662,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_class_oid_index",
+            "oid": 2662
+          },
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_class"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": "pg_class_oid_index",
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "clusterable-index",
+            "index-of-table"
+          ],
+          "obstruction": null,
+          "operation": "cluster",
+          "path": [
+            "pg_class"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CLUSTER \"pg_toast\".\"pg_toast_826\" USING \"pg_toast_826_index\";",
+      "index": 2534,
+      "native": {
+        "action": "cluster",
+        "clusteredAfter": 4144,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_toast_826_index",
+              "oid": 4144
+            }
+          ],
+          "name": "pg_toast_826",
+          "oid": 4143,
+          "schema": "pg_toast",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_toast_826_index",
+          "oid": 4144
+        },
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_toast_826"
+      },
+      "sql": "CLUSTER pg_toast.pg_toast_826 USING pg_toast_826_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "cluster",
+          "clusteredAfter": 4144,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_toast_826_index",
+                "oid": 4144
+              }
+            ],
+            "name": "pg_toast_826",
+            "oid": 4143,
+            "schema": "pg_toast",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_toast_826_index",
+            "oid": 4144
+          },
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_toast_826"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": "pg_toast_826_index",
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "clusterable-index",
+            "index-of-table"
+          ],
+          "obstruction": null,
+          "operation": "cluster",
+          "path": [
+            "pg_toast",
+            "pg_toast_826"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CLUSTER;",
+      "index": 2539,
+      "native": {
+        "action": "cluster",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "all",
+        "state": "00000",
+        "target": null
+      },
+      "sql": "CLUSTER;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "cluster",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "all",
+          "sqlstate": null,
+          "target": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "owned-clustered-indexes"
+          ],
+          "obstruction": null,
+          "operation": "cluster",
+          "path": [],
+          "targetKind": "all",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"do_analyze\"() RETURNS void VOLATILE LANGUAGE sql AS 'ANALYZE \"pg_am\"';",
+      "index": 3372,
+      "native": {
+        "action": "analyze",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_am_name_index",
+              "oid": 2651
+            },
+            {
+              "name": "pg_am_oid_index",
+              "oid": 2652
+            }
+          ],
+          "name": "pg_am",
+          "oid": 2601,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_am"
+      },
+      "sql": "CREATE FUNCTION do_analyze() RETURNS VOID VOLATILE LANGUAGE SQL\n\tAS 'ANALYZE pg_am';",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "analyze",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_am_name_index",
+                "oid": 2651
+              },
+              {
+                "name": "pg_am_oid_index",
+                "oid": 2652
+              }
+            ],
+            "name": "pg_am",
+            "oid": 2601,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "stage": "sql-body",
+          "target": "pg_am"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+          "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+          "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external.",
+          "The SQL body is checked at registration and its ANALYZE target is checked for a call as the same superuser. Execution, sampled values and statistics remain external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-body",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "name": "pg_am",
+            "schema": null
+          },
+          "freshRegistration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "relation-visibility",
+            "maintenance-privilege"
+          ],
+          "routine": "do_analyze",
+          "rule": "analyze",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'pg_global', \"concurrently\") TABLE \"pg_authid\";",
+      "index": 14832,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_authid_rolname_index",
+              "oid": 2676
+            },
+            {
+              "name": "pg_authid_oid_index",
+              "oid": 2677
+            }
+          ],
+          "name": "pg_authid",
+          "oid": 1260,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "0A000",
+        "target": "pg_authid"
+      },
+      "sql": "REINDEX (TABLESPACE pg_global) TABLE CONCURRENTLY pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_authid_rolname_index",
+                "oid": 2676
+              },
+              {
+                "name": "pg_authid_oid_index",
+                "oid": 2677
+              }
+            ],
+            "name": "pg_authid",
+            "oid": 1260,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": "0A000",
+          "target": "pg_authid"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'pg_global') TABLE \"pg_authid\";",
+      "index": 14833,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_authid_rolname_index",
+              "oid": 2676
+            },
+            {
+              "name": "pg_authid_oid_index",
+              "oid": 2677
+            }
+          ],
+          "name": "pg_authid",
+          "oid": 1260,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "0A000",
+        "target": "pg_authid"
+      },
+      "sql": "REINDEX (TABLESPACE pg_global) TABLE pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_authid_rolname_index",
+                "oid": 2676
+              },
+              {
+                "name": "pg_authid_oid_index",
+                "oid": 2677
+              }
+            ],
+            "name": "pg_authid",
+            "oid": 1260,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": "0A000",
+          "target": "pg_authid"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace', \"concurrently\") INDEX \"pg_toast\".\"pg_toast_1260_index\";",
+      "index": 14834,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "index",
+        "state": "42704",
+        "target": "pg_toast_1260_index"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) INDEX CONCURRENTLY pg_toast.pg_toast_1260_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "index",
+          "sqlstate": "42704",
+          "target": "pg_toast_1260_index"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace') INDEX \"pg_toast\".\"pg_toast_1260_index\";",
+      "index": 14835,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "index",
+        "state": "42704",
+        "target": "pg_toast_1260_index"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) INDEX pg_toast.pg_toast_1260_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "index",
+          "sqlstate": "42704",
+          "target": "pg_toast_1260_index"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace', \"concurrently\") TABLE \"pg_am\";",
+      "index": 14837,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "table",
+        "state": "42704",
+        "target": "pg_am"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_am;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "table",
+          "sqlstate": "42704",
+          "target": "pg_am"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace', \"concurrently\") TABLE \"pg_authid\";",
+      "index": 14838,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "table",
+        "state": "42704",
+        "target": "pg_authid"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "table",
+          "sqlstate": "42704",
+          "target": "pg_authid"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace', \"concurrently\") TABLE \"pg_toast\".\"pg_toast_1260\";",
+      "index": 14839,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "table",
+        "state": "42704",
+        "target": "pg_toast_1260"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) TABLE CONCURRENTLY pg_toast.pg_toast_1260;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "table",
+          "sqlstate": "42704",
+          "target": "pg_toast_1260"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace') TABLE \"pg_am\";",
+      "index": 14840,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "table",
+        "state": "42704",
+        "target": "pg_am"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) TABLE pg_am;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "table",
+          "sqlstate": "42704",
+          "target": "pg_am"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace') TABLE \"pg_authid\";",
+      "index": 14841,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "table",
+        "state": "42704",
+        "target": "pg_authid"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) TABLE pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "table",
+          "sqlstate": "42704",
+          "target": "pg_authid"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"tablespace\" 'regress_tblspace') TABLE \"pg_toast\".\"pg_toast_1260\";",
+      "index": 14842,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "table",
+        "state": "42704",
+        "target": "pg_toast_1260"
+      },
+      "sql": "REINDEX (TABLESPACE regress_tblspace) TABLE pg_toast.pg_toast_1260;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "table",
+          "sqlstate": "42704",
+          "target": "pg_toast_1260"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX DATABASE \"not_current_database\";",
+      "index": 14849,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "database",
+        "state": "0A000",
+        "target": "not_current_database"
+      },
+      "sql": "REINDEX DATABASE not_current_database;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "database",
+          "sqlstate": "0A000",
+          "target": "not_current_database"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "current-database",
+            "database-owner",
+            "database-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "not_current_database"
+          ],
+          "targetKind": "database",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"concurrently\") INDEX \"pg_class_oid_index\";",
+      "index": 14861,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_class_oid_index",
+          "oid": 2662
+        },
+        "scope": "index",
+        "state": "0A000",
+        "target": "pg_class_oid_index"
+      },
+      "sql": "REINDEX INDEX CONCURRENTLY pg_class_oid_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_class_oid_index",
+            "oid": 2662
+          },
+          "scope": "index",
+          "sqlstate": "0A000",
+          "target": "pg_class_oid_index"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": true,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_class_oid_index"
+          ],
+          "targetKind": "index",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"concurrently\") INDEX \"pg_toast\".\"pg_toast_1260_index\";",
+      "index": 14862,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_toast_1260_index",
+              "oid": 4176
+            }
+          ],
+          "name": "pg_toast_1260",
+          "oid": 4175,
+          "schema": "pg_toast",
+          "shared": true
+        },
+        "index": {
+          "name": "pg_toast_1260_index",
+          "oid": 4176
+        },
+        "scope": "index",
+        "state": "0A000",
+        "target": "pg_toast_1260_index"
+      },
+      "sql": "REINDEX INDEX CONCURRENTLY pg_toast.pg_toast_1260_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_toast_1260_index",
+                "oid": 4176
+              }
+            ],
+            "name": "pg_toast_1260",
+            "oid": 4175,
+            "schema": "pg_toast",
+            "shared": true
+          },
+          "index": {
+            "name": "pg_toast_1260_index",
+            "oid": 4176
+          },
+          "scope": "index",
+          "sqlstate": "0A000",
+          "target": "pg_toast_1260_index"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": true,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_toast",
+            "pg_toast_1260_index"
+          ],
+          "targetKind": "index",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_class_oid_index\";",
+      "index": 14869,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_class_oid_index",
+          "oid": 2662
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_class_oid_index"
+      },
+      "sql": "REINDEX INDEX pg_class_oid_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_class_oid_index",
+            "oid": 2662
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_class_oid_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_class_oid_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_class_relname_nsp_index\";",
+      "index": 14870,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_class_relname_nsp_index",
+          "oid": 2663
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_class_relname_nsp_index"
+      },
+      "sql": "REINDEX INDEX pg_class_relname_nsp_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_class_relname_nsp_index",
+            "oid": 2663
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_class_relname_nsp_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_class_relname_nsp_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_class_tblspc_relfilenode_index\";",
+      "index": 14871,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_class_tblspc_relfilenode_index",
+          "oid": 3455
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_class_tblspc_relfilenode_index"
+      },
+      "sql": "REINDEX INDEX pg_class_tblspc_relfilenode_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_class_tblspc_relfilenode_index",
+            "oid": 3455
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_class_tblspc_relfilenode_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_class_tblspc_relfilenode_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_database_oid_index\";",
+      "index": 14872,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_database_datname_index",
+              "oid": 2671
+            },
+            {
+              "name": "pg_database_oid_index",
+              "oid": 2672
+            }
+          ],
+          "name": "pg_database",
+          "oid": 1262,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": {
+          "name": "pg_database_oid_index",
+          "oid": 2672
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_database_oid_index"
+      },
+      "sql": "REINDEX INDEX pg_database_oid_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_database_datname_index",
+                "oid": 2671
+              },
+              {
+                "name": "pg_database_oid_index",
+                "oid": 2672
+              }
+            ],
+            "name": "pg_database",
+            "oid": 1262,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": {
+            "name": "pg_database_oid_index",
+            "oid": 2672
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_database_oid_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_database_oid_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_index_indexrelid_index\";",
+      "index": 14873,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_index_indrelid_index",
+              "oid": 2678
+            },
+            {
+              "name": "pg_index_indexrelid_index",
+              "oid": 2679
+            }
+          ],
+          "name": "pg_index",
+          "oid": 2610,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_index_indexrelid_index",
+          "oid": 2679
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_index_indexrelid_index"
+      },
+      "sql": "REINDEX INDEX pg_index_indexrelid_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_index_indrelid_index",
+                "oid": 2678
+              },
+              {
+                "name": "pg_index_indexrelid_index",
+                "oid": 2679
+              }
+            ],
+            "name": "pg_index",
+            "oid": 2610,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_index_indexrelid_index",
+            "oid": 2679
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_index_indexrelid_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_index_indexrelid_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_index_indrelid_index\";",
+      "index": 14874,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_index_indrelid_index",
+              "oid": 2678
+            },
+            {
+              "name": "pg_index_indexrelid_index",
+              "oid": 2679
+            }
+          ],
+          "name": "pg_index",
+          "oid": 2610,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": {
+          "name": "pg_index_indrelid_index",
+          "oid": 2678
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_index_indrelid_index"
+      },
+      "sql": "REINDEX INDEX pg_index_indrelid_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_index_indrelid_index",
+                "oid": 2678
+              },
+              {
+                "name": "pg_index_indexrelid_index",
+                "oid": 2679
+              }
+            ],
+            "name": "pg_index",
+            "oid": 2610,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": {
+            "name": "pg_index_indrelid_index",
+            "oid": 2678
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_index_indrelid_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_index_indrelid_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_shdescription_o_c_index\";",
+      "index": 14875,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_shdescription_o_c_index",
+              "oid": 2397
+            }
+          ],
+          "name": "pg_shdescription",
+          "oid": 2396,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": {
+          "name": "pg_shdescription_o_c_index",
+          "oid": 2397
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_shdescription_o_c_index"
+      },
+      "sql": "REINDEX INDEX pg_shdescription_o_c_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_shdescription_o_c_index",
+                "oid": 2397
+              }
+            ],
+            "name": "pg_shdescription",
+            "oid": 2396,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": {
+            "name": "pg_shdescription_o_c_index",
+            "oid": 2397
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_shdescription_o_c_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_shdescription_o_c_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX INDEX \"pg_toast\".\"pg_toast_1260_index\";",
+      "index": 14876,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_toast_1260_index",
+              "oid": 4176
+            }
+          ],
+          "name": "pg_toast_1260",
+          "oid": 4175,
+          "schema": "pg_toast",
+          "shared": true
+        },
+        "index": {
+          "name": "pg_toast_1260_index",
+          "oid": 4176
+        },
+        "scope": "index",
+        "state": "00000",
+        "target": "pg_toast_1260_index"
+      },
+      "sql": "REINDEX INDEX pg_toast.pg_toast_1260_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_toast_1260_index",
+                "oid": 4176
+              }
+            ],
+            "name": "pg_toast_1260",
+            "oid": 4175,
+            "schema": "pg_toast",
+            "shared": true
+          },
+          "index": {
+            "name": "pg_toast_1260_index",
+            "oid": 4176
+          },
+          "scope": "index",
+          "sqlstate": null,
+          "target": "pg_toast_1260_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "index-owner",
+            "valid-index"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_toast",
+            "pg_toast_1260_index"
+          ],
+          "targetKind": "index",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"concurrently\") SCHEMA \"pg_catalog\";",
+      "index": 14883,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "schema",
+        "state": "00000",
+        "target": "pg_catalog"
+      },
+      "sql": "REINDEX SCHEMA CONCURRENTLY pg_catalog;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "schema",
+          "sqlstate": null,
+          "target": "pg_catalog"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": true,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "schema-owner",
+            "schema-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_catalog"
+          ],
+          "targetKind": "schema",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"concurrently\") SCHEMA \"schema_to_reindex\";",
+      "index": 14884,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "schema",
+        "state": "3F000",
+        "target": "schema_to_reindex"
+      },
+      "sql": "REINDEX SCHEMA CONCURRENTLY schema_to_reindex;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "schema",
+          "sqlstate": "3F000",
+          "target": "schema_to_reindex"
+        },
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": true,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "schema-owner",
+            "schema-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "schema_to_reindex"
+          ],
+          "targetKind": "schema",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX SCHEMA \"schema_to_reindex\";",
+      "index": 14885,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": null,
+        "index": null,
+        "scope": "schema",
+        "state": "3F000",
+        "target": "schema_to_reindex"
+      },
+      "sql": "REINDEX SCHEMA schema_to_reindex;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": null,
+          "index": null,
+          "scope": "schema",
+          "sqlstate": "3F000",
+          "target": "schema_to_reindex"
+        },
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "schema-owner",
+            "schema-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "schema_to_reindex"
+          ],
+          "targetKind": "schema",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"concurrently\") TABLE \"pg_class\";",
+      "index": 14902,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "0A000",
+        "target": "pg_class"
+      },
+      "sql": "REINDEX TABLE CONCURRENTLY pg_class;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": "0A000",
+          "target": "pg_class"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": true,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_class"
+          ],
+          "targetKind": "table",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX (\"concurrently\") TABLE \"pg_toast\".\"pg_toast_1260\";",
+      "index": 14903,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_toast_1260_index",
+              "oid": 4176
+            }
+          ],
+          "name": "pg_toast_1260",
+          "oid": 4175,
+          "schema": "pg_toast",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "0A000",
+        "target": "pg_toast_1260"
+      },
+      "sql": "REINDEX TABLE CONCURRENTLY pg_toast.pg_toast_1260;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_toast_1260_index",
+                "oid": 4176
+              }
+            ],
+            "name": "pg_toast_1260",
+            "oid": 4175,
+            "schema": "pg_toast",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": "0A000",
+          "target": "pg_toast_1260"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "Index maintenance failed under the reported system catalog assumptions"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": true,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_toast",
+            "pg_toast_1260"
+          ],
+          "targetKind": "table",
+          "topLevel": true,
+          "verbose": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "REINDEX TABLE \"pg_class\";",
+      "index": 14913,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_class"
+      },
+      "sql": "REINDEX TABLE pg_class;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_class"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_class"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX TABLE \"pg_database\";",
+      "index": 14914,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_database_datname_index",
+              "oid": 2671
+            },
+            {
+              "name": "pg_database_oid_index",
+              "oid": 2672
+            }
+          ],
+          "name": "pg_database",
+          "oid": 1262,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_database"
+      },
+      "sql": "REINDEX TABLE pg_database;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_database_datname_index",
+                "oid": 2671
+              },
+              {
+                "name": "pg_database_oid_index",
+                "oid": 2672
+              }
+            ],
+            "name": "pg_database",
+            "oid": 1262,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_database"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_database"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX TABLE \"pg_index\";",
+      "index": 14915,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_index_indrelid_index",
+              "oid": 2678
+            },
+            {
+              "name": "pg_index_indexrelid_index",
+              "oid": 2679
+            }
+          ],
+          "name": "pg_index",
+          "oid": 2610,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_index"
+      },
+      "sql": "REINDEX TABLE pg_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_index_indrelid_index",
+                "oid": 2678
+              },
+              {
+                "name": "pg_index_indexrelid_index",
+                "oid": 2679
+              }
+            ],
+            "name": "pg_index",
+            "oid": 2610,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_index"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX TABLE \"pg_operator\";",
+      "index": 14916,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_operator_oid_index",
+              "oid": 2688
+            },
+            {
+              "name": "pg_operator_oprname_l_r_n_index",
+              "oid": 2689
+            }
+          ],
+          "name": "pg_operator",
+          "oid": 2617,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_operator"
+      },
+      "sql": "REINDEX TABLE pg_operator;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_operator_oid_index",
+                "oid": 2688
+              },
+              {
+                "name": "pg_operator_oprname_l_r_n_index",
+                "oid": 2689
+              }
+            ],
+            "name": "pg_operator",
+            "oid": 2617,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_operator"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_operator"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX TABLE \"pg_shdescription\";",
+      "index": 14917,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_shdescription_o_c_index",
+              "oid": 2397
+            }
+          ],
+          "name": "pg_shdescription",
+          "oid": 2396,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_shdescription"
+      },
+      "sql": "REINDEX TABLE pg_shdescription;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_shdescription_o_c_index",
+                "oid": 2397
+              }
+            ],
+            "name": "pg_shdescription",
+            "oid": 2396,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_shdescription"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_shdescription"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "REINDEX TABLE \"pg_toast\".\"pg_toast_1260\";",
+      "index": 14918,
+      "native": {
+        "action": "reindex",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_toast_1260_index",
+              "oid": 4176
+            }
+          ],
+          "name": "pg_toast_1260",
+          "oid": 4175,
+          "schema": "pg_toast",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_toast_1260"
+      },
+      "sql": "REINDEX TABLE pg_toast.pg_toast_1260;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "reindex",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_toast_1260_index",
+                "oid": 4176
+              }
+            ],
+            "name": "pg_toast_1260",
+            "oid": 4175,
+            "schema": "pg_toast",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_toast_1260"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-index-maintenance-v0.1",
+        "staticContract": {
+          "concurrently": false,
+          "conditions": [
+            "Ordinary permanent tables and live indexes on PostgreSQL 16.15 with stable ownership and privilege facts. The effective namespace inventory covers every reachable relation and schema.",
+            "Conflicting requests cannot select an index set. The first failure can depend on the target and transaction phase. Physical files and concurrent activity are external."
+          ],
+          "index": null,
+          "kind": "index-maintenance-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "indexMaintenance",
+            "transaction-phase",
+            "table-owner",
+            "table-indexes"
+          ],
+          "obstruction": null,
+          "operation": "reindex",
+          "path": [
+            "pg_toast",
+            "pg_toast_1260"
+          ],
+          "targetKind": "table",
+          "topLevel": false,
+          "verbose": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"analyze\") \"pg_catalog\".\"pg_authid\";",
+      "index": 24931,
+      "native": {
+        "action": "vacuum analyze",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_authid_rolname_index",
+              "oid": 2676
+            },
+            {
+              "name": "pg_authid_oid_index",
+              "oid": 2677
+            }
+          ],
+          "name": "pg_authid",
+          "oid": 1260,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_authid"
+      },
+      "sql": "VACUUM (ANALYZE) pg_catalog.pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum analyze",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_authid_rolname_index",
+                "oid": 2676
+              },
+              {
+                "name": "pg_authid_oid_index",
+                "oid": 2677
+              }
+            ],
+            "name": "pg_authid",
+            "oid": 1260,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_authid"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "analyze",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_authid",
+                  "schema": "pg_catalog"
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"analyze\") \"pg_catalog\".\"pg_class\";",
+      "index": 24932,
+      "native": {
+        "action": "vacuum analyze",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_class"
+      },
+      "sql": "VACUUM (ANALYZE) pg_catalog.pg_class;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum analyze",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_class"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "analyze",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_class",
+                  "schema": "pg_catalog"
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_am\";",
+      "index": 25026,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_am_name_index",
+              "oid": 2651
+            },
+            {
+              "name": "pg_am_oid_index",
+              "oid": 2652
+            }
+          ],
+          "name": "pg_am",
+          "oid": 2601,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_am"
+      },
+      "sql": "VACUUM FULL pg_am;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_am_name_index",
+                "oid": 2651
+              },
+              {
+                "name": "pg_am_oid_index",
+                "oid": 2652
+              }
+            ],
+            "name": "pg_am",
+            "oid": 2601,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_am"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_am",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_amop\";",
+      "index": 25027,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_amop_fam_strat_index",
+              "oid": 2653
+            },
+            {
+              "name": "pg_amop_opr_fam_index",
+              "oid": 2654
+            },
+            {
+              "name": "pg_amop_oid_index",
+              "oid": 2756
+            }
+          ],
+          "name": "pg_amop",
+          "oid": 2602,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_amop"
+      },
+      "sql": "VACUUM FULL pg_amop;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_amop_fam_strat_index",
+                "oid": 2653
+              },
+              {
+                "name": "pg_amop_opr_fam_index",
+                "oid": 2654
+              },
+              {
+                "name": "pg_amop_oid_index",
+                "oid": 2756
+              }
+            ],
+            "name": "pg_amop",
+            "oid": 2602,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_amop"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_amop",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_class\";",
+      "index": 25028,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_class"
+      },
+      "sql": "VACUUM FULL pg_class;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_class"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_class",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_database\";",
+      "index": 25029,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_database_datname_index",
+              "oid": 2671
+            },
+            {
+              "name": "pg_database_oid_index",
+              "oid": 2672
+            }
+          ],
+          "name": "pg_database",
+          "oid": 1262,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_database"
+      },
+      "sql": "VACUUM FULL pg_database;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_database_datname_index",
+                "oid": 2671
+              },
+              {
+                "name": "pg_database_oid_index",
+                "oid": 2672
+              }
+            ],
+            "name": "pg_database",
+            "oid": 1262,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_database"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_database",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_description\";",
+      "index": 25030,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_description_o_c_o_index",
+              "oid": 2675
+            }
+          ],
+          "name": "pg_description",
+          "oid": 2609,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_description"
+      },
+      "sql": "VACUUM FULL pg_description;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_description_o_c_o_index",
+                "oid": 2675
+              }
+            ],
+            "name": "pg_description",
+            "oid": 2609,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_description"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_description",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_index\";",
+      "index": 25031,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_index_indrelid_index",
+              "oid": 2678
+            },
+            {
+              "name": "pg_index_indexrelid_index",
+              "oid": 2679
+            }
+          ],
+          "name": "pg_index",
+          "oid": 2610,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_index"
+      },
+      "sql": "VACUUM FULL pg_index;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_index_indrelid_index",
+                "oid": 2678
+              },
+              {
+                "name": "pg_index_indexrelid_index",
+                "oid": 2679
+              }
+            ],
+            "name": "pg_index",
+            "oid": 2610,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_index"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_index",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_opclass\";",
+      "index": 25032,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_opclass_am_name_nsp_index",
+              "oid": 2686
+            },
+            {
+              "name": "pg_opclass_oid_index",
+              "oid": 2687
+            }
+          ],
+          "name": "pg_opclass",
+          "oid": 2616,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_opclass"
+      },
+      "sql": "VACUUM FULL pg_opclass;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_opclass_am_name_nsp_index",
+                "oid": 2686
+              },
+              {
+                "name": "pg_opclass_oid_index",
+                "oid": 2687
+              }
+            ],
+            "name": "pg_opclass",
+            "oid": 2616,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_opclass"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_opclass",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_proc\";",
+      "index": 25033,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_proc_oid_index",
+              "oid": 2690
+            },
+            {
+              "name": "pg_proc_proname_args_nsp_index",
+              "oid": 2691
+            }
+          ],
+          "name": "pg_proc",
+          "oid": 1255,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_proc"
+      },
+      "sql": "VACUUM FULL pg_proc;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_proc_oid_index",
+                "oid": 2690
+              },
+              {
+                "name": "pg_proc_proname_args_nsp_index",
+                "oid": 2691
+              }
+            ],
+            "name": "pg_proc",
+            "oid": 1255,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_proc"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_proc",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_shdescription\";",
+      "index": 25034,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_shdescription_o_c_index",
+              "oid": 2397
+            }
+          ],
+          "name": "pg_shdescription",
+          "oid": 2396,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_shdescription"
+      },
+      "sql": "VACUUM FULL pg_shdescription;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_shdescription_o_c_index",
+                "oid": 2397
+              }
+            ],
+            "name": "pg_shdescription",
+            "oid": 2396,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_shdescription"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_shdescription",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM (\"full\") \"pg_type\";",
+      "index": 25035,
+      "native": {
+        "action": "vacuum full",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_type_oid_index",
+              "oid": 2703
+            },
+            {
+              "name": "pg_type_typname_nsp_index",
+              "oid": 2704
+            }
+          ],
+          "name": "pg_type",
+          "oid": 1247,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_type"
+      },
+      "sql": "VACUUM FULL pg_type;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum full",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_type_oid_index",
+                "oid": 2703
+              },
+              {
+                "name": "pg_type_typname_nsp_index",
+                "oid": 2704
+              }
+            ],
+            "name": "pg_type",
+            "oid": 1247,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_type"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [
+              {
+                "name": "full",
+                "value": "omitted"
+              }
+            ],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_type",
+                  "schema": null
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM \"pg_catalog\".\"pg_authid\";",
+      "index": 25057,
+      "native": {
+        "action": "vacuum",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_authid_rolname_index",
+              "oid": 2676
+            },
+            {
+              "name": "pg_authid_oid_index",
+              "oid": 2677
+            }
+          ],
+          "name": "pg_authid",
+          "oid": 1260,
+          "schema": "pg_catalog",
+          "shared": true
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_authid"
+      },
+      "sql": "VACUUM pg_catalog.pg_authid;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_authid_rolname_index",
+                "oid": 2676
+              },
+              {
+                "name": "pg_authid_oid_index",
+                "oid": 2677
+              }
+            ],
+            "name": "pg_authid",
+            "oid": 1260,
+            "schema": "pg_catalog",
+            "shared": true
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_authid"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_authid",
+                  "schema": "pg_catalog"
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "VACUUM \"pg_catalog\".\"pg_class\";",
+      "index": 25058,
+      "native": {
+        "action": "vacuum",
+        "clusteredAfter": null,
+        "clusteredBefore": null,
+        "heap": {
+          "indexes": [
+            {
+              "name": "pg_class_oid_index",
+              "oid": 2662
+            },
+            {
+              "name": "pg_class_relname_nsp_index",
+              "oid": 2663
+            },
+            {
+              "name": "pg_class_tblspc_relfilenode_index",
+              "oid": 3455
+            }
+          ],
+          "name": "pg_class",
+          "oid": 1259,
+          "schema": "pg_catalog",
+          "shared": false
+        },
+        "index": null,
+        "scope": "table",
+        "state": "00000",
+        "target": "pg_class"
+      },
+      "sql": "VACUUM pg_catalog.pg_class;",
+      "static": {
+        "assurance": "declarative",
+        "catalogMaintenance": {
+          "action": "vacuum",
+          "clusteredAfter": null,
+          "clusteredBefore": null,
+          "heap": {
+            "indexes": [
+              {
+                "name": "pg_class_oid_index",
+                "oid": 2662
+              },
+              {
+                "name": "pg_class_relname_nsp_index",
+                "oid": 2663
+              },
+              {
+                "name": "pg_class_tblspc_relfilenode_index",
+                "oid": 3455
+              }
+            ],
+            "name": "pg_class",
+            "oid": 1259,
+            "schema": "pg_catalog",
+            "shared": false
+          },
+          "index": null,
+          "scope": "table",
+          "sqlstate": null,
+          "target": "pg_class"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, standalone in postgres as bootstrap superuser sqlean_test with pg_catalog before public. Stock pg_catalog and pg_toast identities, no temporary relations or user tables. Only pg_default and pg_global are installed.",
+          "System indexes are live, ready, valid, clusterable and nonpartial. No clustered markers, competing sessions, event triggers or concurrent DDL. Stable catalog OIDs and sufficient storage and locks.",
+          "Bulk commands report admission and scope. Direct index lists exclude TOAST companion work. Page layout, statistics, physical file replacement and the amount of work are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-vacuum-analyze-v0.1",
+        "staticContract": {
+          "command": {
+            "options": [],
+            "targets": [
+              {
+                "columns": [],
+                "relation": {
+                  "database": null,
+                  "name": "pg_class",
+                  "schema": "pg_catalog"
+                }
+              }
+            ],
+            "vacuum": true
+          },
+          "conditions": [
+            "Closed relation spellings denote ordinary standalone tables or absent relations. The inventory contains all relevant schemas, the database owner, effective role memberships and superuser status.",
+            "A non-owner may receive a warning and skip a target without inspecting its columns. Locks, concurrent activity, page statistics and data remain external."
+          ],
+          "kind": "maintenance-target-prerequisites",
+          "obligations": [
+            "privilegeState",
+            "maintenanceAccess",
+            "ordinary-targets",
+            "owner-or-warning",
+            "columns-of-selected-tables",
+            "top-level-backend"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "f73e9e742dff864ae29eb76683871579fcabbb2d48615a2515e379cba6785852"
+}

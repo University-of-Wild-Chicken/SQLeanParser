@@ -1,0 +1,176 @@
+{
+  "accepted": 5239,
+  "acceptedOverlap": 284,
+  "acceptedSha256": "594398b506b3125f2bf3827fac9d4b65ef6a69908572a099e71ee1b06a9aa02e",
+  "binarySha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 5557,
+  "candidatesSha256": "911d59a7b8d12959f0935aa817b2c94a2fb4081db77e545df1943f5931f1c982",
+  "distinctPending": 364,
+  "driverSha256": "0858546485a04a92262d09bf30e29fb3581c8c335ab873a4e2d1e5bbc26f6c4f",
+  "drivers": 243,
+  "indexSha256": "827b9809b7ba552f2ac50daabb6f89bca8fb9e00674b51df222a2cbce2ee92f5",
+  "initialOverlap": 284,
+  "nativeAndSyntax": {
+    "00000/typed": 5239,
+    "0A000/grammar-rejected": 4,
+    "0A000/typed": 23,
+    "0A000/typed-unavailable": 3,
+    "22023/typed": 3,
+    "42601/grammar-rejected": 238,
+    "42601/typed": 36,
+    "42710/typed": 4,
+    "42939/grammar-rejected": 3,
+    "42939/typed": 4
+  },
+  "pendingOverlap": 0,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "e003057fe43028b32aa376ba7bd0569878b3de3ccb3bb13dd000c093184667f2",
+    "distinctResolved": 92,
+    "profiles": {
+      "explicit": {
+        "resolved": {
+          "invalid": 68,
+          "valid": 23
+        },
+        "sameVerdictChangedReport": [
+          "5b4952667b5e30281fb4b666bf27b2e18fa78e91312035fac38740910e46766b"
+        ],
+        "unchanged": 5217
+      },
+      "fresh": {
+        "resolved": {
+          "valid": 1
+        },
+        "sameVerdictChangedReport": [],
+        "unchanged": 5308
+      }
+    },
+    "resolvedOverlap": 45,
+    "typedIncludingNativeErrors": 5309
+  },
+  "profiles": {
+    "explicit": {
+      "bodies": {
+        "invalid": 26,
+        "unsupported": 1,
+        "valid": 41
+      },
+      "outer": {
+        "invalid": 3375,
+        "unsupported": 264,
+        "valid": 1600
+      },
+      "pending": {
+        "alter_object.state": 8,
+        "call_environment": 2,
+        "composite_field": 2,
+        "conversion.catalog": 30,
+        "create_text_search.catalog": 1,
+        "database_reference": 5,
+        "ddl_shape": 19,
+        "distinct_composite": 4,
+        "domain.catalog": 1,
+        "environment_type": 2,
+        "execute_into.coverage": 2,
+        "extended_privilege.catalog": 2,
+        "extension.catalog": 1,
+        "foreign.catalog": 6,
+        "function_signature": 3,
+        "generate_series_overload": 1,
+        "guc_catalog": 36,
+        "guc_name": 1,
+        "having": 1,
+        "index_environment": 1,
+        "index_maintenance.state": 1,
+        "jsonpath_input": 2,
+        "language_routine.catalog": 4,
+        "literal_input": 1,
+        "materialization.catalog": 4,
+        "operator_object.catalog": 9,
+        "pg_scalar_operands": 2,
+        "plpgsql.creation_catalog": 1,
+        "prepare_inference": 2,
+        "query_materialization.coverage": 4,
+        "record_comparison": 10,
+        "rename.catalog": 19,
+        "replication.catalog": 3,
+        "role.catalog": 10,
+        "routine_drop.catalog": 2,
+        "routine_polymorphic_invocation": 11,
+        "routine_property.state": 3,
+        "routine_signature": 2,
+        "routine_utility_execution": 2,
+        "row_sublink": 2,
+        "schema_move.catalog": 5,
+        "sequence.catalog": 19,
+        "structured_type.coverage": 1,
+        "system_catalog_snapshot": 3,
+        "table_function_descriptor": 2,
+        "type_definition.catalog": 11,
+        "unnest_argument": 1
+      },
+      "pendingBodies": {
+        "routine_plpgsql_fallthrough": 1
+      },
+      "reportsSha256": "8e67a49319f3866d38f84db1c350e42b79fb9fff0e8405671db4037cd298af86"
+    },
+    "fresh": {
+      "bodies": {
+        "invalid": 27,
+        "unsupported": 11,
+        "valid": 50
+      },
+      "outer": {
+        "invalid": 3850,
+        "unsupported": 218,
+        "valid": 1171
+      },
+      "pending": {
+        "base_type.coverage": 3,
+        "conversion.catalog": 26,
+        "copy.catalog": 1,
+        "create_text_search.catalog": 4,
+        "database.inventory": 2,
+        "ddl_shape": 23,
+        "derived_locking": 4,
+        "domain.catalog": 4,
+        "foreign.catalog": 6,
+        "foreign_table.catalog": 2,
+        "function_signature": 1,
+        "generate_series_overload": 1,
+        "guc.catalog": 1,
+        "guc_catalog": 43,
+        "guc_name": 2,
+        "index_maintenance.state": 3,
+        "language_routine.catalog": 1,
+        "lateral_source": 1,
+        "literal_input": 1,
+        "materialization.catalog": 5,
+        "object_address.catalog": 1,
+        "operator_object.catalog": 1,
+        "plpgsql.creation_catalog": 1,
+        "query_materialization.coverage": 6,
+        "rename.catalog": 6,
+        "replication.catalog": 1,
+        "role.catalog": 5,
+        "routine_drop.catalog": 2,
+        "routine_polymorphic_invocation": 1,
+        "routine_signature": 2,
+        "routine_utility_execution": 2,
+        "schema.environment": 2,
+        "schema_move.catalog": 1,
+        "sequence.catalog": 50,
+        "structured_type.coverage": 2,
+        "type_definition.catalog": 1
+      },
+      "pendingBodies": {
+        "routine_plpgsql_fallthrough": 1,
+        "routine_polymorphic_invocation": 10
+      },
+      "reportsSha256": "51ab7a61019c65f4e2dca908663c0c4ced3a3237b68666d5b7639bdb31a6e135"
+    }
+  },
+  "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+}

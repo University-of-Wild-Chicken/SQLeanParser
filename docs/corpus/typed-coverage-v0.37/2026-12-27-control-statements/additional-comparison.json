@@ -1,0 +1,183 @@
+{
+  "accepted": 5239,
+  "acceptedOverlap": 284,
+  "acceptedSha256": "594398b506b3125f2bf3827fac9d4b65ef6a69908572a099e71ee1b06a9aa02e",
+  "binarySha256": "d8f46084ca0fd8f63edc541ce97fbbcb7b9f1d1af587f4fee1e5928b31d082a9",
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "candidates": 5557,
+  "candidatesSha256": "911d59a7b8d12959f0935aa817b2c94a2fb4081db77e545df1943f5931f1c982",
+  "distinctPending": 193,
+  "driverSha256": "2edc7e7e8a2f937147f60a00af9282edbe3e2f26bd254f4d3ed973e312752edb",
+  "drivers": 243,
+  "indexSha256": "8124d1ff513b6e061bb7c68d93ebb8ac74458b827e85ec61eba741fb2f186378",
+  "initialOverlap": 284,
+  "nativeAndSyntax": {
+    "00000/typed": 5239,
+    "0A000/grammar-rejected": 4,
+    "0A000/typed": 23,
+    "0A000/typed-unavailable": 3,
+    "22023/typed": 3,
+    "42601/grammar-rejected": 238,
+    "42601/typed": 36,
+    "42710/typed": 4,
+    "42939/grammar-rejected": 3,
+    "42939/typed": 4
+  },
+  "pendingOverlap": 0,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+    "distinctResolved": 171,
+    "previousPending": 364,
+    "profiles": {
+      "explicit": {
+        "bodyResolved": {
+          "invalid": 1
+        },
+        "diagnosticCorrections": [],
+        "resolved": {
+          "invalid": 60,
+          "valid": 53
+        },
+        "sameVerdictChangedReport": [],
+        "unchanged": 5196
+      },
+      "fresh": {
+        "bodyResolved": {
+          "invalid": 9,
+          "valid": 2
+        },
+        "diagnosticCorrections": [
+          {
+            "current": "postgresql.42809",
+            "prior": "postgresql.42704",
+            "sqlSha256": "4ce4440b561aeda88dcabf0a88fb116c33cb6e7168d9ae64ef9f5ca014ba876e"
+          }
+        ],
+        "resolved": {
+          "invalid": 86,
+          "valid": 37
+        },
+        "sameVerdictChangedReport": [
+          "d5206ea4d50772b3ce689a276661fbfd4100b9ab514cda93c4e7d9c773717ada",
+          "594d69c19ef9e55baca90793aeb23b4e64c2aee252c704a14fb39a596546b921",
+          "b09e3cb05e2642b9f2bbf72409ae507b01b37bb56251b4498984140f4da9a350",
+          "0edcf8ff57e8f54308fb3e5055ef026f20138872850f1af1672869082dcc7da4",
+          "8fbd134222f9b375fbfdc8236eefb5f3322fcb00da70df6720898b1062ce2683",
+          "7d57e03d02d4e49644e10a16c91e3c5eaccf84b870348cdbaf0b1aa6dcdb10f5",
+          "32296f61d2d602309531b3a65f53b2234036b7000436097ede5a8ac499e932d4",
+          "3deade8087d91ad552da8b8af535e208fc7dfcac1207c99ddc8928333f72f03f",
+          "0bb539093b590f1fb40223aaa4e6ad47c07f751cb11af08c6655dd01e8254175",
+          "a630c378449c290c27dac828ea84d446e57de961aee71dc3f8fa62e998af0c8b"
+        ],
+        "unchanged": 5175
+      }
+    },
+    "resolvedOverlap": 0,
+    "stillDeferred": 193,
+    "typedIncludingNativeErrors": 5309
+  },
+  "profiles": {
+    "explicit": {
+      "bodies": {
+        "invalid": 35,
+        "valid": 46
+      },
+      "outer": {
+        "invalid": 3435,
+        "unsupported": 151,
+        "valid": 1653
+      },
+      "pending": {
+        "alter_object.state": 8,
+        "call_environment": 2,
+        "composite_field": 2,
+        "create_text_search.catalog": 1,
+        "database_reference": 5,
+        "ddl_shape": 19,
+        "domain.catalog": 1,
+        "environment_type": 2,
+        "execute_into.coverage": 2,
+        "extended_privilege.catalog": 2,
+        "extension.catalog": 1,
+        "foreign.catalog": 6,
+        "function_signature": 3,
+        "generate_series_overload": 1,
+        "guc_name": 1,
+        "having": 1,
+        "index_environment": 1,
+        "index_maintenance.state": 1,
+        "jsonpath_input": 2,
+        "language_routine.catalog": 4,
+        "literal_input": 1,
+        "materialization.catalog": 4,
+        "operator_object.catalog": 9,
+        "pg_scalar_operands": 2,
+        "prepare_inference": 2,
+        "query_materialization.coverage": 4,
+        "rename.catalog": 19,
+        "replication.catalog": 3,
+        "role.catalog": 10,
+        "routine_drop.catalog": 2,
+        "routine_property.state": 3,
+        "routine_signature": 2,
+        "row_sublink": 2,
+        "schema_move.catalog": 5,
+        "structured_type.coverage": 1,
+        "system_catalog_snapshot": 3,
+        "table_function_descriptor": 2,
+        "type_definition.catalog": 11,
+        "unnest_argument": 1
+      },
+      "pendingBodies": {},
+      "reportsSha256": "c535fd3ae7dfd4b56f907ca00c14b9d42258aeab5e9ac97c8901e96c59689273"
+    },
+    "fresh": {
+      "bodies": {
+        "invalid": 36,
+        "valid": 55
+      },
+      "outer": {
+        "invalid": 3936,
+        "unsupported": 95,
+        "valid": 1208
+      },
+      "pending": {
+        "base_type.coverage": 3,
+        "copy.catalog": 1,
+        "create_text_search.catalog": 4,
+        "database.inventory": 2,
+        "ddl_shape": 23,
+        "derived_locking": 4,
+        "domain.catalog": 4,
+        "foreign.catalog": 6,
+        "foreign_table.catalog": 2,
+        "function_signature": 1,
+        "generate_series_overload": 1,
+        "guc.catalog": 1,
+        "guc_name": 2,
+        "index_maintenance.state": 3,
+        "language_routine.catalog": 1,
+        "lateral_source": 1,
+        "literal_input": 1,
+        "materialization.catalog": 5,
+        "object_address.catalog": 1,
+        "operator_object.catalog": 1,
+        "query_materialization.coverage": 6,
+        "rename.catalog": 6,
+        "replication.catalog": 1,
+        "role.catalog": 5,
+        "routine_drop.catalog": 2,
+        "routine_signature": 2,
+        "schema.environment": 2,
+        "schema_move.catalog": 1,
+        "structured_type.coverage": 2,
+        "type_definition.catalog": 1
+      },
+      "pendingBodies": {},
+      "reportsSha256": "bc7378c4812c56faa7f1de14343bb2ff0ba004d620d4c06307a851b1ecf0eb3c"
+    }
+  },
+  "resolvedIndexSha256": "091442162033d951c4cb45d405dc6af002c7504cf21e295a68208150414efecc",
+  "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+}

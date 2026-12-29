@@ -1,0 +1,1929 @@
+{
+  "actor": "syntax_probe",
+  "alterSetup": "CREATE TABLE t (x int GENERATED ALWAYS AS IDENTITY, y int);",
+  "counts": {
+    "AlterTableStmt": {
+      "typed": 7,
+      "typed-unavailable": 6
+    },
+    "CreateStmt": {
+      "typed": 3,
+      "typed-unavailable": 10
+    }
+  },
+  "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867",
+  "postgres": 160015,
+  "records": [
+    {
+      "astSha256": "231aee90c13c3f0132d648c429b5cde162600ee322ad71a3865d472893202730",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5));",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        628,
+        147,
+        637,
+        2349,
+        2347,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5));",
+      "status": "typed"
+    },
+    {
+      "astSha256": "b52569e26638160fd45dee326f8d5732e082d1a9b9c071de586fdd8bcdb0d3d6",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5 INCREMENT BY 3 CYCLE));",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": true,
+          "increment": 3,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": true,
+          "increment": 3,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        615,
+        614,
+        628,
+        147,
+        637,
+        2349,
+        2347,
+        620,
+        632,
+        618,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5 INCREMENT BY 3 CYCLE));",
+      "status": "typed"
+    },
+    {
+      "astSha256": "7f1139d555ad3e03f55cbab3b9affdc4d77fe28a117bad7ec60e075ce418ca1f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (NO CYCLE));",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        619,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (NO CYCLE));",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 75 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_s",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        627,
+        934,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME t_s));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 88 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_s",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        615,
+        614,
+        627,
+        934,
+        628,
+        147,
+        637,
+        2349,
+        2347,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME t_s START WITH 5));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 87 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.\"MiX.ed\"",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        627,
+        935,
+        936,
+        2330,
+        2375,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME public.\"MiX.ed\"));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 68 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        623,
+        637,
+        2349,
+        2347,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (MINVALUE 1));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 69 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 20,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        622,
+        637,
+        2349,
+        2347,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (MAXVALUE 20));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 69 }\n  { position := { offset := 59, line := 1, column := 60 }, message := \"expected cycle\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        625,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (NO MINVALUE));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 65 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 5,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        617,
+        637,
+        2349,
+        2347,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (CACHE 5));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 78 }\n  { position := { offset := 69, line := 1, column := 70 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 3,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        615,
+        614,
+        628,
+        147,
+        637,
+        2349,
+        2347,
+        617,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5 CACHE 3));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 66 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "u",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        631,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (UNLOGGED));",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 64 }\n  { position := { offset := 56, line := 1, column := 57 }, message := \"expected increment\" }",
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        72,
+        445,
+        458,
+        2325,
+        2365,
+        459,
+        463,
+        467,
+        472,
+        1877,
+        1887,
+        1902,
+        1885,
+        482,
+        478,
+        696,
+        483,
+        484,
+        486,
+        495,
+        501,
+        612,
+        614,
+        621,
+        562,
+        564,
+        572,
+        575,
+        579,
+        581,
+        135
+      ],
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (LOGGED));",
+      "status": "typed-unavailable"
+    },
+    {
+      "astSha256": "bd5216d7dba471850ddef3423620b9213ee51848479d2d374c6698df8e371942",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        295,
+        318,
+        1302,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY;",
+      "status": "typed"
+    },
+    {
+      "astSha256": "99090ed86e36f82c3a3ea1de63eb379dfb9ef3027912321cc48327f3dac4d14b",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        295,
+        310,
+        1302,
+        2349,
+        2347,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 61 }\n  { position := { offset := 27, line := 1, column := 28 }, message := \"expected not\" }",
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        318,
+        1302,
+        310,
+        2349,
+        2347,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y SET STATISTICS 5;",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 61 }\n  { position := { offset := 26, line := 1, column := 27 }, message := \"expected not\" }",
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        310,
+        1302,
+        2349,
+        2347,
+        318,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5, ALTER x DROP IDENTITY;",
+      "status": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 75 }\n  { position := { offset := 34, line := 1, column := 35 }, message := \"expected not\" }",
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        318,
+        1301,
+        310,
+        2349,
+        2347,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER COLUMN x DROP IDENTITY, ALTER COLUMN y SET STATISTICS 5;",
+      "status": "typed-unavailable"
+    },
+    {
+      "astSha256": "fa77d0ac6aba400d10a1b85e9a66d18b920f3066d48f6ce803770667ffaf7df2",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET NOT NULL;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        318,
+        1302,
+        307,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y SET NOT NULL;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 72 }\n  { position := { offset := 26, line := 1, column := 27 }, message := \"expected not\" }",
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "d",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        317,
+        1302,
+        380,
+        385,
+        502,
+        310,
+        2349,
+        2347,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x SET GENERATED BY DEFAULT, ALTER y SET STATISTICS 5;",
+      "status": "typed-unavailable"
+    },
+    {
+      "astSha256": "318c655a4136a96dbafd9dbe4b09c55dd89c1bc9944a30f51d8456f5d54f30d4",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" DROP DEFAULT;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        318,
+        1302,
+        305,
+        362,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y DROP DEFAULT;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 60 }\n  { position := { offset := 48, line := 1, column := 49 }, message := \"expected not\" }",
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        307,
+        1302,
+        310,
+        2349,
+        2347,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET STATISTICS 5;",
+      "status": "typed-unavailable"
+    },
+    {
+      "astSha256": "08586a14d373b424395ab057a267adf5ba6461b5189dc872e27742908c5621e1",
+      "canonical": "ALTER TABLE \"t\" ADD COLUMN \"z\" INTEGER, ADD COLUMN \"d\" INTEGER;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "z",
+            "notNull": false,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "d",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "z",
+            "notNull": false,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "d",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        303,
+        472,
+        1877,
+        1887,
+        1901,
+        1885,
+        482,
+        478,
+        696,
+        484,
+        135
+      ],
+      "sql": "ALTER TABLE t ADD COLUMN z int, ADD COLUMN d int;",
+      "status": "typed"
+    },
+    {
+      "astSha256": "d42b10a3e3dabffdd3c6671c3bcaa1621da4960d21e8fc8e2af1a422e975fd01",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET GENERATED BY DEFAULT;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "d",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "d",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        295,
+        317,
+        1302,
+        380,
+        385,
+        502,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x SET GENERATED BY DEFAULT;",
+      "status": "typed"
+    },
+    {
+      "astSha256": "2677b4a3a11649deb6a83f7e95beb0040bd4ed97f90758b3908403e13edba5d5",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" RESTART WITH 5;",
+      "canonicalNative": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        295,
+        317,
+        1302,
+        380,
+        383,
+        147,
+        637,
+        2349,
+        2347,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x RESTART WITH 5;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 62 }\n  { position := { offset := 22, line := 1, column := 23 }, message := \"expected drop\" }",
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "productions": [
+        1,
+        7,
+        8,
+        9,
+        32,
+        274,
+        1828,
+        2325,
+        2365,
+        296,
+        295,
+        317,
+        1302,
+        380,
+        383,
+        147,
+        637,
+        2349,
+        2347,
+        310,
+        135
+      ],
+      "sql": "ALTER TABLE t ALTER x RESTART WITH 5, ALTER y SET STATISTICS 5;",
+      "status": "typed-unavailable"
+    }
+  ],
+  "serverEncoding": "UTF8",
+  "standardConformingStrings": "on",
+  "superuser": false
+}

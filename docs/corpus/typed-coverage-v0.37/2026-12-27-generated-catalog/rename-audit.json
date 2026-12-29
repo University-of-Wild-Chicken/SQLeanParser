@@ -1,0 +1,788 @@
+[
+ {
+  "index": 154,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 155,
+  "source": "ALTER EXTENSION z_missing_v7 ADD DOMAIN INT",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 156,
+  "source": "ALTER EXTENSION z_missing_v7 ADD FUNCTION \"authorization_proc\"",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 158,
+  "source": "ALTER EXTENSION z_missing_v7 ADD OPERATOR CLASS z_missing_v7 USING z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 159,
+  "source": "ALTER EXTENSION z_missing_v7 ADD OPERATOR FAMILY z_missing_v7 USING z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 160,
+  "source": "ALTER EXTENSION z_missing_v7 ADD PROCEDURE \"authorization_proc\"",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 161,
+  "source": "ALTER EXTENSION z_missing_v7 ADD ROUTINE \"authorization_proc\"",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 162,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TRANSFORM FOR INT LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 163,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TYPE INT",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 200,
+  "source": "ALTER AGGREGATE z_missing_v7 ( * ) OWNER TO CURRENT_ROLE",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 203,
+  "source": "ALTER DOMAIN z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 208,
+  "source": "ALTER OPERATOR CLASS z_missing_v7 USING z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 209,
+  "source": "ALTER OPERATOR FAMILY z_missing_v7 USING z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 213,
+  "source": "ALTER TYPE z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 277,
+  "source": "COMMENT ON FUNCTION \"authorization_proc\" IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 282,
+  "source": "COMMENT ON PROCEDURE \"authorization_proc\" IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 283,
+  "source": "COMMENT ON ROUTINE \"authorization_proc\" IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 284,
+  "source": "COMMENT ON TRANSFORM FOR INT LANGUAGE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 285,
+  "source": "COMMENT ON OPERATOR CLASS z_missing_v7 USING z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 286,
+  "source": "COMMENT ON OPERATOR FAMILY z_missing_v7 USING z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 439,
+  "source": "SECURITY LABEL ON DATABASE z_missing_v7 IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 442,
+  "source": "SECURITY LABEL ON AGGREGATE z_missing_v7 ( * ) IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 443,
+  "source": "SECURITY LABEL ON FUNCTION \"authorization_proc\" IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 445,
+  "source": "SECURITY LABEL ON PROCEDURE \"authorization_proc\" IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 446,
+  "source": "SECURITY LABEL ON ROUTINE \"authorization_proc\" IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 2175,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TEXT SEARCH PARSER z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2176,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TEXT SEARCH DICTIONARY z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2177,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TEXT SEARCH TEMPLATE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2181,
+  "source": "ALTER EXTENSION z_missing_v7 DROP CAST ( INT AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2182,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( SETOF INT AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2183,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT ARRAY [ 1 ] AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2184,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( SETOF INT ARRAY [ 1 ] AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2185,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT ARRAY AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2186,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( SETOF INT ARRAY AS INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2187,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT AS SETOF INT )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2188,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT AS INT ARRAY [ 1 ] )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2189,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT AS SETOF INT ARRAY [ 1 ] )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2190,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT AS INT ARRAY )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2191,
+  "source": "ALTER EXTENSION z_missing_v7 ADD CAST ( INT AS SETOF INT ARRAY )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2192,
+  "source": "ALTER EXTENSION z_missing_v7 DROP DOMAIN INT",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2193,
+  "source": "ALTER EXTENSION z_missing_v7 ADD DOMAIN SETOF INT",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2198,
+  "source": "ALTER EXTENSION z_missing_v7 DROP FUNCTION \"authorization_proc\"",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2200,
+  "source": "ALTER EXTENSION z_missing_v7 ADD FUNCTION z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2203,
+  "source": "ALTER EXTENSION z_missing_v7 DROP OPERATOR CLASS z_missing_v7 USING z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2204,
+  "source": "ALTER EXTENSION z_missing_v7 ADD OPERATOR CLASS z_missing_v7 . z_missing_v7 USING z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2205,
+  "source": "ALTER EXTENSION z_missing_v7 DROP OPERATOR FAMILY z_missing_v7 USING z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2206,
+  "source": "ALTER EXTENSION z_missing_v7 ADD OPERATOR FAMILY z_missing_v7 . z_missing_v7 USING z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2207,
+  "source": "ALTER EXTENSION z_missing_v7 DROP PROCEDURE \"authorization_proc\"",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2208,
+  "source": "ALTER EXTENSION z_missing_v7 ADD PROCEDURE z_missing_v7 ( )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2209,
+  "source": "ALTER EXTENSION z_missing_v7 ADD PROCEDURE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2211,
+  "source": "ALTER EXTENSION z_missing_v7 DROP ROUTINE \"authorization_proc\"",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2212,
+  "source": "ALTER EXTENSION z_missing_v7 ADD ROUTINE z_missing_v7 ( )",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2213,
+  "source": "ALTER EXTENSION z_missing_v7 ADD ROUTINE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2215,
+  "source": "ALTER EXTENSION z_missing_v7 DROP TRANSFORM FOR INT LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2216,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TRANSFORM FOR SETOF INT LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2217,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TRANSFORM FOR INT ARRAY [ 1 ] LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2218,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TRANSFORM FOR SETOF INT ARRAY [ 1 ] LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2219,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TRANSFORM FOR INT ARRAY LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2220,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TRANSFORM FOR SETOF INT ARRAY LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2221,
+  "source": "ALTER EXTENSION z_missing_v7 DROP TYPE INT",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2222,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TYPE SETOF INT",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2223,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TYPE INT ARRAY [ 1 ]",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2224,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TYPE SETOF INT ARRAY [ 1 ]",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2225,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TYPE INT ARRAY",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2226,
+  "source": "ALTER EXTENSION z_missing_v7 ADD TYPE SETOF INT ARRAY",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2951,
+  "source": "ALTER EXTENSION z_missing_v7 ADD LANGUAGE z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2992,
+  "source": "COMMENT ON TEXT SEARCH PARSER z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2993,
+  "source": "COMMENT ON TEXT SEARCH DICTIONARY z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 2994,
+  "source": "COMMENT ON TEXT SEARCH TEMPLATE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3000,
+  "source": "COMMENT ON EXTENSION z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3019,
+  "source": "COMMENT ON FUNCTION z_missing_v7 IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3021,
+  "source": "COMMENT ON FUNCTION \"authorization_proc\" IS 'value_1'",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3025,
+  "source": "COMMENT ON CONSTRAINT z_missing_v7 ON DOMAIN z_missing_v7 . z_missing_v7 IS NULL",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 3031,
+  "source": "COMMENT ON PROCEDURE z_missing_v7 ( ) IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3032,
+  "source": "COMMENT ON PROCEDURE z_missing_v7 IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3034,
+  "source": "COMMENT ON PROCEDURE \"authorization_proc\" IS 'value_1'",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3035,
+  "source": "COMMENT ON ROUTINE z_missing_v7 ( ) IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3036,
+  "source": "COMMENT ON ROUTINE z_missing_v7 IS NULL",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3038,
+  "source": "COMMENT ON ROUTINE \"authorization_proc\" IS 'value_1'",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 3039,
+  "source": "COMMENT ON TRANSFORM FOR SETOF INT LANGUAGE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3040,
+  "source": "COMMENT ON TRANSFORM FOR INT ARRAY [ 1 ] LANGUAGE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3041,
+  "source": "COMMENT ON TRANSFORM FOR SETOF INT ARRAY [ 1 ] LANGUAGE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3042,
+  "source": "COMMENT ON TRANSFORM FOR INT ARRAY LANGUAGE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3043,
+  "source": "COMMENT ON TRANSFORM FOR SETOF INT ARRAY LANGUAGE z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3044,
+  "source": "COMMENT ON TRANSFORM FOR INT LANGUAGE z_missing_v7 IS 'value_1'",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3045,
+  "source": "COMMENT ON OPERATOR CLASS z_missing_v7 . z_missing_v7 USING z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3046,
+  "source": "COMMENT ON OPERATOR CLASS z_missing_v7 USING z_missing_v7 IS 'value_1'",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3047,
+  "source": "COMMENT ON OPERATOR FAMILY z_missing_v7 . z_missing_v7 USING z_missing_v7 IS NULL",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3048,
+  "source": "COMMENT ON OPERATOR FAMILY z_missing_v7 USING z_missing_v7 IS 'value_1'",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 3082,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON DATABASE z_missing_v7 IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3086,
+  "source": "SECURITY LABEL ON TABLESPACE z_missing_v7 IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3087,
+  "source": "SECURITY LABEL ON DATABASE z_missing_v7 IS 'value_1'",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3088,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON TYPE INT IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3095,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON DOMAIN INT IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3102,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON AGGREGATE z_missing_v7 ( * ) IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3103,
+  "source": "SECURITY LABEL ON AGGREGATE z_missing_v7 ( * ) IS 'value_1'",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3104,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON FUNCTION \"authorization_proc\" IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3106,
+  "source": "SECURITY LABEL ON FUNCTION z_missing_v7 IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3108,
+  "source": "SECURITY LABEL ON FUNCTION \"authorization_proc\" IS 'value_1'",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3114,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON PROCEDURE \"authorization_proc\" IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3115,
+  "source": "SECURITY LABEL ON PROCEDURE z_missing_v7 ( ) IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3116,
+  "source": "SECURITY LABEL ON PROCEDURE z_missing_v7 IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3118,
+  "source": "SECURITY LABEL ON PROCEDURE \"authorization_proc\" IS 'value_1'",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3119,
+  "source": "SECURITY LABEL FOR z_missing_v7 ON ROUTINE \"authorization_proc\" IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3120,
+  "source": "SECURITY LABEL ON ROUTINE z_missing_v7 ( ) IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3121,
+  "source": "SECURITY LABEL ON ROUTINE z_missing_v7 IS NULL",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 3123,
+  "source": "SECURITY LABEL ON ROUTINE \"authorization_proc\" IS 'value_1'",
+  "state": "22023",
+  "changed": true
+ },
+ {
+  "index": 4445,
+  "source": "ALTER AGGREGATE z_missing_v7 ( * ) OWNER TO z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4446,
+  "source": "ALTER AGGREGATE z_missing_v7 ( * ) OWNER TO CURRENT_USER",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 4447,
+  "source": "ALTER AGGREGATE z_missing_v7 ( * ) OWNER TO SESSION_USER",
+  "state": "42883",
+  "changed": true
+ },
+ {
+  "index": 4448,
+  "source": "ALTER COLLATION z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 4452,
+  "source": "ALTER CONVERSION z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 4459,
+  "source": "ALTER DOMAIN z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 4460,
+  "source": "ALTER DOMAIN z_missing_v7 OWNER TO z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4461,
+  "source": "ALTER DOMAIN z_missing_v7 OWNER TO CURRENT_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4462,
+  "source": "ALTER DOMAIN z_missing_v7 OWNER TO SESSION_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4482,
+  "source": "ALTER OPERATOR CLASS z_missing_v7 . z_missing_v7 USING z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4483,
+  "source": "ALTER OPERATOR CLASS z_missing_v7 USING z_missing_v7 OWNER TO z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4484,
+  "source": "ALTER OPERATOR CLASS z_missing_v7 USING z_missing_v7 OWNER TO CURRENT_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4485,
+  "source": "ALTER OPERATOR CLASS z_missing_v7 USING z_missing_v7 OWNER TO SESSION_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4486,
+  "source": "ALTER OPERATOR FAMILY z_missing_v7 . z_missing_v7 USING z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4487,
+  "source": "ALTER OPERATOR FAMILY z_missing_v7 USING z_missing_v7 OWNER TO z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4488,
+  "source": "ALTER OPERATOR FAMILY z_missing_v7 USING z_missing_v7 OWNER TO CURRENT_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4489,
+  "source": "ALTER OPERATOR FAMILY z_missing_v7 USING z_missing_v7 OWNER TO SESSION_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4505,
+  "source": "ALTER TYPE z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 4506,
+  "source": "ALTER TYPE z_missing_v7 OWNER TO z_missing_v7",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4507,
+  "source": "ALTER TYPE z_missing_v7 OWNER TO CURRENT_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4508,
+  "source": "ALTER TYPE z_missing_v7 OWNER TO SESSION_USER",
+  "state": "42704",
+  "changed": true
+ },
+ {
+  "index": 4512,
+  "source": "ALTER STATISTICS z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 4516,
+  "source": "ALTER TEXT SEARCH DICTIONARY z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ },
+ {
+  "index": 4520,
+  "source": "ALTER TEXT SEARCH CONFIGURATION z_missing_v7 . z_missing_v7 OWNER TO CURRENT_ROLE",
+  "state": "3F000",
+  "changed": true
+ }
+]

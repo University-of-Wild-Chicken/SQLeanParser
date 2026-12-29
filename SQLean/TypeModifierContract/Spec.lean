@@ -35,21 +35,21 @@ private def base (snapshot : Option NominalContract.Snapshot) (t : TypeName) : R
 
 /-- A stock type's typmodin first receives literal or single-name inputs as
 C strings and then parses its integer vector. Expression nodes are rejected. -/
-private def inputInt (e : Advanced.Expr) : Result Int := do
+private def inputText (e : Advanced.Expr) : Result String := do
   match e with
-  | .literal (.int n) => return n
-  | .unary .neg (.literal (.int n)) => return -(Int.ofNat n)
-  | .literal (.text raw) | .column none raw none | .decimal raw =>
-    let text := raw.trimAscii.toString
-    if let some n := text.toInt? then return n
-    if text.startsWith "+" then
-      if let some n := (text.drop 1).toString.toNat? then return n
-    if text.contains '_' || text.toLower.startsWith "0x" || text.toLower.startsWith "0b" ||
-        text.toLower.startsWith "0o" then throw .outside
-    throw (.sql "22P02")
-  | .literal (.bool _) | .null | .binary .. | .call .. | .cast .. | .parameter .. | .column .. | .scalarQuery .. =>
-    throw (.sql "42601")
+  | .literal (.int n) => return toString n
+  | .unary .neg (.literal (.int n)) => return "-" ++ toString n
+  | .literal (.text raw) | .column none raw none | .decimal raw => return raw
+  | .literal (.bool _) | .null | .binary .. | .call .. | .cast .. | .parameter ..
+  | .column .. | .scalarQuery .. | .setToDefault => throw (.sql "42601")
   | _ => throw .outside
+
+/-- typenameTypeMod builds the entire cstring vector before invoking the
+input procedure. Then each int32 conversion, including its range check,
+precedes the next argument. -/
+def integerArguments (args : List Advanced.Expr) : Result (List Int) := do
+  let words ← args.mapM inputText
+  words.mapM fun raw => (LiteralInput.integerValue raw 32).mapError .sql
 
 def declaration (snapshot : Option NominalContract.Snapshot) (t : ObjectTypeName)
     (args : List Advanced.Expr) : Result DataType := do
@@ -58,8 +58,7 @@ def declaration (snapshot : Option NominalContract.Snapshot) (t : ObjectTypeName
   unless ns == "pg_catalog" do throw .outside
   if !["numeric","bpchar","varchar","bit","varbit","time","timetz","timestamp","timestamptz","interval"].contains name then
     throw (.sql "42601")
-  let values ← args.mapM inputInt
-  unless values.all (fun n => -2147483648 ≤ n && n ≤ 2147483647) do throw (.sql "22003")
+  let values ← integerArguments args
   let canonical : DataType ← match head,values with
     | .numeric,[p] => do
       unless 1 ≤ p && p ≤ 1000 do throw (.sql "22023")
@@ -297,5 +296,17 @@ theorem no_table_of_modifier_error (h : table snap c t = .error e) :
   have eq := cert.projection
   rw [h] at eq
   contradiction
+
+/-- A bare DEFAULT has no text representation in a PostgreSQL modifier
+vector. Resolution can fail even earlier, so this excludes success
+without fixing which diagnostic a catalog supplies. -/
+theorem default_no_declaration (snapshot : Option NominalContract.Snapshot)
+    (t : ObjectTypeName) (rest : List Advanced.Expr) (out : DataType) :
+    declaration snapshot t (.setToDefault :: rest) ≠ .ok out := by
+  intro success
+  have malformed : (.setToDefault :: rest).mapM inputText = .error (.sql "42601") := by
+    rw [List.mapM_cons]; rfl
+  simp only [declaration,integerArguments,malformed,bind,Except.bind] at success
+  repeat' first | contradiction | split at success | cases success
 
 end SQLean.TypeModifierContract

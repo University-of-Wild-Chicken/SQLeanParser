@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import check_materialization_transitions_cli as transitions
 from check_assurance_cli import EXE
 from check_initial_definitions_cli import typed
 from check_initial_transfer_cli import EMPTY, FIELDS, PROFILE, REGISTRATION_PROFILE, RELATION, VIEW_PROFILE
@@ -271,14 +272,28 @@ def main():
     with TemporaryDirectory() as tmp:
         empty = Path(tmp) / "empty.json"
         empty.write_text('{"tables":[]}')
-        for (kind, source, canonical, _), observation in zip(pairs, records, strict=True):
+        for index, ((kind, source, canonical, state), observation) in enumerate(zip(pairs, records, strict=True)):
             for form in (source, canonical):
                 result, rendering = typed(args.binary, form)
                 require(rendering == canonical, ("unstable rendering", form))
                 compare(result, kind, observation)
                 for tier in ("contract", "checked"):
                     compare(assurance(args.binary, form, tier), kind, observation, tier == "checked")
-                require(typed(args.binary, form, empty)[0]["status"] == "unsupported",
+                compact = typed(args.binary, form, empty)[0]
+                from check_initial_standalone_ddl_cli import previous as before_ddl
+                compact = before_ddl(compact, result, form)
+                if index in {1, *range(3, 20), 23, 24, 36, *range(50, 72)}:
+                    from check_initial_standalone_destinations_cli import confirm
+                    compact = confirm(compact, result)
+                if index in {20, 21, 22, 25, 26, 27, 34, 35, 37, *range(72, 80), 89}:
+                    compact = transitions.confirm(compact, state)
+                if index in {0, 2, 28, 38, 39, 40, 42, 45, 46, 48, *range(82, 87)}:
+                    from check_schema_materialization_cli import check_decision
+                    info = compact["destinationCreation"]
+                    require(info.get("state") == result.get("outputMaterializationState") and
+                            info.get("placement") == result.get("outputTablePlacement"), (form, info))
+                    compact = check_decision(compact, state)
+                require(compact["status"] == "unsupported",
                         ("explicit catalog inherited fresh assumptions", form))
         from check_initial_destination_analysis_cli import CASES as analyzed
         states = dict(analyzed)

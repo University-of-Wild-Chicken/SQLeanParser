@@ -1,0 +1,348 @@
+{
+  "binarySha256": "1d870010fb98e8feeadb8641dc24c25dd52e6697b6d4c85e15dc83f0fbdeb8f1",
+  "controls": 11,
+  "driverSha256": "24fe4ea1c1bfceaf227d80535fa2627f0f1376defb318bb1310fea33bff4cf54",
+  "inputs": 2,
+  "nativeSha256": "00463f1c53a31e9f98324e5bfb672b09aa63c8fb58d7a280fa3f1f9de58fc275",
+  "pairsSha256": "5e410d86bb06b274b36b8745c84304f71eff1b3961484dc8908f16650dc665d1",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "procs": [
+    [
+      42,
+      "int4in",
+      [
+        2275
+      ],
+      23
+    ],
+    [
+      13663,
+      "plpgsql_call_handler",
+      [],
+      2280
+    ],
+    [
+      13664,
+      "plpgsql_inline_handler",
+      [
+        2281
+      ],
+      2278
+    ],
+    [
+      13665,
+      "plpgsql_validator",
+      [
+        26
+      ],
+      2278
+    ]
+  ],
+  "records": [
+    {
+      "canonicalSha256": "f64ef98469bfe77e7e9634b123cde7ca6eea5752b84841c6e5bdb8adecd8ee7b",
+      "control": null,
+      "facts": {
+        "after": null,
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": 12,
+      "ordinal": 4,
+      "source": "plpgsql--1.0.sql",
+      "sqlSha256": "2d09549548a5d6cb05d550d11c329729d08d57a4b963da842be29a908450fba5",
+      "sqlstate": "42710"
+    },
+    {
+      "canonicalSha256": "4f9a57047b1915a5a04b908821a74b8e5c657811b3516574622618382dccb2fb",
+      "control": null,
+      "facts": {
+        "after": "PL/pgSQL procedural language",
+        "before": "PL/pgSQL procedural language",
+        "catalog": "pg_language",
+        "kind": "description",
+        "name": "plpgsql",
+        "oid": 13666,
+        "subId": 0
+      },
+      "line": 20,
+      "ordinal": 6,
+      "source": "plpgsql--1.0.sql",
+      "sqlSha256": "f040cb50e9694f56051f2de4d5ad2c6532f42c10de9fbc584622a5c730e53f41",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "021c6bfb9abd03c4e68c7ced3d0e3df8f52319a8fad63500f02f44aa83485e78",
+      "control": 0,
+      "facts": {
+        "after": null,
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "2269d14a50d3a4d037ca4153e84442f9ac7cc177b570c0ca6ca09d0a48902272",
+      "sqlstate": "42710"
+    },
+    {
+      "canonicalSha256": "365ef0ed8b1cca1f48f0928e45be973ba094504d0fb8cac049b9fc2677b352e9",
+      "control": 1,
+      "facts": {
+        "after": null,
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "c93f2c1911dedd1e41e1546ac35ab5321bf26ee458bc2e4602a83bb02a374c6f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "04632095ce28171a2b6b50f63c41971fbfae848694361263f29c202042db385d",
+      "control": 2,
+      "facts": {
+        "after": null,
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "1315cbfc6881e3737a12372167889be6e3f5bc9c5b73ce754d1f879debe719e9",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f9810bb23e3c3bdb069c60de8178633fc7ecf26620fd286d9ec8892f5a86f905",
+      "control": 3,
+      "facts": {
+        "after": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 0,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 0
+        },
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "c71db23442c2042516630b1d3a65ed9c8b86fc748673ad171458d38b68cb8138",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7e0ebcf0e29b27babcb56df97952cda0b8bd2b6ea4cb6e953e85469311e4a9f4",
+      "control": 4,
+      "facts": {
+        "after": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 0,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": false,
+          "validator": 0
+        },
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "8bfe8945b70bdcd69571319a3679497aec13c0ad350017c9e70ed80390605edf",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9b9f42e55c94cc1ebc37bef4a65ea237c8f10640e3b418dd308263f237d75484",
+      "control": 5,
+      "facts": {
+        "after": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "before": {
+          "acl": null,
+          "call": 13663,
+          "inlineFn": 13664,
+          "name": "plpgsql",
+          "owner": "sqlean_test",
+          "procedural": true,
+          "trusted": true,
+          "validator": 13665
+        },
+        "kind": "language",
+        "name": "plpgsql"
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "81477e50df367ee33297fb001ac75cc49ddf7a7a3a53649378d9c08792ed100d",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d31660878edf7b78b3329d2298abe0093b535851fa4b1b08779995f321438512",
+      "control": 6,
+      "facts": {
+        "after": null,
+        "before": "PL/pgSQL procedural language",
+        "catalog": "pg_language",
+        "kind": "description",
+        "name": "plpgsql",
+        "oid": 13666,
+        "subId": 0
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "61b7a88160cd236cde843087c1f58bc3e05ff88f616b2c1d166ebfa598a4ec33",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3bc983e9de9ca671d081591f24203215b928f136c9b5d396be6aa3bf5660d939",
+      "control": 7,
+      "facts": {
+        "after": null,
+        "before": "PL/pgSQL procedural language",
+        "catalog": "pg_language",
+        "kind": "description",
+        "name": "plpgsql",
+        "oid": 13666,
+        "subId": 0
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "a8074020c5e90e9240d4f385297181aa90d868f5442125046ac5f132311e1df2",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ebde9f48a86c673098e34270b90694b7bacef0a8ab68ce90694b6f5d69927eef",
+      "control": 8,
+      "facts": {
+        "after": "x",
+        "before": "SQL-language functions",
+        "catalog": "pg_language",
+        "kind": "description",
+        "name": "sql",
+        "oid": 14,
+        "subId": 0
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "d371ac85ad23310a1b6055c9b65c6b6f04ac385be43d6ae9f21d14ce01a9a248",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a3e26d1362d13a9baf9da3e8e004d4c8e9f75e6027a8c05bbdb3a432ccc1f6a8",
+      "control": 9,
+      "facts": {
+        "after": null,
+        "before": "built-in functions",
+        "catalog": "pg_language",
+        "kind": "description",
+        "name": "internal",
+        "oid": 12,
+        "subId": 0
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "588efff326f92a7a32a2220daf3ff12516821f4d14b3db80148e1463deb3cb04",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "c6d530e07817229a6a3b4312475a89f9c6b1d3b5e2f3d562bb9c53447be1c73d",
+      "control": 10,
+      "facts": {
+        "after": "x",
+        "before": "dynamically-loaded C functions",
+        "catalog": "pg_language",
+        "kind": "description",
+        "name": "c",
+        "oid": 13,
+        "subId": 0
+      },
+      "line": null,
+      "ordinal": null,
+      "source": null,
+      "sqlSha256": "ecccfb8347fcf15140f98adca1e198cd6a0b843da302bfdb49a809d013dbe84b",
+      "sqlstate": "00000"
+    }
+  ],
+  "serverVersion": 160015,
+  "source": "plpgsql--1.0.sql"
+}

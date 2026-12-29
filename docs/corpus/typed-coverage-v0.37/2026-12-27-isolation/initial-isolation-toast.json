@@ -1,0 +1,27 @@
+{
+  "assuranceChecks": 8,
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "customInventoryChecks": 2,
+  "forms": 2,
+  "observations": [
+    {
+      "atomic": "2D000",
+      "fresh": "42704",
+      "installed": "00000",
+      "notice": "length(r) = 6004",
+      "vacuumWhileBlocked": true
+    },
+    {
+      "atomic": "2D000",
+      "fresh": "42704",
+      "installed": "00000",
+      "notice": "length(r) = 6004",
+      "vacuumWhileBlocked": true
+    }
+  ],
+  "postgresql": "16.15",
+  "reviewedSha256": "f7fae52c3ad03e84ba23a5ba90d3768f4785442157e0233c10f2c7fa1e454e57",
+  "source": "plpgsql-toast.spec",
+  "step": "assign4",
+  "typedChecks": 4
+}

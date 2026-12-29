@@ -199,6 +199,8 @@ def main():
     with TemporaryDirectory() as tmp:
         schema = Path(tmp) / "empty.json"
         schema.write_text('{"tables":[]}')
+        from check_initial_objects_cli import record_binding, check_bindings
+        bindings = {}
         for (sql, rendered, expected), (_, row) in zip(pairs, records, strict=True):
             for form in (sql, rendered):
                 result, again = typed(args.binary, form)
@@ -206,8 +208,17 @@ def main():
                 compare(result, expected, row)
                 for tier in ("contract", "checked"):
                     compare(assurance(args.binary, form, tier), expected, row, tier == "checked")
-                require(typed(args.binary, form, schema)[0]["status"] == "unsupported",
-                        ("fresh text search assumptions in explicit context", form))
+                compact = typed(args.binary, form, schema)[0]
+                if "searchBinding" in compact:
+                    record_binding(bindings, sql, compact, expected)
+                else:
+                    require(compact["externalConditions"] and compact["priorDiagnostic"]["code"] ==
+                            "create_text_search.catalog" and compact["staticContract"]["kind"] ==
+                            "search-definition-prerequisites", (form, compact))
+                    compare(compact, expected, row)
+                    require(assurance(args.binary, form, "contract", schema) == compact, form)
+                    compare(assurance(args.binary, form, "checked", schema), expected, row, True)
+        check_bindings(bindings, 33, "615423e5409275e86485a405e21c345cae92bafd7b9a554443cb1351bd7b5c43")
         # Recheck these formerly deferred probes against their paired
         # PG16.15 outcomes in the type-input and domain replays.
         from check_initial_type_inputs_cli import EXPECTED, check_control

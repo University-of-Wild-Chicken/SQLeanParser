@@ -1,0 +1,129 @@
+{
+  "afterParserSha256": "8b43ec85b709f48561a407d29114f94f519b683e5c072c1cc577bf954f4ce7a7",
+  "beforeParserSha256": "cf0047455af24326d3eb750a374f108237443e0ac6edf98386d23c41bde07a8a",
+  "checks": {
+    "default_privilege_actions": {
+      "additionalComparison": {
+        "changed": 81,
+        "count": 153,
+        "sha256": "ab1a9e0103d971d620bf6d024dcb8472266290f7a37977433402cd2b01492ece",
+        "sqlstates": {
+          "00000": 144,
+          "0LP01": 3,
+          "3F000": 3,
+          "42704": 3
+        }
+      },
+      "after": {
+        "invalid": 7,
+        "unsupported": 2,
+        "valid": 36
+      },
+      "baselineObservations": [
+        "Default privilege actions (153, {'00000': 144, '3F000': 3, '42704': 3, '0LP01': 3}, 81, 'ab1a9e0103d971d620bf6d024dcb8472266290f7a37977433402cd2b01492ece')"
+      ],
+      "before": {
+        "invalid": 7,
+        "unsupported": 38,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Default privilege actions (153, {'00000': 144, '3F000': 3, '42704': 3, '0LP01': 3}, 81, 'ab1a9e0103d971d620bf6d024dcb8472266290f7a37977433402cd2b01492ece')"
+      ],
+      "population": "45 generated ALTER DEFAULT PRIVILEGES statements",
+      "resolved": 36,
+      "script": "scripts/check_default_privilege_actions_cli.py",
+      "scriptSha256": "2c9a1159eee4b58211e4eef6b7e719ff5b04c75b48c39de2a98845e36cff722c"
+    },
+    "plpgsql_trigger_fallthrough": {
+      "additional": 9,
+      "after": {
+        "invalid": 161,
+        "unsupported": 221,
+        "valid": 203
+      },
+      "baselineObservations": [
+        "PL/pgSQL trigger fallthrough {'upstream': 4, 'silent': 9, 'open': 6} 442 firings 26 skipped 9e7f6f093f025be72afd035229be4287017395cf21ee52396d66fa048d6e1714 055347fc0f820d3abb6f903872c2fd7797da3de03da040b286beca97fb1e786b"
+      ],
+      "before": {
+        "invalid": 157,
+        "unsupported": 225,
+        "valid": 203
+      },
+      "candidateObservations": [
+        "PL/pgSQL trigger fallthrough {'upstream': 4, 'silent': 9, 'open': 6} 442 firings 26 skipped 9e7f6f093f025be72afd035229be4287017395cf21ee52396d66fa048d6e1714 055347fc0f820d3abb6f903872c2fd7797da3de03da040b286beca97fb1e786b"
+      ],
+      "guards": 6,
+      "nativeFirings": 442,
+      "population": "585 direct PL/pgSQL declarations and blocks",
+      "resolved": 4,
+      "script": "scripts/check_plpgsql_trigger_fallthrough_cli.py",
+      "scriptSha256": "6d8c23bbb68b7291db6f39fc5ada96fd8ab9fe444a0da3256eff95d9bdab3247",
+      "skipped": 26,
+      "upstream": 4
+    },
+    "setting_hooks": {
+      "after": {
+        "invalid": 16,
+        "unsupported": 248,
+        "valid": 395
+      },
+      "baselineObservations": [
+        "Setting hooks 96 {'00000': 54, '22023': 35, '55000': 7} af8cf40546506e47ac84c0af797eab361661594655a7557b5e5e95d17fc2425e"
+      ],
+      "before": {
+        "invalid": 14,
+        "unsupported": 258,
+        "valid": 387
+      },
+      "candidateObservations": [
+        "Setting hooks 96 {'00000': 54, '22023': 35, '55000': 7} af8cf40546506e47ac84c0af797eab361661594655a7557b5e5e95d17fc2425e"
+      ],
+      "nativeControls": 96,
+      "population": "659 upstream setting statements",
+      "resolved": 10,
+      "script": "scripts/check_setting_hooks_cli.py",
+      "scriptSha256": "7c7bb9642e7a88b8f919b8796c381a90db739553b3959f93edc8e72d822deab4"
+    },
+    "sql_declaration_exclusions": {
+      "after": {
+        "invalid": 85,
+        "unsupported": 189,
+        "valid": 160
+      },
+      "baselineObservations": [
+        "SQL declaration exclusions 434 source targets [94, 149] additional pairs 16 native conflicts 72 cd4c49e670955e7bcd5abcfb2d5f82a0d3cb7482751847cbe2eb12fd5bd76075 5d7f33233fcc393ae5a707052c71d081d363f190f34ad471ac43db9820123eba"
+      ],
+      "before": {
+        "invalid": 83,
+        "unsupported": 191,
+        "valid": 160
+      },
+      "candidateObservations": [
+        "SQL declaration exclusions 434 source targets [94, 149] additional pairs 16 native conflicts 72 cd4c49e670955e7bcd5abcfb2d5f82a0d3cb7482751847cbe2eb12fd5bd76075 5d7f33233fcc393ae5a707052c71d081d363f190f34ad471ac43db9820123eba"
+      ],
+      "controlPairs": 16,
+      "nativeFailures": 72,
+      "population": "434 SQL declarations",
+      "resolved": 2,
+      "script": "scripts/check_sql_declaration_exclusions_cli.py",
+      "scriptSha256": "f5491b83e19ee90ea8992fa555dfe318c2c5b6afe2bddfea7c3dc231954ceb7c",
+      "sourcePositions": [
+        95,
+        150
+      ]
+    }
+  },
+  "countedChecks": [
+    "setting_hooks",
+    "default_privilege_actions",
+    "sql_declaration_exclusions",
+    "plpgsql_trigger_fallthrough"
+  ],
+  "netReduction": 52,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 52,
+  "scope": "An explicit empty table list. The action and native control comparisons can use additional supplied state. They do not enter these totals.",
+  "unit": "One judgment per original statement, SQL declaration or PL/pgSQL body in its own population. Source and canonical spellings count together."
+}

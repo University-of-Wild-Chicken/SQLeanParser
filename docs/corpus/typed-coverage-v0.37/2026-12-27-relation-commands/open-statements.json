@@ -1,0 +1,2566 @@
+{
+  "binarySha256": "079de68f80a4cc165c0291cbdef3451dca329d14441d4ed6b4fb6e78b3b2138d",
+  "counts": {
+    "callableDefinition": 1,
+    "conversionDDL": 8,
+    "copyCommand": 9,
+    "createCollation": 8,
+    "databaseDDL": 8,
+    "doBlock": 1,
+    "enumDDL": 1,
+    "explainCommand": 2,
+    "foreignDDL": 1,
+    "guc": 3,
+    "handlerDDL": 2,
+    "materialization": 4,
+    "objectRename": 8,
+    "procedureCall": 1,
+    "replicationDDL": 8,
+    "routine": 84,
+    "routineDeclaration": 1,
+    "routineProperties": 3,
+    "routineRemoval": 1,
+    "schemaMove": 3,
+    "systemConfig": 1,
+    "textSearch": 1,
+    "typeDefinition": 1
+  },
+  "driverSha256": "49774037143688cbbaf9b021a4f380ca201503d6e0099c59a9193d8f6c3bd0c5",
+  "records": [
+    {
+      "astSha256": "c499462fd6b4869ea00e6e23d1769ded16e10fce9333c826d5677bc07fee4b93",
+      "canonical": "CREATE FUNCTION \"f\"(\"x\" \"anyrange\") RETURNS TABLE (\"l\" \"anyelement\", \"u\" \"anyelement\") LANGUAGE sql AS 'SELECT \"lower\"(\"x\"), \"upper\"(\"x\")';",
+      "drivers": [
+        "check_polymorphic_from_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION f(x anyrange) RETURNS TABLE(l anyelement,u anyelement) LANGUAGE sql AS 'SELECT lower(x),upper(x)'",
+      "sqlSha256": "018902b100c66c4491c9fab8f9487c9d48e691afb104e46751b4833dad302b7b",
+      "statementSha256": "018902b100c66c4491c9fab8f9487c9d48e691afb104e46751b4833dad302b7b"
+    },
+    {
+      "astSha256": "2100766350d0e9b8d9318fafd16cc2f7877517d175e714d9007edde35fc1b322",
+      "canonical": "CREATE FUNCTION \"sqlean_poly\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"a\" FROM \"sqlean_missing_relation\"';",
+      "drivers": [
+        "check_sql_source_bodies"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION sqlean_poly(anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT a FROM sqlean_missing_relation$$",
+      "sqlSha256": "01a7ba123fd80c1465818203013226511aec08373dff6f9e9173689a7ba20647",
+      "statementSha256": "01a7ba123fd80c1465818203013226511aec08373dff6f9e9173689a7ba20647"
+    },
+    {
+      "astSha256": "8638f5a43ffdb5451c053464049ab38ab40cc7c3eaf0c750dccebf2c75834b35",
+      "canonical": "CREATE DATABASE \"witness_1\" CONNECTION LIMIT 2147483648;",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 CONNECTION LIMIT 2147483648",
+      "sqlSha256": "0257bc7030585aca19ffdf9555a3eefe7942374344d85cfba6634bc6194db06c",
+      "statementSha256": "0257bc7030585aca19ffdf9555a3eefe7942374344d85cfba6634bc6194db06c"
+    },
+    {
+      "astSha256": "f89483bb7edbddb2ec7cef26af243234e833f76dc673d68248dbc63ee818f10b",
+      "canonical": "CREATE DOMAIN \"public\".\"void\" AS INTEGER;",
+      "drivers": [
+        "check_initial_standalone_entry_cli"
+      ],
+      "kind": "typeDefinition",
+      "open": {
+        "explicit.outer": "type_definition.catalog",
+        "fresh.outer": "type_definition.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE DOMAIN public.\"void\" AS integer",
+      "sqlSha256": "0502fe1eb1d693d9c6d68a77fdd304982dc7a0804b545a313d0cfb60d02d4907",
+      "statementSha256": "0502fe1eb1d693d9c6d68a77fdd304982dc7a0804b545a313d0cfb60d02d4907"
+    },
+    {
+      "astSha256": "665430faaf992190ef6c2018bcc333a45e121b4ff0fd810d7f7d3c9997c413cf",
+      "canonical": "CREATE FUNCTION \"to_spans\"(\"anycompatiblerange\") RETURNS \"anycompatiblemultirange\" LANGUAGE sql AS 'SELECT \"pg_catalog\".\"multirange\"($1)';",
+      "drivers": [
+        "check_polymorphic_named_ranges_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION to_spans(anycompatiblerange) RETURNS anycompatiblemultirange\n          AS $$SELECT pg_catalog.multirange($1)$$ LANGUAGE sql",
+      "sqlSha256": "0a2109529afae546c9a8322aa47dbbd633a92e62ee243ba97c7491891a331995",
+      "statementSha256": "0a2109529afae546c9a8322aa47dbbd633a92e62ee243ba97c7491891a331995"
+    },
+    {
+      "astSha256": "041595c96d4e3b725d0f3b3469991fe1504c75fec39cbb2085e0be4e5cde9806",
+      "canonical": "CREATE COLLATION \"copied\" (\"from\" = \"public\".\"absent\");",
+      "drivers": [
+        "check_collation_bindings_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "fresh.outer": "create_collation.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE COLLATION copied (FROM=public.absent)",
+      "sqlSha256": "0e6adeb9cf0d12281b68333b888a43309ec32196d309b1b38d7fdbaad3cd1a8c",
+      "statementSha256": "0e6adeb9cf0d12281b68333b888a43309ec32196d309b1b38d7fdbaad3cd1a8c"
+    },
+    {
+      "astSha256": "6630c3e861e29c684686c3204b35ab60772dfb74340aff8d4cf57dddf2e01884",
+      "canonical": "CREATE TABLE \"d\" AS WITH \"tmp\" AS (SELECT 1 AS \"i\") SELECT * FROM \"tmp\" WITH DATA;",
+      "drivers": [
+        "check_destination_sources_cli"
+      ],
+      "kind": "materialization",
+      "open": {
+        "explicit.outer": "materialization.catalog",
+        "fresh.outer": "materialization.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TABLE d AS WITH tmp AS (SELECT 1 AS i) SELECT * FROM tmp",
+      "sqlSha256": "0e90735af65ab3333f50dddb917e47760dfe1acca679ffbb4d3b218bb0d0e230",
+      "statementSha256": "0e90735af65ab3333f50dddb917e47760dfe1acca679ffbb4d3b218bb0d0e230"
+    },
+    {
+      "astSha256": "57e4d0a24cce2b57d0def3a6db7ab6b5a5a86cdab1825622ae63666b95af2eda",
+      "canonical": "CREATE SUBSCRIPTION \"candidate\" CONNECTION 'host=a port=1' PUBLICATION \"example\" WITH (\"connect\" = 'false');",
+      "drivers": [
+        "check_replication_transitions_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog",
+        "fresh.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE SUBSCRIPTION candidate CONNECTION 'host=a port=1' PUBLICATION example WITH (connect=false)",
+      "sqlSha256": "0fc576377e9f1638cbad8552bae2e9125de7ddc39e56613bbbd8bddacd8ba49a",
+      "statementSha256": "0fc576377e9f1638cbad8552bae2e9125de7ddc39e56613bbbd8bddacd8ba49a"
+    },
+    {
+      "astSha256": "0af4bce1f857b40b395799e6bbe715e3673ceb38b83a3bcb1f7ef47d8b3564d2",
+      "canonical": "ALTER TYPE \"pg_catalog\".\"int4\" RENAME TO \"int_orig\";",
+      "drivers": [
+        "check_security_label_pairs_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER TYPE pg_catalog.int4 RENAME TO int_orig",
+      "sqlSha256": "0fdf6fa51f1803eee0af9e6cb122d60ca705cd80ecc3f36eaec0966c213bc0b1",
+      "statementSha256": "0fdf6fa51f1803eee0af9e6cb122d60ca705cd80ecc3f36eaec0966c213bc0b1"
+    },
+    {
+      "astSha256": "2358da8240a2f0ed38e9a8261e46cc05638c5b7dbc41d5f452407a079642a849",
+      "canonical": "COPY \"pg_class\" TO STDOUT;",
+      "drivers": [
+        "check_copy_targets_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog",
+        "fresh.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY pg_class TO STDOUT",
+      "sqlSha256": "129c03f20e9849e7fd32366db1053f5b876c1d0b3c11d1047c3f23c4ec832fa4",
+      "statementSha256": "129c03f20e9849e7fd32366db1053f5b876c1d0b3c11d1047c3f23c4ec832fa4"
+    },
+    {
+      "astSha256": "61efdd3dc5210b34c3132bbd4059fd80d5d5997e1cafccd2d16a3e24cbb72281",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"cmd\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"cmd\"; RETURN ''00000''; EXCEPTION WHEN \"assert_failure\" OR OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_plpgsql_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(cmd text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE cmd; RETURN '00000'; EXCEPTION WHEN assert_failure OR OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85",
+      "statementSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85"
+    },
+    {
+      "astSha256": "c6715ca0102133340b2f41a713b76544222c393e0d1e294b15de62fbcf692564",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"values_capture\"(\"command\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"item\" RECORD; \"observed\" JSONB := ''[]''; BEGIN FOR \"item\" IN EXECUTE \"command\" LOOP \"observed\" := (\"observed\" || \"jsonb_build_array\"(\"to_jsonb\"(\"item\"))); END LOOP; RETURN \"jsonb_build_object\"(''sqlstate'', ''00000'', ''rows'', \"observed\"); EXCEPTION WHEN OTHERS THEN RETURN \"jsonb_build_object\"(''sqlstate'', \"sqlstate\", ''rows'', NULL); END; END';",
+      "drivers": [
+        "check_values_queries_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.values_capture(command TEXT) RETURNS JSONB LANGUAGE plpgsql AS $$\nDECLARE item RECORD; observed JSONB:='[]'; BEGIN\n FOR item IN EXECUTE command LOOP observed:=observed||jsonb_build_array(to_jsonb(item)); END LOOP;\n RETURN jsonb_build_object('sqlstate','00000','rows',observed);\n EXCEPTION WHEN OTHERS THEN RETURN jsonb_build_object('sqlstate',SQLSTATE,'rows',NULL);\nEND $$",
+      "sqlSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf",
+      "statementSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf"
+    },
+    {
+      "astSha256": "e2aa65b727b8f779477d3678df08b40589457b031d6efea3d26be920a0d1c454",
+      "canonical": "CREATE FUNCTION \"app\".\"least_accum\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT LEAST($1, MIN(($2)[\"i\"])) FROM \"generate_subscripts\"($2, 1) AS \"g\"(\"i\")';",
+      "drivers": [
+        "check_callable_definitions_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 18,
+      "source": "CREATE FUNCTION app.least_accum(anyelement,VARIADIC anyarray) RETURNS anyelement LANGUAGE SQL AS\n   'SELECT least($1,min($2[i])) FROM generate_subscripts($2,1) g(i)'",
+      "sqlSha256": "192412b2ab3379bb5c6ed5e7865c7bf8357fe5087782a7d92c1c2290441840df",
+      "statementSha256": "79e29aedafabda88ff3b8c243e3eb7190522db970d2467d46ddc420c0adeade0"
+    },
+    {
+      "astSha256": "47f16b2f0b00cc6fe0d34ea3f699d0d9a70b45ec780a66bb82d0f4e26e933c4a",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"subquery_stage\"(\"q\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"result\" JSONB := ''{}''; \"state\" TEXT; BEGIN BEGIN EXECUTE (''PREPARE subquery_probe AS '' || \"q\"); \"result\" := \"jsonb_build_object\"(''prepare'', ''00000''); EXCEPTION WHEN OTHERS THEN RETURN \"jsonb_build_object\"(''prepare'', \"sqlstate\", ''plan'', NULL, ''execute'', NULL); END; BEGIN EXECUTE (''EXPLAIN '' || \"q\"); \"result\" := (\"result\" || \"jsonb_build_object\"(''plan'', ''00000'')); EXCEPTION WHEN OTHERS THEN \"result\" := (\"result\" || \"jsonb_build_object\"(''plan'', \"sqlstate\")); END; BEGIN EXECUTE ''EXECUTE subquery_probe''; \"result\" := (\"result\" || \"jsonb_build_object\"(''execute'', ''00000'')); EXCEPTION WHEN OTHERS THEN \"result\" := (\"result\" || \"jsonb_build_object\"(''execute'', \"sqlstate\")); END; DEALLOCATE \"subquery_probe\"; RETURN \"result\"; END; END';",
+      "drivers": [
+        "check_subqueries_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.subquery_stage(q TEXT) RETURNS JSONB LANGUAGE plpgsql AS $$\nDECLARE result JSONB:='{}'; state TEXT;\nBEGIN\n BEGIN EXECUTE 'PREPARE subquery_probe AS '||q;\n result:=jsonb_build_object('prepare','00000');\n EXCEPTION WHEN OTHERS THEN RETURN jsonb_build_object('prepare',SQLSTATE,'plan',NULL,'execute',NULL); END;\n BEGIN EXECUTE 'EXPLAIN '||q; result:=result||jsonb_build_object('plan','00000');\n EXCEPTION WHEN OTHERS THEN result:=result||jsonb_build_object('plan',SQLSTATE); END;\n BEGIN EXECUTE 'EXECUTE subquery_probe'; result:=result||jsonb_build_object('execute','00000');\n EXCEPTION WHEN OTHERS THEN result:=result||jsonb_build_object('execute',SQLSTATE); END;\n DEALLOCATE subquery_probe;\n RETURN result;\nEND $$",
+      "sqlSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7",
+      "statementSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7"
+    },
+    {
+      "astSha256": "19db8875728cd1fc8d26b5f83311742d29d46c331f8252e96cf725ffe47d0a88",
+      "canonical": "ALTER PUBLICATION \"p\" ADD TABLE \"pg_temp\".\"absent\";",
+      "drivers": [
+        "check_publication_targets_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER PUBLICATION p ADD TABLE pg_temp.absent",
+      "sqlSha256": "1b903950e170fc38e906c6be3dfd1485441db26686c4dd9e5d55dd0068e9ce49",
+      "statementSha256": "1b903950e170fc38e906c6be3dfd1485441db26686c4dd9e5d55dd0068e9ce49"
+    },
+    {
+      "astSha256": "4a7c4c9bdd92714e1ed7de8169e957fd2dd14d2cde2a5bcf31a99732c4b940ae",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"body_state\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_typed_raw_modes_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.body_state(q text) RETURNS text LANGUAGE plpgsql AS $fn$\n                BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $fn$",
+      "sqlSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2",
+      "statementSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2"
+    },
+    {
+      "astSha256": "3d2c26982f916ddf20d78cc86242e6a76500745c21f00874f2b4756bd9ab229c",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"collation_boundary_analysis\"(\"q\" TEXT, \"path\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"phase\" TEXT := ''prepare''; \"state\" TEXT; \"columns\" JSONB; BEGIN PERFORM \"set_config\"(''search_path'', \"path\", TRUE); EXECUTE (''PREPARE collation_boundary AS '' || \"q\"); \"phase\" := ''view''; EXECUTE (''CREATE TEMP VIEW collation_boundary_view AS '' || \"q\"); SELECT \"jsonb_agg\"(\"jsonb_build_object\"(''name'', \"a\".\"attname\", ''type'', \"format_type\"(\"a\".\"atttypid\", \"a\".\"atttypmod\"), ''collation'', (CASE WHEN (\"a\".\"attcollation\" = 0) THEN NULL ELSE \"jsonb_build_object\"(''schema'', \"n\".\"nspname\", ''name'', \"c\".\"collname\", ''encoding'', (CASE WHEN (\"c\".\"collencoding\" = (-1)) THEN NULL ELSE \"pg_encoding_to_char\"(\"c\".\"collencoding\") END)) END)) ORDER BY \"a\".\"attnum\" ASC) FROM ((\"pg_attribute\" AS \"a\" LEFT JOIN \"pg_collation\" AS \"c\" ON (\"c\".\"oid\" = \"a\".\"attcollation\")) LEFT JOIN \"pg_namespace\" AS \"n\" ON (\"n\".\"oid\" = \"c\".\"collnamespace\")) WHERE ((\"a\".\"attrelid\" = CAST(''pg_temp.collation_boundary_view'' AS \"regclass\")) AND (\"a\".\"attnum\" > 0)) INTO \"columns\"; DROP VIEW \"pg_temp\".\"collation_boundary_view\"; DEALLOCATE \"collation_boundary\"; RETURN \"jsonb_build_object\"(''prepare'', ''00000'', ''view'', ''00000'', ''columns'', \"columns\"); EXCEPTION WHEN OTHERS THEN GET STACKED DIAGNOSTICS \"state\" = RETURNED_SQLSTATE; IF EXISTS (SELECT 1 FROM \"pg_prepared_statements\" WHERE (\"name\" = ''collation_boundary'')) THEN DEALLOCATE \"collation_boundary\"; END IF; RETURN \"jsonb_build_object\"(''prepare'', (CASE WHEN (\"phase\" = ''prepare'') THEN \"state\" ELSE ''00000'' END), ''view'', (CASE WHEN (\"phase\" = ''view'') THEN \"state\" ELSE NULL END), ''columns'', NULL); END; END';",
+      "drivers": [
+        "check_collation_boundaries_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "function_signature",
+        "fresh.body": "function_signature"
+      },
+      "ordinal": 13,
+      "source": "CREATE FUNCTION pg_temp.collation_boundary_analysis(q TEXT,path TEXT) RETURNS JSONB\nLANGUAGE plpgsql AS $analysis$\nDECLARE phase TEXT:='prepare'; state TEXT; columns JSONB;\nBEGIN\n PERFORM set_config('search_path',path,true);\n EXECUTE 'PREPARE collation_boundary AS '||q;\n phase:='view';\n EXECUTE 'CREATE TEMP VIEW collation_boundary_view AS '||q;\n SELECT jsonb_agg(jsonb_build_object(\n   'name',a.attname,'type',format_type(a.atttypid,a.atttypmod),\n   'collation',CASE WHEN a.attcollation=0 THEN NULL ELSE jsonb_build_object(\n      'schema',n.nspname,'name',c.collname,\n      'encoding',CASE WHEN c.collencoding=-1 THEN NULL\n                      ELSE pg_encoding_to_char(c.collencoding) END) END)\n   ORDER BY a.attnum)\n INTO columns\n FROM pg_attribute a LEFT JOIN pg_collation c ON c.oid=a.attcollation\n LEFT JOIN pg_namespace n ON n.oid=c.collnamespace\n WHERE a.attrelid='pg_temp.collation_boundary_view'::regclass AND a.attnum>0;\n DROP VIEW pg_temp.collation_boundary_view;\n DEALLOCATE collation_boundary;\n RETURN jsonb_build_object('prepare','00000','view','00000','columns',columns);\nEXCEPTION WHEN OTHERS THEN\n GET STACKED DIAGNOSTICS state=RETURNED_SQLSTATE;\n IF EXISTS(SELECT 1 FROM pg_prepared_statements WHERE name='collation_boundary')\n THEN DEALLOCATE collation_boundary; END IF;\n RETURN jsonb_build_object(\n   'prepare',CASE WHEN phase='prepare' THEN state ELSE '00000' END,\n   'view',CASE WHEN phase='view' THEN state ELSE NULL END,'columns',NULL);\nEND $analysis$",
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "astSha256": "2734e91d88cb80f7fa1b83021a48fb9c83198e81f9cf35d6530237f4bfcb664c",
+      "canonical": "COPY (SELECT ) TO PROGRAM '';",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY (SELECT) TO PROGRAM ''",
+      "sqlSha256": "1e98576a26bd058d81ca46c7cddb7fc2b64a04e099bf58988f12d16943d87c47",
+      "statementSha256": "1e98576a26bd058d81ca46c7cddb7fc2b64a04e099bf58988f12d16943d87c47"
+    },
+    {
+      "astSha256": "7a881fadc7e7d51c0ea866591e23a887866c01ab7421bc0c7af9a888336a8d2d",
+      "canonical": "CREATE FUNCTION \"endpoints\"(\"anyrange\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT ARRAY[\"upper\"($1), \"pg_catalog\".\"lower\"($1), \"upper\"($1)]';",
+      "drivers": [
+        "check_polymorphic_named_ranges_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION endpoints(anyrange) RETURNS anyarray\n          AS $$SELECT ARRAY[upper($1), pg_catalog.lower($1), upper($1)]$$ LANGUAGE sql",
+      "sqlSha256": "20e404d9020b41c935d798271f1540f62d4235907f1e45f56819586222871db9",
+      "statementSha256": "20e404d9020b41c935d798271f1540f62d4235907f1e45f56819586222871db9"
+    },
+    {
+      "astSha256": "01af1c8c64443e47ddee6b5f08e08cdd7d9b1c951c4c38bcce6ef1ab6b6c55b7",
+      "canonical": "ALTER FUNCTION \"abs\"(INTEGER) STRICT;",
+      "drivers": [
+        "check_routine_attributes_cli"
+      ],
+      "kind": "routineProperties",
+      "open": {
+        "explicit.outer": "routine_property.state",
+        "fresh.outer": "routine_property.state"
+      },
+      "ordinal": 1,
+      "source": "ALTER FUNCTION abs(integer) STRICT",
+      "sqlSha256": "220de8b02ef771e3f1bee9045f632e1ab645e05a5a6ba9404fba66568e62deb4",
+      "statementSha256": "220de8b02ef771e3f1bee9045f632e1ab645e05a5a6ba9404fba66568e62deb4"
+    },
+    {
+      "astSha256": "dbaa62d3af6cca8078b5e87efd6554d7c6f586e7fb3335f5e113cee8e4724c59",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"a\" RECORD; \"val\" TEXT; \"state\" TEXT := ''00000''; BEGIN EXECUTE (''CREATE TEMP VIEW probe AS '' || \"q\"); SELECT \"attname\", \"format_type\"(\"atttypid\", \"atttypmod\") AS \"type\", (SELECT \"collname\" FROM \"pg_collation\" WHERE (\"oid\" = \"attcollation\")) AS \"collation\" FROM \"pg_attribute\" WHERE ((\"attrelid\" = CAST(''pg_temp.probe'' AS \"regclass\")) AND (\"attnum\" = 1)) INTO STRICT \"a\"; BEGIN EXECUTE ''SELECT * FROM \"probe\"'' INTO \"val\"; EXCEPTION WHEN OTHERS THEN \"state\" := \"sqlstate\"; END; DROP VIEW \"probe\"; RETURN CAST(\"json_build_array\"(''00000'', \"a\".\"attname\", \"a\".\"type\", \"a\".\"collation\", \"state\", \"val\") AS TEXT); EXCEPTION WHEN OTHERS THEN RETURN CAST(\"json_build_array\"(\"sqlstate\") AS TEXT); END; END';",
+      "drivers": [
+        "check_pg_xml_constructors_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(q text) RETURNS text LANGUAGE plpgsql AS $x$\nDECLARE a record; val text; state text:='00000';\nBEGIN\n  EXECUTE 'CREATE TEMP VIEW probe AS ' || q;\n  SELECT attname, format_type(atttypid,atttypmod) AS type,\n         (SELECT collname FROM pg_collation WHERE oid=attcollation) AS collation INTO STRICT a\n    FROM pg_attribute WHERE attrelid='pg_temp.probe'::regclass AND attnum=1;\n  BEGIN EXECUTE 'SELECT * FROM probe' INTO val; EXCEPTION WHEN OTHERS THEN state:=SQLSTATE; END;\n  DROP VIEW probe;\n  RETURN json_build_array('00000',a.attname,a.type,a.collation,state,val)::text;\nEXCEPTION WHEN OTHERS THEN RETURN json_build_array(SQLSTATE)::text;\nEND $x$",
+      "sqlSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea",
+      "statementSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea"
+    },
+    {
+      "astSha256": "6ed7e4501344229c9ff6283332245aa157108bb385a26f658aa10ededc1915ff",
+      "canonical": "COPY \"postgres\".\"public\".\"q\" TO STDOUT;",
+      "drivers": [
+        "check_copy_targets_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog",
+        "fresh.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY postgres.public.q TO STDOUT",
+      "sqlSha256": "24085583b156255f388ad920ca598f3168be133c851d2668b35716ac69c764e3",
+      "statementSha256": "24085583b156255f388ad920ca598f3168be133c851d2668b35716ac69c764e3"
+    },
+    {
+      "astSha256": "eaa5f37282868e69fbfe3e2a0f57f1d1b490f0f0fe261deddefa6f3a30b3fcee",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"event_trigger\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN SELECT * FROM \"pg_event_trigger_dropped_objects\"() LOOP IF (\"r\".\"object_type\" <> ''type'') THEN RAISE EXCEPTION ''unexpected object''; END IF; RAISE NOTICE ''kind=%'', \"r\".\"object_type\"; END LOOP; END; END';",
+      "drivers": [
+        "check_plpgsql_source_entry_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "table_function_descriptor",
+        "fresh.body": "table_function_descriptor"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION probe() RETURNS event_trigger LANGUAGE plpgsql AS $$\n        DECLARE r record; BEGIN\n        FOR r IN SELECT * FROM pg_event_trigger_dropped_objects() LOOP\n          IF r.object_type <> 'type' THEN RAISE EXCEPTION 'unexpected object'; END IF;\n          RAISE NOTICE 'kind=%',r.object_type;\n        END LOOP; END $$",
+      "sqlSha256": "257df661a15bd1fd9f51b14cd0ccebdf2f0e0378b0b94083b52650af40c68fa1",
+      "statementSha256": "257df661a15bd1fd9f51b14cd0ccebdf2f0e0378b0b94083b52650af40c68fa1"
+    },
+    {
+      "astSha256": "a98c313e384cf1913da0470e2c7310febaa35d1b955c4d1bd7fbc50e783bed2a",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"probe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE (''PREPARE sqlean_mutation AS '' || \"q\"); DEALLOCATE \"sqlean_mutation\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_mutation_targets_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.probe(q text) RETURNS text LANGUAGE plpgsql AS $$\n        BEGIN EXECUTE 'PREPARE sqlean_mutation AS ' || q; DEALLOCATE sqlean_mutation; RETURN '00000';\n        EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c",
+      "statementSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c"
+    },
+    {
+      "astSha256": "56daae66ee90bda62d729d5f859df3adec86cae7e16729a0287376bfca04f741",
+      "canonical": "CREATE FUNCTION \"test\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION test(x anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'",
+      "sqlSha256": "28ce51537eef5b7fc86c592ea63befca1ae56ee72a9c3e03fe924d76de64d5ce",
+      "statementSha256": "28ce51537eef5b7fc86c592ea63befca1ae56ee72a9c3e03fe924d76de64d5ce"
+    },
+    {
+      "astSha256": "c46eb12d50725930a7f75c8927c5ce4f7482e0e7d68e16acbe2e37b7ad31ec82",
+      "canonical": "COPY (SELECT ) TO '/tmp/x' WITH (\"format\" 'csv');",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog",
+        "fresh.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY (SELECT) TO '/tmp/x' WITH (FORMAT csv)",
+      "sqlSha256": "2977c651930b605b4989a695b34c7cf56ef93b39ad564beeda19ae08d990249d",
+      "statementSha256": "2977c651930b605b4989a695b34c7cf56ef93b39ad564beeda19ae08d990249d"
+    },
+    {
+      "astSha256": "b9d55fd95981d21f6e117b834d1cf469b3d4f2c3da2edc83065c821f75c135f7",
+      "canonical": "ALTER LANGUAGE \"c\" RENAME TO \"sql\";",
+      "drivers": [
+        "check_sql_declaration_exclusions_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER LANGUAGE c RENAME TO sql",
+      "sqlSha256": "2a765cbd7820388c9b266d70721dcc419e11e652bcb074d2840b33441f087e03",
+      "statementSha256": "2a765cbd7820388c9b266d70721dcc419e11e652bcb074d2840b33441f087e03"
+    },
+    {
+      "astSha256": "1f0e61a680188c5db0e9948c027f2c63619b1abb0fd469899c1c4fad40574ef0",
+      "canonical": "COPY \"pg_catalog\".\"q\" TO STDOUT;",
+      "drivers": [
+        "check_copy_targets_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY pg_catalog.q TO STDOUT",
+      "sqlSha256": "2a79bc80e3a650c1d62b5ba42333a5475af772ab3d4b1ca0519211e2e9df262b",
+      "statementSha256": "2a79bc80e3a650c1d62b5ba42333a5475af772ab3d4b1ca0519211e2e9df262b"
+    },
+    {
+      "astSha256": "d1b2d478ba08a136d9aa6af14d6ccfb128d5b8dfc2afbb17825582d70d032893",
+      "canonical": "CREATE FUNCTION \"est\"(\"anyelement\") RETURNS SETOF \"anyelement\" COST 0.125 ROWS 1.75 LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION est(anyelement) RETURNS SETOF anyelement LANGUAGE sql COST 0.125 ROWS 1.75 AS 'SELECT $1'",
+      "sqlSha256": "2c39cc8dfd72c86fca51bcaa070b0e053e0ae9660d0bdda5fbfadb2174828d6f",
+      "statementSha256": "2c39cc8dfd72c86fca51bcaa070b0e053e0ae9660d0bdda5fbfadb2174828d6f"
+    },
+    {
+      "astSha256": "70e65748ccc5f8d87fabef2dba89f9a5a78f94dd3f56600cd1d66c01d1372228",
+      "canonical": "CREATE FUNCTION \"greeting\"(\"anyelement\" DEFAULT CAST('World' AS TEXT)) RETURNS TEXT LANGUAGE sql AS 'SELECT CAST($1 AS TEXT)';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION greeting(anyelement DEFAULT 'World'::text) RETURNS text LANGUAGE sql AS 'SELECT $1::text'",
+      "sqlSha256": "2d6411f679475770a30908456001d712796ac86dd0d8d0f2d31ce1b2d3f3aa2e",
+      "statementSha256": "2d6411f679475770a30908456001d712796ac86dd0d8d0f2d31ce1b2d3f3aa2e"
+    },
+    {
+      "astSha256": "a64fe76d3e71c5834c7296bb820c6bb118b10f72ef10b9dcdfb4995bcdcd11ff",
+      "canonical": "CREATE FUNCTION \"sqlean_context\"(\"anyarray\") RETURNS SETOF \"record\" LANGUAGE sql AS 'SELECT \"i\", ($1)[\"i\"] FROM \"generate_subscripts\"($1, 1) AS \"g\"(\"i\")';",
+      "drivers": [
+        "check_sql_family_context_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION sqlean_context(anyarray) RETURNS SETOF record LANGUAGE sql AS 'SELECT i,$1[i] FROM generate_subscripts($1,1) g(i)'",
+      "sqlSha256": "2e818f596f8f40e6029968354b17c31579939dc6592a0eec76132992038e20c8",
+      "statementSha256": "2e818f596f8f40e6029968354b17c31579939dc6592a0eec76132992038e20c8"
+    },
+    {
+      "astSha256": "f7e93f14fc7ee1ef122c6b2414446d6b1714c3cfd9b14b8c6cf864f5f5187ce8",
+      "canonical": "ALTER FUNCTION \"pg_catalog\".\"abs\"(INTEGER) PARALLEL \"safe\";",
+      "drivers": [
+        "check_initial_extension_property_cli"
+      ],
+      "kind": "routineProperties",
+      "open": {
+        "explicit.outer": "routine_property.state",
+        "fresh.outer": "routine_property.state"
+      },
+      "ordinal": 1,
+      "source": "ALTER FUNCTION pg_catalog.abs(integer) PARALLEL SAFE",
+      "sqlSha256": "35b95b635ff598b053410e8035ff484c848700dd44125bdb0258841d5f27463e",
+      "statementSha256": "35b95b635ff598b053410e8035ff484c848700dd44125bdb0258841d5f27463e"
+    },
+    {
+      "astSha256": "a2c7b52c3747394c6289b4d7b70c5dc4f384d95b6ec214440d16cf8d939b6d64",
+      "canonical": "CREATE FUNCTION \"myleast\"(VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT ($1)[1]';",
+      "drivers": [
+        "check_scalar_operands_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 3,
+      "source": "CREATE FUNCTION myleast(variadic anyarray) RETURNS anyelement LANGUAGE sql AS 'SELECT $1[1]'",
+      "sqlSha256": "368e78421169f00a1c20f57a9d7b8c4f80f8a1ed63356dc206d6011768ea8271",
+      "statementSha256": "0c07d7f3eb74714609706235d745185ab521dd03f37f643a043ec000ecd5953e"
+    },
+    {
+      "astSha256": "d516c482fa28860e09b3929e2a1146c70c1a25323fb7ea462679ab3b29f5ed97",
+      "canonical": "CREATE FUNCTION \"formarray\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT $2';",
+      "drivers": [
+        "check_scalar_operands_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 4,
+      "source": "CREATE FUNCTION formarray(anyelement, variadic anyarray) RETURNS anyarray LANGUAGE sql AS 'SELECT $2'",
+      "sqlSha256": "368e78421169f00a1c20f57a9d7b8c4f80f8a1ed63356dc206d6011768ea8271",
+      "statementSha256": "904e4483a53138239799b6b31efc0b39f75e65fc0cd373a35cf26bd79b148e59"
+    },
+    {
+      "astSha256": "ee69c9b458c36c74554166e05874739e894cefd1f04098e232031eb332fe0827",
+      "canonical": "CREATE COLLATION \"provider_probe\" (\"provider\" = \"icu\", \"locale\" = 'C');",
+      "drivers": [
+        "check_plpgsql_database_locale_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog",
+        "fresh.outer": "create_collation.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE COLLATION provider_probe (provider=icu, locale='C')",
+      "sqlSha256": "36e62904815f9a1b6e279540ef5c028de59ab877440c9a64dbd5ab013e22091d",
+      "statementSha256": "931fe595ec0a8eb7f97ce29e31a961597f51b1816c7ce34966cd3104d98e2f4d"
+    },
+    {
+      "astSha256": "a99b04d54897277e55cb9056a38e44095e5a30a779f3d26d8250c174cf039ef8",
+      "canonical": "CREATE FUNCTION \"pairs\"(\"anyarray\") RETURNS SETOF \"record\" LANGUAGE sql AS 'SELECT \"i\", ($1)[\"i\"] FROM \"generate_subscripts\"($1, 1) AS \"g\"(\"i\")';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pairs(anyarray) RETURNS SETOF record LANGUAGE sql AS 'SELECT i,$1[i] FROM generate_subscripts($1,1) g(i)'",
+      "sqlSha256": "3749ff3a963018f766539b5b71a0ee4301885362e52c3174a332a28bddc8eaa2",
+      "statementSha256": "3749ff3a963018f766539b5b71a0ee4301885362e52c3174a332a28bddc8eaa2"
+    },
+    {
+      "astSha256": "3cb114d50b3877eef9e7ed50392455626577768b3f9f686236a5401c935e4829",
+      "canonical": "CREATE FUNCTION \"other_conflict\"() RETURNS SETOF \"other_result\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"item\" RECORD; \"left_key\" BIGINT := 7; BEGIN FOR \"item\" IN SELECT \"left_key\", \"right_key\" FROM \"other_result\" LOOP RETURN NEXT \"item\"; END LOOP; END; END';",
+      "drivers": [
+        "check_plpgsql_row_invocation_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_plpgsql_arguments"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION other_conflict() RETURNS SETOF other_result LANGUAGE plpgsql AS $$DECLARE item record; left_key bigint := 7; BEGIN FOR item IN SELECT left_key,right_key FROM other_result LOOP RETURN NEXT item; END LOOP; END;$$",
+      "sqlSha256": "388e14fefdc9c627565a498f83d11de69991838bb3234c791bb5fa28283ca27f",
+      "statementSha256": "388e14fefdc9c627565a498f83d11de69991838bb3234c791bb5fa28283ca27f"
+    },
+    {
+      "astSha256": "15d5d5c2afcdb0d397f14863f5ea18d5916b85f72a74c64e5de1acc2fe04c43f",
+      "canonical": "CREATE TRANSFORM FOR SMALLINT LANGUAGE \"plpgsql\" (FROM SQL WITH FUNCTION \"x\");",
+      "drivers": [
+        "check_cast_lookup_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog",
+        "fresh.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TRANSFORM FOR smallint LANGUAGE plpgsql (FROM SQL WITH FUNCTION x)",
+      "sqlSha256": "38fcdf41f63e652e4fec6912ed8b7fe458ca3bfe782cdaad64cc6b8fdc84ccc7",
+      "statementSha256": "38fcdf41f63e652e4fec6912ed8b7fe458ca3bfe782cdaad64cc6b8fdc84ccc7"
+    },
+    {
+      "astSha256": "f7bcfa83d29e9349c76337460a92769b6e7e20b5647f510764d5c3dc6f583c61",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"test_tag\"(\"cmd\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"cmd\"; EXECUTE ''DROP EVENT TRIGGER probe''; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_event_trigger_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.test_tag(cmd text) RETURNS text LANGUAGE plpgsql AS $$\n                    BEGIN EXECUTE cmd; EXECUTE 'DROP EVENT TRIGGER probe'; RETURN '00000';\n                    EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83",
+      "statementSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83"
+    },
+    {
+      "astSha256": "849a2dc5184cde0675048ca5f150d16d3b06fb8e44352daf301dae012b2c337b",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"subquery_guard_prepare\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE (''PREPARE subquery_guard AS '' || \"q\"); DEALLOCATE \"subquery_guard\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_subqueries_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.subquery_guard_prepare(q TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$\nBEGIN\n EXECUTE 'PREPARE subquery_guard AS '||q;\n DEALLOCATE subquery_guard;\n RETURN '00000';\nEXCEPTION WHEN OTHERS THEN RETURN SQLSTATE;\nEND $$",
+      "sqlSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7",
+      "statementSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7"
+    },
+    {
+      "astSha256": "d5163ce15011873fff651c16e7d4adf0fcabf2e73aa7d3a1cd009bfd1fa55c8e",
+      "canonical": "ALTER SUBSCRIPTION \"candidate\" CONNECTION 'host=other';",
+      "drivers": [
+        "check_replication_transitions_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER SUBSCRIPTION candidate CONNECTION 'host=other'",
+      "sqlSha256": "3b51e94b7251e679a7435160b0e314846e5cef29ed853df334a8981008ec0605",
+      "statementSha256": "3b51e94b7251e679a7435160b0e314846e5cef29ed853df334a8981008ec0605"
+    },
+    {
+      "astSha256": "512c1c0d406c8d600fc39e71fd4fc8112a758a72e8127956593eac458ea1ab6f",
+      "canonical": "CREATE CAST (SMALLINT AS INTEGER) WITH FUNCTION \"pg_catalog\".\"abs\";",
+      "drivers": [
+        "check_cast_lookup_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog",
+        "fresh.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE CAST (smallint AS int) WITH FUNCTION pg_catalog.abs",
+      "sqlSha256": "3c2570dbbc6d822ab108a80944bd06fa799c9dbc6467d9883a9ef2bbd7b554ac",
+      "statementSha256": "3c2570dbbc6d822ab108a80944bd06fa799c9dbc6467d9883a9ef2bbd7b554ac"
+    },
+    {
+      "astSha256": "ea63ed4497a91f49141f396f7154a0649adc455fff0083734c4eeeb139078e7d",
+      "canonical": "DROP TRANSFORM FOR \"app\".\"hstore\" LANGUAGE \"plpython3u\";",
+      "drivers": [
+        "check_postgresql_typed_families"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "DROP TRANSFORM FOR app.hstore LANGUAGE plpython3u",
+      "sqlSha256": "3e5b4a3843ae77458bcbcf942476097be77d15e9765c09f4d1a0ff9e82435358",
+      "statementSha256": "3e5b4a3843ae77458bcbcf942476097be77d15e9765c09f4d1a0ff9e82435358"
+    },
+    {
+      "astSha256": "c4ad17d33458d0cb48ad3483e72791008836b73ddfadf1d0705b599c9a4ffc6f",
+      "canonical": "CREATE FUNCTION \"f\"(\"a\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_filters_cli",
+        "check_polymorphic_predicates_cli",
+        "check_polymorphic_projection_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION f(a anyelement) RETURNS anyelement LANGUAGE sql AS 'SELECT $1'",
+      "sqlSha256": "3ebfaca16242fe02443ee340cf73990b546f09f8b2bc304d495986e3dac50596",
+      "statementSha256": "3ebfaca16242fe02443ee340cf73990b546f09f8b2bc304d495986e3dac50596"
+    },
+    {
+      "astSha256": "a3ced29d57ee3ca6ce05aed3016d0324f06f974e469b78e4baec8ce096356e38",
+      "canonical": "EXPLAIN CREATE TABLE \"public\".\"d\" AS SELECT \"oid\" FROM \"pg_catalog\".\"pg_class\" WITH DATA;",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "explainCommand",
+      "open": {
+        "explicit.outer": "explain.creation_namespace",
+        "fresh.outer": "explain.creation_namespace"
+      },
+      "ordinal": 1,
+      "source": "EXPLAIN CREATE TABLE public.d AS SELECT oid FROM pg_catalog.pg_class",
+      "sqlSha256": "3f5b5ccb84926ec3027f458ce4e451dffaf94b787147ee622336646cfeb757f4",
+      "statementSha256": "3f5b5ccb84926ec3027f458ce4e451dffaf94b787147ee622336646cfeb757f4"
+    },
+    {
+      "astSha256": "37e222c67a40eb06b1ebbe5a59fc4f322c59f69aeca583400c87bfb97e3aab0d",
+      "canonical": "CREATE CAST (SMALLINT AS INTEGER) WITH FUNCTION \"no_such_namespace\".\"not_installed\";",
+      "drivers": [
+        "check_cast_lookup_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE CAST (smallint AS int) WITH FUNCTION no_such_namespace.not_installed",
+      "sqlSha256": "400570c6b535137048ecc971fc8d649db688d6635a9c83e8c8c9946a6967eb2e",
+      "statementSha256": "400570c6b535137048ecc971fc8d649db688d6635a9c83e8c8c9946a6967eb2e"
+    },
+    {
+      "astSha256": "5f96c8e06fb98b32c69ea625f9558bada4d48557c52f2bcde950e5a66f68cb4b",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"command\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"command\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_mutation_contract_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(command text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE command; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058",
+      "statementSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058"
+    },
+    {
+      "astSha256": "5079370ac5364d436442ad57d937dfc70e82b59c670873a78268b6e354ea85b3",
+      "canonical": "CREATE COLLATION \"witness_1\".\"witness_1\" (\"provider\" = \"icu\", \"locale\" = 'en-US', \"version\" = 'stale');",
+      "drivers": [
+        "check_collation_registration_pairs_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE COLLATION witness_1.witness_1 (provider=icu,locale='en-US',version='stale')",
+      "sqlSha256": "4185e59b783a86eb8541042562d5088ac4572d4f3752e0fde6ace3a87767a399",
+      "statementSha256": "4185e59b783a86eb8541042562d5088ac4572d4f3752e0fde6ace3a87767a399"
+    },
+    {
+      "astSha256": "74747ccdae39c7c4c6c7a84f59015117ef2a2b11cff60c8098d210aa251f3baa",
+      "canonical": "CREATE PUBLICATION \"p\" FOR TABLE \"information_schema\".\"absent\";",
+      "drivers": [
+        "check_publication_targets_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog",
+        "fresh.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE PUBLICATION p FOR TABLE information_schema.absent",
+      "sqlSha256": "437c523aff829324bb51d9298c5c1516a90c63d009328dee8573b04d2e50cdd3",
+      "statementSha256": "437c523aff829324bb51d9298c5c1516a90c63d009328dee8573b04d2e50cdd3"
+    },
+    {
+      "astSha256": "432536cea8fe1b4189f014e0053197e632260611e40a53bf07170e2a85c8f2f4",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"inspect_sql\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"cols\" JSON; \"rows\" JSON; \"state\" TEXT := ''00000''; BEGIN EXECUTE (''CREATE TEMP VIEW observed AS '' || \"q\"); SELECT \"json_agg\"(\"json_build_object\"(''name'', \"attname\", ''type'', \"format_type\"(\"atttypid\", \"atttypmod\"), ''nullable'', (NOT \"attnotnull\"), ''collation'', (SELECT \"collname\" FROM \"pg_collation\" WHERE (\"oid\" = \"attcollation\"))) ORDER BY \"attnum\" ASC) FROM \"pg_attribute\" WHERE ((\"attrelid\" = CAST(''pg_temp.observed'' AS \"regclass\")) AND (\"attnum\" > 0)) INTO STRICT \"cols\"; BEGIN EXECUTE ''SELECT COALESCE(\"json_agg\"(\"row_to_json\"(\"t\")), CAST(''''[]'''' AS JSON)) FROM \"observed\" AS \"t\"'' INTO \"rows\"; EXCEPTION WHEN OTHERS THEN \"state\" := \"sqlstate\"; END; DROP VIEW \"observed\"; RETURN CAST(\"json_build_array\"(''00000'', \"cols\", \"state\", \"rows\") AS TEXT); EXCEPTION WHEN OTHERS THEN RETURN CAST(\"json_build_array\"(\"sqlstate\") AS TEXT); END; END';",
+      "drivers": [
+        "check_pg_xmltable_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.inspect_sql(q text) RETURNS text LANGUAGE plpgsql AS $x$\nDECLARE cols json; rows json; state text:='00000';\nBEGIN\n  EXECUTE 'CREATE TEMP VIEW observed AS ' || q;\n  SELECT json_agg(json_build_object('name',attname,'type',format_type(atttypid,atttypmod),\n    'nullable',NOT attnotnull,'collation',(SELECT collname FROM pg_collation WHERE oid=attcollation)) ORDER BY attnum)\n    INTO STRICT cols FROM pg_attribute WHERE attrelid='pg_temp.observed'::regclass AND attnum>0;\n  BEGIN EXECUTE 'SELECT coalesce(json_agg(row_to_json(t)),''[]''::json) FROM observed AS t' INTO rows;\n  EXCEPTION WHEN OTHERS THEN state:=SQLSTATE; END;\n  DROP VIEW observed;\n  RETURN json_build_array('00000',cols,state,rows)::text;\nEXCEPTION WHEN OTHERS THEN RETURN json_build_array(SQLSTATE)::text;\nEND $x$",
+      "sqlSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7",
+      "statementSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7"
+    },
+    {
+      "astSha256": "23561e6d7cf4d723d7da43701c1ffde3d3583b0989754242a067900dd7156640",
+      "canonical": "CREATE DATABASE \"witness_1\" \"allow_connections\" '0';",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 ALLOW_CONNECTIONS '0'",
+      "sqlSha256": "493c9e39f14a3491ba77b22d2d33a43ef2ef56a3e971ca45d31185c09deb3d23",
+      "statementSha256": "493c9e39f14a3491ba77b22d2d33a43ef2ef56a3e971ca45d31185c09deb3d23"
+    },
+    {
+      "astSha256": "95c9cc861088c17bfc42dd3f5da4da9f555357b347254920699685bedd35f14a",
+      "canonical": "CREATE FUNCTION \"rate\"(\"s\" \"measurement\") RETURNS \"int4\" LANGUAGE plpgsql AS 'BEGIN IF (\"s\" IS NULL) THEN RETURN NULL; ELSE RETURN (\"s\".\"distance\" / \"s\".\"duration\"); END IF; END';",
+      "drivers": [
+        "check_plpgsql_argument_invocation_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "create function rate(s measurement) returns int4 as $$\nbegin if s is null then return null; else return s.distance / s.duration;\nend if; end$$ language plpgsql",
+      "sqlSha256": "4aa49c5485e4ce0cfe2caf9bd6f6cde78b680ab57777440c5e46302cdf036fa3",
+      "statementSha256": "4aa49c5485e4ce0cfe2caf9bd6f6cde78b680ab57777440c5e46302cdf036fa3"
+    },
+    {
+      "astSha256": "4d6cdf090cd914a2c37ad7a5fee767a700cf499df756f9c7b16960dd780e9e0f",
+      "canonical": "CREATE FUNCTION \"stub\"(\"anyarray\", \"anyarray\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_call_bindings_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 21,
+      "source": "CREATE FUNCTION stub(anyarray,anyarray) RETURNS anyarray LANGUAGE sql AS 'SELECT $1'",
+      "sqlSha256": "4ab22d0687ceaaa7d8b105b57d7aa522665afbb248571ed776115ae7252c02db",
+      "statementSha256": "0b8ec16972edc2b99837009ce3c1c7ddd871c1344bb85559491c53ae710af15d"
+    },
+    {
+      "astSha256": "f8c7944c40c4a277ca490e5ae576914ab9820f9f4580ab68ab44c43fce74176a",
+      "canonical": "CREATE FUNCTION \"stub\"(\"anyelement\", \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_call_bindings_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 24,
+      "source": "CREATE FUNCTION stub(anyelement,anyelement) RETURNS anyelement LANGUAGE sql AS 'SELECT $1'",
+      "sqlSha256": "4ab22d0687ceaaa7d8b105b57d7aa522665afbb248571ed776115ae7252c02db",
+      "statementSha256": "b166712c4ba0ce207db6778372eb95a9ea029f7e04104276eb8c956f885bf885"
+    },
+    {
+      "astSha256": "574a0b8b7433a4bc49e3026347805bb2fa659308a0537b2cb81d3a73569d5215",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"label\" TEXT; \"typ\" TEXT; \"value\" TEXT; \"state\" TEXT := ''00000''; BEGIN EXECUTE (''PREPARE observed AS '' || \"q\"); EXECUTE (''CREATE TEMP VIEW description AS '' || \"q\"); SELECT \"attname\", CAST(CAST(\"atttypid\" AS \"regtype\") AS TEXT) FROM \"pg_catalog\".\"pg_attribute\" WHERE ((\"attrelid\" = CAST(''pg_temp.description'' AS \"regclass\")) AND (\"attnum\" = 1)) INTO STRICT \"label\", \"typ\"; DROP VIEW \"description\"; BEGIN EXECUTE ''EXECUTE observed'' INTO \"value\"; EXCEPTION WHEN OTHERS THEN \"state\" := \"sqlstate\"; END; DEALLOCATE \"observed\"; RETURN CAST(\"json_build_array\"(''00000'', \"label\", \"typ\", \"state\", \"value\") AS TEXT); EXCEPTION WHEN OTHERS THEN RETURN CAST(\"json_build_array\"(\"sqlstate\") AS TEXT); END; END';",
+      "drivers": [
+        "check_pg_is_predicates_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(q text) RETURNS text LANGUAGE plpgsql AS $body$\nDECLARE label text; typ text; value text; state text := '00000';\nBEGIN\n  EXECUTE 'PREPARE observed AS ' || q;\n  EXECUTE 'CREATE TEMP VIEW description AS ' || q;\n  SELECT attname, atttypid::regtype::text INTO STRICT label,typ FROM pg_catalog.pg_attribute\n    WHERE attrelid='pg_temp.description'::regclass AND attnum=1;\n  DROP VIEW description;\n  BEGIN EXECUTE 'EXECUTE observed' INTO value; EXCEPTION WHEN OTHERS THEN state := SQLSTATE; END;\n  DEALLOCATE observed;\n  RETURN json_build_array('00000',label,typ,state,value)::text;\nEXCEPTION WHEN OTHERS THEN RETURN json_build_array(SQLSTATE)::text;\nEND $body$",
+      "sqlSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5",
+      "statementSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5"
+    },
+    {
+      "astSha256": "a5825f0d42dd32736b524cee4c8209060b359e0bed2b89792fe0462035f71387",
+      "canonical": "CREATE DATABASE \"witness_1\" \"connection_limit\" 1.25;",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 CONNECTION LIMIT 1.25",
+      "sqlSha256": "4bd7139eb3be4dcb10a3490f348876e87501698f53fec8b9bb23d71a7a0e20eb",
+      "statementSha256": "4bd7139eb3be4dcb10a3490f348876e87501698f53fec8b9bb23d71a7a0e20eb"
+    },
+    {
+      "astSha256": "fab834b0f82a36698a3bc398410661a3d05a2b80162773c161e25ceebd032bbe",
+      "canonical": "CREATE FUNCTION \"pl_probe\"(\"$1\" INTEGER, \"y\" \"missing_typename\") RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN RETURN 1; END';",
+      "drivers": [
+        "check_language_routines_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "routine_signature",
+        "fresh.body": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pl_probe(\"$1\" int, y missing_typename) RETURNS int LANGUAGE plpgsql AS 'BEGIN RETURN 1; END'",
+      "sqlSha256": "4dbf79ee9241e4157507e71efd6095ec37e0df6853e3863df06f43a4c9104b6e",
+      "statementSha256": "4dbf79ee9241e4157507e71efd6095ec37e0df6853e3863df06f43a4c9104b6e"
+    },
+    {
+      "astSha256": "b2974d4d9b4ad515e603359744255a3e3f8b5240db6562762f92000105dc879a",
+      "canonical": "CREATE DATABASE \"witness_1\" \"allow_connections\" 0;",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "explicit.outer": "database.inventory",
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 ALLOW_CONNECTIONS 0",
+      "sqlSha256": "500501dfed3851b5d5d0f131c50e8ad0c5c7c343c51e173c40c82b9645044b1c",
+      "statementSha256": "500501dfed3851b5d5d0f131c50e8ad0c5c7c343c51e173c40c82b9645044b1c"
+    },
+    {
+      "astSha256": "f2e7224fdada04bac8c57a07b8a6129b20128821e9440d5ce9ad6273c988ffa6",
+      "canonical": "CREATE DATABASE \"witness_1\" \"is_template\" 1;",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "explicit.outer": "database.inventory",
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 IS_TEMPLATE 1",
+      "sqlSha256": "50a9056a719f6cc81fd5f81702e5f7b60a8898189d9d0e682437d878592c250c",
+      "statementSha256": "50a9056a719f6cc81fd5f81702e5f7b60a8898189d9d0e682437d878592c250c"
+    },
+    {
+      "astSha256": "ebf260b168521bf8e263fb4da48f03c07bd12d24185e88f8c1573c24ecf8472c",
+      "canonical": "CREATE DATABASE \"witness_1\" \"is_template\" 2;",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 IS_TEMPLATE 2",
+      "sqlSha256": "51c26b4050c35aa814b16cf889f1207e6c7e2e910952d527edc6264d7f41ecec",
+      "statementSha256": "51c26b4050c35aa814b16cf889f1207e6c7e2e910952d527edc6264d7f41ecec"
+    },
+    {
+      "astSha256": "679268f308c1658fa43f8206fb912c9ed07be23ec0433eba8473ac239eb5ff0b",
+      "canonical": "COPY (SELECT 1) TO PROGRAM 'unavailable';",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog",
+        "fresh.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY (SELECT 1) TO PROGRAM 'unavailable'",
+      "sqlSha256": "524f98277ff106a1656a51595b2dd2677755762cb5b0dccc604fbaa0862f258d",
+      "statementSha256": "524f98277ff106a1656a51595b2dd2677755762cb5b0dccc604fbaa0862f258d"
+    },
+    {
+      "astSha256": "d3932d94e9a4e75985b07413aaff5a99232c24f27b187c2f27f634465bbd7f7b",
+      "canonical": "CREATE ACCESS METHOD \"witness_1\" TYPE INDEX HANDLER \"pg_catalog\".\"hashhandler\";",
+      "drivers": [
+        "check_column_index_production_pairs_cli"
+      ],
+      "kind": "handlerDDL",
+      "open": {
+        "explicit.outer": "handler.catalog",
+        "fresh.outer": "handler.catalog"
+      },
+      "ordinal": 4,
+      "source": "CREATE ACCESS METHOD witness_1 TYPE INDEX HANDLER pg_catalog.hashhandler",
+      "sqlSha256": "540f222ed0f0837c9d47783db9403999e8587cdfe9bf40bdb49c76205c3cfbee",
+      "statementSha256": "499564bafd30de917b7fbe299577440cdd0cf4dcffa844faea5ed5baa9d79b31"
+    },
+    {
+      "astSha256": "f7692c50804cfec83ebefc8da0c4d164bfd64e42b0bfce1f6f7dbcc6bedaabf3",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"describe_sql\"(\"sql\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"t\" TEXT; BEGIN EXECUTE (''CREATE TEMP VIEW probe(r) AS '' || \"sql\"); SELECT CAST(CAST(\"atttypid\" AS \"regtype\") AS TEXT) FROM \"pg_attribute\" WHERE ((\"attrelid\" = CAST(''pg_temp.probe'' AS \"regclass\")) AND (\"attnum\" = 1)) INTO STRICT \"t\"; DROP VIEW \"probe\"; RETURN (''00000|'' || \"t\"); EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_pg_expression_forms_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.describe_sql(sql text) RETURNS text LANGUAGE plpgsql AS $$\n        DECLARE t text;\n        BEGIN\n          EXECUTE 'CREATE TEMP VIEW probe(r) AS ' || sql;\n          SELECT atttypid::regtype::text INTO STRICT t FROM pg_attribute\n            WHERE attrelid='pg_temp.probe'::regclass AND attnum=1;\n          DROP VIEW probe;\n          RETURN '00000|' || t;\n        EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE;\n        END $$",
+      "sqlSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e",
+      "statementSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e"
+    },
+    {
+      "astSha256": "b305fc190574aef668504f45cb54f12a5771f43ddd2e0a65429ab0774a4dbf8b",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"command\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RAISE EXCEPTION USING ERRCODE = ''ZX001''; EXCEPTION WHEN SQLSTATE ''ZX001'' THEN RETURN ''00000''; WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_mutation_wrappers_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.command(q text) RETURNS text LANGUAGE plpgsql AS $$\n      BEGIN EXECUTE q; RAISE EXCEPTION USING ERRCODE='ZX001';\n      EXCEPTION WHEN SQLSTATE 'ZX001' THEN RETURN '00000'; WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4",
+      "statementSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4"
+    },
+    {
+      "astSha256": "71b67404ad0b89bf711dfcf883aaa22927feb645044380c49c8ba0850dba24d0",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"values_stages\"(\"q\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"observed\" JSONB; BEGIN BEGIN EXECUTE (''PREPARE values_guard AS '' || \"q\"); \"observed\" := \"jsonb_build_object\"(''prepare'', ''00000''); EXCEPTION WHEN OTHERS THEN RETURN \"jsonb_build_object\"(''prepare'', \"sqlstate\", ''plan'', NULL, ''execute'', NULL); END; BEGIN EXECUTE (''EXPLAIN '' || \"q\"); \"observed\" := (\"observed\" || \"jsonb_build_object\"(''plan'', ''00000'')); EXCEPTION WHEN OTHERS THEN \"observed\" := (\"observed\" || \"jsonb_build_object\"(''plan'', \"sqlstate\")); END; BEGIN EXECUTE ''EXECUTE values_guard''; \"observed\" := (\"observed\" || \"jsonb_build_object\"(''execute'', ''00000'')); EXCEPTION WHEN OTHERS THEN \"observed\" := (\"observed\" || \"jsonb_build_object\"(''execute'', \"sqlstate\")); END; DEALLOCATE \"values_guard\"; RETURN \"observed\"; END; END';",
+      "drivers": [
+        "check_values_queries_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.values_stages(q TEXT) RETURNS JSONB LANGUAGE plpgsql AS $$\nDECLARE observed JSONB; BEGIN\n BEGIN EXECUTE 'PREPARE values_guard AS '||q; observed:=jsonb_build_object('prepare','00000');\n EXCEPTION WHEN OTHERS THEN RETURN jsonb_build_object('prepare',SQLSTATE,'plan',NULL,'execute',NULL); END;\n BEGIN EXECUTE 'EXPLAIN '||q; observed:=observed||jsonb_build_object('plan','00000');\n EXCEPTION WHEN OTHERS THEN observed:=observed||jsonb_build_object('plan',SQLSTATE); END;\n BEGIN EXECUTE 'EXECUTE values_guard'; observed:=observed||jsonb_build_object('execute','00000');\n EXCEPTION WHEN OTHERS THEN observed:=observed||jsonb_build_object('execute',SQLSTATE); END;\n DEALLOCATE values_guard; RETURN observed;\nEND $$",
+      "sqlSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f",
+      "statementSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f"
+    },
+    {
+      "astSha256": "2c0e6bba0d9935186b62f62b1c025b266a80a7135810369cccff93453123ec3d",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"ddl\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_table_ddl_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.ddl(q TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba",
+      "statementSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba"
+    },
+    {
+      "astSha256": "5d0cb0314a339f12e739da307384badc39d84906952a35ca6b34c7a9fdbdede8",
+      "canonical": "SET \"work_mem\" TO '0xFF';",
+      "drivers": [
+        "check_routine_properties_cli"
+      ],
+      "kind": "guc",
+      "open": {
+        "explicit.outer": "guc_catalog",
+        "fresh.outer": "guc_catalog"
+      },
+      "ordinal": 1,
+      "source": "SET work_mem TO '0xFF'",
+      "sqlSha256": "63515887b664c4dc680d8336a4d2a7d2001826ccc1b219f53cf25cc96d616f26",
+      "statementSha256": "63515887b664c4dc680d8336a4d2a7d2001826ccc1b219f53cf25cc96d616f26"
+    },
+    {
+      "astSha256": "b64f2a4b10edd00a43afe5033799aae048957a3edfe8496b774c75f1715121a1",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe_create\"(\"src\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"src\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_create_population_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 5,
+      "source": "CREATE FUNCTION pg_temp.observe_create(src text) RETURNS text LANGUAGE plpgsql AS $$\nBEGIN EXECUTE src; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "63a758ef735d813913e97d7aa10dd55be0d258a65823d6284a994225947d0616",
+      "statementSha256": "b755762c324b942871c45989754e9371ef45652a3998f21cc4c77930eda3494c"
+    },
+    {
+      "astSha256": "94cae7a08232ed33e558def09b968bc1d86ef8ffb96f453f41668796b6aa14a6",
+      "canonical": "ALTER SUBSCRIPTION \"candidate\" SET (\"run_as_owner\" = 'true', \"streaming\" = 'parallel');",
+      "drivers": [
+        "check_replication_transitions_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER SUBSCRIPTION candidate SET (run_as_owner=true,streaming=parallel)",
+      "sqlSha256": "68863758445f7d032a12bf7c77c42354834e7f1274931e659553c094c691340c",
+      "statementSha256": "68863758445f7d032a12bf7c77c42354834e7f1274931e659553c094c691340c"
+    },
+    {
+      "astSha256": "a455006a77b21c639b4b29bdb7383a43e9e5b1b48949e397706e9e8877cb99d7",
+      "canonical": "DROP TRANSFORM FOR NUMERIC LANGUAGE \"sql\";",
+      "drivers": [
+        "check_cast_lookup_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "DROP TRANSFORM FOR numeric LANGUAGE sql",
+      "sqlSha256": "6acb4f8a38e59bc6cda1d1cb945d0cc06ab2ba69b64bca223d3278c07b2daac3",
+      "statementSha256": "6acb4f8a38e59bc6cda1d1cb945d0cc06ab2ba69b64bca223d3278c07b2daac3"
+    },
+    {
+      "astSha256": "d319002ef7e78aee4d9fde5f7c62d94a67720768f8b073a2fb982a15606d86e2",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"recursive_analysis\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"result\" TEXT; BEGIN EXECUTE (''PREPARE recursive_probe AS '' || \"q\"); DEALLOCATE \"recursive_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN \"result\" := \"sqlstate\"; IF EXISTS (SELECT 1 FROM \"pg_prepared_statements\" WHERE (\"name\" = ''recursive_probe'')) THEN DEALLOCATE \"recursive_probe\"; END IF; RETURN \"result\"; END; END';",
+      "drivers": [
+        "check_recursive_boundaries"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.recursive_analysis(q TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$ DECLARE result TEXT; BEGIN EXECUTE 'PREPARE recursive_probe AS ' || q; DEALLOCATE recursive_probe; RETURN '00000'; EXCEPTION WHEN OTHERS THEN result := SQLSTATE; IF EXISTS (SELECT 1 FROM pg_prepared_statements WHERE name='recursive_probe') THEN DEALLOCATE recursive_probe; END IF; RETURN result; END $$",
+      "sqlSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc",
+      "statementSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc"
+    },
+    {
+      "astSha256": "cc28f312f683ef8d488c4b5737a6bb5481c873dcac92d7f00523c1c46bd2aaeb",
+      "canonical": "CREATE FUNCTION \"mr\"(\"x\" \"anymultirange\") RETURNS \"anymultirange\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION mr(x anymultirange) RETURNS anymultirange LANGUAGE SQL AS 'SELECT $1'",
+      "sqlSha256": "6bbde7d32a7716a0d128996ed7ce085e863e133ff8c2ac1b6825c361f27cbf79",
+      "statementSha256": "6bbde7d32a7716a0d128996ed7ce085e863e133ff8c2ac1b6825c361f27cbf79"
+    },
+    {
+      "astSha256": "8fb467ebb36032fb2f6df18118b9563ab7a9950d3ef8bbedd4e5d8832f36bc97",
+      "canonical": "CREATE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';",
+      "drivers": [
+        "check_plpgsql_late_catalog"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_signature"
+      },
+      "ordinal": 8,
+      "source": "CREATE FUNCTION myinteq(myint, myint) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "sqlSha256": "6e4bef8a86f39061c283a7547a9d10fe91cfc7a78c7ab730ae487efa4d9b0ecf",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "astSha256": "2ce7be934eedcfdc5be70cc4af196ec1043c539920449219a5ba9bf0ba4b6ecb",
+      "canonical": "ALTER TEXT SEARCH CONFIGURATION \"english\" ADD MAPPING FOR \"tag\" WITH \"app\".\"custom\";",
+      "drivers": [
+        "check_initial_snowball_cli"
+      ],
+      "kind": "textSearch",
+      "open": {
+        "explicit.outer": "textsearch.catalog",
+        "fresh.outer": "textsearch.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER TEXT SEARCH CONFIGURATION english ADD MAPPING FOR tag WITH app.custom",
+      "sqlSha256": "6f00833788e21f8a96ad8c4ca7873bcfcd6157c0ffaf5eadcbf2d993816d565e",
+      "statementSha256": "6f00833788e21f8a96ad8c4ca7873bcfcd6157c0ffaf5eadcbf2d993816d565e"
+    },
+    {
+      "astSha256": "58b5f5b2a1f6414688d2116b785dca94d1e7b881046a03a02d6f239e5bf2605f",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"set_stage\"(\"q\" TEXT, \"execute_it\" BOOLEAN) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"result\" TEXT; BEGIN EXECUTE (''PREPARE set_probe AS '' || \"q\"); IF \"execute_it\" THEN EXECUTE ''EXECUTE set_probe''; END IF; DEALLOCATE \"set_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN \"result\" := \"sqlstate\"; IF EXISTS (SELECT 1 FROM \"pg_prepared_statements\" WHERE (\"name\" = ''set_probe'')) THEN DEALLOCATE \"set_probe\"; END IF; RETURN \"result\"; END; END';",
+      "drivers": [
+        "check_set_operations_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.set_stage(q TEXT, execute_it BOOLEAN) RETURNS TEXT LANGUAGE plpgsql AS $$ DECLARE result TEXT; BEGIN EXECUTE 'PREPARE set_probe AS ' || q; IF execute_it THEN EXECUTE 'EXECUTE set_probe'; END IF; DEALLOCATE set_probe; RETURN '00000'; EXCEPTION WHEN OTHERS THEN result := SQLSTATE; IF EXISTS (SELECT 1 FROM pg_prepared_statements WHERE name='set_probe') THEN DEALLOCATE set_probe; END IF; RETURN result; END $$",
+      "sqlSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+      "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1"
+    },
+    {
+      "astSha256": "6c4f187a9a83ec25996d639c96aa5a4542302b1f25df1ffdcc5b45ed23893511",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"analyze_literal\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE (''PREPARE literal_probe AS '' || \"q\"); DEALLOCATE \"literal_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_extended_types_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 5,
+      "source": "CREATE FUNCTION pg_temp.analyze_literal(q text) RETURNS text LANGUAGE plpgsql AS $$\n    BEGIN\n        EXECUTE 'PREPARE literal_probe AS ' || q;\n        DEALLOCATE literal_probe;\n        RETURN '00000';\n    EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE;\n    END $$",
+      "sqlSha256": "701a1c102f4b955d3ab4258a7e024f7589a604be1afabde15725ba3d680b4bc7",
+      "statementSha256": "8c5ecd94b811fd59d45c1d671c00be6207174431292bb98cba84316352df1bbb"
+    },
+    {
+      "astSha256": "c1f683d0493ef6f9d8bb3f01885dfba6c4e9d2517a0a7539bf848a46c88f84b9",
+      "canonical": "ALTER FUNCTION \"abs\" PARALLEL \"safe\";",
+      "drivers": [
+        "check_initial_extension_property_cli"
+      ],
+      "kind": "routineProperties",
+      "open": {
+        "explicit.outer": "routine_property.state",
+        "fresh.outer": "routine_property.state"
+      },
+      "ordinal": 1,
+      "source": "ALTER FUNCTION abs PARALLEL SAFE",
+      "sqlSha256": "7066bd499b55dbd3ce8fd08795e81b0e8bbe761131b28020df8c6e57db212534",
+      "statementSha256": "7066bd499b55dbd3ce8fd08795e81b0e8bbe761131b28020df8c6e57db212534"
+    },
+    {
+      "astSha256": "928cd6a15c7f8eaf91729ff8da34dd53d0cd9132560fff134d100c7fb4578209",
+      "canonical": "CREATE FUNCTION \"copy_span\"(\"anyrange\") RETURNS \"anyrange\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_named_ranges_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION copy_span(anyrange) RETURNS anyrange\n          AS $$SELECT $1$$ LANGUAGE sql",
+      "sqlSha256": "7108f902be50a76ebf59456d40b76bf668dba12d120525ca7fc613f0f44ab1e4",
+      "statementSha256": "7108f902be50a76ebf59456d40b76bf668dba12d120525ca7fc613f0f44ab1e4"
+    },
+    {
+      "astSha256": "d07f407980b72ad03ad008d91701eb348355796ac91c19f634e7db22cd41d419",
+      "canonical": "CREATE DATABASE \"entry_latin1\" TEMPLATE \"template0\" \"encoding\" 'LATIN1' \"lc_collate\" 'C' \"lc_ctype\" 'C';",
+      "drivers": [
+        "check_plpgsql_entry_facts_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "explicit.outer": "database.inventory",
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE entry_latin1 TEMPLATE template0 ENCODING 'LATIN1' LC_COLLATE 'C' LC_CTYPE 'C'",
+      "sqlSha256": "7619c4f1808c91979725655af5b3e7af1c7d40959aa2754a9ae9ea39e83962e2",
+      "statementSha256": "7619c4f1808c91979725655af5b3e7af1c7d40959aa2754a9ae9ea39e83962e2"
+    },
+    {
+      "astSha256": "9e79ced4fadb5e3783bb0af4e11a4b5b2db2f2505820bf140800c6d640d92f92",
+      "canonical": "CREATE FUNCTION \"f\"(\"a\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"a\"';",
+      "drivers": [
+        "check_polymorphic_target_list_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION f(a anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT a'",
+      "sqlSha256": "7691fc6bac48311aa38df221615a889ff1d79192c1b06c87e2a37f714ba44c58",
+      "statementSha256": "7691fc6bac48311aa38df221615a889ff1d79192c1b06c87e2a37f714ba44c58"
+    },
+    {
+      "astSha256": "d6fb9544ac0edc4b8379f3632e395984b466ed01168c30a9f2af4f7ef61d1479",
+      "canonical": "COPY (SELECT ) TO '/tmp/../t';",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY (SELECT) TO '/tmp/../t'",
+      "sqlSha256": "79f8ac4453a9a8e8dc06c18a5a07049c7170139e7dd2240a4fa900a2d930a2f6",
+      "statementSha256": "79f8ac4453a9a8e8dc06c18a5a07049c7170139e7dd2240a4fa900a2d930a2f6"
+    },
+    {
+      "astSha256": "cb15166089cf06d905aecc43647900a7fdababab18545dd8a441fe9bbb7b3f0e",
+      "canonical": "CREATE COLLATION \"cv\".\"stale\" (\"provider\" = \"icu\", \"locale\" = 'en-US', \"version\" = 'stale');",
+      "drivers": [
+        "check_collation_version_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog"
+      },
+      "ordinal": 6,
+      "source": "CREATE COLLATION cv.stale(provider=icu,locale='en-US',version='stale')",
+      "sqlSha256": "7a0649d2a8b666f8da1239029818c3cefe33486ae2d68b4157da7b3f0bf488e4",
+      "statementSha256": "794cdc3baabfdbecb1775a86686d26d3f6e8756179c4f42dfb0e772aa2d43320"
+    },
+    {
+      "astSha256": "1d9eebc9eeaa61fb749f4792ec30996421ef3af6b42dbe29e20b20a3209c7fa8",
+      "canonical": "CREATE COLLATION \"later\".\"stale\" (\"provider\" = \"icu\", \"locale\" = 'de', \"version\" = 'earlier-version');",
+      "drivers": [
+        "check_collation_version_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog"
+      },
+      "ordinal": 8,
+      "source": "CREATE COLLATION later.stale(provider=icu,locale='de',version='earlier-version')",
+      "sqlSha256": "7a0649d2a8b666f8da1239029818c3cefe33486ae2d68b4157da7b3f0bf488e4",
+      "statementSha256": "c0215c7d08543284ebbdc71ceaae51c5c4ad2c2925a7d305726ffefd8ccfb2c5"
+    },
+    {
+      "astSha256": "79258fa53bd91b44a9bf927e5ec2d12122a760d667429320774bb0dd319de9b0",
+      "canonical": "CREATE FUNCTION \"emit\"(\"x\" \"anyelement\") RETURNS BOOLEAN STRICT LANGUAGE plpgsql AS 'BEGIN RAISE NOTICE ''got % done'', \"x\"; RETURN FALSE; END';",
+      "drivers": [
+        "check_plpgsql_polymorphic_projection_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION emit(x anyelement) RETURNS boolean STRICT LANGUAGE plpgsql AS $$ BEGIN RAISE NOTICE 'got % done', x; RETURN false; END $$",
+      "sqlSha256": "81bbd30a30fcbccfe74d17b0ef33f15006244cc272b36b98bf57393f3742aa9d",
+      "statementSha256": "81bbd30a30fcbccfe74d17b0ef33f15006244cc272b36b98bf57393f3742aa9d"
+    },
+    {
+      "astSha256": "c0ed0bb692d81f71804f6707dcee2b37179172680b566de732972d75e453c2d5",
+      "canonical": "ALTER INDEX IF EXISTS \"pg_type_oid_index\" RENAME TO \"other\";",
+      "drivers": [
+        "check_closed_object_targets_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER INDEX IF EXISTS pg_type_oid_index RENAME TO other",
+      "sqlSha256": "824a3d5657cca284a382d48494fb0ea4022eb3e331029985c6b3f91ea7b75632",
+      "statementSha256": "824a3d5657cca284a382d48494fb0ea4022eb3e331029985c6b3f91ea7b75632"
+    },
+    {
+      "astSha256": "1b0d392edcc46b9a1bbd893136b8b3ebcaeca5b22d0806ce6d0f4e2f38e6e04b",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"state\"(\"sql\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"sql\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_pg_expression_forms_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.state(sql text) RETURNS text LANGUAGE plpgsql AS $$\n        BEGIN EXECUTE sql; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "82823f631831b0b80b98e81bbf75cfae4f35a1cbe9a352a57d56c0d96707b5c7",
+      "statementSha256": "834fbd307c27a29472366ee94410ab778f6dbc9235bc2bdf46cda2f55f5b2cfc"
+    },
+    {
+      "astSha256": "da058a3d95a4be893f34bfe086475a3fa433255b5ddec34e91b0513fcd82baa8",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"explain_state\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_explain_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.explain_state(q text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b",
+      "statementSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b"
+    },
+    {
+      "astSha256": "a5530e11f30e3e1c6a5bc1c36d060c4da1ada9e95a3f4d99f803c17a74759f26",
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"w\" HANDLER \"pg_catalog\".\"postgresql_fdw_validator\";",
+      "drivers": [
+        "check_wrapper_transitions_cli"
+      ],
+      "kind": "foreignDDL",
+      "open": {
+        "fresh.outer": "foreign.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE FOREIGN DATA WRAPPER w HANDLER pg_catalog.postgresql_fdw_validator",
+      "sqlSha256": "87eb0d9d3e9615bc8d5fa4235284a36c4dbb97b04f6c56c0b06a3884e2936158",
+      "statementSha256": "87eb0d9d3e9615bc8d5fa4235284a36c4dbb97b04f6c56c0b06a3884e2936158"
+    },
+    {
+      "astSha256": "1403adde42a07e1bd146f1d0e7b076adb7a8ae232cbb9803f8a0c88d4ab7ccca",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"sort_analysis\"(\"q\" TEXT, \"declarations\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"result\" TEXT; BEGIN EXECUTE (((''PREPARE sort_probe'' || \"declarations\") || '' AS '') || \"q\"); DEALLOCATE \"sort_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN \"result\" := \"sqlstate\"; IF EXISTS (SELECT 1 FROM \"pg_prepared_statements\" WHERE (\"name\" = ''sort_probe'')) THEN DEALLOCATE \"sort_probe\"; END IF; RETURN \"result\"; END; END';",
+      "drivers": [
+        "check_ordering_constants_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.sort_analysis(q TEXT, declarations TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$ DECLARE result TEXT; BEGIN EXECUTE 'PREPARE sort_probe' || declarations || ' AS ' || q; DEALLOCATE sort_probe; RETURN '00000'; EXCEPTION WHEN OTHERS THEN result := SQLSTATE; IF EXISTS (SELECT 1 FROM pg_prepared_statements WHERE name='sort_probe') THEN DEALLOCATE sort_probe; END IF; RETURN result; END $$",
+      "sqlSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+      "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e"
+    },
+    {
+      "astSha256": "60624313a6cf081fa357841f45efd6ba103a1d1f3b74a7581bc0a3ef55456016",
+      "canonical": "SET \"work_mem\" TO '0x40';",
+      "drivers": [
+        "check_routine_properties_cli"
+      ],
+      "kind": "guc",
+      "open": {
+        "explicit.outer": "guc_catalog",
+        "fresh.outer": "guc_catalog"
+      },
+      "ordinal": 1,
+      "source": "SET work_mem TO '0x40'",
+      "sqlSha256": "8ed16bf1905afee0b7b346ea328d7766c5942b6989dc4b39157313fd06ee6a05",
+      "statementSha256": "8ed16bf1905afee0b7b346ea328d7766c5942b6989dc4b39157313fd06ee6a05"
+    },
+    {
+      "astSha256": "606250688108b820dc7ba7c756e5aa225eebbf27b41d146e3e6e5505364bbc06",
+      "canonical": "CREATE PROCEDURE \"p\"(INOUT \"a\" \"anyelement\", OUT \"b\" \"anyelement\") LANGUAGE sql AS 'SELECT $1, $1';",
+      "drivers": [
+        "check_polymorphic_procedures_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE PROCEDURE p(INOUT a anyelement, OUT b anyelement) LANGUAGE SQL AS 'SELECT $1,$1'",
+      "sqlSha256": "918f197c3b4daabb9d8bc6704e73488e26638cedf129d7dfe87ad86c5e2cbe3d",
+      "statementSha256": "918f197c3b4daabb9d8bc6704e73488e26638cedf129d7dfe87ad86c5e2cbe3d"
+    },
+    {
+      "astSha256": "a4b471372d1f9c9bf5ce39dcbcec6e8ac25702f5a01f1fda016e305692d9ff2d",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"set_analysis\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE (''PREPARE set_probe AS '' || \"q\"); DEALLOCATE \"set_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_set_operation_structure"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.set_analysis(q TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$ BEGIN EXECUTE 'PREPARE set_probe AS ' || q; DEALLOCATE set_probe; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df",
+      "statementSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df"
+    },
+    {
+      "astSha256": "450b18d20cdeeb1cff4dd2ca09aac65fe7c1fcbc394eef652a68406edd9c0225",
+      "canonical": "ALTER SCHEMA \"public\" RENAME TO \"hidden_fixture\";",
+      "drivers": [
+        "check_standalone_placement_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER SCHEMA public RENAME TO hidden_fixture",
+      "sqlSha256": "94d030479830502eb12b7c0acbd9f0e707014196b067dd66a8630cc585f174a1",
+      "statementSha256": "94d030479830502eb12b7c0acbd9f0e707014196b067dd66a8630cc585f174a1"
+    },
+    {
+      "astSha256": "92bc5997d5f24568d08871c6a13299b141c29b91aec8d8a139572bc068ca6298",
+      "canonical": "ALTER AGGREGATE \"missing\".\"fresh\"(\"missing\") SET SCHEMA \"missing\";",
+      "drivers": [
+        "check_partial_moves_cli"
+      ],
+      "kind": "schemaMove",
+      "open": {
+        "explicit.outer": "schema_move.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER AGGREGATE missing.fresh(missing) SET SCHEMA missing",
+      "sqlSha256": "96ca32ef9677d6ea0437819c94255b058af942a4639286ca86b886b6a573efd7",
+      "statementSha256": "96ca32ef9677d6ea0437819c94255b058af942a4639286ca86b886b6a573efd7"
+    },
+    {
+      "astSha256": "7850f753e75ec8a85e0588a9255d473b3ea57b834cd80155a6e0f2ddb24aa89a",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_routine_creation_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(q text) RETURNS text LANGUAGE plpgsql AS $$BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a",
+      "statementSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a"
+    },
+    {
+      "astSha256": "350715d270e96c10437473cda67b1cbd6aaa8b80b033783d1aedf394d036e737",
+      "canonical": "CREATE FUNCTION \"f\"() RETURNS \"missing\" LANGUAGE plpgsql AS 'BEGIN RETURN NULL; END';",
+      "drivers": [
+        "check_signature_inventory_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "routine_plpgsql_arguments",
+        "fresh.body": "routine_plpgsql_arguments"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION f() RETURNS missing LANGUAGE plpgsql AS 'BEGIN RETURN NULL; END'",
+      "sqlSha256": "99bbe993aebbb7b2982641cd12fe5c45ae7c931305fd2b3483c557b62e28b36c",
+      "statementSha256": "99bbe993aebbb7b2982641cd12fe5c45ae7c931305fd2b3483c557b62e28b36c"
+    },
+    {
+      "astSha256": "dbd0d94563a290ab85761d35f1d9e2e0b26c4c389511e5a092fbd0246d0fcb36",
+      "canonical": "CREATE SUBSCRIPTION \"demo\" CONNECTION 'dbname=missing password=synthetic_only' PUBLICATION \"remote\";",
+      "drivers": [
+        "check_initial_replication_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog",
+        "fresh.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE SUBSCRIPTION demo CONNECTION 'dbname=missing password=synthetic_only' PUBLICATION remote",
+      "sqlSha256": "9d39797bddb72ee94631643b0fdd081ec3bc46b9317203ef8012cd7dc6ff54ae",
+      "statementSha256": "9d39797bddb72ee94631643b0fdd081ec3bc46b9317203ef8012cd7dc6ff54ae"
+    },
+    {
+      "astSha256": "b76c4453f93fe0cac2bd291b0d36ed4aa587b44ff18c3d8ca661fa79f03cf30b",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"signed_capture\"(\"command\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"item\" RECORD; \"observed\" JSONB := CAST(''[]'' AS JSONB); BEGIN FOR \"item\" IN EXECUTE \"command\" LOOP \"observed\" := (\"observed\" || \"jsonb_build_array\"(\"to_jsonb\"(\"item\"))); END LOOP; RETURN \"jsonb_build_object\"(''sqlstate'', ''00000'', ''rows'', \"observed\"); EXCEPTION WHEN OTHERS THEN RETURN \"jsonb_build_object\"(''sqlstate'', \"sqlstate\", ''rows'', NULL); END; END';",
+      "drivers": [
+        "check_signed_literals_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.signed_capture(command TEXT) RETURNS JSONB LANGUAGE plpgsql AS $$ DECLARE item RECORD; observed JSONB := '[]'::JSONB; BEGIN FOR item IN EXECUTE command LOOP observed := observed || jsonb_build_array(to_jsonb(item)); END LOOP; RETURN jsonb_build_object('sqlstate','00000','rows',observed); EXCEPTION WHEN OTHERS THEN RETURN jsonb_build_object('sqlstate',SQLSTATE,'rows',NULL); END $$",
+      "sqlSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55",
+      "statementSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55"
+    },
+    {
+      "astSha256": "1ab7d8760c34a5361ebcc641930defe94e6cad36a4b8a09f6934c48c81ce650a",
+      "canonical": "CREATE SUBSCRIPTION \"demo\" CONNECTION 'password=synthetic_only' PUBLICATION \"remote\" WITH (\"connect\" = 'false');",
+      "drivers": [
+        "check_initial_replication_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog",
+        "fresh.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE SUBSCRIPTION demo CONNECTION 'password=synthetic_only' PUBLICATION remote WITH (connect=false)",
+      "sqlSha256": "9f20bfa55dcb65e0fa456808fb444813a6cf9611e868c9a8fc88f59d39bd46f8",
+      "statementSha256": "9f20bfa55dcb65e0fa456808fb444813a6cf9611e868c9a8fc88f59d39bd46f8"
+    },
+    {
+      "astSha256": "3016a480f42f09c92d19bfe4f3efa6b76dde0ed691a211b7958033f713754567",
+      "canonical": "CREATE FUNCTION \"other_pair\"() RETURNS \"pair_result\" LANGUAGE plpgsql AS 'BEGIN RETURN ROW(9, CAST(''\u03bb'' AS VARCHAR)); END';",
+      "drivers": [
+        "check_plpgsql_row_invocation_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_plpgsql_arguments"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION other_pair() RETURNS pair_result LANGUAGE plpgsql AS $$BEGIN RETURN (9, '\u03bb'::varchar); END;$$",
+      "sqlSha256": "9f7eea49bc02e5e625a84fc3ed61c45a1599c87b05701a7b6b332e0b0930106f",
+      "statementSha256": "9f7eea49bc02e5e625a84fc3ed61c45a1599c87b05701a7b6b332e0b0930106f"
+    },
+    {
+      "astSha256": "d53d75464be9e2811adb90a3f62da94d8465eeb393f420c77e00cbbaca2a429d",
+      "canonical": "CREATE TRANSFORM FOR INTEGER LANGUAGE \"sql\" (FROM SQL WITH FUNCTION \"prsd_lextype\"(\"internal\"));",
+      "drivers": [
+        "check_conversion_transitions_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "fresh.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TRANSFORM FOR int LANGUAGE sql (FROM SQL WITH FUNCTION prsd_lextype(internal))",
+      "sqlSha256": "a24477f9f7a94cdbc835dd17a91e091e2b4b9e1ca78230c69b30a363e8fef3e7",
+      "statementSha256": "a24477f9f7a94cdbc835dd17a91e091e2b4b9e1ca78230c69b30a363e8fef3e7"
+    },
+    {
+      "astSha256": "ba329dc6f7eaf0c556324b535e469d67e9c63f8b3b090203aeea6e96fdbb1e6e",
+      "canonical": "CREATE TABLE \"d\" AS SELECT * FROM \"pg_temp\".\"src\" WITH DATA;",
+      "drivers": [
+        "check_destination_sources_cli"
+      ],
+      "kind": "materialization",
+      "open": {
+        "explicit.outer": "materialization.catalog",
+        "fresh.outer": "materialization.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TABLE d AS SELECT * FROM pg_temp.src",
+      "sqlSha256": "a29691d01c6fed7ae1faba6018cb7abfa85960ffb2d0c250d11ff7682070e2e8",
+      "statementSha256": "a29691d01c6fed7ae1faba6018cb7abfa85960ffb2d0c250d11ff7682070e2e8"
+    },
+    {
+      "astSha256": "fe5ac0da60b07d20fe9f8a4ced1df8de7dc5c9436c2e483ee5f51771569d77d2",
+      "canonical": "CREATE TABLE \"q\" AS SELECT 7 AS \"x\" WHERE FALSE WITH DATA;",
+      "drivers": [
+        "check_materialization_transitions_cli"
+      ],
+      "kind": "materialization",
+      "open": {
+        "explicit.outer": "materialization.catalog",
+        "fresh.outer": "materialization.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TABLE q AS SELECT 7 AS x WHERE false",
+      "sqlSha256": "a3a5ebb14daf3d583cf4b459899f8fc581e7e23a4b758e08aa494bdf096bb5d6",
+      "statementSha256": "a3a5ebb14daf3d583cf4b459899f8fc581e7e23a4b758e08aa494bdf096bb5d6"
+    },
+    {
+      "astSha256": "b42b95ca49ed96875382b4a43c069c52bb69ecb2192650ca5bacdcbdeac3f3c0",
+      "canonical": "CREATE FUNCTION \"paint\"(\"hue\") RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN RETURN (CAST($1 AS TEXT) || ''?!''); END';",
+      "drivers": [
+        "check_plpgsql_argument_invocation_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "create function paint(hue) returns text as $$\nbegin return $1::text || '?!'; end$$ language plpgsql",
+      "sqlSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b",
+      "statementSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b"
+    },
+    {
+      "astSha256": "7850f753e75ec8a85e0588a9255d473b3ea57b834cd80155a6e0f2ddb24aa89a",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_aggregate_cli",
+        "check_truncate_cli",
+        "check_window_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(q text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510",
+      "statementSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510"
+    },
+    {
+      "astSha256": "bcc81a7e7d8730897bbdde0a7584bbcc44716a3a4052cedba34ae94eb73c0b9d",
+      "canonical": "CREATE ACCESS METHOD \"demo\" TYPE TABLE HANDLER \"lower\";",
+      "drivers": [
+        "check_handler_registration_cli"
+      ],
+      "kind": "handlerDDL",
+      "open": {
+        "explicit.outer": "handler.catalog",
+        "fresh.outer": "handler.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE ACCESS METHOD demo TYPE TABLE HANDLER lower",
+      "sqlSha256": "a43b86902ce002dea2d8bd714c74e7b03678f83a9f8375cf530ab4fb1c75bb18",
+      "statementSha256": "a43b86902ce002dea2d8bd714c74e7b03678f83a9f8375cf530ab4fb1c75bb18"
+    },
+    {
+      "astSha256": "9ade71114c20ecdb3516f5f0049f2ead7e4b32cf07f3ad6e4fd80de4c65616a3",
+      "canonical": "CREATE COLLATION IF NOT EXISTS \"public\".\"en_US\" FROM \"C\";",
+      "drivers": [
+        "check_call_bindings_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE COLLATION IF NOT EXISTS public.\"en_US\" FROM \"C\"",
+      "sqlSha256": "a4b8f0eef1eaf93c2bafd9d456229533effc283c8bda0abd4ba2c8de708a8a4e",
+      "statementSha256": "a4b8f0eef1eaf93c2bafd9d456229533effc283c8bda0abd4ba2c8de708a8a4e"
+    },
+    {
+      "astSha256": "198ceb6d9b54c021f57e113da924fc8c842132033e146b43805f29b035b3ecaa",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"sequence_analysis\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"result\" TEXT; BEGIN EXECUTE (''PREPARE sequence_probe AS '' || \"q\"); DEALLOCATE \"sequence_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN \"result\" := \"sqlstate\"; IF EXISTS (SELECT 1 FROM \"pg_prepared_statements\" WHERE (\"name\" = ''sequence_probe'')) THEN DEALLOCATE \"sequence_probe\"; END IF; RETURN \"result\"; END; END';",
+      "drivers": [
+        "check_set_order_sequences"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.sequence_analysis(q TEXT) RETURNS TEXT LANGUAGE plpgsql AS $$ DECLARE result TEXT; BEGIN EXECUTE 'PREPARE sequence_probe AS ' || q; DEALLOCATE sequence_probe; RETURN '00000'; EXCEPTION WHEN OTHERS THEN result := SQLSTATE; IF EXISTS (SELECT 1 FROM pg_prepared_statements WHERE name='sequence_probe') THEN DEALLOCATE sequence_probe; END IF; RETURN result; END $$",
+      "sqlSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096",
+      "statementSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096"
+    },
+    {
+      "astSha256": "ad2d0d2ed69d3d0562cfcb822a9afb2f7459eb54d928fe2c5a3b4bb876f753dd",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observe\"(\"s\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN RETURN (''00000|'' || \"pg_temp\".\"raw_count\"(\"s\")); EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_local_fixture_coverage"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "function_signature",
+        "fresh.body": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observe(s text) RETURNS text LANGUAGE plpgsql AS $$\n            BEGIN RETURN '00000|' || pg_temp.raw_count(s);\n            EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "a85b63670692a245175030ecac0d8d84b55c0e22adafe823e98d6361c9032c93",
+      "statementSha256": "a85b63670692a245175030ecac0d8d84b55c0e22adafe823e98d6361c9032c93"
+    },
+    {
+      "astSha256": "899f54d34f0672891411c1cd2be2a171a5797daae0b0e511b0bdedd4eade9182",
+      "canonical": "CREATE FUNCTION \"target_count\"(\"v\" \"metric\") RETURNS void LANGUAGE plpgsql AS 'BEGIN GET DIAGNOSTICS \"v\" = ROW_COUNT; RETURN; END';",
+      "drivers": [
+        "check_plpgsql_signature_actions_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION target_count(v metric) RETURNS void LANGUAGE plpgsql AS 'BEGIN GET DIAGNOSTICS v = ROW_COUNT; RETURN; END'",
+      "sqlSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905",
+      "statementSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905"
+    },
+    {
+      "astSha256": "90f06e4a448114cf256667d2eb93c156a25d40d42064be67c11160fde4af271a",
+      "canonical": "ALTER LANGUAGE \"sql\" RENAME TO \"orig_sql\";",
+      "drivers": [
+        "check_sql_declaration_exclusions_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER LANGUAGE sql RENAME TO orig_sql",
+      "sqlSha256": "a9911d46fbd1357424213b38c779765207759afd13b10da1106f47e559d4f798",
+      "statementSha256": "a9911d46fbd1357424213b38c779765207759afd13b10da1106f47e559d4f798"
+    },
+    {
+      "astSha256": "0060dc2ec1289a5c1995b13c9d457064d267b31ce54b9c959dc84de8da7bec23",
+      "canonical": "CREATE TYPE \"pg_temp\".\"int8\" AS ENUM ('shadow');",
+      "drivers": [
+        "check_sequence_production_pairs_cli"
+      ],
+      "kind": "enumDDL",
+      "open": {
+        "explicit.outer": "type_catalog_missing",
+        "fresh.outer": "type_catalog_missing"
+      },
+      "ordinal": 3,
+      "source": "CREATE TYPE pg_temp.int8 AS ENUM ('shadow')",
+      "sqlSha256": "aa1a06a3a751b25bedd277642bbd3b76e5eb8331c72d6e8abb255aa17f48679e",
+      "statementSha256": "71264d08993dd9d45699b3f7cafba7a85438a35841706235e2d8d517a4267f85"
+    },
+    {
+      "astSha256": "cf2c7bb6b44c36648646d1ca52ed3b3a3e0e91606a0dea2c28655b267c6b9c75",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"try_foreign_ddl\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RAISE EXCEPTION USING ERRCODE = ''ZX001''; EXCEPTION WHEN SQLSTATE ''ZX001'' THEN RETURN ''00000''; WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_foreign_definitions_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.try_foreign_ddl(q text) RETURNS text LANGUAGE plpgsql AS $$\n    BEGIN EXECUTE q; RAISE EXCEPTION USING ERRCODE='ZX001';\n    EXCEPTION WHEN SQLSTATE 'ZX001' THEN RETURN '00000'; WHEN OTHERS THEN RETURN SQLSTATE;\n    END $$",
+      "sqlSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e",
+      "statementSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e"
+    },
+    {
+      "astSha256": "c6826b0b0642d9f352b192b73fef0746b1eb21ae79fd71dbeb41cac6bee08d8d",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"frame_observe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"att\" RECORD; \"rows\" JSON; \"state\" TEXT := ''00000''; BEGIN EXECUTE (''CREATE TEMP VIEW framed AS '' || \"q\"); SELECT \"attname\", \"format_type\"(\"atttypid\", \"atttypmod\") AS \"type\", (SELECT \"collname\" FROM \"pg_collation\" WHERE (\"oid\" = \"attcollation\")) AS \"collation\" FROM \"pg_attribute\" WHERE ((\"attrelid\" = CAST(''pg_temp.framed'' AS \"regclass\")) AND (\"attnum\" = 2)) INTO STRICT \"att\"; BEGIN EXECUTE ''SELECT \"json_agg\"(\"val\" ORDER BY \"id\" ASC) FROM \"framed\"'' INTO \"rows\"; EXCEPTION WHEN OTHERS THEN \"state\" := \"sqlstate\"; END; DROP VIEW \"framed\"; RETURN CAST(\"json_build_array\"(''00000'', \"att\".\"attname\", \"att\".\"type\", \"att\".\"collation\", \"state\", \"rows\") AS TEXT); EXCEPTION WHEN OTHERS THEN RETURN CAST(\"json_build_array\"(\"sqlstate\") AS TEXT); END; END';",
+      "drivers": [
+        "check_window_frames_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.frame_observe(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE att record; rows json; state text := '00000';\nBEGIN\n  EXECUTE 'CREATE TEMP VIEW framed AS '||q;\n  SELECT attname,format_type(atttypid,atttypmod) AS type,\n   (SELECT collname FROM pg_collation WHERE oid=attcollation) AS collation INTO STRICT att\n    FROM pg_attribute WHERE attrelid='pg_temp.framed'::regclass AND attnum=2;\n  BEGIN EXECUTE 'SELECT json_agg(val ORDER BY id) FROM framed' INTO rows;\n  EXCEPTION WHEN OTHERS THEN state:=SQLSTATE; END;\n  DROP VIEW framed;\n  RETURN json_build_array('00000',att.attname,att.type,att.collation,state,rows)::text;\nEXCEPTION WHEN OTHERS THEN RETURN json_build_array(SQLSTATE)::text;\nEND $$",
+      "sqlSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d",
+      "statementSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d"
+    },
+    {
+      "astSha256": "d535aa23595c6fa8b68d2d10c5de7904cb3698e614434050f52e4753adabd44d",
+      "canonical": "ALTER EXTENSION \"witness_1\" SET SCHEMA \"pg_temp\";",
+      "drivers": [
+        "check_extension_placement_cli"
+      ],
+      "kind": "schemaMove",
+      "open": {
+        "explicit.outer": "schema_move.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER EXTENSION witness_1 SET SCHEMA pg_temp",
+      "sqlSha256": "acb55a2f5f3e6fce2417dc0fd4b2f439ea2b611cdf9d870733bdaab9be8fffe1",
+      "statementSha256": "acb55a2f5f3e6fce2417dc0fd4b2f439ea2b611cdf9d870733bdaab9be8fffe1"
+    },
+    {
+      "astSha256": "e475046c0be22e962e03f575083eb54f0e992c87798ca9e15d48767e532b465a",
+      "canonical": "CREATE DATABASE \"witness_1\" CONNECTION LIMIT -2;",
+      "drivers": [
+        "check_database_production_pairs_cli"
+      ],
+      "kind": "databaseDDL",
+      "open": {
+        "fresh.outer": "database.inventory"
+      },
+      "ordinal": 1,
+      "source": "CREATE DATABASE witness_1 CONNECTION LIMIT -2",
+      "sqlSha256": "af519c076400d669ca7e1ea564d440b93ef003e2fd5e855ecfedcde6562c6b2a",
+      "statementSha256": "af519c076400d669ca7e1ea564d440b93ef003e2fd5e855ecfedcde6562c6b2a"
+    },
+    {
+      "astSha256": "e1e0218a60af9b57adaa40b375e017c1bbdc02f7b835a60fb2d231bcf0f6bbe2",
+      "canonical": "EXPLAIN (ANALYZE) CREATE TABLE \"public\".\"d\" AS SELECT  FROM \"pg_catalog\".\"pg_class\" WITH DATA;",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "explainCommand",
+      "open": {
+        "explicit.outer": "materialization.catalog",
+        "fresh.outer": "materialization.catalog"
+      },
+      "ordinal": 1,
+      "source": "EXPLAIN ANALYZE CREATE TABLE public.d AS SELECT FROM pg_catalog.pg_class",
+      "sqlSha256": "b0587a978f62b6275a3d817e6a3691d61b6f8e488f6028bc2f8bc1c8c16fe217",
+      "statementSha256": "b0587a978f62b6275a3d817e6a3691d61b6f8e488f6028bc2f8bc1c8c16fe217"
+    },
+    {
+      "astSha256": "6468c093cd6f6a2f1082b4494023c6d55c42d6242f3c3bc20deccb29d9d97549",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"state\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_prepared_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.state(q text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee",
+      "statementSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee"
+    },
+    {
+      "astSha256": "0887c0e73eb9b37b7169af8e5b42fb015c174a5c522851321b2d0d5537c2af6c",
+      "canonical": "ALTER FUNCTION \"abs\"(INTEGER) RENAME TO \"alias_abs\";",
+      "drivers": [
+        "check_object_transitions_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER FUNCTION abs(int) RENAME TO alias_abs",
+      "sqlSha256": "b6656589e78b18b12106cc16371ed29e095ac3c8d82b63b08a95c687758347f3",
+      "statementSha256": "b6656589e78b18b12106cc16371ed29e095ac3c8d82b63b08a95c687758347f3"
+    },
+    {
+      "astSha256": "8e7d0e47d5ca3d27440f615c30134164c92916a8d86c3a70bbe6343607d8e73c",
+      "canonical": "SHOW \"plpgsql\".\"extra_errors\";",
+      "drivers": [
+        "check_plpgsql_composite_into_cli",
+        "check_plpgsql_inline_catalog"
+      ],
+      "kind": "guc",
+      "open": {
+        "explicit.outer": "guc_catalog"
+      },
+      "ordinal": 1,
+      "source": "SHOW plpgsql.extra_errors",
+      "sqlSha256": "b85565942acf9e474fbeb048ac2efd310787808e1fb80bf426520c0d9421714d",
+      "statementSha256": "b85565942acf9e474fbeb048ac2efd310787808e1fb80bf426520c0d9421714d"
+    },
+    {
+      "astSha256": "77b06fa54e4baadd565eb02b429d5e6eaaed69a8573aaff6fbea1824361c9e44",
+      "canonical": "CREATE COLLATION \"c\" (\"provider\" = \"icu\", \"locale\" = 'und-u-ks-level3');",
+      "drivers": [
+        "check_collation_bindings_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog",
+        "fresh.outer": "create_collation.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE COLLATION c (provider=icu, locale='und-u-ks-level3')",
+      "sqlSha256": "bb1551189bc197804c0920f9a4089d654353623ec6bd66b90de184aa07bdc8e0",
+      "statementSha256": "bb1551189bc197804c0920f9a4089d654353623ec6bd66b90de184aa07bdc8e0"
+    },
+    {
+      "astSha256": "fedc7244edbca295e068fbe91c77e0ad34e3f357ab7185bfc05a001e0478d60e",
+      "canonical": "CREATE CAST (SMALLINT AS INTEGER) WITH FUNCTION \"abs\";",
+      "drivers": [
+        "check_cast_lookup_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog",
+        "fresh.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE CAST (smallint AS int) WITH FUNCTION abs",
+      "sqlSha256": "bbd0dfd625f60b2488997bba9b53f206b7e6e6f61d9f028016e636fea3d86949",
+      "statementSha256": "bbd0dfd625f60b2488997bba9b53f206b7e6e6f61d9f028016e636fea3d86949"
+    },
+    {
+      "astSha256": "162a3d300b3feca127bff27820544d6fa7f4f9f9280edfcc10b3c0e0dccdfb02",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"inspect_foreign\"(\"q\" TEXT) RETURNS JSONB LANGUAGE plpgsql AS 'BEGIN DECLARE \"observed\" JSONB; BEGIN EXECUTE \"q\"; SELECT COALESCE(\"jsonb_agg\"(\"jsonb_build_array\"(CAST(CAST(\"c\".\"oid\" AS \"regclass\") AS TEXT), \"ft\".\"ftoptions\", \"sv\".\"srvname\", \"pg_get_expr\"(\"c\".\"relpartbound\", \"c\".\"oid\"), (SELECT \"jsonb_agg\"(\"jsonb_build_array\"(\"a\".\"attname\", \"a\".\"atttypid\", \"a\".\"atttypmod\", \"a\".\"attcollation\", \"a\".\"attnotnull\", \"a\".\"attinhcount\", \"a\".\"attislocal\", \"a\".\"attfdwoptions\", \"a\".\"attidentity\", \"a\".\"attgenerated\", \"pg_get_expr\"(\"ad\".\"adbin\", \"ad\".\"adrelid\")) ORDER BY \"a\".\"attnum\" ASC) FROM (\"pg_attribute\" AS \"a\" LEFT JOIN \"pg_attrdef\" AS \"ad\" ON ((\"adrelid\" = \"a\".\"attrelid\") AND (\"adnum\" = \"a\".\"attnum\"))) WHERE (((\"a\".\"attrelid\" = \"c\".\"oid\") AND (\"a\".\"attnum\" > 0)) AND (NOT \"a\".\"attisdropped\"))), (SELECT \"jsonb_agg\"(\"pg_get_constraintdef\"(\"oid\") ORDER BY \"conname\" ASC) FROM \"pg_constraint\" WHERE (\"conrelid\" = \"c\".\"oid\")), (SELECT \"jsonb_agg\"(CAST(CAST(\"inhparent\" AS \"regclass\") AS TEXT) ORDER BY \"inhseqno\" ASC) FROM \"pg_inherits\" WHERE (\"inhrelid\" = \"c\".\"oid\"))) ORDER BY CAST(CAST(\"c\".\"oid\" AS \"regclass\") AS TEXT) ASC), CAST(''[]'' AS JSONB)) FROM ((\"pg_class\" AS \"c\" INNER JOIN \"pg_foreign_table\" AS \"ft\" ON (\"ftrelid\" = \"c\".\"oid\")) INNER JOIN \"pg_foreign_server\" AS \"sv\" ON (\"sv\".\"oid\" = \"ftserver\")) INTO \"observed\"; RAISE EXCEPTION USING ERRCODE = ''ZX001''; EXCEPTION WHEN SQLSTATE ''ZX001'' THEN RETURN \"jsonb_build_array\"(''00000'', \"observed\"); WHEN OTHERS THEN RETURN \"jsonb_build_array\"(\"sqlstate\"); END; END';",
+      "drivers": [
+        "check_foreign_definitions_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.inspect_foreign(q text) RETURNS jsonb LANGUAGE plpgsql AS $$\n      DECLARE observed jsonb;\n      BEGIN\n        EXECUTE q;\n        SELECT coalesce(jsonb_agg(jsonb_build_array(c.oid::regclass::text,ft.ftoptions,sv.srvname,\n                 pg_get_expr(c.relpartbound,c.oid),(SELECT jsonb_agg(jsonb_build_array(a.attname,\n                 a.atttypid,a.atttypmod,a.attcollation,a.attnotnull,a.attinhcount,a.attislocal,a.attfdwoptions,\n                 a.attidentity,a.attgenerated,pg_get_expr(ad.adbin,ad.adrelid)) ORDER BY a.attnum)\n                 FROM pg_attribute a LEFT JOIN pg_attrdef ad ON adrelid=a.attrelid AND adnum=a.attnum\n                 WHERE a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped),\n                 (SELECT jsonb_agg(pg_get_constraintdef(oid) ORDER BY conname) FROM pg_constraint WHERE conrelid=c.oid),\n                 (SELECT jsonb_agg(inhparent::regclass::text ORDER BY inhseqno) FROM pg_inherits WHERE inhrelid=c.oid))\n                 ORDER BY c.oid::regclass::text),'[]'::jsonb) INTO observed\n        FROM pg_class c JOIN pg_foreign_table ft ON ftrelid=c.oid JOIN pg_foreign_server sv ON sv.oid=ftserver;\n        RAISE EXCEPTION USING ERRCODE='ZX001';\n      EXCEPTION WHEN SQLSTATE 'ZX001' THEN RETURN jsonb_build_array('00000',observed);\n                WHEN OTHERS THEN RETURN jsonb_build_array(SQLSTATE);\n      END $$",
+      "sqlSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56",
+      "statementSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56"
+    },
+    {
+      "astSha256": "d56c1fc8dcad9edd37ff5c29db341441ab704a07bae5d491c41f9473c717af33",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"cte_stage\"(\"q\" TEXT, \"execute_it\" BOOLEAN) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN DECLARE \"result\" TEXT; BEGIN EXECUTE (''PREPARE cte_probe AS '' || \"q\"); IF \"execute_it\" THEN EXECUTE ''EXECUTE cte_probe''; END IF; DEALLOCATE \"cte_probe\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN \"result\" := \"sqlstate\"; IF EXISTS (SELECT 1 FROM \"pg_prepared_statements\" WHERE (\"name\" = ''cte_probe'')) THEN DEALLOCATE \"cte_probe\"; END IF; RETURN \"result\"; END; END';",
+      "drivers": [
+        "check_cte_contract_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.cte_stage(q TEXT, execute_it BOOLEAN) RETURNS TEXT LANGUAGE plpgsql AS $$ DECLARE result TEXT; BEGIN EXECUTE 'PREPARE cte_probe AS ' || q; IF execute_it THEN EXECUTE 'EXECUTE cte_probe'; END IF; DEALLOCATE cte_probe; RETURN '00000'; EXCEPTION WHEN OTHERS THEN result := SQLSTATE; IF EXISTS (SELECT 1 FROM pg_prepared_statements WHERE name='cte_probe') THEN DEALLOCATE cte_probe; END IF; RETURN result; END $$",
+      "sqlSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+      "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8"
+    },
+    {
+      "astSha256": "65bc60b2aa1f3b19c49415ecab32968399ffa770060b37ad49a053ab961a574c",
+      "canonical": "CREATE PROCEDURE \"p\"(\"q\" TEXT) LANGUAGE plpgsql AS 'BEGIN EXECUTE \"q\"; END';",
+      "drivers": [
+        "check_plpgsql_command_arguments_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE PROCEDURE p(q text) LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; END $$",
+      "sqlSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+      "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06"
+    },
+    {
+      "astSha256": "46de81cbd56ca53f78074e82b1aa3b842476b0118c22ce3edc63564fb8038d01",
+      "canonical": "ALTER SYSTEM SET \"work_mem\" TO '12MB';",
+      "drivers": [
+        "check_package_file_actions_cli"
+      ],
+      "kind": "systemConfig",
+      "open": {
+        "explicit.outer": "alter_system.catalog",
+        "fresh.outer": "alter_system.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER SYSTEM SET work_mem TO '12MB'",
+      "sqlSha256": "c3cd80d903c1409a76d8d0cae92fc57d11fd714362288130cba111009c705bd3",
+      "statementSha256": "c3cd80d903c1409a76d8d0cae92fc57d11fd714362288130cba111009c705bd3"
+    },
+    {
+      "astSha256": "224f513f04bc0221f27d38bbe7c1c1028f0327b0d4ed2b8abb22a71916f87766",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"raw_accept\"(TEXT) RETURNS void AS '%s', 'sqlean_raw_parse' LANGUAGE \"c\" STRICT;",
+      "drivers": [
+        "check_postgresql_raw_actions_cli"
+      ],
+      "kind": "routineDeclaration",
+      "open": {
+        "explicit.outer": "language_routine.catalog",
+        "fresh.outer": "language_routine.catalog"
+      },
+      "ordinal": 3,
+      "source": "CREATE FUNCTION pg_temp.raw_accept(text) RETURNS void AS '%s', 'sqlean_raw_parse'\n          LANGUAGE C STRICT",
+      "sqlSha256": "c5dcea1b4a6e1eb4aedb131b0dfefe3ce522ea0568b8a3ea4055a1761a11de40",
+      "statementSha256": "9ed858499433f1eb684857232dff2b0fbfa39d7c2aca97f26e0db28983b1f12a"
+    },
+    {
+      "astSha256": "ebd5eee890105d005d612b30ca65fdcc779144f879307ef15d293b72c05c2e1c",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"raw_state\"(\"statement\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN PERFORM \"pg_temp\".\"raw_accept\"(\"statement\"); RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_postgresql_raw_actions_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "function_signature",
+        "fresh.body": "function_signature"
+      },
+      "ordinal": 4,
+      "source": "CREATE FUNCTION pg_temp.raw_state(statement text) RETURNS text LANGUAGE plpgsql AS $fn$\n        BEGIN\n          PERFORM pg_temp.raw_accept(statement);\n          RETURN '00000';\n        EXCEPTION WHEN OTHERS THEN\n          RETURN SQLSTATE;\n        END; $fn$",
+      "sqlSha256": "c5dcea1b4a6e1eb4aedb131b0dfefe3ce522ea0568b8a3ea4055a1761a11de40",
+      "statementSha256": "73b778f4b966a62d616c937701050a7d04c762d2740d5d4e4e27044ebf387041"
+    },
+    {
+      "astSha256": "a76e720f9e42cd81fc038e6503404e0a26237ec1c00a6f4df61523eb9d01287e",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"try_sql\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_catalog_casts_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.try_sql(q text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68",
+      "statementSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68"
+    },
+    {
+      "astSha256": "c597f034cfea8e2e5a97025e8109642309c5c0225d4d21f553fc244cf05d6990",
+      "canonical": "ALTER TYPE \"_int4\" SET SCHEMA \"pg_temp\";",
+      "drivers": [
+        "check_temporary_moves_cli"
+      ],
+      "kind": "schemaMove",
+      "open": {
+        "explicit.outer": "schema_move.catalog",
+        "fresh.outer": "schema_move.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER TYPE _int4 SET SCHEMA pg_temp",
+      "sqlSha256": "c81dc5f922aba0207b10d7d9f19e1cfb153c06216dac0a0a79bfc099a1e643cb",
+      "statementSha256": "c81dc5f922aba0207b10d7d9f19e1cfb153c06216dac0a0a79bfc099a1e643cb"
+    },
+    {
+      "astSha256": "b9144c761a54009621e016118ed4e143875e0566cefbcf5a11ea8361627d3ca5",
+      "canonical": "CREATE FUNCTION \"mr\"(\"x\" \"anycompatiblemultirange\", \"y\" \"anycompatible\") RETURNS \"anycompatible\" LANGUAGE sql AS 'SELECT $2';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION mr(x anycompatiblemultirange,y anycompatible) RETURNS anycompatible LANGUAGE SQL AS 'SELECT $2'",
+      "sqlSha256": "c89e2a7db9fdff912d91733b2598a7ca9d9adf6f1c5764cd522fb3cc4b64c81b",
+      "statementSha256": "c89e2a7db9fdff912d91733b2598a7ca9d9adf6f1c5764cd522fb3cc4b64c81b"
+    },
+    {
+      "astSha256": "6168e375afccee517d3b35e47d81baa2378c665f571395c29731f6068b5b7770",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"observed\"(\"sql\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"sql\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_assertion_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.observed(sql text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE sql; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END $$",
+      "sqlSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294",
+      "statementSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294"
+    },
+    {
+      "astSha256": "c4ad17d33458d0cb48ad3483e72791008836b73ddfadf1d0705b599c9a4ffc6f",
+      "canonical": "CREATE FUNCTION \"f\"(\"a\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_aggregates_cli",
+        "check_polymorphic_distinct_on_cli",
+        "check_polymorphic_grouping_cli",
+        "check_polymorphic_order_cli",
+        "check_polymorphic_pagination_cli",
+        "check_polymorphic_targets_cli",
+        "check_polymorphic_values_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION f(a anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'",
+      "sqlSha256": "c9862fc441aa225b783c29ee2d370f5df39ca7fca2c63d8b14bc644a1ab1e10b",
+      "statementSha256": "c9862fc441aa225b783c29ee2d370f5df39ca7fca2c63d8b14bc644a1ab1e10b"
+    },
+    {
+      "astSha256": "4ff36d0ca7e1aa1d51eb2defc649e8e7ced7330b607a667b64e49ff9b2b6046c",
+      "canonical": "DROP FUNCTION IF EXISTS \"missing\", \"left\";",
+      "drivers": [
+        "check_drop_lookup_cli"
+      ],
+      "kind": "routineRemoval",
+      "open": {
+        "explicit.outer": "routine_drop.catalog",
+        "fresh.outer": "routine_drop.catalog"
+      },
+      "ordinal": 1,
+      "source": "DROP FUNCTION IF EXISTS missing, left",
+      "sqlSha256": "cac938395350286729471abb37e6aa5c239463f5c62fc3cea4d65c604c1f24e6",
+      "statementSha256": "cac938395350286729471abb37e6aa5c239463f5c62fc3cea4d65c604c1f24e6"
+    },
+    {
+      "astSha256": "9a9cbb42e4018ae29ed50e4885a932b0cbd0044a0fbdd1ac2717f1aafa1409d0",
+      "canonical": "CREATE FUNCTION \"test\"(\"x\" \"anycompatible\", \"y\" \"anycompatible\") RETURNS \"anycompatible\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION test(x anycompatible,y anycompatible) RETURNS anycompatible LANGUAGE SQL AS 'SELECT $1'",
+      "sqlSha256": "cbe7676ef19079befbbfa83aeabb645a18ad7ef2c6fd7e3ec4008f5b1347eec7",
+      "statementSha256": "cbe7676ef19079befbbfa83aeabb645a18ad7ef2c6fd7e3ec4008f5b1347eec7"
+    },
+    {
+      "astSha256": "985845a01c240ebefe6c970f9991072bd65da27b1778fbbc478d527d3490fab9",
+      "canonical": "CREATE SUBSCRIPTION \"candidate\" CONNECTION 'port=65536' PUBLICATION \"example\" WITH (\"connect\" = 'false');",
+      "drivers": [
+        "check_replication_transitions_cli"
+      ],
+      "kind": "replicationDDL",
+      "open": {
+        "explicit.outer": "replication.catalog",
+        "fresh.outer": "replication.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE SUBSCRIPTION candidate CONNECTION 'port=65536' PUBLICATION example WITH (connect=false)",
+      "sqlSha256": "cbe972515e448f385cdd090672152e080cb70eecbae5f844c93922038bbff80a",
+      "statementSha256": "cbe972515e448f385cdd090672152e080cb70eecbae5f844c93922038bbff80a"
+    },
+    {
+      "astSha256": "3361fb347ad939849f7232157bc7affb7229c6f6ee8009cd789bb3e4d7aba6b8",
+      "canonical": "CREATE TRANSFORM FOR TEXT LANGUAGE \"c\" (FROM SQL WITH FUNCTION \"x\");",
+      "drivers": [
+        "check_cast_lookup_cli"
+      ],
+      "kind": "conversionDDL",
+      "open": {
+        "explicit.outer": "conversion.catalog",
+        "fresh.outer": "conversion.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TRANSFORM FOR text LANGUAGE c (FROM SQL WITH FUNCTION x)",
+      "sqlSha256": "cf2ccfee3d7cb7c9888704662250d17a8777369799724996a5fec6c33141cce7",
+      "statementSha256": "cf2ccfee3d7cb7c9888704662250d17a8777369799724996a5fec6c33141cce7"
+    },
+    {
+      "astSha256": "5c11158aea5b0ba740e4479df51940ffca79841bd0ca43e05402c7f99b5ecb4f",
+      "canonical": "CREATE FUNCTION \"example\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_sql_polymorphic_projection_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION example(anyelement) RETURNS anyelement LANGUAGE sql AS 'SELECT $1'",
+      "sqlSha256": "d133901772740cd7077db29f4ab3b89c99f0fe545ad9683dd2a404d85f3faa95",
+      "statementSha256": "d133901772740cd7077db29f4ab3b89c99f0fe545ad9683dd2a404d85f3faa95"
+    },
+    {
+      "astSha256": "903ea85474f16af6d6921107c75f6d18c3b9713d01159aeb4bafa2360dbfae46",
+      "canonical": "CREATE FUNCTION \"adjust\"(\"x\" \"weight\") RETURNS \"weight\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"y\" \"weight\" := 4; BEGIN \"y\" := (\"x\" - 5); RETURN (\"y\" - 2); END; END';",
+      "drivers": [
+        "check_plpgsql_argument_invocation_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "create function adjust(x weight) returns weight as $$\ndeclare y weight := 4;\nbegin y := x - 5; return y - 2; end$$ language plpgsql",
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "astSha256": "48669ed3b8fbf8ee43e675cf4610b6ba51654b0c250e7b10a63ee0e2fc47ca72",
+      "canonical": "CREATE FUNCTION \"packed\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT GREATEST($1, MAX(($2)[\"i\"])) FROM \"generate_subscripts\"($2, 1, TRUE) AS \"g\"(\"i\")';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION packed(anyelement,VARIADIC anyarray) RETURNS anyelement LANGUAGE sql AS 'SELECT greatest($1,max($2[i])) FROM generate_subscripts($2,1,true) g(i)'",
+      "sqlSha256": "d3466203298369cdce46e03ad909cb3012475bb8feb667110750fa66e5a14e1c",
+      "statementSha256": "d3466203298369cdce46e03ad909cb3012475bb8feb667110750fa66e5a14e1c"
+    },
+    {
+      "astSha256": "8d1228978ce8774196148c494d23e59a55ad104493c4971ca71a6d56e574f2be",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"prepare_state\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_set_returning_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.prepare_state(q text) RETURNS text LANGUAGE plpgsql AS $$BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936",
+      "statementSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936"
+    },
+    {
+      "astSha256": "6f7398cb9aa8f8e5ca96b3093b4d8d112f832ed51f686807cec883f48cc438e2",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"test\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_written_type_modifiers_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.test(q text) RETURNS text LANGUAGE plpgsql AS $$BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d",
+      "statementSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d"
+    },
+    {
+      "astSha256": "5f1601a790d0bd916e05a9ca0d51bf4c92e8bbe6b95256f671f76586a072427b",
+      "canonical": "CREATE OPERATOR \"public\".~ (\"rightarg\" = INT, \"function\" = \"int4abs\");",
+      "drivers": [
+        "check_removal_production_pairs_cli"
+      ],
+      "kind": "callableDefinition",
+      "open": {
+        "explicit.outer": "callable_definition.coverage",
+        "fresh.outer": "callable_definition.coverage"
+      },
+      "ordinal": 15,
+      "source": "CREATE OPERATOR public.~ (RIGHTARG=int,FUNCTION=int4abs)",
+      "sqlSha256": "d94f0bc9946895332757a5a595cfc6b6ac4e5acc3a26205f1ea967b2129386f6",
+      "statementSha256": "e79f82b466cdafc648760e89f69e0887eeb2ac5ae70d6d3dde15d3c895c4ad03"
+    },
+    {
+      "astSha256": "0af4bce1f857b40b395799e6bbe715e3673ceb38b83a3bcb1f7ef47d8b3564d2",
+      "canonical": "ALTER TYPE \"pg_catalog\".\"int4\" RENAME TO \"int_orig\";",
+      "drivers": [
+        "check_object_prerequisites_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog",
+        "fresh.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER TYPE pg_catalog.int4 RENAME TO int_orig",
+      "sqlSha256": "d96400e071c39186bf8560619f8f751686854fba1982b2c5f2efa66c08e7ceaf",
+      "statementSha256": "0fdf6fa51f1803eee0af9e6cb122d60ca705cd80ecc3f36eaec0966c213bc0b1"
+    },
+    {
+      "astSha256": "e837c96ff96463c4411056b714de075dd378fa6f5e096098476e0c357603be9b",
+      "canonical": "CREATE FUNCTION \"first_point\"(\"x\" \"anycompatiblerange\") RETURNS \"anycompatible\" LANGUAGE sql AS 'SELECT \"pg_catalog\".\"lower\"(\"x\")';",
+      "drivers": [
+        "check_polymorphic_named_ranges_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION first_point(x anycompatiblerange) RETURNS anycompatible\n          AS $$SELECT pg_catalog.lower(x)$$ LANGUAGE sql",
+      "sqlSha256": "da0d1bbcc752996d6e6ca6f35265fe5fcaff015741e5c2fb4d7ff1c2a8de04f8",
+      "statementSha256": "da0d1bbcc752996d6e6ca6f35265fe5fcaff015741e5c2fb4d7ff1c2a8de04f8"
+    },
+    {
+      "astSha256": "05a8199854c43c7d992c3234d3df62345e93fd8582923cbdf8b5a7ecbf664607",
+      "canonical": "CALL \"public\".\"p\"(1, ARRAY[1, 'bad']);",
+      "drivers": [
+        "check_polymorphic_procedures_cli"
+      ],
+      "kind": "procedureCall",
+      "open": {
+        "explicit.outer": "call_environment",
+        "fresh.outer": "call_environment"
+      },
+      "ordinal": 1,
+      "source": "CALL public.p(1,ARRAY[1,'bad'])",
+      "sqlSha256": "dbaf40e23c49adbf80dbb5c7c14d5ae3cd92ea28382fdf6911d54324d978a3af",
+      "statementSha256": "dbaf40e23c49adbf80dbb5c7c14d5ae3cd92ea28382fdf6911d54324d978a3af"
+    },
+    {
+      "astSha256": "3b512151e063fd49096b3e815257a32eff08706cf718934579c9d48e913e6d1d",
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"x\" \"unknown_local\"; BEGIN \"x\" := 0; END; END';",
+      "drivers": [
+        "check_inline_types_cli"
+      ],
+      "kind": "doBlock",
+      "open": {
+        "fresh.bodyInvocation": "plpgsql_local_type"
+      },
+      "ordinal": 1,
+      "source": "DO $$ DECLARE x unknown_local; BEGIN x := 0; END $$",
+      "sqlSha256": "e0f79e0a17c3e63e6ee03937750332ecda41a5e245fb83455466d9c775255e2d",
+      "statementSha256": "e0f79e0a17c3e63e6ee03937750332ecda41a5e245fb83455466d9c775255e2d"
+    },
+    {
+      "astSha256": "05344ae2b3c59e32f9b84b6bf941b813a5668fa4c8b2eff1ad2e2555a8424bc6",
+      "canonical": "CREATE FUNCTION \"f\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"x\"';",
+      "drivers": [
+        "check_polymorphic_search_path_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION f(x anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT x'",
+      "sqlSha256": "e46ea06922a9f68f6d4dc0d4fc12afb5b33d4a3bd820b528b10a5c21e1ce72d5",
+      "statementSha256": "e46ea06922a9f68f6d4dc0d4fc12afb5b33d4a3bd820b528b10a5c21e1ce72d5"
+    },
+    {
+      "astSha256": "8fb467ebb36032fb2f6df18118b9563ab7a9950d3ef8bbedd4e5d8832f36bc97",
+      "canonical": "CREATE FUNCTION \"myinteq\"(\"myint\", \"myint\") RETURNS \"bool\" IMMUTABLE LANGUAGE plpgsql AS 'BEGIN IF (($1 IS NULL) AND ($2 IS NULL)) THEN RETURN TRUE; ELSE RETURN (CAST($1 AS INTEGER) = CAST($2 AS INTEGER)); END IF; END';",
+      "drivers": [
+        "check_initial_signature_obligations_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "fresh.bodyInvocation": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION myinteq(myint, myint) RETURNS bool AS $$\nbegin\n  if $1 is null and $2 is null then\n    return true;\n  else\n    return $1::int = $2::int;\n  end if;\nend;\n$$ LANGUAGE plpgsql IMMUTABLE",
+      "sqlSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "astSha256": "abe891329a1e8581b3fc03938e593358dfcafb0c4f120a69ad5071a566b2554c",
+      "canonical": "CREATE FUNCTION \"probe\"() RETURNS \"event_trigger\" LANGUAGE plpgsql AS 'BEGIN DECLARE \"r\" RECORD; BEGIN FOR \"r\" IN SELECT * FROM \"pg_event_trigger_ddl_commands\"() LOOP RAISE NOTICE ''first=% kind=% type=%'', \"r\".\"command_tag\", \"r\".\"object_type\", \"pg_typeof\"(\"r\".\"command\"); EXIT; END LOOP; END; END';",
+      "drivers": [
+        "check_plpgsql_source_entry_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "table_function_descriptor",
+        "fresh.body": "table_function_descriptor"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION probe() RETURNS event_trigger LANGUAGE plpgsql AS $$\n        DECLARE r record; BEGIN\n        FOR r IN SELECT * FROM pg_event_trigger_ddl_commands() LOOP\n          RAISE NOTICE 'first=% kind=% type=%',r.command_tag,r.object_type,pg_typeof(r.command);\n          EXIT;\n        END LOOP; END $$",
+      "sqlSha256": "ebcb3713faac2d12eba648ca78ae32823592bd28e96833511ead3fff8ea793c7",
+      "statementSha256": "ebcb3713faac2d12eba648ca78ae32823592bd28e96833511ead3fff8ea793c7"
+    },
+    {
+      "astSha256": "02a24b00cd2086708ef5f97d36ddc17ac145b37d000f8642efe1fb94bb6a0483",
+      "canonical": "CREATE FUNCTION \"pg_temp\".\"routine_state\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_routine_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pg_temp.routine_state(q text) RETURNS text LANGUAGE plpgsql AS $$BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb",
+      "statementSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb"
+    },
+    {
+      "astSha256": "8449c5d54047fd426a19e1bf33d88c756ac7b24eb3112a9f044fb1118df114df",
+      "canonical": "COPY (SELECT ) TO PROGRAM 'demo --arg';",
+      "drivers": [
+        "check_initial_utility_destinations_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY (SELECT) TO PROGRAM 'demo --arg'",
+      "sqlSha256": "ed92ae38ca2c955901c88e06d4dbcae7506b3a1c9948521a2bd749c9193fbf27",
+      "statementSha256": "ed92ae38ca2c955901c88e06d4dbcae7506b3a1c9948521a2bd749c9193fbf27"
+    },
+    {
+      "astSha256": "52b071761546cf1d260a5340a561fa6ddb9d50820db807b65aa0514d6fb60b4b",
+      "canonical": "ALTER SCHEMA \"x\" RENAME TO \"pg_hidden\";",
+      "drivers": [
+        "check_object_transitions_cli"
+      ],
+      "kind": "objectRename",
+      "open": {
+        "explicit.outer": "rename.catalog"
+      },
+      "ordinal": 1,
+      "source": "ALTER SCHEMA x RENAME TO pg_hidden",
+      "sqlSha256": "f0f55b25f5409726bc5a94c85f5b821b703e795d89a09f2265dd9445be89797a",
+      "statementSha256": "f0f55b25f5409726bc5a94c85f5b821b703e795d89a09f2265dd9445be89797a"
+    },
+    {
+      "astSha256": "7bcd417712b93178bb1d150ec9e4d9641af7b36de326ac1a424730ecc63e1bba",
+      "canonical": "CREATE COLLATION \"copied\" (\"from\" = \"information_schema\".\"demo\");",
+      "drivers": [
+        "check_collation_bindings_cli"
+      ],
+      "kind": "createCollation",
+      "open": {
+        "explicit.outer": "create_collation.catalog",
+        "fresh.outer": "create_collation.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE COLLATION copied (FROM=information_schema.demo)",
+      "sqlSha256": "f1d43914f43eff1ea07f87575ebe1dd5169f4782823bcd4e2904f49eadf7c920",
+      "statementSha256": "f1d43914f43eff1ea07f87575ebe1dd5169f4782823bcd4e2904f49eadf7c920"
+    },
+    {
+      "astSha256": "21d154a5f584c32a71369e2a00cb8c0c2dec8a4e14c7c91d5aa0261bf2a93a7b",
+      "canonical": "CREATE FUNCTION \"app\".\"least_trans\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';",
+      "drivers": [
+        "check_written_aggregate_drops_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 10,
+      "source": "CREATE FUNCTION app.least_trans(anyelement,VARIADIC anyarray) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'",
+      "sqlSha256": "f2422e274650a8fb450a0ebc3d133f1e03dab4457b2be3e90d29605ca513854a",
+      "statementSha256": "efbc9d2ab4d8fe51986388ea6001952f836b28025047a75d037ddac731dc04c9"
+    },
+    {
+      "astSha256": "3b7575eca44d8951a944e8bf651c6fe9c415eb800f68867e92102994ca483832",
+      "canonical": "CREATE FUNCTION \"pl_shadow\"(\"x\" \"pg_catalog\".\"text\") RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN RETURN \"x\"; END';",
+      "drivers": [
+        "check_language_routines_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.body": "routine_signature",
+        "fresh.body": "routine_signature"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION pl_shadow(x pg_catalog.text) RETURNS text LANGUAGE plpgsql AS 'BEGIN RETURN x; END'",
+      "sqlSha256": "f4e65e3b37c6b3994f2b95cc9b67eb09c52ce12b9f4ac3d8f502f3f7715d807f",
+      "statementSha256": "f4e65e3b37c6b3994f2b95cc9b67eb09c52ce12b9f4ac3d8f502f3f7715d807f"
+    },
+    {
+      "astSha256": "622cc22a3bf7c88759089a6918dd6228a31554e91dd13ed7ec6698aa19929fe6",
+      "canonical": "CREATE TABLE \"d\" AS SELECT * FROM \"pg_description\" WITH DATA;",
+      "drivers": [
+        "check_destination_sources_cli"
+      ],
+      "kind": "materialization",
+      "open": {
+        "explicit.outer": "materialization.catalog",
+        "fresh.outer": "materialization.catalog"
+      },
+      "ordinal": 1,
+      "source": "CREATE TABLE d AS SELECT * FROM pg_description",
+      "sqlSha256": "fb13634b74b0a5da1bb67a74f057389c992fd827df6447d54d8ab798073fa381",
+      "statementSha256": "fb13634b74b0a5da1bb67a74f057389c992fd827df6447d54d8ab798073fa381"
+    },
+    {
+      "astSha256": "586e9e4e30b03c8ed17f6ca2f17f6dbeff3cb0581c4650b871420e9607c62530",
+      "canonical": "CREATE FUNCTION \"enum_test\".\"observe\"(\"q\" TEXT) RETURNS TEXT LANGUAGE plpgsql AS 'BEGIN BEGIN EXECUTE \"q\"; RETURN ''00000''; EXCEPTION WHEN OTHERS THEN RETURN \"sqlstate\"; END; END';",
+      "drivers": [
+        "check_enum_ddl_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.bodyInvocation": "plpgsql_dynamic_sql",
+        "fresh.bodyInvocation": "plpgsql_dynamic_sql"
+      },
+      "ordinal": 2,
+      "source": "CREATE FUNCTION enum_test.observe(q text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE q; RETURN '00000'; EXCEPTION WHEN OTHERS THEN RETURN SQLSTATE; END$$",
+      "sqlSha256": "febd26c8f495f185cf5eedd798fad5d78397ad54bf3e6a0b5796599403e2d0a6",
+      "statementSha256": "0778087b60bd73a636438fe15abc4673b3f4e9089f3d5d0380a8e209e916ca55"
+    },
+    {
+      "astSha256": "74263bf3241a5b560faa9b6eaa401d9e9016976023f31f6009968b15ce435b05",
+      "canonical": "COPY \"public\".\"pg_class\" TO STDOUT;",
+      "drivers": [
+        "check_copy_targets_cli"
+      ],
+      "kind": "copyCommand",
+      "open": {
+        "explicit.outer": "copy.catalog"
+      },
+      "ordinal": 1,
+      "source": "COPY public.pg_class TO STDOUT",
+      "sqlSha256": "fecf20892589f1f35b10430a97db0194d9f71baf8a34b721e98e2ffc81601b25",
+      "statementSha256": "fecf20892589f1f35b10430a97db0194d9f71baf8a34b721e98e2ffc81601b25"
+    },
+    {
+      "astSha256": "2420390c63d5c304daef1543be681eab9bfdcbd1d3ce0bd05a86b241bb049681",
+      "canonical": "CREATE FUNCTION \"packed\"(VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT GREATEST(($1)[1], MAX(($1)[\"i\"])) FROM \"generate_subscripts\"($1, 1, TRUE) AS \"g\"(\"i\")';",
+      "drivers": [
+        "check_polymorphic_routine_bodies_cli"
+      ],
+      "kind": "routine",
+      "open": {
+        "explicit.invocation": "routine_polymorphic_invocation",
+        "fresh.bodyInvocation": "routine_polymorphic_invocation"
+      },
+      "ordinal": 1,
+      "source": "CREATE FUNCTION packed(VARIADIC anyarray) RETURNS anyelement LANGUAGE sql AS 'SELECT greatest($1[1],max($1[i])) FROM generate_subscripts($1,1,true) g(i)'",
+      "sqlSha256": "fee6681feb114c3376e6bea663fb33ec118f4d59c0579bf8b31ef010adbeab43",
+      "statementSha256": "fee6681feb114c3376e6bea663fb33ec118f4d59c0579bf8b31ef010adbeab43"
+    }
+  ],
+  "replaySha256": "6c8422c98f0cbc47613a2d22c93236d4b8c6e234a4253cbdbae93fd022e0112f"
+}

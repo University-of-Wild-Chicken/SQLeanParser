@@ -1,0 +1,5264 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" \"int4\", \"b\" VARCHAR(5), \"c\" TEXT[], \"d\" NUMERIC(19, 4), \"e\" TIMESTAMP);",
+      "effect": {
+        "arrayName": "_pair",
+        "builtinUsage": [
+          "int4",
+          "varchar",
+          "text",
+          "_text",
+          "numeric",
+          "timestamp"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": 9,
+              "name": "varchar"
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "_text"
+            }
+          },
+          {
+            "name": "d",
+            "type": {
+              "collation": null,
+              "modifier": 1245192,
+              "name": "numeric"
+            }
+          },
+          {
+            "name": "e",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "timestamp"
+            }
+          }
+        ]
+      },
+      "index": 0,
+      "native": {
+        "array": "_pair",
+        "composite": {
+          "id": {
+            "name": "pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": 9,
+                "name": "varchar"
+              }
+            },
+            {
+              "name": "c",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "_text"
+              }
+            },
+            {
+              "name": "d",
+              "type": {
+                "collation": null,
+                "modifier": 1245192,
+                "name": "numeric"
+              }
+            },
+            {
+              "name": "e",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "timestamp"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE pair AS (a int4, b varchar(5), c text[], d numeric(19, 4), e timestamp)",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" \"pg_catalog\".\"bool\", \"b\" \"pg_catalog\".\"int4\", \"c\" INTEGER[], \"d\" DOUBLE PRECISION);",
+      "effect": {
+        "arrayName": "_pair",
+        "builtinUsage": [
+          "bool",
+          "int4",
+          "_int4",
+          "float8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "bool"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "_int4"
+            }
+          },
+          {
+            "name": "d",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          }
+        ]
+      },
+      "index": 1,
+      "native": {
+        "array": "_pair",
+        "composite": {
+          "id": {
+            "name": "pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "bool"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "c",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "_int4"
+              }
+            },
+            {
+              "name": "d",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE pair AS (a pg_catalog.bool, b pg_catalog.int4, c int[] , d double precision)",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"ctid\" INTEGER, \"val\" JSONB, \"plain\" REAL, \"a\" \"timestamptz\");",
+      "effect": {
+        "arrayName": "_pair",
+        "builtinUsage": [
+          "int4",
+          "jsonb",
+          "float4",
+          "timestamptz"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "ctid",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "val",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "jsonb"
+            }
+          },
+          {
+            "name": "plain",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float4"
+            }
+          },
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "timestamptz"
+            }
+          }
+        ]
+      },
+      "index": 2,
+      "native": {
+        "array": "_pair",
+        "composite": {
+          "id": {
+            "name": "pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "ctid",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "val",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "jsonb"
+              }
+            },
+            {
+              "name": "plain",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float4"
+              }
+            },
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "timestamptz"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE pair AS (ctid int, val jsonb, plain real, a timestamptz)",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"x\" INTEGER, \"x\" TEXT);",
+      "effect": null,
+      "index": 3,
+      "native": {
+        "sqlstate": "42701"
+      },
+      "sql": "CREATE TYPE pair AS (x int, x text)",
+      "status": "invalid"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" \"missing_type\");",
+      "effect": null,
+      "index": 4,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE pair AS (a missing_type)",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" \"public\".\"int4\");",
+      "effect": null,
+      "index": 5,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE pair AS (a public.int4)",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" NUMERIC(1001, 0));",
+      "effect": null,
+      "index": 6,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE TYPE pair AS (a numeric(1001,0))",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" INTEGER[][]);",
+      "effect": null,
+      "index": 7,
+      "native": {
+        "array": "_pair",
+        "composite": {
+          "id": {
+            "name": "pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "_int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          2
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE pair AS (a int[][])",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" VARCHAR(0));",
+      "effect": null,
+      "index": 8,
+      "native": {
+        "sqlstate": "22023"
+      },
+      "sql": "CREATE TYPE pair AS (a varchar(0))",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" INTEGER ARRAY[3]);",
+      "effect": {
+        "arrayName": "_pair",
+        "builtinUsage": [
+          "int4",
+          "_int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "_int4"
+            }
+          }
+        ]
+      },
+      "index": 9,
+      "native": {
+        "array": "_pair",
+        "composite": {
+          "id": {
+            "name": "pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "_int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          1
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE pair AS (a integer ARRAY[3])",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"Mixed Type\" AS (\"Case\" BIGINT, \"and\" TEXT);",
+      "effect": {
+        "arrayName": "_Mixed Type",
+        "builtinUsage": [
+          "int8",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "Case",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          },
+          {
+            "name": "and",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 10,
+      "native": {
+        "array": "_Mixed Type",
+        "composite": {
+          "id": {
+            "name": "Mixed Type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "Case",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            },
+            {
+              "name": "and",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE \"Mixed Type\" AS (\"Case\" bigint, \"and\" text)",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" AS (\"a\" INTEGER);",
+      "effect": null,
+      "index": 11,
+      "native": {
+        "array": "_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "composite": {
+          "id": {
+            "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\" AS (a int)",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pair\" AS (\"a\" TEXT);",
+      "effect": {
+        "arrayName": "_pair",
+        "builtinUsage": [
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 12,
+      "native": {
+        "array": "_pair",
+        "composite": {
+          "id": {
+            "name": "pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE pair AS (a text)",
+      "status": "valid"
+    }
+  ],
+  "counts": {
+    "unsupported": 10,
+    "valid": 66
+  },
+  "pairSha256": "f62a6788107fe7d0d45bedd7de5f8ea18db493412881c9a4bea2597e9da3cec8",
+  "parserSha256": "0acbdffa90db0829357d782cf0ce100a14fc3fce86795317e3dafa1c894a3d9b",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE TYPE \"addr_nsp\".\"gencomptype\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_gencomptype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7715,
+      "native": {
+        "array": "_gencomptype",
+        "composite": {
+          "id": {
+            "name": "gencomptype",
+            "schema": "addr_nsp"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE addr_nsp.gencomptype AS (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"comptype\" AS (\"r\" \"float8\");",
+      "effect": {
+        "arrayName": "_comptype",
+        "builtinUsage": [
+          "float8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "r",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          }
+        ]
+      },
+      "index": 7730,
+      "native": {
+        "array": "_comptype",
+        "composite": {
+          "id": {
+            "name": "comptype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "r",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE comptype AS (r float8);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"ctlty1\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_ctlty1",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7731,
+      "native": {
+        "array": "_ctlty1",
+        "composite": {
+          "id": {
+            "name": "ctlty1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE ctlty1 AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"default_test_row\" AS (\"f1\" \"text_w_default\", \"f2\" \"int42\");",
+      "effect": null,
+      "index": 7732,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE default_test_row AS (f1 text_w_default, f2 int42);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"deptest_t\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_deptest_t",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7735,
+      "native": {
+        "array": "_deptest_t",
+        "composite": {
+          "id": {
+            "name": "deptest_t",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE deptest_t AS (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"double_int\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_double_int",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7736,
+      "native": {
+        "array": "_double_int",
+        "composite": {
+          "id": {
+            "name": "double_int",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE double_int as (a int, b int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"foo_t\" AS (\"f1\" INTEGER, \"f2\" TEXT, \"f3\" INTEGER, \"f4\" \"int8\");",
+      "effect": {
+        "arrayName": "_foo_t",
+        "builtinUsage": [
+          "int4",
+          "text",
+          "int8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "f3",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f4",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          }
+        ]
+      },
+      "index": 7737,
+      "native": {
+        "array": "_foo_t",
+        "composite": {
+          "id": {
+            "name": "foo_t",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "f3",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f4",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE foo_t AS (f1 int, f2 text, f3 int, f4 int8);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"gtest_type\" AS (\"f1\" INTEGER, \"f2\" TEXT, \"f3\" BIGINT);",
+      "effect": {
+        "arrayName": "_gtest_type",
+        "builtinUsage": [
+          "int4",
+          "text",
+          "int8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "f3",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          }
+        ]
+      },
+      "index": 7738,
+      "native": {
+        "array": "_gtest_type",
+        "composite": {
+          "id": {
+            "name": "gtest_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "f3",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE gtest_type AS (f1 integer, f2 text, f3 bigint);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"hash_test_t1\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_hash_test_t1",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7739,
+      "native": {
+        "array": "_hash_test_t1",
+        "composite": {
+          "id": {
+            "name": "hash_test_t1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE hash_test_t1 AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"hash_test_t2\" AS (\"a\" \"money\", \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_hash_test_t2",
+        "builtinUsage": [
+          "money",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "money"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7740,
+      "native": {
+        "array": "_hash_test_t2",
+        "composite": {
+          "id": {
+            "name": "hash_test_t2",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "money"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE hash_test_t2 AS (a money, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"itest_type\" AS (\"f1\" INTEGER, \"f2\" TEXT, \"f3\" BIGINT);",
+      "effect": {
+        "arrayName": "_itest_type",
+        "builtinUsage": [
+          "int4",
+          "text",
+          "int8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "f3",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          }
+        ]
+      },
+      "index": 7743,
+      "native": {
+        "array": "_itest_type",
+        "composite": {
+          "id": {
+            "name": "itest_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "f3",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE itest_type AS (f1 integer, f2 text, f3 bigint);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"jsrec\" AS (\"i\" INTEGER, \"ia\" \"_int4\", \"ia1\" INTEGER[], \"ia2\" INTEGER[][], \"ia3\" INTEGER[][][], \"ia1d\" \"js_int_array_1d\", \"ia2d\" \"js_int_array_2d\", \"t\" TEXT, \"ta\" TEXT[], \"c\" CHAR(10), \"ca\" CHAR(10)[], \"ts\" TIMESTAMP, \"js\" JSON, \"jsb\" JSONB, \"jsa\" JSON[], \"rec\" \"jpop\", \"reca\" \"jpop\"[]);",
+      "effect": null,
+      "index": 7744,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE jsrec AS (\n\ti\tint,\n\tia\t_int4,\n\tia1\tint[],\n\tia2\tint[][],\n\tia3\tint[][][],\n\tia1d\tjs_int_array_1d,\n\tia2d\tjs_int_array_2d,\n\tt\ttext,\n\tta\ttext[],\n\tc\tchar(10),\n\tca\tchar(10)[],\n\tts\ttimestamp,\n\tjs\tjson,\n\tjsb\tjsonb,\n\tjsa\tjson[],\n\trec\tjpop,\n\treca\tjpop[]\n);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"jsrec_i_not_null\" AS (\"i\" \"js_int_not_null\");",
+      "effect": null,
+      "index": 7745,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE jsrec_i_not_null AS (\n\ti\tjs_int_not_null\n);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"mytype\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_mytype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7749,
+      "native": {
+        "array": "_mytype",
+        "composite": {
+          "id": {
+            "name": "mytype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE mytype AS (a INT, b INT);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"mytype\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_mytype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7750,
+      "native": {
+        "array": "_mytype",
+        "composite": {
+          "id": {
+            "name": "mytype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE mytype AS (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"person_type\" AS (\"id\" INTEGER, \"name\" TEXT);",
+      "effect": {
+        "arrayName": "_person_type",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "id",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "name",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7753,
+      "native": {
+        "array": "_person_type",
+        "composite": {
+          "id": {
+            "name": "person_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "id",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE person_type AS (id int, name text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"price_input\" AS (\"id\" INTEGER, \"price\" NUMERIC);",
+      "effect": {
+        "arrayName": "_price_input",
+        "builtinUsage": [
+          "int4",
+          "numeric"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "id",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "price",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "numeric"
+            }
+          }
+        ]
+      },
+      "index": 7755,
+      "native": {
+        "array": "_price_input",
+        "composite": {
+          "id": {
+            "name": "price_input",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "id",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "price",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "numeric"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE price_input AS (\n    id INTEGER,\n    price NUMERIC\n);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"price_key\" AS (\"id\" INTEGER);",
+      "effect": {
+        "arrayName": "_price_key",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "id",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7756,
+      "native": {
+        "array": "_price_key",
+        "composite": {
+          "id": {
+            "name": "price_key",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "id",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE price_key AS (\n    id INTEGER\n);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"priv_testtype1\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_priv_testtype1",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7757,
+      "native": {
+        "array": "_priv_testtype1",
+        "composite": {
+          "id": {
+            "name": "priv_testtype1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE priv_testtype1 AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"regtest_comptype\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_regtest_comptype",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7760,
+      "native": {
+        "array": "_regtest_comptype",
+        "composite": {
+          "id": {
+            "name": "regtest_comptype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE regtest_comptype AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"rngfunc_rescan_t\" AS (\"i\" INTEGER, \"s\" BIGINT);",
+      "effect": {
+        "arrayName": "_rngfunc_rescan_t",
+        "builtinUsage": [
+          "int4",
+          "int8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "i",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "s",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          }
+        ]
+      },
+      "index": 7762,
+      "native": {
+        "array": "_rngfunc_rescan_t",
+        "composite": {
+          "id": {
+            "name": "rngfunc_rescan_t",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "i",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "s",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE rngfunc_rescan_t AS (i integer, s bigint);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"stats_type\" AS (\"f1\" NUMERIC(35, 6), \"f2\" NUMERIC(35, 2));",
+      "effect": {
+        "arrayName": "_stats_type",
+        "builtinUsage": [
+          "numeric"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": 2293770,
+              "name": "numeric"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": null,
+              "modifier": 2293766,
+              "name": "numeric"
+            }
+          }
+        ]
+      },
+      "index": 7765,
+      "native": {
+        "array": "_stats_type",
+        "composite": {
+          "id": {
+            "name": "stats_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": 2293770,
+                "name": "numeric"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": null,
+                "modifier": 2293766,
+                "name": "numeric"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE stats_type as (f1 numeric(35, 6), f2 numeric(35, 2));",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test7a\" AS (\"a\" INTEGER, \"b\" \"priv_testdomain1\");",
+      "effect": null,
+      "index": 7766,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE test7a AS (a int, b priv_testdomain1);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"test7b\" AS (\"a\" INTEGER, \"b\" \"priv_testdomain1\");",
+      "effect": null,
+      "index": 7767,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "CREATE TYPE test7b AS (a int, b priv_testdomain1);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"test8a\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_test8a",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7768,
+      "native": {
+        "array": "_test8a",
+        "composite": {
+          "id": {
+            "name": "test8a",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test8a AS (a int, b int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test8b\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_test8b",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7769,
+      "native": {
+        "array": "_test8b",
+        "composite": {
+          "id": {
+            "name": "test8b",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test8b AS (a int, b int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_type\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_test_type",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7772,
+      "native": {
+        "array": "_test_type",
+        "composite": {
+          "id": {
+            "name": "test_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test_type AS (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_type1\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_test_type1",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7773,
+      "native": {
+        "array": "_test_type1",
+        "composite": {
+          "id": {
+            "name": "test_type1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test_type1 AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_type2\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_test_type2",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7774,
+      "native": {
+        "array": "_test_type2",
+        "composite": {
+          "id": {
+            "name": "test_type2",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test_type2 AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_type3\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_test_type3",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 7775,
+      "native": {
+        "array": "_test_type3",
+        "composite": {
+          "id": {
+            "name": "test_type3",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test_type3 AS (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_type_empty\" AS ();",
+      "effect": {
+        "arrayName": "_test_type_empty",
+        "builtinUsage": [],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": []
+      },
+      "index": 7776,
+      "native": {
+        "array": "_test_type_empty",
+        "composite": {
+          "id": {
+            "name": "test_type_empty",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": []
+        },
+        "dimensions": [],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test_type_empty AS ();",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_typex\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_test_typex",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7777,
+      "native": {
+        "array": "_test_typex",
+        "composite": {
+          "id": {
+            "name": "test_typex",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE test_typex AS (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"tststats\".\"ty\" AS (\"a\" INTEGER, \"b\" INTEGER, \"c\" TEXT);",
+      "effect": {
+        "arrayName": "_ty",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 7780,
+      "native": {
+        "array": "_ty",
+        "composite": {
+          "id": {
+            "name": "ty",
+            "schema": "tststats"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "c",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE tststats.ty AS (a int, b int, c text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"tt_t0\" AS (\"z\" \"inet\", \"x\" INTEGER, \"y\" NUMERIC(8, 2));",
+      "effect": {
+        "arrayName": "_tt_t0",
+        "builtinUsage": [
+          "inet",
+          "int4",
+          "numeric"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "z",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "inet"
+            }
+          },
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": 524294,
+              "name": "numeric"
+            }
+          }
+        ]
+      },
+      "index": 7781,
+      "native": {
+        "array": "_tt_t0",
+        "composite": {
+          "id": {
+            "name": "tt_t0",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "z",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "inet"
+              }
+            },
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": 524294,
+                "name": "numeric"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE tt_t0 AS (z inet, x int, y numeric(8,2));",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"tt_t1\" AS (\"x\" INTEGER, \"y\" NUMERIC(8, 2));",
+      "effect": {
+        "arrayName": "_tt_t1",
+        "builtinUsage": [
+          "int4",
+          "numeric"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": 524294,
+              "name": "numeric"
+            }
+          }
+        ]
+      },
+      "index": 7782,
+      "native": {
+        "array": "_tt_t1",
+        "composite": {
+          "id": {
+            "name": "tt_t1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": 524294,
+                "name": "numeric"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE tt_t1 AS (x int, y numeric(8,2));",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"typ1\" AS (\"m1\" INTEGER, \"m2\" VARCHAR);",
+      "effect": {
+        "arrayName": "_typ1",
+        "builtinUsage": [
+          "int4",
+          "varchar"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "m1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "m2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "varchar"
+            }
+          }
+        ]
+      },
+      "index": 7783,
+      "native": {
+        "array": "_typ1",
+        "composite": {
+          "id": {
+            "name": "typ1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "m1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "m2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "varchar"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE TYPE typ1 AS (m1 int, m2 varchar);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"unknown_comptype\" AS (\"u\" \"unknown\");",
+      "effect": null,
+      "index": 7788,
+      "native": {
+        "sqlstate": "42P16"
+      },
+      "sql": "CREATE TYPE unknown_comptype AS (\n\tu unknown    -- fail\n);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"test_type_exists\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_test_type_exists",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 8270,
+      "native": {
+        "array": "_test_type_exists",
+        "composite": {
+          "id": {
+            "name": "test_type_exists",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "CREATE type test_type_exists as (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"aggtype\" AS (\"a\" INTEGER, \"b\" INTEGER, \"c\" TEXT);",
+      "effect": {
+        "arrayName": "_aggtype",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28779,
+      "native": {
+        "array": "_aggtype",
+        "composite": {
+          "id": {
+            "name": "aggtype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "c",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type aggtype as (a integer, b integer, c text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"alter1\".\"ctype\" AS (\"f1\" INTEGER, \"f2\" TEXT);",
+      "effect": {
+        "arrayName": "_ctype",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28780,
+      "native": {
+        "array": "_ctype",
+        "composite": {
+          "id": {
+            "name": "ctype",
+            "schema": "alter1"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type alter1.ctype as (f1 int, f2 text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"avg_state\" AS (\"total\" BIGINT, \"count\" BIGINT);",
+      "effect": {
+        "arrayName": "_avg_state",
+        "builtinUsage": [
+          "int8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "total",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          },
+          {
+            "name": "count",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          }
+        ]
+      },
+      "index": 28782,
+      "native": {
+        "array": "_avg_state",
+        "composite": {
+          "id": {
+            "name": "avg_state",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "total",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            },
+            {
+              "name": "count",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type avg_state as (total bigint, count bigint);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"cantcompare\" AS (\"p\" \"point\", \"r\" \"float8\");",
+      "effect": {
+        "arrayName": "_cantcompare",
+        "builtinUsage": [
+          "point",
+          "float8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "p",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "point"
+            }
+          },
+          {
+            "name": "r",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          }
+        ]
+      },
+      "index": 28784,
+      "native": {
+        "array": "_cantcompare",
+        "composite": {
+          "id": {
+            "name": "cantcompare",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "p",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "point"
+              }
+            },
+            {
+              "name": "r",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type cantcompare as (p point, r float8);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"complex\" AS (\"r\" \"float8\", \"i\" \"float8\");",
+      "effect": {
+        "arrayName": "_complex",
+        "builtinUsage": [
+          "float8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "r",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          },
+          {
+            "name": "i",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          }
+        ]
+      },
+      "index": 28786,
+      "native": {
+        "array": "_complex",
+        "composite": {
+          "id": {
+            "name": "complex",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "r",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            },
+            {
+              "name": "i",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type complex as (r float8, i float8);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"compostype\" AS (\"x\" INTEGER, \"y\" VARCHAR);",
+      "effect": {
+        "arrayName": "_compostype",
+        "builtinUsage": [
+          "int4",
+          "varchar"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "varchar"
+            }
+          }
+        ]
+      },
+      "index": 28787,
+      "native": {
+        "array": "_compostype",
+        "composite": {
+          "id": {
+            "name": "compostype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "varchar"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type compostype as (x int, y varchar);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"comptype\" AS (\"cf1\" INTEGER, \"cf2\" INTEGER);",
+      "effect": {
+        "arrayName": "_comptype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "cf1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "cf2",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28788,
+      "native": {
+        "array": "_comptype",
+        "composite": {
+          "id": {
+            "name": "comptype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "cf1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "cf2",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type comptype as (cf1 int, cf2 int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"comptype\" AS (\"f1\" INTEGER, \"f2\" TEXT);",
+      "effect": {
+        "arrayName": "_comptype",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28789,
+      "native": {
+        "array": "_comptype",
+        "composite": {
+          "id": {
+            "name": "comptype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type comptype as (f1 int, f2 text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"comptype\" AS (\"r\" \"float8\", \"i\" \"float8\");",
+      "effect": {
+        "arrayName": "_comptype",
+        "builtinUsage": [
+          "float8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "r",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          },
+          {
+            "name": "i",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          }
+        ]
+      },
+      "index": 28790,
+      "native": {
+        "array": "_comptype",
+        "composite": {
+          "id": {
+            "name": "comptype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "r",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            },
+            {
+              "name": "i",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type comptype as (r float8, i float8);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"ct1\" AS (\"f1\" \"money\");",
+      "effect": {
+        "arrayName": "_ct1",
+        "builtinUsage": [
+          "money"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "money"
+            }
+          }
+        ]
+      },
+      "index": 28791,
+      "native": {
+        "array": "_ct1",
+        "composite": {
+          "id": {
+            "name": "ct1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "money"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type ct1 as (f1 money);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"ctype\" AS (\"f1\" INTEGER, \"f2\" TEXT);",
+      "effect": {
+        "arrayName": "_ctype",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28792,
+      "native": {
+        "array": "_ctype",
+        "composite": {
+          "id": {
+            "name": "ctype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type ctype as (f1 int, f2 text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"ddtest1\" AS (\"f1\" \"posint\");",
+      "effect": null,
+      "index": 28793,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "create type ddtest1 as (f1 posint);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"eitype\" AS (\"i\" INTEGER, \"y\" INTEGER);",
+      "effect": {
+        "arrayName": "_eitype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "i",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28795,
+      "native": {
+        "array": "_eitype",
+        "composite": {
+          "id": {
+            "name": "eitype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "i",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type eitype as (i integer, y integer);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"insert_test_type\" AS (\"if1\" INTEGER, \"if2\" TEXT[]);",
+      "effect": {
+        "arrayName": "_insert_test_type",
+        "builtinUsage": [
+          "int4",
+          "text",
+          "_text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "if1",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "if2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "_text"
+            }
+          }
+        ]
+      },
+      "index": 28798,
+      "native": {
+        "array": "_insert_test_type",
+        "composite": {
+          "id": {
+            "name": "insert_test_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "if1",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "if2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "_text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          1
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type insert_test_type as (if1 int, if2 text[]);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"intmultirange\" AS (\"x\" INTEGER, \"y\" INTEGER);",
+      "effect": {
+        "arrayName": "_intmultirange",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28803,
+      "native": {
+        "array": "_intmultirange",
+        "composite": {
+          "id": {
+            "name": "intmultirange",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type intmultirange as (x int, y int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"intr_multirange\" AS (\"x\" INTEGER, \"y\" INTEGER);",
+      "effect": {
+        "arrayName": "_intr_multirange",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28805,
+      "native": {
+        "array": "_intr_multirange",
+        "composite": {
+          "id": {
+            "name": "intr_multirange",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type intr_multirange as (x int, y int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"j_unordered_pair\" AS (\"x\" INTEGER, \"y\" INTEGER);",
+      "effect": {
+        "arrayName": "_j_unordered_pair",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28807,
+      "native": {
+        "array": "_j_unordered_pair",
+        "composite": {
+          "id": {
+            "name": "j_unordered_pair",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type j_unordered_pair as (x int, y int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"jpop\" AS (\"a\" TEXT, \"b\" INTEGER, \"c\" TIMESTAMP);",
+      "effect": {
+        "arrayName": "_jpop",
+        "builtinUsage": [
+          "text",
+          "int4",
+          "timestamp"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "timestamp"
+            }
+          }
+        ]
+      },
+      "index": 28808,
+      "native": {
+        "array": "_jpop",
+        "composite": {
+          "id": {
+            "name": "jpop",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "c",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "timestamp"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type jpop as (a text, b int, c timestamp);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"jpop2\" AS (\"a\" INTEGER, \"b\" JSON, \"c\" INTEGER, \"d\" INTEGER);",
+      "effect": {
+        "arrayName": "_jpop2",
+        "builtinUsage": [
+          "int4",
+          "json"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "json"
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "d",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28809,
+      "native": {
+        "array": "_jpop2",
+        "composite": {
+          "id": {
+            "name": "jpop2",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "json"
+              }
+            },
+            {
+              "name": "c",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "d",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type jpop2 as (a int, b json, c int, d int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"my_crosstab_result\" AS (\"rowid\" TEXT, \"rowdt\" TIMESTAMP, \"temperature\" \"int4\", \"test_result\" TEXT, \"test_startdate\" TIMESTAMP, \"volts\" \"float8\");",
+      "effect": {
+        "arrayName": "_my_crosstab_result",
+        "builtinUsage": [
+          "text",
+          "timestamp",
+          "int4",
+          "float8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "rowid",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "rowdt",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "timestamp"
+            }
+          },
+          {
+            "name": "temperature",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "test_result",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "test_startdate",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "timestamp"
+            }
+          },
+          {
+            "name": "volts",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "float8"
+            }
+          }
+        ]
+      },
+      "index": 28811,
+      "native": {
+        "array": "_my_crosstab_result",
+        "composite": {
+          "id": {
+            "name": "my_crosstab_result",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "rowid",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "rowdt",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "timestamp"
+              }
+            },
+            {
+              "name": "temperature",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "test_result",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "test_startdate",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "timestamp"
+              }
+            },
+            {
+              "name": "volts",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "float8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type my_crosstab_result as (\n  rowid text, rowdt timestamp,\n  temperature int4, test_result text, test_startdate timestamp, volts float8);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"mycomptype\" AS (\"id\" INTEGER, \"v\" BIGINT);",
+      "effect": {
+        "arrayName": "_mycomptype",
+        "builtinUsage": [
+          "int4",
+          "int8"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "id",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "v",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int8"
+            }
+          }
+        ]
+      },
+      "index": 28812,
+      "native": {
+        "array": "_mycomptype",
+        "composite": {
+          "id": {
+            "name": "mycomptype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "id",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "v",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int8"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type mycomptype as (id int, v bigint);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"nestedcomposite\" AS (\"x\" \"int8_tbl\");",
+      "effect": null,
+      "index": 28817,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "create type nestedcomposite as (x int8_tbl);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pg_temp\".\"twophase_type\" AS (\"a\" INTEGER);",
+      "effect": null,
+      "index": 28818,
+      "native": {
+        "array": "_twophase_type",
+        "composite": {
+          "id": {
+            "name": "twophase_type",
+            "schema": "pg_temp"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type pg_temp.twophase_type as (a int);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"pp_rectype\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_pp_rectype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28820,
+      "native": {
+        "array": "_pp_rectype",
+        "composite": {
+          "id": {
+            "name": "pp_rectype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type pp_rectype as (a int, b int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"quad\" AS (\"c1\" \"complex\", \"c2\" \"complex\");",
+      "effect": null,
+      "index": 28821,
+      "native": {
+        "sqlstate": "42704"
+      },
+      "sql": "create type quad as (c1 complex, c2 complex);",
+      "status": "unsupported"
+    },
+    {
+      "canonical": "CREATE TYPE \"record_type\" AS (\"x\" TEXT, \"y\" INTEGER, \"z\" BOOLEAN);",
+      "effect": {
+        "arrayName": "_record_type",
+        "builtinUsage": [
+          "text",
+          "int4",
+          "bool"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "z",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "bool"
+            }
+          }
+        ]
+      },
+      "index": 28822,
+      "native": {
+        "array": "_record_type",
+        "composite": {
+          "id": {
+            "name": "record_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "z",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "bool"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type record_type as (x text, y int, z boolean);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"rewritetype\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_rewritetype",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28823,
+      "native": {
+        "array": "_rewritetype",
+        "composite": {
+          "id": {
+            "name": "rewritetype",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type rewritetype as (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"rngfunc2\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_rngfunc2",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28824,
+      "native": {
+        "array": "_rngfunc2",
+        "composite": {
+          "id": {
+            "name": "rngfunc2",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type rngfunc2 as (a integer, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"rngfunc_type\" AS (\"f1\" NUMERIC(35, 6), \"f2\" NUMERIC(35, 2));",
+      "effect": {
+        "arrayName": "_rngfunc_type",
+        "builtinUsage": [
+          "numeric"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "f1",
+            "type": {
+              "collation": null,
+              "modifier": 2293770,
+              "name": "numeric"
+            }
+          },
+          {
+            "name": "f2",
+            "type": {
+              "collation": null,
+              "modifier": 2293766,
+              "name": "numeric"
+            }
+          }
+        ]
+      },
+      "index": 28825,
+      "native": {
+        "array": "_rngfunc_type",
+        "composite": {
+          "id": {
+            "name": "rngfunc_type",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "f1",
+              "type": {
+                "collation": null,
+                "modifier": 2293770,
+                "name": "numeric"
+              }
+            },
+            {
+              "name": "f2",
+              "type": {
+                "collation": null,
+                "modifier": 2293766,
+                "name": "numeric"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type rngfunc_type as (f1 numeric(35,6), f2 numeric(35,2));",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"testtype1\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_testtype1",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28828,
+      "native": {
+        "array": "_testtype1",
+        "composite": {
+          "id": {
+            "name": "testtype1",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type testtype1 as (a int, b int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"testtype2\" AS (\"a\" SMALLINT, \"b\" \"bool\");",
+      "effect": {
+        "arrayName": "_testtype2",
+        "builtinUsage": [
+          "int2",
+          "bool"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int2"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "bool"
+            }
+          }
+        ]
+      },
+      "index": 28829,
+      "native": {
+        "array": "_testtype2",
+        "composite": {
+          "id": {
+            "name": "testtype2",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int2"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "bool"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type testtype2 as (a smallint, b bool);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"testtype3\" AS (\"a\" INTEGER, \"b\" TEXT);",
+      "effect": {
+        "arrayName": "_testtype3",
+        "builtinUsage": [
+          "int4",
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28830,
+      "native": {
+        "array": "_testtype3",
+        "composite": {
+          "id": {
+            "name": "testtype3",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type testtype3 as (a int, b text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"testtype4\" AS (\"a\" INTEGER, \"b\" \"point\");",
+      "effect": {
+        "arrayName": "_testtype4",
+        "builtinUsage": [
+          "int4",
+          "point"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "point"
+            }
+          }
+        ]
+      },
+      "index": 28831,
+      "native": {
+        "array": "_testtype4",
+        "composite": {
+          "id": {
+            "name": "testtype4",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "point"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type testtype4 as (a int, b point);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"testtype5\" AS (\"a\" INTEGER);",
+      "effect": {
+        "arrayName": "_testtype5",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28832,
+      "native": {
+        "array": "_testtype5",
+        "composite": {
+          "id": {
+            "name": "testtype5",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type testtype5 as (a int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"testtype6\" AS (\"a\" INTEGER, \"b\" \"point\");",
+      "effect": {
+        "arrayName": "_testtype6",
+        "builtinUsage": [
+          "int4",
+          "point"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "point"
+            }
+          }
+        ]
+      },
+      "index": 28833,
+      "native": {
+        "array": "_testtype6",
+        "composite": {
+          "id": {
+            "name": "testtype6",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "point"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type testtype6 as (a int, b point);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"textandtext\" AS (\"c1\" TEXT, \"c2\" TEXT);",
+      "effect": {
+        "arrayName": "_textandtext",
+        "builtinUsage": [
+          "text"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "c1",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          },
+          {
+            "name": "c2",
+            "type": {
+              "collation": "default",
+              "modifier": -1,
+              "name": "text"
+            }
+          }
+        ]
+      },
+      "index": 28834,
+      "native": {
+        "array": "_textandtext",
+        "composite": {
+          "id": {
+            "name": "textandtext",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "c1",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            },
+            {
+              "name": "c2",
+              "type": {
+                "collation": "default",
+                "modifier": -1,
+                "name": "text"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type textandtext as (c1 text, c2 text);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"two_ints\" AS (\"a\" INTEGER, \"b\" INTEGER);",
+      "effect": {
+        "arrayName": "_two_ints",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "a",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28844,
+      "native": {
+        "array": "_two_ints",
+        "composite": {
+          "id": {
+            "name": "two_ints",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "a",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "b",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type two_ints as (a int, b int);",
+      "status": "valid"
+    },
+    {
+      "canonical": "CREATE TYPE \"xy_tuple\" AS (\"x\" INTEGER, \"y\" INTEGER);",
+      "effect": {
+        "arrayName": "_xy_tuple",
+        "builtinUsage": [
+          "int4"
+        ],
+        "independent": true,
+        "kind": "createComposite",
+        "owner": "current-user",
+        "slots": [
+          {
+            "name": "x",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          },
+          {
+            "name": "y",
+            "type": {
+              "collation": null,
+              "modifier": -1,
+              "name": "int4"
+            }
+          }
+        ]
+      },
+      "index": 28850,
+      "native": {
+        "array": "_xy_tuple",
+        "composite": {
+          "id": {
+            "name": "xy_tuple",
+            "schema": "public"
+          },
+          "independent": true,
+          "owner": "creator",
+          "slots": [
+            {
+              "name": "x",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            },
+            {
+              "name": "y",
+              "type": {
+                "collation": null,
+                "modifier": -1,
+                "name": "int4"
+              }
+            }
+          ]
+        },
+        "dimensions": [
+          0,
+          0
+        ],
+        "sqlstate": "00000"
+      },
+      "sql": "create type xy_tuple AS (x int, y int);",
+      "status": "valid"
+    }
+  ],
+  "treeSha256": "534225ae012fb6ce33aae3d65dcf7a0f5e5b1de95d2be0c836abe91833e40304"
+}

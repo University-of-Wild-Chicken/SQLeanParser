@@ -1,0 +1,637 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "canonical": "CREATE TABLE \"public\".\"other\" AS SELECT 42 AS \"a\" ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "extra0",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE public.other AS SELECT 42 AS a ORDER BY DEFAULT"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW IF NOT EXISTS \"public\".\"other\" AS SELECT DISTINCT * WITH NO DATA;",
+      "id": "extra1",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "CREATE MATERIALIZED VIEW IF NOT EXISTS public.other AS SELECT DISTINCT * WITH NO DATA"
+    },
+    {
+      "canonical": "CREATE TABLE \"public\".\"other\" AS WITH \"a\"(\"x\") AS (SELECT 42), \"b\" AS (SELECT ) SELECT 1 WHERE DEFAULT WITH DATA;",
+      "id": "extra2",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE public.other AS WITH a(x) AS (SELECT 42), b AS (SELECT) SELECT 1 WHERE DEFAULT"
+    },
+    {
+      "canonical": "COPY (SELECT  ORDER BY DEFAULT ASC) TO STDIN WITH (\"format\" 'text');",
+      "id": "extra3",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY (SELECT ORDER BY DEFAULT) TO STDIN WITH (FORMAT TEXT)"
+    },
+    {
+      "canonical": "COPY (SELECT *) TO STDOUT;",
+      "id": "extra4",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "COPY (SELECT * ) TO STDOUT"
+    },
+    {
+      "canonical": "DECLARE \"other\" CURSOR FOR SELECT 1 ORDER BY DEFAULT ASC;",
+      "id": "extra5",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE other CURSOR FOR SELECT 1 ORDER BY DEFAULT"
+    },
+    {
+      "canonical": "WITH \"bad\" AS (SELECT 1 HAVING DEFAULT) DELETE FROM \"missing\";",
+      "id": "extra6",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "WITH bad AS (SELECT 1 HAVING DEFAULT) DELETE FROM missing"
+    },
+    {
+      "canonical": "EXPLAIN (FORMAT JSON) SELECT 2 GROUP BY DEFAULT;",
+      "id": "extra7",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "EXPLAIN (FORMAT JSON) SELECT 2 GROUP BY DEFAULT"
+    },
+    {
+      "canonical": "PREPARE \"other\" AS SELECT 1 GROUP BY DEFAULT;",
+      "id": "extra8",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "PREPARE other AS SELECT 1 GROUP BY DEFAULT"
+    },
+    {
+      "canonical": "CREATE VIEW \"public\".\"other\" AS SELECT 1 HAVING DEFAULT;",
+      "id": "extra9",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE VIEW public.other AS SELECT 1 HAVING DEFAULT"
+    },
+    {
+      "canonical": "COPY (SELECT  ORDER BY DEFAULT ASC) TO STDIN WITH (\"bad_option\");",
+      "id": "extra10",
+      "native": {
+        "detail": "option \"bad_option\" not recognized",
+        "state": "42601",
+        "trigger": "ProcessCopyOptions"
+      },
+      "sql": "COPY (SELECT ORDER BY DEFAULT) TO STDIN (bad_option)"
+    },
+    {
+      "canonical": "DECLARE \"c\" SCROLL NO SCROLL CURSOR FOR SELECT *;",
+      "id": "extra11",
+      "native": {
+        "detail": "cannot specify both SCROLL and NO SCROLL",
+        "state": "42P11",
+        "trigger": "transformDeclareCursorStmt"
+      },
+      "sql": "DECLARE c SCROLL NO SCROLL CURSOR FOR SELECT *"
+    },
+    {
+      "canonical": "CREATE TABLE \"other\" AS WITH \"x\" AS (SELECT ), \"x\" AS (SELECT ) SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "extra12",
+      "native": {
+        "detail": "WITH query name \"x\" specified more than once",
+        "state": "42712",
+        "trigger": "transformWithClause"
+      },
+      "sql": "CREATE TABLE other AS WITH x AS (SELECT), x AS (SELECT) SELECT ORDER BY DEFAULT"
+    },
+    {
+      "canonical": "CREATE TABLE \"other\" AS WITH \"x\"(\"a\") AS (SELECT ) SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "extra13",
+      "native": {
+        "detail": "WITH query \"x\" has 0 columns available but 1 columns specified",
+        "state": "42P10",
+        "trigger": "analyzeCTETargetList"
+      },
+      "sql": "CREATE TABLE other AS WITH x(a) AS (SELECT) SELECT ORDER BY DEFAULT"
+    },
+    {
+      "canonical": "CREATE TABLE \"other\" AS SELECT \"missing_field\" GROUP BY DEFAULT WITH DATA;",
+      "id": "extra14",
+      "native": {
+        "detail": "column \"missing_field\" does not exist",
+        "state": "42703",
+        "trigger": "errorMissingColumn"
+      },
+      "sql": "CREATE TABLE other AS SELECT missing_field GROUP BY DEFAULT"
+    },
+    {
+      "canonical": "CREATE VIEW \"public\".\"other\" AS SELECT * FROM \"absent\";",
+      "id": "extra15",
+      "native": {
+        "detail": "relation \"absent\" does not exist",
+        "state": "42P01",
+        "trigger": "parserOpenTable"
+      },
+      "sql": "CREATE VIEW public.other AS SELECT * FROM absent"
+    },
+    {
+      "canonical": "CREATE VIEW \"public\".\"other\" AS SELECT \"absent\"() HAVING DEFAULT;",
+      "id": "extra16",
+      "native": {
+        "detail": "function absent() does not exist",
+        "state": "42883",
+        "trigger": "ParseFuncOrColumn"
+      },
+      "sql": "CREATE VIEW public.other AS SELECT absent() HAVING DEFAULT"
+    },
+    {
+      "canonical": "PREPARE \"other\"(\"no_type\") AS SELECT 1 GROUP BY DEFAULT;",
+      "id": "extra17",
+      "native": {
+        "detail": "type \"no_type\" does not exist",
+        "state": "42704",
+        "trigger": "typenameType"
+      },
+      "sql": "PREPARE other(no_type) AS SELECT 1 GROUP BY DEFAULT"
+    },
+    {
+      "canonical": "EXPLAIN (ANALYZE FALSE, TIMING TRUE) SELECT  GROUP BY DEFAULT;",
+      "id": "extra18",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "EXPLAIN (ANALYZE FALSE, TIMING TRUE) SELECT GROUP BY DEFAULT"
+    },
+    {
+      "canonical": "CREATE TABLE \"other\" AS SELECT * FROM \"pg_catalog\".\"pg_class\" WHERE DEFAULT WITH DATA;",
+      "id": "extra19",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE other AS SELECT * FROM pg_catalog.pg_class WHERE DEFAULT"
+    },
+    {
+      "canonical": "DECLARE \"other\" CURSOR FOR SELECT  GROUP BY DEFAULT;",
+      "id": "extra20",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE other CURSOR FOR SELECT GROUP BY DEFAULT"
+    }
+  ],
+  "counts": {
+    "ExpandAllTables": 8,
+    "transformExprRecurse": 33
+  },
+  "nativeSha256": "92961d992a46fa4f9baee153c83874ad997f0cef6ea555c8e24895cebe2f7416",
+  "pairSha256": "5e86fd079f4e457ed3b48caa30b3e02699fa2dde17616f8ff873da53b2a16b18",
+  "parserSha256": "c95d1d2c5d507afe32c25da42bc55df7bafc148c34f41781a9d79e7a8b2b4f96",
+  "postgres": 160015,
+  "priorSha256": "8222931d4c41d4a8add323cef0dd3166867d8b41b585c043f453971d4dc1df6f",
+  "records": [
+    {
+      "canonical": "COPY (SELECT  ORDER BY DEFAULT ASC) TO STDIN;",
+      "id": "r1972",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY ( SELECT ORDER BY DEFAULT ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (WITH \"witness_1\" AS (SELECT ) SELECT  ORDER BY DEFAULT ASC) TO STDIN;",
+      "id": "r1976",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY ( WITH witness_1 AS ( SELECT ) SELECT ORDER BY DEFAULT ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (SELECT DISTINCT *) TO STDIN;",
+      "id": "r1979",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "COPY ( SELECT DISTINCT * ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (VALUES (DEFAULT)) TO STDIN;",
+      "id": "r1980",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY ( VALUES ( DEFAULT ) ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (SELECT *) TO STDIN;",
+      "id": "r1986",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "COPY ( SELECT * ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (SELECT  WHERE DEFAULT) TO STDIN;",
+      "id": "r1989",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY ( SELECT WHERE DEFAULT ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (SELECT  GROUP BY DEFAULT) TO STDIN;",
+      "id": "r1990",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY ( SELECT GROUP BY DEFAULT ) TO STDIN;"
+    },
+    {
+      "canonical": "COPY (SELECT  HAVING DEFAULT) TO STDIN;",
+      "id": "r1991",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "COPY ( SELECT HAVING DEFAULT ) TO STDIN;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "r2072",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE witness_1 AS SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS WITH \"witness_1\" AS (SELECT ) SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "r2076",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE witness_1 AS WITH witness_1 AS ( SELECT ) SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS SELECT DISTINCT * WITH DATA;",
+      "id": "r2079",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "CREATE TABLE witness_1 AS SELECT DISTINCT *;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS VALUES (DEFAULT) WITH DATA;",
+      "id": "r2080",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE witness_1 AS VALUES ( DEFAULT );"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS SELECT * WITH DATA;",
+      "id": "r2086",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "CREATE TABLE witness_1 AS SELECT *;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS SELECT  WHERE DEFAULT WITH DATA;",
+      "id": "r2089",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE witness_1 AS SELECT WHERE DEFAULT;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS SELECT  GROUP BY DEFAULT WITH DATA;",
+      "id": "r2090",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE witness_1 AS SELECT GROUP BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE TABLE \"witness_1\" AS SELECT  HAVING DEFAULT WITH DATA;",
+      "id": "r2091",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE TABLE witness_1 AS SELECT HAVING DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "r2612",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS WITH \"witness_1\" AS (SELECT ) SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "r2616",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS WITH witness_1 AS ( SELECT ) SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS SELECT DISTINCT * WITH DATA;",
+      "id": "r2619",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS SELECT DISTINCT *;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS VALUES (DEFAULT) WITH DATA;",
+      "id": "r2620",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS VALUES ( DEFAULT );"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS SELECT * WITH DATA;",
+      "id": "r2626",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS SELECT *;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS SELECT  WHERE DEFAULT WITH DATA;",
+      "id": "r2629",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS SELECT WHERE DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS SELECT  GROUP BY DEFAULT WITH DATA;",
+      "id": "r2630",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS SELECT GROUP BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW \"witness_1\" AS SELECT  HAVING DEFAULT WITH DATA;",
+      "id": "r2631",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW witness_1 AS SELECT HAVING DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW IF NOT EXISTS \"witness_1\" AS SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "r2644",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW IF NOT EXISTS witness_1 AS SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE MATERIALIZED VIEW IF NOT EXISTS \"witness_1\" AS WITH \"witness_1\" AS (SELECT ) SELECT  ORDER BY DEFAULT ASC WITH DATA;",
+      "id": "r2648",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE MATERIALIZED VIEW IF NOT EXISTS witness_1 AS WITH witness_1 AS ( SELECT ) SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR SELECT  ORDER BY DEFAULT ASC;",
+      "id": "r3662",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR WITH \"witness_1\" AS (SELECT ) SELECT  ORDER BY DEFAULT ASC;",
+      "id": "r3666",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR WITH witness_1 AS ( SELECT ) SELECT ORDER BY DEFAULT;"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR SELECT DISTINCT *;",
+      "id": "r3669",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR SELECT DISTINCT *;"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR VALUES (DEFAULT);",
+      "id": "r3670",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR VALUES ( DEFAULT );"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR SELECT *;",
+      "id": "r3676",
+      "native": {
+        "detail": "SELECT * with no tables specified is not valid",
+        "state": "42601",
+        "trigger": "ExpandAllTables"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR SELECT *;"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR SELECT  WHERE DEFAULT;",
+      "id": "r3679",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR SELECT WHERE DEFAULT;"
+    },
+    {
+      "canonical": "DECLARE \"witness_1\" CURSOR FOR SELECT  HAVING DEFAULT;",
+      "id": "r3681",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "DECLARE witness_1 CURSOR FOR SELECT HAVING DEFAULT;"
+    },
+    {
+      "canonical": "WITH \"witness_1\" AS (SELECT  GROUP BY DEFAULT) DELETE FROM \"witness_1\";",
+      "id": "r3793",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "WITH witness_1 AS ( SELECT GROUP BY DEFAULT ) DELETE FROM witness_1;"
+    },
+    {
+      "canonical": "WITH \"witness_1\" AS (SELECT  HAVING DEFAULT) DELETE FROM \"witness_1\";",
+      "id": "r3794",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "WITH witness_1 AS ( SELECT HAVING DEFAULT ) DELETE FROM witness_1;"
+    },
+    {
+      "canonical": "EXPLAIN SELECT  GROUP BY DEFAULT;",
+      "id": "r4488",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "EXPLAIN SELECT GROUP BY DEFAULT;"
+    },
+    {
+      "canonical": "EXPLAIN SELECT  HAVING DEFAULT;",
+      "id": "r4489",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "EXPLAIN SELECT HAVING DEFAULT;"
+    },
+    {
+      "canonical": "PREPARE \"witness_1\" AS SELECT  GROUP BY DEFAULT;",
+      "id": "r5133",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "PREPARE witness_1 AS SELECT GROUP BY DEFAULT;"
+    },
+    {
+      "canonical": "PREPARE \"witness_1\" AS SELECT  HAVING DEFAULT;",
+      "id": "r5134",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "PREPARE witness_1 AS SELECT HAVING DEFAULT;"
+    },
+    {
+      "canonical": "CREATE VIEW \"witness_1\" AS SELECT  GROUP BY DEFAULT;",
+      "id": "r6141",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE VIEW witness_1 AS SELECT GROUP BY DEFAULT;"
+    },
+    {
+      "canonical": "CREATE VIEW \"witness_1\" AS SELECT  HAVING DEFAULT;",
+      "id": "r6142",
+      "native": {
+        "detail": "DEFAULT is not allowed in this context",
+        "state": "42601",
+        "trigger": "transformExprRecurse"
+      },
+      "sql": "CREATE VIEW witness_1 AS SELECT HAVING DEFAULT;"
+    }
+  ],
+  "treeSha256": "ef77a73806c6e963bda282a021efd2f3c0ca5b85bee81fcbc021738ac1616d22"
+}

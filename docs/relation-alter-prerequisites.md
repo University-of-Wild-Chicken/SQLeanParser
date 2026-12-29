@@ -1,0 +1,107 @@
+# ALTER TABLE, ALTER INDEX and ALTER MATERIALIZED VIEW
+
+A compact descriptor such as `{"tables":[],"rawModeVariables":[]}`
+can establish a [missing ALTER TABLE target](closed-alter.md) for
+standalone tables. Otherwise the `relation-alter-prerequisites` contract
+reports the target, action order and remaining `relationAlterState`
+obligations. Tablespace-wide operations report source and destination,
+owner count and `NOWAIT`. Omitting the descriptor selects the separate
+initial-catalog checks.
+
+The [Lean rules](../SQLean/RelationAlterContract/Spec.lean) constrain
+transitions for single actions and supported action pairs beginning
+with `SET LOGGED`. The [checker](../SQLean/RelationAlterContract/Prerequisites.lean)
+proves that each reported defect excludes a successor. A compact
+refutation assumes stable lookup, stock PostgreSQL 16 options, casts
+and access methods, and no intervening hooks or DDL. It leaves the
+first SQLSTATE open. For example, `ALTER TABLE t ALTER x TYPE int USING
+DEFAULT` fails with `42P01` if the table is missing and with `42601` on
+an ordinary owned heap even when the column is missing.
+
+| Diagnostic suffix under `relation_alter.` | Reason |
+| --- | --- |
+| `same_object` | A partition, parent, freestanding composite or cluster index would have to occupy the target's own name |
+| `target_kind` | `SET LOGGED` cannot apply to a foreign table |
+| `expression` | Forbidden DEFAULT or subquery in CHECK or USING, or boolean NOT assigned to integer |
+| `collation` | Integer has no collation |
+| `storage` | A fixed-width integer cannot use the requested storage or compression |
+| `option` | SET names an unavailable relation or attribute option |
+| `identity` | A repeated restart, nonintegral sequence argument or invalid identity alteration |
+
+A missing `IF EXISTS` target may skip an action. An existing column can
+skip storage validation under `ADD IF NOT EXISTS`. RESET tolerates a
+previously unknown option. A qualified type in another schema can be
+a freestanding composite with the same unqualified name as the table.
+
+Supply a coherent `relationAlterState` to check ordered lookup,
+permissions, dependencies and projected catalog changes. This includes
+same-tablespace moves filtered by current roles, unchanged integer
+arrays, and validator-free foreign column options. Generated expressions,
+foreign keys and typed tables can use a preceding `SET LOGGED` only
+when the registered standalone table is already permanent.
+
+## Optional identity and partition facts
+
+`relationAlterState.relationships.identitySlots` records generated names
+for isolated integer identity columns. Each entry carries a table ID,
+the column name, the sequence name and its ownership state. For example,
+the following entry certifies that the generated name is available in
+both the relation and type namespaces.
+
+```json
+{
+  "table": {"schema":"public","name":"item"},
+  "column": "n",
+  "sequence": "item_n_seq",
+  "owned": null
+}
+```
+
+An omitted entry leaves the name open. To register an existing sequence,
+set `owned` to the observed sequence fields. For example, a sequence that
+has already returned 17 can have this state.
+
+```json
+{
+  "start": 1,
+  "increment": 1,
+  "minimum": 1,
+  "maximum": 2147483647,
+  "cache": 1,
+  "cycle": false,
+  "lastValue": 17,
+  "isCalled": true
+}
+```
+
+The contract requires an empty independent permanent heap owned by the
+current superuser and a local, non-null int4 column. Each registered
+sequence is a permanent int4 sequence with the stock ascending increment,
+bounds and cache, owned by the table owner and linked internally to that
+column. Other dependencies, concurrent sequence use and collisions that
+would change the generated name are outside this scope. The successor
+tracks creation, generation mode, cycle changes, restart values,
+`isCalled` and release of the name on DROP IDENTITY.
+
+`relationAlterState.relationships.partitionKeys` records a table ID, key
+column and `strategy` from `pg_partitioned_table.partstrat`. Codes `l`,
+`r` and `h` designate list, range and hash. The profile covers isolated,
+empty partition roots with one local integer key and no pending detach.
+For example, a self-attachment using `FOR VALUES IN (DEFAULT)` fails
+with `42601` on a list parent and `42P16` on a range or hash parent.
+Skipping the key registration leaves this first error unresolved.
+
+## PostgreSQL 16.15 replay
+
+The [native replay](../scripts/check_relation_production_pairs_cli.py)
+checks both SQL spellings of 234 generated production pairs. In the
+compact descriptor with the witness table present, 111 are invalid
+and 123 require registration. Removing the table adds 104 rejections and
+four guarded skips, leaving 15 tablespace-wide commands open. Across
+three baseline and 19 additional disposable PostgreSQL catalogs, each
+of the 123 has both a success and a failure. The public parser is checked
+against the initial catalog, all three baseline inventories and 155
+additional pair and catalog combinations. These checks compare native
+SQLSTATEs or projected successor catalogs. The suite also exercises
+missing or inconsistent facts, a consumed sequence restart and an
+identity creation, alteration, removal and reuse sequence.

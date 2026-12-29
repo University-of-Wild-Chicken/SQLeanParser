@@ -22,7 +22,7 @@ def defaultPrivilegeTests : IO Nat := do
   let graph : RoleContract.MembershipGraph := ⟨[],["recipient"],"root",["root"],false⟩
   let mut roles : RoleContract.Catalog := {bootstrap := "root", entries := [{name := "root", flags := [.superuser], admin := true, dropClear := false, passwordFree := true},{name := "recipient", flags := [], admin := true, dropClear := true, passwordFree := true}], memberships := some graph}
   let mut reg : Registry := ⟨"db",[],["recipient"]⟩
-  let mut inv : SequenceContract.Inventory := ⟨"root",["fresh"],["app"],["app"],["app"],[],[],none,false⟩
+  let mut inv : SequenceContract.Inventory := ⟨"root",["fresh"],["app"],["app"],["app"],[],[],none,false,[]⟩
   for (sql,active) in [("ALTER DEFAULT PRIVILEGES IN SCHEMA app GRANT USAGE ON SEQUENCES TO recipient WITH GRANT OPTION",true),
       ("ALTER DEFAULT PRIVILEGES FOR USER root IN SCHEMA app REVOKE GRANT OPTION FOR USAGE ON SEQUENCES FROM recipient",true),
       ("ALTER DEFAULT PRIVILEGES IN SCHEMA app REVOKE USAGE ON SEQUENCES FROM recipient CASCADE",false)] do

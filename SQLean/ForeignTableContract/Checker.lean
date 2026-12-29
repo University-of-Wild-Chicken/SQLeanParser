@@ -60,7 +60,11 @@ private def step (f : ForeignContract.State) (s : State) :
         if w.handler.isNone then throw (invalid "foreign_table.handler" "The wrapper has no import handler")
         let ⟨stock⟩ ← need ((stockHandler s w && stockValidator s w) = true) outside
         match options : importFlags opts with
-        | none => throw outside
+        | none =>
+          if let (name,_) :: _ := opts then
+            unless ["import_collate","import_default","import_generated","import_not_null"].contains name do
+              throw (invalid "postgresql.HV00D" "Unknown postgres_fdw schema import option")
+          throw outside
         | some flags =>
           match mapping : mapped f srv with
           | none => throw (invalid "foreign_table.mapping" "No effective user mapping exists")

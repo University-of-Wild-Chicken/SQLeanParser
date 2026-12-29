@@ -1,0 +1,41 @@
+{
+  "assuranceChecks": 88,
+  "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+  "driverSha256": "0a1cf035226bce17e6a760636d700935ebb5daefef6e9f462d340a76f3bcb1e9",
+  "executableOutcomes": {
+    "explicit": {
+      "invalid/rejected": 16,
+      "valid/checked": 6
+    },
+    "fresh": {
+      "invalid/rejected": 16,
+      "valid/checked": 6
+    }
+  },
+  "executableSha256": "e8bb5d227e124e19645210d8a0150166eff50523f9817a47da7fbcf719c54f6d",
+  "helperSha256": "f95496d9fb7c2f4c2fc385bc5721c529c0e44f4e5be21eee9f8f0ee5a65996da",
+  "nativeParseAttempts": 1442,
+  "nativeSha256": "7767c309c012052f7fc3fd115d7e3048543e85380a55a69f4e8f9b23a74fd6a2",
+  "pairs": 721,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "priorReportsSha256": "b6a2e7cf403d2992b81e3ca6133fab93ae4368b4a7a4bccf33f8f26cba2d6b49",
+  "reportsSha256": "d20201f982cd4ee10b43ea480e487f48ff05f52bbf5631a334a0214f6c9a976a",
+  "serverVersion": 160015,
+  "sourcesSha256": "d3a04ff4f9f06127a9a4a24eaa341f385cff77278c7fb096a4dd9ec51f5b7f75",
+  "states": {
+    "tsquery/00000": 151,
+    "tsquery/22023": 32,
+    "tsquery/42601": 219,
+    "tsquery/54000": 2,
+    "tsquery/XX000": 15,
+    "tsvector/00000": 154,
+    "tsvector/42601": 146,
+    "tsvector/54000": 2
+  },
+  "transitionsPerProfile": {
+    "unchanged": 30,
+    "unsupported/invalid": 416,
+    "unsupported/valid": 275
+  }
+}

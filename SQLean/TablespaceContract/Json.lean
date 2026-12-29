@@ -15,4 +15,14 @@ def decode (source : String) : Except String State := do
   let state : State ← Lean.fromJson? raw
   unless toJson state == raw do throw "Missing or unmodeled tablespace state field"
   return state
+/-- Typed batches can carry this inventory inside each statement schema.
+Keep the standalone side file compatible and reject conflicting inputs. -/
+def decodeInventory (schema : String) (separate : Option String) : Except String (Option State) := do
+  let inlineState := (← (← Json.parse schema).getObj?).get? "tablespaceState"
+  match inlineState,separate with
+  | some _,some _ => throw "Supply one tablespace inventory"
+  | some j,none => some <$> decode j.compress
+  | none,some source => some <$> decode source
+  | none,none => return none
+
 end SQLean.TablespaceContract

@@ -1,0 +1,1734 @@
+{
+  "assuranceChecks": 656,
+  "binarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "contexts": 164,
+  "deferred": 0,
+  "driverSha256": "48fd995db23d0948fae5781441e41df4bf1474e97cbf4ac70f6bc88239e7af80",
+  "nativeChecks": 328,
+  "nativeSha256": "2a61826909e570a61137da6f736d8ffb732a0ee16088541e2273ab98a8ebd547",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "priorDeferred": 120,
+  "priorReportsSha256": "df5ab89b0caee3117be056aa4956a22f25425217d105319f58d3ec5c31838982",
+  "profiles": {
+    "implicit": {
+      "examples": {
+        "aggCount": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2276,
+              "kind": "aggregate",
+              "name": "count",
+              "qualifier": "m",
+              "resultOid": 20,
+              "stockOid": 2147,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.count::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "aggFilterNested": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "aggregate",
+              "name": "json_agg",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3175,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT abs(m.i) FROM readings AS m WHERE length(m.json_agg::text) > 0",
+          "sqlstate": "42803",
+          "variables": []
+        },
+        "aggMixed": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "aggregate",
+              "name": "json_agg",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3175,
+              "variadic": false
+            },
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_jsonb",
+              "qualifier": "m",
+              "resultOid": 3802,
+              "stockOid": 3787,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.json_agg::text), lower(m.to_jsonb::text) FROM readings AS m",
+          "sqlstate": "42803",
+          "variables": []
+        },
+        "badAbs": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [],
+          "sql": "SELECT abs(m.abs) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "42703",
+          "variables": []
+        },
+        "cast-ctid": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "ctid",
+              25,
+              "default"
+            ],
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT m.ctid::text, lower(m.ctid::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              -1,
+              27
+            ],
+            [
+              -1,
+              27
+            ]
+          ]
+        },
+        "exposedByAlias": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.to_json::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "filterSort": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "length",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2276,
+              "kind": "function",
+              "name": "pg_column_size",
+              "qualifier": "m",
+              "resultOid": 23,
+              "stockOid": 1269,
+              "variadic": false
+            },
+            {
+              "inputOid": 2276,
+              "kind": "function",
+              "name": "num_nulls",
+              "qualifier": "m",
+              "resultOid": 23,
+              "stockOid": 438,
+              "variadic": true
+            },
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "quote_literal",
+              "qualifier": "m",
+              "resultOid": 25,
+              "stockOid": 1285,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT length(m.pg_column_size) FROM readings AS m WHERE m.num_nulls = 0 ORDER BY m.quote_literal",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ],
+            [
+              0,
+              "readings"
+            ],
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "hiddenLabel": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.to_json) FROM readings m(id,to_json,b,item)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              2,
+              25
+            ]
+          ]
+        },
+        "mixed": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "length",
+              23,
+              null
+            ],
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2249,
+              "kind": "function",
+              "name": "row_to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3155,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT length(m.to_json), lower(m.row_to_json::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              4,
+              23
+            ],
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "ordered": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "ordered",
+              "name": "mode",
+              "qualifier": "m",
+              "resultOid": 2283,
+              "stockOid": 3984,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.mode::text) FROM readings AS m",
+          "sqlstate": "42809",
+          "variables": []
+        },
+        "partial": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.to_json::text) FROM readings m(id,t,b,item)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "qualifiedSource": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2249,
+              "kind": "function",
+              "name": "row_to_json",
+              "qualifier": "readings",
+              "resultOid": 114,
+              "stockOid": 3155,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(public.readings.row_to_json::text) FROM public.readings",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "rank": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2276,
+              "kind": "hypothetical",
+              "name": "rank",
+              "qualifier": "m",
+              "resultOid": 20,
+              "stockOid": 3986,
+              "variadic": true
+            }
+          ],
+          "sql": "SELECT lower(m.rank::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "42809",
+          "variables": []
+        },
+        "realCount": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.count::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              5,
+              16
+            ]
+          ]
+        },
+        "realJson": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.to_json::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              4,
+              23
+            ]
+          ]
+        },
+        "rowJson": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "to_json",
+              114,
+              null
+            ],
+            [
+              "abs",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.to_json, abs(m.i) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ],
+            [
+              1,
+              23
+            ]
+          ]
+        },
+        "values": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "v",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(v.to_json::text) FROM (VALUES (1)) v(i)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              2249
+            ]
+          ]
+        },
+        "valuesReal": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(v.to_json::text) FROM (VALUES (1)) v(to_json)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              1,
+              23
+            ]
+          ]
+        },
+        "wholeAlias": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "m",
+              25,
+              "default"
+            ],
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT m::text, lower(m::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ],
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "window": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "window",
+              "name": "first_value",
+              "qualifier": "m",
+              "resultOid": 2283,
+              "stockOid": 3112,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.first_value::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "42809",
+          "variables": []
+        }
+      },
+      "fieldKinds": {
+        "aggregate": 14,
+        "function": 32,
+        "hypothetical": 1,
+        "ordered": 1,
+        "window": 2
+      },
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "transitions": {
+        "resolved/00000": 48,
+        "resolved/42703": 2,
+        "resolved/42803": 6,
+        "resolved/42809": 4,
+        "retained/00000": 17,
+        "retained/42703": 3,
+        "retained/42P01": 2
+      }
+    },
+    "publicFirst": {
+      "examples": {
+        "aggCount": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2276,
+              "kind": "aggregate",
+              "name": "count",
+              "qualifier": "m",
+              "resultOid": 20,
+              "stockOid": 2147,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.count::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "aggFilterNested": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "aggregate",
+              "name": "json_agg",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3175,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT abs(m.i) FROM readings AS m WHERE length(m.json_agg::text) > 0",
+          "sqlstate": "42803",
+          "variables": []
+        },
+        "aggMixed": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "aggregate",
+              "name": "json_agg",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3175,
+              "variadic": false
+            },
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_jsonb",
+              "qualifier": "m",
+              "resultOid": 3802,
+              "stockOid": 3787,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.json_agg::text), lower(m.to_jsonb::text) FROM readings AS m",
+          "sqlstate": "42803",
+          "variables": []
+        },
+        "badAbs": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [],
+          "sql": "SELECT abs(m.abs) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "42703",
+          "variables": []
+        },
+        "cast-ctid": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "ctid",
+              25,
+              "default"
+            ],
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT m.ctid::text, lower(m.ctid::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              -1,
+              27
+            ],
+            [
+              -1,
+              27
+            ]
+          ]
+        },
+        "exposedByAlias": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.to_json::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "filterSort": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "length",
+              23,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2276,
+              "kind": "function",
+              "name": "pg_column_size",
+              "qualifier": "m",
+              "resultOid": 23,
+              "stockOid": 1269,
+              "variadic": false
+            },
+            {
+              "inputOid": 2276,
+              "kind": "function",
+              "name": "num_nulls",
+              "qualifier": "m",
+              "resultOid": 23,
+              "stockOid": 438,
+              "variadic": true
+            },
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "quote_literal",
+              "qualifier": "m",
+              "resultOid": 25,
+              "stockOid": 1285,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT length(m.pg_column_size) FROM readings AS m WHERE m.num_nulls = 0 ORDER BY m.quote_literal",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ],
+            [
+              0,
+              "readings"
+            ],
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "hiddenLabel": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.to_json) FROM readings m(id,to_json,b,item)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              2,
+              25
+            ]
+          ]
+        },
+        "mixed": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "length",
+              23,
+              null
+            ],
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2249,
+              "kind": "function",
+              "name": "row_to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3155,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT length(m.to_json), lower(m.row_to_json::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              4,
+              23
+            ],
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "ordered": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "ordered",
+              "name": "mode",
+              "qualifier": "m",
+              "resultOid": 2283,
+              "stockOid": 3984,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.mode::text) FROM readings AS m",
+          "sqlstate": "42809",
+          "variables": []
+        },
+        "partial": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.to_json::text) FROM readings m(id,t,b,item)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "qualifiedSource": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2249,
+              "kind": "function",
+              "name": "row_to_json",
+              "qualifier": "readings",
+              "resultOid": 114,
+              "stockOid": 3155,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(public.readings.row_to_json::text) FROM public.readings",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "rank": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2276,
+              "kind": "hypothetical",
+              "name": "rank",
+              "qualifier": "m",
+              "resultOid": 20,
+              "stockOid": 3986,
+              "variadic": true
+            }
+          ],
+          "sql": "SELECT lower(m.rank::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "42809",
+          "variables": []
+        },
+        "realCount": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.count::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              5,
+              16
+            ]
+          ]
+        },
+        "realJson": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(m.to_json::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              4,
+              23
+            ]
+          ]
+        },
+        "rowJson": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "to_json",
+              114,
+              null
+            ],
+            [
+              "abs",
+              16,
+              null
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "m",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT m.to_json, abs(m.i) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ],
+            [
+              1,
+              23
+            ]
+          ]
+        },
+        "values": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "function",
+              "name": "to_json",
+              "qualifier": "v",
+              "resultOid": 114,
+              "stockOid": 3176,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(v.to_json::text) FROM (VALUES (1)) v(i)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              2249
+            ]
+          ]
+        },
+        "valuesReal": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT lower(v.to_json::text) FROM (VALUES (1)) v(to_json)",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              1,
+              23
+            ]
+          ]
+        },
+        "wholeAlias": {
+          "calls": [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "m",
+              25,
+              "default"
+            ],
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "rowFields": [],
+          "sql": "SELECT m::text, lower(m::text) FROM readings AS m",
+          "sqlstate": "00000",
+          "variables": [
+            [
+              0,
+              "readings"
+            ],
+            [
+              0,
+              "readings"
+            ]
+          ]
+        },
+        "window": {
+          "calls": [],
+          "columns": [],
+          "rowFields": [
+            {
+              "inputOid": 2283,
+              "kind": "window",
+              "name": "first_value",
+              "qualifier": "m",
+              "resultOid": 2283,
+              "stockOid": 3112,
+              "variadic": false
+            }
+          ],
+          "sql": "SELECT lower(m.first_value::text) FROM readings AS m(i,label,flag,item,enabled,amount,score,head,data)",
+          "sqlstate": "42809",
+          "variables": []
+        }
+      },
+      "fieldKinds": {
+        "aggregate": 14,
+        "function": 32,
+        "hypothetical": 1,
+        "ordered": 1,
+        "window": 2
+      },
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ],
+      "transitions": {
+        "resolved/00000": 48,
+        "resolved/42703": 2,
+        "resolved/42803": 6,
+        "resolved/42809": 4,
+        "retained/00000": 17,
+        "retained/42703": 3,
+        "retained/42P01": 2
+      }
+    }
+  },
+  "programs": 82,
+  "reportsSha256": "2932cce9b7cb05b91fec96ef61912f5f00ada10493394708eec488a925161693",
+  "resolvedInvalid": 24,
+  "resolvedValid": 96,
+  "retainedInvalid": 10,
+  "retainedValid": 34,
+  "serverVersion": 160015,
+  "sourcesSha256": "3ce36bacfe222dcdb9448955f2072eb3b58ca2db3f4bfa6be4eef97091752614",
+  "states": {
+    "00000": 130,
+    "42703": 10,
+    "42803": 12,
+    "42809": 8,
+    "42P01": 4
+  },
+  "syntaxSha256": "626027b793f82a1f8cacf4c027a6592e9b038056ee80d68d9a3a7c8b15c8b31f",
+  "table": {
+    "columns": [
+      {
+        "name": "i",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "label",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "name": "flag",
+        "nullable": true,
+        "type": "boolean"
+      },
+      {
+        "name": "to_json",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "count",
+        "nullable": true,
+        "type": "boolean"
+      },
+      {
+        "name": "abs",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "rank",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "name": "first_value",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "name": "record_send",
+        "nullable": true,
+        "type": "text"
+      }
+    ],
+    "exposeUnqualified": true,
+    "name": "readings",
+    "schema": "public"
+  },
+  "typedChecks": 328
+}

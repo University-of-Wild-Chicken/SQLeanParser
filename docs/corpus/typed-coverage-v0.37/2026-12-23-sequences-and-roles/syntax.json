@@ -1,0 +1,1130 @@
+{
+  "alterSetup": "CREATE TABLE t (x int GENERATED ALWAYS AS IDENTITY, y int);",
+  "archivedSha256": {
+    "pl": "13738e6336045f7e486b544d2ca0413b18e27b25db0b52b7b0a0e9896802d92b",
+    "sql": "8b82549b6bce9d21509ea766f310a0a74eccaf37565a0c3f7028279abfa5b12c"
+  },
+  "counts": {
+    "current": {
+      "typed": 32
+    },
+    "initial": {
+      "invalid": 13,
+      "valid": 19
+    },
+    "previous": {
+      "typed": 13,
+      "typed-unavailable": 19
+    },
+    "tablesOnly": {
+      "invalid": 13,
+      "unsupported": 6,
+      "valid": 13
+    }
+  },
+  "negativeControl": {
+    "current": "typed-unavailable",
+    "family": "CreateFunctionStmt",
+    "grammar": "grammar-accepted",
+    "native": {
+      "create": "42804",
+      "error": "variable \"abs\" must be of type cursor or refcursor"
+    },
+    "previous": "typed-unavailable",
+    "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; abs int := 1; BEGIN OPEN c; MOVE abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;"
+  },
+  "pairsSha256": "eb66623973fcfbf16a002f5aa9a52266247d36fdeadd08667e09ec889899e30c",
+  "parserSha256": "29f92c51c6f3e1be97aebe9937e118f74d0258a8241a9144c7adc671eaf54081",
+  "postgres": 160015,
+  "priorParserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867",
+  "records": [
+    {
+      "astSha256": "538999876e5570cb806b05ff0060073b4725e3548716b7f3e2f49019c66e1315",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "b50852911570e77641692965ad988f84ee8a18cc7726ec7687e9049658b5fe6f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5 INCREMENT BY 3 CYCLE));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": true,
+          "increment": 3,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5 INCREMENT BY 3 CYCLE));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "d1af1c3e12543497e2790aa087298ed77676053f95f45ce2626ba34a83e1740f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (NO CYCLE));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (NO CYCLE));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "7e0d04d2ada312674deeb8ff2676de68f9501bad855568b7a75b48ca720b8a34",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME \"t_s\"));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_s",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME t_s));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "417ea4466d70e1a3672ac0986be8de0fede4466f7293e6801ce4f3b1f802f709",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME \"t_s\" START WITH 5));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_s",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME t_s START WITH 5));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "f70db62aecc0532bdd03387e5c7b4c1fa81909172e9c6696f0c84cd3a6d40c4f",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME \"public\".\"MiX.ed\"));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.\"MiX.ed\"",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME public.\"MiX.ed\"));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "493021cd45d1039beb202a3825a5d6ee9a7e745cf91e92b79f3150cd6dbcf044",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (MINVALUE 1));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (MINVALUE 1));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "95c31829045ee0bb1197a956cc8ec3bab3ff56542a082cb24d6570d88b790286",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (MAXVALUE 20));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 20,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (MAXVALUE 20));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "fa7093c205005e3b1932b6e7b533b462c54f1123d0b5124b36e37c0168f74b58",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (NO MINVALUE));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (NO MINVALUE));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "0b8713a51b6c925b8bdfd17426a1ae0b5b34fe5c51249b35c54cc42e1a60df0a",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (CACHE 5));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 5,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (CACHE 5));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "017661b199b9cabe155eabbc5aaab6e60ccceb7f7d7646d2400f2348e127f795",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (START WITH 5 CACHE 3));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 3,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 5
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (START WITH 5 CACHE 3));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "af2e45ef042abfd02f012512d84d2a3ad457e658681bbad25d74c17132569ca0",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (UNLOGGED));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "u",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (UNLOGGED));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "acf5a57a3e721fd16028b29fc77e5f49272dba243d70efc176157467896afba1",
+      "canonical": "CREATE TABLE \"t\" (\"x\" INTEGER GENERATED ALWAYS AS IDENTITY (LOGGED));",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "CREATE TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE TABLE t (x integer GENERATED ALWAYS AS IDENTITY (LOGGED));",
+      "tablesOnly": "valid"
+    },
+    {
+      "astSha256": "76c0604aa746084acb35c89cc9410b640f76d46ffc5b29defb7e671b32710057",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "62cd4cf78cd358ebc7c1aed4010710a351e75321485abfdd5a8e280028cbdefa",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "80e093013cd391f11e8b7879cc1a063706f7aee96eeceacaa18683d95babc97c",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y SET STATISTICS 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "7ddb1c4e5a3472f186f12348cac87adf476522f49c3318d3fda026f56497ae79",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STATISTICS 5, ALTER COLUMN \"x\" DROP IDENTITY;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5, ALTER x DROP IDENTITY;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "80e093013cd391f11e8b7879cc1a063706f7aee96eeceacaa18683d95babc97c",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "ALTER TABLE t ALTER COLUMN x DROP IDENTITY, ALTER COLUMN y SET STATISTICS 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "48f0b42eeb166378b8acf95b56444c9ad2a2da46fd4840fd52216f0a2ce69673",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" SET NOT NULL;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": true,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y SET NOT NULL;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "3d96292058e3fbace1d52574c7a9ae9bd0a91fa77f93a0915ddb3f05b457409e",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET GENERATED BY DEFAULT, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "d",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "ALTER TABLE t ALTER x SET GENERATED BY DEFAULT, ALTER y SET STATISTICS 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "63a0ab744608bce642469c60787b136bb86c4350279ae417886334e1eee01941",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" DROP IDENTITY, ALTER COLUMN \"y\" DROP DEFAULT;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": null,
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ALTER x DROP IDENTITY, ALTER y DROP DEFAULT;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "0013e6b667d6f648b4bac0bf37fd4f9aae20c2161039944ea0e2f3e1a1ddd9e9",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET STATISTICS 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "1090c3726155d383efdd5a957f43884c11eb14a71c26c4a2606adecb2a4be146",
+      "canonical": "ALTER TABLE \"t\" ADD COLUMN \"z\" INTEGER, ADD COLUMN \"d\" INTEGER;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "z",
+            "notNull": false,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "d",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ADD COLUMN z int, ADD COLUMN d int;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "46b6f6782f7bc7775dbcb7a322165c8aec1de01bece1ae9e05534db0784c2108",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET GENERATED BY DEFAULT;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "d",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 1,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ALTER x SET GENERATED BY DEFAULT;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "18acbb7ba81dcd5a6c927ed762706dd92da4637692e19d01b3dad451e6dea7da",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" RESTART WITH 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": -1
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed",
+      "sql": "ALTER TABLE t ALTER x RESTART WITH 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "e8b4366de0615b5e4cd5b4b1f0886d9038466705e0ea214fb8d617658c7ba084",
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" RESTART WITH 5, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "AlterTableStmt",
+      "grammar": "grammar-accepted",
+      "initial": "invalid",
+      "native": {
+        "columns": [
+          {
+            "identity": "a",
+            "name": "x",
+            "notNull": true,
+            "statistics": -1
+          },
+          {
+            "identity": "",
+            "name": "y",
+            "notNull": false,
+            "statistics": 5
+          }
+        ],
+        "command": "ALTER TABLE",
+        "parse": "COMMAND_OK",
+        "sequence": {
+          "cache": 1,
+          "cycle": false,
+          "increment": 1,
+          "isCalled": false,
+          "lastValue": 5,
+          "max": 2147483647,
+          "min": 1,
+          "name": "public.t_x_seq",
+          "persistence": "p",
+          "start": 1
+        },
+        "sqlstate": "00000"
+      },
+      "previous": "typed-unavailable",
+      "sql": "ALTER TABLE t ALTER x RESTART WITH 5, ALTER y SET STATISTICS 5;",
+      "tablesOnly": "invalid"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateFunctionStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "tablesOnly": "unsupported"
+    },
+    {
+      "astSha256": "e42cc2178990bfb200308d778e5fde108f2d8052f5391cda1a4708ec436ebc6d",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD (CASE WHEN TRUE THEN 1 ELSE 0 END) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateFunctionStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE CASE WHEN true THEN 1 ELSE 0 END IN c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "tablesOnly": "unsupported"
+    },
+    {
+      "astSha256": "462c852043847ba45ed310b14b66757bd6487b9615ce99b1103ec1c062e07f70",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD CAST(''1'' AS INTEGER) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateFunctionStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "previous": "typed-unavailable",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE '1'::int FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "tablesOnly": "unsupported"
+    },
+    {
+      "astSha256": "47e199cb71d258c2758b836fcc760af3192a77bfe71988bad12461bbc27925b4",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD 1 FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateFunctionStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "previous": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE 1 FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "tablesOnly": "unsupported"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateFunctionStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "previous": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE FORWARD abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "tablesOnly": "unsupported"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "current": "typed",
+      "exactRoundTrip": true,
+      "family": "CreateFunctionStmt",
+      "grammar": "grammar-accepted",
+      "initial": "valid",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "previous": "typed",
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE (abs(-1)) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "tablesOnly": "unsupported"
+    }
+  ]
+}

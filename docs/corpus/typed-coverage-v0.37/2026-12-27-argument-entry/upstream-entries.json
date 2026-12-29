@@ -1,0 +1,358 @@
+[
+  {
+    "argumentEntry": {
+      "rule": "identity",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "type": "int_custom"
+    },
+    "canonicalSha256": "b722ec90b51e050eaf868edc5b2a969bd3f9edd22353a7f144155ecf3e383741",
+    "initialCreationSqlstate": "42704",
+    "line": 26,
+    "source": "src/test/modules/test_custom_types/sql/test_custom_types.sql",
+    "sqlSha256": "639aa02c3ea44153c3bda2f1af0f3fe11502f3d7417e5b7824f1a239e1167102"
+  },
+  {
+    "argumentEntry": {
+      "fieldOid": 23,
+      "fields": [
+        "total",
+        "count"
+      ],
+      "operation": "accumulate",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "type": "avg_state"
+    },
+    "canonicalSha256": "15ee9eaa188ce1624958e0cd9854948a298d2090665526559cb0c54cc4994fc2",
+    "initialCreationSqlstate": "42704",
+    "line": 1010,
+    "source": "src/test/regress/sql/aggregates.sql",
+    "sqlSha256": "118d223460935f7da3d569ca5a12a73c3b3089c495e0015d7d7d73f9099eb712"
+  },
+  {
+    "argumentEntry": {
+      "fieldOid": 23,
+      "fields": [
+        "total",
+        "count"
+      ],
+      "operation": "divide",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "type": "avg_state"
+    },
+    "canonicalSha256": "537b80fa28f6f668f081b152163ad1398b2f7de2ea49d4d75ef89dd115f1b077",
+    "initialCreationSqlstate": "42704",
+    "line": 1032,
+    "source": "src/test/regress/sql/aggregates.sql",
+    "sqlSha256": "0a56a73a0485639fde682869ef8a0f5b94f41124351c6e49747ded2857401033"
+  },
+  {
+    "argumentEntry": {
+      "fieldOid": 23,
+      "fields": [
+        "total"
+      ],
+      "operation": "narrow",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "type": "avg_state"
+    },
+    "canonicalSha256": "6ef4cafd7c4ae8dd18ec120d5295fb6a44e0af68deebff60670500fbc8087f40",
+    "initialCreationSqlstate": "42704",
+    "line": 1043,
+    "source": "src/test/regress/sql/aggregates.sql",
+    "sqlSha256": "a7a7458d2530b94c841d39306f6f4e585b9a6a2f680afd96f532dfad85f3a85c"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 25,
+      "binding": {
+        "baseOid": 25,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "foodomain"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "foodomain",
+      "operation": "text-cast",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "6c9d0ef95b7bdbee48165bc4ae40e85c01b44259519f593845c2d9433fc4b492",
+    "initialCreationSqlstate": "42704",
+    "line": 206,
+    "source": "src/test/regress/sql/case.sql",
+    "sqlSha256": "67af76f9a538433bd85a8e66f18ed6983c8c277bf10abe22b9bed1af6604ece0"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 1007,
+      "binding": {
+        "baseOid": 1007,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "arrdomain"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "arrdomain",
+      "operation": "array-local",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "0e31f0f1702dd78412dc7e93f6715c3581f30722efb46936b1d158ae5df25a97",
+    "initialCreationSqlstate": "42704",
+    "line": 226,
+    "source": "src/test/regress/sql/case.sql",
+    "sqlSha256": "5d0ddde56a1fe5f4bfac6dbb4ca0454a8d3e6685504698dd463e3a11ba8f7aee"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 1007,
+      "binding": {
+        "baseOid": 1007,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "arrdomain"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "arrdomain",
+      "operation": "array-equality",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "f5fdd21bf3d66aac62f97d85947ae96db174a796b050b3721eb48360c4353c29",
+    "initialCreationSqlstate": "42704",
+    "line": 233,
+    "source": "src/test/regress/sql/case.sql",
+    "sqlSha256": "3fe3962aadc61febe6f9480c0d2c492d6d7298200d81b4b1f668f947a505402b"
+  },
+  {
+    "argumentEntry": {
+      "fieldOid": 23,
+      "fields": [
+        "f1"
+      ],
+      "operation": "compare",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "type": "check_con_tbl"
+    },
+    "canonicalSha256": "3790afb95fb23a99024a48aa125d3bd042494ed4d8bd701b70c9e1166e3cb40b",
+    "initialCreationSqlstate": "42704",
+    "line": 384,
+    "source": "src/test/regress/sql/copy2.sql",
+    "sqlSha256": "af7a98048d89600f05fdf0dd9dc89ac2a8eb2c8570b4c39c937797ca70e1f007"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 23,
+      "binding": {
+        "baseOid": 23,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "pos_int"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "pos_int",
+      "operation": "implicit-null",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "157e4deee5ef671341b5e80a45f23ea2453fd5cd30c9600e560b9a3e1a2a4fb7",
+    "initialCreationSqlstate": "42704",
+    "line": 564,
+    "source": "src/test/regress/sql/domain.sql",
+    "sqlSha256": "49e289d9078fcbb18bef9eb2f2d47a1be9bbcdbdb00c3d8269cb8729342f7334"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 23,
+      "binding": {
+        "baseOid": 23,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "pos_int"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "pos_int",
+      "operation": "zero-initializer",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "fddb11db706b47b27c196fef12f1a254fb02a0c7eac12e5eae8bab77069398a7",
+    "initialCreationSqlstate": "42704",
+    "line": 572,
+    "source": "src/test/regress/sql/domain.sql",
+    "sqlSha256": "d45c7b0fbff415750aa1403327475545ce4d2ae5e5ea860472234d6a978e95c2"
+  },
+  {
+    "argumentEntry": {
+      "binding": {
+        "baseOid": 23,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "pos_int"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "pos_int",
+      "minimumNonNull": -2147483646,
+      "operation": "decrement",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "subtract": [
+        1,
+        1
+      ]
+    },
+    "canonicalSha256": "6db6081d525a4366cf561aed83a67e121c681cdbe08bcb11bcd711572913306d",
+    "initialCreationSqlstate": "42704",
+    "line": 580,
+    "source": "src/test/regress/sql/domain.sql",
+    "sqlSha256": "398e4c683f3429b449d5f930d1f184744845daa430b6f948ae8cbb0ea4f07691"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 23,
+      "binding": {
+        "baseOid": 23,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "di"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "di",
+      "operation": "integer-local",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "42b1b17c3e5c28070c20896d2ad31f25c8306b4222870275786f86ee095ccee5",
+    "initialCreationSqlstate": "42704",
+    "line": 728,
+    "source": "src/test/regress/sql/domain.sql",
+    "sqlSha256": "1c775fa9f4dfa64888e37abd06d574484f6789b1a6fadb9f377c8f98f207bbdf"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 23,
+      "binding": {
+        "baseOid": 23,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "di"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "di",
+      "operation": "integer-local",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "642ccd83a681f034923f61bff6d8d2e5268e16be9c39b93c55fe8c2267e49eec",
+    "initialCreationSqlstate": "42704",
+    "line": 748,
+    "source": "src/test/regress/sql/domain.sql",
+    "sqlSha256": "76cc26388ea3f4a837b728d56a0e90afcb46412fe73be18361ab31c98bf7f881"
+  },
+  {
+    "argumentEntry": {
+      "rule": "enum",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "suffix": "wtf",
+      "type": "rainbow"
+    },
+    "canonicalSha256": "917ca5d526929748226dc455ca006f7c812c03bf339963b7cb693da0d4b09967",
+    "initialCreationSqlstate": "42704",
+    "line": 238,
+    "source": "src/test/regress/sql/enum.sql",
+    "sqlSha256": "1977662a710c8f4fbb047d02d376e9237fc5d9e01516db4508c9633b15e0e8a6"
+  },
+  {
+    "argumentEntry": {
+      "function": "myinteq",
+      "rule": "negate",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000",
+      "type": "myint"
+    },
+    "canonicalSha256": "b4457480ee0662d199c274540f3171f21c8e65a97f43fc68cbbe555e69fbd06b",
+    "initialCreationSqlstate": "42704",
+    "line": 165,
+    "source": "src/test/regress/sql/expressions.sql",
+    "sqlSha256": "f1dbe9e3ecc50d0b7d793b984a21263fb91506a11ddd9197e5953a78bb36b0e8"
+  },
+  {
+    "argumentEntry": {
+      "baseOid": 1007,
+      "binding": {
+        "baseOid": 1007,
+        "checks": [],
+        "default": null,
+        "layers": [
+          "orderedarray"
+        ],
+        "notNull": false,
+        "schema": "public",
+        "typmod": -1
+      },
+      "domain": "orderedarray",
+      "operation": "overwrite-cell",
+      "schema": "public",
+      "scope": "every-admitted-input",
+      "sqlstate": "00000"
+    },
+    "canonicalSha256": "491633e8e923e8e5a22440136cc90eabe3be62d4fe19eeeae8a54ad7a2fd4c35",
+    "initialCreationSqlstate": "42704",
+    "line": 4099,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "aea818668363cfc57bb9a2e9c1671ad41d338b474543ecaa9aa6149a96df8755"
+  }
+]

@@ -168,6 +168,8 @@ inductive PairPlan where
   | unknown (row : PairValue)
   | scalar (row : PairValue)
   | loop (count : Nat) (first last : PairValue)
+  | overflow (x y : Nat) (left : x ≤ 2147483647) (right : y ≤ 2147483647)
+      (exceeds : 2147483647 < x + y)
 
 abbrev PairRows := List (Option PairValue)
 
@@ -177,12 +179,14 @@ inductive PairResult : PairPlan → Except String PairRows → Prop where
   | parseRecord : PairResult (.scalar row) (.error "22P02")
   | many : PairResult (.loop count first last)
       (.ok (List.replicate count (some first) ++ [none,some last]))
+  | overflow : PairResult (.overflow x y left right exceeds) (.error "22003")
 
 def PairPlan.run : PairPlan → Except String PairRows
   | .typed row => .ok [some row]
   | .unknown _ => .error "42804"
   | .scalar _ => .error "22P02"
   | .loop count first last => .ok (List.replicate count (some first) ++ [none,some last])
+  | .overflow .. => .error "22003"
 
 theorem PairPlan.correct (plan : PairPlan) :
     PairResult plan plan.run ∧ ∀ result, PairResult plan result → result = plan.run := by
@@ -192,18 +196,54 @@ theorem PairPlan.correct (plan : PairPlan) :
     | unknown => exact .mismatch
     | scalar => exact .parseRecord
     | loop => exact .many
+    | overflow => exact .overflow
   · intro result h
     cases h <;> rfl
 
+/-- Closed nonnegative int4 expressions in the first field of a row.
+Both operands are natural literals, so a bounded sum also bounds them. -/
+inductive IntegerField : Advanced.Expr → Nat → Prop where
+  | literal (fits : n ≤ 2147483647) : IntegerField (.literal (.int n)) n
+  | add (fits : x + y ≤ 2147483647) :
+      IntegerField (.binary .add (.literal (.int x)) (.literal (.int y))) (x + y)
+
+theorem IntegerField.unique {e : Advanced.Expr} {m n : Nat}
+    (a : IntegerField e m) (b : IntegerField e n) : m = n := by
+  cases a <;> cases b <;> rfl
+
+def integerField? : (e : Advanced.Expr) → Option {n : Nat // IntegerField e n}
+  | .literal (.int n) =>
+    if h : n ≤ 2147483647 then some ⟨n,.literal h⟩ else none
+  | .binary .add (.literal (.int x)) (.literal (.int y)) =>
+    if h : x + y ≤ 2147483647 then some ⟨x + y,.add h⟩ else none
+  | _ => none
+
+theorem integerField_iff (e : Advanced.Expr) (n : Nat) :
+    (integerField? e).map Subtype.val = some n ↔ IntegerField e n := by
+  constructor
+  · intro h
+    obtain ⟨⟨_,derived⟩,_,rfl⟩ := Option.map_eq_some_iff.mp h
+    exact derived
+  · intro h
+    cases h with
+    | literal fits => simp [integerField?, fits]
+    | add fits => simp [integerField?, fits]
+
 private def pair? (e : Advanced.Expr) : Option (PairValue × Bool) := do
-  let .row [.literal (.int number),label] := e | none
-  guard (number ≤ 2147483647)
+  let .row [first,label] := e | none
+  let ⟨number,_⟩ ← integerField? first
   match label with
   | .literal (.text text) => return (⟨number,text⟩,false)
   | .cast (.literal (.text text)) ⟨.varchar,[]⟩ => return (⟨number,text⟩,true)
   | _ => none
 
 private def directPair? (t : Name) (e : Advanced.Expr) : Option PairPlan := do
+  -- This direct, fully typed ROW evaluates int4 addition before any
+  -- descriptor conversion. Larger literals would select another operator.
+  if let .row [.binary .add (.literal (.int x)) (.literal (.int y)),
+      .cast (.literal (.text _)) ⟨.varchar,[]⟩] := e then
+    if h : x ≤ 2147483647 ∧ y ≤ 2147483647 ∧ 2147483647 < x + y then
+      return .overflow x y h.1 h.2.1 h.2.2
   if let .cast value target := e then
     guard (target == named t)
     return .typed (← pair? value).1
@@ -252,6 +292,10 @@ def pairProof? (r : Routine) : Option (PairProof r) :=
 
 private def pairReport? (r : Routine) : Option Lean.Json := do
   let w ← pairProof? r
+  if let .overflow x y .. := w.plan then
+    return Lean.Json.mkObj [("stage","on-entry"), ("requiresComposite",Lean.toJson w.target),
+      ("columns",Lean.toJson ["integer","varchar"]), ("overflowOperands",Lean.toJson [x,y]),
+      ("sqlstate","22003"), ("scope","Adding these two int4 values overflows before the row is returned.")]
   let result := match w.plan.run with
     | .ok rows => ("rows",Lean.toJson rows)
     | .error state => ("sqlstate",Lean.toJson state)

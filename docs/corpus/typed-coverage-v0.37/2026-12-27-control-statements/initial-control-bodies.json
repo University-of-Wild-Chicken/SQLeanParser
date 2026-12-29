@@ -1,0 +1,192 @@
+{
+  "assuranceChecks": 132,
+  "astSha256": "f67a660a23cd11f23a275ba2943579eda9b8405404c9ba434a9c18dc4e055888",
+  "binarySha256": "d8f46084ca0fd8f63edc541ce97fbbcb7b9f1d1af587f4fee1e5928b31d082a9",
+  "counts": {
+    "00000": 38,
+    "2F005": 4,
+    "42703": 28,
+    "42883": 32,
+    "42P02": 56,
+    "42P13": 10
+  },
+  "details": [
+    {
+      "analysisSha256": "3bc8cefa6b0ff147eb8f321b5f2ac59b56980c691fbe6ba647b0e574df09b8a0",
+      "bodySqlstate": null,
+      "callStates": {
+        "00000": 2
+      },
+      "canonicalSha256": "8d7e6ae0ead142307836c82b1a22659c92477cfaad0afd7851985c1d730f69bf",
+      "nativeSha256": "bae1e956d29c29f9fcb618eb8526d97d8b5869d46d0f88173f60a387931f9a69",
+      "rule": "session-utility",
+      "sourceSha256": "277d63e60ac03d5af0c073db9f5ab8684bfc6b19b39a655825a36b581b4063ec"
+    },
+    {
+      "analysisSha256": "62d5f3f965b294bce67b00c2f9e6c7da859bc60f69d3cb4b4ac1f3ec917619f8",
+      "bodySqlstate": null,
+      "callStates": {
+        "00000": 2
+      },
+      "canonicalSha256": "2ce5b19c1160958686d5a683855ed17cfce4eebd3e16d4aebfe1e79453c05b30",
+      "nativeSha256": "8865f4926a641c9081cd5ffd6aaf56d344ce78f75fc7443397fa3866d5098fce",
+      "rule": "session-utility",
+      "sourceSha256": "21a48b3490aab4a218b618119539abddca7247bc7bb6fa1a785c42ee799786dc"
+    },
+    {
+      "analysisSha256": "746a4345045c7586eb85a3e4632b9855d223f40b26f4ca50d72cc3678abba9dc",
+      "bodySqlstate": "42P02",
+      "callStates": {
+        "42P02": 14
+      },
+      "canonicalSha256": "a25bfbab2eacaa3323c3f7150574d2c7d4fd1817f73efab9ebab3c63b9f5bb80",
+      "nativeSha256": "082d538f47b40aa4639f7c7a0647a527a5d793f6d0609f8999743cd58d4de293",
+      "rule": "invocation-error",
+      "sourceSha256": "d5206ea4d50772b3ce689a276661fbfd4100b9ab514cda93c4e7d9c773717ada"
+    },
+    {
+      "analysisSha256": "746a4345045c7586eb85a3e4632b9855d223f40b26f4ca50d72cc3678abba9dc",
+      "bodySqlstate": "42P02",
+      "callStates": {
+        "42P02": 14
+      },
+      "canonicalSha256": "afd1db5d1d77cba118d2e9cd5f6becf6a11f3d26aecba61bdd443b941a885d05",
+      "nativeSha256": "6737e2a8278175130442126e88a03b5a830cef9100c58b48a11b06f2c0921930",
+      "rule": "invocation-error",
+      "sourceSha256": "594d69c19ef9e55baca90793aeb23b4e64c2aee252c704a14fb39a596546b921"
+    },
+    {
+      "analysisSha256": "746a4345045c7586eb85a3e4632b9855d223f40b26f4ca50d72cc3678abba9dc",
+      "bodySqlstate": "42P02",
+      "callStates": {
+        "42P02": 14
+      },
+      "canonicalSha256": "a6a2c35bad03449bfcbe0b5d68f0e7aebae93fac95e629bf2b9d5248dc653c41",
+      "nativeSha256": "ea589f76cf288899743467225ccc56da79436be3927341a6eb951bcd1ae6e55d",
+      "rule": "invocation-error",
+      "sourceSha256": "b09e3cb05e2642b9f2bbf72409ae507b01b37bb56251b4498984140f4da9a350"
+    },
+    {
+      "analysisSha256": "fa1189ba453b5289aa79ecb093e863c542b5e9957b07316ece791c5141b82e63",
+      "bodySqlstate": "42703",
+      "callStates": {
+        "42703": 14
+      },
+      "canonicalSha256": "31cdc67b888f4e4ea99633fd7cb97a37f59066e3b844da089d7052495fcdc436",
+      "nativeSha256": "48269c34fa5cb1cd83e8c19a08ae7c69fd45186d8bac4c26917533f632e06bd8",
+      "rule": "invocation-error",
+      "sourceSha256": "0edcf8ff57e8f54308fb3e5055ef026f20138872850f1af1672869082dcc7da4"
+    },
+    {
+      "analysisSha256": "2a71cd98c19060056fff98ffb6237d29ed999bcf51ae36f79db9fc282c1bb3a8",
+      "bodySqlstate": "42883",
+      "callStates": {
+        "42883": 14
+      },
+      "canonicalSha256": "2da987fff2d75528f47b6ff931b93df7b42cc425cc04cca5846c38194cf6e002",
+      "nativeSha256": "f4d777a3f0407d2ba412eacfbb5b3dfa05a15f83bcd9f0e5a6fa9126441df3f0",
+      "rule": "invocation-error",
+      "sourceSha256": "8fbd134222f9b375fbfdc8236eefb5f3322fcb00da70df6720898b1062ce2683"
+    },
+    {
+      "analysisSha256": "2a71cd98c19060056fff98ffb6237d29ed999bcf51ae36f79db9fc282c1bb3a8",
+      "bodySqlstate": "42883",
+      "callStates": {
+        "42883": 14
+      },
+      "canonicalSha256": "9eb968e34ac474ec2c2e2830e67e894af1638ea669c05598638bbd3f9d9772e8",
+      "nativeSha256": "917c4734c73b7179a36a438e4456243283c3132cc52e59cb72e272688cc7383b",
+      "rule": "invocation-error",
+      "sourceSha256": "7d57e03d02d4e49644e10a16c91e3c5eaccf84b870348cdbaf0b1aa6dcdb10f5"
+    },
+    {
+      "analysisSha256": "ebbb16e36f045e1c56d2b77b6b2a4f4f39b4bff7cf1da31039942cbc560e386e",
+      "bodySqlstate": "2F005",
+      "callStates": {
+        "00000": 6,
+        "2F005": 4
+      },
+      "canonicalSha256": "d3318b1774715994df8657a96bb9135a8a7d1195f2035d98310413c7a425d41e",
+      "nativeSha256": "3a42a7679801ab9d3714e18b9e6199e5ee363e2ff43056f5b05055366d915585",
+      "rule": "case-fallthrough",
+      "sourceSha256": "a8852d5b41290c99e215412afe25c6b99b3e1d454c3bbfa303c275ff39ef0111"
+    },
+    {
+      "analysisSha256": "02e87c0395173b8f8c21f2ff84cb3ac0a8a37845a85173c28160c9f53aab3cbe",
+      "bodySqlstate": null,
+      "callStates": {
+        "00000": 10,
+        "42883": 4
+      },
+      "canonicalSha256": "b7a734a995a947b23b63e997e80925fad57b73d7993657e108b298d0521dd383",
+      "nativeSha256": "091a3c90e12eb30eb9cfd5d8c59732dd037328035ffdfc37d34cdec2d2a09f72",
+      "rule": "variadic-bindings",
+      "sourceSha256": "32296f61d2d602309531b3a65f53b2234036b7000436097ede5a8ac499e932d4"
+    },
+    {
+      "analysisSha256": "73e1de4f111e69900d65227f5c1b9ab774989bdea761ca9954feef9068c29530",
+      "bodySqlstate": null,
+      "callStates": {
+        "00000": 14
+      },
+      "canonicalSha256": "b83de820683f567d3a7e83f40a1f4c356dca449d0cca0001be38343fbe5fb87e",
+      "nativeSha256": "2f60907398dc425f86bd4ce85bc0be40640f709cc0353a0b1cbe7bcc5d98fcbb",
+      "rule": "scalar-bindings",
+      "sourceSha256": "b2b1f0aac92eceb274fcdf2d5f2ea92d8dd1b45de5c18290bbfb51e24a003ac4"
+    },
+    {
+      "analysisSha256": "3d597ee64fcf1701ba648665dad6e94ad2e2e585eb547bf5f02f89296c9dcfbc",
+      "bodySqlstate": "42P02",
+      "callStates": {
+        "42P02": 14
+      },
+      "canonicalSha256": "1fe4516c66373ca2f69f4600b2f4c303729549074b6f89f946f574c8fc6d5e75",
+      "nativeSha256": "f2f94313b624b88175bf5e78fb1de8a9eecdb40e623ff53e3bb64f8cc3698d27",
+      "rule": "scalar-bindings",
+      "sourceSha256": "3deade8087d91ad552da8b8af535e208fc7dfcac1207c99ddc8928333f72f03f"
+    },
+    {
+      "analysisSha256": "4cebca8fcbc5a8559ee538d022d16f9d7044a2792303b6bbef758c9c17274fdf",
+      "bodySqlstate": null,
+      "callStates": {
+        "00000": 4,
+        "42P13": 10
+      },
+      "canonicalSha256": "7e7f459c4530c6689c22d12a1713e696bdb12e3fae8f699bf01af078d4abaf84",
+      "nativeSha256": "6f24cc70a3ccce9dcfc556abdc22520a9c252200c40540f786b0eabd19b7f1f5",
+      "rule": "scalar-bindings",
+      "sourceSha256": "0bb539093b590f1fb40223aaa4e6ad47c07f751cb11af08c6655dd01e8254175"
+    },
+    {
+      "analysisSha256": "64415d99c4927e6870861af22fdbf7c351d17b09201d7bc06b072039ab37c83e",
+      "bodySqlstate": "42703",
+      "callStates": {
+        "42703": 14
+      },
+      "canonicalSha256": "959c0fb272e9a1de3720c3ffc8c0e86125e7adc5bd1b24878d52156e7cef3ecc",
+      "nativeSha256": "d2f9ade913e5cea28902c338d46db08ee000d638e54d65a29be42a4de6448d08",
+      "rule": "scalar-bindings",
+      "sourceSha256": "a630c378449c290c27dac828ea84d446e57de961aee71dc3f8fa62e998af0c8b"
+    }
+  ],
+  "driverSha256": "bb41333e9855c8286e0bb4772980590ca7c6d54ee214e1f3ec5bdb39bac99ebd",
+  "explicitChecks": 168,
+  "explicitSha256": "4257f9c209a1d6c3de84be9b079b2f981efe4e5a8587076dde21ecfe6c5006a9",
+  "invocations": 168,
+  "nativeSha256": "8ba3f2b70c190af61585974e3945ba471bb9dc3beee94a052c00d90950778543",
+  "pairs": 14,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "7ec7a8aed270ed0688bd19d6b00153de14f5447efb7fb6db25bcc24c00a54f81",
+  "registrations": 28,
+  "reviewedSha256": "2f302206d658ece31f6781294f1928be4aee1f9508d0e7856e8d924f83c95166",
+  "richChecks": 28,
+  "richSha256": "979c4a864e3c36d644e17238423d617cca145d9ca56056191ef6c4e8cabdbafe",
+  "rules": {
+    "case-fallthrough": 1,
+    "invocation-error": 6,
+    "scalar-bindings": 4,
+    "session-utility": 2,
+    "variadic-bindings": 1
+  },
+  "serverVersion": 160015
+}

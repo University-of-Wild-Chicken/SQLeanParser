@@ -8,7 +8,23 @@ execution semantics, cardinality, numeric range, data constraints, or terminatio
 of recursive SQL. The older declarative SQLean validity relations are unchanged. -/
 namespace SQLean.Advanced
 
+def decimalOutOfRange := "Decimal literal exceeds PostgreSQL numeric storage limits"
+
+def zeroParameter := "There is no parameter $0"
+
 def rangeRequiresDescriptor := "the independent query descriptor is required"
+
+/-- The family-only traversal cannot choose these overloads. The assurance
+layer can retry the entire SELECT using its original type declarations. -/
+def containmentDescriptor :=
+  "containment requires exact operator-family resolution; use the independent contract tier"
+def overlapDescriptor :=
+  "overlap requires exact operator-family resolution; use the independent contract tier"
+def quantifiedDescriptor :=
+  "quantified array comparisons require exact scalar operator signatures; use the independent contract tier"
+
+def predicateRequiresDescriptor (message : String) : Bool :=
+  message == containmentDescriptor || message == overlapDescriptor || message == quantifiedDescriptor
 
 abbrev ParameterEnv := List (Nat × SqlType)
 /-- `none` is the unknown type of a bare SQL NULL, awaiting context. -/
@@ -122,6 +138,20 @@ private def familyExact (type : SqlType) : Except ValidationError SelectContract
   let some base := SelectContract.concreteType (DataType.ofSqlType type)
     | invalid "nominal type requires catalog resolution"
   return ⟨base, type.isNullable⟩
+
+/-- Preserve a written cast's exact identity and the type PostgreSQL
+assigns to an integer constant before reducing it to the CLI family. -/
+private def castSource (e : Expr) (type : SqlType) (target : SelectContract.ScalarType) :
+    Except ValidationError SelectContract.ScalarType := do
+  if let .cast _ target := e then
+    if let some base := SelectContract.concreteType target then return base
+  if let some n := SelectContract.rawIntegerValue e then
+    return SelectContract.foldedIntegerType n
+  -- Expressions and columns can lose integer width in the family
+  -- traversal. Retry the exact query when that width decides the cast.
+  if type.base == .int && (target matches .bool | .bit _) then
+    invalid rangeRequiresDescriptor
+  return (← familyExact type).base
 
 private def familyResult (type : SelectContract.ExprType) : ExprType :=
   type.map fun type =>
@@ -587,8 +617,10 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       | .contextValue value => pure (familyResult (some (SelectContract.contextValueType value)))
       | .decimal lexeme =>
         ensure (isDecimalLexeme lexeme) "invalid decimal/exponent literal"
+        ensure (SelectContract.LiteralInput.numericFits lexeme) decimalOutOfRange
         pure (some .real)
       | .parameter parameter =>
+        if let .numbered 0 := parameter then invalid zeroParameter
         let index := match parameter with | .numbered n | .anonymous n => n
         ensure (index > 0) "parameter indices must start at one"
         match params.find? (·.1 == index) with
@@ -654,20 +686,26 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         | some type => pure (some type)
         | none => invalid "LIKE/ILIKE requires text operands"
       | .cast arg target =>
-        ensure (validDataType target) "invalid type modifiers"
+        -- Use the same stock identity for modifier checks, literal conversion
+        -- and the inferred family. Application-qualified names stay nominal.
+        let some base := SelectContract.concreteType target | invalid "invalid type modifiers"
+        let resolved := match target.name.inStockCatalog with
+          | .named (some "pg_catalog") "bit" => TypeName.bit
+          | other => other
+        ensure (validDataType {target with name := resolved}) "invalid type modifiers"
         if let .literal (.text spelling) := arg then
-          if let some base := SelectContract.concreteType target then
-            if let .refused code := SelectContract.LiteralInput.classify base spelling then
-              invalid ("PostgreSQL " ++ code ++ " in literal input conversion")
-        let arg ← inferExpr fuel schema params scopes aggregates arg
-        let type := target.sqlType
-        match arg with
+          if let .refused code := SelectContract.LiteralInput.classify base spelling then
+            invalid ("PostgreSQL " ++ code ++ " in literal input conversion")
+        let inferred ← inferExpr fuel schema params scopes aggregates arg
+        let type := resolved.sqlType
+        match inferred with
         | none => pure (some type.asNullable)
-        | some arg =>
-          ensure (SelectContract.explicitCastAllowed (← familyExact arg).base (← familyExact type).base)
+        | some source =>
+          let input ← castSource arg source base
+          ensure (SelectContract.explicitCastAllowed input base)
             "unsupported cast signature"
-          let nullable := arg.isNullable ||
-            (arg.base == .opaque .jsonb && (type.numeric || type == .bool))
+          let nullable := source.isNullable ||
+            (source.base == .opaque .jsonb && (type.numeric || type == .bool))
           pure (some (if nullable then type.asNullable else type))
       | .collate .. =>
         invalid "COLLATE requires an explicit collation environment and provenance; use the independent contract tier"
@@ -676,7 +714,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       | .distinctFrom .. =>
         invalid "distinctness requires exact equality and raw NULL/row rules; use the independent contract tier"
       | .containment .. =>
-        invalid "containment requires exact operator-family resolution; use the independent contract tier"
+        invalid containmentDescriptor
       | .extract .. =>
         invalid "EXTRACT requires exact temporal overload resolution; use the independent contract tier"
       -- AT TIME ZONE changes its result type with the exact temporal input.
@@ -686,7 +724,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       | .pgScalar .. | .substring .. =>
         invalid "SUBSTRING requires exact argument normalization and overload resolution; use the independent contract tier"
       | .overlap .. =>
-        invalid "overlap requires exact operator-family resolution; use the independent contract tier"
+        invalid overlapDescriptor
       | .jsonExistence .. =>
         invalid "JSONB existence requires exact operator resolution; use the independent contract tier"
       | .jsonAccess .. =>
@@ -698,7 +736,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       | .quantifiedQuery .. =>
         invalid "quantified query comparisons require exact child typing and operator signatures; use the independent contract tier"
       | .quantifiedComparison .. =>
-        invalid "quantified array comparisons require exact scalar operator signatures; use the independent contract tier"
+        invalid quantifiedDescriptor
       | .row _ =>
         invalid "row constructors and comparisons require independent exact field typing; use the contract tier"
       | .array _ =>
@@ -707,6 +745,15 @@ an explicit validation error. Parameter declarations are supplied by the caller.
         invalid "named functions require exact binding and default metadata; use the independent contract tier"
       | .call name args =>
         let types ← args.mapM (inferExpr fuel schema params scopes aggregates)
+        -- jsonb_delete accepts int2 (by widening) and int4, but no int8.
+        -- A family-level integer could come from a bigint column, cast,
+        -- parameter or expression. Preserve the cheap path for integer
+        -- constants whose complete signed value establishes int4.
+        if SelectContract.builtinName name == some "jsonb_delete" then
+          if let ([_,key],[_,some type]) := (args,types) then
+            if type.base == .int && !(SelectContract.rawIntegerValue key).any
+                (fun n => SelectContract.foldedIntegerType n == .int32) then
+              invalid rangeRequiresDescriptor
         let inputs := SelectContract.scalarInputs args (← types.mapM (Option.mapM familyExact))
         match SelectContract.callSignature name inputs with
         | some result => do
@@ -1131,8 +1178,8 @@ def checkParameterUses (uses : List Parameter) : Except ValidationError Unit := 
   let numbered := uses.any (fun p => match p with | .numbered _ => true | _ => false)
   let anonymous := uses.any (fun p => match p with | .anonymous _ => true | _ => false)
   ensure (!(numbered && anonymous)) "numbered and anonymous parameters cannot be mixed"
-  ensure (uses.all (fun p => match p with | .numbered n | .anonymous n => n > 0))
-    "parameter indices must start at one"
+  ensure (!uses.contains (.numbered 0)) zeroParameter
+  ensure (!uses.contains (.anonymous 0)) "parameter indices must start at one"
   let ordinals := uses.filterMap (fun p => match p with | .anonymous n => some n | _ => none)
   ensure (ordinals == (List.range ordinals.length).map (· + 1))
     "anonymous parameter ordinals must follow source order from one without repetition"

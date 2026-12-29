@@ -93,6 +93,57 @@ private def hookTests : IO Nat := do
     | _ => throw (IO.userError "an unobserved host fact decided SET")
   return count + 6
 
+private def identityTests : IO Nat := do
+  let su := {setting "is_superuser" "bool" "off" with context := "internal"}
+  let state := {settings with
+    roles := [⟨"reader",false,false,["member"],[],[]⟩, ⟨"member",false,false,[],[],[]⟩,
+              ⟨"administrator",true,true,[],[],[]⟩],
+    entries := settings.entries ++ [su, setting "TimeZone" "string" "UTC", setting "client_encoding" "string" "UTF8"],
+    timeZones := ["UTC","ALPHA_2"]}
+  let allowed ← guc "SET ROLE member"
+  let cert ← expectOk "direct SET grant" ((SessionGucContract.check state allowed).mapError reprStr)
+  SQLean.Tests.assert (cert.output.state.entries.any fun e => e.name == "role" &&
+    e.current.display == "member" && e.current == e.onCommit && e.onRollback == e.reset) "active role images"
+  let cleared ← guc "SET LOCAL ROLE NONE"
+  let clearedCert ← expectOk "local role" ((SessionGucContract.check cert.output.state cleared).mapError reprStr)
+  SQLean.Tests.assert (clearedCert.output.state.entries.any fun e => e.name == "role" &&
+    e.current.display == "none" && e.onCommit.display == "member" && e.onRollback == e.reset) "local role images"
+  let zone ← guc "SET TIME ZONE alpha_2"
+  let observed ← expectOk "observed zone" ((SessionGucContract.check state zone).mapError reprStr)
+  SQLean.Tests.assert (observed.output.state.entries.any fun e =>
+    e.name == "TimeZone" && e.current.display == "ALPHA_2") "zone spelling"
+  let mut count := 3
+  for (sql,code) in [
+      ("SET ROLE administrator","42501"), ("SET ROLE missing","22023"),
+      ("SET SESSION AUTHORIZATION member","42501"), ("SET LOCAL SESSION AUTHORIZATION missing","22023"),
+      ("SET TIME ZONE INTERVAL (2) 'mystery_7'","22007"),
+      ("SET TIME ZONE INTERVAL 'mystery_2562047789' HOUR","22015"),
+      ("SET NAMES 'unknown_charset'","22023")] do
+    let cmd ← guc sql
+    match SessionGucContract.check state cmd with
+    | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql." ++ code) sql
+    | _ => throw (IO.userError s!"expected {code} for {sql}")
+    count := count + 1
+  let badImage := {state with entries := state.entries.map fun e =>
+    if e.name == "role" then {e with onRollback := baseValue "missing"} else e}
+  for (snapshot,cmd) in [(badImage,allowed), (settings,← guc "SET NAMES 'unknown_charset'"),
+      (settings,← guc "SET TIME ZONE INTERVAL 'mystery_7' HOUR"),
+      (state,← guc "SET TIME ZONE INTERVAL 'year_5'"),
+      (settings,← guc "SET NAMES 'LATIN1'"), ({state with timeZones := []},zone)] do
+    match SessionGucContract.check snapshot cmd with
+    | .error (.unsupported _) => pure ()
+    | _ => throw (IO.userError "unexpected session decision without the required evidence")
+    count := count + 1
+  let latin ← guc "SET NAMES 'LATIN1'"
+  let changed ← expectOk "SET NAMES" ((SessionGucContract.check state latin).mapError reprStr)
+  SQLean.Tests.assert (changed.output.state.entries.any fun e =>
+    e.name == "client_encoding" && e.current.display == "LATIN1") "encoding display"
+  let missing ← guc "SET NAMES 'unknown_charset'"
+  match SessionGucContract.check {state with phase := "failed"} missing with
+  | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql.25P02") "aborted transaction precedes decoder"
+  | _ => throw (IO.userError "expected failed session")
+  return count + 2
+
 def sessionGucTests : IO Nat := do
   for sql in ["SET userland.name TO 1, -2, 3.25, 'a'", "SET LOCAL work_mem FROM CURRENT",
       "SET TIME ZONE INTERVAL '4:10' HOUR TO MINUTE", "RESET \"Custom\".thing", "SHOW SESSION AUTHORIZATION",
@@ -144,6 +195,18 @@ def sessionGucTests : IO Nat := do
     match SessionGucContract.check context cmd with
     | .error (.invalid d) => SQLean.Tests.assert (d.code == "postgresql." ++ code) sql
     | _ => throw (IO.userError s!"expected {code} for {sql}")
-  return 29 + (← hookTests)
+  let ro := {settings with entries := setting "transaction_read_only" "bool" "on" :: settings.entries}
+  for text in ["CREATE TEMP TABLE t(i integer)", "ALTER ROLE CURRENT_USER", "GRANT missing TO reader",
+               "CREATE FUNCTION f() RETURNS integer RETURN 1"] do
+    match StatementContract.parsePostgreSQL {sessionSettings := some ro} text with
+    | .error (.typed (.contract (.invalid d))) => SQLean.Tests.assert (d.code == "postgresql.25006") text
+    | _ => throw (IO.userError text)
+  let rw := {settings with entries := setting "transaction_read_only" "bool" "off" :: settings.entries}
+  for (image,code) in [(rw,"postgresql.25001"),(ro,"postgresql.25006")] do
+    let sql := "DROP INDEX CONCURRENTLY IF EXISTS gone CASCADE"
+    match StatementContract.parsePostgreSQL {sessionSettings := some image} sql with
+    | .error (.typed (.contract (.invalid d))) => SQLean.Tests.assert (d.code == code) sql
+    | _ => throw (IO.userError sql)
+  return 35 + (← hookTests) + (← identityTests)
 
 end SQLean.Tests

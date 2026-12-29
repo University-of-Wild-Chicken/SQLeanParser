@@ -1,0 +1,42 @@
+{
+  "assuranceChecks": 376,
+  "binarySha256": "6a5c6a3b866e8a3dcff2927bf0859f64f5dec9342d2a23e1ac95194ff5d58e96",
+  "counts": {
+    "00000": 40,
+    "0A000": 1,
+    "2BP01": 19,
+    "3F000": 5,
+    "42501": 11,
+    "42704": 1,
+    "42725": 2,
+    "42809": 8,
+    "42883": 2,
+    "42P17": 4,
+    "XX000": 1
+  },
+  "forms": 188,
+  "nativeSha256": "66416f2fa1f211e05a16f17cdf6645aed451e0cbc6d1db3926e67f3023c6157c",
+  "obligations": 92,
+  "parseOnlyPairs": 1,
+  "passiveConcurrentPairs": 2,
+  "postgresql": "16.15",
+  "priorSha256": "ddeb17605661c8b1ca6a43e1f05204153b1a9177e0eb60bdc2358341a5e89e24",
+  "reviewedSha256": "f47e646a9129198e01375788ec8106246242fbfca45ce6abaaa4d6a4d5aaf38a",
+  "rules": {
+    "cast": 10,
+    "drop-collation": 2,
+    "drop-extension": 3,
+    "inferred-call": 1,
+    "namespace": 1,
+    "object-lookup": 40,
+    "owner": 16,
+    "registration": 2,
+    "relation-lookup": 12,
+    "shared-comment": 4,
+    "skipped": 1,
+    "type-and-array-owner": 2
+  },
+  "statements": 94,
+  "suppliedChecks": 188,
+  "unchanged": 10
+}

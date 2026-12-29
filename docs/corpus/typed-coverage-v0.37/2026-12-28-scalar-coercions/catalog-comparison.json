@@ -1,0 +1,113 @@
+{
+  "binarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "differentRenderedAst": [
+    "ebb67914dab8a1c2ff141f593b5088191e7105d5b33eac0c692ed9f9380c59ec",
+    "abcb532b6a1fb805f5bb12df8e5b4216a3eee173b330cfa89d16ed40d7715a91",
+    "b8a8995411286a6ce0a6ce97ccce3b3652a0c109de910c6231551974531c698c"
+  ],
+  "distinctFullyResolved": 0,
+  "distinctPending": 0,
+  "distinctPriorPending": 0,
+  "distinctResolved": 0,
+  "excluded": 18,
+  "indexSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "inputsSha256": "c771cb6bb7ff691806ea164c7f1114b8c802a09e2618c04cc09e0ab681a7b171",
+  "priorBinarySha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7",
+  "profiles": {
+    "explicit": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1673,
+          "valid": 1128
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1673,
+          "valid": 1128
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "evidenceChanges": [
+        {
+          "priorReportSha256": "b78446a3059a7b432f86fa2a5b58c47253faeb342019f9e7cb19b1f81b884fdf",
+          "reportSha256": "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f",
+          "sqlSha256": "9e3ec15f295b43732b4a9558c6cf705958971658682f630c0d8b4b1abccd6f32",
+          "sqlstate": "42725"
+        },
+        {
+          "priorReportSha256": "ede40162a8297b5251daba483c9f1503ba717e2b82c7897d0165c74f0c7ea05d",
+          "reportSha256": "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f",
+          "sqlSha256": "ec0e71b4225ac96efa373a84925a5d282aa55af74be338b685b7fbc00ccafa8e",
+          "sqlstate": "42725"
+        }
+      ],
+      "priorReportsSha256": "6ed1487cb9953d314c8803edba086443a1a5fd311306549aed3f4df2489d7682",
+      "reportsSha256": "de92d42e24300fbfe49df1e1cae0d8d009f4e3c849055abe302c0cda256966a2",
+      "resolved": {
+        "body": {},
+        "outer": {}
+      }
+    },
+    "fresh": {
+      "after": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1636,
+          "valid": 1165
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "before": {
+        "bodies": {
+          "invalid": 16,
+          "valid": 11
+        },
+        "outer": {
+          "invalid": 1636,
+          "valid": 1165
+        },
+        "pending": {},
+        "pendingBodies": {}
+      },
+      "evidenceChanges": [
+        {
+          "priorReportSha256": "86a45aa51214fa53d1642db5abb403713e9697c594f44d91591a6d9c0e89759c",
+          "reportSha256": "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f",
+          "sqlSha256": "9e3ec15f295b43732b4a9558c6cf705958971658682f630c0d8b4b1abccd6f32",
+          "sqlstate": "42725"
+        },
+        {
+          "priorReportSha256": "86a45aa51214fa53d1642db5abb403713e9697c594f44d91591a6d9c0e89759c",
+          "reportSha256": "e7d56a4298dabfbe6ed4e431fcf38d8889bcd472e97a2613eed64641a8d9cc2f",
+          "sqlSha256": "ec0e71b4225ac96efa373a84925a5d282aa55af74be338b685b7fbc00ccafa8e",
+          "sqlstate": "42725"
+        }
+      ],
+      "priorReportsSha256": "a4ffdbeeee772a661bcc538c56f347152cddfaf4099410ddb28af3d8de0a4ad5",
+      "reportsSha256": "69a8a74857ee4c473c0819865c825a5ca458dd6d1452e12ee96cc3fa63e2e202",
+      "resolved": {
+        "body": {},
+        "outer": {}
+      }
+    }
+  },
+  "syntaxSha256": "126a24066f4c81a14158d6bd15f406891d997d9d9b2cb003558330a3ec9f4544",
+  "typed": 2801,
+  "typedSqlSha256": "915f157d5fe7e6e3b0a23d3532cbdf0268f4d87ccfd15adca746bc037f3162a5"
+}

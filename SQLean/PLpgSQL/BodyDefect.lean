@@ -42,7 +42,7 @@ inductive ReturnsInteger : PLProgram → Prop where
 refcursor declaration never binds a query to the FOR cursor. -/
 inductive Derives : List RoutineArgument → RoutineResult → PLProgram → Issue → Prop where
   | cursor (blocked : ∀ c : CompileContext, c.cursors.lookup n = none →
-        c.writable ⟨.boundCursor n true [],""⟩ = false) : Derives [] .voidFunction
+        c.writable ⟨.boundCursor ⟨none,n⟩ true [],""⟩ = false) : Derives [] .voidFunction
       (.declared [.scalar ⟨n,⟨.named none "refcursor",[]⟩,false,false,none⟩]
         (.forCursor none dst n body .done []) .done) .unboundCursor
   | missing (fallthrough : alwaysReturns .done = false) :

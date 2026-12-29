@@ -1,0 +1,5382 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"probe\" OPTIONS (\"opt\" 'first', \"x\" 'second');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "opt",
+              "value": "first"
+            }
+          },
+          {
+            "add": {
+              "name": "x",
+              "value": "second"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "opt",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "x",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "probe"
+      },
+      "index": 40000,
+      "native": {
+        "denied": "42501",
+        "occupied": "42710",
+        "owner": "00000",
+        "usage": "42710"
+      },
+      "sql": "CREATE USER MAPPING FOR CURRENT_USER SERVER probe OPTIONS (opt 'first', x 'second')"
+    },
+    {
+      "canonical": "CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER \"probe\" OPTIONS (\"opt\" 'a', \"opt\" 'b');",
+      "command": {
+        "ifNotExists": true,
+        "options": [
+          {
+            "add": {
+              "name": "opt",
+              "value": "a"
+            }
+          },
+          {
+            "add": {
+              "name": "opt",
+              "value": "b"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "opt",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "opt",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "skip",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "probe"
+      },
+      "index": 40001,
+      "native": {
+        "denied": "42501",
+        "occupied": "00000",
+        "owner": "42710",
+        "usage": "42501"
+      },
+      "sql": "CREATE USER MAPPING IF NOT EXISTS FOR PUBLIC SERVER probe OPTIONS (opt 'a', opt 'b')"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"probe\" OPTIONS (DROP \"opt\", ADD \"opt\" 'z', SET \"opt\" 'new');",
+      "command": {
+        "options": [
+          {
+            "drop": {
+              "name": "opt"
+            }
+          },
+          {
+            "explicitAdd": {
+              "name": "opt",
+              "value": "z"
+            }
+          },
+          {
+            "set": {
+              "name": "opt",
+              "value": "new"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "opt",
+            "requiresPresent": true
+          },
+          {
+            "edit": "add",
+            "key": "opt",
+            "requiresPresent": false,
+            "valueFrom": 1
+          },
+          {
+            "edit": "set",
+            "key": "opt",
+            "requiresPresent": true,
+            "valueFrom": 2
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "probe"
+      },
+      "index": 40002,
+      "native": {
+        "denied": "42501",
+        "occupied": "00000",
+        "owner": "42704",
+        "usage": "00000"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER probe OPTIONS (DROP opt, ADD opt 'z', SET opt 'new')"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR PUBLIC SERVER \"probe\";",
+      "command": {
+        "ifExists": true,
+        "role": "publicRole",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "probe"
+      },
+      "index": 40003,
+      "native": {
+        "denied": "42501",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR PUBLIC SERVER probe"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR SESSION_USER SERVER \"probe\";",
+      "command": {
+        "ifExists": true,
+        "role": "sessionUser",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "SESSION_USER",
+        "server": "probe"
+      },
+      "index": 40004,
+      "native": {
+        "denied": "42501",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR SESSION_USER SERVER probe"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"missing_role\" SERVER \"probe\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "missing_role"
+          }
+        },
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "missing_role"
+        },
+        "server": "probe"
+      },
+      "index": 40005,
+      "native": {
+        "denied": "00000",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR missing_role SERVER probe"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR CURRENT_ROLE SERVER \"probe\";",
+      "command": {
+        "ifExists": true,
+        "role": "currentRole",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "probe"
+      },
+      "index": 40006,
+      "native": {
+        "denied": "42501",
+        "occupied": "00000",
+        "owner": "00000",
+        "usage": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR CURRENT_ROLE SERVER probe"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"probe\" OPTIONS (DROP \"absent\");",
+      "command": {
+        "options": [
+          {
+            "drop": {
+              "name": "absent"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "absent",
+            "requiresPresent": true
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "probe"
+      },
+      "index": 40007,
+      "native": {
+        "denied": "42501",
+        "occupied": "42704",
+        "owner": "42704",
+        "usage": "42501"
+      },
+      "sql": "ALTER USER MAPPING FOR PUBLIC SERVER probe OPTIONS (DROP absent)"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"probe\" OPTIONS (\"v\" 'text');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "v",
+              "value": "text"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "v",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "probe"
+      },
+      "index": 40008,
+      "native": {
+        "denied": "42501",
+        "occupied": "42710",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "CREATE USER MAPPING FOR PUBLIC SERVER probe OPTIONS (v 'text')"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"probe\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "probe"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "probe"
+      },
+      "index": 40010,
+      "native": {
+        "denied": "42501",
+        "occupied": "42710",
+        "owner": "00000",
+        "usage": "42501"
+      },
+      "sql": "CREATE USER MAPPING FOR \"public\" SERVER probe"
+    }
+  ],
+  "nativeSha256": "d1d30843587bf29f697801f5aa0a180b645e04746aabd40b94d15b5cd2b8098d",
+  "pairSha256": "a0f3433c3e8a98ea7845121ce139868229b81ad7934f3e0e4b2bd3786c7ab72e",
+  "parserSha256": "0acbdffa90db0829357d782cf0ce100a14fc3fce86795317e3dafa1c894a3d9b",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER USER MAPPING FOR \"Public\" SERVER \"sv8\" OPTIONS (SET \"user\" '\"Public\"_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "\"Public\"_alt"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "Public"
+          }
+        },
+        "server": "sv8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "Public"
+        },
+        "server": "sv8"
+      },
+      "index": 2202,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR \"Public\" SERVER sv8\n OPTIONS (SET user '\"Public\"_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"current_user\" SERVER \"sv2\" OPTIONS (SET \"user\" '\"current_user\"_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "\"current_user\"_alt"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "current_user"
+          }
+        },
+        "server": "sv2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "current_user"
+        },
+        "server": "sv2"
+      },
+      "index": 2203,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR \"current_user\" SERVER sv2\n OPTIONS (SET user '\"current_user\"_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"user\" SERVER \"sv5\" OPTIONS (SET \"user\" '\"user\"_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "\"user\"_alt"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "user"
+          }
+        },
+        "server": "sv5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "user"
+        },
+        "server": "sv5"
+      },
+      "index": 2204,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR \"user\" SERVER sv5\n OPTIONS (SET user '\"user\"_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_ROLE SERVER \"sv3\" OPTIONS (SET \"user\" 'CURRENT_ROLE_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "CURRENT_ROLE_alt"
+            }
+          }
+        ],
+        "role": "currentRole",
+        "server": "sv3"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv3"
+      },
+      "index": 2205,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_ROLE SERVER sv3\n OPTIONS (SET user 'CURRENT_ROLE_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback\" OPTIONS (ADD \"user\" 'no such user');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "user",
+              "value": "no such user"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback"
+      },
+      "index": 2206,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback\n  OPTIONS (ADD user 'no such user');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback\" OPTIONS (DROP \"user\");",
+      "command": {
+        "options": [
+          {
+            "drop": {
+              "name": "user"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "user",
+            "requiresPresent": true
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback"
+      },
+      "index": 2207,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback\n  OPTIONS (DROP user);"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\" OPTIONS (ADD \"password\" 'dummypw');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "password",
+              "value": "dummypw"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "password",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 2208,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback_nopw OPTIONS (ADD password 'dummypw');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\" OPTIONS (ADD \"password_required\" 'false');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "password_required",
+              "value": "false"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "password_required",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 2209,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback_nopw OPTIONS (ADD password_required 'false');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\" OPTIONS (ADD \"sslcert\" 'foo.crt');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "sslcert",
+              "value": "foo.crt"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "sslcert",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 2210,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback_nopw OPTIONS (ADD sslcert 'foo.crt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\" OPTIONS (ADD \"sslkey\" 'foo.key');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "sslkey",
+              "value": "foo.key"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "sslkey",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 2211,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback_nopw OPTIONS (ADD sslkey 'foo.key');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\" OPTIONS (SET \"password_required\" 'true');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "password_required",
+              "value": "true"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "password_required",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 2212,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER loopback_nopw OPTIONS (SET password_required 'true');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"sv1\" OPTIONS (SET \"user\" 'CURRENT_USER_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "CURRENT_USER_alt"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "sv1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv1"
+      },
+      "index": 2213,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR CURRENT_USER SERVER sv1\n OPTIONS (SET user 'CURRENT_USER_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"sv7\" OPTIONS (SET \"user\" 'public_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "public_alt"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "sv7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "sv7"
+      },
+      "index": 2214,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR PUBLIC SERVER sv7\n OPTIONS (SET user 'public_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR SESSION_USER SERVER \"sv6\" OPTIONS (SET \"user\" 'SESSION_USER_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "SESSION_USER_alt"
+            }
+          }
+        ],
+        "role": "sessionUser",
+        "server": "sv6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "SESSION_USER",
+        "server": "sv6"
+      },
+      "index": 2215,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR SESSION_USER SERVER sv6\n OPTIONS (SET user 'SESSION_USER_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"sv4\" OPTIONS (SET \"user\" 'USER_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "USER_alt"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "sv4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv4"
+      },
+      "index": 2216,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR USER SERVER sv4\n OPTIONS (SET user 'USER_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"s5\" OPTIONS (ADD \"modified\" '1');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "modified",
+              "value": "1"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "s5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "modified",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "s5"
+      },
+      "index": 2217,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR current_user SERVER s5 OPTIONS (ADD modified '1');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"s8\" OPTIONS (DROP \"user\", SET \"password\" 'public');",
+      "command": {
+        "options": [
+          {
+            "drop": {
+              "name": "user"
+            }
+          },
+          {
+            "set": {
+              "name": "password",
+              "value": "public"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "s8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "user",
+            "requiresPresent": true
+          },
+          {
+            "edit": "set",
+            "key": "password",
+            "requiresPresent": true,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "s8"
+      },
+      "index": 2218,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR current_user SERVER s8 OPTIONS (DROP user, SET password 'public');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"s8\" OPTIONS (\"username\" 'test');",
+      "command": {
+        "options": [
+          {
+            "add": {
+              "name": "username",
+              "value": "test"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "s8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "username",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "s8"
+      },
+      "index": 2219,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR current_user SERVER s8 OPTIONS (username 'test');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"nonexistent\" SERVER \"sv10\" OPTIONS (SET \"user\" 'nonexistent_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "nonexistent_alt"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "nonexistent"
+          }
+        },
+        "server": "sv10"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "nonexistent"
+        },
+        "server": "sv10"
+      },
+      "index": 2220,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR nonexistent SERVER sv10\n OPTIONS (SET user 'nonexistent_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"s4\" OPTIONS (ADD \"modified\" '1');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "modified",
+              "value": "1"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "modified",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "s4"
+      },
+      "index": 2221,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER s4 OPTIONS (ADD modified '1');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"s5\" OPTIONS (\"gotcha\" 'true');",
+      "command": {
+        "options": [
+          {
+            "add": {
+              "name": "gotcha",
+              "value": "true"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "s5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "gotcha",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "s5"
+      },
+      "index": 2222,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER s5 OPTIONS (gotcha 'true');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"t1\" OPTIONS (ADD \"modified\" '1');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "modified",
+              "value": "1"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "t1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "modified",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "t1"
+      },
+      "index": 2223,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER t1 OPTIONS (ADD modified '1');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"testserver1\" OPTIONS (ADD \"sslkey\" 'value', ADD \"sslcert\" 'value');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "sslkey",
+              "value": "value"
+            }
+          },
+          {
+            "explicitAdd": {
+              "name": "sslcert",
+              "value": "value"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "testserver1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "sslkey",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "sslcert",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "testserver1"
+      },
+      "index": 2224,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER testserver1\n\tOPTIONS (ADD sslkey 'value', ADD sslcert 'value');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"testserver1\" OPTIONS (ADD \"sslmode\" 'require');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "sslmode",
+              "value": "require"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "testserver1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "sslmode",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "testserver1"
+      },
+      "index": 2225,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER testserver1\n\tOPTIONS (ADD sslmode 'require');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"testserver1\" OPTIONS (ADD \"sslpassword\" 'dummy');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "sslpassword",
+              "value": "dummy"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "testserver1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "sslpassword",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "testserver1"
+      },
+      "index": 2226,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER testserver1\n\tOPTIONS (ADD sslpassword 'dummy');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR PUBLIC SERVER \"testserver1\" OPTIONS (DROP \"user\", DROP \"password\");",
+      "command": {
+        "options": [
+          {
+            "drop": {
+              "name": "user"
+            }
+          },
+          {
+            "drop": {
+              "name": "password"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "testserver1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "user",
+            "requiresPresent": true
+          },
+          {
+            "edit": "drop",
+            "key": "password",
+            "requiresPresent": true
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "testserver1"
+      },
+      "index": 2227,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR public SERVER testserver1\n\tOPTIONS (DROP user, DROP password);"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"regress_nosuper\" SERVER \"loopback_nopw\" OPTIONS (ADD \"password_required\" 'false');",
+      "command": {
+        "options": [
+          {
+            "explicitAdd": {
+              "name": "password_required",
+              "value": "false"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_nosuper"
+          }
+        },
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "password_required",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_nosuper"
+        },
+        "server": "loopback_nopw"
+      },
+      "index": 2228,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR regress_nosuper SERVER loopback_nopw OPTIONS (ADD password_required 'false');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"regress_test_missing_role\" SERVER \"s4\" OPTIONS (\"gotcha\" 'true');",
+      "command": {
+        "options": [
+          {
+            "add": {
+              "name": "gotcha",
+              "value": "true"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_test_missing_role"
+          }
+        },
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "gotcha",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_test_missing_role"
+        },
+        "server": "s4"
+      },
+      "index": 2229,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR regress_test_missing_role SERVER s4 OPTIONS (gotcha 'true');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"regress_test_role\" SERVER \"s6\" OPTIONS (DROP \"username\");",
+      "command": {
+        "options": [
+          {
+            "drop": {
+              "name": "username"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_test_role"
+          }
+        },
+        "server": "s6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "drop",
+            "key": "username",
+            "requiresPresent": true
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_test_role"
+        },
+        "server": "s6"
+      },
+      "index": 2230,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR regress_test_role SERVER s6 OPTIONS (DROP username);"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"regress_test_role\" SERVER \"s6\" OPTIONS (\"gotcha\" 'true');",
+      "command": {
+        "options": [
+          {
+            "add": {
+              "name": "gotcha",
+              "value": "true"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_test_role"
+          }
+        },
+        "server": "s6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "gotcha",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_test_role"
+        },
+        "server": "s6"
+      },
+      "index": 2231,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR regress_test_role SERVER s6 OPTIONS (gotcha 'true');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR \"regress_testrolx\" SERVER \"sv9\" OPTIONS (SET \"user\" 'regress_testrolx_alt');",
+      "command": {
+        "options": [
+          {
+            "set": {
+              "name": "user",
+              "value": "regress_testrolx_alt"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_testrolx"
+          }
+        },
+        "server": "sv9"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "set",
+            "key": "user",
+            "requiresPresent": true,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_testrolx"
+        },
+        "server": "sv9"
+      },
+      "index": 2232,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "42704",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR regress_testrolx SERVER sv9\n OPTIONS (SET user 'regress_testrolx_alt');"
+    },
+    {
+      "canonical": "ALTER USER MAPPING FOR CURRENT_USER SERVER \"ss4\" OPTIONS (\"gotcha\" 'true');",
+      "command": {
+        "options": [
+          {
+            "add": {
+              "name": "gotcha",
+              "value": "true"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "ss4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "gotcha",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "update",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "update",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "ss4"
+      },
+      "index": 2233,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "ALTER USER MAPPING FOR user SERVER ss4 OPTIONS (gotcha 'true');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"Public\" SERVER \"sv8\" OPTIONS (\"user\" '\"Public\"');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "\"Public\""
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "Public"
+          }
+        },
+        "server": "sv8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "Public"
+        },
+        "server": "sv8"
+      },
+      "index": 7892,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR \"Public\" SERVER sv8 OPTIONS (user '\"Public\"');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"current_user\" SERVER \"sv2\" OPTIONS (\"user\" '\"current_user\"');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "\"current_user\""
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "current_user"
+          }
+        },
+        "server": "sv2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "current_user"
+        },
+        "server": "sv2"
+      },
+      "index": 7893,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR \"current_user\" SERVER sv2 OPTIONS (user '\"current_user\"');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"user\" SERVER \"sv5\" OPTIONS (\"user\" '\"USER\"');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "\"USER\""
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "user"
+          }
+        },
+        "server": "sv5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "user"
+        },
+        "server": "sv5"
+      },
+      "index": 7894,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR \"user\" SERVER sv5 OPTIONS (user '\"USER\"');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_ROLE SERVER \"sv3\" OPTIONS (\"user\" 'CURRENT_ROLE');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "CURRENT_ROLE"
+            }
+          }
+        ],
+        "role": "currentRole",
+        "server": "sv3"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "sv3"
+      },
+      "index": 7895,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR CURRENT_ROLE SERVER sv3 OPTIONS (user 'CURRENT_ROLE');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"loopback2\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "loopback2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "loopback2"
+      },
+      "index": 7896,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR CURRENT_USER SERVER loopback2;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"loopback\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "loopback"
+      },
+      "index": 7897,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR CURRENT_USER SERVER loopback;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 7898,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR CURRENT_USER SERVER loopback_nopw;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"sv1\" OPTIONS (\"user\" 'CURRENT_USER');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "CURRENT_USER"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "sv1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "sv1"
+      },
+      "index": 7899,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR CURRENT_USER SERVER sv1 OPTIONS (user 'CURRENT_USER');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"sv7\" OPTIONS (\"user\" 'PUBLIC');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "PUBLIC"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "sv7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "sv7"
+      },
+      "index": 7900,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR PUBLIC SERVER sv7 OPTIONS (user 'PUBLIC');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR SESSION_USER SERVER \"sv6\" OPTIONS (\"user\" 'SESSION_USER');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "SESSION_USER"
+            }
+          }
+        ],
+        "role": "sessionUser",
+        "server": "sv6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "SESSION_USER",
+        "server": "sv6"
+      },
+      "index": 7901,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR SESSION_USER SERVER sv6 OPTIONS (user 'SESSION_USER');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"sv4\" OPTIONS (\"user\" 'USER');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "USER"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "sv4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "sv4"
+      },
+      "index": 7902,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR USER SERVER sv4 OPTIONS (user 'USER');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s1\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s1"
+      },
+      "index": 7903,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s1;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s3\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s3"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s3"
+      },
+      "index": 7904,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s3;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s4\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s4"
+      },
+      "index": 7905,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s4;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s5\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s5"
+      },
+      "index": 7906,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s5;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s6\" OPTIONS (\"username\" 'test');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "username",
+              "value": "test"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "s6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "username",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s6"
+      },
+      "index": 7907,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s6 OPTIONS (username 'test');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s7\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s7"
+      },
+      "index": 7908,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s7;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s9\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s9"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s9"
+      },
+      "index": 7909,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER s9;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"t1\" OPTIONS (\"username\" 'bob', \"password\" 'boo');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "username",
+              "value": "bob"
+            }
+          },
+          {
+            "add": {
+              "name": "password",
+              "value": "boo"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "t1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "username",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "password",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "t1"
+      },
+      "index": 7910,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR current_user SERVER t1 OPTIONS (username 'bob', password 'boo');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"nonexistent\" SERVER \"sv10\" OPTIONS (\"user\" 'nonexistent');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "nonexistent"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "nonexistent"
+          }
+        },
+        "server": "sv10"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "nonexistent"
+        },
+        "server": "sv10"
+      },
+      "index": 7911,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR nonexistent SERVER sv10 OPTIONS (user 'nonexistent');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"fdtest\" OPTIONS (\"server\" 'localhost');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "server",
+              "value": "localhost"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "fdtest"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "server",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "fdtest"
+      },
+      "index": 7912,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER fdtest\n  OPTIONS (server 'localhost');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"file_server\" OPTIONS (\"force_not_null\" '*');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "force_not_null",
+              "value": "*"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "file_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "force_not_null",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "file_server"
+      },
+      "index": 7914,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER file_server OPTIONS (force_not_null '*');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"file_server\" OPTIONS (\"force_null\" '*');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "force_null",
+              "value": "*"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "file_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "force_null",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "file_server"
+      },
+      "index": 7915,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER file_server OPTIONS (force_null '*');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"loopback3\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "loopback3"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "loopback3"
+      },
+      "index": 7916,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER loopback3;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"loopback_nopw\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "loopback_nopw"
+      },
+      "index": 7917,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER loopback_nopw;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"s10\" OPTIONS (\"user\" 'secret');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "secret"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "s10"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "s10"
+      },
+      "index": 7918,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER s10 OPTIONS (user 'secret');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"s4\" OPTIONS (\"this mapping\" 'is public');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "this mapping",
+              "value": "is public"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "this mapping",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "s4"
+      },
+      "index": 7919,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER s4 OPTIONS (\"this mapping\" 'is public');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"s4\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "s4"
+      },
+      "index": 7920,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER s4;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"s6\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "s6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "s6"
+      },
+      "index": 7921,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER s6;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"s8\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "s8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "s8"
+      },
+      "index": 7922,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER s8;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"s9\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "s9"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "s9"
+      },
+      "index": 7923,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER s9;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"t1\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "publicRole",
+        "server": "t1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "t1"
+      },
+      "index": 7924,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER t1;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR PUBLIC SERVER \"testserver1\" OPTIONS (\"user\" 'value', \"password\" 'value');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "value"
+            }
+          },
+          {
+            "add": {
+              "name": "password",
+              "value": "value"
+            }
+          }
+        ],
+        "role": "publicRole",
+        "server": "testserver1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "password",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "PUBLIC",
+        "server": "testserver1"
+      },
+      "index": 7925,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR public SERVER testserver1\n\tOPTIONS (user 'value', password 'value');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_addr_user\" SERVER \"integer\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_addr_user"
+          }
+        },
+        "server": "integer"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_addr_user"
+        },
+        "server": "integer"
+      },
+      "index": 7926,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_addr_user SERVER \"integer\";"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_file_fdw_superuser\" SERVER \"file_server\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_file_fdw_superuser"
+          }
+        },
+        "server": "file_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_file_fdw_superuser"
+        },
+        "server": "file_server"
+      },
+      "index": 7927,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_file_fdw_superuser SERVER file_server;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_file_fdw_user\" SERVER \"file_server\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_file_fdw_user"
+          }
+        },
+        "server": "file_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_file_fdw_user"
+        },
+        "server": "file_server"
+      },
+      "index": 7928,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_file_fdw_user SERVER file_server;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_multi_conn_user1\" SERVER \"loopback\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_multi_conn_user1"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_multi_conn_user1"
+        },
+        "server": "loopback"
+      },
+      "index": 7929,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_multi_conn_user1 SERVER loopback;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_multi_conn_user2\" SERVER \"loopback\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_multi_conn_user2"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_multi_conn_user2"
+        },
+        "server": "loopback"
+      },
+      "index": 7930,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_multi_conn_user2 SERVER loopback;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_no_priv_user\" SERVER \"file_server\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_no_priv_user"
+          }
+        },
+        "server": "file_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_no_priv_user"
+        },
+        "server": "file_server"
+      },
+      "index": 7931,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_no_priv_user SERVER file_server;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_test_missing_role\" SERVER \"s1\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_test_missing_role"
+          }
+        },
+        "server": "s1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_test_missing_role"
+        },
+        "server": "s1"
+      },
+      "index": 7932,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_test_missing_role SERVER s1;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_testrolx\" SERVER \"sv9\" OPTIONS (\"user\" 'regress_testrolx');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "regress_testrolx"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_testrolx"
+          }
+        },
+        "server": "sv9"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_testrolx"
+        },
+        "server": "sv9"
+      },
+      "index": 7933,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_testrolx SERVER sv9 OPTIONS (user 'regress_testrolx');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_unprivileged_role\" SERVER \"s10\" OPTIONS (\"user\" 'secret');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "secret"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_unprivileged_role"
+          }
+        },
+        "server": "s10"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_unprivileged_role"
+        },
+        "server": "s10"
+      },
+      "index": 7934,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_unprivileged_role SERVER s10 OPTIONS (user 'secret');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_view_owner\" SERVER \"loopback\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_view_owner"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_view_owner"
+        },
+        "server": "loopback"
+      },
+      "index": 7935,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_view_owner SERVER loopback;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_view_owner_another\" SERVER \"loopback\" OPTIONS (\"password_required\" 'false');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "password_required",
+              "value": "false"
+            }
+          }
+        ],
+        "role": {
+          "named": {
+            "name": "regress_view_owner_another"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "password_required",
+            "requiresPresent": false,
+            "valueFrom": 0
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_view_owner_another"
+        },
+        "server": "loopback"
+      },
+      "index": 7936,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR regress_view_owner_another SERVER loopback OPTIONS (password_required 'false');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s4\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": "currentUser",
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s4"
+      },
+      "index": 7937,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR user SERVER s4;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s8\" OPTIONS (\"user\" 'test', \"password\" 'secret');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "user",
+              "value": "test"
+            }
+          },
+          {
+            "add": {
+              "name": "password",
+              "value": "secret"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "s8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "user",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "password",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s8"
+      },
+      "index": 7938,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR user SERVER s8 OPTIONS (user 'test', password 'secret');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR CURRENT_USER SERVER \"s8\" OPTIONS (\"username\" 'test', \"password\" 'secret');",
+      "command": {
+        "ifNotExists": false,
+        "options": [
+          {
+            "add": {
+              "name": "username",
+              "value": "test"
+            }
+          },
+          {
+            "add": {
+              "name": "password",
+              "value": "secret"
+            }
+          }
+        ],
+        "role": "currentUser",
+        "server": "s8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [
+          {
+            "edit": "add",
+            "key": "username",
+            "requiresPresent": false,
+            "valueFrom": 0
+          },
+          {
+            "edit": "add",
+            "key": "password",
+            "requiresPresent": false,
+            "valueFrom": 1
+          }
+        ],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s8"
+      },
+      "index": 7939,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING FOR user SERVER s8 OPTIONS (username 'test', password 'secret');"
+    },
+    {
+      "canonical": "CREATE USER MAPPING IF NOT EXISTS FOR CURRENT_USER SERVER \"s1\";",
+      "command": {
+        "ifNotExists": true,
+        "options": [],
+        "role": "currentUser",
+        "server": "s1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "skip",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": "CURRENT_USER",
+        "server": "s1"
+      },
+      "index": 7940,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "CREATE USER MAPPING IF NOT EXISTS FOR current_user SERVER s1;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"Public\" SERVER \"sv8\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "Public"
+          }
+        },
+        "server": "sv8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "Public"
+        },
+        "server": "sv8"
+      },
+      "index": 10331,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR \"Public\" SERVER sv8;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"current_user\" SERVER \"sv2\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "current_user"
+          }
+        },
+        "server": "sv2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "current_user"
+        },
+        "server": "sv2"
+      },
+      "index": 10332,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR \"current_user\" SERVER sv2;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"user\" SERVER \"sv5\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "user"
+          }
+        },
+        "server": "sv5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "user"
+        },
+        "server": "sv5"
+      },
+      "index": 10333,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR \"user\" SERVER sv5;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR CURRENT_ROLE SERVER \"sv3\";",
+      "command": {
+        "ifExists": false,
+        "role": "currentRole",
+        "server": "sv3"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv3"
+      },
+      "index": 10334,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR CURRENT_ROLE SERVER sv3;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR CURRENT_USER SERVER \"loopback_nopw\";",
+      "command": {
+        "ifExists": false,
+        "role": "currentUser",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "loopback_nopw"
+      },
+      "index": 10335,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR CURRENT_USER SERVER loopback_nopw;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR CURRENT_USER SERVER \"sv1\";",
+      "command": {
+        "ifExists": false,
+        "role": "currentUser",
+        "server": "sv1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv1"
+      },
+      "index": 10336,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR CURRENT_USER SERVER sv1;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR PUBLIC SERVER \"sv7\";",
+      "command": {
+        "ifExists": false,
+        "role": "publicRole",
+        "server": "sv7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "sv7"
+      },
+      "index": 10337,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR PUBLIC SERVER sv7;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR SESSION_USER SERVER \"sv6\";",
+      "command": {
+        "ifExists": false,
+        "role": "sessionUser",
+        "server": "sv6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "SESSION_USER",
+        "server": "sv6"
+      },
+      "index": 10338,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR SESSION_USER SERVER sv6;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR CURRENT_USER SERVER \"sv4\";",
+      "command": {
+        "ifExists": false,
+        "role": "currentUser",
+        "server": "sv4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv4"
+      },
+      "index": 10339,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR USER SERVER sv4;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR CURRENT_USER SERVER \"t1\";",
+      "command": {
+        "ifExists": false,
+        "role": "currentUser",
+        "server": "t1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "t1"
+      },
+      "index": 10340,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR current_user SERVER t1;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"nonexistent\" SERVER \"sv10\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "nonexistent"
+          }
+        },
+        "server": "sv10"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "nonexistent"
+        },
+        "server": "sv10"
+      },
+      "index": 10341,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR nonexistent SERVER sv10;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR PUBLIC SERVER \"fdtest\";",
+      "command": {
+        "ifExists": false,
+        "role": "publicRole",
+        "server": "fdtest"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "fdtest"
+      },
+      "index": 10342,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR public SERVER fdtest;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR PUBLIC SERVER \"loopback_nopw\";",
+      "command": {
+        "ifExists": false,
+        "role": "publicRole",
+        "server": "loopback_nopw"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "loopback_nopw"
+      },
+      "index": 10343,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR public SERVER loopback_nopw;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR PUBLIC SERVER \"s4\";",
+      "command": {
+        "ifExists": false,
+        "role": "publicRole",
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "s4"
+      },
+      "index": 10344,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR public SERVER s4;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR PUBLIC SERVER \"s7\";",
+      "command": {
+        "ifExists": false,
+        "role": "publicRole",
+        "server": "s7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "s7"
+      },
+      "index": 10345,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR public SERVER s7;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR PUBLIC SERVER \"s8\";",
+      "command": {
+        "ifExists": false,
+        "role": "publicRole",
+        "server": "s8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "s8"
+      },
+      "index": 10346,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR public SERVER s8;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_file_fdw_user\" SERVER \"file_server\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_file_fdw_user"
+          }
+        },
+        "server": "file_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_file_fdw_user"
+        },
+        "server": "file_server"
+      },
+      "index": 10347,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_file_fdw_user SERVER file_server;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_multi_conn_user1\" SERVER \"loopback\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_multi_conn_user1"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_multi_conn_user1"
+        },
+        "server": "loopback"
+      },
+      "index": 10348,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_multi_conn_user1 SERVER loopback;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_multi_conn_user2\" SERVER \"loopback\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_multi_conn_user2"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_multi_conn_user2"
+        },
+        "server": "loopback"
+      },
+      "index": 10349,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_multi_conn_user2 SERVER loopback;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_test_missing_role\" SERVER \"s4\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_test_missing_role"
+          }
+        },
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_test_missing_role"
+        },
+        "server": "s4"
+      },
+      "index": 10350,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_test_missing_role SERVER s4;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_test_role\" SERVER \"s6\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_test_role"
+          }
+        },
+        "server": "s6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_test_role"
+        },
+        "server": "s6"
+      },
+      "index": 10351,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_test_role SERVER s6;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_testrolx\" SERVER \"sv9\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_testrolx"
+          }
+        },
+        "server": "sv9"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_testrolx"
+        },
+        "server": "sv9"
+      },
+      "index": 10352,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_testrolx SERVER sv9;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR \"regress_view_owner_another\" SERVER \"loopback\";",
+      "command": {
+        "ifExists": false,
+        "role": {
+          "named": {
+            "name": "regress_view_owner_another"
+          }
+        },
+        "server": "loopback"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_view_owner_another"
+        },
+        "server": "loopback"
+      },
+      "index": 10353,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR regress_view_owner_another SERVER loopback;"
+    },
+    {
+      "canonical": "DROP USER MAPPING FOR CURRENT_USER SERVER \"ss4\";",
+      "command": {
+        "ifExists": false,
+        "role": "currentUser",
+        "server": "ss4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "42704",
+        "missingRoleOrServer": "42704",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "ss4"
+      },
+      "index": 10354,
+      "native": {
+        "empty": "42704",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "42704"
+      },
+      "sql": "DROP USER MAPPING FOR user SERVER ss4;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"Public\" SERVER \"sv8\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "Public"
+          }
+        },
+        "server": "sv8"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "Public"
+        },
+        "server": "sv8"
+      },
+      "index": 10355,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR \"Public\" SERVER sv8;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"current_user\" SERVER \"sv2\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "current_user"
+          }
+        },
+        "server": "sv2"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "current_user"
+        },
+        "server": "sv2"
+      },
+      "index": 10356,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR \"current_user\" SERVER sv2;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"user\" SERVER \"sv5\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "user"
+          }
+        },
+        "server": "sv5"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "user"
+        },
+        "server": "sv5"
+      },
+      "index": 10357,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR \"user\" SERVER sv5;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER \"sv1\";",
+      "command": {
+        "ifExists": true,
+        "role": "currentUser",
+        "server": "sv1"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv1"
+      },
+      "index": 10358,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER sv1;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER \"sv3\";",
+      "command": {
+        "ifExists": true,
+        "role": "currentUser",
+        "server": "sv3"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv3"
+      },
+      "index": 10359,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER sv3;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR PUBLIC SERVER \"sv7\";",
+      "command": {
+        "ifExists": true,
+        "role": "publicRole",
+        "server": "sv7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "sv7"
+      },
+      "index": 10360,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR PUBLIC SERVER sv7;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR SESSION_USER SERVER \"sv6\";",
+      "command": {
+        "ifExists": true,
+        "role": "sessionUser",
+        "server": "sv6"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "SESSION_USER",
+        "server": "sv6"
+      },
+      "index": 10361,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR SESSION_USER SERVER sv6;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER \"sv4\";",
+      "command": {
+        "ifExists": true,
+        "role": "currentUser",
+        "server": "sv4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "sv4"
+      },
+      "index": 10362,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR USER SERVER sv4;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"nonexistent\" SERVER \"sv10\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "nonexistent"
+          }
+        },
+        "server": "sv10"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "nonexistent"
+        },
+        "server": "sv10"
+      },
+      "index": 10363,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR nonexistent SERVER sv10;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR PUBLIC SERVER \"s7\";",
+      "command": {
+        "ifExists": true,
+        "role": "publicRole",
+        "server": "s7"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "PUBLIC",
+        "server": "s7"
+      },
+      "index": 10364,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR public SERVER s7;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"regress_test_missing_role\" SERVER \"s4\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "regress_test_missing_role"
+          }
+        },
+        "server": "s4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_test_missing_role"
+        },
+        "server": "s4"
+      },
+      "index": 10365,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR regress_test_missing_role SERVER s4;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR \"regress_testrolx\" SERVER \"sv9\";",
+      "command": {
+        "ifExists": true,
+        "role": {
+          "named": {
+            "name": "regress_testrolx"
+          }
+        },
+        "server": "sv9"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": {
+          "name": "regress_testrolx"
+        },
+        "server": "sv9"
+      },
+      "index": 10366,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR regress_testrolx SERVER sv9;"
+    },
+    {
+      "canonical": "DROP USER MAPPING IF EXISTS FOR CURRENT_USER SERVER \"ss4\";",
+      "command": {
+        "ifExists": true,
+        "role": "currentUser",
+        "server": "ss4"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "remove",
+        "missingMapping": "skip",
+        "missingRoleOrServer": "skip",
+        "operation": "remove",
+        "permissionBeforeMapping": false,
+        "role": "CURRENT_USER",
+        "server": "ss4"
+      },
+      "index": 10367,
+      "native": {
+        "empty": "00000",
+        "keys": "00000",
+        "mapped": "00000",
+        "servers": "00000"
+      },
+      "sql": "DROP USER MAPPING IF EXISTS FOR user SERVER ss4;"
+    },
+    {
+      "canonical": "CREATE USER MAPPING FOR \"regress_evt_user\" SERVER \"useless_server\";",
+      "command": {
+        "ifNotExists": false,
+        "options": [],
+        "role": {
+          "named": {
+            "name": "regress_evt_user"
+          }
+        },
+        "server": "useless_server"
+      },
+      "effect": {
+        "authorizedBy": [
+          "superuser",
+          "server-owner",
+          "self-with-usage"
+        ],
+        "denied": "42501",
+        "edits": [],
+        "existingMapping": "42710",
+        "missingMapping": "insert",
+        "missingRoleOrServer": "42704",
+        "operation": "insert",
+        "permissionBeforeMapping": true,
+        "role": {
+          "name": "regress_evt_user"
+        },
+        "server": "useless_server"
+      },
+      "index": 28912,
+      "native": {
+        "empty": "42704",
+        "keys": "42710",
+        "mapped": "42710",
+        "servers": "00000"
+      },
+      "sql": "create user mapping for regress_evt_user server useless_server;"
+    }
+  ],
+  "stages": {
+    "empty": {
+      "00000": 13,
+      "42704": 105
+    },
+    "keys": {
+      "00000": 65,
+      "42710": 53
+    },
+    "mapped": {
+      "00000": 55,
+      "42704": 15,
+      "42710": 48
+    },
+    "servers": {
+      "00000": 62,
+      "42704": 56
+    }
+  },
+  "treeSha256": "968b285c4271cf8e5ced18e8e80ee68a85449076b18760c97909a04cb2ecb5ee"
+}

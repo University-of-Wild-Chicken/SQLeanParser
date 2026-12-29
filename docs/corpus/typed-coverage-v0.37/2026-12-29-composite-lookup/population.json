@@ -1,0 +1,101 @@
+{
+  "bodyStages": {
+    "do": 362,
+    "plpgsql-function": 362,
+    "plpgsql-procedure": 362,
+    "sql-atomic-function": 362,
+    "sql-atomic-procedure": 362,
+    "sql-atomic-return": 362,
+    "sql-procedure": 362,
+    "sql-return": 362,
+    "sql-string": 362
+  },
+  "checkedOnlyCorrections": 4,
+  "contexts": 27082,
+  "contextsByGroup": {
+    "bodies": 3312,
+    "coercions": 1892,
+    "fields": 66,
+    "names": 21560,
+    "precedence": 252
+  },
+  "correctedInvalid": 12,
+  "distinctSources": 9874,
+  "groups": {
+    "bodies": {
+      "corrected": 0,
+      "resolved": {
+        "00000": 3204,
+        "42703": 18,
+        "42804": 18,
+        "42809": 18
+      },
+      "retained": {
+        "00000": 18,
+        "42703": 18,
+        "42809": 18
+      }
+    },
+    "coercions": {
+      "corrected": 12,
+      "resolved": {},
+      "retained": {
+        "00000": 12,
+        "42703": 1868
+      }
+    },
+    "fields": {
+      "corrected": 0,
+      "resolved": {
+        "00000": 52,
+        "42703": 4,
+        "42804": 2,
+        "42809": 6,
+        "42P01": 2
+      },
+      "retained": {}
+    },
+    "names": {
+      "corrected": 0,
+      "resolved": {
+        "00000": 18865
+      },
+      "retained": {
+        "00000": 2695
+      }
+    },
+    "precedence": {
+      "corrected": 0,
+      "resolved": {
+        "00000": 150,
+        "42703": 53,
+        "42809": 49
+      },
+      "retained": {}
+    }
+  },
+  "includedSamples": {
+    "bodyContexts": 360,
+    "fieldContexts": 352,
+    "fieldResolved": 308
+  },
+  "inputsSha256": "05fc76d62b8b441c5a3ffbe50030adfdabbd69b0e1c725dcbd581c79848ed797",
+  "programs": 13499,
+  "resolved": 22441,
+  "resolvedStates": {
+    "00000": 22271,
+    "42703": 75,
+    "42804": 20,
+    "42809": 73,
+    "42P01": 2
+  },
+  "retained": 4629,
+  "retainedStates": {
+    "00000": 2725,
+    "42703": 1886,
+    "42809": 18
+  },
+  "separateExplicitCalls": {
+    "deferred": 1408
+  }
+}

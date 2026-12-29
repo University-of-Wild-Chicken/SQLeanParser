@@ -152,12 +152,21 @@ def native(db, text, call, site):
         return "00000"
 
 
-def check(model, case, checked=False):
+def check(model, case, checked=False, *, empty=False):
     sql, state, site, call, index = case
     status = ("checked" if checked else "valid") if state == "00000" else ("rejected" if checked else "invalid")
     if site == "pending":
-        require(model["status"] == "unsupported" and
-                model["diagnostic"]["code"] == "language_routine.catalog", (sql, model))
+        # A deferred utility can fail during invocation after a successful
+        # registration. The table-only binding with a shadow is still open.
+        if empty and call and "CREATE SEQUENCE witness_1 CYCLE CYCLE" in sql:
+            require(model["status"] == ("checked" if checked else "valid")
+                    and model["stage"] == "sql-creation" and model["externalConditions"]
+                    and model["outputRoutine"]["kind"] == ("f" if sql.startswith("CREATE FUNCTION") else "p")
+                    and model["standaloneRoutine"]["rule"] == "registration"
+                    and model["priorDiagnostic"]["code"] == "language_routine.catalog", (sql, model))
+        else:
+            require(model["status"] == "unsupported" and
+                    model["diagnostic"]["code"] == "language_routine.catalog", (sql, model))
         require("outputLanguageRoutines" not in model, model)
         model = model["staticContract"]
         require(model["kind"] == "utility" and model["obligations"] and model["conditions"], model)
@@ -180,6 +189,34 @@ def check(model, case, checked=False):
         require(not model["outputColumns"] and "failurePhase" not in model, model)
     else:
         require(model["failurePhase"] == ("invocation" if call else "validation"), model)
+
+
+def trace_sort(binary, db, path, text, item, empty):
+    plan = item["staticContract"]
+    require(plan["kind"] == "session-setting-prerequisites" and plan["resolution"] == "registration"
+            and plan["operation"] == "SHOW" and plan["settings"] == ["trace_sort"]
+            and plan["status"] == "unsupported"
+            and plan["obligations"] == [dict(field="sessionSettings", type="SessionGucContract.State")], plan)
+    checked = assurance(binary, text, "checked", path)
+    if not empty:
+        require(item["status"] == "unsupported" and item["diagnostic"]["code"] == "guc_name"
+                and "contextSession" not in item and checked == dict(item, assurance="executable"), item)
+        return
+    require(text in ("SHOW trace_sort", 'SHOW "trace_sort";'), "unreviewed trace_sort control")
+    with db.transaction(force_rollback=True):
+        cursor = db.execute(text, prepare=True)
+        require([(c.name, c.type_code) for c in cursor.description] == [("trace_sort", 25)]
+                and cursor.fetchall() == [("off",)], "expected a build with the stock trace_sort switch")
+    require(item["status"] == "valid" and item["catalogUnchanged"] is True and item["externalConditions"]
+            and item["priorDiagnostic"]["code"] == "guc_name" and item["commandTag"] == "SHOW"
+            and item["contextSession"] == dict(rule="trace-sort", setting="trace_sort", sqlstate=None,
+                                               before="off", current="off")
+            and item["resultRows"] == [["off"]] and item["outputCollations"] == ["default"]
+            and item["outputColumns"] == [dict(name="trace_sort", type="text", nullable=False)]
+            and checked == dict(item, assurance="executable", status="checked",
+                                evidence="checker-acceptance", typePrecision="family"), item)
+    fresh = {k: v for k, v in item.items() if k != "staticContract"}
+    require(assurance(binary, text, "contract") == fresh, ("fresh trace_sort", text))
 
 
 def run(binary, bins):
@@ -205,14 +242,135 @@ def run(binary, bins):
                     for sql in (case[0], canonical):
                         item, rendered = typed(binary, sql, path)
                         require(rendered == canonical and item == assurance(binary, sql, "contract", path), sql)
-                        check(item, case)
-                        check(assurance(binary, sql, "checked", path), case, True)
+                        raw = path.with_name("empty-variables.json")
+                        raw.write_text(json.dumps({**context, "rawModeVariables": []}))
+                        require(typed(binary, sql, raw) == (item, rendered), ("empty variables", sql))
+                        check(item, case, empty=context == EMPTY)
+                        check(assurance(binary, sql, "checked", path), case, True, empty=context == EMPTY)
                         state = native(db, sql, case[3], case[2])
                         require(state == case[1], (sql, state, item))
             for source in OUTSIDE:
                 for text in (source, typed(binary, source)[1]):
                     item = typed(binary, text, path)[0]
-                    require(item["status"] == "unsupported" and "staticContract" not in item, (text, item))
+                    if source == "SHOW trace_sort":
+                        trace_sort(binary, db, path, text, item, context == EMPTY)
+                        continue
+                    if source.startswith("CREATE FUNCTION "):
+                        checked = assurance(binary, text, "checked", path)
+                        if context == EMPTY:
+                            tag = "RESET" if "RESET ALL" in source else "SET"
+                            proof = dict(rule="session-utility", analysis=dict(commandTag=tag, result="void"))
+                            body = item["bodyAssurance"]
+                            creation = checked["creationAssurance"]
+                            require(item["status"] == body["status"] == "valid" and
+                                    creation["status"] == checked["status"] == "checked" and
+                                    creation["outputRoutine"] == item["outputRoutine"] and
+                                    body["controlBody"] == checked["controlBody"] == proof and
+                                    body["priorDiagnostic"]["code"] == "routine_utility_execution" and
+                                    native(db, text, "SELECT public.f()", None) == "00000", (text, item))
+                        else:
+                            for result in (item, checked):
+                                require(result["status"] == "unsupported" and "controlBody" not in result and
+                                        result["diagnostic"]["code"] == "routine_utility_execution", (text, result))
+                        continue
+                    if context == EMPTY and source == "RESET ALL":
+                        from check_role_routine_lookup_cli import restore
+                        require(native(db, text, None, None) == "00000", text)
+                        item = restore(item, "00000")
+                    if context == EMPTY and source in ("SET TIME ZONE INTERVAL 'year_5'", "SHOW unknown_setting"):
+                        expected = "42704" if source.startswith("SHOW") else "00000"
+                        require(native(db, text, None, None) == expected and item["externalConditions"] and
+                                (item["sessionLookup"]["sqlstate"] or "00000") == expected and
+                                item["status"] == ("valid" if expected == "00000" else "invalid"), item)
+                        continue
+                    if source.startswith("SET NAMES "):
+                        value = "LATIN1" if "latin" in source else "WIN1252"
+                        require(item["status"] == "valid" and item["staticContract"]["key"] == "client_encoding"
+                                and item["staticContract"]["action"] == dict(kind="display", value=value), (text, item))
+                        continue
+                    if source.startswith("CREATE TYPE "):
+                        reason, code = (("labels", "enum.labels") if " AS ENUM" in source else
+                                        ("type-definition", "structured_type.shape"))
+                        require(item["status"] == "invalid" and item["diagnostic"]["code"] == code and
+                                item["staticContract"]["resolution"] == reason, (text, item))
+                        continue
+                    if source.startswith("CLUSTER "):
+                        plan = item["staticContract"]
+                        require(item["status"] == "invalid" and item["diagnostic"]["code"] ==
+                                plan["obstruction"] == "index_maintenance.missing_relation" and
+                                plan["kind"] == "index-maintenance-prerequisites" and
+                                plan["operation"] == "cluster" and plan["path"] == plan["missingRelation"] ==
+                                ["missing"] and plan["verbose"] is False, (text, item))
+                        known = path.with_name("cluster-target.json")
+                        known.write_text(json.dumps({"tables": [dict(SHADOW["tables"][0], name="missing")]}))
+                        pending = typed(binary, text, known)[0]
+                        require(pending["status"] == "unsupported" and pending["diagnostic"]["code"] ==
+                                "index_maintenance.state" and pending["staticContract"]["obstruction"] is None,
+                                (text, pending))
+                        continue
+                    if source == "CREATE SEQUENCE x AS unseen_type":
+                        require(item["status"] == "invalid" and item["diagnostic"]["code"] ==
+                                "sequence.integer_type" and item["refutation"] == "sequence-options" and
+                                item["staticContract"]["resolution"] == "declaration-refutation" and
+                                item["staticContract"]["typeNames"] == [["unseen_type"]], (text, item))
+                        continue
+                    if context == EMPTY and source.startswith("CREATE SEQUENCE IF NOT EXISTS "):
+                        expected, rendering = {
+                            "CREATE SEQUENCE IF NOT EXISTS witness_1 CYCLE CYCLE":
+                                ("42601", 'CREATE SEQUENCE IF NOT EXISTS "witness_1" CYCLE CYCLE;'),
+                            "CREATE SEQUENCE IF NOT EXISTS absent.s AS text":
+                                ("3F000", 'CREATE SEQUENCE IF NOT EXISTS "absent"."s" AS "text";'),
+                        }[source]
+                        require(text in (source, rendering) and native(db, text, None, None) == expected, text)
+                        plan = item["staticContract"]
+                        require(item["status"] == "invalid" and item["externalConditions"]
+                                and item["diagnostic"]["code"] == "postgresql." + expected
+                                and item["priorDiagnostic"]["code"] == "sequence.catalog"
+                                and item["standaloneDDL"] == dict(rule="sequence", sqlstate=expected)
+                                and plan["kind"] == "sequence-prerequisites" and plan["guarded"]
+                                and plan["resolution"] == "registration" and plan["status"] == "unsupported",
+                                (text, item))
+                        continue
+                    if source.startswith("CREATE FOREIGN TABLE") and context == EMPTY:
+                        require(item["status"] == "invalid" and
+                                item["diagnostic"]["code"] == "foreign_table.definition" and
+                                item["staticContract"]["resolution"] == "foreign-definition" and
+                                item["staticContract"]["ifNotExists"] and
+                                item["refutation"] == "foreign-declaration", (text, item))
+                        continue
+                    if source.startswith("REINDEX "):
+                        checked = assurance(binary, text, "checked", path)
+                        require(native(db, text, None, None) == "42601", text)
+                        for result, status in ((item, "invalid"), (checked, "rejected")):
+                            if context == EMPTY:
+                                require(result["status"] == status and result["externalConditions"] and
+                                        result["diagnostic"]["code"] == "postgresql.42601" and
+                                        result["priorDiagnostic"]["code"] == "index_maintenance.state" and
+                                        result["controlQuery"] == dict(rule="reindex-option", sqlstate="42601"),
+                                        (text, result))
+                            else:
+                                require(result["status"] == "unsupported" and "controlQuery" not in result and
+                                        result["diagnostic"]["code"] == "index_maintenance.state" and
+                                        "staticContract" not in result, (text, result))
+                        continue
+                    require(item["status"] == "unsupported", (text, item))
+                    if source.startswith(("SET ", "SHOW ", "RESET ")):
+                        plan = item["staticContract"]
+                        code = {"SET": "guc_catalog", "SHOW": "guc_name", "RESET": "guc_all"}[source.split()[0]]
+                        require(item["diagnostic"]["code"] == code and
+                                plan["kind"] == "session-setting-prerequisites" and
+                                plan["resolution"] == "registration", (text, item))
+                    elif source.startswith("CREATE FOREIGN TABLE"):
+                        plan = item["staticContract"]
+                        require(item["diagnostic"]["code"] == "foreign_table.catalog" and
+                                plan["kind"] == "foreign-table-prerequisites" and plan["ifNotExists"] and
+                                plan["resolution"] == "lookup", (text, item))
+                    elif source.startswith("CREATE SEQUENCE"):
+                        plan = item["staticContract"]
+                        require(plan["kind"] == "sequence-prerequisites" and plan["resolution"] == "registration" and
+                                plan["guarded"] == ("IF NOT EXISTS" in source), (text, item))
+                    else:
+                        require("staticContract" not in item, (text, item))
         path.write_text(json.dumps({"tables": [], "routineRegistry": {"definitions": [], "searchPath": ["public"]}}))
         require(typed(binary, "SHOW ALL", path)[0]["status"] == "unsupported", "non-table context")
     print("PASS: two catalog contexts, both spellings and tiers", dict(Counter(c[2] for c, _ in controls)))

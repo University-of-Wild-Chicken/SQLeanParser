@@ -8,6 +8,16 @@ open Advanced ReplicationContract
 
 example (c : Certificate state cmd) : transition c.before cmd = .ok c.after := c.step
 
+#guard disconnectedConnOK "host=first host=second host=last"
+#guard disconnectedConnOK "port=5432"
+#guard !connOK "host=publisher"
+#guard !disconnectedConnOK "port=0"
+#guard !disconnectedConnOK "port=65536"
+#guard !disconnectedConnOK "host=first host="
+#guard !disconnectedConnOK "host=a password=x"
+#guard !disconnectedConnOK "host=a port=1"
+#guard !disconnectedConnOK "requiressl=1"
+
 private def sample : ReplicationContract.State := {
   actor := "owner", superuser := true, databaseCreate := true, mayCreateSubscription := true,
   ownedRoles := ["owner"], database := "db", schemas := ["app"], usableSchemas := ["app"],

@@ -3,6 +3,8 @@ import SQLean.ExplainContract.Spec
 import SQLean.SelectContract.Descriptor.Checker
 import SQLean.InitialCatalog.Types
 import SQLean.InitialCatalog.Routines
+import SQLean.PostgresEncoding
+import SQLean.RenderContract.Admissibility
 
 /-! Static resolution of transient tuples in PostgreSQL's initial namespace.
 A RECORD type identity does not specify a descriptor. Recover the descriptor
@@ -320,6 +322,24 @@ private def distinctRecordNull? (q : Advanced.Query) : Option Obligation := do
     return .projected [⟨alias.getD "?column?",⟨.bool,false⟩,none⟩]⟩
 
 
+/-- A top-level SELECT alias is an output label. Without ORDER BY,
+DISTINCT or grouping it cannot be an input to a later name lookup at
+this query level. PostgreSQL clips this label on a UTF-8 boundary.
+Require every nested identifier to be representable before deriving
+field provenance, including aliases inside subqueries and CTEs. -/
+private def labels? (q : Advanced.Query) : Option Advanced.Query := do
+  let normalized := match q.body with
+    | .select s =>
+      if plain s && q.orderBy.isEmpty then
+        let items := s.items.map fun item => match item with
+          | .expression e name => Advanced.SelectItem.expression e (name.map PostgresEncoding.clipName)
+          | _ => item
+        {q with body := .select {s with items}}
+      else q
+    | _ => q
+  let .ok _ := RenderContract.inspectQuery normalized | none
+  return normalized
+
 /-! Closed expressions over literal row constructors. The descriptors below
 are checked independently, including nested rows and explicit casts. A
 constructor supplies field expressions to IN and BETWEEN, but a nested row
@@ -603,11 +623,14 @@ private def cteAggregate (q : Advanced.Query) : Option Obligation := do
     guard (!cols.any (·.name == n))
     return .projected out⟩
 
-def prepare? (q : Advanced.Query) := isolated q <|> cteAggregate q <|> shadow q
+def prepare? (q : Advanced.Query) : Option Obligation := do
+  let q ← labels? q
+  isolated q <|> cteAggregate q <|> shadow q
 
 end Closed
 
-def prepare (q : Advanced.Query) : Option Obligation :=
+def prepare (q : Advanced.Query) : Option Obligation := do
+  let q ← labels? q
   pattern? q <|> directStar? q <|> expand? q <|> functionField? q <|>
     jsonScalar? q <|> distinctRecordNull? q <|> absent? q <|> bound? q <|> range? q
 

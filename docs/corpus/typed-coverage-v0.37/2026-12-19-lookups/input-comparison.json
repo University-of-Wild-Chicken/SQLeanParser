@@ -1,0 +1,208 @@
+{
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "99d3458c0002af9cfe8d4fe5106adc26a6a503687660ca907ce8ff51be0b99cb",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 562,
+        "unsupported": 2698,
+        "ofUnsupportedWithContract": 1938,
+        "invalid": 2944
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 562,
+        "unsupported": 2698,
+        "ofUnsupportedWithContract": 1938,
+        "invalid": 2944
+      }
+    },
+    "rawSha256": "306780dced9c0cb6d772521f7fed5e5accccde23e696114b69b2fae2d8ffc5af",
+    "tablesSha256": "306780dced9c0cb6d772521f7fed5e5accccde23e696114b69b2fae2d8ffc5af"
+  },
+  "after": {
+    "parserSha256": "d9dc52c6363e8a447f23ea1a405f164973847ee35ffcb1edc526f8b2b2df88d7",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 565,
+        "unsupported": 2582,
+        "ofUnsupportedWithContract": 2195,
+        "invalid": 3057
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 565,
+        "unsupported": 2582,
+        "ofUnsupportedWithContract": 2195,
+        "invalid": 3057
+      }
+    },
+    "rawSha256": "a1458ff4b9ca1683014b557d6aa62a7b5aabae5b78474631d747f9c84134c2ce",
+    "tablesSha256": "a1458ff4b9ca1683014b557d6aa62a7b5aabae5b78474631d747f9c84134c2ce"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 116,
+      "transitions": [
+        [
+          "tablespace.catalog",
+          "invalid",
+          50
+        ],
+        [
+          "index_maintenance.state",
+          "invalid",
+          4
+        ],
+        [
+          "copy.catalog",
+          "valid",
+          3
+        ],
+        [
+          "database.inventory",
+          "invalid",
+          1
+        ],
+        [
+          "schema.environment",
+          "invalid",
+          7
+        ],
+        [
+          "guc_catalog",
+          "invalid",
+          1
+        ],
+        [
+          "guc_name",
+          "invalid",
+          1
+        ],
+        [
+          "copy.catalog",
+          "invalid",
+          48
+        ],
+        [
+          "index_environment",
+          "invalid",
+          1
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 116,
+      "transitions": [
+        [
+          "tablespace.catalog",
+          "invalid",
+          50
+        ],
+        [
+          "index_maintenance.state",
+          "invalid",
+          4
+        ],
+        [
+          "copy.catalog",
+          "valid",
+          3
+        ],
+        [
+          "database.inventory",
+          "invalid",
+          1
+        ],
+        [
+          "schema.environment",
+          "invalid",
+          7
+        ],
+        [
+          "guc_catalog",
+          "invalid",
+          1
+        ],
+        [
+          "guc_name",
+          "invalid",
+          1
+        ],
+        [
+          "copy.catalog",
+          "invalid",
+          48
+        ],
+        [
+          "index_environment",
+          "invalid",
+          1
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

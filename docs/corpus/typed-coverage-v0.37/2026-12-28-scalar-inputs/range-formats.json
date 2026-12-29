@@ -1,0 +1,53 @@
+{
+  "binarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+  "cases": 28363,
+  "driverSha256": "b3ddf2d17e7ff5aabb1004641b655fc4e9f0f1d3d60e539cb23b9307bb53607b",
+  "nativeSha256": "7544416710031d39ed1eb1a3fd21700078332b6dafefac9287eb1d0cb7a56fe3",
+  "pending": [],
+  "pendingFields": [
+    "sql",
+    "sqlstate",
+    "reason"
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcomes": {
+        "invalid": 25600,
+        "valid": 2763
+      },
+      "prior": {
+        "binarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+        "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "reportsSha256": "cf903cdacacd2ae112eb4a9666e99491a4631643c8af4f671f11e0f069ec10f6",
+        "resolvedByTypeAndState": {},
+        "transitions": {
+          "unchanged": 28363
+        }
+      },
+      "remainingByReason": {},
+      "reportsSha256": "cf903cdacacd2ae112eb4a9666e99491a4631643c8af4f671f11e0f069ec10f6"
+    },
+    "fresh": {
+      "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "outcomes": {
+        "invalid": 25600,
+        "valid": 2763
+      },
+      "prior": {
+        "binarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+        "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "reportsSha256": "cf903cdacacd2ae112eb4a9666e99491a4631643c8af4f671f11e0f069ec10f6",
+        "resolvedByTypeAndState": {},
+        "transitions": {
+          "unchanged": 28363
+        }
+      },
+      "remainingByReason": {},
+      "reportsSha256": "cf903cdacacd2ae112eb4a9666e99491a4631643c8af4f671f11e0f069ec10f6"
+    }
+  },
+  "sampleSha256": "16b1f3600ffdbf4db25fc66ad1943aeacf14ad7da91d9e5398e585808a2bae25",
+  "serverVersion": 160015
+}

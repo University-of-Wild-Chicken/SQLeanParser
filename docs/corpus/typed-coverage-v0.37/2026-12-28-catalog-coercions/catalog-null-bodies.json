@@ -1,0 +1,67 @@
+{
+  "binarySha256": "f26687d9a81bd01000b76584b121e8e59709329dbf29c49732740b9f64b420f5",
+  "callsPerSpelling": 0,
+  "canonicalSha256": "c98bc940269ff262c764e95bcc24cb62de06f7cdb6d8548b58cddcbebc1ce8bb",
+  "driverSha256": "03d5607582c8fc183303145506985217243dfd37ae34039dc90202e8dbca9ce3",
+  "expressions": 24,
+  "helpers": {
+    "audit_scalar_catalog_casts.py": "9e3a907b04995cabb1227296f35f55060419a0c79067923bb361235634e69abd",
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_catalog_cast_bodies_cli.py": "866cc480039b7394fdcea03bff1b263cc8a5226e27084a6af47268e979238ac2",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "nativePerSpelling": {
+    "expressionStates": {
+      "00000": 16,
+      "42725": 8
+    },
+    "observationsSha256": "c388722949b9c3c4183239fc704db72b0ab6a94469739485aed0efd56252fa85",
+    "plpgsqlExpressionStates": {
+      "00000": 32,
+      "42725": 16
+    },
+    "registrations": {
+      "00000": 112,
+      "42725": 32
+    }
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "decisions": {
+          "invalid": 48,
+          "valid": 96
+        },
+        "reportsSha256": "cd5b4650690d788c9f643c6019283ad5f108516c3e5d5dc9188deeefbcff861b"
+      },
+      "source": {
+        "decisions": {
+          "invalid": 48,
+          "valid": 96
+        },
+        "reportsSha256": "cd5b4650690d788c9f643c6019283ad5f108516c3e5d5dc9188deeefbcff861b"
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "decisions": {
+          "invalid": 48,
+          "valid": 96
+        },
+        "reportsSha256": "efeab19186ddbf74b2669d323ce188299df8bc90b22cbde134f51cd977940add"
+      },
+      "source": {
+        "decisions": {
+          "invalid": 48,
+          "valid": 96
+        },
+        "reportsSha256": "c85fa839027481bb9396daae347a528f69d85ad1a639662e9e0a27ca55755223"
+      }
+    }
+  },
+  "programs": 144,
+  "serverVersion": 160015,
+  "sourcesSha256": "7a303b79c0baebbb6621247fee229a1e7042fc0e2205c9bbd080ce03cad163c3",
+  "syntaxSha256": "131cbad89c3dfa38d8b8cda82d0803f1ae2f8312c7d6d1a231fe721a7036b7b9"
+}

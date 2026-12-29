@@ -74,39 +74,47 @@ Keep the promoted case free of ungrouped outer references elsewhere. -/
 private def placed (vars : Vars) (s : SelectContract.Scope) (predicate : Option Advanced.Expr) : Bool :=
   vars != .parent || predicate.all (fun e => (variables s .empty e).isSome)
 
-inductive Link (parent : SelectContract.Scope) : Advanced.Query → Vars → OutputColumn → Prop where
-  | select (source : SourceValid .basicV37 [] [] [] src s [])
+inductive LinkIn (tables : Catalog) (parent : SelectContract.Scope) : Advanced.Query → Vars → OutputColumn → Prop where
+  | select (source : SourceValid .basicV37 tables [] [] src s [])
       (owner : aggregateVars s parent expr = some vars)
       (placement : placed vars s pred = true)
       (bindings : pred.all (CorrelatedContract.scopedScalar [s,parent]) = true)
-      (predicate : CorrelatedContract.Condition .basicV37 [] [] [s,parent] pred [])
-      (grouped : AggregateContract.GroupKeys .basicV37 [] [] s groups keys)
-      (typed : AggregateContract.ValueValid .basicV37 [] [] (overlay [s,parent]) keys expr col [])
+      (predicate : CorrelatedContract.Condition .basicV37 tables [] [s,parent] pred [])
+      (grouped : AggregateContract.GroupKeys .basicV37 tables [] s groups keys)
+      (typed : AggregateContract.ValueValid .basicV37 tables [] (overlay [s,parent]) keys expr col [])
       (label : Option.all nameOK alias = true)
       (ordered : ordersOK (named alias col) orders = true) :
-      Link parent ⟨.select ⟨[.expression expr alias],src,pred,groups,none,false,[]⟩,
+      LinkIn tables parent ⟨.select ⟨[.expression expr alias],src,pred,groups,none,false,[]⟩,
         [],false,orders,none,none,[],false⟩ vars (named alias col)
 
-private def checkLink (parent : SelectContract.Scope) (q : Advanced.Query) :
-    Option ((vars : Vars) × {out // Link parent q vars out}) := do
+/-- A nested aggregate uses the same table environment as its outer
+query even when argument variables promote it to the parent level. -/
+theorem LinkIn.source (h : LinkIn tables parent
+    ⟨.select ⟨items,src,pred,groups,having,distinct,onKeys⟩,ctes,recFlag,orders,lim,off,locks,first⟩ vars col) :
+    ∃ s, SourceValid .basicV37 tables [] [] src s [] := by
+  cases h with
+  | select evidence _ _ _ _ _ _ _ _ => exact ⟨_,evidence⟩
+
+private def checkLinkIn (tables : Catalog) (parent : SelectContract.Scope) (q : Advanced.Query) :
+    Option ((vars : Vars) × {out // LinkIn tables parent q vars out}) := do
   match eq : q with
   | ⟨.select ⟨[.expression expr alias],src,pred,groups,none,false,[]⟩,[],false,orders,none,none,[],false⟩ =>
-    let .ok s := checkSource 1024 .basicV37 [] [] [] src | none
+    let .ok s := checkSource 1024 .basicV37 tables [] [] src | none
     if source : s.uses = [] then
       match owner : aggregateVars s.scope parent expr with
       | none => none
       | some vars =>
         if good : placed vars s.scope pred = true then
           if bindings : pred.all (CorrelatedContract.scopedScalar [s.scope,parent]) = true then
-            let .ok p := CorrelatedContract.checkCondition .basicV37 [] [] [s.scope,parent] 1024 pred | none
+            let .ok p := CorrelatedContract.checkCondition .basicV37 tables [] [s.scope,parent] 1024 pred | none
             if clean : p.val = [] then
-              let .ok g := AggregateContract.checkGroups .basicV37 [] [] s.scope 1024 groups | none
+              let .ok g := AggregateContract.checkGroups .basicV37 tables [] s.scope 1024 groups | none
               let .ok ⟨c,u,v⟩ :=
-                AggregateContract.checkValue .basicV37 [] [] (overlay [s.scope,parent]) g.val 1024 expr | none
+                AggregateContract.checkValue .basicV37 tables [] (overlay [s.scope,parent]) g.val 1024 expr | none
               if empty : u = [] then
                 if label : alias.all nameOK = true then
                   if sort : ordersOK (named alias c) orders = true then
-                    return ⟨vars,_,eq.symm ▸ Link.select (source ▸ s.valid) owner good bindings
+                    return ⟨vars,_,eq.symm ▸ LinkIn.select (source ▸ s.valid) owner good bindings
                       (clean ▸ p.property) g.property (empty ▸ v) label sort⟩
         none
     none
@@ -120,45 +128,45 @@ private def localAggregate (s : SelectContract.Scope) (e : Advanced.Expr) : Bool
       call.args.all (fun a => (a matches .literal (.text _)) || columnVars s .empty a == some .current)
     | none => false
 
-inductive OuterValue (s : SelectContract.Scope) : Advanced.Expr → OutputColumn → Prop where
-  | sublink (child : Link s q vars out) (level : vars ≠ .parent)
+inductive OuterValueIn (tables : Catalog) (s : SelectContract.Scope) : Advanced.Expr → OutputColumn → Prop where
+  | sublink (child : LinkIn tables s q vars out) (level : vars ≠ .parent)
       (number : out.type.base.numericRank.isSome = true)
       (signature : aggregateSignature fn out.type.base = some result) :
-      OuterValue s (.aggregate fn (.scalarQuery q) distinct)
+      OuterValueIn tables s (.aggregate fn (.scalarQuery q) distinct)
         ⟨AggregateContract.name fn,⟨result,fn != .count⟩,none⟩
   | ordinary (closed : localAggregate s e = true)
-      (typed : AggregateContract.ValueValid .basicV37 [] [] s [] e col []) :
-      OuterValue s e col
+      (typed : AggregateContract.ValueValid .basicV37 tables [] s [] e col []) :
+      OuterValueIn tables s e col
 
-private def checkOuter (s : SelectContract.Scope) (e : Advanced.Expr) : Option {c // OuterValue s e c} := do
+private def checkOuterIn (tables : Catalog) (s : SelectContract.Scope) (e : Advanced.Expr) : Option {c // OuterValueIn tables s e c} := do
   match eq : e with
   | .aggregate fn (.scalarQuery q) _ =>
-    let ⟨vars,c,valid⟩ ← checkLink s q
+    let ⟨vars,c,valid⟩ ← checkLinkIn tables s q
     if level : vars ≠ .parent then
       if number : c.type.base.numericRank.isSome = true then
         match sig : aggregateSignature fn c.type.base with
-        | some _ => return ⟨_,eq.symm ▸ OuterValue.sublink valid level number sig⟩
+        | some _ => return ⟨_,eq.symm ▸ OuterValueIn.sublink valid level number sig⟩
         | none => none
     none
   | _ =>
     if closed : localAggregate s e = true then
-      let .ok ⟨c,u,v⟩ := AggregateContract.checkValue .basicV37 [] [] s [] 1024 e | none
+      let .ok ⟨c,u,v⟩ := AggregateContract.checkValue .basicV37 tables [] s [] 1024 e | none
       if empty : u = [] then return ⟨c,.ordinary closed (empty ▸ v)⟩
     none
 
-inductive Values (s : SelectContract.Scope) : List Advanced.SelectItem → List OutputColumn → Prop where
-  | nil : Values s [] []
-  | cons (label : Option.all nameOK alias = true) (head : OuterValue s e col)
-      (tail : Values s items out) :
-      Values s (.expression e alias :: items) (named alias col :: out)
+inductive ValuesIn (tables : Catalog) (s : SelectContract.Scope) : List Advanced.SelectItem → List OutputColumn → Prop where
+  | nil : ValuesIn tables s [] []
+  | cons (label : Option.all nameOK alias = true) (head : OuterValueIn tables s e col)
+      (tail : ValuesIn tables s items out) :
+      ValuesIn tables s (.expression e alias :: items) (named alias col :: out)
 
-private def checkValues (s : SelectContract.Scope) :
-    (items : List Advanced.SelectItem) → Option {out // Values s items out}
+private def checkValuesIn (tables : Catalog) (s : SelectContract.Scope) :
+    (items : List Advanced.SelectItem) → Option {out // ValuesIn tables s items out}
   | [] => some ⟨[],.nil⟩
   | .expression e alias :: items => do
     if label : alias.all nameOK = true then
-      let v ← checkOuter s e
-      let tail ← checkValues s items
+      let v ← checkOuterIn tables s e
+      let tail ← checkValuesIn tables s items
       return ⟨_,.cons label v.property tail.property⟩
     none
   | _ => none
@@ -167,49 +175,49 @@ private def projection (array : Bool) (alias : Option Name) (col : OutputColumn)
   if array then ⟨alias.getD "array",⟨col.type.base.asArray,false⟩,col.collation⟩
   else named alias {col with type := {col.type with nullable := true}}
 
-inductive Project (s : SelectContract.Scope) : List Advanced.SelectItem → List OutputColumn → Prop where
-  | scalar (label : Option.all nameOK alias = true) (valid : Link s q vars col) :
-      Project s [.expression (.scalarQuery q) alias] [projection false alias col]
-  | array (label : Option.all nameOK alias = true) (valid : Link s q vars col)
+inductive ProjectIn (tables : Catalog) (s : SelectContract.Scope) : List Advanced.SelectItem → List OutputColumn → Prop where
+  | scalar (label : Option.all nameOK alias = true) (valid : LinkIn tables s q vars col) :
+      ProjectIn tables s [.expression (.scalarQuery q) alias] [projection false alias col]
+  | array (label : Option.all nameOK alias = true) (valid : LinkIn tables s q vars col)
       (number : col.type.base.numericRank.isSome = true) :
-      Project s [.expression (.arrayQuery q) alias] [projection true alias col]
+      ProjectIn tables s [.expression (.arrayQuery q) alias] [projection true alias col]
   | aggregates (width : items.length ≤ 1664) (nested : items.any (fun item =>
         item matches .expression (.aggregate _ (.scalarQuery _) _) _) = true)
-      (valid : Values s items out) : Project s items out
+      (valid : ValuesIn tables s items out) : ProjectIn tables s items out
 
-private def checkProject (s : SelectContract.Scope) (items : List Advanced.SelectItem) :
-    Option {out // Project s items out} := do
+private def checkProjectIn (tables : Catalog) (s : SelectContract.Scope) (items : List Advanced.SelectItem) :
+    Option {out // ProjectIn tables s items out} := do
   match eq : items with
   | [.expression (.scalarQuery q) alias] =>
     if label : alias.all nameOK = true then
-      let ⟨_,_,v⟩ ← checkLink s q
-      return ⟨_,eq.symm ▸ Project.scalar label v⟩
+      let ⟨_,_,v⟩ ← checkLinkIn tables s q
+      return ⟨_,eq.symm ▸ ProjectIn.scalar label v⟩
     none
   | [.expression (.arrayQuery q) alias] =>
     if label : alias.all nameOK = true then
-      let ⟨_,c,v⟩ ← checkLink s q
+      let ⟨_,c,v⟩ ← checkLinkIn tables s q
       if number : c.type.base.numericRank.isSome = true then
-        return ⟨_,eq.symm ▸ Project.array label v number⟩
+        return ⟨_,eq.symm ▸ ProjectIn.array label v number⟩
     none
   | _ =>
     if width : items.length ≤ 1664 then
       if nested : items.any (fun item => item matches .expression (.aggregate _ (.scalarQuery _) _) _) = true then
-        let output ← checkValues s items
+        let output ← checkValuesIn tables s items
         return ⟨_,.aggregates width nested output.property⟩
     none
 
-inductive Valid : Advanced.Query → List OutputColumn → Prop where
-  | select (source : SourceValid .basicV37 [] [] [] src s [])
-      (targets : Project s items out) :
-      Valid ⟨.select ⟨items,src,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ out
+inductive ValidIn (tables : Catalog) : Advanced.Query → List OutputColumn → Prop where
+  | select (source : SourceValid .basicV37 tables [] [] src s [])
+      (targets : ProjectIn tables s items out) :
+      ValidIn tables ⟨.select ⟨items,src,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ out
 
-def check (q : Advanced.Query) : Option {out // Valid q out} := do
+def checkIn (tables : Catalog) (q : Advanced.Query) : Option {out // ValidIn tables q out} := do
   match eq : q with
   | ⟨.select ⟨items,src,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ =>
-    let .ok source := checkSource 1024 .basicV37 [] [] [] src | none
+    let .ok source := checkSource 1024 .basicV37 tables [] [] src | none
     if clean : source.uses = [] then
-      let out ← checkProject source.scope items
-      return ⟨out.val,eq.symm ▸ Valid.select (clean ▸ source.valid) out.property⟩
+      let out ← checkProjectIn tables source.scope items
+      return ⟨out.val,eq.symm ▸ ValidIn.select (clean ▸ source.valid) out.property⟩
     none
   | _ => none
 
@@ -236,26 +244,26 @@ private def lowerDirect (s parent : SelectContract.Scope) : Advanced.Expr → Bo
       columnVars s parent arg == some .current && columnVars s parent key == some .parent
   | _ => false
 
-inductive LowerDirect (parent : SelectContract.Scope) : Advanced.Query → Prop where
-  | percentile (source : SourceValid .basicV37 [] [] [] src s [])
+inductive LowerDirectIn (tables : Catalog) (parent : SelectContract.Scope) : Advanced.Query → Prop where
+  | percentile (source : SourceValid .basicV37 tables [] [] src s [])
       (levels : lowerDirect s parent expr = true)
-      (grouped : AggregateContract.GroupKeys .basicV37 [] [] s groups keys)
-      (resolved : AggregateContract.ValueValid .basicV37 [] [] (overlay [s,parent]) keys expr col []) :
-      LowerDirect parent ⟨.select ⟨[.expression expr alias],src,none,groups,none,false,[]⟩,
+      (grouped : AggregateContract.GroupKeys .basicV37 tables [] s groups keys)
+      (resolved : AggregateContract.ValueValid .basicV37 tables [] (overlay [s,parent]) keys expr col []) :
+      LowerDirectIn tables parent ⟨.select ⟨[.expression expr alias],src,none,groups,none,false,[]⟩,
         [],false,[],none,none,[],false⟩
 
-private def checkDirect (parent : SelectContract.Scope) (q : Advanced.Query) :
-    Option (PLift (LowerDirect parent q)) := do
+private def checkDirectIn (tables : Catalog) (parent : SelectContract.Scope) (q : Advanced.Query) :
+    Option (PLift (LowerDirectIn tables parent q)) := do
   match eq : q with
   | ⟨.select ⟨[.expression expr _],src,none,groups,none,false,[]⟩,[],false,[],none,none,[],false⟩ =>
-    let .ok s := checkSource 1024 .basicV37 [] [] [] src | none
+    let .ok s := checkSource 1024 .basicV37 tables [] [] src | none
     if source : s.uses = [] then
       if levels : lowerDirect s.scope parent expr = true then
-        let .ok g := AggregateContract.checkGroups .basicV37 [] [] s.scope 1024 groups | none
+        let .ok g := AggregateContract.checkGroups .basicV37 tables [] s.scope 1024 groups | none
         let .ok ⟨_,u,v⟩ :=
-          AggregateContract.checkValue .basicV37 [] [] (overlay [s.scope,parent]) g.val 1024 expr | none
+          AggregateContract.checkValue .basicV37 tables [] (overlay [s.scope,parent]) g.val 1024 expr | none
         if empty : u = [] then
-          return ⟨eq.symm ▸ LowerDirect.percentile (source ▸ s.valid) levels g.property (empty ▸ v)⟩
+          return ⟨eq.symm ▸ LowerDirectIn.percentile (source ▸ s.valid) levels g.property (empty ▸ v)⟩
     none
   | _ => none
 
@@ -280,32 +288,32 @@ private def checkNumber (s : SelectContract.Scope) (e : Advanced.Expr) : Option 
 private def hypothetical (path : List Name) : Bool :=
   (builtinName path).any (["rank","dense_rank","percent_rank","cume_dist"].contains ·)
 
-inductive Fault (s : SelectContract.Scope) : Advanced.Expr → Issue → Prop where
+inductive FaultIn (tables : Catalog) (s : SelectContract.Scope) : Advanced.Expr → Issue → Prop where
   | ordinarySum (name : builtinName path = some "sum") (order : ordering.direction.stock = true)
       (key : Number s e ty) (signature : aggregateSignature .sum ty = some result) :
-      Fault s (.pgScalar (.withinGroup [ordering]) [.call path [],e]) .wrongKind
+      FaultIn tables s (.pgScalar (.withinGroup [ordering]) [.call path [],e]) .wrongKind
   | percentile (name : builtinName path = some "percentile_cont")
       (arg : Number s a t) (key : Number s b u)
       (coercion : (implicitCast t .doublePrecision && implicitCast u .doublePrecision) = true) :
-      Fault s (.call path [a,b]) .wrongKind
+      FaultIn tables s (.call path [a,b]) .wrongKind
   | rank (name : hypothetical path = true) (order : ordering.direction.stock = true)
       (arg : Number s a t) (key : Number s b u) (signature : aggregateSignature fn t = some result)
       (number : result.numericRank.isSome = true) :
-      Fault s (.pgScalar (.withinGroup [ordering]) [.call path [.aggregate fn a distinct],b]) .nested
-  | array (lower : LowerDirect s q) : Fault s (.arrayQuery q) .direct
-  | scalar (lower : LowerDirect s q) : Fault s (.scalarQuery q) .direct
-  | promoted (inner : Link s q .parent col) (signature : aggregateSignature fn col.type.base = some result)
+      FaultIn tables s (.pgScalar (.withinGroup [ordering]) [.call path [.aggregate fn a distinct],b]) .nested
+  | array (lower : LowerDirectIn tables s q) : FaultIn tables s (.arrayQuery q) .direct
+  | scalar (lower : LowerDirectIn tables s q) : FaultIn tables s (.scalarQuery q) .direct
+  | promoted (inner : LinkIn tables s q .parent col) (signature : aggregateSignature fn col.type.base = some result)
       (number : col.type.base.numericRank.isSome = true) :
-      Fault s (.aggregate fn (.scalarQuery q) distinct) .nested
+      FaultIn tables s (.aggregate fn (.scalarQuery q) distinct) .nested
 
-private def checkFault (s : SelectContract.Scope) (e : Advanced.Expr) : Option {why // Fault s e why} := do
+private def checkFaultIn (tables : Catalog) (s : SelectContract.Scope) (e : Advanced.Expr) : Option {why // FaultIn tables s e why} := do
   match eq : e with
   | .pgScalar (.withinGroup [ord]) [.call path [],key] =>
     if name : builtinName path = some "sum" then
       if order : ord.direction.stock = true then
         let k ← checkNumber s key
         match sig : aggregateSignature .sum k.val with
-        | some _ => return ⟨_,eq.symm ▸ Fault.ordinarySum name order k.property sig⟩
+        | some _ => return ⟨_,eq.symm ▸ FaultIn.ordinarySum name order k.property sig⟩
         | none => none
     none
   | .call path [arg,key] =>
@@ -313,7 +321,7 @@ private def checkFault (s : SelectContract.Scope) (e : Advanced.Expr) : Option {
       let a ← checkNumber s arg
       let b ← checkNumber s key
       if coerced : (implicitCast a.val .doublePrecision && implicitCast b.val .doublePrecision) = true then
-        return ⟨_,eq.symm ▸ Fault.percentile name a.property b.property coerced⟩
+        return ⟨_,eq.symm ▸ FaultIn.percentile name a.property b.property coerced⟩
     none
   | .pgScalar (.withinGroup [ord]) [.call path [.aggregate fn arg _],key] =>
     if name : hypothetical path = true then
@@ -323,59 +331,59 @@ private def checkFault (s : SelectContract.Scope) (e : Advanced.Expr) : Option {
         match sig : aggregateSignature fn a.val with
         | some result =>
           if number : result.numericRank.isSome = true then
-            return ⟨_,eq.symm ▸ Fault.rank name order a.property b.property sig number⟩
+            return ⟨_,eq.symm ▸ FaultIn.rank name order a.property b.property sig number⟩
           none
         | none => none
     none
   | .arrayQuery q =>
-    let bad ← checkDirect s q
-    return ⟨_,eq.symm ▸ Fault.array bad.down⟩
+    let bad ← checkDirectIn tables s q
+    return ⟨_,eq.symm ▸ FaultIn.array bad.down⟩
   | .scalarQuery q =>
-    let bad ← checkDirect s q
-    return ⟨_,eq.symm ▸ Fault.scalar bad.down⟩
+    let bad ← checkDirectIn tables s q
+    return ⟨_,eq.symm ▸ FaultIn.scalar bad.down⟩
   | .aggregate fn (.scalarQuery child) _ =>
-    let ⟨vars,c,v⟩ ← checkLink s child
+    let ⟨vars,c,v⟩ ← checkLinkIn tables s child
     if parent : vars = .parent then
       if number : c.type.base.numericRank.isSome = true then
         match sig : aggregateSignature fn c.type.base with
-        | some _ => return ⟨_,eq.symm ▸ Fault.promoted (parent ▸ v) sig number⟩
+        | some _ => return ⟨_,eq.symm ▸ FaultIn.promoted (parent ▸ v) sig number⟩
         | none => none
     none
   | _ => none
 
-inductive TargetError (s : SelectContract.Scope) : List Advanced.SelectItem → Issue → Prop where
-  | single (failed : Fault s e issue) : TargetError s [.expression e alias] issue
-  | afterKey (typed : Number s key t) (failed : Fault s e issue) :
-      TargetError s [.expression key label,.expression e alias] issue
+inductive TargetErrorIn (tables : Catalog) (s : SelectContract.Scope) : List Advanced.SelectItem → Issue → Prop where
+  | single (failed : FaultIn tables s e issue) : TargetErrorIn tables s [.expression e alias] issue
+  | afterKey (typed : Number s key t) (failed : FaultIn tables s e issue) :
+      TargetErrorIn tables s [.expression key label,.expression e alias] issue
 
-private def targetFailure (s : SelectContract.Scope) (items : List Advanced.SelectItem) :
-    Option {issue // TargetError s items issue} := do
+private def targetFailureIn (tables : Catalog) (s : SelectContract.Scope) (items : List Advanced.SelectItem) :
+    Option {issue // TargetErrorIn tables s items issue} := do
   match eq : items with
   | [.expression e _] =>
-    let failed ← checkFault s e
-    return ⟨_,eq.symm ▸ TargetError.single failed.property⟩
+    let failed ← checkFaultIn tables s e
+    return ⟨_,eq.symm ▸ TargetErrorIn.single failed.property⟩
   | [.expression key _,.expression e _] =>
     let typed ← checkNumber s key
-    let failed ← checkFault s e
-    return ⟨_,eq.symm ▸ TargetError.afterKey typed.property failed.property⟩
+    let failed ← checkFaultIn tables s e
+    return ⟨_,eq.symm ▸ TargetErrorIn.afterKey typed.property failed.property⟩
   | _ => none
 
-inductive Invalid : Advanced.Query → Issue → Prop where
-  | targets (source : SourceValid .basicV37 [] [] [] src s [])
-      (failed : TargetError s items issue)
-      (grouped : AggregateContract.GroupKeys .basicV37 [] [] s groups keys)
+inductive InvalidIn (tables : Catalog) : Advanced.Query → Issue → Prop where
+  | targets (source : SourceValid .basicV37 tables [] [] src s [])
+      (failed : TargetErrorIn tables s items issue)
+      (grouped : AggregateContract.GroupKeys .basicV37 tables [] s groups keys)
       (simple : orders.all (fun o => o.direction.stock && columnVars s .empty o.expr == some .current) = true) :
-      Invalid ⟨.select ⟨items,src,none,groups,none,false,[]⟩,[],false,orders,none,none,[],false⟩ issue
+      InvalidIn tables ⟨.select ⟨items,src,none,groups,none,false,[]⟩,[],false,orders,none,none,[],false⟩ issue
 
-private def refuteTargets (q : Advanced.Query) : Option {issue // Invalid q issue} := do
+private def refuteTargetsIn (tables : Catalog) (q : Advanced.Query) : Option {issue // InvalidIn tables q issue} := do
   match eq : q with
   | ⟨.select ⟨items,src,none,groups,none,false,[]⟩,[],false,orders,none,none,[],false⟩ =>
-    let .ok source := checkSource 1024 .basicV37 [] [] [] src | none
+    let .ok source := checkSource 1024 .basicV37 tables [] [] src | none
     if clean : source.uses = [] then
-      let err ← targetFailure source.scope items
-      let .ok g := AggregateContract.checkGroups .basicV37 [] [] source.scope 1024 groups | none
+      let err ← targetFailureIn tables source.scope items
+      let .ok g := AggregateContract.checkGroups .basicV37 tables [] source.scope 1024 groups | none
       if simple : orders.all (fun o => o.direction.stock && columnVars source.scope .empty o.expr == some .current) = true then
-        return ⟨_,eq.symm ▸ Invalid.targets (clean ▸ source.valid) err.property g.property simple⟩
+        return ⟨_,eq.symm ▸ InvalidIn.targets (clean ▸ source.valid) err.property g.property simple⟩
     none
   | _ => none
 
@@ -384,27 +392,41 @@ inductive Result where
   | explained (output : List ExplainContract.PlanColumn)
   | rejected (error : Issue)
 
-inductive StatementValid : Advanced.Statement → Result → Prop where
-  | select (valid : Valid q output) : StatementValid (.query q) (.projected output)
-  | explain (options : ExplainContract.OptionsValid opts) (valid : Valid q output) :
-      StatementValid (.explain opts q) (.explained [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩])
-  | invalid (bad : Invalid q error) : StatementValid (.query q) (.rejected error)
-  | invalidExplain (options : ExplainContract.OptionsValid opts) (bad : Invalid q error) :
-      StatementValid (.explain opts q) (.rejected error)
+inductive StatementValidIn (tables : Catalog) : Advanced.Statement → Result → Prop where
+  | select (valid : ValidIn tables q output) : StatementValidIn tables (.query q) (.projected output)
+  | explain (options : ExplainContract.OptionsValid opts) (valid : ValidIn tables q output) :
+      StatementValidIn tables (.explain opts q) (.explained [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩])
+  | invalid (bad : InvalidIn tables q error) : StatementValidIn tables (.query q) (.rejected error)
+  | invalidExplain (options : ExplainContract.OptionsValid opts) (bad : InvalidIn tables q error) :
+      StatementValidIn tables (.explain opts q) (.rejected error)
 
-def statement? : (stmt : Advanced.Statement) → Option {result // StatementValid stmt result}
+def statementIn? (tables : Catalog) : (stmt : Advanced.Statement) → Option {result // StatementValidIn tables stmt result}
   | .query q => do
     let .ok _ := RenderContract.inspectQuery q | none
-    if let some answer := check q then return ⟨_,.select answer.property⟩
-    let failure ← refuteTargets q
+    if let some answer := checkIn tables q then return ⟨_,.select answer.property⟩
+    let failure ← refuteTargetsIn tables q
     return ⟨_,.invalid failure.property⟩
   | .explain opts q => do
     if optsOK : ExplainContract.OptionsValid opts then
       let .ok _ := RenderContract.inspectQuery q | none
-      if let some answer := check q then return ⟨_,.explain optsOK answer.property⟩
-      let failure ← refuteTargets q
+      if let some answer := checkIn tables q then return ⟨_,.explain optsOK answer.property⟩
+      let failure ← refuteTargetsIn tables q
       return ⟨_,.invalidExplain optsOK failure.property⟩
     none
   | _ => none
+
+-- The original entry points use the closed table environment.
+abbrev Link := LinkIn []
+abbrev OuterValue := OuterValueIn []
+abbrev Values := ValuesIn []
+abbrev Project := ProjectIn []
+abbrev Valid := ValidIn []
+abbrev LowerDirect := LowerDirectIn []
+abbrev Fault := FaultIn []
+abbrev TargetError := TargetErrorIn []
+abbrev Invalid := InvalidIn []
+abbrev StatementValid := StatementValidIn []
+abbrev check := checkIn []
+abbrev statement? := statementIn? []
 
 end SQLean.OrderedAggregateContract

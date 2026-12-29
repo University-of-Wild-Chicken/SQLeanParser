@@ -1,0 +1,1912 @@
+{
+  "binarySha256": "9814bdc7f1a7341a0c323c2fd01e8d639274f0af1b60040cde7cfa52d0a4ea6a",
+  "controls": 8,
+  "defaultsByType": {
+    "16": 23,
+    "20": 1,
+    "23": 7,
+    "25": 3,
+    "701": 3,
+    "1009": 4,
+    "3802": 10
+  },
+  "driverSha256": "994f65c15ba5105ea74b79ca3f4f18549cdf47a876b761d464592942ebebc4d6",
+  "inputs": 30,
+  "pairsSha256": "7aa868cd34b32c3dde703b2a9b8e84bd74bb1a2ea30c53207d7e55f4c1906bdb",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "6f31730ad1f7e93102cdd03d08d3188cafb7f548818ab0ebe67df01a5711eed6",
+      "control": null,
+      "defaults": [
+        {
+          "position": 1,
+          "typeOid": 701,
+          "value": "0"
+        },
+        {
+          "position": 2,
+          "typeOid": 701,
+          "value": "1"
+        }
+      ],
+      "line": 69,
+      "row": {
+        "args": [
+          701,
+          701
+        ],
+        "argumentNames": [
+          "mean",
+          "stddev"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "random_normal",
+        "owner": "sqlean_test",
+        "parallelSafety": "r",
+        "result": 701,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "drandom_normal",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "13a96bd0944a7227da2a3c18e9e57ddb897ec3c8f80dd6efebd28a5560b427e6",
+      "storedDefaults": "0, 1"
+    },
+    {
+      "canonicalSha256": "a5a728cfc08add6d18da2e97955702d3ea1974c414aab1e77b1bef454de71034",
+      "control": null,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 386,
+      "row": {
+        "args": [
+          25,
+          16
+        ],
+        "argumentNames": [
+          "label",
+          "fast"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_backup_start",
+        "owner": "sqlean_test",
+        "parallelSafety": "r",
+        "result": 3220,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_backup_start",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "3abae321fab39f1f02619abab883d3dd5bccb10b6d69defbb10b95b428e3ba4a",
+      "storedDefaults": "false"
+    },
+    {
+      "canonicalSha256": "b25ec6c87cb39c349f92a4e5cf55023c1ec7070a9749e4a02fcab754164e5e7a",
+      "control": null,
+      "defaults": [
+        {
+          "position": 1,
+          "typeOid": 16,
+          "value": "true"
+        }
+      ],
+      "line": 391,
+      "row": {
+        "args": [
+          16
+        ],
+        "argumentNames": [
+          "wait_for_archive",
+          "lsn",
+          "labelfile",
+          "spcmapfile"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_backup_stop",
+        "owner": "sqlean_test",
+        "parallelSafety": "r",
+        "parameterLayout": {
+          "allTypes": [
+            16,
+            3220,
+            25,
+            25
+          ],
+          "modes": [
+            "i",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 0
+        },
+        "result": 2249,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_backup_stop",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "d48c60812f7ff8910312f4f2df8a2b64a204ed497f1bb342be3e9ea66125b35c",
+      "storedDefaults": "true"
+    },
+    {
+      "canonicalSha256": "50bcb87d90d03959ae43311030028cfbde377c1c93fce5b54506c38533e03063",
+      "control": null,
+      "defaults": [
+        {
+          "position": 1,
+          "typeOid": 16,
+          "value": "true"
+        },
+        {
+          "position": 2,
+          "typeOid": 23,
+          "value": "60"
+        }
+      ],
+      "line": 397,
+      "row": {
+        "args": [
+          16,
+          23
+        ],
+        "argumentNames": [
+          "wait",
+          "wait_seconds"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_promote",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_promote",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "a064d57489853321c0bd7cd51937a987ff6c75aa63622154a1793de4202129d9",
+      "storedDefaults": "true, 60"
+    },
+    {
+      "canonicalSha256": "82f6c0395d89f22af9a42feaf5feb8b3f3d14340aa3b8e6cb2b49c8c14bccd84",
+      "control": null,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 20,
+          "value": "0"
+        }
+      ],
+      "line": 402,
+      "row": {
+        "args": [
+          23,
+          20
+        ],
+        "argumentNames": [
+          "pid",
+          "timeout"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_terminate_backend",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_terminate_backend",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "b801a63e029d886844fe06435b74d5f014f2f9c480d0bd10990635b043f425c8",
+      "storedDefaults": "0"
+    },
+    {
+      "canonicalSha256": "24838b8dd2d36609389e20d866e5cff94e5048660f9552b16dae5b9c6249344a",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 408,
+      "row": {
+        "args": [
+          2283,
+          114,
+          16
+        ],
+        "argumentNames": [
+          "base",
+          "from_json",
+          "use_json_as_text"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "json_populate_record",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 2283,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "json_populate_record",
+        "strict": false,
+        "volatility": "s"
+      },
+      "sqlSha256": "c8f2a460863ebff4715f80e5ac55329843a0cd6cbb93fc95c3e061908d373417",
+      "storedDefaults": "false"
+    },
+    {
+      "canonicalSha256": "4074544d06c6ce2fb017f9237367782aab0dde83fee70b8e8a07a0070f08481c",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 413,
+      "row": {
+        "args": [
+          2283,
+          114,
+          16
+        ],
+        "argumentNames": [
+          "base",
+          "from_json",
+          "use_json_as_text"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "json_populate_recordset",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 2283,
+        "rows": 100,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "json_populate_recordset",
+        "strict": false,
+        "volatility": "s"
+      },
+      "sqlSha256": "4407d2bf4149ad8e19043c80fe7a605284d79c8daef8e41a42bc13e80ea5bc09",
+      "storedDefaults": "false"
+    },
+    {
+      "canonicalSha256": "b045a0635ed29dc66d7e8ee9855300a0fd4c2bac22c9975ccc87d84c20b9e757",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 1009,
+          "value": "{}"
+        }
+      ],
+      "line": 417,
+      "row": {
+        "args": [
+          19,
+          3220,
+          23,
+          1009
+        ],
+        "argumentNames": [
+          "slot_name",
+          "upto_lsn",
+          "upto_nchanges",
+          "options",
+          "lsn",
+          "xid",
+          "data"
+        ],
+        "binary": null,
+        "cost": 1000,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_logical_slot_get_changes",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            3220,
+            23,
+            1009,
+            3220,
+            28,
+            25
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "v",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 25
+        },
+        "result": 2249,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "pg_logical_slot_get_changes",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "3b6d40962481a0006cb494e52a957c67a09e57789c2b826975614add209d34d8",
+      "storedDefaults": "'{}'::text[]"
+    },
+    {
+      "canonicalSha256": "62e7b0e84d53d530678cabf89844d5c96a031313d6de3357dc8f8d4e3c1b4a73",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 1009,
+          "value": "{}"
+        }
+      ],
+      "line": 425,
+      "row": {
+        "args": [
+          19,
+          3220,
+          23,
+          1009
+        ],
+        "argumentNames": [
+          "slot_name",
+          "upto_lsn",
+          "upto_nchanges",
+          "options",
+          "lsn",
+          "xid",
+          "data"
+        ],
+        "binary": null,
+        "cost": 1000,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_logical_slot_peek_changes",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            3220,
+            23,
+            1009,
+            3220,
+            28,
+            25
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "v",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 25
+        },
+        "result": 2249,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "pg_logical_slot_peek_changes",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "9615d747c8d6d1df886ddb92f013b509aeac07bcc5fb5b8f1b27a91c263a8ce3",
+      "storedDefaults": "'{}'::text[]"
+    },
+    {
+      "canonicalSha256": "af811f56b65c732a5c9ac848cb29958b0c9217aaaec0f914e8e40835e03e86a0",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 1009,
+          "value": "{}"
+        }
+      ],
+      "line": 433,
+      "row": {
+        "args": [
+          19,
+          3220,
+          23,
+          1009
+        ],
+        "argumentNames": [
+          "slot_name",
+          "upto_lsn",
+          "upto_nchanges",
+          "options",
+          "lsn",
+          "xid",
+          "data"
+        ],
+        "binary": null,
+        "cost": 1000,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_logical_slot_get_binary_changes",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            3220,
+            23,
+            1009,
+            3220,
+            28,
+            17
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "v",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 25
+        },
+        "result": 2249,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "pg_logical_slot_get_binary_changes",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "c1c40ea1b69d9601655d7653b59021cc23105740b2168c77f64f4c2d1b51f8db",
+      "storedDefaults": "'{}'::text[]"
+    },
+    {
+      "canonicalSha256": "b018f642fe2010fad02bcee50e2c94b787ebeca34bbf94b867395aebd3f7e547",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 1009,
+          "value": "{}"
+        }
+      ],
+      "line": 441,
+      "row": {
+        "args": [
+          19,
+          3220,
+          23,
+          1009
+        ],
+        "argumentNames": [
+          "slot_name",
+          "upto_lsn",
+          "upto_nchanges",
+          "options",
+          "lsn",
+          "xid",
+          "data"
+        ],
+        "binary": null,
+        "cost": 1000,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_logical_slot_peek_binary_changes",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            3220,
+            23,
+            1009,
+            3220,
+            28,
+            17
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "v",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 25
+        },
+        "result": 2249,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "pg_logical_slot_peek_binary_changes",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "e496063d4f046018ef4980a469694dddbc8bf9ef01edb796f926e6620c0716bd",
+      "storedDefaults": "'{}'::text[]"
+    },
+    {
+      "canonicalSha256": "6607d15e39565a5bda9ba04e32443609344fa326f643dcc7eabec6d64f784aef",
+      "control": null,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 16,
+          "value": "false"
+        },
+        {
+          "position": 3,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 449,
+      "row": {
+        "args": [
+          19,
+          16,
+          16
+        ],
+        "argumentNames": [
+          "slot_name",
+          "immediately_reserve",
+          "temporary",
+          "slot_name",
+          "lsn"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_create_physical_replication_slot",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            16,
+            16,
+            19,
+            3220
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "o",
+            "o"
+          ],
+          "variadic": 0
+        },
+        "result": 2249,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_create_physical_replication_slot",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "faee3614e58a46183237ce9939ba9cfb1e677f419e32892ca5cd2ba73b8a3fb3",
+      "storedDefaults": "false, false"
+    },
+    {
+      "canonicalSha256": "29e65cb430c71f4f20b8477055c1a7ce566932bcf499bbddf7d17091517c6c9c",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 16,
+          "value": "false"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 458,
+      "row": {
+        "args": [
+          19,
+          19,
+          16,
+          16
+        ],
+        "argumentNames": [
+          "slot_name",
+          "plugin",
+          "temporary",
+          "twophase",
+          "slot_name",
+          "lsn"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "pg_create_logical_replication_slot",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            19,
+            16,
+            16,
+            19,
+            3220
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "i",
+            "o",
+            "o"
+          ],
+          "variadic": 0
+        },
+        "result": 2249,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_create_logical_replication_slot",
+        "strict": true,
+        "volatility": "v"
+      },
+      "sqlSha256": "c7a4060c0fb6b2f3ff8cfa5e51302dfcc0695fd07aae9bff81a14ac07017fa64",
+      "storedDefaults": "false, false"
+    },
+    {
+      "canonicalSha256": "7fa5d1633465da078fe8cfaffa76c6487da945e3cc83ba3d99963ca06b3182b0",
+      "control": null,
+      "defaults": [
+        {
+          "position": 1,
+          "typeOid": 23,
+          "value": "0"
+        },
+        {
+          "position": 2,
+          "typeOid": 23,
+          "value": "0"
+        },
+        {
+          "position": 3,
+          "typeOid": 23,
+          "value": "0"
+        },
+        {
+          "position": 4,
+          "typeOid": 23,
+          "value": "0"
+        },
+        {
+          "position": 5,
+          "typeOid": 23,
+          "value": "0"
+        },
+        {
+          "position": 6,
+          "typeOid": 23,
+          "value": "0"
+        },
+        {
+          "position": 7,
+          "typeOid": 701,
+          "value": "0.0"
+        }
+      ],
+      "line": 468,
+      "row": {
+        "args": [
+          23,
+          23,
+          23,
+          23,
+          23,
+          23,
+          701
+        ],
+        "argumentNames": [
+          "years",
+          "months",
+          "weeks",
+          "days",
+          "hours",
+          "mins",
+          "secs"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "make_interval",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 1186,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "make_interval",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "05577fe1c96ff7bfbaa8c25143e8b172b26395b70d0c0375d1f960f382152de8",
+      "storedDefaults": "0, 0, 0, 0, 0, 0, 0.0"
+    },
+    {
+      "canonicalSha256": "d7995834e5fabddccbd98d729c2b2a094db556abee63e05f2f8d02939d3e96c8",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "true"
+        }
+      ],
+      "line": 477,
+      "row": {
+        "args": [
+          3802,
+          1009,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "jsonb_in",
+          "path",
+          "replacement",
+          "create_if_missing"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_set",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_set",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "c28388d7c5b0f15476d75b03d01a658a0f34dc541782764ecf7effa1aecf2daa",
+      "storedDefaults": "true"
+    },
+    {
+      "canonicalSha256": "088eb36050f45c2818a414e78184f5f65c19171a4a365af331036f5bfa6cc337",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "true"
+        },
+        {
+          "position": 5,
+          "typeOid": 25,
+          "value": "use_json_null"
+        }
+      ],
+      "line": 485,
+      "row": {
+        "args": [
+          3802,
+          1009,
+          3802,
+          16,
+          25
+        ],
+        "argumentNames": [
+          "jsonb_in",
+          "path",
+          "replacement",
+          "create_if_missing",
+          "null_value_treatment"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_set_lax",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_set_lax",
+        "strict": false,
+        "volatility": "i"
+      },
+      "sqlSha256": "6b2b73c2544fc55d9bd125149748a87c4656f7928ca9a037b7f0729e9742e2d1",
+      "storedDefaults": "true, 'use_json_null'::text"
+    },
+    {
+      "canonicalSha256": "aa99ec8f8fc1c59baedc5fce3a5d5189b5a57575a6e4a5d711b39afab12be400",
+      "control": null,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 16,
+          "value": "true"
+        }
+      ],
+      "line": 494,
+      "row": {
+        "args": [
+          25,
+          16
+        ],
+        "argumentNames": [
+          "str",
+          "strict"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "parse_ident",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 1009,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "parse_ident",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "fc570e6ba59d3279ec3c782b8755159a1d1266f89c830cc1903ec39fa347d452",
+      "storedDefaults": "true"
+    },
+    {
+      "canonicalSha256": "b9449e2c1891586d53db3918e18d1d7178426a0de4937266fc8752749c451039",
+      "control": null,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 501,
+      "row": {
+        "args": [
+          3802,
+          1009,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "jsonb_in",
+          "path",
+          "replacement",
+          "insert_after"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_insert",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_insert",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "f5a956f96461c95c873e307c7199b95c48a1a803a6fe3ec4664f94e0d2ff8fed",
+      "storedDefaults": "false"
+    },
+    {
+      "canonicalSha256": "f58a6d1f2cd4bde0916ec64acf6cbeed6d267372a001de5bb581a67786f257f3",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 509,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_exists",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_exists",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "e4229e94a66b953b23a07b58b6f701e1495261f4bd4efdfbbd49f0e7c17d7f40",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "c812234ea670a675ab1bab70829443e300d19cbfce76d340031fe57889c4147c",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 517,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_match",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_match",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "619e1d8459f534609ac5b48541f6c8289f3c34845e0abf021d64541f9b89a3b6",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "6409d95edb92bd0d99bdd53032270bed84ef1e7a42a0471ab55b4832b7d57f68",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 525,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_query",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "jsonb_path_query",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "9d6423bb2c4cd8dff2837c2787fbfd0855da86c8c8ba2007efddcec7dbeb5209",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "410f44b3968e49b21b078aa1d95983e099dcc7294efb667f07221b4514b72e40",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 533,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_query_array",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_query_array",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "b677ae61423da893f736c5af4d7fe9554cdfc3c889d7267a8d6dc30239cae70e",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "20f23cf6c307e6cbf1830e14c78f4183615142c24f6e666b6256bab962af4371",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 541,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_query_first",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_query_first",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "ab373038ccfa89db36f6dc4bcff7ef2e1d02563e0637ac635a8b28bab3644bb9",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "93d9bbf76937f74ac30df41fc8a63d1574471f1e0d4b0f3d839800d8562b0a73",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 549,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_exists_tz",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_exists_tz",
+        "strict": true,
+        "volatility": "s"
+      },
+      "sqlSha256": "73c9e45ca3e15ba08c0aaaf22b40c5134b319d80420ba74026b170d7dfa0c703",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "6552c595679428e3a9569e5e5dfff104cb9a98d5ca2726fe7206ad63a55a69f7",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 557,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_match_tz",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_match_tz",
+        "strict": true,
+        "volatility": "s"
+      },
+      "sqlSha256": "989771251231b1093c46afedcae513da492e7ce275aae80628fdd8449f5a0bea",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "2634d7451b77fae2a18704bc420cf8d03b63fe1c24b66e26b35c82b5dd2318e1",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 565,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_query_tz",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "jsonb_path_query_tz",
+        "strict": true,
+        "volatility": "s"
+      },
+      "sqlSha256": "47876f70fb3fd56ec5c9b1d1d993648a2e4c7fc6143fe397852bee6cc760eb50",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "b85c67a69cb3dfdc668506bc1fa7f7b9adad01956bae4ebc86c00753c1d3a6df",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 573,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_query_array_tz",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_query_array_tz",
+        "strict": true,
+        "volatility": "s"
+      },
+      "sqlSha256": "b5cf8ceb3fc5dde62cd52af272d55f18bb663488fa7b4e398ab640e9c0c41671",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "102867ed24673d94b1d4e789d45db3f9c90f932dd0e53914cfb8cf712968e6eb",
+      "control": null,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": 581,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "argumentNames": [
+          "target",
+          "path",
+          "vars",
+          "silent"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "jsonb_path_query_first_tz",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 3802,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_query_first_tz",
+        "strict": true,
+        "volatility": "s"
+      },
+      "sqlSha256": "9eaee1be24be3bf15349005161e221b43ad4a21fde61d3bec72c0fccbf7196cd",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "daa5e58a196d089e2978d9ed1ac802df97b52196e31b6f331ae2e3ab59e7083b",
+      "control": null,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 25,
+          "value": "NFC"
+        }
+      ],
+      "line": 590,
+      "row": {
+        "args": [
+          25,
+          25
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "normalize",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 25,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "unicode_normalize_func",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "f045dbc0bac343d0ce02e011691c997fe27455abd9d37ccd559752891def11da",
+      "storedDefaults": "'NFC'::text"
+    },
+    {
+      "canonicalSha256": "fc781c00f4059bcaff7a89a78a25aded3294b95f05400ad8c7f3e95a140786cb",
+      "control": null,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 25,
+          "value": "NFC"
+        }
+      ],
+      "line": 597,
+      "row": {
+        "args": [
+          25,
+          25
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "is_normalized",
+        "owner": "sqlean_test",
+        "parallelSafety": "s",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "unicode_is_normalized",
+        "strict": true,
+        "volatility": "i"
+      },
+      "sqlSha256": "598b5a1bcdc42197c3b990d8c4262a5ff2966b396d47b63d9997a91328291796",
+      "storedDefaults": "'NFC'::text"
+    },
+    {
+      "canonicalSha256": "96eae8a1d4ad5b2fea7c7b0b0347bcf750d935996071bd48c86291b7fb609966",
+      "control": 1,
+      "defaults": [
+        {
+          "position": 1,
+          "typeOid": 701,
+          "value": "0.0"
+        },
+        {
+          "position": 2,
+          "typeOid": 701,
+          "value": "1"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          701,
+          701
+        ],
+        "argumentNames": [
+          "mean",
+          "stddev"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "gaussian",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "result": 701,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "drandom_normal",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "6e6719b53d7832d0811e46f698e6fae236214c058eee5969249da4d590e106df",
+      "storedDefaults": "0.0, 1"
+    },
+    {
+      "canonicalSha256": "0137cefd8bc05b9649173ad3fa1e4844be2a79e6f0e7be6b351cd8f8ebe1542b",
+      "control": 2,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 20,
+          "value": "6"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          23,
+          20
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "sleep_copy",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_terminate_backend",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "953f9eacfc08311b7954f0a7ff7aa468de431d3593fb97d4663419d2af50968b",
+      "storedDefaults": "6"
+    },
+    {
+      "canonicalSha256": "d531cd41c219d00ca7530205e45ae6e161491ab1b389c6679d612c5b03c8fbd4",
+      "control": 3,
+      "defaults": [
+        {
+          "position": 3,
+          "typeOid": 3802,
+          "value": "{}"
+        },
+        {
+          "position": 4,
+          "typeOid": 16,
+          "value": "false"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          3802,
+          4072,
+          3802,
+          16
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "copy_path",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "jsonb_path_exists",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "6599332eef68d2b28993c2f7ab5fc9ef57614477a02f2cebef8443ce64908334",
+      "storedDefaults": "'{}'::jsonb, false"
+    },
+    {
+      "canonicalSha256": "69c8a20deb6ac1037c5cc77712bca3e361ca27334fd73ef18a1db79a12545446",
+      "control": 4,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 25,
+          "value": "NFD"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          25,
+          25
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "copy_form",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "result": 25,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "unicode_normalize_func",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "cf24ab23356e5a29ffc4498371ed278770eff37d9402cdda4f48a8a995998e88",
+      "storedDefaults": "'NFD'::text"
+    },
+    {
+      "canonicalSha256": "a1446641a2a712137bc8e9cb6d231ea66a21cb5e78c3fd0eb24bd759125385b0",
+      "control": 5,
+      "defaults": [
+        {
+          "position": 2,
+          "typeOid": 23,
+          "value": "42"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          16,
+          23
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "copy_promote",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "result": 16,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_promote",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "a06b5115b606c05a25a743e5932b947e0d8b85f00873c40a6dc6e318b003428f",
+      "storedDefaults": "42"
+    },
+    {
+      "canonicalSha256": "05a1373fe165a6188c445092013ca65b8456e03ab15f132f8208a6efb0f82796",
+      "control": 6,
+      "defaults": [],
+      "line": null,
+      "row": {
+        "args": [
+          2283,
+          114,
+          16
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "copy_json",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "result": 2283,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "json_populate_recordset",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "963b3799de21033358105b4c83a41966278a15974b3a49a2ebe437453ebea054",
+      "storedDefaults": null
+    },
+    {
+      "canonicalSha256": "2bd2ad259b6458ed044daaad386d50c41d4ce77c687faa11efe76f9c1809df36",
+      "control": 7,
+      "defaults": [
+        {
+          "position": 4,
+          "typeOid": 1009,
+          "value": "{}"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          19,
+          3220,
+          23,
+          1009
+        ],
+        "argumentNames": [
+          "",
+          "",
+          "",
+          "options",
+          "lsn",
+          "xid",
+          "data"
+        ],
+        "binary": null,
+        "cost": 1000,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "copy_changes",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            19,
+            3220,
+            23,
+            1009,
+            3220,
+            28,
+            25
+          ],
+          "modes": [
+            "i",
+            "i",
+            "i",
+            "v",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 25
+        },
+        "result": 2249,
+        "rows": 1000,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": true,
+        "source": "pg_logical_slot_get_changes",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "003e08fa81f935bcbf6684d9f1a53fa1d74336e973e999fc7be26143460c98ee",
+      "storedDefaults": "'{}'::text[]"
+    },
+    {
+      "canonicalSha256": "7aa2ca2328225bed8b8bf9e294807f9d06d2c0aa530e353b10f524e95c8084cd",
+      "control": 8,
+      "defaults": [
+        {
+          "position": 1,
+          "typeOid": 16,
+          "value": "true"
+        }
+      ],
+      "line": null,
+      "row": {
+        "args": [
+          16
+        ],
+        "argumentNames": [
+          "",
+          "lsn",
+          "labelfile",
+          "spcmapfile"
+        ],
+        "binary": null,
+        "cost": 1,
+        "kind": "f",
+        "language": 12,
+        "leakproof": false,
+        "name": "stop_copy",
+        "owner": "sqlean_test",
+        "parallelSafety": "u",
+        "parameterLayout": {
+          "allTypes": [
+            16,
+            3220,
+            25,
+            25
+          ],
+          "modes": [
+            "i",
+            "o",
+            "o",
+            "o"
+          ],
+          "variadic": 0
+        },
+        "result": 2249,
+        "rows": 0,
+        "schema": "public",
+        "securityDefiner": false,
+        "setResult": false,
+        "source": "pg_backup_stop",
+        "strict": false,
+        "volatility": "v"
+      },
+      "sqlSha256": "901af6f356a6ddd85799a4a373ab7d905ad8324505746dcd3b1280218e6fb214",
+      "storedDefaults": "true"
+    }
+  ],
+  "registrationsSha256": "014aca7b1e369ca7d7c635eca588977e138d51bfca72dec01f77a9bc3f7d839f",
+  "serverVersion": 160015,
+  "source": "system_functions.sql"
+}

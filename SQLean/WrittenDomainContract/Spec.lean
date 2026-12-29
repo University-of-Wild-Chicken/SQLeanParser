@@ -266,19 +266,66 @@ private def castTarget (s : State) (t : DataType) : Evaluation Unit := do
       pure ()
   unless t.modifiers.isEmpty do pending "domain cast target modifiers"
 
-private inductive ExpressionSite where
-  | defaultValue
-  | check
+/-- A declaration can fail on its target or a cast before one of these
+catalog-independent errors is encountered. -/
+inductive Obstacle where
+  | key | generated | attributes | inheritance
+  | defaultMarker | subquery | defaultColumn | missingColumn
+  deriving BEq, DecidableEq
 
-private def firstInput (s : State) (site : ExpressionSite) (fuel : Nat) (e : Advanced.Expr) :
-    Evaluation Unit := do
-  match ← DDLContract.firstInput (castTarget s) (.uncovered "domain expression recursion budget") fuel e with
-  | .defaultMarker => err "42601"
-  | .sublink => err "0A000"
-  | .column .. => match site with
-    | .defaultValue => err "0A000"
-    | .check => pure ()
-  | .ordinary => pure ()
+def Obstacle.state : Obstacle → String
+  | .key | .defaultMarker => "42601"
+  | .generated => "XX000"
+  | .inheritance => "42P17"
+  | .attributes | .subquery | .defaultColumn => "0A000"
+  | .missingColumn => "42703"
+
+structure Preparation where
+  input : Option Advanced.Expr
+  obstacle : Option Obstacle
+
+private def unknownCheckColumn : Advanced.Expr → Bool
+  -- timezone(zone, value) resolves its first SQL argument first.
+  | .pgScalar .atTimeZone [_,.column none zone none]
+  | .unary .not (.column none zone none) =>
+    DDLContract.exactName zone && zone.toLower != "value"
+  | _ => false
+
+/-- Extract the first input independently of the results of resolving
+casts. The actual cast checks remain ordered before this test in inspect. -/
+def inputPlan (isCheck : Bool) (e : Advanced.Expr) : Preparation :=
+  let issue := match DDLContract.firstInput (fun _ => .ok ()) () 1024 e with
+    | .ok .defaultMarker => some Obstacle.defaultMarker
+    | .ok .sublink => some .subquery
+    | .ok (.column ..) =>
+      if !isCheck then some .defaultColumn
+      else if unknownCheckColumn e then some .missingColumn
+      else if let .pgScalar .atTimeZone [.column none n none,.column none "value" none] := e then
+        if DDLContract.exactName n && n.toLower != "value" then some .missingColumn else none
+      else none
+    | _ => none
+  ⟨some e,issue⟩
+
+def clausePlan (create : Bool) (c : WrittenDomainClause) : Preparation := Id.run do
+  let .rule r := c | return ⟨none,some .key⟩
+  match r.clause with
+  | .identity .. | .generated .. => return ⟨none,some .generated⟩
+  | .key .. | .exclude .. | .references .. => return ⟨none,some .key⟩
+  | .keyAttributes => return ⟨none,some .attributes⟩
+  | .check e =>
+    if create && r.attributes.contains .noInherit then return ⟨none,some .inheritance⟩
+    if r.attributes.any (fun a => match a with
+      | .deferrable _ | .initiallyDeferred _ => true
+      | _ => false) then return ⟨none,some .attributes⟩
+    return inputPlan true e
+  | .defaultValue e => return inputPlan false e
+  | _ => return ⟨none,none⟩
+
+private def inspect (s : State) (p : Preparation) : Evaluation Unit := do
+  let _ ← p.input.mapM (DDLContract.firstInput (castTarget s) (.uncovered "domain expression recursion budget") 1024)
+  match p.obstacle with
+  | some reason => err reason.state
+  | none => pure ()
 
 private def scalar (s : State) (d : Entry) (allowValue : Bool) : Nat → Advanced.Expr → Evaluation Scalar
   | 0,_ => pending "domain expression recursion budget"
@@ -321,7 +368,18 @@ private def scalar (s : State) (d : Entry) (allowValue : Bool) : Nat → Advance
     | .int | .doublePrecision | .text => coerce v (SelectContract.typeNameLabel t.name)
     | _ => pending "domain cast target"
 
+  | fuel+1,.fieldSelect sub@(.subscript (.column none "value" none) [.index (.literal (.int _))]) _ => do
+    let _ ← scalar s d allowValue fuel sub
+    pending "domain array element field"
+  | _+1,.fieldSelect (.column none "value" none) field => do
+    -- Composite notation can also denote a visible single-argument
+    -- function. A non-composite base alone cannot refute that lookup.
+    if allowValue && d.base == ⟨"pg_catalog","int4"⟩ &&
+        s.closedRoutines.contains field && !s.routines.any (·.name == field) then err "42809"
+    pending "domain field or functional projection"
   | fuel+1,.subscript a [.index i] => do
+    if allowValue && d.base == ⟨"pg_catalog","int4"⟩ && a == .column none "value" none &&
+        (i matches .literal (.int _)) then err "42804"
     let a ← scalar s d allowValue fuel a
     let i ← scalar s d allowValue fuel i
     if a.type == "_int4" && i.type == "int4" then return ⟨"int4","(" ++ a.sql ++ ")[" ++ i.sql ++ "]",[]⟩
@@ -333,6 +391,12 @@ private def scalar (s : State) (d : Entry) (allowValue : Bool) : Nat → Advance
     if visible == [⟨"pg_catalog",name⟩] then
       if name == "area" && args == [.column none "value" none] &&
           d.base == ⟨"pg_catalog","box"⟩ then return ⟨"float8","area(VALUE)",[]⟩
+      -- pg_catalog.cardinality(anyarray) returns int4 for an int4[] VALUE.
+      -- Exclude an earlier type-name coercion or a shadowing overload.
+      if s.stockScalars && name == "cardinality" && args == [.column none "value" none] &&
+          d.base == ⟨"pg_catalog","_int4"⟩ && s.closedNames.contains name &&
+          d.id.name != name && !s.types.any (fun t => t.id.name == name && s.searchPath.contains t.id.schema) then
+        return ⟨"int4","cardinality(VALUE)",[]⟩
       if name == "random" && args.isEmpty then return ⟨"float8","random()",[]⟩
       if let [.column none "value" none, .literal (.int dim)] := args then
         if name == "array_length" && values.map Scalar.type == ["_int4","int4"] then
@@ -422,8 +486,55 @@ private def numericAssignment (e : Advanced.Expr) : Option (Except String String
   | .pgScalar (.document _) [x] => let _ ← fixedDecimal x; return .error "42804"
   | _ => none
 
-private def defaultValue (s : State) (d : Entry) (e : Advanced.Expr) : Evaluation (Option String) := do
-  firstInput s .defaultValue 1024 e
+/-- The sign of a fixed-scale input is absent at zero. The fractional
+digits are significant even when they are all zero. -/
+private def numericText (negative : Bool) (whole : Nat) (frac : String) : String :=
+  let sign := negative && !(whole == 0 && frac.toList.all (· == '0'))
+  let magnitude := toString whole ++ (if frac.isEmpty then "" else "." ++ frac)
+  if sign then "'-" ++ magnitude ++ "'::numeric"
+  else if frac.isEmpty then "'" ++ magnitude ++ "'::numeric"
+  else magnitude
+
+private theorem numeric_zero_scale (frac : String) (digits : frac.toList.all (· == '0') = true)
+    (present : frac.isEmpty = false) (negative : Bool) :
+    numericText negative 0 frac = "0." ++ frac := by
+  simp [numericText, digits, present]
+  <;> rfl
+
+private def quotedNumeric (raw : String) : Option String := do
+  guard (raw.length ≤ 128)
+  let neg := raw.startsWith "-"
+  let magnitude := (if neg then raw.dropPrefix "-" else raw.dropPrefix "+").toString
+  let (w,f) ← match magnitude.splitOn "." with
+    | [w] => some (w,"")
+    | [w,f] => some (w,f)
+    | _ => none
+  guard (!(w ++ f).isEmpty && (w ++ f).toList.all Char.isDigit)
+  return numericText neg (← ("0" ++ w).toNat?) f
+
+/-- A DEFAULT expression is transformed at definition time. The outer
+assignment cast to numeric(p,s) is hidden in the catalog display and its
+precision check happens when the expression is evaluated. -/
+private def numericDefault (e : Advanced.Expr) : Option String := do
+  match e with
+  | .literal (.text t) => quotedNumeric t
+  | .decimal _ | .unary .pos (.decimal _) | .unary .neg (.decimal _) =>
+    let .ok sql ← numericAssignment e | none
+    return sql
+  | _ =>
+    let (positive,x) := match e with
+      | .unary .pos x => (true,x)
+      | x => (false,x)
+    if let .unary .pos _ := x then none
+    let n ← integerExpr x
+    let sql ← match integerSource n with
+      | .ok (some sql) => some sql
+      | _ => do
+        guard (n.natAbs < 10 ^ 128)
+        pure (numericText (n < 0) n.natAbs "")
+    return if positive then "(+ " ++ sql ++ ")" else sql
+
+private def checkedDefault (s : State) (d : Entry) (e : Advanced.Expr) : Evaluation (Option String) := do
   if s.stockScalars && d.base == ⟨"pg_catalog","text"⟩ then
     if let .collate (.literal (.text t)) p := e then
       let (ns,n) ← qualified s p
@@ -433,6 +544,13 @@ private def defaultValue (s : State) (d : Entry) (e : Advanced.Expr) : Evaluatio
       unless id == some ⟨"pg_catalog",n⟩ && !t.contains (Char.ofNat 0) && !t.contains (Char.ofNat 92) do
         pending "domain default collation resolution"
       return some ("('" ++ t.replace "'" "''" ++ "'::text COLLATE \"" ++ n ++ "\")")
+  if s.stockScalars && d.base == ⟨"pg_catalog","numeric"⟩ then
+    if let some sql := numericDefault e then return some sql
+  if let .unary .pos (.literal (.int n)) := e then
+    if isInteger d || d.base == ⟨"pg_catalog","text"⟩ then
+      unless s.stockScalars do pending "unary plus signature"
+      let some sql ← integerSource n | pending "unary plus input"
+      return some ("(+ " ++ sql ++ ")")
   if s.stockScalars && isInteger d then
     if let some assigned := numericAssignment e then
       match assigned with
@@ -453,6 +571,10 @@ private def defaultValue (s : State) (d : Entry) (e : Advanced.Expr) : Evaluatio
     -- pg_get_expr hides the outer assignment coercion. Explicit casts
     -- and the inner argument coercions remain visible.
     return some (if v.type == "unknown" then coerced.sql else v.sql)
+
+private def defaultValue (s : State) (d : Entry) (e : Advanced.Expr) : Evaluation (Option String) := do
+  inspect s (inputPlan false e)
+  checkedDefault s d e
 
 private def predicate (e : Advanced.Expr) : Option DomainPredicate := do
   let value : Advanced.Expr := .column none "value"
@@ -482,25 +604,10 @@ private def addCheck (d : Entry) (label : Option Name) (p : DomainPredicate) (sk
     unless cells.all (TypeDefinitionContract.accepts p) do err "23514"
   return {d with constraints := d.constraints ++ [⟨n,p,!skip,true⟩]}
 
-private def applyClause (s : State) (d : Entry) (c : WrittenDomainClause) (create : Bool) : Evaluation Entry := do
+private def checkedClause (s : State) (d : Entry) (c : WrittenDomainClause) : Evaluation Entry := do
   let .rule r := c | err "42601"
   match r.clause with
-  | .identity .. | .generated .. => err "XX000"
-  | .key .. | .exclude .. | .references .. => err "42601"
-  | .keyAttributes => err "0A000"
   | .check e =>
-    if create && r.attributes.contains .noInherit then err "42P17"
-    if r.attributes.any (fun a => match a with
-      | .deferrable _ | .initiallyDeferred _ => true
-      | _ => false) then err "0A000"
-    firstInput s .check 1024 e
-    -- timezone(zone, value) resolves its first SQL argument first.
-    if let .pgScalar .atTimeZone [_,.column none zone none] := e then
-      if DDLContract.exactName zone && zone.toLower != "value" then err "42703"
-    if let .pgScalar .atTimeZone [.column none n none,.column none "value" none] := e then
-      if DDLContract.exactName n && n.toLower != "value" then err "42703"
-    if let .unary .not (.column none n none) := e then
-      if DDLContract.exactName n && n.toLower != "value" then err "42703"
     match e with
     | .decimal _ | .literal (.int _) => err "42804"
     | _ =>
@@ -515,7 +622,7 @@ private def applyClause (s : State) (d : Entry) (c : WrittenDomainClause) (creat
       unless skip || d.values == some [] do pending "domain expression value scan"
       return {d with expressionChecks := d.expressionChecks ++ [⟨name,v.sql,!skip,true⟩]}
   | .nullable b => return {d with notNull := !b}
-  | .defaultValue v => return {d with defaultValue := ← defaultValue s d v}
+  | .defaultValue v => return {d with defaultValue := ← checkedDefault s d v}
   | .collate path =>
     let (ns,n) ← qualified s path
     if let some x := ns then requireSchema s x
@@ -524,6 +631,24 @@ private def applyClause (s : State) (d : Entry) (c : WrittenDomainClause) (creat
     unless d.collation.isSome do err "42804"
     return {d with collation := some id}
   | _ => pending "domain constraint"
+
+def namedCheck? (c : WrittenDomainClause) : Option Name := do
+  let .rule r := c | none
+  let .check _ := r.clause | none
+  r.name
+
+private def rejectDuplicate (d : Entry) (c : WrittenDomainClause) (plan : Preparation) : Evaluation Unit := do
+  if plan.input.isSome then
+    if let some name := namedCheck? c then
+      if d.constraints.any (·.name == name) || d.expressionChecks.any (·.name == name) then err "42710"
+
+private def applyClause (s : State) (d : Entry) (c : WrittenDomainClause) (create : Bool) : Evaluation Entry := do
+  let p := clausePlan create c
+  -- The explicit constraint name is claimed before transforming the
+  -- predicate. Unsupported constraint kinds never reach the name lookup.
+  rejectDuplicate d c p
+  inspect s p
+  checkedClause s d c
 
 private def atom : DomainDefault → Advanced.Expr
   | .null => .null
@@ -572,8 +697,8 @@ private def alter (s : State) (d : Entry) : DomainAlter → Evaluation Entry
     else unless guarded do err "42704"
     return {d with constraints := d.constraints.filter (·.name != n)}
 
-private def createDomain (s : State) (ns : Option Name) (n : Name) (t : RoutineTargetType)
-    (clauses : List WrittenDomainClause) : Evaluation State := do
+private def establish (s : State) (ns : Option Name) (n : Name) (t : RoutineTargetType) :
+    Evaluation Entry := do
   let some schema := ns <|> s.creationSchema | err "3F000"
   unless s.schemas.contains schema do err "3F000"
   unless s.createSchemas.contains schema do err "42501"
@@ -583,49 +708,86 @@ private def createDomain (s : State) (ns : Option Name) (n : Name) (t : RoutineT
     if s.types.any (·.array == some id) then pending "moving the existing implicit array type"
     err "42710"
   let (base,modifier,dimensions) ← baseType s t
-  let mut d : Entry := ⟨id,s.actor,base.id,modifier,dimensions,base.collation,none,false,[],[],some []⟩
-  let mut nullability : Option Bool := none
-  let mut defaultSeen := false
-  let mut collateSeen := false
-  -- CHECK expressions are transformed after resolving the domain collation
-  -- and default, regardless of their positions among the written clauses.
+  return ⟨id,s.actor,base.id,modifier,dimensions,base.collation,none,false,[],[],some []⟩
+
+/-- Collation is resolved before the default, and CHECK expressions
+are transformed last regardless of their position in the definition. -/
+def orderedClauses (clauses : List WrittenDomainClause) : List WrittenDomainClause :=
   let isCheck := fun c : WrittenDomainClause => match c with
     | .rule r => (r.clause matches .check _)
     | _ => false
   let isCollation := fun c : WrittenDomainClause => match c with
     | .rule r => (r.clause matches .collate _)
     | _ => false
-  -- The explicit domain collation is resolved before a default is cooked.
   let declarations := clauses.filter fun c => !isCheck c && !isCollation c
-  for c in clauses.filter isCollation ++ declarations ++ clauses.filter isCheck do
-    if let .rule r := c then
-      match r.clause with
-      | .defaultValue _ => if defaultSeen then err "42601" else defaultSeen := true
-      | .nullable b => if nullability.any (· != b) then err "42601" else nullability := some b
-      | .collate _ => if collateSeen then err "42601" else collateSeen := true
-      | _ => pure ()
-    d ← applyClause s d c true
-  let a := TypeDefinitionContract.arrayId id
+  clauses.filter isCollation ++ declarations ++ clauses.filter isCheck
+
+private structure Draft where
+  value : Entry
+  nullability : Option Bool := none
+  defaultSeen : Bool := false
+  collateSeen : Bool := false
+
+private def recordClause (draft : Draft) (c : WrittenDomainClause) : Evaluation Draft := do
+  if let .rule r := c then
+    match r.clause with
+    | .defaultValue _ =>
+      if draft.defaultSeen then err "42601"
+      return {draft with defaultSeen := true}
+    | .nullable b =>
+      if draft.nullability.any (· != b) then err "42601"
+      return {draft with nullability := some b}
+    | .collate _ =>
+      if draft.collateSeen then err "42601"
+      return {draft with collateSeen := true}
+    | _ => pure ()
+  return draft
+
+private def advance (s : State) (draft : Draft) (c : WrittenDomainClause) : Evaluation Draft := do
+  let next ← recordClause draft c
+  let value ← applyClause s draft.value c true
+  return {next with value}
+
+private def register (s : State) (d : Entry) : Evaluation State := do
+  let a := TypeDefinitionContract.arrayId d.id
   unless s.closedNames.contains a.name && a.name.utf8ByteSize ≤ 63 && !s.types.any (·.id == a) do pending "implicit array name"
   return {s with
     domains := s.domains ++ [d]
-    types := s.types ++ [⟨id,"d",some a,d.collation,true⟩,⟨a,"b",none,d.collation,true⟩]}
+    types := s.types ++ [⟨d.id,"d",some a,d.collation,true⟩,⟨a,"b",none,d.collation,true⟩]}
 
-def evaluate (s : State) (cmd : WrittenDomain) : Evaluation State := do
-  if let some code := ConstraintActions.domain cmd then err code
-  unless legal s do pending "consistent catalog"
-  let (ns,n) ← qualified s cmd.path
-  if let .create t cs := cmd.edit then return ← createDomain s ns n t cs
+private def resolveDomain (s : State) (ns : Option Name) (n : Name) : Evaluation Entry := do
   let t ← lookup s ns n
   unless t.kind == "d" do err "42809"
   let some d := s.domains.find? (·.id == t.id) | pending "domain metadata"
   unless s.superuser || s.actor == d.owner || s.ownedRoles.contains d.owner do err "42501"
-  let next : Entry ← match cmd.edit with
-    | .alter a => alter s d a
-    | .setDefault e => do pure {d with defaultValue := ← defaultValue s d e}
-    | .add c => applyClause s d c false
-    | .create .. => pending "creation in alter branch"
-  return {s with domains := s.domains.map fun old => if old.id == d.id then next else old}
+  return d
+
+private def changeEntry (s : State) (d : Entry) : WrittenDomainEdit → Evaluation Entry
+  | .alter a => alter s d a
+  | .setDefault e => do pure {d with defaultValue := ← defaultValue s d e}
+  | .add c => applyClause s d c false
+  | .create .. => pending "creation in alter branch"
+
+private def editDomain (s : State) (ns : Option Name) (n : Name) (edit : WrittenDomainEdit) :
+    Evaluation State := do
+  match edit with
+  | .create base clauses =>
+    let d ← establish s ns n base
+    let next ← (orderedClauses clauses).foldlM (advance s) {value := d}
+    register s next.value
+  | _ =>
+    let d ← resolveDomain s ns n
+    let next ← changeEntry s d edit
+    return {s with domains := s.domains.map fun old => if old.id == d.id then next else old}
+
+private def bindTarget (s : State) (cmd : WrittenDomain) : Evaluation (Option Name × Name) := do
+  if let some code := ConstraintActions.domain cmd then err code
+  unless legal s do pending "consistent catalog"
+  qualified s cmd.path
+
+def evaluate (s : State) (cmd : WrittenDomain) : Evaluation State := do
+  let target ← bindTarget s cmd
+  editDomain s target.1 target.2 cmd.edit
 
 def Transition (s : State) (cmd : WrittenDomain) (after : State) : Prop :=
   legal s = true ∧ evaluate s cmd = .ok after ∧ legal after = true
@@ -643,8 +805,81 @@ theorem noSuccessor {s cmd code} (h : evaluate s cmd = .error (.rejected code)) 
 theorem noSuccessor_of_action (h : ConstraintActions.domain cmd = some code) :
     ¬ ∃ after, Transition s cmd after := by
   apply noSuccessor (code := code)
-  unfold evaluate
+  unfold evaluate bindTarget
   rw [h]
   rfl
+
+
+/-- Every committed domain transition has passed all declaration tests.
+This property quantifies over the catalog and does not fix the first
+error when an earlier target, cast, or constraint lookup can fail. -/
+def obstruction : WrittenDomainEdit → Option Obstacle
+  | .create _ clauses => (orderedClauses clauses).findSome? fun c => (clausePlan true c).obstacle
+  | .setDefault e => (inputPlan false e).obstacle
+  | .add c => (clausePlan false c).obstacle
+  | .alter _ => none
+
+private theorem before {α β : Type} {x : Evaluation α} {k : α → Evaluation β} {r : β}
+    (ok : (x >>= k) = .ok r) : ∃ a, x = .ok a ∧ k a = .ok r := by
+  cases x with
+  | ok a => exact ⟨a,rfl,ok⟩
+  | error => cases ok
+
+private theorem inspect_clear {s p u} (ok : inspect s p = .ok u) : p.obstacle = none := by
+  obtain ⟨_,_,step⟩ := before ok
+  cases h : p.obstacle with
+  | none => rfl
+  | some why => rw [h] at step; cases step
+
+private theorem applied_clear {s d c create next}
+    (ok : applyClause s d c create = .ok next) : (clausePlan create c).obstacle = none := by
+  obtain ⟨_,_,step⟩ := before ok
+  obtain ⟨_,check,_⟩ := before step
+  exact inspect_clear check
+
+private theorem draft_clear {s beforeDraft afterDraft} {cs : List WrittenDomainClause}
+    (ok : cs.foldlM (advance s) beforeDraft = .ok afterDraft) :
+    (cs.findSome? fun c => (clausePlan true c).obstacle) = none := by
+  induction cs generalizing beforeDraft with
+  | nil => rfl
+  | cons c cs ih =>
+    obtain ⟨_,step,rest⟩ := before ok
+    obtain ⟨_,_,step⟩ := before step
+    obtain ⟨_,applied,_⟩ := before step
+    simp only [List.findSome?,applied_clear applied,ih rest]
+
+private theorem changed_clear {s d edit next} (ok : changeEntry s d edit = .ok next) :
+    obstruction edit = none := by
+  cases edit with
+  | create => cases ok
+  | alter => rfl
+  | add => exact applied_clear ok
+  | setDefault =>
+    obtain ⟨_,cooked,_⟩ := before ok
+    obtain ⟨_,check,_⟩ := before cooked
+    exact inspect_clear check
+
+private theorem edited_clear {s ns n edit next} (ok : editDomain s ns n edit = .ok next) :
+    obstruction edit = none := by
+  unfold editDomain at ok
+  split at ok
+  · obtain ⟨_,_,step⟩ := before ok
+    obtain ⟨_,draft,_⟩ := before step
+    exact draft_clear draft
+  · obtain ⟨_,_,step⟩ := before ok
+    obtain ⟨_,changed,_⟩ := before step
+    exact changed_clear changed
+
+theorem Transition.clear {s cmd after} (h : Transition s cmd after) :
+    obstruction cmd.edit = none := by
+  obtain ⟨_,_,step⟩ := before h.2.1
+  exact edited_clear step
+
+theorem noSuccessor_of_obstruction {cmd : WrittenDomain} {why}
+    (blocked : obstruction cmd.edit = some why) (s : State) :
+    ¬ ∃ after, Transition s cmd after := by
+  rintro ⟨_,ok⟩
+  rw [ok.clear] at blocked
+  cases blocked
 
 end SQLean.WrittenDomainContract

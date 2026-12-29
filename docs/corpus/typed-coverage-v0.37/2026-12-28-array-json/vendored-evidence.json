@@ -1,0 +1,350 @@
+[
+  {
+    "after": "510a8d8cdde5fa7657c7c2e3fd96f86023e0c91e6a1f45109668d510b9726294",
+    "before": "e7de3f54305f2ea509c81640353fb9138cbccf4d59f2ce51e3cf4e025a483ffd",
+    "columns": [
+      [
+        "{1,2,3,4}",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        283,
+        8956,
+        9012
+      ]
+    ],
+    "sql": "SELECT array_cat(ARRAY[1,2], ARRAY[3,4]) AS \"{1,2,3,4}\";"
+  },
+  {
+    "after": "67fdc6e072d7f85ccf1507044e9ccba94a9714ed4d7ef9023a74199c86b55f6d",
+    "before": "f957dfb4f09fc1c3e0b7a6e1022352b14d252ac908435096c39d9008798a9d52",
+    "columns": [
+      [
+        "{{1,2},{3,4},{5,6}}",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        284,
+        9013,
+        9087
+      ]
+    ],
+    "sql": "SELECT array_cat(ARRAY[1,2], ARRAY[[3,4],[5,6]]) AS \"{{1,2},{3,4},{5,6}}\";"
+  },
+  {
+    "after": "de9e40d7ef2fae276d2afde72d797ea1498424119d6a7772ded7f901024a07b8",
+    "before": "d8df4a8aa58d8ffce3e245eedb95721b0d7d3e6d17df1120aabc4e2927aee896",
+    "columns": [
+      [
+        "{{3,4},{5,6},{1,2}}",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        285,
+        9088,
+        9162
+      ]
+    ],
+    "sql": "SELECT array_cat(ARRAY[[3,4],[5,6]], ARRAY[1,2]) AS \"{{3,4},{5,6},{1,2}}\";"
+  },
+  {
+    "after": "e8b17b5130745ba8ff46dd6587427930feda43be4c4cd0538335961836878603",
+    "before": "02114737244fb95439d5928c1c6f9b68159b64934cb100eed3e1c9c1b1bbc7c8",
+    "columns": [
+      [
+        "array_replace",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        678,
+        25193,
+        25234
+      ]
+    ],
+    "sql": "select array_replace(array[1,2,5,4],5,3);"
+  },
+  {
+    "after": "5cf34b7930e4fe5f524afa3801de3e2da090a90f2e57c87be1a708816ce2487c",
+    "before": "14f04be05f2fbd0763e8f01b331414685553105be0b8774080db7966038b0a5e",
+    "columns": [
+      [
+        "array_replace",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        679,
+        25235,
+        25279
+      ]
+    ],
+    "sql": "select array_replace(array[1,2,5,4],5,NULL);"
+  },
+  {
+    "after": "d39da72f6bf3fdc53a4b8e8bb7f6db114580418a89ecde1f3911a1bdd7e50603",
+    "before": "97fc3f2356a4f37859cbed0b2facc2e2b3ffac766112c56c190da3d5f127fdbe",
+    "columns": [
+      [
+        "array_replace",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        680,
+        25280,
+        25332
+      ]
+    ],
+    "sql": "select array_replace(array[1,2,NULL,4,NULL],NULL,5);"
+  },
+  {
+    "after": "499f0a183d0921c6d236f1376a4e0fffe8e567c1164862455a0b233c6b4ba1f7",
+    "before": "7bf6125398f6822ffd93bb5f89f96ee4f6081eae87c90ca8f3adbc420b24d332",
+    "columns": [
+      [
+        "array_replace",
+        1009
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        681,
+        25333,
+        25388
+      ]
+    ],
+    "sql": "select array_replace(array['A','B','DD','B'],'B','CC');"
+  },
+  {
+    "after": "1e844a183c26bbaf28bd1dbb042d25ac3018b819a3f02a0543a50a427b038965",
+    "before": "7c52540137d27f85aa2385ec859345345d0778807f4fd1be5262e38e4648e051",
+    "columns": [
+      [
+        "array_replace",
+        1007
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        682,
+        25389,
+        25437
+      ]
+    ],
+    "sql": "select array_replace(array[1,NULL,3],NULL,NULL);"
+  },
+  {
+    "after": "80cc38d58caec30e8b0df895cf754328de1e10cf63b2473c932f44bca7d578b6",
+    "before": "17c255d11155c2d96d3cd1ebacf14a3aaf991f6d057da659037ca56496ba1b1f",
+    "columns": [
+      [
+        "array_replace",
+        1009
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/arrays.sql",
+        683,
+        25438,
+        25493
+      ]
+    ],
+    "sql": "select array_replace(array['AB',NULL,'CDE'],NULL,'12');"
+  },
+  {
+    "after": "bb16b9b103556651b03f5c1ed13b03f46fcbb439df3f32a36c3acaa6886b6be5",
+    "before": "e53a43f80ea2394831f568c735527ab86719b8c10eb4d9ae9040126ce2a06646",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        144,
+        4760,
+        4815
+      ]
+    ],
+    "sql": "select to_json(timestamp '2014-05-28 12:22:35.614298');"
+  },
+  {
+    "after": "a0ef26c88ac31c139b990cad9c498c919d849fd92348bbb32d6e45e3108516da",
+    "before": "6c4b3bd5ca51780777fa3862d34f42fcf2196dd53e4db123016fc122f517287c",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        148,
+        4850,
+        4910
+      ],
+      [
+        "src/test/regress/sql/json.sql",
+        150,
+        4935,
+        4995
+      ]
+    ],
+    "sql": "select to_json(timestamptz '2014-05-28 12:22:35.614298-04');"
+  },
+  {
+    "after": "7e9991901a6c6cf8fd837483144fa6c3bab020bfdf12cc903b7ea5eec1e1c363",
+    "before": "f06f38c0f4c7e00770035534c0b2201c238f0f1de49e88802b1194fa42dd5b1d",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        153,
+        5005,
+        5039
+      ]
+    ],
+    "sql": "select to_json(date '2014-05-28');"
+  },
+  {
+    "after": "50969352c6b1b91ddba613f7e63669e585c8de225f26aaec909dda70df157dfc",
+    "before": "e29cc63f544eae06f9d53d8bb4791e746d68a8c52d1dec0354a24fcfaec5a325",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        155,
+        5041,
+        5073
+      ]
+    ],
+    "sql": "select to_json(date 'Infinity');"
+  },
+  {
+    "after": "16efd3bc92321ba4055a2a7dd9b543ab1ae0042b21ebfbe8307277e5d70c88c8",
+    "before": "9e754658a1855fded1831ae82fc88a2da1ca2ffc8ecdb1f3af7061d60b52b32f",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        156,
+        5074,
+        5107
+      ]
+    ],
+    "sql": "select to_json(date '-Infinity');"
+  },
+  {
+    "after": "5415516ffe5de7e47329650ce903baec6e82bdebb20106b7d8ae368578946369",
+    "before": "b9884e26ca27713bc7b063d036366aaaa780ccd7162a1f089acc05c65a584438",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        157,
+        5108,
+        5145
+      ]
+    ],
+    "sql": "select to_json(timestamp 'Infinity');"
+  },
+  {
+    "after": "fb82d8522194cbbd78cb60b2bbd97d4bb8ab9671b4d3a23203f4bb67c3385ddc",
+    "before": "5f37013ca4e35d5a7630b3f705d8f3740ce15729fee74f0c4376b613e410dd2f",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        158,
+        5146,
+        5184
+      ]
+    ],
+    "sql": "select to_json(timestamp '-Infinity');"
+  },
+  {
+    "after": "2cf42b3c8f389e878f3d6e1d93aa8e2f25ebddb7c25a8828123773fee3ed491f",
+    "before": "5e10844f30e50c0f84181c026a82553b8eece3b3383d77a5e5dc586a08fc71d0",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        159,
+        5185,
+        5224
+      ]
+    ],
+    "sql": "select to_json(timestamptz 'Infinity');"
+  },
+  {
+    "after": "a58d99961f842cf1cf2e13534333178b3948a20d33f306a634d368ec13e864d2",
+    "before": "528d60aacfb07ba13f917af7a4cc49ec933177fc5bfd8983a89052966af1b10b",
+    "columns": [
+      [
+        "to_json",
+        114
+      ]
+    ],
+    "locations": [
+      [
+        "src/test/regress/sql/json.sql",
+        160,
+        5225,
+        5265
+      ]
+    ],
+    "sql": "select to_json(timestamptz '-Infinity');"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "binarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "bothApplication": 314,
+  "concreteSignatures": 39,
+  "contexts": 776,
+  "driverSha256": "f1c57cc8057f5fb01764b6b48d8403e8388c0a31bb8ef71fb9d9e05a6f192ed0",
+  "generatorSha256": "867bf11d8d5c3e18e155791a97ed3dc5ff8a6c72af557a840612fcfa667bbc53",
+  "inventorySha256": "4524690795b8cd19456d7783da180ac4fe5a88f6fece13026980bcc3a0be3223",
+  "marked": 192,
+  "names": 175,
+  "nativeChecks": 1552,
+  "nativeSha256": "6c335e757f296be7a85661a9a7978593c5e62ce057ca4d36901e918065963d5c",
+  "pathFlips": 74,
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "polymorphicSignatures": 156,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3c687bba3005a627e3476e05c0b2b8924c17d0db5ffaad38248db2faa5755f29",
+  "priorReportsSha256": "cd687ab4123ae5c8aa75a4f534922614f5db37a4537b2be2256c1fc9769cb596",
+  "profiles": {
+    "implicit": {
+      "reportsSha256": "f57895a7cac3a8958949736f79c5b04a1646a7f47f2ebaa55d87de81b336afab",
+      "transitions": {
+        "correctedRejection": 9,
+        "correctedType": 15,
+        "resolved": 331,
+        "retainedBinding": 16,
+        "retainedDescriptor": 17
+      },
+      "valid": 388
+    },
+    "publicFirst": {
+      "reportsSha256": "c151671762ce26a955c994074dba6924dfede14ab3f5e295769ef8007441840a",
+      "transitions": {
+        "correctedRejection": 9,
+        "correctedType": 32,
+        "resolved": 331,
+        "retainedBinding": 16
+      },
+      "valid": 388
+    }
+  },
+  "programs": 388,
+  "serverVersion": 160015,
+  "signatures": 195,
+  "sourcesSha256": "b694d887986bf7d2451f7286b6a375b2320078a4599b38c8a1afb949acc1d50c",
+  "stockRows": 195,
+  "stockSha256": "c92cb3d468d57c0504599e5fce5f72342a69ffaf49173d18738dbb94cf4713ba",
+  "syntaxSha256": "7306a96f41126ddd129714465e94dfaf53f2cba29cef3a465896a2a497b528ff",
+  "typedChecks": 1552
+}

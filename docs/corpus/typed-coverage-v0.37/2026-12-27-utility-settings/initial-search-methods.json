@@ -1,0 +1,572 @@
+{
+  "binarySha256": "ade618e7cf3d2a2baddfe13dfe0240fca7b2691852738d3aad1954a840504ddc",
+  "counts": {
+    "00000": 18,
+    "22023": 4,
+    "42601": 5,
+    "42704": 8,
+    "42883": 7,
+    "42P17": 5
+  },
+  "nativeSha256": "3f7b5323fc632ae6bed8914f28a7ab2b3ea1d9736bb30348d21cdd407c686924",
+  "observations": [
+    [
+      "00000",
+      [
+        [
+          "x",
+          "dsimple_init",
+          "dsimple_lexize"
+        ]
+      ]
+    ],
+    [
+      "42P17",
+      "text search template lexize method is required"
+    ],
+    [
+      "42883",
+      "function absent(internal, internal, internal, internal) does not exist"
+    ],
+    [
+      "00000",
+      [
+        [
+          "x",
+          "prsd_start",
+          "prsd_nexttoken",
+          "prsd_end",
+          "prsd_headline",
+          "prsd_lextype"
+        ]
+      ]
+    ],
+    [
+      "42883",
+      "function bad(internal) does not exist"
+    ],
+    [
+      "42P17",
+      "text search parser start method is required"
+    ],
+    [
+      "42601",
+      "cannot specify both PARSER and COPY options"
+    ],
+    [
+      "42704",
+      "text search template \"mytemplate\" does not exist"
+    ],
+    [
+      "42704",
+      "text search template \"mytemplate\" does not exist"
+    ],
+    [
+      "00000",
+      [
+        [
+          "x",
+          "sqlean_test",
+          3727,
+          "accept = 'true'"
+        ]
+      ]
+    ],
+    [
+      "22023",
+      "multiple Accept parameters"
+    ],
+    [
+      "22023",
+      "unrecognized simple dictionary parameter: \"bogus\""
+    ],
+    [
+      "42704",
+      "text search template \"absent\" does not exist"
+    ],
+    [
+      "00000",
+      [
+        [
+          "a",
+          "dsimple_init",
+          "dsimple_lexize"
+        ]
+      ]
+    ],
+    [
+      "42P17",
+      "function prsd_end(internal) should return type internal"
+    ],
+    [
+      "42883",
+      "function dsimple_init(internal, internal, internal, internal) does not exist"
+    ],
+    [
+      "42883",
+      "function absent(internal) does not exist"
+    ],
+    [
+      "42883",
+      "function public.dsimple_lexize(internal, internal, internal, internal) does not exist"
+    ],
+    [
+      "00000",
+      [
+        [
+          "s",
+          "prsd_start",
+          "prsd_nexttoken",
+          "prsd_end",
+          "prsd_headline",
+          "prsd_lextype"
+        ]
+      ]
+    ],
+    [
+      "42883",
+      "function absent(internal, internal, tsquery) does not exist"
+    ],
+    [
+      "42P17",
+      "text search parser start method is required"
+    ],
+    [
+      "00000",
+      [
+        [
+          "s",
+          "prsd_start",
+          "prsd_nexttoken",
+          "prsd_end",
+          "-",
+          "prsd_lextype"
+        ]
+      ]
+    ],
+    [
+      "42883",
+      "function prsd_end(internal, integer) does not exist"
+    ],
+    [
+      "42P17",
+      "function prsd_end(internal) should return type internal"
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 'false'"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 'off'"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 'false'"
+        ]
+      ]
+    ],
+    [
+      "42601",
+      "accept requires a Boolean value"
+    ],
+    [
+      "42601",
+      "accept requires a Boolean value"
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 'true'"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 0"
+        ]
+      ]
+    ],
+    [
+      "42601",
+      "accept requires a Boolean value"
+    ],
+    [
+      "42704",
+      "text search template \"public.simple\" does not exist"
+    ],
+    [
+      "42704",
+      "text search template \"pg_catalog.missing\" does not exist"
+    ],
+    [
+      "22023",
+      "unrecognized simple dictionary parameter: \"other\""
+    ],
+    [
+      "22023",
+      "multiple Accept parameters"
+    ],
+    [
+      "42601",
+      "cannot specify both PARSER and COPY options"
+    ],
+    [
+      "42704",
+      "text search configuration \"no_such\" does not exist"
+    ],
+    [
+      "42704",
+      "text search parser \"missing\" does not exist"
+    ],
+    [
+      "42704",
+      "text search parser \"public.default\" does not exist"
+    ],
+    [
+      "00000",
+      [
+        [
+          "s",
+          "dsimple_init",
+          "dsimple_lexize"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "s",
+          "prsd_lextype",
+          "dsimple_lexize"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "s",
+          "prsd_start",
+          "prsd_nexttoken",
+          "prsd_end",
+          "-",
+          "dsimple_init"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 0"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 1"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 'TRUE'"
+        ]
+      ]
+    ],
+    [
+      "00000",
+      [
+        [
+          "d",
+          "sqlean_test",
+          3727,
+          "accept = 'Off'"
+        ]
+      ]
+    ]
+  ],
+  "pairs": [
+    [
+      "CREATE TEXT SEARCH TEMPLATE x (init=dsimple_init,lexize=dsimple_lexize)",
+      "CREATE TEXT SEARCH TEMPLATE \"x\" (\"init\" = \"dsimple_init\", \"lexize\" = \"dsimple_lexize\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE x (init=dsimple_init)",
+      "CREATE TEXT SEARCH TEMPLATE \"x\" (\"init\" = \"dsimple_init\");",
+      "42P17"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE x (lexize=absent)",
+      "CREATE TEXT SEARCH TEMPLATE \"x\" (\"lexize\" = ABSENT);",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER x (start=prsd_start,gettoken=prsd_nexttoken,end=prsd_end,headline=prsd_headline,lextypes=prsd_lextype)",
+      "CREATE TEXT SEARCH PARSER \"x\" (\"start\" = \"prsd_start\", \"gettoken\" = \"prsd_nexttoken\", \"end\" = \"prsd_end\", \"headline\" = \"prsd_headline\", \"lextypes\" = \"prsd_lextype\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER x (lextypes=bad)",
+      "CREATE TEXT SEARCH PARSER \"x\" (\"lextypes\" = \"bad\");",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER x (gettoken=prsd_nexttoken)",
+      "CREATE TEXT SEARCH PARSER \"x\" (\"gettoken\" = \"prsd_nexttoken\");",
+      "42P17"
+    ],
+    [
+      "CREATE TEXT SEARCH CONFIGURATION x (parser=pg_catalog.\"default\",copy=english)",
+      "CREATE TEXT SEARCH CONFIGURATION \"x\" (\"parser\" = \"pg_catalog\".\"default\", \"copy\" = \"english\");",
+      "42601"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY x (template=mytemplate)",
+      "CREATE TEXT SEARCH DICTIONARY \"x\" (\"template\" = \"mytemplate\");",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY x (template=mytemplate,a=1)",
+      "CREATE TEXT SEARCH DICTIONARY \"x\" (\"template\" = \"mytemplate\", \"a\" = 1);",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY x (template=simple,accept=true)",
+      "CREATE TEXT SEARCH DICTIONARY \"x\" (\"template\" = SIMPLE, \"accept\" = TRUE);",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY x (template=simple,accept=true,accept=false)",
+      "CREATE TEXT SEARCH DICTIONARY \"x\" (\"template\" = SIMPLE, \"accept\" = TRUE, \"accept\" = FALSE);",
+      "22023"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY x (template=simple,bogus=1)",
+      "CREATE TEXT SEARCH DICTIONARY \"x\" (\"template\" = SIMPLE, \"bogus\" = 1);",
+      "22023"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY x (template=absent)",
+      "CREATE TEXT SEARCH DICTIONARY \"x\" (\"template\" = ABSENT);",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE public.a (lexize=pg_catalog.dsimple_lexize,init=pg_catalog.dsimple_init)",
+      "CREATE TEXT SEARCH TEMPLATE \"public\".\"a\" (\"lexize\" = \"pg_catalog\".\"dsimple_lexize\", \"init\" = \"pg_catalog\".\"dsimple_init\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE p (init=prsd_end,lexize=dsimple_lexize)",
+      "CREATE TEXT SEARCH TEMPLATE \"p\" (\"init\" = \"prsd_end\", \"lexize\" = \"dsimple_lexize\");",
+      "42P17"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE p (lexize=dsimple_init)",
+      "CREATE TEXT SEARCH TEMPLATE \"p\" (\"lexize\" = \"dsimple_init\");",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE p (init=absent,lexize=dsimple_lexize)",
+      "CREATE TEXT SEARCH TEMPLATE \"p\" (\"init\" = ABSENT, \"lexize\" = \"dsimple_lexize\");",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE p (lexize=public.dsimple_lexize)",
+      "CREATE TEXT SEARCH TEMPLATE \"p\" (\"lexize\" = \"public\".\"dsimple_lexize\");",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (start=prsd_start,gettoken=prsd_nexttoken,end=prsd_end,lextypes=prsd_lextype,headline=prsd_headline)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"start\" = \"prsd_start\", \"gettoken\" = \"prsd_nexttoken\", \"end\" = \"prsd_end\", \"lextypes\" = \"prsd_lextype\", \"headline\" = \"prsd_headline\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (start=prsd_start,gettoken=prsd_nexttoken,end=prsd_end,lextypes=prsd_lextype,headline=absent)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"start\" = \"prsd_start\", \"gettoken\" = \"prsd_nexttoken\", \"end\" = \"prsd_end\", \"lextypes\" = \"prsd_lextype\", \"headline\" = ABSENT);",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (gettoken=prsd_nexttoken,end=prsd_end,lextypes=prsd_lextype)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"gettoken\" = \"prsd_nexttoken\", \"end\" = \"prsd_end\", \"lextypes\" = \"prsd_lextype\");",
+      "42P17"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (lextypes=pg_catalog.prsd_lextype,end=prsd_end,start=prsd_start,gettoken=prsd_nexttoken)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"lextypes\" = \"pg_catalog\".\"prsd_lextype\", \"end\" = \"prsd_end\", \"start\" = \"prsd_start\", \"gettoken\" = \"prsd_nexttoken\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (start=prsd_end)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"start\" = \"prsd_end\");",
+      "42883"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (lextypes=prsd_end)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"lextypes\" = \"prsd_end\");",
+      "42P17"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=false)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = FALSE);",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=off)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = OFF);",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept='false')",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 'false');",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept='1')",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = '1');",
+      "42601"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=yes)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = YES);",
+      "42601"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (accept=true,template=pg_catalog.simple)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"accept\" = TRUE, \"template\" = \"pg_catalog\".\"simple\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=0)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 0);",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept='notboolean')",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 'notboolean');",
+      "42601"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=public.simple)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = \"public\".\"simple\");",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=pg_catalog.missing,extra=1)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = \"pg_catalog\".\"missing\", \"extra\" = 1);",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,other=1,accept=true)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"other\" = 1, \"accept\" = TRUE);",
+      "22023"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=true,accept='false')",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = TRUE, \"accept\" = 'false');",
+      "22023"
+    ],
+    [
+      "CREATE TEXT SEARCH CONFIGURATION cfg (copy=french,parser=pg_catalog.\"default\")",
+      "CREATE TEXT SEARCH CONFIGURATION \"cfg\" (\"copy\" = \"french\", \"parser\" = \"pg_catalog\".\"default\");",
+      "42601"
+    ],
+    [
+      "CREATE TEXT SEARCH CONFIGURATION cfg (copy=no_such,parser=pg_catalog.\"default\")",
+      "CREATE TEXT SEARCH CONFIGURATION \"cfg\" (\"copy\" = \"no_such\", \"parser\" = \"pg_catalog\".\"default\");",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH CONFIGURATION cfg (parser=missing,copy=english)",
+      "CREATE TEXT SEARCH CONFIGURATION \"cfg\" (\"parser\" = \"missing\", \"copy\" = \"english\");",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH CONFIGURATION cfg (copy=english,parser=public.\"default\")",
+      "CREATE TEXT SEARCH CONFIGURATION \"cfg\" (\"copy\" = \"english\", \"parser\" = \"public\".\"default\");",
+      "42704"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE s (lexize=dsimple_lexize, init=dsimple_init, init=dsimple_init)",
+      "CREATE TEXT SEARCH TEMPLATE \"s\" (\"lexize\" = \"dsimple_lexize\", \"init\" = \"dsimple_init\", \"init\" = \"dsimple_init\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH TEMPLATE s (lexize=dsimple_lexize,init=prsd_lextype)",
+      "CREATE TEXT SEARCH TEMPLATE \"s\" (\"lexize\" = \"dsimple_lexize\", \"init\" = \"prsd_lextype\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH PARSER s (start=prsd_start,end=prsd_end,gettoken=prsd_nexttoken,lextypes=dsimple_init)",
+      "CREATE TEXT SEARCH PARSER \"s\" (\"start\" = \"prsd_start\", \"end\" = \"prsd_end\", \"gettoken\" = \"prsd_nexttoken\", \"lextypes\" = \"dsimple_init\");",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=00)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 00);",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept=01)",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 01);",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept='TRUE')",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 'TRUE');",
+      "00000"
+    ],
+    [
+      "CREATE TEXT SEARCH DICTIONARY d (template=simple,accept='Off')",
+      "CREATE TEXT SEARCH DICTIONARY \"d\" (\"template\" = SIMPLE, \"accept\" = 'Off');",
+      "00000"
+    ]
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reviewedSha256": "d441866561ef90ab38aa9aa40fb4acf234e0dbba14996c8870b02c630eee8cbe",
+  "serverVersion": 160015
+}

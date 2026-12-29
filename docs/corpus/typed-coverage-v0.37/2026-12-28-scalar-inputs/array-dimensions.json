@@ -1,0 +1,137 @@
+{
+  "binarySha256": "916f4c61d8927fe8322fb5ba1f0b6b5ecd6cd903f3f2afe2f6716305f6a58cff",
+  "callsPerSpelling": 1170,
+  "canonicalSha256": "a975f90831ba6b1feb5f4b3739ee0114260216eb22112d9263f12c2ecda4f271",
+  "driverSha256": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+  "helperSha256": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8",
+  "nativeSha256": "5a4c58b3e4a135831047d452d8ef441662b2254e7d68b5198a2e83279786d263",
+  "overloadHelperSha256": "fbbdb95039abb6e1cfe530ad17b6651b769a5cf54f7f66ac3bc953d6f86a3d0a",
+  "overloads": {
+    "assuranceChecks": 200,
+    "contexts": 50,
+    "groups": {
+      "hidden": 7,
+      "literal": 3,
+      "nested": 5,
+      "qualified": 14,
+      "quoted": 7,
+      "unrelated": 7,
+      "visible": 7
+    },
+    "helperSha256": "fbbdb95039abb6e1cfe530ad17b6651b769a5cf54f7f66ac3bc953d6f86a3d0a",
+    "nativeSha256": "8da236a296345a741c6fd87dc3077320208dad6de63b9321b83bc133734762cd",
+    "reportsSha256": "159aaebfe94e4e363ea4714d53693337dafa9ff78c1e1317d017c9d26cd2e128",
+    "sourcesSha256": "dfb73523bcb86125e6a8478ade71cfcb15826fd9b0e89478f688867ed4ebb7b4",
+    "typedChecks": 100
+  },
+  "pairs": 1704,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+  "profiles": {
+    "explicit": {
+      "executableChecks": 426,
+      "executableSha256": "dee6793a9b0148cd7e72950e728b79af9d63998d8512c14f78a7e5620688c3e4",
+      "spellings": {
+        "canonical": {
+          "priorReportsSha256": "3243276a34bb722eadaee6f3094cd56d3f6c8402d754f58414a5fd3caf1e3da4",
+          "reportsSha256": "ae499c078d832d376ad1f37f0e01da81bdea0cb4f21a9f4f291431a1debc59a6",
+          "retainedSha256": "0dff5a826ec7f3845e40a5b406e618596a50e5dcf17be42a1efed0afc103dfe4"
+        },
+        "source": {
+          "priorReportsSha256": "00acb29a4dbd0719c036052fbbc3f2b1d6465e6f681583e40ebe11e0a8d60dd5",
+          "reportsSha256": "046138a50d9e4f8f5a0d65cabb64d8cb3084eaa2e6436d11aed2afe6988d9ba4",
+          "retainedSha256": "d98d983a289d44c51c28ae4652d00304719de47b3e970049dacdf81b94bde475"
+        }
+      },
+      "stages": {
+        "do/00000": 186,
+        "do/22P02": 21,
+        "do/42883": 6,
+        "plpgsql-function/00000": 186,
+        "plpgsql-function/22P02": 21,
+        "plpgsql-function/42883": 6,
+        "plpgsql-procedure/00000": 186,
+        "plpgsql-procedure/22P02": 21,
+        "plpgsql-procedure/42883": 6,
+        "select/00000": 186,
+        "select/22P02": 21,
+        "select/42883": 6,
+        "sql-atomic-procedure/00000": 186,
+        "sql-atomic-procedure/22P02": 21,
+        "sql-atomic-procedure/42883": 6,
+        "sql-procedure/00000": 186,
+        "sql-procedure/22P02": 21,
+        "sql-procedure/42883": 6,
+        "sql-return/00000": 186,
+        "sql-return/22P02": 21,
+        "sql-return/42883": 6,
+        "sql-string/00000": 186,
+        "sql-string/22P02": 21,
+        "sql-string/42883": 6
+      },
+      "transitions": {
+        "body/unsupported/invalid": 12,
+        "body/unsupported/valid": 102,
+        "catalog/invalid": 1,
+        "catalog/valid": 20,
+        "statement/unsupported/invalid": 35,
+        "statement/unsupported/valid": 286,
+        "unchanged": 1248
+      }
+    },
+    "fresh": {
+      "executableChecks": 426,
+      "executableSha256": "ea67e4dae8dd4662cedc42c3ec0cf4a80ead6d7cef028821c0ae53f763e334b0",
+      "spellings": {
+        "canonical": {
+          "priorReportsSha256": "b5bf5e6480f1bb1f256170f36843708a31497c2a8d245e66a803a6975f2e0d58",
+          "reportsSha256": "bb4ad93e38cbd8f6ea52736636c5fd5d3f8bd8970aacf63b76851dfe5d7008da",
+          "retainedSha256": "9094eb6f15daf929b542156ff0bce6cca59459066a24aa9a6a634eec671b0c2a"
+        },
+        "source": {
+          "priorReportsSha256": "95ad5e37e4b0d6a5805e64113ce7ba5fb3cf43634d0a4861371654999c98507b",
+          "reportsSha256": "8c4da6c504896feb0cfd690e6ead7817f0f118f8381ab3a8fe55ab2d1b60e5df",
+          "retainedSha256": "afc639e8ca0f30068e3d55cb41189bdd1014be237f4f4afb4c3d5b44c33936e1"
+        }
+      },
+      "stages": {
+        "do/00000": 186,
+        "do/22P02": 21,
+        "do/42883": 6,
+        "plpgsql-function/00000": 186,
+        "plpgsql-function/22P02": 21,
+        "plpgsql-function/42883": 6,
+        "plpgsql-procedure/00000": 186,
+        "plpgsql-procedure/22P02": 21,
+        "plpgsql-procedure/42883": 6,
+        "select/00000": 186,
+        "select/22P02": 21,
+        "select/42883": 6,
+        "sql-atomic-procedure/00000": 186,
+        "sql-atomic-procedure/22P02": 21,
+        "sql-atomic-procedure/42883": 6,
+        "sql-procedure/00000": 186,
+        "sql-procedure/22P02": 21,
+        "sql-procedure/42883": 6,
+        "sql-return/00000": 186,
+        "sql-return/22P02": 21,
+        "sql-return/42883": 6,
+        "sql-string/00000": 186,
+        "sql-string/22P02": 21,
+        "sql-string/42883": 6
+      },
+      "transitions": {
+        "body/unsupported/invalid": 12,
+        "body/unsupported/valid": 102,
+        "catalog/invalid": 1,
+        "catalog/valid": 20,
+        "statement/unsupported/invalid": 35,
+        "statement/unsupported/valid": 286,
+        "unchanged": 1248
+      }
+    }
+  },
+  "serverVersion": 160015,
+  "sourcesSha256": "e1ae3db265bbe62f10ac1336161b78e8c51faa414c8e310cc6b821e79b3c8072",
+  "syntaxSha256": "93d97df99ff48cdf96fc967808f17e17979dcbc03d70d7966978f587e4dc6ef2"
+}

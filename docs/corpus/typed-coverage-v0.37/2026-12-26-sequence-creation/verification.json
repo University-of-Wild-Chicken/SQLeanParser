@@ -1,0 +1,173 @@
+{
+  "artifacts": {
+    "labelled-cursor.json": "f04838712ba0c725a69e047cceae97a103995c4fc91ac752e5d5fd26f0542828",
+    "parameter-effects.json": "719793e1283b5eaa8b0cbbbe1489deb1f59b7006a29ad439315b259d1a8e773b",
+    "plpgsql-motion-counts.json": "ac9638c827892215eb412ec89aaf7072fed9cd1989c1e1674a912ee25a8acc2d",
+    "remaining-by-node.tsv": "a8d1aaa85949cd05359c6e8ce65fd7df3391b4dd8d7fc37b391bb865439b16fc",
+    "sequence-creation.json": "6d2ab17b415be88fffb0b843b11b4e38ebbd05aa052583d09d595261ddd5c65a",
+    "supplied-statements.json": "1b7ba4dc4265fd40818d092ddd0fd9d76513efe1ccb092f3d54eb842cb4ea3c7",
+    "syntax-roundtrip.json": "04122c2bc19d650fcaafc55dff35d55977f3d391aa3de27e4ee454d0a227adc0",
+    "vendored-guc-contracts.json": "d07a6d22d72092043225f2b05834ddf3878d95facd0c3621c4c728bcd35d75fc"
+  },
+  "baseCommit": "3bbe0db7c04d7245bc054ce6845bfcbe59321ef2",
+  "executables": {
+    "sqlean": "266e31d225e722b5a5b5ee56ad2004173cce9542c2c2393bf8264b4fe9e00014",
+    "sqlean_pg_grammar": "e110a618f5d88e0b0bf871d0181143f675a9ec63af6d6ed31e2d6ba9b4d01324",
+    "sqlean_scope_tests": "88733734d214bea995740100070804e8fa1faa2b5b14089d78e252909c07d3f5",
+    "sqlean_tests": "e5702560cd658bf1cecced1fecfe08c911b8f51a846dff4f16858f20d1044369"
+  },
+  "initialJudgmentsOnChangedInputs": {
+    "invalid": 2,
+    "valid": 127
+  },
+  "integration": {
+    "check_cursor_dependencies_cli": {
+      "exitCode": 0,
+      "result": "PostgreSQL 16.15 cursor, sequence, generated and control sequence decisions [{'42P01': 84}, {'00000': 2, '42P01': 26}, {'42P01': 46, '00000': 6, '3F000': 2, '42809': 1}]",
+      "sourceSha256": "8d9c9c53932482289e7cd9216c770f2347b95424341aabf02ee4b24d54017e47"
+    },
+    "check_cursor_scan_effects_cli": {
+      "exitCode": 0,
+      "result": "PostgreSQL 16.15 named cursor effects 184 current {'34000': 368, '00000': 1136, '55000': 336}",
+      "sourceSha256": "a92a95f390ba430e5b2903f318af2a04d1b178c62b2fb6448d78fee63cbc75e4"
+    },
+    "check_guc_cli": {
+      "exitCode": 0,
+      "result": "PASS: 34 Boolean GUC transitions, 68 native SQLSTATEs and three effective current/reset comparisons per SQL form on PostgreSQL 160015",
+      "sourceSha256": "787299914b86040c0dfaea43e66b3f1b15969b269966c31d57ca55d11811519f"
+    },
+    "check_labelled_cursor_cli": {
+      "exitCode": 0,
+      "result": "Labelled cursors 29 {'accepted': {'typed': 22}, 'body': {'valid': 22}, 'registration': {'valid': 20, 'unsupported': 2}, 'negativeControls': {'42601': 6, '42804': 1}}",
+      "sourceSha256": "54a67a7acaa2577b7ad3d1ae014f3be45ca90d9dbe21d0a46d67cb0ce786d2ca"
+    },
+    "check_mixed_alter_settings_cli": {
+      "exitCode": 0,
+      "result": "ALTER setting composition: 5 former misses, 7 preserved controls, {'valid': 14, 'invalid': 7, 'unsupported': 4} for ordinary owner, plus closed lookup, non-owner, identity sequence and inventory checks",
+      "sourceSha256": "f765edc09b306058adf58dcdc248071c451981f1e63fef63005798987944422a"
+    },
+    "check_mixed_alter_statistics_cli": {
+      "exitCode": 0,
+      "result": "ALTER statistics: 6 former misses, 7 preserved controls, 22 present pairs {'00000': 14, '22023': 3, '0A000': 1, '42703': 2, '55000': 2} plus closed lookup, ordinal, authority, sequence and inventory checks",
+      "sourceSha256": "2a45d8313043810a36765a0e2b847d39d61ffcf5ae46e426d713e4d630a04dc9"
+    },
+    "check_parameter_effects_cli": {
+      "exitCode": 0,
+      "result": "Parameter effects {'valid': 66, 'unsupported': 23} 6 separate plain RESETs 72 native pairs a006491dc1bf3b0f27c9954a10bcdcc152ecd604bad500649b43538593572ec0 23 1a702031e5fa79861aa0c88c5e5a08e372f09f2a97d3568f7c0cd4723eb421b2",
+      "sourceSha256": "b28a8e17cefe215ce19c12f425a10a919711e0b55ed8f5e3c1829a4005b347d2"
+    },
+    "check_plpgsql_motion_counts_cli": {
+      "exitCode": 0,
+      "result": "PL/pgSQL cursor counts 67 {'accepted': {'typed': 44}, 'registrations': {'valid': 43, 'unsupported': 1}, 'negativeControls': {'42804': 16, '42601': 2, '0A000': 5}}",
+      "sourceSha256": "99ca7559fe8bff469fe5cd1a3f0703db8112a690fd5e74d0e0a502237151f05b"
+    },
+    "check_sequence_creation_cli": {
+      "exitCode": 0,
+      "result": "Sequence creation {'valid': 56, 'invalid': 1, 'unsupported': 2} 16 controls and occupied, missing, denied and wrong-type cases",
+      "sourceSha256": "418de8f16b4c8aa1b46a3fa80ff300700088693f86a42cd65cc170f65f1b71d6"
+    },
+    "check_sequence_ddl_cli": {
+      "exitCode": 0,
+      "result": "PASS: 35 sequence forms, 70 original/canonical PostgreSQL 160015 counter, catalog and SQLSTATE comparisons plus two default-ACL controls",
+      "sourceSha256": "cde08444165c39a7da3b734ef8f7eace34cb8fa8983ded5cbc2594b8ea3205a7"
+    },
+    "check_sequence_lookup_cli": {
+      "exitCode": 0,
+      "result": "Sequence lookup (427, {'00000': 203, '22003': 1, '22023': 37, '22P02': 3, '42501': 24, '42601': 6, '42704': 3, '42809': 56, '42P01': 70, '42P07': 24}, 129, 60, 19, '390b135afdbc99715ce9abb2a964b8611379ceff20a36b0105e0459c69319423')",
+      "sourceSha256": "f581f07ad01200aad4eb8b02b0e857c99148d58f64afcd60d4d50a7551bca445"
+    },
+    "check_sequence_persistence_cli": {
+      "exitCode": 0,
+      "result": "PG16 sequence persistence, temporary namespace, next-value parameters, conditional skips and option errors matched, with 50 original and 50 generated syntax controls",
+      "sourceSha256": "9dd8fc8c724aec9774c30813fdaa0901b0fa0e6ac394799c9551caf4aa618951"
+    },
+    "check_sequence_production_pairs_cli": {
+      "exitCode": 0,
+      "result": "Passed 83 PostgreSQL 16.15 sequence pairs and 108 controls across three snapshots, 40 early errors, 49 structural rejections, counter and default privilege handoffs in both spellings. {'absent': {'00000': 39, '22003': 3, '22023': 23, '22P02': 11, '3F000': 7, '42601': 10, '42704': 3, '42710': 2, '42809': 1, '42P01': 89, 'XX000': 3}, 'table': {'00000': 26, '22003': 3, '22023': 23, '22P02': 9, '3F000': 7, '42601': 8, '42704': 3, '42710': 2, '42809': 91, '42P01': 3, '42P07': 13, 'XX000': 3}, 'sequence': {'00000': 58, '22003': 4, '22023': 39, '22P02': 38, '3F000': 9, '42601': 17, '42703': 1, '42704': 5, '42710': 2, '42809': 2, '42P01': 3, '42P07': 6, 'XX000': 7}}",
+      "sourceSha256": "0a05f7b9fe6e57a9ff52ae080ea54555bc58d9d18a071f4a55b3fe6e4f4ff606"
+    },
+    "check_session_guc_cli": {
+      "exitCode": 0,
+      "result": "PASS: 122 PostgreSQL setting source/canonical calls, including SHOW ALL, privilege failures and commit/rollback images",
+      "sourceSha256": "14412b0bd2d2260a29b8ba8b01d7c794a1b1e67d29473d26f39baf235baef530"
+    },
+    "check_session_setting_pairs_cli": {
+      "exitCode": 0,
+      "result": "Passed 66 generated and 39 control session setting pairs across three snapshots, including independent commit and rollback images and seven successor chains. {'idle': [{'00000': 33, '42704': 18, '22023': 9, '0A000': 1, '22007': 5}, {'00000': 33, '22015': 2, '22007': 2, '22023': 2}], 'active': [{'00000': 33, '42704': 18, '22023': 9, '0A000': 1, '22007': 5}, {'00000': 33, '22015': 2, '22007': 2, '22023': 2}], 'snapshot': [{'00000': 28, '25001': 6, '42704': 18, '22023': 9, '22007': 5}, {'00000': 32, '22015': 2, '22007': 2, '22023': 2, '25001': 1}]}",
+      "sourceSha256": "d3e1399c94c321b4b9133bf798024613c8bd51df5d870e50d2350dfbed7353d8"
+    },
+    "check_setting_hooks_cli": {
+      "exitCode": 0,
+      "result": "Setting hooks 96 {'00000': 54, '22023': 35, '55000': 7} af8cf40546506e47ac84c0af797eab361661594655a7557b5e5e95d17fc2425e",
+      "sourceSha256": "af82a002e659e33e2f338058b13c9ba973358f35c89601470bf24e29462b8193"
+    },
+    "check_setting_prerequisites_cli": {
+      "exitCode": 0,
+      "result": "Passed 68 GUC pairs in both compact spellings, fresh active backends and registered settings, with commit and rollback images. [{'00000': 35, '42704': 22, '22023': 8, '0A000': 2}, {'00000': 65, '0A000': 2}]",
+      "sourceSha256": "6eebffa95e2c170c666d1c2d901c3162931e1f3f2ca803c05598d0c9a4c0939f"
+    },
+    "check_stock_settings_cli": {
+      "exitCode": 0,
+      "result": "Stock settings 290 {'00000': 201, '0A000': 2, '22023': 87} 95f903f275c400e5e616ef4cefcc2a52de1af00afda5d02e2a072f75a5bfa488",
+      "sourceSha256": "5cdca8f886131cc8622a72b14781b598da0e7fd53ea74c5ed5e5e54e5692762a"
+    },
+    "check_stock_values_cli": {
+      "exitCode": 0,
+      "result": "Stock values 789 {'00000': 492, '22023': 297} ea45380785e4398433e5bbd4c76b9bf7350035d366496f4d951959d6393ae455",
+      "sourceSha256": "bd732564870a2aaee8200b1ac05833c5f35e99c58efcc48f4583097247743531"
+    },
+    "check_supplied_utility_cli": {
+      "exitCode": 0,
+      "result": "PASS: two catalog contexts, both spellings and tiers {'standalone': 63, 'body': 18, 'atomic': 11, 'pending': 15}",
+      "sourceSha256": "1471ed428920c4d808ba34fb81d52955e19318f91bbc86dfc1a118e1a3a142ca"
+    },
+    "check_time_zone_offsets_cli": {
+      "exitCode": 0,
+      "result": "Time zone offsets 1160 61 6 {('compact', '00000'): 570, ('compact', '22023'): 12, ('role', '00000'): 282, ('role', '22023'): 84, ('session', '00000'): 210, ('session', '22023'): 2} 14 e828c4deb2e1709a0faa7b47a91c080f86662df0184050629e71a804f1ceefe5",
+      "sourceSha256": "64594baee7129f176a2dbb95726622f9b0e8ff9149b4b2021e87cbb27c302646"
+    },
+    "check_vendored_guc_contracts": {
+      "exitCode": 0,
+      "result": "Rechecked 153 of these inputs with 136 NOLOGIN roles, plus 36 independent controls",
+      "sourceSha256": "6d4b1c6ab96d922e7c7b7b036dba9f0d6c8fb064e7643b1e64f2139867ad1a17"
+    }
+  },
+  "leanBuildJobs": 2803,
+  "leanInputSha256": "81d5ec11732d4d726ddeaaf9d8c0d59db7ba2c948d6824a37dfaebbb3d71b653",
+  "leanTests": [
+    "sqlean_tests",
+    "sqlean_scope_tests"
+  ],
+  "leanTrust": "passed",
+  "localWorkingTree": true,
+  "pythonUnitTests": {
+    "test_vendored_guc_contracts": 15
+  },
+  "upstream": {
+    "acceptedGaps": 0,
+    "canonicalDifferences": 0,
+    "comparedCanonicalRawTrees": 37385,
+    "distinctSql": 37807,
+    "equalCanonicalRawTrees": 34147,
+    "nativeAcceptedEmptyCatalogContracts": {
+      "invalid": 27815,
+      "valid": 9570
+    },
+    "nativeVersion": "160015|16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "outcomes": {
+      "accepted/typed": 37385,
+      "rejected/grammar-rejected": 393,
+      "rejected/typed": 29
+    },
+    "sha256": {
+      "binary": "266e31d225e722b5a5b5ee56ad2004173cce9542c2c2393bf8264b4fe9e00014",
+      "driver": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3",
+      "native_bridge": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+      "postgres": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+      "source_manifest": "55f4a07fb9318e46ff34f722e53e147145418e3d4eb528dfd1fcc09b7dfbb399",
+      "tree_classifier": "2d18f667e43447971021850d63691b79abde19d38e1f5ae6908ed2c69dafc22a"
+    },
+    "sourceCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+    "unmatchedRawRejectionContracts": 0
+  }
+}

@@ -154,9 +154,18 @@ def controls(conn, binary):
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "schema.json"
         path.write_text('{"tables":[]}')
-        for sql, _ in NEGATIVE[-2:]:
-            pending, _ = typed(binary, sql, path)
-            require(pending["status"] == "unsupported", ("unexpected closed search catalog", sql, pending))
+        rich = Path(tmp) / "nonempty.json"
+        rich.write_text('{"tables":[{"name":"t","columns":[{"name":"id","type":"int"}]}]}')
+        for sql, code in NEGATIVE[-2:]:
+            for text in (sql, typed(binary, sql)[1]):
+                result, _ = typed(binary, text, path)
+                require(result["status"] == "invalid" and result["externalConditions"] and
+                        result["diagnostic"]["code"] == "postgresql." + code and
+                        result["contextQuery"] == dict(rule="search-object", sqlstate=code) and
+                        result["priorDiagnostic"]["code"] == "table_function_descriptor", (text, result))
+                pending, _ = typed(binary, text, rich)
+                require(pending["status"] == "unsupported" and "contextQuery" not in pending and
+                        pending["diagnostic"] == result["priorDiagnostic"], (text, pending))
         path.write_text(json.dumps({"tables": [], "tableFunctions": [
             entry("json_to_record", ["text"], "scalar", type="integer")]}))
         for source, label in [("json_to_record('text')", "json_to_record"),

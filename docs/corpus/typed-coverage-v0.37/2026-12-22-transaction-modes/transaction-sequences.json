@@ -1,0 +1,1874 @@
+{
+  "parserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e",
+  "postgresql": "16.15",
+  "settings": [
+    "transaction_read_only",
+    "transaction_deferrable",
+    "transaction_isolation",
+    "default_transaction_read_only",
+    "default_transaction_deferrable",
+    "default_transaction_isolation"
+  ],
+  "steps": [
+    {
+      "phase": "idle",
+      "sequence": 0,
+      "step": 0,
+      "source": "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE",
+      "canonical": "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE;",
+      "current": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 0,
+      "step": 1,
+      "source": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION READ WRITE, ISOLATION LEVEL READ UNCOMMITTED, NOT DEFERRABLE",
+      "canonical": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION READ WRITE, ISOLATION LEVEL READ UNCOMMITTED, NOT DEFERRABLE;",
+      "current": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 0,
+      "step": 2,
+      "source": "SET default_transaction_deferrable FROM CURRENT",
+      "canonical": "SET \"default_transaction_deferrable\" FROM CURRENT;",
+      "current": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 0,
+      "step": 3,
+      "source": "RESET default_transaction_isolation",
+      "canonical": "RESET \"default_transaction_isolation\";",
+      "current": [
+        "on",
+        "on",
+        "read committed",
+        "on",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "read committed",
+        "on",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "on",
+        "on",
+        "read committed",
+        "on",
+        "on",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 0,
+      "step": 4,
+      "source": "RESET default_transaction_read_only",
+      "canonical": "RESET \"default_transaction_read_only\";",
+      "current": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 1,
+      "step": 0,
+      "source": "SET default_transaction_isolation TO 'repeatable read'",
+      "canonical": "SET \"default_transaction_isolation\" TO 'repeatable read';",
+      "current": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 1,
+      "step": 1,
+      "source": "SET LOCAL default_transaction_isolation TO 'serializable'",
+      "canonical": "SET LOCAL \"default_transaction_isolation\" TO 'serializable';",
+      "current": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 1,
+      "step": 2,
+      "source": "SET default_transaction_isolation FROM CURRENT",
+      "canonical": "SET \"default_transaction_isolation\" FROM CURRENT;",
+      "current": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 1,
+      "step": 3,
+      "source": "SET LOCAL default_transaction_isolation TO DEFAULT",
+      "canonical": "SET LOCAL \"default_transaction_isolation\" TO DEFAULT;",
+      "current": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 1,
+      "step": 4,
+      "source": "RESET default_transaction_isolation",
+      "canonical": "RESET \"default_transaction_isolation\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 2,
+      "step": 0,
+      "source": "SET default_transaction_read_only TO on",
+      "canonical": "SET \"default_transaction_read_only\" TO 'on';",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 2,
+      "step": 1,
+      "source": "SET TRANSACTION READ ONLY",
+      "canonical": "SET TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 2,
+      "step": 2,
+      "source": "SET LOCAL default_transaction_read_only TO off",
+      "canonical": "SET LOCAL \"default_transaction_read_only\" TO 'off';",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 2,
+      "step": 3,
+      "source": "SET default_transaction_read_only FROM CURRENT",
+      "canonical": "SET \"default_transaction_read_only\" FROM CURRENT;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 2,
+      "step": 4,
+      "source": "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY, READ WRITE",
+      "canonical": "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY, READ WRITE;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 3,
+      "step": 0,
+      "source": "SET TRANSACTION READ ONLY",
+      "canonical": "SET TRANSACTION READ ONLY;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 3,
+      "step": 1,
+      "source": "SET LOCAL TRANSACTION READ ONLY",
+      "canonical": "SET LOCAL TRANSACTION READ ONLY;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 3,
+      "step": 2,
+      "source": "SET default_transaction_deferrable TO on",
+      "canonical": "SET \"default_transaction_deferrable\" TO 'on';",
+      "current": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 3,
+      "step": 3,
+      "source": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, READ ONLY, DEFERRABLE",
+      "canonical": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, READ ONLY, DEFERRABLE;",
+      "current": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "idle",
+      "sequence": 3,
+      "step": 4,
+      "source": "RESET default_transaction_deferrable",
+      "canonical": "RESET \"default_transaction_deferrable\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 0,
+      "step": 0,
+      "source": "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE",
+      "canonical": "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 0,
+      "step": 1,
+      "source": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION READ WRITE, ISOLATION LEVEL READ UNCOMMITTED, NOT DEFERRABLE",
+      "canonical": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION READ WRITE, ISOLATION LEVEL READ UNCOMMITTED, NOT DEFERRABLE;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read uncommitted"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 0,
+      "step": 2,
+      "source": "SET default_transaction_deferrable FROM CURRENT",
+      "canonical": "SET \"default_transaction_deferrable\" FROM CURRENT;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read uncommitted"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "serializable",
+        "on",
+        "off",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 0,
+      "step": 3,
+      "source": "RESET default_transaction_isolation",
+      "canonical": "RESET \"default_transaction_isolation\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 0,
+      "step": 4,
+      "source": "RESET default_transaction_read_only",
+      "canonical": "RESET \"default_transaction_read_only\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 1,
+      "step": 0,
+      "source": "SET default_transaction_isolation TO 'repeatable read'",
+      "canonical": "SET \"default_transaction_isolation\" TO 'repeatable read';",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 1,
+      "step": 1,
+      "source": "SET LOCAL default_transaction_isolation TO 'serializable'",
+      "canonical": "SET LOCAL \"default_transaction_isolation\" TO 'serializable';",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 1,
+      "step": 2,
+      "source": "SET default_transaction_isolation FROM CURRENT",
+      "canonical": "SET \"default_transaction_isolation\" FROM CURRENT;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "serializable",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 1,
+      "step": 3,
+      "source": "SET LOCAL default_transaction_isolation TO DEFAULT",
+      "canonical": "SET LOCAL \"default_transaction_isolation\" TO DEFAULT;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "serializable",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 1,
+      "step": 4,
+      "source": "RESET default_transaction_isolation",
+      "canonical": "RESET \"default_transaction_isolation\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 2,
+      "step": 0,
+      "source": "SET default_transaction_read_only TO on",
+      "canonical": "SET \"default_transaction_read_only\" TO 'on';",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 2,
+      "step": 1,
+      "source": "SET TRANSACTION READ ONLY",
+      "canonical": "SET TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 2,
+      "step": 2,
+      "source": "SET LOCAL default_transaction_read_only TO off",
+      "canonical": "SET LOCAL \"default_transaction_read_only\" TO 'off';",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 2,
+      "step": 3,
+      "source": "SET default_transaction_read_only FROM CURRENT",
+      "canonical": "SET \"default_transaction_read_only\" FROM CURRENT;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 2,
+      "step": 4,
+      "source": "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY, READ WRITE",
+      "canonical": "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY, READ WRITE;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 3,
+      "step": 0,
+      "source": "SET TRANSACTION READ ONLY",
+      "canonical": "SET TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 3,
+      "step": 1,
+      "source": "SET LOCAL TRANSACTION READ ONLY",
+      "canonical": "SET LOCAL TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 3,
+      "step": 2,
+      "source": "SET default_transaction_deferrable TO on",
+      "canonical": "SET \"default_transaction_deferrable\" TO 'on';",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 3,
+      "step": 3,
+      "source": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, READ ONLY, DEFERRABLE",
+      "canonical": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, READ ONLY, DEFERRABLE;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "active",
+      "sequence": 3,
+      "step": 4,
+      "source": "RESET default_transaction_deferrable",
+      "canonical": "RESET \"default_transaction_deferrable\";",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 0,
+      "step": 0,
+      "source": "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE",
+      "canonical": "SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY, DEFERRABLE;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 0,
+      "step": 1,
+      "source": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION READ WRITE, ISOLATION LEVEL READ UNCOMMITTED, NOT DEFERRABLE",
+      "canonical": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION READ WRITE, ISOLATION LEVEL READ UNCOMMITTED, NOT DEFERRABLE;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read uncommitted"
+      ],
+      "onCommit": [
+        "on",
+        "on",
+        "serializable",
+        "on",
+        "on",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 0,
+      "step": 2,
+      "source": "SET default_transaction_deferrable FROM CURRENT",
+      "canonical": "SET \"default_transaction_deferrable\" FROM CURRENT;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read uncommitted"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "serializable",
+        "on",
+        "off",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 0,
+      "step": 3,
+      "source": "RESET default_transaction_isolation",
+      "canonical": "RESET \"default_transaction_isolation\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 0,
+      "step": 4,
+      "source": "RESET default_transaction_read_only",
+      "canonical": "RESET \"default_transaction_read_only\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 1,
+      "step": 0,
+      "source": "SET default_transaction_isolation TO 'repeatable read'",
+      "canonical": "SET \"default_transaction_isolation\" TO 'repeatable read';",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 1,
+      "step": 1,
+      "source": "SET LOCAL default_transaction_isolation TO 'serializable'",
+      "canonical": "SET LOCAL \"default_transaction_isolation\" TO 'serializable';",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "repeatable read",
+        "off",
+        "off",
+        "repeatable read"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 1,
+      "step": 2,
+      "source": "SET default_transaction_isolation FROM CURRENT",
+      "canonical": "SET \"default_transaction_isolation\" FROM CURRENT;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "serializable",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 1,
+      "step": 3,
+      "source": "SET LOCAL default_transaction_isolation TO DEFAULT",
+      "canonical": "SET LOCAL \"default_transaction_isolation\" TO DEFAULT;",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "serializable",
+        "off",
+        "off",
+        "serializable"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 1,
+      "step": 4,
+      "source": "RESET default_transaction_isolation",
+      "canonical": "RESET \"default_transaction_isolation\";",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 2,
+      "step": 0,
+      "source": "SET default_transaction_read_only TO on",
+      "canonical": "SET \"default_transaction_read_only\" TO 'on';",
+      "current": [
+        "off",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 2,
+      "step": 1,
+      "source": "SET TRANSACTION READ ONLY",
+      "canonical": "SET TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 2,
+      "step": 2,
+      "source": "SET LOCAL default_transaction_read_only TO off",
+      "canonical": "SET LOCAL \"default_transaction_read_only\" TO 'off';",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 2,
+      "step": 3,
+      "source": "SET default_transaction_read_only FROM CURRENT",
+      "canonical": "SET \"default_transaction_read_only\" FROM CURRENT;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 2,
+      "step": 4,
+      "source": "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY, READ WRITE",
+      "canonical": "SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY, READ WRITE;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 3,
+      "step": 0,
+      "source": "SET TRANSACTION READ ONLY",
+      "canonical": "SET TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 3,
+      "step": 1,
+      "source": "SET LOCAL TRANSACTION READ ONLY",
+      "canonical": "SET LOCAL TRANSACTION READ ONLY;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 3,
+      "step": 2,
+      "source": "SET default_transaction_deferrable TO on",
+      "canonical": "SET \"default_transaction_deferrable\" TO 'on';",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 3,
+      "step": 3,
+      "source": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, READ ONLY, DEFERRABLE",
+      "canonical": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION NOT DEFERRABLE, READ ONLY, DEFERRABLE;",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "on",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "on",
+        "read committed",
+        "off",
+        "on",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    },
+    {
+      "phase": "snapshot",
+      "sequence": 3,
+      "step": 4,
+      "source": "RESET default_transaction_deferrable",
+      "canonical": "RESET \"default_transaction_deferrable\";",
+      "current": [
+        "on",
+        "off",
+        "read committed",
+        "on",
+        "off",
+        "read committed"
+      ],
+      "onCommit": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ],
+      "onRollback": [
+        "off",
+        "off",
+        "read committed",
+        "off",
+        "off",
+        "read committed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 34,
+  "transitions": [
+   [
+    "sequence.catalog",
+    "invalid",
+    22
+   ],
+   [
+    "sequence.catalog",
+    "valid",
+    2
+   ],
+   [
+    "ddl_shape",
+    "valid",
+    7
+   ],
+   [
+    "replication.catalog",
+    "invalid",
+    3
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 34,
+  "transitions": [
+   [
+    "sequence.catalog",
+    "invalid",
+    22
+   ],
+   [
+    "sequence.catalog",
+    "valid",
+    2
+   ],
+   [
+    "ddl_shape",
+    "valid",
+    7
+   ],
+   [
+    "replication.catalog",
+    "invalid",
+    3
+   ]
+  ],
+  "diagnostics": []
+ }
+}

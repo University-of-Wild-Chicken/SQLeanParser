@@ -142,6 +142,31 @@ DECLINED = [
 DECLINED_SHA256 = "3d4e2f2676c03b31c80765c0981d8452dbbcb741930d026348b712eb8d5ac351"
 
 
+# A table list alone proves these declaration defects. The initial
+# inventory additionally determines which SQLSTATE PostgreSQL raises first.
+DECLARATION_ERRORS = {
+    "CREATE TABLE t(a int GENERATED ALWAYS AS (absent * 2) STORED)": "ddl.field_binding",
+    "CREATE TABLE t(a int GENERATED ALWAYS AS (a * 2) STORED)": "ddl.field_binding",
+    "CREATE TABLE t(a int, b int GENERATED ALWAYS AS (a * 2) STORED) PARTITION BY RANGE ((b * 3))": "ddl.field_binding",
+    "CREATE TABLE t(a int) PARTITION BY RANGE(missing)": "ddl.field_binding",
+    "CREATE TABLE t(a int) PARTITION BY RANGE(xmin)": "ddl.field_binding",
+    "CREATE TABLE t(a text COMPRESSION no_such_method)": "ddl.storage_shape",
+    "CREATE TABLE t(a int STORAGE EXTERNAL)": "ddl.storage_shape",
+    "CREATE TABLE t(a int) PARTITION BY HASH(a) WITH (fillfactor=90)": "ddl.storage_shape",
+    "CREATE TABLE t(a int) PARTITION BY HASH((avg(a) OVER (PARTITION BY a)))": "ddl.field_binding",
+    "CREATE TABLE t(a int, b int GENERATED ALWAYS AS (a * 2) STORED, c int GENERATED ALWAYS AS (b * 3) STORED)": "ddl.field_binding",
+    "CREATE TABLE t(a int GENERATED ALWAYS AS IDENTITY NULL)": "ddl.column_rules",
+    "CREATE TABLE t(a int DEFAULT 4 GENERATED ALWAYS AS IDENTITY)": "ddl.column_rules",
+    "CREATE TABLE t(a int GENERATED ALWAYS AS ((SELECT 1)) STORED)": "ddl.column_rules",
+    "CREATE TABLE t(a int DEFAULT avg(missing))": "ddl.column_rules",
+    "CREATE TABLE t(a int, b int) PARTITION BY LIST(a,b)": "ddl.partition_rules",
+    "CREATE TABLE t(a int) PARTITION BY HASH(a) USING heap": "ddl.partition_rules",
+    "CREATE TABLE t(a int) WITH (oids=true)": "ddl.heap_setting",
+    "CREATE TABLE t(a int) WITH (fillfactor)": "ddl.heap_setting",
+    "CREATE TABLE t(a int) WITH (fillfactor=42, fillfactor=44)": "ddl.heap_setting",
+}
+
+
 def typed(binary, sql, path=None):
     args = [binary, "--postgres-typed"] + (["--schema", path] if path else [])
     reply = subprocess.run(args, input=sql, text=True, capture_output=True, check=True, timeout=30)
@@ -161,6 +186,8 @@ def native(conn, text):
 
 def main():
     import psycopg
+    from check_table_declaration_actions_cli import inspect_action
+    from check_table_foreign_keys_cli import dependency, open_lookup
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
@@ -198,6 +225,7 @@ def main():
                             require(result.get("refutation") == "initial-system-catalog", result)
                             other, _ = typed(args.binary, text, explicit)
                             require(other.get("refutation") != "initial-system-catalog", text)
+            rejected, conditional, missing_target = set(), set(), set()
             for sql, canonical, code in pairs:
                 for text in (sql, canonical):
                     result, _ = typed(args.binary, text)
@@ -208,7 +236,28 @@ def main():
                         require(result["status"] == "invalid" and
                                 result["diagnostic"]["code"] == "postgresql." + code, (text, result))
                     if result.get("refutation") == "initial-create-table":
-                        require(typed(args.binary, text, explicit)[0]["status"] == "unsupported", text)
+                        other, _ = typed(args.binary, text, explicit)
+                        if sql in DECLARATION_ERRORS:
+                            contract = other["staticContract"]
+                            require(other["status"] == contract["status"] == "invalid" and
+                                    other["diagnostic"]["code"] == DECLARATION_ERRORS[sql] and
+                                    other["refutation"] == "table-declaration" and not contract["guarded"] and
+                                    contract["resolution"] == "declaration-refutation", (text, other))
+                            rejected.add(sql)
+                        elif sql == "CREATE TEMP TABLE t(a text COLLATE no_locale REFERENCES absent(k))":
+                            # The initial catalog reports the collation first. An empty
+                            # table inventory independently rules out the foreign key.
+                            require(code == "42704" and dependency(other, baseline=False) ==
+                                    [["a"], ["absent"], ["k"]], (text, other))
+                            populated = Path(tmp) / "target.json"
+                            populated.write_text('{"tables":[{"name":"absent","columns":[{"name":"k","type":"text"}]}]}')
+                            open_lookup(typed(args.binary, text, populated)[0])
+                            missing_target.add(sql)
+                        else:
+                            require(inspect_action(other) == "postgresql." + code, (text, other))
+                            conditional.add(sql)
+            require(rejected == set(DECLARATION_ERRORS) and len(conditional) == 17 and len(missing_target) == 1,
+                    (rejected, conditional, missing_target))
             for sql in CONTROLS:
                 require(native(conn, sql) == "00000" and typed(args.binary, sql)[0]["status"] != "invalid", sql)
     print(f"Checked {count} collation names, {len(pairs)} paired CREATE TABLE cases, "

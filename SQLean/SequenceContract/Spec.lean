@@ -38,6 +38,9 @@ structure Inventory where
   /-- Physical namespace of this backend and its effective TEMP database privilege. -/
   tempNamespace : Option Name := none
   tempPrivilege : Bool := false
+  /-- For these spellings all matching type identities on the effective path
+  and in registered usable schemas are included in the nominal snapshot. -/
+  closedTypeNames : List Name := []
   deriving Repr, BEq, DecidableEq
 
 structure State where
@@ -63,10 +66,12 @@ def State.legal (s : State) (tables : Advanced.Catalog) : Bool := Id.run do
   return s.roles.wellFormed && decide (WellFormed s.types) && s.roles.schema.currentUser == a.actor &&
     a.tempNamespace.all (fun ns => ns.startsWith "pg_temp_" && (ns.drop 8).toString.toNat?.isSome && nsKnown ns &&
       s.types.closedNamespaces.contains ns) &&
+    a.closedTypeNames.Nodup && a.closedTypeNames.all nameOK &&
     a.closedNames.Nodup && a.closedNames.all nameOK && a.createSchemas.Nodup && a.usageSchemas.Nodup &&
     a.createSchemas.all nsKnown && a.usageSchemas.all nsKnown && a.defaultAclSchemas.Nodup &&
     a.defaultAclSchemas.all nsKnown && tableIds.Nodup &&
     ids.Nodup && ids.all s.types.relations.contains &&
+    s.types.relations.all (fun id => !a.closedNames.contains id.name || nsKnown id.schema) &&
     tables.all (fun t => !a.closedNames.contains t.name ||
       t.schema.any (fun ns => s.types.relations.contains ⟨ns,t.name⟩)) &&
     a.tables.all (fun t => s.roles.schema.roles.contains t.owner && (tableAt tables t.id).isSome) &&
@@ -83,6 +88,9 @@ def creationId (s : State) (ref : SequenceName) :=
 
 def closed (s : State) (ref : SequenceName) := s.sequences.closedNames.contains ref.name &&
   ref.schema.all (fun n => !n.startsWith "pg_" && n != "information_schema")
+
+def missingSchema (s : State) (ref : SequenceName) :=
+  ref.schema.any fun ns => !s.roles.schema.namespaces.any (·.name == ns)
 
 def usable (s : State) (ref : SequenceName) := ref.schema.all s.sequences.usageSchemas.contains
 
@@ -103,6 +111,51 @@ def createAllowed (s : State) (id : Identity) (kind : TablePersistence) : Bool :
 
 def creationLookupClosed (s : State) (ref : SequenceName) (kind : TablePersistence) : Bool :=
   if kind == .temporary then s.sequences.closedNames.contains ref.name else closed s ref
+
+inductive OptionIssue where
+  | duplicate | standaloneName | standaloneLogging | literal | overflow | bounds
+  deriving BEq, DecidableEq, Repr
+
+/-- The initial option scan rejects the first repeated key or misplaced
+identity option before attempting type resolution or any numeric conversion. -/
+def scanIssue (seen : List Nat) : List SequenceOption → Option OptionIssue
+  | [] => none
+  | .logged _ :: _ => some .standaloneLogging
+  | .sequenceName _ :: _ => some .standaloneName
+  | opt :: rest =>
+    let key := optionKey opt
+    if seen.contains key then some .duplicate else scanIssue (key :: seen) rest
+
+private def inputIssue (opts : List SequenceOption) (representative : SequenceOption) : Option OptionIssue := do
+  let opt ← opts.find? (fun o => optionKey o == optionKey representative)
+  if let .numericLiteral _ raw := opt then
+    -- The PostgreSQL scanner has already normalized digit separators.
+    -- An overflowing decimal accumulator fails before trailing junk.
+    let body := if raw.startsWith "-" then (raw.drop 1).toString else raw
+    let digits := body.toList.takeWhile Char.isDigit
+    let head := String.ofList digits.dropLast
+    if head.toNat?.any (· > 922337203685477580) then return .overflow
+    return .literal
+  guard (!numberInRange opt)
+  return .overflow
+
+/-- PostgreSQL 16 init_params processes values by key after resolving AS.
+Bound checks are interleaved with the conversions. In particular a bad
+increment is detected before the spelling of CACHE is examined. -/
+def parameterIssue (old : Option Parameters) (opts : List SequenceOption) : Option OptionIssue := Id.run do
+  let p := parameters old opts
+  if let some e := inputIssue opts (.increment 0) then return some e
+  if p.increment == 0 then return some .bounds
+  if let some e := inputIssue opts (.maximum none) then return some e
+  if p.max < lower p.type || p.max > upper p.type then return some .bounds
+  if let some e := inputIssue opts (.minimum none) then return some e
+  if p.min < lower p.type || p.min ≥ p.max then return some .bounds
+  if let some e := inputIssue opts (.start 0) then return some e
+  if p.start < p.min || p.start > p.max then return some .bounds
+  if let some e := inputIssue opts (.restart none) then return some e
+  if p.last < p.min || p.last > p.max then return some .bounds
+  if let some e := inputIssue opts (.cache 0) then return some e
+  return if p.cache ≤ 0 then some .bounds else none
 
 def regularOption : SequenceOption → Bool
   | .numericLiteral .. | .asNamed _ | .asInterval _ | .ownedName _ | .logged _ | .sequenceName _ => false
@@ -141,24 +194,91 @@ def created (s : State) (row : Row) (grantees : List Name := []) : State :=
 def changed (s : State) (row : Row) : State :=
   {s with sequences := {s.sequences with entries := s.sequences.entries.map fun r => if r.id == row.id then row else r}}
 
+/-- A new temporary sequence can hide another ordinary sequence when the
+backend's namespace is searched first. No unqualified table binding may
+be displaced. Both counters and their qualified identities are retained. -/
+def stableNames (s : State) (tables : Advanced.Catalog) (id : Identity) (kind : TablePersistence) :=
+  !s.types.relations.any (·.name == id.name) ||
+    (kind == .temporary && s.sequences.tempNamespace == some id.schema &&
+      s.types.searchPath.head? == some id.schema && !tables.any (·.name == id.name) &&
+      s.types.relations.all (fun r => r.name != id.name || s.sequences.entries.any (·.id == r)))
+
+def integerAlias? : Name → Option SequenceType
+  | "int2" => some .smallint | "int4" => some .integer | "int8" => some .bigint
+  | _ => none
+
+def hasAlias : SequenceOption → Bool
+  | .asNamed [n] => (integerAlias? n).isSome
+  | _ => false
+
+/-- Unqualified int2, int4 and int8 are ordinary type names. A temporary
+type, including an enum, can hide a built-in on the effective lookup path. -/
+def shadowed (s : State) (n : Name) : Bool :=
+  (s.types.searchPath.takeWhile (· != "pg_catalog")).any fun ns =>
+    s.types.otherTypes.contains ⟨ns,n⟩ || s.types.enums.any (·.id == ⟨ns,n⟩)
+
+def bindAlias (s : State) : SequenceOption → SequenceOption
+  | opt@(.asNamed [n]) =>
+    if (s.sequences.closedTypeNames.contains n || s.types.searchPath.head? == some "pg_catalog") &&
+        !shadowed s n then
+      ((integerAlias? n).map SequenceOption.asType).getD opt
+    else opt
+  | opt => opt
+
+def boundOptions (s : State) (opts : List SequenceOption) :=
+  if opts.any hasAlias then opts.map (bindAlias s) else opts
+
 inductive TransitionWith (grants : Option CreationGrants) (s : State) (tables : Advanced.Catalog) (actor : RoleContract.Entry) : SequenceDDL → State → Prop where
   | create {id : Identity} {cond : Bool} (complete : creationLookupClosed s ref kind = true) (resolved : createNamespace s ref kind = some id) (eligible : createAllowed s id kind = true)
       (fresh : ¬ s.types.relations.contains id = true) (typeFresh : !s.types.enums.any (·.id == id) && !s.types.otherTypes.contains id)
       (defaultAcl : granteesFor s id grants = some recipients)
-      (noShadow : s.types.relations.any (·.name == id.name) = false)
-      (options : opts.all regularOption = true) (unique : (opts.map optionKey).Nodup) (bounds : (parameters none opts).legal = true)
+      (visibility : stableNames s tables id kind = true)
+      (options : (boundOptions s opts).all regularOption = true) (unique : ((boundOptions s opts).map optionKey).Nodup)
+      (bounds : (parameters none (boundOptions s opts)).legal = true)
       (dep : Ownership s tables id actor.name none (ownedOption opts) owned) :
-      TransitionWith grants s tables actor ⟨true,cond,ref,opts,kind⟩ (created s ⟨id,actor.name,parameters none opts,owned,false,kind⟩ recipients)
+      TransitionWith grants s tables actor ⟨true,cond,ref,opts,kind⟩ (created s ⟨id,actor.name,parameters none (boundOptions s opts),owned,false,kind⟩ recipients)
   | exists {id : Identity} (complete : creationLookupClosed s ref kind = true) (resolved : createNamespace s ref kind = some id) (eligible : createAllowed s id kind = true)
       (occupied : s.types.relations.contains id = true) : TransitionWith grants s tables actor ⟨true,true,ref,opts,kind⟩ s
+  | missingNamespace (complete : closed s ref = true) (unknown : missingSchema s ref = true)
+      (absent : findRelation s ref = none) (nonempty : opts ≠ []) :
+      TransitionWith grants s tables actor ⟨false,true,ref,opts,.permanent⟩ s
   | missing (complete : closed s ref = true) (usage : usable s ref = true)
       (absent : findRelation s ref = none) (nonempty : opts ≠ []) : TransitionWith grants s tables actor ⟨false,true,ref,opts,.permanent⟩ s
   | alter {r : Row} {cond : Bool} (complete : closed s ref = true) (usage : usable s ref = true) (resolved : findRelation s ref = some r.id)
       (bound : r ∈ s.sequences.entries) (ordinary : r.identity = false)
-      (owner : DatabaseContract.canOwn s.roles actor r.owner = true) (nonempty : opts ≠ []) (options : opts.all regularOption = true) (unique : (opts.map optionKey).Nodup)
-      (bounds : (parameters (some r.params) opts).legal = true)
+      (owner : DatabaseContract.canOwn s.roles actor r.owner = true) (nonempty : opts ≠ [])
+      (options : (boundOptions s opts).all regularOption = true) (unique : ((boundOptions s opts).map optionKey).Nodup)
+      (bounds : (parameters (some r.params) (boundOptions s opts)).legal = true)
       (dep : Ownership s tables r.id r.owner r.ownedBy (ownedOption opts) owned) :
-      TransitionWith grants s tables actor ⟨false,cond,ref,opts,.permanent⟩ (changed s {r with params := parameters (some r.params) opts, ownedBy := owned})
+      TransitionWith grants s tables actor ⟨false,cond,ref,opts,.permanent⟩ (changed s {r with params := parameters (some r.params) (boundOptions s opts), ownedBy := owned})
+
+/-- A name collision cannot bypass parameter validation unless the CREATE
+statement has an IF NOT EXISTS clause. -/
+theorem TransitionWith.unconditional
+    (h : TransitionWith grants s tables actor ⟨true,false,ref,opts,kind⟩ out) :
+    (boundOptions s opts).all regularOption = true ∧ ((boundOptions s opts).map optionKey).Nodup ∧
+      (parameters none (boundOptions s opts)).legal = true := by
+  cases h with
+  | create _ _ _ _ _ _ _ options unique bounds _ => exact ⟨options,unique,bounds⟩
+
+/-- No existence guard evaluates the options of a skipped command. -/
+theorem TransitionWith.occupied {id : Identity}
+    (h : TransitionWith grants s tables actor ⟨true,true,ref,opts,kind⟩ out)
+    (ns : createNamespace s ref kind = some id)
+    (used : s.types.relations.contains id = true) : out = s := by
+  cases h with
+  | create _ resolved _ fresh _ _ _ _ _ _ _ =>
+    have same := Option.some.inj (resolved.symm.trans ns)
+    cases same
+    exact (fresh used).elim
+  | _ => rfl
+
+theorem TransitionWith.absent
+    (h : TransitionWith grants s tables actor ⟨false,true,ref,opts,.permanent⟩ out)
+    (missing : findRelation s ref = none) : out = s := by
+  cases h with
+  | alter _ _ resolved _ _ _ _ _ _ _ _ => simp [missing] at resolved
+  | _ => rfl
 
 abbrev Transition (s : State) (tables : Advanced.Catalog) (actor : RoleContract.Entry) (cmd : SequenceDDL)
     (out : State) (grants : Option CreationGrants := none) := TransitionWith grants s tables actor cmd out

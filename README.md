@@ -13,7 +13,251 @@ describes the SELECT, mutation, table DDL, transaction, utility and embedded
 language rules, their native checks, and the remaining typed coverage. The typed parser accepts all 276 statements in the [pinned application syntax cohort](docs/corpus/typed-coverage-v0.37/README.md).
 The public CLI selects a statement-specific profile with `--assurance contract`. PostgreSQL 16.15 described 270 of those inputs. SQLean certified 268 matching output descriptors and identified both Q15 view errors. The frozen replay also records one positive certificate for every executable statement family.
 
-The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-16-witnesses/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,568 positive judgments and 27,817 rejections. The [body replay](docs/corpus/typed-coverage-v0.37/2026-12-16-witnesses/README.md) separates registration, first use and conditional judgments for 90 SQL and 56 PL/pgSQL bodies. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
+The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. The [adjacent rule audit](docs/production-pair-boundary.md) adds 93 accepted fragments. Across both generated sets, 20,985 positional pairs have grammar witnesses, including 19,624 seen on PostgreSQL-accepted inputs. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-23-sequences-and-roles/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,570 positive judgments and 27,815 rejections. The [body comparison](docs/postgresql-16-typed-coverage.md#sql-and-plpgsql-definitions) separates registration, first use and conditional judgments. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
+
+The [composite argument tests](docs/corpus/typed-coverage-v0.37/2026-12-29-composite-lookup/README.md)
+resolve 22,441 previously unsupported checks, including 3,258 routine
+body checks. When `m` names a table with no exposed `to_json` column,
+an application function accepting that table's row type can outrank
+the polymorphic `pg_catalog.to_json`. SQLean now checks the table
+identity, selected declaration and enclosing expression together.
+
+The [whole-row lookup tests](docs/corpus/typed-coverage-v0.37/2026-12-29-row-lookup/README.md)
+resolve 43,589 previously unsupported static checks, including 21,686
+in SQL, PL/pgSQL and `DO` bodies. For example, `m.to_json` reads a
+column named `to_json` if one is visible. Otherwise the checker can
+resolve it as a call to `to_json(m)` using the supplied catalog.
+
+The [nested call tests](docs/corpus/typed-coverage-v0.37/2026-12-29-expression-lookup/README.md)
+resolve 203,072 previously unsupported cases across two routine search
+paths. These include 202,630 generated query cases and 442 focused
+examples, with 207 decisions in SQL, PL/pgSQL and `DO` bodies. The
+checker now uses inner results to select outer overloads and checks
+table columns, predicates and sort labels in the same query.
+
+The [implicit cast and multiple call tests](docs/corpus/typed-coverage-v0.37/2026-12-29-implicit-lookup/README.md)
+and a full replay of the generated cast inputs resolve 69,318 previously
+unsupported cases across two search paths, including 210 SQL, PL/pgSQL
+and `DO` body decisions. The parser now
+checks the selected signature before converting a string literal and
+uses the result of each call to check enclosing expressions.
+
+The [variadic lookup replay](docs/corpus/typed-coverage-v0.37/2026-12-29-variadic-lookup/README.md)
+resolves 158 previously unsupported cases with competing array and JSON
+functions, including 91 SQL, PL/pgSQL and `DO` bodies. A separate test
+of 175 function names caught 47 incorrect return types and 18 false
+rejections across two search paths. With bare `NULL`, 7,138 generated
+queries now match the PostgreSQL binding or ambiguity on each path.
+
+The [search path replay](docs/corpus/typed-coverage-v0.37/2026-12-29-visible-overloads/README.md)
+resolves 716 previously unsupported cases with competing scalar routines,
+including 294 SQL, PL/pgSQL and `DO` bodies. A separate test of 989
+built-in signatures caught 17 incorrect return types when application
+routines came first on the search path. All 3,888 cases in that test now
+match PostgreSQL 16.15.
+
+The [catalog call replay](docs/corpus/typed-coverage-v0.37/2026-12-28-catalog-coercions/README.md)
+checks 84,354 generated programs, including 36,732 SQL and PL/pgSQL
+definitions. It resolves 69,470 deferrals in the fresh database and
+67,328 with the explicit empty table list. The parser matches
+PostgreSQL on all 17,950 calls in the two untyped NULL samples.
+
+The [scalar coercion replay](docs/corpus/typed-coverage-v0.37/2026-12-28-scalar-coercions/README.md)
+compares 5,244 programs. It resolves 3,530 deferrals in a fresh
+database and 2,943 with an explicit empty table list, including 616
+PL/pgSQL body checks in each profile. It also corrects five malformed
+literals that passed through COLLATE and were previously accepted.
+
+The [fixed scalar replay](docs/corpus/typed-coverage-v0.37/2026-12-28-scalar-variadic/README.md)
+covers 13,967 distinct programs. In each stock catalog profile, the parser
+now decides 8,433 previously deferred statements and 3,260 PL/pgSQL
+bodies. A separate [coercion screen](docs/corpus/typed-coverage-v0.37/2026-12-28-scalar-variadic/coercion-screen.json)
+originally recorded 160 deferrals among 192 programs.
+
+The [JSON key and array replay](docs/corpus/typed-coverage-v0.37/2026-12-28-json-variadic/README.md)
+covers 5,544 distinct programs. The parser resolves 3,436 previous
+deferrals in the fresh catalog and 3,434 with an explicit empty schema.
+Each total includes 864 PL/pgSQL body checks. All 38 previously open
+`jsonb_delete` cases now have decisions. A [separate screen](docs/corpus/typed-coverage-v0.37/2026-12-28-json-variadic/fixed-scalar-screen.json)
+identified the 192 VARIADIC calls resolved in the fixed scalar replay.
+
+The [array and JSON replay](docs/corpus/typed-coverage-v0.37/2026-12-28-array-json/README.md)
+covers 2,824 distinct programs. In each of two stock catalog profiles,
+the parser now decides 1,633 previously unsupported statements and 614
+PL/pgSQL bodies.
+
+The [array and scalar comparison](docs/corpus/typed-coverage-v0.37/2026-12-28-scalar-inputs/README.md)
+checks 25,323 distinct programs against PostgreSQL 16.15. In each of two
+catalog profiles the parser resolves 22,242 statement deferrals and 168
+PL/pgSQL body deferrals. It also corrects 86 previous results for
+floating-point inputs, calendar fields and timestamp limits.
+
+The [numeric and temporal range replay](docs/corpus/typed-coverage-v0.37/2026-12-28-range-formats/README.md)
+covers 30,441 distinct source texts in each of two catalog profiles.
+The parser resolves 3,976 prior statement deferrals and 52 PL/pgSQL
+body deferrals. PostgreSQL 16.15 accepts 984 and rejects 3,044 at the
+corresponding stage. The [generated range sample](docs/corpus/typed-coverage-v0.37/2026-12-28-range-formats/range-formats.json)
+now has decisions for all 28,363 inputs, including the 1,997 previously
+unsupported spellings.
+
+The [range and text-search replay](docs/corpus/typed-coverage-v0.37/2026-12-28-literal-inputs/README.md)
+checks 6,564 distinct queries on PostgreSQL 16.15. In each of the fresh
+and explicit empty catalogs, the parser resolves 6,236 prior deferrals.
+PostgreSQL accepts 2,033 of them and rejects 4,203 with matching SQLSTATEs.
+
+The [array and parameter replay](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/README.md)
+covers `ANY`, `ALL`, `SOME` and array constructors with parameters.
+Of [4,274 generated queries](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/quantified-parameters.json),
+679 previously unsupported cases now have decisions in each stock
+catalog. PostgreSQL accepts 208 of them and rejects 471. With
+[369 declared type vectors](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/declared-predicates.json),
+the contract resolves 94 earlier deferrals and corrects eight false
+rejections. The independent checker accepts 122 more valid cases.
+
+Both catalog profiles decide all [11,026 outer statements](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/literal-contexts.json)
+and each separately reported body. The [78 caller-dependent occurrences](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/open-statements.json)
+still need invocation inputs. The [145 supplied contexts](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/supplied-invocations.json)
+retain their decisions and 116 separately validated registrations.
+A [separate routine replay](docs/corpus/typed-coverage-v0.37/2026-12-28-declared-arrays/visible-invocation.json) checks 95
+invocation contexts, including eight PL/pgSQL registrations with
+additional visible routines. These samples overlap.
+
+The [fixed catalog sample](docs/corpus/typed-coverage-v0.37/2026-12-27-stock-ddl/README.md)
+retains decisions for 2,801 typed inputs and 27 separately reported
+bodies in both profiles. The 169 utility and settings controls also
+retain their earlier results.
+
+The [isolation replay](docs/corpus/typed-coverage-v0.37/2026-12-27-isolation/README.md)
+covers 2,339 statements from 124 PostgreSQL specifications. Both catalog
+profiles decide all 1,401 distinct SQL texts and the 22 separately
+reported body occurrences under their stated conditions. Commands are
+checked independently of concurrent test schedules.
+
+The [installation SQL replay](docs/corpus/typed-coverage-v0.37/2026-12-27-views/README.md)
+records typed ASTs and static decisions for all 753 statements from five
+PostgreSQL files in both catalog profiles. The separate
+[extension replay](docs/corpus/typed-coverage-v0.37/2026-12-27-extension-routines/README.md)
+now decides all 3,121 occurrences from 161 PostgreSQL 16.15 extension
+scripts in both profiles. Each command starts independently. Earlier
+commands in a script do not populate the catalog for later ones.
+The [registration examples](docs/installed-privileges.md)
+cover stock permissions, internal signatures, domains and rules. The
+[stock text search contracts](docs/stock-text-search.md) decide all 201
+Snowball statements when checked independently after initialization.
+
+The [syntax replay](docs/corpus/typed-coverage-v0.37/2026-12-26-sequence-creation/README.md#typed-syntax-and-routine-bodies)
+now produces typed trees for all 53 distinct accepted examples across
+three probes. Five newly covered examples combine [ALTER TABLE
+actions](docs/mixed-alter-settings.md) and six use [label-qualified
+PL/pgSQL cursors](docs/labelled-cursors.md). Longer combinations and
+other embedded bodies remain open.
+
+The [PL/pgSQL destination replay](docs/corpus/typed-coverage-v0.37/2026-12-23-destinations/destinations/README.md)
+now matches PostgreSQL execution on 68 functions, including all seven
+failures in the previous nested-block test. Among these 68 functions,
+20 previously had no typed tree and 13 had a rendering that failed on
+PostgreSQL. A separate [body check](docs/plpgsql-scoped-destinations.md)
+verifies the declarations and fields used by 92 functions in two catalogs.
+
+With [an explicit empty table list](docs/corpus/typed-coverage-v0.37/2026-12-27-definitions-and-lookups/README.md),
+the checker decides **all 37,385 upstream statements** accepted by
+PostgreSQL 16.15. It reports 15,881 valid and 21,504 invalid under
+the stated catalog and session assumptions. The 324 decisions in that replay
+include 109 SELECTs, [cursor declarations](docs/cursor-declaration.md)
+and [SQL and PL/pgSQL bodies](docs/body-lookup.md).
+
+The [generated catalog replay](docs/corpus/typed-coverage-v0.37/2026-12-27-generated-catalog/README.md)
+now decides all 6,204 nonempty accepted scripts and all 462 accepted
+type names under the reported standalone assumptions. Supplying an
+[open type catalog](docs/raw-type-requirements.md) preserves unresolved
+lookups. The [raw and witness replay](docs/corpus/typed-coverage-v0.37/2026-12-27-raw-catalog/README.md)
+also decides all 12,413 accepted distinct raw fixtures and 2,510 nonempty
+accepted production witnesses with empty table and variable lists.
+
+The [body replay](docs/corpus/typed-coverage-v0.37/2026-12-27-installed-bodies/README.md)
+now gives a decision for each of 585 direct PL/pgSQL programs and 434
+SQL declarations in both the default profile and the explicit empty
+table profile. Some decisions depend on a specific installation, argument
+or trigger. For example, the [installed body examples](docs/plpgsql-installed-bodies.md)
+preserve a fresh database's registration error alongside the result after
+adding a missing schema. These counts cover the pinned programs under
+their stated conditions. Other programs and catalogs can remain unresolved.
+
+The previous [catalog replay](docs/corpus/typed-coverage-v0.37/2026-12-27-catalog-and-privileges/README.md)
+added 371 decisions covering [system relations](docs/system-sources.md),
+[table functions](docs/table-source-lookup.md), [privileges and ownership](docs/privilege-lookup.md),
+[event triggers](docs/event-registration.md), [routine attributes](docs/routine-attributes.md),
+[cluster commands](docs/cluster-lookup.md) and [session settings](docs/session-lookup.md).
+
+The [window and catalog replay](docs/corpus/typed-coverage-v0.37/2026-12-27-window-and-catalog/README.md)
+added 288 decisions covering [window inputs and EXPLAIN](docs/window-sources.md),
+[type operations](docs/type-transitions.md), [casts and transforms](docs/conversion-transitions.md),
+[foreign servers](docs/foreign-server-lookup.md), [transactions](docs/transaction-lookup.md),
+[handler registration](docs/handler-registration.md) and
+[PL/pgSQL local types](docs/inline-types.md).
+
+The [query and maintenance replay](docs/corpus/typed-coverage-v0.37/2026-12-27-query-and-maintenance/README.md)
+added 193 decisions covering [scalar operands](docs/scalar-operands.md),
+[catalog maintenance](docs/catalog-maintenance.md),
+[schema moves and routine dependencies](docs/move-transitions.md),
+[prepared table sources](docs/prepared-projection.md) and
+[dynamic PL/pgSQL blocks](docs/inline-catalog.md).
+
+The [utility replay](docs/corpus/typed-coverage-v0.37/2026-12-27-utility-checks/README.md)
+added 471 decisions covering [procedure calls and routine removal](docs/procedure-transitions.md),
+[replication](docs/replication-transitions.md), [object addresses](docs/address-transitions.md),
+[operators and aggregates](docs/operator-transitions.md) and
+[operator classes and families](docs/family-transitions.md).
+Two of those decisions resolve calls inside SQL procedure bodies.
+
+The [expression replay](docs/corpus/typed-coverage-v0.37/2026-12-27-expression-and-catalog-checks/README.md)
+added 299 SELECT decisions involving
+[routine arguments](docs/call-bindings.md), [casts and named types](docs/type-bindings.md)
+or [collations](docs/collation-bindings.md). It also covered 113 statements involving
+collation registration and [text search declarations and edits](docs/search-bindings.md).
+
+The [catalog changes](docs/corpus/typed-coverage-v0.37/2026-12-27-catalog-transitions/README.md)
+include [roles](docs/role-transitions.md), [ownership](docs/object-transitions.md),
+[domain defaults](docs/domain-transitions.md), [foreign data wrappers](docs/wrapper-transitions.md)
+and [query destinations](docs/materialization-transitions.md).
+
+The checker decides all 3,514 [ordinary CREATE TABLE statements](docs/table-declaration-actions.md)
+in that corpus. Other additions cover [polymorphic and variadic calls](docs/call-resolution.md),
+[functions in FROM](docs/range-actions.md), [extension updates and configuration files](docs/package-file-actions.md)
+and [external routine registration](docs/external-actions.md).
+
+The reports describe the [function signatures](docs/call-actions.md)
+and [cast targets](docs/cast-actions.md) needed for SELECT, the
+[overloads and dependencies](docs/routine-drop-actions.md) needed to
+remove routines, and the [type layouts for PL/pgSQL registration](docs/plpgsql-signature-actions.md).
+
+The checker describes the required bindings for [named literal casts](docs/type-projection.md),
+[text search](docs/search-projection.md), [role membership](docs/membership-actions.md),
+[operators and aggregates](docs/callable-actions.md) and
+[SQL routines with application types](docs/sql-signature-actions.md).
+It also separates [PL/pgSQL registration](docs/plpgsql-creation-actions.md)
+from the first invocation.
+
+Other conditional results include [functions in FROM](docs/range-projection.md),
+[extension expressions](docs/extension-projection.md), [scalar calls](docs/function-projection.md),
+[enum changes](docs/enum-prerequisites.md),
+[foreign server changes](docs/server-actions.md),
+[foreign table creation](docs/foreign-table-creation.md),
+[routine, large object and parameter grants](docs/extended-acl-actions.md),
+[user mappings](docs/mapping-actions.md),
+[catalog queries](docs/catalog-projection.md),
+[composite type creation](docs/composite-creation.md),
+[table lock requests](docs/lock-actions.md),
+[owner grants and revocations](docs/direct-acl-actions.md),
+[exclusion constraints](docs/create-table-copy-and-exclusion.md),
+[sequence creation](docs/sequence-creation.md),
+[session settings](docs/parameter-effects.md),
+[named role assignments](docs/named-identity-effects.md),
+[cursor operations](docs/cursor-scan-effects.md) and
+[object removals](docs/object-removal-effects.md). For example, a
+conditional DROP describes the required authority and dependency checks.
+With a [closed type inventory](docs/closed-type-drop.md), the checker can
+instead establish a missing-type error or a guarded skip.
 
 The full PostgreSQL target is pinned to **16.15**, commit
 `f0595c3d839debdb140903621c1b44a4f4d86256`. A separate

@@ -1,0 +1,5298 @@
+{
+  "binarySha256": "973744e61ffb383b1c96f7544c5bb7d7be189d328f29e1981b6bf8f959e6e82e",
+  "contexts": 145,
+  "driverSha256": "e19049adf18f2a9ee6df46c8f610ff5ce7413b38bc6112ad50d767aad3169c09",
+  "occurrences": 78,
+  "priorBinarySha256": "05c0bab59f220e2e5fa790526534d72dba8a21650c98e0cee2a0e8ed8512ce5f",
+  "profiles": {
+    "command": {
+      "contexts": 92,
+      "decisions": {
+        "invalid": 1,
+        "valid": 91
+      },
+      "newDecisions": 92,
+      "occurrences": 40,
+      "pendingRegistrations": 0,
+      "unchanged": 0
+    },
+    "domain": {
+      "contexts": 20,
+      "decisions": {
+        "invalid": 3,
+        "valid": 17
+      },
+      "newDecisions": 20,
+      "occurrences": 6,
+      "pendingRegistrations": 19,
+      "unchanged": 0
+    },
+    "polymorphic": {
+      "contexts": 29,
+      "decisions": {
+        "invalid": 1,
+        "valid": 28
+      },
+      "newDecisions": 29,
+      "occurrences": 29,
+      "pendingRegistrations": 1,
+      "unchanged": 0
+    },
+    "row": {
+      "contexts": 4,
+      "decisions": {
+        "invalid": 2,
+        "valid": 2
+      },
+      "newDecisions": 0,
+      "occurrences": 3,
+      "pendingRegistrations": 4,
+      "unchanged": 4
+    }
+  },
+  "records": [
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0371775bb162e3aa92ab836b7acf0e0b9248978f6c89f60fa101670cad2a4719"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 3,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85",
+      "statementSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "9e9d5d7e1eade90456781a25b01af4bdb72b94b7ba0234689497659614b8355e"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 3,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85",
+      "statementSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f7f7942955a3f7bce0b0cac840437e966a1a1659c7ca1d762e4fedc755845ae7"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 4,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"values_capture\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf",
+      "statementSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "c80b6cf6fd796bb223bdf8cc7b25775e73f4f55f9ea2f4710168a3d84f90ea8d"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 4,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"values_capture\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf",
+      "statementSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "2bf396eb007337ae4dafabd92386175714aae2e1898e223c56ebdf39f4b73a07"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 6,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"subquery_stage\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7",
+      "statementSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "e7e5e74e41f421e1b331a8f32ca39d9745cd8d72824f79109ea78fecf3f87933"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 6,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"subquery_stage\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7",
+      "statementSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "fcf9c77e6beb2f4a932d906db472e51f0dc002080d71226c0aaff96e62bd471d"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 7,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"body_state\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2",
+      "statementSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "ae825524a858079a289cdb925f421f8395d87a711b2049aa5b48999bf4c0fb80"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 7,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"body_state\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2",
+      "statementSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0d2aec2ca938553c29570b2f54ce2776e4f73b702351fa23b361bdc8882ccced"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 10,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea",
+      "statementSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "2925344f8423ce965eff0c40cd58f3f335676ea6c9aec20d31413c99bdcf6449"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 10,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea",
+      "statementSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "6df9c4a589b8efe35faf6c3f75520ddcbeb070ebffb923fc2dfadd60d17e0aac"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 11,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"probe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c",
+      "statementSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "3360670a8de8a497a7f861a621eebf2b82fbd3132aeb37f1de5c0b54da6b90cc"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 11,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"probe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c",
+      "statementSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "17207be3e32ccdc40878687d609c4d2c02ed82ba9a2f9fefc24fc9876ae35aae"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 20,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"test_tag\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83",
+      "statementSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "2ca6a3daacff475a0a62f984bd1e655629e16a1cdcbabec8138af45233a8585b"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 20,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"test_tag\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83",
+      "statementSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "8f2ce555724b7291662e950722476f31c403392f278add1ae40c4216b0405296"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 21,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"subquery_guard_prepare\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7",
+      "statementSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "5530e73e63c13001bd531519d312e3a849aa845eef93295a397e521249010e28"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 21,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"subquery_guard_prepare\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7",
+      "statementSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "e731ddbe9d18a0a8dc51e1274242542246bab682940a4a604c14f6ba8313d342"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 23,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058",
+      "statementSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "561370616621c81bfb1f94e695c14234dad51e98fafda8c6ac0f88b1c6bf42cf"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 23,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058",
+      "statementSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "61022be1b6e77af66bbe6cf86996a3fc7455dfa1f86e4d324d1c09d433ae0875"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 24,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"inspect_sql\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7",
+      "statementSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "b208f96ca98c61b7b3978665e2b737c57c26ce49df7a8c12e9babea5b94f53d4"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 24,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"inspect_sql\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7",
+      "statementSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "c501d1a2ea8b70ebe82a5736e765f027d7776da9e86a3b36952c46f5caa6c3d2"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 28,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5",
+      "statementSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "bd7eb236b4c7d4717277269e2503dcd60aa1f9592be86492daabe706b9919ca5"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 28,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5",
+      "statementSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0f43ee15daff257ba5906402026faf58a1c3334106bbb17c044e5deb726e006a"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 29,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"describe_sql\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e",
+      "statementSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "6009786d2b8f30697676613b96086c8e00dbaaa7ddf093fadc15721741a12dc4"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 29,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"describe_sql\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e",
+      "statementSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "49e6ef56cab821a46a571d61104787034796e13469e6eb91b8692599cd49977d"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 30,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"command\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4",
+      "statementSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f4187a5a909af8939ce23f257bc3503de51961ab1d5e03ad4da8a5d3d3e94e2e"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 30,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"command\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4",
+      "statementSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "878fbcd58f164d29a188a35b3aae58576cd4ce9f6a334ff6280fe551d78f1868"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 31,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"values_stages\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f",
+      "statementSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "47295c449e83330427cc8b9fe096d935e0d31baa8e373dba5d2f36d522251c68"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 31,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"values_stages\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f",
+      "statementSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "ba8dcf858687a38446d949e66afaed38837af9429e16ffb565bd9413f239416c"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 32,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"ddl\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba",
+      "statementSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "b2703426adb89218494fd23f521143933288eb96b05747e127c80ca1f64535fd"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 32,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"ddl\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba",
+      "statementSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "c842e5360b06e96beff9a918c0ddf7474f347af9b94193c9531c9160d940430f"
+      },
+      "driverFamily": "command",
+      "ordinal": 5,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 33,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe_create\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "63a758ef735d813913e97d7aa10dd55be0d258a65823d6284a994225947d0616",
+      "statementSha256": "b755762c324b942871c45989754e9371ef45652a3998f21cc4c77930eda3494c"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0548d242b98e5dec15bb0ed100554f5a89b7f461b16917be3a519335dab0005a"
+      },
+      "driverFamily": "command",
+      "ordinal": 5,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 33,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe_create\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "63a758ef735d813913e97d7aa10dd55be0d258a65823d6284a994225947d0616",
+      "statementSha256": "b755762c324b942871c45989754e9371ef45652a3998f21cc4c77930eda3494c"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "b3586f39b13557f7cb09661f6dd435f4f800ce57881c97dedba82739c4ee5019"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 34,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"recursive_analysis\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc",
+      "statementSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "8ba430430a6489be98ac5a32f147575fd57a1405e89fca20b9e6a4184c488b00"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 34,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"recursive_analysis\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc",
+      "statementSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "b4b35dbe8075caa208c86d1fa76d55b66c604adc06dc2915377eed52a5da49f8"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 37,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"set_stage\"('SELECT 3 AS a', true)",
+        "tables": []
+      },
+      "sqlSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+      "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f16336bd5f54248bd21034b363fc5e21188f7db18b3ff17aa7b221c9def7a17e"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 37,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"set_stage\"('SELECT 3 AS a', false)",
+        "tables": []
+      },
+      "sqlSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+      "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "e8e5d073966d34e47e0eff7f243abd2d9f441c7354e7188d5e21a55cc97185ca"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 37,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"set_stage\"('SELECT 7 AS a', true)",
+        "tables": []
+      },
+      "sqlSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+      "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "c54848c11d8179399eba5b9db2a6e6a8115a3d670405a3146270ec229b8600bf"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 37,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"set_stage\"('SELECT 7 AS a', false)",
+        "tables": []
+      },
+      "sqlSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+      "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "b69aa984fc1cfb8e06183e25fbd9014e7f6a1dc3e80d40f60da4db7a433cca28"
+      },
+      "driverFamily": "command",
+      "ordinal": 5,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 38,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"analyze_literal\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "701a1c102f4b955d3ab4258a7e024f7589a604be1afabde15725ba3d680b4bc7",
+      "statementSha256": "8c5ecd94b811fd59d45c1d671c00be6207174431292bb98cba84316352df1bbb"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "4e6efc9a20a0c5c1116276a5852e4f49e403ae96a46e6a91e9ef6636ea6321fe"
+      },
+      "driverFamily": "command",
+      "ordinal": 5,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 38,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"analyze_literal\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "701a1c102f4b955d3ab4258a7e024f7589a604be1afabde15725ba3d680b4bc7",
+      "statementSha256": "8c5ecd94b811fd59d45c1d671c00be6207174431292bb98cba84316352df1bbb"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "be4eb823477e79463b2c39fa5a8ca9a5baf6d9840321585b98cc84bf1c6e34db"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 42,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"state\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "82823f631831b0b80b98e81bbf75cfae4f35a1cbe9a352a57d56c0d96707b5c7",
+      "statementSha256": "834fbd307c27a29472366ee94410ab778f6dbc9235bc2bdf46cda2f55f5b2cfc"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "d4998ee97b1fcc64262d513c318a86cfacf814e0579b539f364f2f85c764b8b3"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 42,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"state\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "82823f631831b0b80b98e81bbf75cfae4f35a1cbe9a352a57d56c0d96707b5c7",
+      "statementSha256": "834fbd307c27a29472366ee94410ab778f6dbc9235bc2bdf46cda2f55f5b2cfc"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "04b02dffa93a611794b8d6e05d512f09c64bf8075ab8233cc06e4a507e366681"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 43,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"explain_state\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b",
+      "statementSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "131c43a3127b23f72c30f6cd248b74fad2f0c6deccd195e43b34256263b31242"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 43,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"explain_state\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b",
+      "statementSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f0c4d282df2ce3dec78e79aa2c00acf210094becfcbcf934307148e6d412f4cd"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 44,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT 3 AS a', '')",
+        "tables": []
+      },
+      "sqlSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+      "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "6664b751ec28dfda9194fdf387c1a8e79ed6067c8fb202af188f0e99f6509891"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 44,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT $1 AS a', '(integer)')",
+        "tables": []
+      },
+      "sqlSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+      "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "5926966e398a3a2b3903478bff8905763ab1502c56897aebcb5e9a8c577a8eb4"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 44,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT 7 AS a', '')",
+        "tables": []
+      },
+      "sqlSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+      "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "37929024b7fe4d6882ac55c69a14f0734e671961be1e61baaba31892a5603d77"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 46,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"set_analysis\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df",
+      "statementSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "67073f8e0f1d3ff1e86b67624868ce118f50ef8d7e97d2f6c01893e614978971"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 46,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"set_analysis\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df",
+      "statementSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0720ba3181b63332d11ce44364606ebaed44915c4488563afc6c60d1da08c654"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 47,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a",
+      "statementSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "9d59712729a7627e223ceaa5184d22c53cf8683d429b509616f503ff278e13e7"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 47,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a",
+      "statementSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "26ddbf0a313c8fab2dc5064dae2356bb771e3493ff8448744c7257a613bb08c1"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 49,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"signed_capture\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55",
+      "statementSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f9eada2fb53680bd4a565309af42b692cecf3905e94e670f5805aecbf9ac5a5d"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 49,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"signed_capture\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55",
+      "statementSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "7ca77facca9d22c44c87d55957c6e1cd84709950adf5f348125120391914cc6b"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 52,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510",
+      "statementSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "791fde8815883d7b989522c399c612314e55b751fa6958550d35685edc232d40"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 52,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510",
+      "statementSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "49e663bb3045a2a7058439396b7cf9c3f91a254f02e30024ebbe6e05cee8b1a3"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 53,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"sequence_analysis\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096",
+      "statementSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "1186666da0cfac581efe466fd0bbc186f30df88742d939cac11f5857a2fdfd92"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 53,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"sequence_analysis\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096",
+      "statementSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "5cdf58cf834654d5c4c30d6d809e0d2414d08efa9bfcff81dcaa271a881d886e"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 55,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"try_foreign_ddl\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e",
+      "statementSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "c6f9004e59e6c78462a1401e1c7f7d0f28bfe13367711692a0849aee683100bd"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 55,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"try_foreign_ddl\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e",
+      "statementSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "be5b692e8cb893a6a43b0880e90008511221f1cb434508a474474ddb6efd000a"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 56,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"frame_observe\"('SELECT 1 AS id, 3 AS val')",
+        "tables": []
+      },
+      "sqlSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d",
+      "statementSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "745d09b1b7a58da035c04d864b20f9e06645354e206067598fbbe96da3afc841"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 56,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"frame_observe\"('SELECT 1 AS id, 7 AS val')",
+        "tables": []
+      },
+      "sqlSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d",
+      "statementSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "39b033d3d912e2b65b3af14f2b855103d335ec1bd9f94ddde3190b6ad8433d3d"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 57,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"state\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee",
+      "statementSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "b313e7c9c8f3e41b8e8902b24c30178786679023895f83ae9218f7e82a472adb"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 57,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"state\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee",
+      "statementSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "3c2fcdfddcc712dc4f3097144ca7d08d1725310d6f9b3d63f623c5153e9d1dc2"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 58,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"inspect_foreign\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56",
+      "statementSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "89c85ed73cf6663070497987cf19b1ff17117f659b7aec66b10ae9b148fcf9f5"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 58,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"inspect_foreign\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56",
+      "statementSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "ff167ab382674e609f5f43a25863eac712d2e0b0487a249be5b5218150302bd8"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 59,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 3 AS a', true)",
+        "tables": []
+      },
+      "sqlSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+      "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "445e0081c88f26f983ef32e942cad2fbfd538572de8ca4f4fb8c3ffa0bc62229"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 59,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 3 AS a', false)",
+        "tables": []
+      },
+      "sqlSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+      "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "4ad79dbd13656fac80ebb8ef75823da14db0367f2b887b5f2191fcb1550eb053"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 59,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 7 AS a', true)",
+        "tables": []
+      },
+      "sqlSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+      "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "e0b1292a1b03b1d4e5006c9d9152b66c40584dffce3b0a3b06a8c3ef03c132cf"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 59,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 7 AS a', false)",
+        "tables": []
+      },
+      "sqlSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+      "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "fa7220273ae87c460f36f793fc4ab32f8a8526a2b485348f54633269ad411c57"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 60,
+      "schema": {
+        "routineNamedCall": "CALL \"public\".\"p\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+      "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "14fa8ea284c0767fe48e8e781de8a922c89820508a12340b40b392dcf6d9340e"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 60,
+      "schema": {
+        "routineNamedCall": "CALL \"public\".\"p\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+      "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "postgresql.22004",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "071f574fdd616d4287142c55b238ab92baf99068f43392b1b726e13bc6c9e738"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 60,
+      "schema": {
+        "routineNamedCall": "CALL \"public\".\"p\"(NULL)",
+        "tables": []
+      },
+      "sqlSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+      "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f234f8f8936127f99510491a89cbcd42176e5048327ea6584641f25a5a9feafe"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 61,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"try_sql\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68",
+      "statementSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "4065a97eac5b600e270e55acaf462f8bdacab7b1e9c5d8589298ae6955aef1c1"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 61,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"try_sql\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68",
+      "statementSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "22a14c2e78613ff77818a98dad3ca5ad0b7f306bc9ee7b55b616e1fc4d6ce038"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 63,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observed\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294",
+      "statementSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "6b8d6f125317668729d98d7b478b310ddf72ea59c712dacb2dac58d88873387b"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 63,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"observed\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294",
+      "statementSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "be1c62df3f585cc39726a385275e44eeef140a7f2fcac03822980a8126b083e4"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 69,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"prepare_state\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936",
+      "statementSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "e6383544b855272c3b0d94d17d593285a055345443b9a7aa961b237fa7998c4e"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 69,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"prepare_state\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936",
+      "statementSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "069b39b523dc2f083002c0a219d0b196f416ed158142c1a62c595170426850d7"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 70,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"test\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d",
+      "statementSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "2199e8cdcbdff6e7914830135ddafa97cdf7171513454824e544fc66f6505679"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 70,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"test\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d",
+      "statementSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0bf60f08b7947a6f4c72c4bd6541ef1ffd9b15a7090788511071146562994069"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 75,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"routine_state\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb",
+      "statementSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "3298c8913e4fab46c71f6d14cf072bcc9b90bbfa7f24c1011ba9381dbc215e01"
+      },
+      "driverFamily": "command",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 75,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"routine_state\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb",
+      "statementSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "d9f4b2b9305da71d1d0e7dd73c6eba2f90b5586250ab8306b4c3dd13980abf93"
+      },
+      "driverFamily": "command",
+      "ordinal": 2,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 77,
+      "schema": {
+        "routineNamedCall": "SELECT \"enum_test\".\"observe\"('SELECT 3 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "febd26c8f495f185cf5eedd798fad5d78397ad54bf3e6a0b5796599403e2d0a6",
+      "statementSha256": "0778087b60bd73a636438fe15abc4673b3f4e9089f3d5d0380a8e209e916ca55"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "f8b729e683c24c1b2d2495b40167baf3193155a6dff383bf5e4cf076f581788a"
+      },
+      "driverFamily": "command",
+      "ordinal": 2,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_dynamic_sql",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "8bf926dfd42c946094a444de2ddfbd0091f563c75c2d7c72086ce851e2217088"
+      },
+      "recordIndex": 77,
+      "schema": {
+        "routineNamedCall": "SELECT \"enum_test\".\"observe\"('SELECT 7 AS a')",
+        "tables": []
+      },
+      "sqlSha256": "febd26c8f495f185cf5eedd798fad5d78397ad54bf3e6a0b5796599403e2d0a6",
+      "statementSha256": "0778087b60bd73a636438fe15abc4673b3f4e9089f3d5d0380a8e209e916ca55"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "83e9d31647d187be24310105364cb4be2a58d9c94968dc358a8d281cab5781d9"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 3 AS a', 'pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "78cfc51531d49ab9dfb74fc79a054cd7c38dd870e3442969392a7f967075a1a0"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 3 AS i, ''abc''::text COLLATE \"C\" AS val', 'pg_catalog, public')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "39bba79615dfe41a99c415a42a12a903837ec62a1b128f86b5548c0cd1b435f8"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT true AS done, ''abc''::text COLLATE \"POSIX\" AS s', 'public, pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "4d35cfc8ba84c95368616e8e8fbcfdb0a0af6980d65826219d7b2e089f459772"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT ''x''::text AS t, 12345678901::bigint AS n', 'pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "0fc0ea272144a832298d49dfbea95988fb8a599949032d819bea27e7fa289dd3"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 1 AS a, 2 AS a', 'pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "e4489a1d601400f2cf6aa7eff782781024e8f03e32aecd1f5e63961215b8ab96"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 1 AS a FROM missing', 'pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "d4511d1c374f78538bf8f70632c3b3143cf1aadcbd9e5bc3e8f86409e2fdbf61"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 0 AS a, 3 AS b, 1 AS a', 'pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": null,
+          "status": "valid"
+        },
+        "staticSha256": "3b8e1e2b6addcae2ac1b353fb58eb6d9a6778cfef6df86636d4e3d98ba331a0b"
+      },
+      "driverFamily": "command",
+      "ordinal": 13,
+      "prior": {
+        "judgment": {
+          "reason": "function_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1800c94ef661413fdf1abd813911866672df97a3ee5967451915dc648a79574c"
+      },
+      "recordIndex": 8,
+      "schema": {
+        "routineNamedCall": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT badcol FROM public.missing', 'pg_catalog')",
+        "tables": []
+      },
+      "sqlSha256": "1e34d17ea4b375eefc8aac71600c4c9fbc9db07d3a5e29035da218b159bb2fa4",
+      "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "0702744b5da450773d982161965fb45ae21b1ddc3ba50bdaf2000504dcbfd88e"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 0,
+      "schema": {
+        "routineNamedCall": "SELECT f(int4range(1,3))",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"f\"(\"x\" \"anyrange\") RETURNS TABLE (\"l\" \"anyelement\", \"u\" \"anyelement\") LANGUAGE sql AS 'SELECT \"lower\"(\"x\"), \"upper\"(\"x\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "018902b100c66c4491c9fab8f9487c9d48e691afb104e46751b4833dad302b7b",
+      "statementSha256": "018902b100c66c4491c9fab8f9487c9d48e691afb104e46751b4833dad302b7b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "relation_binding",
+          "status": "invalid"
+        },
+        "registration": null,
+        "staticSha256": "c05566f5f8d9b706328658f6ca4148cb013514d638d534d16db525e7bc6ff72d"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 1,
+      "schema": {
+        "routineNamedCall": "SELECT sqlean_poly(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"sqlean_poly\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"a\" FROM \"sqlean_missing_relation\"';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "01a7ba123fd80c1465818203013226511aec08373dff6f9e9173689a7ba20647",
+      "statementSha256": "01a7ba123fd80c1465818203013226511aec08373dff6f9e9173689a7ba20647"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "ca8464371d0bdd65c15bef3f5e4c6c660a86127f794508fe676e042d2fc2529f"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 2,
+      "schema": {
+        "routineNamedCall": "SELECT to_spans(int4range(1,3))",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"to_spans\"(\"anycompatiblerange\") RETURNS \"anycompatiblemultirange\" LANGUAGE sql AS 'SELECT \"pg_catalog\".\"multirange\"($1)';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "0a2109529afae546c9a8322aa47dbbd633a92e62ee243ba97c7491891a331995",
+      "statementSha256": "0a2109529afae546c9a8322aa47dbbd633a92e62ee243ba97c7491891a331995"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "52b27e577c354ee4ec83b2f3641e10219f9ef0e709ea2014fbfda407f21e68fd"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 18,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 5,
+      "schema": {
+        "routineNamedCall": "SELECT least_accum(3,VARIADIC ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION \"app\".\"least_accum\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT LEAST($1, MIN(($2)[\"i\"])) FROM \"generate_subscripts\"($2, 1) AS \"g\"(\"i\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "app"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "192412b2ab3379bb5c6ed5e7865c7bf8357fe5087782a7d92c1c2290441840df",
+      "statementSha256": "79e29aedafabda88ff3b8c243e3eb7190522db970d2467d46ddc420c0adeade0"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "288b0cd64e17f856da582bf2bbab77b16c18433e610e47e90bd7de2f4495c540"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 9,
+      "schema": {
+        "routineNamedCall": "SELECT endpoints(int4range(1,3))",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"endpoints\"(\"anyrange\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT ARRAY[\"upper\"($1), \"pg_catalog\".\"lower\"($1), \"upper\"($1)]';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "20e404d9020b41c935d798271f1540f62d4235907f1e45f56819586222871db9",
+      "statementSha256": "20e404d9020b41c935d798271f1540f62d4235907f1e45f56819586222871db9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "3b0d3a472f2781d254cf7be2e7bb6ceb30e5a85ae6836b4968a7a74ec3ee3b2a"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 12,
+      "schema": {
+        "routineNamedCall": "SELECT test(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"test\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "28ce51537eef5b7fc86c592ea63befca1ae56ee72a9c3e03fe924d76de64d5ce",
+      "statementSha256": "28ce51537eef5b7fc86c592ea63befca1ae56ee72a9c3e03fe924d76de64d5ce"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "70892d8deb1742ef8942b5a0bce0b1f9b454037d5e9d637e24c855da490ffbfc"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 13,
+      "schema": {
+        "routineNamedCall": "SELECT est(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"est\"(\"anyelement\") RETURNS SETOF \"anyelement\" COST 0.125 ROWS 1.75 LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "2c39cc8dfd72c86fca51bcaa070b0e053e0ae9660d0bdda5fbfadb2174828d6f",
+      "statementSha256": "2c39cc8dfd72c86fca51bcaa070b0e053e0ae9660d0bdda5fbfadb2174828d6f"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "bc679ae8aea818b694cc387bd72d04f837f188588a1fc5fabdbf9740ac52ce78"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 14,
+      "schema": {
+        "routineNamedCall": "SELECT greeting(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"greeting\"(\"anyelement\" DEFAULT CAST('World' AS TEXT)) RETURNS TEXT LANGUAGE sql AS 'SELECT CAST($1 AS TEXT)';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "2d6411f679475770a30908456001d712796ac86dd0d8d0f2d31ce1b2d3f3aa2e",
+      "statementSha256": "2d6411f679475770a30908456001d712796ac86dd0d8d0f2d31ce1b2d3f3aa2e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "05addccfdd9dc47470f542e71cc998a64fbb6dd68a965264c2cdeb673fc0a8a0"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 15,
+      "schema": {
+        "routineNamedCall": "SELECT * FROM sqlean_context(ARRAY[1,2]) AS t(pos int,v int)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"sqlean_context\"(\"anyarray\") RETURNS SETOF \"record\" LANGUAGE sql AS 'SELECT \"i\", ($1)[\"i\"] FROM \"generate_subscripts\"($1, 1) AS \"g\"(\"i\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "2e818f596f8f40e6029968354b17c31579939dc6592a0eec76132992038e20c8",
+      "statementSha256": "2e818f596f8f40e6029968354b17c31579939dc6592a0eec76132992038e20c8"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "540acfab6a58b61002ec435d353b26b216b951d548a89443eec3dd05dba7ce5a"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 3,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 16,
+      "schema": {
+        "routineNamedCall": "SELECT myleast(VARIADIC ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"myleast\"(VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT ($1)[1]';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "368e78421169f00a1c20f57a9d7b8c4f80f8a1ed63356dc206d6011768ea8271",
+      "statementSha256": "0c07d7f3eb74714609706235d745185ab521dd03f37f643a043ec000ecd5953e"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "3807d4d09529948179d2debc34bfff6f8bfb4355e3b1fd991020fd46646f19f7"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 4,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 17,
+      "schema": {
+        "routineNamedCall": "SELECT formarray(3,VARIADIC ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"formarray\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT $2';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "368e78421169f00a1c20f57a9d7b8c4f80f8a1ed63356dc206d6011768ea8271",
+      "statementSha256": "904e4483a53138239799b6b31efc0b39f75e65fc0cd373a35cf26bd79b148e59"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "7cf5046d09498e8387028c5341025186b108130c40c0d0c4fb7893b12512651d"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 18,
+      "schema": {
+        "routineNamedCall": "SELECT * FROM pairs(ARRAY[1,2]) AS t(pos int,v int)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"pairs\"(\"anyarray\") RETURNS SETOF \"record\" LANGUAGE sql AS 'SELECT \"i\", ($1)[\"i\"] FROM \"generate_subscripts\"($1, 1) AS \"g\"(\"i\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "3749ff3a963018f766539b5b71a0ee4301885362e52c3174a332a28bddc8eaa2",
+      "statementSha256": "3749ff3a963018f766539b5b71a0ee4301885362e52c3174a332a28bddc8eaa2"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "c46cdfb342a6c673ddc393132096067cc4d88c1710b8e7b7502ec1965ffe2600"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 22,
+      "schema": {
+        "routineNamedCall": "SELECT f(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"f\"(\"a\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "3ebfaca16242fe02443ee340cf73990b546f09f8b2bc304d495986e3dac50596",
+      "statementSha256": "3ebfaca16242fe02443ee340cf73990b546f09f8b2bc304d495986e3dac50596"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "22f103728960d695135cc079e49a4c0fd8a3490acbd1e9681c58c949aa2767c6"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 21,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 26,
+      "schema": {
+        "routineNamedCall": "SELECT stub(ARRAY[1,2],ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"stub\"(\"anyarray\", \"anyarray\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "4ab22d0687ceaaa7d8b105b57d7aa522665afbb248571ed776115ae7252c02db",
+      "statementSha256": "0b8ec16972edc2b99837009ce3c1c7ddd871c1344bb85559491c53ae710af15d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "979048614dc6081f622c8a67ded7fc115ec3f98081726b2ce75f115209f41579"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 24,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 27,
+      "schema": {
+        "routineNamedCall": "SELECT stub(3,3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"stub\"(\"anyelement\", \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "4ab22d0687ceaaa7d8b105b57d7aa522665afbb248571ed776115ae7252c02db",
+      "statementSha256": "b166712c4ba0ce207db6778372eb95a9ea029f7e04104276eb8c956f885bf885"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "4642e9dda7e5227a965702c8ab822645eeb6c14d969252d224161910b39dabaf"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 35,
+      "schema": {
+        "routineNamedCall": "SELECT mr(int4multirange(int4range(1,3)))",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"mr\"(\"x\" \"anymultirange\") RETURNS \"anymultirange\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "6bbde7d32a7716a0d128996ed7ce085e863e133ff8c2ac1b6825c361f27cbf79",
+      "statementSha256": "6bbde7d32a7716a0d128996ed7ce085e863e133ff8c2ac1b6825c361f27cbf79"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "4ad6a25c27c406433a349b4c19fbe93d04d6f7e9e2aceea1459ed2080d0c6c23"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 39,
+      "schema": {
+        "routineNamedCall": "SELECT copy_span(int4range(1,3))",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"copy_span\"(\"anyrange\") RETURNS \"anyrange\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "7108f902be50a76ebf59456d40b76bf668dba12d120525ca7fc613f0f44ab1e4",
+      "statementSha256": "7108f902be50a76ebf59456d40b76bf668dba12d120525ca7fc613f0f44ab1e4"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "c46cdfb342a6c673ddc393132096067cc4d88c1710b8e7b7502ec1965ffe2600"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 40,
+      "schema": {
+        "routineNamedCall": "SELECT f(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"f\"(\"a\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"a\"';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "7691fc6bac48311aa38df221615a889ff1d79192c1b06c87e2a37f714ba44c58",
+      "statementSha256": "7691fc6bac48311aa38df221615a889ff1d79192c1b06c87e2a37f714ba44c58"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "b475ad44053da225a84967d930f5ca57a290df7309f458ac5fe52e2ff72cdeb2"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1c814a46fdc93f9adb01aae2f99d191a169bedb92e1fb986137c95036b87cdb0"
+      },
+      "recordIndex": 41,
+      "schema": {
+        "routineNamedCall": "SELECT emit(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"emit\"(\"x\" \"anyelement\") RETURNS BOOLEAN STRICT LANGUAGE plpgsql AS 'BEGIN RAISE NOTICE ''got % done'', \"x\"; RETURN FALSE; END';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "81bbd30a30fcbccfe74d17b0ef33f15006244cc272b36b98bf57393f3742aa9d",
+      "statementSha256": "81bbd30a30fcbccfe74d17b0ef33f15006244cc272b36b98bf57393f3742aa9d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "8021fb897e9190f466f73684212adc2d26a40080e9bcabcb0ac24d10398e3e72"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 45,
+      "schema": {
+        "routineNamedCall": "CALL p(3,NULL)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE PROCEDURE public.\"p\"(INOUT \"a\" \"anyelement\", OUT \"b\" \"anyelement\") LANGUAGE sql AS 'SELECT $1, $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "918f197c3b4daabb9d8bc6704e73488e26638cedf129d7dfe87ad86c5e2cbe3d",
+      "statementSha256": "918f197c3b4daabb9d8bc6704e73488e26638cedf129d7dfe87ad86c5e2cbe3d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "953a81e29a970ee017c58580eb305b1ab7597f459e24447f44acd526c3992894"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 62,
+      "schema": {
+        "routineNamedCall": "SELECT mr(int4multirange(int4range(1,3)),3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"mr\"(\"x\" \"anycompatiblemultirange\", \"y\" \"anycompatible\") RETURNS \"anycompatible\" LANGUAGE sql AS 'SELECT $2';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "c89e2a7db9fdff912d91733b2598a7ca9d9adf6f1c5764cd522fb3cc4b64c81b",
+      "statementSha256": "c89e2a7db9fdff912d91733b2598a7ca9d9adf6f1c5764cd522fb3cc4b64c81b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "c46cdfb342a6c673ddc393132096067cc4d88c1710b8e7b7502ec1965ffe2600"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 64,
+      "schema": {
+        "routineNamedCall": "SELECT f(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"f\"(\"a\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "c9862fc441aa225b783c29ee2d370f5df39ca7fca2c63d8b14bc644a1ab1e10b",
+      "statementSha256": "c9862fc441aa225b783c29ee2d370f5df39ca7fca2c63d8b14bc644a1ab1e10b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "b0b841635dae81ce93b460555d8e775c5e5b04a1b2bc8e1903ea9b7da13797a7"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 65,
+      "schema": {
+        "routineNamedCall": "SELECT test(3,3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"test\"(\"x\" \"anycompatible\", \"y\" \"anycompatible\") RETURNS \"anycompatible\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "cbe7676ef19079befbbfa83aeabb645a18ad7ef2c6fd7e3ec4008f5b1347eec7",
+      "statementSha256": "cbe7676ef19079befbbfa83aeabb645a18ad7ef2c6fd7e3ec4008f5b1347eec7"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "adff649530b5645371c2bd0d6c3e054039229bc4ce1f9c7c26804079d8e84a37"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 66,
+      "schema": {
+        "routineNamedCall": "SELECT example(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"example\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "d133901772740cd7077db29f4ab3b89c99f0fe545ad9683dd2a404d85f3faa95",
+      "statementSha256": "d133901772740cd7077db29f4ab3b89c99f0fe545ad9683dd2a404d85f3faa95"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "8b75dde6a983986fd35d8aa3d75b5a1892aff3f83e74751015642b3f79cfde60"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 68,
+      "schema": {
+        "routineNamedCall": "SELECT packed(3,VARIADIC ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"packed\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT GREATEST($1, MAX(($2)[\"i\"])) FROM \"generate_subscripts\"($2, 1, TRUE) AS \"g\"(\"i\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "d3466203298369cdce46e03ad909cb3012475bb8feb667110750fa66e5a14e1c",
+      "statementSha256": "d3466203298369cdce46e03ad909cb3012475bb8feb667110750fa66e5a14e1c"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "f2a62c91bce38303c7d01c212a30df5be90b294d7e0c8d30fa838ca803844991"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 71,
+      "schema": {
+        "routineNamedCall": "SELECT first_point(int4range(1,3))",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"first_point\"(\"x\" \"anycompatiblerange\") RETURNS \"anycompatible\" LANGUAGE sql AS 'SELECT \"pg_catalog\".\"lower\"(\"x\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "da0d1bbcc752996d6e6ca6f35265fe5fcaff015741e5c2fb4d7ff1c2a8de04f8",
+      "statementSha256": "da0d1bbcc752996d6e6ca6f35265fe5fcaff015741e5c2fb4d7ff1c2a8de04f8"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "c46cdfb342a6c673ddc393132096067cc4d88c1710b8e7b7502ec1965ffe2600"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 73,
+      "schema": {
+        "routineNamedCall": "SELECT f(3)",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"f\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"x\"';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "e46ea06922a9f68f6d4dc0d4fc12afb5b33d4a3bd820b528b10a5c21e1ce72d5",
+      "statementSha256": "e46ea06922a9f68f6d4dc0d4fc12afb5b33d4a3bd820b528b10a5c21e1ce72d5"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "5b266efde205ace875806e7dc43698a2fc84c6dc77c083fb3b0c6ccbde9ab0cb"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 10,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 76,
+      "schema": {
+        "routineNamedCall": "SELECT least_trans(3,VARIADIC ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION \"app\".\"least_trans\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "app"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "f2422e274650a8fb450a0ebc3d133f1e03dab4457b2be3e90d29605ca513854a",
+      "statementSha256": "efbc9d2ab4d8fe51986388ea6001952f836b28025047a75d037ddac731dc04c9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "d1724cc5fc780e7d74786d3aa2f7f830f21095bbc7faa7671545a99cbefe4ace"
+      },
+      "driverFamily": "polymorphic",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_named_call",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a60ced790bad83634ea5b16d38f2d97d2bbb46e192f60d454cb482aab50be0df"
+      },
+      "recordIndex": 78,
+      "schema": {
+        "routineNamedCall": "SELECT packed(VARIADIC ARRAY[1,2])",
+        "routineRegistry": {
+          "definitions": [
+            "CREATE FUNCTION public.\"packed\"(VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT GREATEST(($1)[1], MAX(($1)[\"i\"])) FROM \"generate_subscripts\"($1, 1, TRUE) AS \"g\"(\"i\")';"
+          ],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        },
+        "tables": []
+      },
+      "sqlSha256": "fee6681feb114c3376e6bea663fb33ec118f4d59c0579bf8b31ef010adbeab43",
+      "statementSha256": "fee6681feb114c3376e6bea663fb33ec118f4d59c0579bf8b31ef010adbeab43"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "postgresql.42702",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "3bca665c421b7aba05fb82ced05a6b3249b1c85836ed13041b453b9ecf166fd9"
+      },
+      "driverFamily": "row",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "postgresql.42702",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "3bca665c421b7aba05fb82ced05a6b3249b1c85836ed13041b453b9ecf166fd9"
+      },
+      "recordIndex": 19,
+      "schema": {
+        "routineInvocationArguments": [],
+        "tables": [
+          {
+            "columns": [
+              {
+                "name": "left_key",
+                "type": "bigint"
+              },
+              {
+                "name": "right_key",
+                "type": "bigint"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "other_result",
+            "schema": "public"
+          }
+        ]
+      },
+      "sqlSha256": "388e14fefdc9c627565a498f83d11de69991838bb3234c791bb5fa28283ca27f",
+      "statementSha256": "388e14fefdc9c627565a498f83d11de69991838bb3234c791bb5fa28283ca27f"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "92405bcf4ab7f477e787317b633c6f1e125080befa7e9da2e2752b5e2639516d"
+      },
+      "driverFamily": "row",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "92405bcf4ab7f477e787317b633c6f1e125080befa7e9da2e2752b5e2639516d"
+      },
+      "recordIndex": 25,
+      "schema": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "distance",
+                "type": "integer"
+              },
+              {
+                "name": "duration",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "measurement",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [
+          [
+            12,
+            3
+          ]
+        ],
+        "tables": []
+      },
+      "sqlSha256": "4aa49c5485e4ce0cfe2caf9bd6f6cde78b680ab57777440c5e46302cdf036fa3",
+      "statementSha256": "4aa49c5485e4ce0cfe2caf9bd6f6cde78b680ab57777440c5e46302cdf036fa3"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "postgresql.22012",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "259a3e20d5722efe1dcc912750652ac9185aed674d9492bde15ace99cce0c5f4"
+      },
+      "driverFamily": "row",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "postgresql.22012",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "259a3e20d5722efe1dcc912750652ac9185aed674d9492bde15ace99cce0c5f4"
+      },
+      "recordIndex": 25,
+      "schema": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "distance",
+                "type": "integer"
+              },
+              {
+                "name": "duration",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "measurement",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [
+          [
+            12,
+            0
+          ]
+        ],
+        "tables": []
+      },
+      "sqlSha256": "4aa49c5485e4ce0cfe2caf9bd6f6cde78b680ab57777440c5e46302cdf036fa3",
+      "statementSha256": "4aa49c5485e4ce0cfe2caf9bd6f6cde78b680ab57777440c5e46302cdf036fa3"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "ff7be0ae110383ffcd0306ff842d303c7a689b5656471f4e46f704fb0c184f7e"
+      },
+      "driverFamily": "row",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "ff7be0ae110383ffcd0306ff842d303c7a689b5656471f4e46f704fb0c184f7e"
+      },
+      "recordIndex": 50,
+      "schema": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "x",
+                "type": "integer"
+              },
+              {
+                "name": "y",
+                "type": "varchar"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "pair_result",
+            "schema": "public"
+          }
+        ],
+        "routineInvocationArguments": [],
+        "tables": []
+      },
+      "sqlSha256": "9f7eea49bc02e5e625a84fc3ed61c45a1599c87b05701a7b6b332e0b0930106f",
+      "statementSha256": "9f7eea49bc02e5e625a84fc3ed61c45a1599c87b05701a7b6b332e0b0930106f"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "18d9b92679d19dc9822792e957fc5b663afe58a12e6ce53a3d23b53cffdcf991"
+      },
+      "driverFamily": "domain",
+      "ordinal": 8,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 36,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          null,
+          null
+        ],
+        "tables": []
+      },
+      "sqlSha256": "6e4bef8a86f39061c283a7547a9d10fe91cfc7a78c7ab730ae487efa4d9b0ecf",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "e4f450198384c54dd109b5aced46df46fa5b7795b385673155f117310d5ef8f5"
+      },
+      "driverFamily": "domain",
+      "ordinal": 8,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 36,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          1,
+          2
+        ],
+        "routineInvocationNulls": [
+          false,
+          false
+        ],
+        "tables": []
+      },
+      "sqlSha256": "6e4bef8a86f39061c283a7547a9d10fe91cfc7a78c7ab730ae487efa4d9b0ecf",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "358f11da36329dedafc57468e84c85d8a490817f363af31be1e0a4c2e6737e4d"
+      },
+      "driverFamily": "domain",
+      "ordinal": 8,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 36,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          null,
+          8
+        ],
+        "tables": []
+      },
+      "sqlSha256": "6e4bef8a86f39061c283a7547a9d10fe91cfc7a78c7ab730ae487efa4d9b0ecf",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "18d9b92679d19dc9822792e957fc5b663afe58a12e6ce53a3d23b53cffdcf991"
+      },
+      "driverFamily": "domain",
+      "ordinal": 8,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 36,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          8,
+          8
+        ],
+        "routineInvocationNulls": [
+          false,
+          false
+        ],
+        "tables": []
+      },
+      "sqlSha256": "6e4bef8a86f39061c283a7547a9d10fe91cfc7a78c7ab730ae487efa4d9b0ecf",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "bfe7a7022d41a3d2e1a0224d2a19f0623d948239d9b3f15fad149fe3b20a1a01"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 51,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 25,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "hue"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          null
+        ],
+        "tables": []
+      },
+      "sqlSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b",
+      "statementSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "519c27f91322e2015f016b45fd02f11fca42a350378edadc2bc08aaa2ff68d49"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 51,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 25,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "hue"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          ""
+        ],
+        "routineInvocationNulls": [
+          false
+        ],
+        "tables": []
+      },
+      "sqlSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b",
+      "statementSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "c02ac4dbac5617fb351c9b5c292715fea7b3dd8221aca212e0bbb0c7bf820e60"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 51,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 25,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "hue"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          "\u03bb"
+        ],
+        "tables": []
+      },
+      "sqlSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b",
+      "statementSha256": "a3aed8e4511f1be7b1b8604c55b8cd8708f8c578c30d166d0f6a5e172285a31b"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "73105f5bf945e721d7d804fb6433eda9a9b8ff9d0f65fbd3f46fc12b1e6b2bdc"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 54,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "metric"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          11
+        ],
+        "tables": []
+      },
+      "sqlSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905",
+      "statementSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "73105f5bf945e721d7d804fb6433eda9a9b8ff9d0f65fbd3f46fc12b1e6b2bdc"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 54,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "metric"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          null
+        ],
+        "routineInvocationNulls": [
+          true
+        ],
+        "tables": []
+      },
+      "sqlSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905",
+      "statementSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "postgresql.23514",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "4060657c2fac49b304e3e44b8bcabd81b7a7bde66a1040b729cc07fadda5f3bb"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 54,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [
+            "VALUE > 0"
+          ],
+          "default": null,
+          "layers": [
+            "metric"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          11
+        ],
+        "tables": []
+      },
+      "sqlSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905",
+      "statementSha256": "a92ba676107bbcc47a82ce6fb567c5fdf4933eee403980d2e1960739048e0905"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "a7f8dd6a3351f64b7e1c5821b5c5ea0093c0375a1c6a0c6a9085d6b70d0e1aa4"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 67,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "weight"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          null
+        ],
+        "tables": []
+      },
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "ea1abb905ed762d2efc1577a9335b7ea77138fcbcd9624c4bc670a5720d97a01"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 67,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "weight"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          10
+        ],
+        "routineInvocationNulls": [
+          false
+        ],
+        "tables": []
+      },
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "postgresql.22003",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "51104af3221f613424482e74a425a03c2e76f1a497e86f33ffb8243cd9ad7d24"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 67,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "weight"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          -32765
+        ],
+        "tables": []
+      },
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": "postgresql.22003",
+          "status": "invalid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "660dd846a8d2b89dabce35fb422b8ebd4fe2e292f45817c5374019d7c36b3bdd"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 67,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "weight"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          -32762
+        ],
+        "routineInvocationNulls": [
+          false
+        ],
+        "tables": []
+      },
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "1afe4096761e56e1bb824174cff9740f83c31b99b509763b96e52ac788ba6e50"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 67,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "weight"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          -32761
+        ],
+        "tables": []
+      },
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "63ac328f6f39fd2fee99d773277b45bdcac90266cde3c9399451b0299cb7fa25"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 67,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "weight"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          32767
+        ],
+        "routineInvocationNulls": [
+          false
+        ],
+        "tables": []
+      },
+      "sqlSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9",
+      "statementSha256": "d26fa8c51d6d541bcd433696113b4e5c20ea9021015673249aed111dbbe3bec9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": null,
+        "staticSha256": "564ac3e0cebd1bb6acc1921aa4603f9611d2c4ea70171f394d857ccd011abf95"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "plpgsql_local_type",
+          "status": "unsupported"
+        },
+        "registration": null,
+        "staticSha256": "a187ea2cb5fd4aedf74e402b7a13ce0b632b10871f1b9443344139b9341b674b"
+      },
+      "recordIndex": 72,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 21,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "unknown_local"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "tables": []
+      },
+      "sqlSha256": "e0f79e0a17c3e63e6ee03937750332ecda41a5e245fb83455466d9c775255e2d",
+      "statementSha256": "e0f79e0a17c3e63e6ee03937750332ecda41a5e245fb83455466d9c775255e2d"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "e4f450198384c54dd109b5aced46df46fa5b7795b385673155f117310d5ef8f5"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 74,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          -2147483648,
+          2147483647
+        ],
+        "tables": []
+      },
+      "sqlSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "358f11da36329dedafc57468e84c85d8a490817f363af31be1e0a4c2e6737e4d"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 74,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          7,
+          null
+        ],
+        "routineInvocationNulls": [
+          false,
+          true
+        ],
+        "tables": []
+      },
+      "sqlSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    },
+    {
+      "current": {
+        "judgment": {
+          "reason": null,
+          "status": "valid"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "18d9b92679d19dc9822792e957fc5b663afe58a12e6ce53a3d23b53cffdcf991"
+      },
+      "driverFamily": "domain",
+      "ordinal": 1,
+      "prior": {
+        "judgment": {
+          "reason": "routine_signature",
+          "status": "unsupported"
+        },
+        "registration": {
+          "reason": "plpgsql.creation_catalog",
+          "status": "unsupported"
+        },
+        "staticSha256": "9167ed5b3174923f49e0ec5ff479cd669091b2c1da0645f4190c100e28e8b08b"
+      },
+      "recordIndex": 74,
+      "schema": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [],
+          "default": null,
+          "layers": [
+            "myint"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "routineInvocationArguments": [
+          -2,
+          -2
+        ],
+        "tables": []
+      },
+      "sqlSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9",
+      "statementSha256": "e67206ac6e966a9eba5879105c1b5748c6ed9e4179e484eaa89ce352b2fe13d9"
+    }
+  ],
+  "sourceIndexSha256": "9de5979b3e53a406a0136a423663c5d127bbc8d670e7fce5b79d9fe149848cdb"
+}

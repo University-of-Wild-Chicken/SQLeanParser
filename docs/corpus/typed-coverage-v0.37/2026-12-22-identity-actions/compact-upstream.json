@@ -1,0 +1,62 @@
+{
+  "after": {
+    "counts": {
+      "invalid": 7,
+      "unsupported": 272,
+      "valid": 380
+    },
+    "parserSha256": "f3a8809cf9ce3ff5fce48adb83e1c54dcc597dc862078dcfbd644efbf055cedd"
+  },
+  "before": {
+    "counts": {
+      "invalid": 7,
+      "unsupported": 275,
+      "valid": 377
+    },
+    "parserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e"
+  },
+  "cohortSha256": "8b35167061781c9d832b49f1d805c13f72cef788fc99c06abe2e723c92edd965",
+  "preservedDecisions": 384,
+  "resolved": [
+    {
+      "action": {
+        "kind": "restoreIdentity",
+        "sessionAuthorization": true
+      },
+      "canonicalSha256": "ad028835537bd49b1a9bbfb6887127deea1bbc92dc2780f3c9d9db554b99abbf",
+      "line": 229,
+      "source": "contrib/pg_stat_statements/sql/utility.sql",
+      "sqlSha256": "ad028835537bd49b1a9bbfb6887127deea1bbc92dc2780f3c9d9db554b99abbf",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restoreIdentity",
+        "sessionAuthorization": true
+      },
+      "canonicalSha256": "404a090c37b7c43d482bd24d1cb840b64b64c26fef901e8487a720727d8d617c",
+      "line": 232,
+      "source": "contrib/pg_stat_statements/sql/utility.sql",
+      "sqlSha256": "404a090c37b7c43d482bd24d1cb840b64b64c26fef901e8487a720727d8d617c",
+      "sqlState": "00000",
+      "status": "valid"
+    },
+    {
+      "action": {
+        "kind": "restoreIdentity",
+        "sessionAuthorization": false
+      },
+      "canonicalSha256": "27e2178e5486f084140f71ecbc0d77b996f890e451409cb79e02f6aed5a9e9e9",
+      "line": 1266,
+      "source": "src/test/regress/sql/psql.sql",
+      "sqlSha256": "b958a246dd8952985475eb5209dadfb3f2afe3aac24c2c911a8bf88049877e92",
+      "sqlState": "00000",
+      "status": "valid"
+    }
+  ],
+  "schema": {
+    "tables": []
+  },
+  "stillDeferred": 272
+}

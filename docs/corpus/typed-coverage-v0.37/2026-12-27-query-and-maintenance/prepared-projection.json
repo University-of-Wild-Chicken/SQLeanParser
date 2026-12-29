@@ -1,0 +1,3488 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 1,
+    "valid": 12
+  },
+  "generated": [
+    {
+      "index": 365,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 366,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4899,
+      "native": {
+        "parameters": [],
+        "projection": "SELECT 1 AS c1",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4900,
+      "native": {
+        "parameters": [],
+        "projection": "SELECT 1 AS c1",
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4909,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4910,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4911,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4912,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4913,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4914,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4915,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "u",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4917,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4918,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4919,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4920,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4921,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4922,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4923,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4924,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4925,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "u",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4927,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4928,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "witness_1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [],
+        "state": "00000"
+      }
+    }
+  ],
+  "nativeSha256": "4386ccccdc71888aeae199af42fa55a9c8b1203de76c84d982c6b8ce78d594af",
+  "pairSha256": "d8ce8cb8dfd09d293e4e31636da22cae88a9c21078eab00c16091ef36d801241",
+  "parserSha256": "6563ebb87596140fa131bdfeed4d8ebcf76f10c97f997f981412f44982c92a13",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE TABLE IF NOT EXISTS \"as_select1\" AS EXECUTE \"select1\" WITH DATA;",
+      "index": 5205,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "as_select1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "CREATE TABLE IF NOT EXISTS as_select1 AS EXECUTE select1;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "as_select1"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "as_select1",
+                  "schema": "public"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "as_select1",
+                "schema": "public"
+              },
+              {
+                "name": "_as_select1",
+                "schema": "public"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "as_select1"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "as_select1",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "prepared": "select1",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": true,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "select1",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "as_select1"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TABLE \"as_select1\" AS EXECUTE \"select1\" WITH DATA;",
+      "index": 5294,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "as_select1",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "CREATE TABLE as_select1 AS EXECUTE select1;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "as_select1"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "as_select1",
+                  "schema": "public"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "as_select1",
+                "schema": "public"
+              },
+              {
+                "name": "_as_select1",
+                "schema": "public"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "as_select1"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "as_select1",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "prepared": "select1",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "select1",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "as_select1"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TABLE \"selinto_schema\".\"tbl_nodata3\" (\"a\") AS EXECUTE \"data_sel\" WITH NO DATA;",
+      "index": 6721,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "a",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "tbl_nodata3",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "selinto_schema",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [],
+        "state": "00000"
+      },
+      "sql": "CREATE TABLE selinto_schema.tbl_nodata3 (a) AS\n  EXECUTE data_sel WITH NO DATA;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_nodata3"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "a",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "tbl_nodata3",
+                  "schema": "selinto_schema"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": []
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "tbl_nodata3",
+                "schema": "selinto_schema"
+              },
+              {
+                "name": "_tbl_nodata3",
+                "schema": "selinto_schema"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_nodata3"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "tbl_nodata3",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "selinto_schema",
+            "tablespace": 0
+          },
+          "prepared": "data_sel",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [
+            "a"
+          ],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "data_sel",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "selinto_schema",
+            "tbl_nodata3"
+          ],
+          "withData": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TABLE \"selinto_schema\".\"tbl_withdata3\" (\"a\") AS EXECUTE \"data_sel\" WITH DATA;",
+      "index": 6723,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "a",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "tbl_withdata3",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "selinto_schema",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "CREATE TABLE selinto_schema.tbl_withdata3 (a) AS\n  EXECUTE data_sel WITH DATA;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_withdata3"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "a",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "tbl_withdata3",
+                  "schema": "selinto_schema"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "tbl_withdata3",
+                "schema": "selinto_schema"
+              },
+              {
+                "name": "_tbl_withdata3",
+                "schema": "selinto_schema"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_withdata3"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "tbl_withdata3",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "selinto_schema",
+            "tablespace": 0
+          },
+          "prepared": "data_sel",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [
+            "a"
+          ],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "data_sel",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "selinto_schema",
+            "tbl_withdata3"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TABLE \"testschema\".\"asexecute\" TABLESPACE \"regress_tblspace\" AS EXECUTE \"selectsource\"(2) WITH DATA;",
+      "index": 7050,
+      "native": {
+        "parameters": [
+          "int4"
+        ],
+        "projection": "SELECT $1 AS c1",
+        "state": "42704"
+      },
+      "sql": "CREATE TABLE testschema.asexecute TABLESPACE regress_tblspace\n    AS EXECUTE selectsource(2);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The source query or destination fails its catalog conditions."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "preparedProjection": {
+          "after": null,
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "asexecute"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "testschema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "testschema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "testschema"
+            ]
+          },
+          "parameters": [
+            "int4"
+          ],
+          "placement": null,
+          "prepared": "selectsource",
+          "projection": "SELECT $1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 1,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "selectsource",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": "regress_tblspace",
+          "target": [
+            "testschema",
+            "asexecute"
+          ],
+          "withData": true
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TEMPORARY TABLE \"q5_prep_nodata\" AS EXECUTE \"q5\"(200, 'DTAAAA') WITH NO DATA;",
+      "index": 7464,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          },
+          {
+            "collation": "default",
+            "name": "c2",
+            "nullable": true,
+            "type": "TEXT"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [
+          "int4",
+          "text"
+        ],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "q5_prep_nodata",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT $1 AS c1, $2 AS c2",
+        "rows": [],
+        "state": "00000"
+      },
+      "sql": "CREATE TEMPORARY TABLE q5_prep_nodata AS EXECUTE q5(200, 'DTAAAA')\n    WITH NO DATA;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "q5_prep_nodata"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  },
+                  {
+                    "collation": "default",
+                    "name": "c2",
+                    "nullable": true,
+                    "type": "TEXT"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "q5_prep_nodata",
+                  "schema": "pg_temp_1"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": []
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "q5_prep_nodata",
+                "schema": "pg_temp_1"
+              },
+              {
+                "name": "_q5_prep_nodata",
+                "schema": "pg_temp_1"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "q5_prep_nodata"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [
+            "int4",
+            "text"
+          ],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "q5_prep_nodata",
+            "onCommit": null,
+            "options": [],
+            "persistence": "t",
+            "schema": "pg_temp_1",
+            "tablespace": 0
+          },
+          "prepared": "q5",
+          "projection": "SELECT $1 AS c1, $2 AS c2",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 2,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "temporary",
+          "prepared": "q5",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "q5_prep_nodata"
+          ],
+          "withData": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TEMPORARY TABLE \"q5_prep_results\" AS EXECUTE \"q5\"(200, 'DTAAAA') WITH DATA;",
+      "index": 7465,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          },
+          {
+            "collation": "default",
+            "name": "c2",
+            "nullable": true,
+            "type": "TEXT"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [
+          "int4",
+          "text"
+        ],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "q5_prep_results",
+          "onCommit": null,
+          "options": [],
+          "persistence": "t",
+          "schema": "pg_temp_1",
+          "tablespace": 0
+        },
+        "projection": "SELECT $1 AS c1, $2 AS c2",
+        "rows": [
+          [
+            "200",
+            "DTAAAA"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "CREATE TEMPORARY TABLE q5_prep_results AS EXECUTE q5(200, 'DTAAAA');",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "q5_prep_results"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  },
+                  {
+                    "collation": "default",
+                    "name": "c2",
+                    "nullable": true,
+                    "type": "TEXT"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "q5_prep_results",
+                  "schema": "pg_temp_1"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "200",
+                    "DTAAAA"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "q5_prep_results",
+                "schema": "pg_temp_1"
+              },
+              {
+                "name": "_q5_prep_results",
+                "schema": "pg_temp_1"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "q5_prep_results"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [
+            "int4",
+            "text"
+          ],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "q5_prep_results",
+            "onCommit": null,
+            "options": [],
+            "persistence": "t",
+            "schema": "pg_temp_1",
+            "tablespace": 0
+          },
+          "prepared": "q5",
+          "projection": "SELECT $1 AS c1, $2 AS c2",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 2,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "temporary",
+          "prepared": "q5",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "q5_prep_results"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE TABLE IF NOT EXISTS \"ctas_ine_tbl\" AS EXECUTE \"ctas_ine_query\" WITH DATA;",
+      "index": 10549,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "ctas_ine_tbl",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF)\n  CREATE TABLE IF NOT EXISTS ctas_ine_tbl AS EXECUTE ctas_ine_query;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "ctas_ine_tbl"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "ctas_ine_tbl",
+                  "schema": "public"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "ctas_ine_tbl",
+                "schema": "public"
+              },
+              {
+                "name": "_ctas_ine_tbl",
+                "schema": "public"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "ctas_ine_tbl"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "ctas_ine_tbl",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "prepared": "ctas_ine_query",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-explain-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": true,
+          "kind": "destination-prerequisites",
+          "mode": "analyze",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "ctas_ine_query",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "ctas_ine_tbl"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE TABLE \"ctas_ine_tbl\" AS EXECUTE \"ctas_ine_query\" WITH DATA;",
+      "index": 10552,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "ctas_ine_tbl",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF)\n  CREATE TABLE ctas_ine_tbl AS EXECUTE ctas_ine_query;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "ctas_ine_tbl"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "ctas_ine_tbl",
+                  "schema": "public"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "ctas_ine_tbl",
+                "schema": "public"
+              },
+              {
+                "name": "_ctas_ine_tbl",
+                "schema": "public"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "ctas_ine_tbl"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "ctas_ine_tbl",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "prepared": "ctas_ine_query",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-explain-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "analyze",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "ctas_ine_query",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "ctas_ine_tbl"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE TABLE \"selinto_schema\".\"tbl_nodata4\" (\"a\") AS EXECUTE \"data_sel\" WITH NO DATA;",
+      "index": 10556,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "a",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "tbl_nodata4",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "selinto_schema",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [],
+        "state": "00000"
+      },
+      "sql": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF)\n  CREATE TABLE selinto_schema.tbl_nodata4 (a) AS\n  EXECUTE data_sel WITH NO DATA;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_nodata4"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "a",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "tbl_nodata4",
+                  "schema": "selinto_schema"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": []
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "tbl_nodata4",
+                "schema": "selinto_schema"
+              },
+              {
+                "name": "_tbl_nodata4",
+                "schema": "selinto_schema"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_nodata4"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "tbl_nodata4",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "selinto_schema",
+            "tablespace": 0
+          },
+          "prepared": "data_sel",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-explain-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [
+            "a"
+          ],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "analyze",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "data_sel",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "selinto_schema",
+            "tbl_nodata4"
+          ],
+          "withData": false
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF) CREATE TABLE \"selinto_schema\".\"tbl_withdata4\" (\"a\") AS EXECUTE \"data_sel\" WITH DATA;",
+      "index": 10558,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "a",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "tbl_withdata4",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "selinto_schema",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "EXPLAIN (ANALYZE, COSTS OFF, SUMMARY OFF, TIMING OFF)\n  CREATE TABLE selinto_schema.tbl_withdata4 (a) AS\n  EXECUTE data_sel WITH DATA;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_withdata4"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "a",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "tbl_withdata4",
+                  "schema": "selinto_schema"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "tbl_withdata4",
+                "schema": "selinto_schema"
+              },
+              {
+                "name": "_tbl_withdata4",
+                "schema": "selinto_schema"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "tbl_withdata4"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1",
+              "selinto_schema"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "tbl_withdata4",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "selinto_schema",
+            "tablespace": 0
+          },
+          "prepared": "data_sel",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-explain-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [
+            "a"
+          ],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "analyze",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "data_sel",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "selinto_schema",
+            "tbl_withdata4"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TABLE \"parallel_write\" AS EXECUTE \"prep_stmt\" WITH DATA;",
+      "index": 27864,
+      "native": {
+        "columns": [
+          {
+            "collation": null,
+            "name": "c1",
+            "nullable": true,
+            "type": "INTEGER"
+          }
+        ],
+        "owner": "sqlean_test",
+        "parameters": [],
+        "placement": {
+          "accessMethod": "heap",
+          "name": "parallel_write",
+          "onCommit": null,
+          "options": [],
+          "persistence": "p",
+          "schema": "public",
+          "tablespace": 0
+        },
+        "projection": "SELECT 1 AS c1",
+        "rows": [
+          [
+            "1"
+          ]
+        ],
+        "state": "00000"
+      },
+      "sql": "create table parallel_write as execute prep_stmt;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": false,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "preparedProjection": {
+          "after": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "parallel_write"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [
+              {
+                "aliases": [],
+                "columns": [
+                  {
+                    "collation": null,
+                    "name": "c1",
+                    "nullable": true,
+                    "type": "INTEGER"
+                  }
+                ],
+                "definition": null,
+                "id": {
+                  "name": "parallel_write",
+                  "schema": "public"
+                },
+                "indexes": [],
+                "owner": "sqlean_test",
+                "populated": true,
+                "readers": [],
+                "rows": [
+                  [
+                    "1"
+                  ]
+                ]
+              }
+            ],
+            "superuser": true,
+            "types": [
+              {
+                "name": "parallel_write",
+                "schema": "public"
+              },
+              {
+                "name": "_parallel_write",
+                "schema": "public"
+              }
+            ],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "parallel_write"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [],
+          "placement": {
+            "accessMethod": "heap",
+            "name": "parallel_write",
+            "onCommit": null,
+            "options": [],
+            "persistence": "p",
+            "schema": "public",
+            "tablespace": 0
+          },
+          "prepared": "prep_stmt",
+          "projection": "SELECT 1 AS c1",
+          "run": true,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-prepared-materialization-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "create",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "prep_stmt",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "parallel_write"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "EXPLAIN (COSTS OFF) CREATE TABLE \"parallel_write\" AS EXECUTE \"prep_stmt\" WITH DATA;",
+      "index": 30435,
+      "native": {
+        "parameters": [],
+        "projection": "SELECT 1 AS c1",
+        "state": "00000"
+      },
+      "sql": "explain (costs off) create table parallel_write as execute prep_stmt;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, database postgres with sqlean_test as superuser. Destination schemas exist, the target is free and the current temporary namespace is represented by pg_temp_1. Stock heap and tablespaces only.",
+          "The displayed SELECT is the session's prepared definition. Its integer and text parameters project one row. No other objects, hooks, search-path changes or concurrent operations affect this command. Observe temporary relations before commit."
+        ],
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "preparedProjection": {
+          "after": null,
+          "before": {
+            "actor": "sqlean_test",
+            "closedNames": [
+              "parallel_write"
+            ],
+            "createSchemas": [
+              "public",
+              "pg_temp_1"
+            ],
+            "creationSchema": "public",
+            "otherRelations": [],
+            "ownedRoles": [],
+            "schemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ],
+            "searchPath": [
+              "pg_temp_1",
+              "pg_catalog",
+              "public"
+            ],
+            "stores": [],
+            "superuser": true,
+            "types": [],
+            "usableSchemas": [
+              "public",
+              "pg_catalog",
+              "pg_temp_1"
+            ]
+          },
+          "parameters": [],
+          "placement": null,
+          "prepared": "prep_stmt",
+          "projection": "SELECT 1 AS c1",
+          "run": false,
+          "site": {
+            "accessMethods": [
+              [
+                "heap",
+                true
+              ]
+            ],
+            "database": "postgres",
+            "databaseSpace": 1663,
+            "defaultMethod": "heap",
+            "otherPrepared": [],
+            "permanentSpace": 1663,
+            "tablespaces": [
+              {
+                "create": true,
+                "name": "pg_default",
+                "oid": 1663
+              },
+              {
+                "create": true,
+                "name": "pg_global",
+                "oid": 1664
+              }
+            ],
+            "temporaryPrivilege": true,
+            "temporarySchema": "pg_temp_1",
+            "temporarySpace": 1663
+          },
+          "sqlstate": null
+        },
+        "profile": "sqlean-pg16-explain-v0.1",
+        "staticContract": {
+          "accessMethod": null,
+          "aliases": [],
+          "argumentCount": 0,
+          "conditions": [
+            "The source and target share a stable PostgreSQL 16 catalog, effective search path and role.",
+            "Table methods use the stock heap handler and option inventory. Additional names for that handler require explicit registration.",
+            "Earlier failures in analysis, namespace lookup, permissions or target collisions may determine the first SQLSTATE."
+          ],
+          "guarded": false,
+          "kind": "destination-prerequisites",
+          "mode": "plan",
+          "obligations": [
+            {
+              "field": "materializationState",
+              "type": "MaterializationContract.State"
+            },
+            {
+              "field": "executeIntoState",
+              "type": "PreparedMaterialization.Site"
+            },
+            {
+              "field": "preparedState",
+              "type": "PreparedContract.Snapshot"
+            }
+          ],
+          "operation": "execute",
+          "persistence": "permanent",
+          "prepared": "prep_stmt",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "tablespace": null,
+          "target": [
+            "parallel_write"
+          ],
+          "withData": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "9270c1e198b9bfc063408c332c9e0632b8fb3586666ec8f968753e78603c386b"
+}

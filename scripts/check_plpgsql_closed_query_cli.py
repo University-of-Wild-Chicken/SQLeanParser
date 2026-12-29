@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_postgresql_cli import connection
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -27,6 +27,7 @@ def io_source():
 
 
 def verify(path, sql, schema, expected):
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text(json.dumps(schema))
     inline = sql.lstrip().lower().startswith("do ")
     args = ["--schema", str(path)]
@@ -38,9 +39,15 @@ def verify(path, sql, schema, expected):
         assert (result.returncode, doc["status"]) == (EXIT_CODES[want], want), (sql, schema, want, doc)
         if not inline:
             creation = doc.pop("creationAssurance")
-            assert doc["stage"] == "plpgsql-body" and creation["status"] == "unsupported"
+            assert doc["stage"] == "plpgsql-body"
+            check_registration(EXE, schema, sql, creation)
         if expected is None:
             assert "closedEntry" not in doc
+        elif expected.get("rule") == "io-setting":
+            fact = doc["bodyLookup"]
+            assert all(fact[k] == v for k, v in expected.items()), (sql, fact)
+            assert fact["priorDiagnostic"]["code"] == "guc.catalog" and doc["externalConditions"]
+            assert doc["stage"] == "plpgsql-first-use"
         else:
             if state:
                 assert doc["diagnostic"]["code"] == "postgresql." + state
@@ -111,7 +118,10 @@ def queries():
     ]:
         sql = program(f"BEGIN x := (SELECT {q}); RETURN x;")
         yield sql, "scalar-assignment", counts, state, allowed, None
-    yield program(f"BEGIN RETURN (SELECT {MULTI});"), "scalar-return", (2, 0), "21000", set(), None
+    # The scalar result has one column even when it produces multiple rows.
+    # Equal rows count separately under ALL.
+    for q in (MULTI, "1 UNION ALL SELECT 1", MULTI + " LIMIT 2"):
+        yield program(f"BEGIN RETURN (SELECT {q});"), "scalar-return", (2, 0), "21000", set(), None
     for body, action, counts, state in [
         ("SELECT i INTO x FROM (VALUES (7)) AS t(i)", "select-into", (1, 0), None),
         ("SELECT i INTO x FROM (VALUES (NULL::int)) AS t(i)", "select-into", (1, 1), "22004"),
@@ -197,6 +207,17 @@ def exercise(pg, path):
         for text in (value, canonical(value)):
             native(pg, "BEGIN; " + text + "; ROLLBACK;", "22023" if "division_by_zero" in text.lower() else None)
 
+    # The standalone path records a real subtransaction rollback for
+    # the out-of-range value and a persistent effect for plain SET.
+    for sql, caught, current in [(source.replace("= 50", "= 1001"), True, "1"),
+                                 ("DO $$BEGIN SET effective_io_concurrency=50; END$$", False, "50")]:
+        for text in (sql, canonical(sql)):
+            verify(path, text, tables, dict(rule="io-setting", setting="effective_io_concurrency",
+                                           caught=caught, current=current, before="1",
+                                           onCommit=current, onRollback="1"))
+            assert native(pg, "BEGIN; " + text + "; SHOW effective_io_concurrency; ROLLBACK;") == current
+            total += 1
+
     # The same closed query can still depend on an unspecified session
     # setting or first-row order. Do not choose a value from test data.
     ambiguous = program("BEGIN SELECT i INTO x FROM (VALUES (1),(2)) AS t(i); RETURN x;")
@@ -215,9 +236,9 @@ def exercise(pg, path):
         (cursor("1", 1), {**tables, "routineInvocationArguments": []}),
         (source.replace("invalid_parameter_value", "division_by_zero"), tables),
         (source.replace("THEN", "THEN RAISE EXCEPTION 'not complete';"), tables),
-        (source.replace("= 50", "= 1001"), tables),
+        (source.replace("= 50", "= 1001"), dict(tables=[], typeNamespaces=["public"])),
         (source.replace("effective_io_concurrency", "work_mem"), tables),
-        ("DO $$BEGIN SET effective_io_concurrency=50; END$$", tables),
+        ("DO $$BEGIN SET effective_io_concurrency=50; END$$", dict(tables=[], typeNamespaces=["public"])),
     ]
     for sql, schema in guards:
         for text in (sql, canonical(sql)):

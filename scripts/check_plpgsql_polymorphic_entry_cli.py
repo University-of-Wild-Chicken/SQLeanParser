@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare open PL/pgSQL value rules and guarded calls against PostgreSQL 16.15."""
+"""Compare PL/pgSQL return proofs, open value rules and guarded calls against PostgreSQL 16.15."""
 import argparse
 import hashlib
 import json
@@ -7,8 +7,9 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_postgresql_cli import connection
+from check_postgresql_grammar_cli import require
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
 
@@ -177,18 +178,69 @@ def programs():
     return found
 
 
+# Keep the original hash-selected cohort, including the declarations
+# now decided without a specific argument vector.
+# Each proof quantifies over the binding scope reported for its operation.
+UNIVERSAL = {PINS[line][1]: line for line in (
+    229, 868, 1192, 1202, 1256, 1263, 1584, 1595, 1612, 1621, 1630, 1647, 1746, 1758)}
+
+
+def check_return(key, body, tier="contract", compact=False):
+    line = UNIVERSAL[key]
+    _, outputs, operations = EXPECTED[line]
+    status, evidence = (("valid", "declarative-derivation") if tier == "contract"
+                        else ("checked", "checker-acceptance"))
+    require(body["profile"] == "sqlean-pg16-routine-body-v0.1" and body["stage"] == "plpgsql-body" and
+            body["status"] == status and body["evidence"] == evidence and body.get("diagnostic") is None and
+            "staticContract" not in body and "routineOutputColumns" not in body, (key, body))
+    proof = body["polymorphicReturn"]
+    if line in (1746, 1758):
+        require(len(outputs) == len(operations) == 2, (key, outputs, operations))
+        fields = dict(outputs=outputs, operations=operations)
+    else:
+        result, = outputs
+        operation, = operations
+        fields = dict(result=result, operation=operation)
+    scope = "ordinary-array-bindings" if line in (1256, 1263) else "all-resolved-calls"
+    require(proof == dict(stage="function-invocation", scope=scope,
+                          inputs=INPUTS[line], strict=line in (1202, 1263), **fields), (key, proof))
+    if line in (1256, 1263, 1192) and not compact:
+        pending = body["invocationAssurance"]
+        original = pending["staticContract"]
+        require(pending["status"] == "unsupported" and
+                pending["diagnostic"]["code"] == "routine_polymorphic_invocation" and
+                original["kind"] == "plpgsql-polymorphic" and original["invocation"] == "unresolved" and
+                original["strict"] == proof["strict"] and original["inputs"] == INPUTS[line] and
+                (original["path"], original["outputs"], original["tokens"]) == EXPECTED[line] and
+                original["conditions"] and original["obligations"], (key, body))
+    if not compact:
+        require(body["externalConditions"], (key, body))
+    return proof
+
+
 def verify(path, sql, schema, expected):
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text(json.dumps(schema))
     flags = ["--schema", str(path)]
     open_code = "routine_polymorphic_invocation"
     for level in ("contract", "checked"):
         result = invoke(["--assurance", level, *flags], stdin=sql)
         value = json.loads(result.stdout)
-        assert (result.returncode, value["status"], value["diagnostic"]["code"]) == (
-            EXIT_CODES["unsupported"], "unsupported", open_code), (sql, value)
         registration = value.pop("creationAssurance")
-        assert value["stage"] == "plpgsql-body" and value["evidence"] == "none"
-        assert registration["stage"] == "plpgsql-creation" and registration["status"] == "unsupported"
+        check_registration(EXE, schema, sql, registration)
+        if expected in UNIVERSAL.values():
+            proof = check_return(PINS[expected][1], value, level)
+            assert result.returncode == EXIT_CODES[value["status"]]
+            if level == "contract":
+                creation, body = registration, value
+            else:
+                assert proof == body["polymorphicReturn"]
+            continue
+        from plpgsql_body_context import stock_obligation
+        assert result.returncode == EXIT_CODES[value["status"]]
+        pending = stock_obligation(sql, value, "call") if expected is not None else value
+        assert (pending["status"], pending["diagnostic"]["code"]) == ("unsupported", open_code), (sql, value)
+        assert pending["stage"] == "plpgsql-body" and pending["evidence"] == "none"
         if expected is None:
             assert "staticContract" not in value, (sql, value)
         else:
@@ -207,7 +259,7 @@ def verify(path, sql, schema, expected):
     assert doc.returncode == 0
     entry, = json.loads(doc.stdout)["statements"]
     assert entry["static"] == {**creation, "bodyAssurance": body}
-    return body.get("staticContract")
+    return body.get("polymorphicReturn", body.get("staticContract"))
 
 
 # Deliberately use non-default lower bounds, different compatible argument

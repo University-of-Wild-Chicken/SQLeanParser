@@ -139,6 +139,12 @@ def main():
         schema.write_text(json.dumps(CATALOG))
         for case in rows:
             static(case, schema)
+        schema.write_text(json.dumps({**CATALOG, "rawModeVariables": []}))
+        for case in rows:
+            static(case, schema)
+        for variables in (None, ["undeclared"]):
+            schema.write_text(json.dumps({**CATALOG, "rawModeVariables": variables}))
+            static(Case("TRUNCATE items CASCADE", status="unsupported"), schema)
         for key, val in [("inherits", ["parent"]), ("foreignKeys", [{"references": "other"}]),
                          ("partitionBy", "id"), ("kind", "view")]:
             snapshot = deepcopy(CATALOG)

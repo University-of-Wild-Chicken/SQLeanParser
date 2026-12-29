@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 
-from check_assurance_cli import invoke
+from check_assurance_cli import EXE, invoke
 from check_plpgsql_body_corpus import SOURCE, SOURCE_SHA256, statements
 from check_plpgsql_query_cli import function, report
 from check_postgresql_cli import connection
@@ -14,20 +14,22 @@ from check_procedure_call_cli import canonical, native
 
 
 def body_report(path, sql, status, reason):
-    """The typed script retains the unresolved CREATE and the checked invocation separately."""
+    """The typed script retains separate creation and invocation reports."""
+    from check_plpgsql_creation_actions_cli import check_registration
     direct = report(path, sql, status, reason)
     result = invoke(["--postgres-typed", "--schema", str(path)], stdin=sql)
     assert result.returncode == 0 and not result.stderr, (sql, result.stderr)
     item, = json.loads(result.stdout)["statements"]
     creation = item["static"]
     body = creation.pop("bodyAssurance")
-    assert creation == direct.pop("creationAssurance") and creation["status"] == "unsupported", (sql, creation)
-    assert creation["diagnostic"]["code"] == "plpgsql.creation_catalog" and body == direct, (sql, body, direct)
+    assert creation == direct.pop("creationAssurance") and body == direct, (sql, body, direct)
+    check_registration(EXE, path, sql, creation)
     assert body["stage"] == "plpgsql-body" and body.get("diagnostic", {}).get("code") == reason, (sql, body)
 
 
 def entry_controls(pg, path):
     """Keep CREATE, handler scope, and first execution diagnostics separate."""
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text('{"tables":[]}')
     tested = 0
 
@@ -64,7 +66,7 @@ def entry_controls(pg, path):
             reason = "relation_binding" if state == "42P01" else "postgresql." + state
             body = report(path, form, "invalid", reason)
             assert body["stage"] == "plpgsql-body"
-            assert body["creationAssurance"]["status"] == "unsupported"
+            check_registration(EXE, path, form, body["creationAssurance"])
             native(pg, "BEGIN;" + form + ";ROLLBACK")
             native(pg, "BEGIN;" + form + ";SELECT " + call + ";ROLLBACK", state)
             tested += 1

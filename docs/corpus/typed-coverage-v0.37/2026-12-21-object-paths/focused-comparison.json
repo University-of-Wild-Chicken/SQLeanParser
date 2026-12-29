@@ -1,0 +1,2307 @@
+{
+  "afterParserSha256": "f9f0fdde55c271ff5199b308ebcf14f5d9a14d73eccdbd1db0ed04bfc9c4ad1e",
+  "beforeParserSha256": "0426e27793da1070fec88f39965dfac3bf02d1bb63542537417833752888b41c",
+  "checks": {
+    "address_lookup": {
+      "after": {
+        "invalid": 519,
+        "unsupported": 204,
+        "valid": 285
+      },
+      "baselineObservations": [
+        "Passed 1,008 supplied contexts for 260 generated pairs on PostgreSQL 16.15 (283 valid, 492 invalid, 233 unsupported), plus description changes and inventory guards."
+      ],
+      "before": {
+        "invalid": 492,
+        "unsupported": 233,
+        "valid": 283
+      },
+      "candidateObservations": [
+        "Passed 1,008 supplied contexts for 260 generated pairs on PostgreSQL 16.15 (285 valid, 519 invalid, 204 unsupported), plus description changes and inventory guards."
+      ],
+      "changes": [
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 284,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3039,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3040,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3041,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3042,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3043,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3044,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3051,
+          "inventory": "renameState",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42P01",
+          "index": 279,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 280,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42P01",
+          "index": 281,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 284,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.3F000",
+          "index": 3023,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42P01",
+          "index": 3024,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.3F000",
+          "index": 3025,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3026,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42P01",
+          "index": 3027,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42P01",
+          "index": 3028,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.3F000",
+          "index": 3029,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42P01",
+          "index": 3030,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3039,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3040,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3041,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3042,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3043,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3044,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "invalid",
+          "diagnostic": "postgresql.42704",
+          "index": 3051,
+          "inventory": "objectOwners",
+          "profile": "absent"
+        },
+        {
+          "decision": "valid",
+          "diagnostic": null,
+          "index": 3051,
+          "inventory": "renameState",
+          "profile": "core"
+        },
+        {
+          "decision": "valid",
+          "diagnostic": null,
+          "index": 3051,
+          "inventory": "objectOwners",
+          "profile": "core"
+        }
+      ],
+      "deferredIndex": {
+        "afterSha256": "bc26250336ad537c98309f5cc166ecec272b3fea6bbbad493ed7afc3f8f21a17",
+        "beforeSha256": "8a92dd7d1de42e05c80e28f1b9698b54ecef17469d78849d8f7ed9eedd01e558",
+        "columns": [
+          "key",
+          "context",
+          "index",
+          "code"
+        ],
+        "rows": [
+          [
+            "absent",
+            "renameState",
+            288,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3053,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3054,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3055,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3056,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3057,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3058,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3059,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3060,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3061,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3062,
+            "42704"
+          ],
+          [
+            "absent",
+            "renameState",
+            3063,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            288,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3053,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3054,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3055,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3056,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3057,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3058,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3059,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3060,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3061,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3062,
+            "42704"
+          ],
+          [
+            "absent",
+            "objectOwners",
+            3063,
+            "42704"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            29,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            175,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            177,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            180,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            181,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            186,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            187,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            188,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            189,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            190,
+            "00000"
+          ],
+          [
+            "core",
+            "catalogObjects",
+            199,
+            "42809"
+          ],
+          [
+            "core",
+            "renameState",
+            154,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            156,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            158,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            159,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            161,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            162,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            284,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            288,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2172,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2173,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2175,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2176,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2177,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2178,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2182,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2183,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2184,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2185,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2186,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2187,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2188,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2189,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2190,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2191,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2199,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2200,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2212,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2213,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2216,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2217,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2218,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2219,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2220,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2948,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2949,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2950,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2951,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            2954,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3039,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3040,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3041,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3042,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3043,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3044,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3053,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3054,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3055,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3056,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3057,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3058,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3059,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3060,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3061,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3062,
+            "00000"
+          ],
+          [
+            "core",
+            "renameState",
+            3063,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            154,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            156,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            158,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            159,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            161,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            162,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            279,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            281,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            284,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            288,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2172,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2173,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2175,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2176,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2177,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2178,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2182,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2183,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2184,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2185,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2186,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2187,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2188,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2189,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2190,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2191,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2199,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2200,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2212,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2213,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2216,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2217,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2218,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2219,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2220,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2948,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2949,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2950,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2951,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            2954,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3024,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3027,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3028,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3030,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3039,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3040,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3041,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3042,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3043,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3044,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3053,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3054,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3055,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3056,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3057,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3058,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3059,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3060,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3061,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3062,
+            "00000"
+          ],
+          [
+            "core",
+            "objectOwners",
+            3063,
+            "00000"
+          ],
+          [
+            "qualified",
+            "renameState",
+            2204,
+            "00000"
+          ],
+          [
+            "qualified",
+            "renameState",
+            2206,
+            "00000"
+          ],
+          [
+            "qualified",
+            "objectOwners",
+            2204,
+            "00000"
+          ],
+          [
+            "qualified",
+            "objectOwners",
+            2206,
+            "00000"
+          ],
+          [
+            "qualified",
+            "objectOwners",
+            3023,
+            "00000"
+          ],
+          [
+            "qualified",
+            "objectOwners",
+            3029,
+            "00000"
+          ],
+          [
+            "procedures",
+            "renameState",
+            160,
+            "00000"
+          ],
+          [
+            "procedures",
+            "renameState",
+            2208,
+            "00000"
+          ],
+          [
+            "procedures",
+            "renameState",
+            2209,
+            "00000"
+          ],
+          [
+            "procedures",
+            "objectOwners",
+            160,
+            "00000"
+          ],
+          [
+            "procedures",
+            "objectOwners",
+            2208,
+            "00000"
+          ],
+          [
+            "procedures",
+            "objectOwners",
+            2209,
+            "00000"
+          ],
+          [
+            "domain",
+            "renameState",
+            153,
+            "00000"
+          ],
+          [
+            "domain",
+            "objectOwners",
+            153,
+            "00000"
+          ],
+          [
+            "domain",
+            "objectOwners",
+            280,
+            "00000"
+          ],
+          [
+            "domain",
+            "objectOwners",
+            3025,
+            "00000"
+          ],
+          [
+            "domain",
+            "objectOwners",
+            3026,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "renameState",
+            163,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "renameState",
+            2222,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "renameState",
+            2223,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "renameState",
+            2224,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "renameState",
+            2225,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "renameState",
+            2226,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "objectOwners",
+            163,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "objectOwners",
+            2222,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "objectOwners",
+            2223,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "objectOwners",
+            2224,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "objectOwners",
+            2225,
+            "00000"
+          ],
+          [
+            "empty_ext",
+            "objectOwners",
+            2226,
+            "00000"
+          ],
+          [
+            "builtin_alias",
+            "renameState",
+            155,
+            "00000"
+          ],
+          [
+            "builtin_alias",
+            "renameState",
+            2193,
+            "00000"
+          ],
+          [
+            "builtin_alias",
+            "objectOwners",
+            155,
+            "00000"
+          ],
+          [
+            "builtin_alias",
+            "objectOwners",
+            2193,
+            "00000"
+          ],
+          [
+            "alias_member",
+            "renameState",
+            2192,
+            "00000"
+          ],
+          [
+            "alias_member",
+            "renameState",
+            2221,
+            "00000"
+          ],
+          [
+            "alias_member",
+            "objectOwners",
+            2192,
+            "00000"
+          ],
+          [
+            "alias_member",
+            "objectOwners",
+            2221,
+            "00000"
+          ],
+          [
+            "member",
+            "renameState",
+            2181,
+            "00000"
+          ],
+          [
+            "member",
+            "renameState",
+            2198,
+            "00000"
+          ],
+          [
+            "member",
+            "renameState",
+            2203,
+            "00000"
+          ],
+          [
+            "member",
+            "renameState",
+            2205,
+            "00000"
+          ],
+          [
+            "member",
+            "renameState",
+            2211,
+            "00000"
+          ],
+          [
+            "member",
+            "renameState",
+            2215,
+            "00000"
+          ],
+          [
+            "member",
+            "objectOwners",
+            2181,
+            "00000"
+          ],
+          [
+            "member",
+            "objectOwners",
+            2198,
+            "00000"
+          ],
+          [
+            "member",
+            "objectOwners",
+            2203,
+            "00000"
+          ],
+          [
+            "member",
+            "objectOwners",
+            2205,
+            "00000"
+          ],
+          [
+            "member",
+            "objectOwners",
+            2211,
+            "00000"
+          ],
+          [
+            "member",
+            "objectOwners",
+            2215,
+            "00000"
+          ],
+          [
+            "procedure_member",
+            "renameState",
+            2207,
+            "00000"
+          ],
+          [
+            "procedure_member",
+            "objectOwners",
+            2207,
+            "00000"
+          ],
+          [
+            "aggregate_member",
+            "renameState",
+            2180,
+            "00000"
+          ],
+          [
+            "aggregate_member",
+            "objectOwners",
+            2180,
+            "00000"
+          ]
+        ],
+        "scope": "One row per supplied registration and production."
+      },
+      "priorScriptSha256": "20a239e19f1de3ac434525f464b3e9f7cefff5f3c480eb9cef6ab5115cb0fedc",
+      "resolved": 29,
+      "script": "scripts/check_address_lookup_cli.py",
+      "scriptSha256": "738ac619636f8e3d0bc084cb0f4bf3479c00ecb2ba124f433d65f9d14c8fb4e8"
+    },
+    "conversion_comments": {
+      "after": {
+        "invalid": 179,
+        "unsupported": 76,
+        "valid": 43
+      },
+      "baselineObservations": [
+        "Passed 298 conversion comments on PostgreSQL 16.15 (0 valid, 0 invalid, 298 unsupported)."
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 298,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Passed 298 conversion comments on PostgreSQL 16.15 (43 valid, 179 invalid, 76 unsupported)."
+      ],
+      "resolved": 222,
+      "script": "scripts/check_conversion_comments_cli.py",
+      "scriptSha256": "eafb7326a26a7c623e5cb2cad7d45a0a3c0202b236095d4243699fe48bf5911b"
+    },
+    "object_paths": {
+      "after": {
+        "invalid": 95,
+        "unsupported": 41,
+        "valid": 6
+      },
+      "baselineObservations": [
+        "Passed 142 PostgreSQL 16.15 object paths (0 valid, 0 invalid, 142 unsupported)."
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 142,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Passed 142 PostgreSQL 16.15 object paths (6 valid, 95 invalid, 41 unsupported)."
+      ],
+      "resolved": 101,
+      "script": "scripts/check_object_paths_cli.py",
+      "scriptSha256": "3642a9710c2dda8f9195bc2c0c91c0d2a4cc011f2ab25cf37690d6412f80aec3"
+    },
+    "partial_privileges": {
+      "after": {
+        "invalid": 1699,
+        "unsupported": 298,
+        "valid": 804
+      },
+      "baselineObservations": [
+        "ACL projection precedence {'objectOwners': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'renameState': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'catalogObjects': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1})}",
+        "ACL projection restricted {'objectOwners': Counter({'42501': 2, '0A000': 1}), 'renameState': Counter({'42501': 2, '0A000': 1}), 'catalogObjects': Counter({'42501': 2, '0A000': 1})}",
+        "ACL projection absent {'objectOwners': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'renameState': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4})}",
+        "ACL projection main {'objectOwners': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 36, '00000': 35, '42809': 8, '3D000': 4, '42704': 4})}",
+        "ACL projection sequence {'objectOwners': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'renameState': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'catalogObjects': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4})}",
+        "ACL projection reader {'objectOwners': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4})}",
+        "Role projection absent {'renameState': Counter({'42704': 421, 'deferred': 26, '00000': 2}), 'catalogObjects': Counter({'42704': 421, 'deferred': 26, '00000': 2})}",
+        "Role projection installed {'renameState': Counter({'00000': 259, '42501': 130}), 'catalogObjects': Counter({'00000': 259, '42501': 130})}"
+      ],
+      "before": {
+        "invalid": 1699,
+        "unsupported": 346,
+        "valid": 756
+      },
+      "candidateObservations": [
+        "ACL projection precedence {'objectOwners': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'renameState': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'catalogObjects': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1})}",
+        "ACL projection restricted {'objectOwners': Counter({'42501': 2, '0A000': 1}), 'renameState': Counter({'42501': 2, '0A000': 1}), 'catalogObjects': Counter({'42501': 2, '0A000': 1})}",
+        "ACL projection absent {'objectOwners': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'renameState': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4})}",
+        "ACL projection main {'objectOwners': Counter({'00000': 51, 'deferred': 20, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'00000': 51, 'deferred': 20, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'00000': 51, 'deferred': 20, '42809': 8, '3D000': 4, '42704': 4})}",
+        "ACL projection sequence {'objectOwners': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'renameState': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4}), 'catalogObjects': Counter({'00000': 39, '42704': 24, '3F000': 12, '42703': 8, '3D000': 4})}",
+        "ACL projection reader {'objectOwners': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 55, '42501': 16, '42809': 8, '3D000': 4, '42704': 4})}",
+        "Role projection absent {'renameState': Counter({'42704': 421, 'deferred': 26, '00000': 2}), 'catalogObjects': Counter({'42704': 421, 'deferred': 26, '00000': 2})}",
+        "Role projection installed {'renameState': Counter({'00000': 259, '42501': 130}), 'catalogObjects': Counter({'00000': 259, '42501': 130})}"
+      ],
+      "deferredIndex": {
+        "afterSha256": "2e046fa86fe963aedb79ab52fcc15be3b30ee6abbe95eff20daa2b1d617f4752",
+        "beforeSha256": "bbeddaa3a9e5452b50735fa6bebbc0beb5c151cf812809648565db9475874879",
+        "columns": [
+          "key",
+          "context",
+          "index",
+          "code"
+        ],
+        "rows": [
+          [
+            "main",
+            "objectOwners",
+            3183,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3184,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3194,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3199,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3200,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3209,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3210,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3220,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3226,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3227,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3237,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3238,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3248,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3254,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3255,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3264,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3265,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3301,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3305,
+            "00000"
+          ],
+          [
+            "main",
+            "objectOwners",
+            3306,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            107,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            125,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            436,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3181,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3182,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3183,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3184,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3185,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3188,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3194,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3198,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3204,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3205,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3206,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3207,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3208,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3209,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3210,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3211,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3214,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3220,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3225,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3231,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3232,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3233,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3234,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3235,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3236,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3237,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3238,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3239,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3242,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3248,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3253,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3259,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3260,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3261,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3262,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3263,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3264,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3265,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3291,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3292,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3295,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3301,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3304,
+            "00000"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3310,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3311,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3312,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3313,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3314,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3315,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3316,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3317,
+            "42501"
+          ],
+          [
+            "reader",
+            "objectOwners",
+            3318,
+            "42501"
+          ],
+          [
+            "roles",
+            "renameState",
+            40,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            249,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            250,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            251,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            491,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            493,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            496,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            500,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            501,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            525,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            526,
+            "3D000"
+          ],
+          [
+            "roles",
+            "renameState",
+            528,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            529,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            530,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            531,
+            "3D000"
+          ],
+          [
+            "roles",
+            "renameState",
+            532,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            534,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            535,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            536,
+            "3D000"
+          ],
+          [
+            "roles",
+            "renameState",
+            537,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            538,
+            "3D000"
+          ],
+          [
+            "roles",
+            "renameState",
+            539,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            549,
+            "0LP01"
+          ],
+          [
+            "roles",
+            "renameState",
+            550,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            16191,
+            "00000"
+          ],
+          [
+            "roles",
+            "renameState",
+            16197,
+            "42704"
+          ]
+        ],
+        "scope": "One owner view per command and role scenario. Three inventory formats and mixed controls are counted separately in the replay."
+      },
+      "priorScriptSha256": "2f2038aa598473b19b36826836316327fcd47bd07dadf45059ad39fd9ba6ecc1",
+      "resolved": 48,
+      "script": "scripts/check_partial_privileges_cli.py",
+      "scriptSha256": "67083af7e3a2e220790b815561712aa007d8c18c547c63f8b3660976bd6547cf"
+    },
+    "plpgsql_targets": {
+      "after": {
+        "invalid": 250,
+        "unsupported": 0,
+        "valid": 346
+      },
+      "arrayAssignments": {
+        "previouslyDeferred": 15,
+        "total": 36
+      },
+      "baselineObservations": [
+        "PL/pgSQL targets 560 {('body-execution', '22000'): 3, ('body-execution', '22003'): 9, ('body-operator', '42883'): 33, ('lookup', '42704'): 6, ('lookup', '42804'): 11, ('lookup', '42883'): 193, ('lookup', '54023'): 1, ('output-resolution', '42704'): 6, ('success', '00000'): 298} numeric arrays 36 a454aa04532056793fbaf77fb7464efeb54651a8781609962e857c4a2cdb4eb9"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 575,
+        "valid": 21
+      },
+      "candidateObservations": [
+        "PL/pgSQL targets 560 {('body-execution', '22000'): 3, ('body-execution', '22003'): 9, ('body-operator', '42883'): 33, ('lookup', '42704'): 6, ('lookup', '42804'): 11, ('lookup', '42883'): 193, ('lookup', '54023'): 1, ('output-resolution', '42704'): 6, ('success', '00000'): 298} numeric arrays 36 a454aa04532056793fbaf77fb7464efeb54651a8781609962e857c4a2cdb4eb9"
+      ],
+      "native": [
+        {
+          "cases": 3,
+          "sqlstate": "22000",
+          "stage": "body-execution"
+        },
+        {
+          "cases": 9,
+          "sqlstate": "22003",
+          "stage": "body-execution"
+        },
+        {
+          "cases": 33,
+          "sqlstate": "42883",
+          "stage": "body-operator"
+        },
+        {
+          "cases": 6,
+          "sqlstate": "42704",
+          "stage": "lookup"
+        },
+        {
+          "cases": 11,
+          "sqlstate": "42804",
+          "stage": "lookup"
+        },
+        {
+          "cases": 193,
+          "sqlstate": "42883",
+          "stage": "lookup"
+        },
+        {
+          "cases": 1,
+          "sqlstate": "54023",
+          "stage": "lookup"
+        },
+        {
+          "cases": 6,
+          "sqlstate": "42704",
+          "stage": "output-resolution"
+        },
+        {
+          "cases": 298,
+          "sqlstate": "00000",
+          "stage": "success"
+        }
+      ],
+      "resolved": 575,
+      "script": "scripts/check_plpgsql_targets_cli.py",
+      "scriptSha256": "f07054ed668954798bd2c1b91d94f8f55bd859b7277c0d6a16f692000d389211"
+    },
+    "polymorphic_procedures": {
+      "after": {
+        "invalid": 997,
+        "unsupported": 0,
+        "valid": 744
+      },
+      "baselineObservations": [
+        "SQL procedure calls 1741 {'00000': 744, '42704': 24, '42804': 40, '42883': 783, '42P13': 149, '54023': 1} 5da1b2dd5c2df76843d7372c45d92f7af0562467621c6e1622b35f30808bbdb4"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1741,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL procedure calls 1741 {'00000': 744, '42704': 24, '42804': 40, '42883': 783, '42P13': 149, '54023': 1} 5da1b2dd5c2df76843d7372c45d92f7af0562467621c6e1622b35f30808bbdb4"
+      ],
+      "native": {
+        "00000": 744,
+        "42704": 24,
+        "42804": 40,
+        "42883": 783,
+        "42P13": 149,
+        "54023": 1
+      },
+      "resolved": 1741,
+      "script": "scripts/check_polymorphic_procedures_cli.py",
+      "scriptSha256": "0674988a84f1d72bdeb638d4702d7d429029422d40a4cd0c0e0a3d617af7701c"
+    },
+    "symbolic_privileges": {
+      "after": {
+        "invalid": 675,
+        "unsupported": 0,
+        "valid": 363
+      },
+      "baselineObservations": [
+        "Partial privilege actions 1038 {'00000': 363, '0LP01': 45, '42501': 630} 234"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1038,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Partial privilege actions 1038 {'00000': 363, '0LP01': 45, '42501': 630} 234"
+      ],
+      "native": {
+        "00000": 363,
+        "0LP01": 45,
+        "42501": 630
+      },
+      "resolved": 1038,
+      "script": "scripts/check_symbolic_privileges_cli.py",
+      "scriptSha256": "a5dfbfd86eccf45b37598925305715d7e9441e92dc13d9404c5a8e2ced575674"
+    }
+  },
+  "countedChecks": [
+    "object_paths",
+    "conversion_comments",
+    "polymorphic_procedures",
+    "symbolic_privileges",
+    "plpgsql_targets"
+  ],
+  "netReduction": 3677,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 3677,
+  "scope": "The five new comparisons contribute to the total. The two repeated inventories are shown separately because cases recur.",
+  "unit": "One invocation or statement per supplied context in each named comparison. Source and canonical spellings count together."
+}

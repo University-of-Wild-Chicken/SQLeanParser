@@ -23,21 +23,18 @@ def check (state : Option State) (cmd : ObjectPrivileges) (fuel : Nat) :
     (unsupported "acl.targets" "Target kind or namespace lookup is outside the registered objects")
   unless cmd.grantees.all (fun r => (grantee before r).isSome) do
     throw (invalid "postgresql.42704" "Unknown grantee")
-  if let .listed rights := cmd.privileges then
-    if rights.head?.any (·.name == "alter system") then
-      throw (invalid "postgresql.0LP01" "ALTER SYSTEM is a parameter privilege")
+  let code := maskError cmd
+  let ⟨maskOK⟩ ← require (code = none)
+    (invalid ("postgresql." ++ code.getD "0LP01") "Unknown privilege or unsuitable object class")
   let ⟨changes, expanded⟩ ← extract (edits before cmd)
     (unsupported "acl.selection" "Unregistered privilege or column selection")
   let ⟨owns⟩ ← require (objects.all (fun o => o.owner == before.currentUser &&
       before.acl.all (fun e => e.object != o.id || e.grantor == o.owner)) = true)
     (unsupported "acl.grant_chain" "This transition requires direct owner-issued privileges")
-  if cmd.edit == .grant true && changes.any (fun e => e.grantee.isNone) then
-    throw (invalid "postgresql.0LP01" "Grant options can only be granted to roles")
-  let ⟨admissible⟩ ← require (changes.all (fun e => e.grantee != some before.currentUser &&
-      (!(cmd.edit == .grant true) || e.grantee.isSome)) = true)
-    (unsupported "acl.owner_grantee" "Owner ACL edits require handling implicit grant options")
+  let ⟨admissible⟩ ← require (changes.all (fun e => !(cmd.edit == .grant true) || e.grantee.isSome) = true)
+    (invalid "postgresql.0LP01" "Grant options can only be granted to roles")
   let after := {before with acl := changes.foldl (applyOne cmd.edit) before.acl}
   let ⟨output⟩ ← require (wellFormed after = true) (invalid "acl.output" "Inconsistent ACL successor")
-  return ⟨before,bound,after,⟨wf,⟨objects,changes,resolved,expanded,grantor,owns,admissible,rfl⟩,output⟩⟩
+  return ⟨before,bound,after,⟨wf,maskOK,⟨objects,changes,resolved,expanded,grantor,owns,admissible,rfl⟩,output⟩⟩
 
 end SQLean.PrivilegeContract

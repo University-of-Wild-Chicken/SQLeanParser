@@ -187,6 +187,7 @@ def compare(result, row, text, executable):
 
 
 def main():
+    from check_initial_objects_cli import check_bindings, check_registration, record_binding
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
@@ -199,6 +200,7 @@ def main():
     with TemporaryDirectory() as tmp:
         empty = Path(tmp) / "empty.json"
         empty.write_text('{"tables":[]}')
+        bindings = {}
         for (source, canonical, _), row in zip(pairs, rows, strict=True):
             for text in (source, canonical):
                 result, stable = typed(args.binary, text)
@@ -206,8 +208,34 @@ def main():
                 compare(result, row, text, False)
                 for tier in ("contract", "checked"):
                     compare(assurance(args.binary, text, tier), row, text, tier == "checked")
-                require(typed(args.binary, text, empty)[0]["status"] == "unsupported",
-                        ("explicit catalog inherited initial inputs", text))
+                compact = typed(args.binary, text, empty)[0]
+                from check_initial_standalone_ddl_cli import previous as before_ddl
+                compact = before_ddl(compact, result, text)
+                if source.startswith("CREATE TYPE "):
+                    from check_type_transitions_cli import stock_report
+                    stored = row[2]["typeCreation"]["created"] if row[2] else None
+                    stock_report(compact, row[0], stored)
+                elif source.startswith("CREATE LANGUAGE "):
+                    check_registration(compact, dict(state=row[0]))
+                elif source.startswith("CREATE CONVERSION ") and row[0] == "XX000":
+                    from check_initial_standalone_objects_cli import restore as prior_object
+                    old = prior_object(compact, row[0], fresh=result)
+                    require(old["diagnostic"]["code"] == "handler.catalog", (text, old))
+                elif "stopwords=unverified_file" in source:
+                    proof = compact["utilityState"]
+                    require(row[0] == proof["sqlstate"] == "F0000" and proof["file"] == "unverified_file.stop"
+                            and compact["status"] == "invalid" and compact["externalConditions"] and
+                            compact["diagnostic"]["code"] == "postgresql.F0000" and
+                            compact["staticContract"]["kind"] == "search-definition-prerequisites", compact)
+                elif "searchBinding" in compact or "collationBinding" in compact:
+                    # The compact search inventory omits information_schema.
+                    # The stock replay above still checks the missing function.
+                    state = "3F000" if "information_schema.unverified" in source else row[0]
+                    record_binding(bindings, source, compact, state)
+                else:
+                    require(compact["status"] == "unsupported",
+                            ("explicit catalog inherited initial inputs", text))
+        check_bindings(bindings, 7, "34609bef76a9849844612bc9f015c03e26f5d02b7cdec0045f46cc43f9683de9")
     counts = dict(Counter(code for code, _, _ in rows))
     require([digest(p.read_bytes()) for p in inputs] == hashes, "binary changed during replay")
     if args.report_json:

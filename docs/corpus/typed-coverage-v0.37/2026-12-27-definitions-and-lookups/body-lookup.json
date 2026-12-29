@@ -1,0 +1,1846 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 28,
+    "valid": 1
+  },
+  "generated": [
+    {
+      "index": 4139,
+      "native": {
+        "registration": null,
+        "stage": "inline-handler",
+        "state": "42704"
+      }
+    }
+  ],
+  "nativeSha256": "7f3badd4195858b989865197eb0f78a7b2714ecfed1a2672b2bb66895246d4ef",
+  "pairSha256": "215580d513da92e578264628ecf2d13edf797ae9a8a9501f5906a3103e23e595",
+  "parserSha256": "aad5966d2ea1cd778c87b1e0113b206a3f1a909943c13cff81c84ca9a66cd843",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE FUNCTION \"dogrant_ok\"() RETURNS void SECURITY DEFINER LANGUAGE sql AS 'GRANT \"regress_priv_group2\" TO \"regress_priv_user5\"';",
+      "index": 3373,
+      "native": {
+        "kind": "f",
+        "registration": {
+          "argumentOids": [],
+          "languageOid": 14,
+          "resultOid": 2278,
+          "status": "valid"
+        },
+        "securityDefiner": true,
+        "stage": "sql-invocation",
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION dogrant_ok() RETURNS void LANGUAGE sql SECURITY DEFINER AS\n\t'GRANT regress_priv_group2 TO regress_priv_user5';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_utility_execution",
+            "message": "The quoted SQL utility needs catalog or result rules for execution"
+          },
+          "registration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "rule": "grant",
+          "stage": "sql-invocation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "A required role in the grant is absent at invocation"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "The bootstrap superuser sqlean_test uses the stock SQL validator and catalog OIDs in postgres, with check_function_bodies enabled.",
+          "Invocation follows creation with no intervening catalog or session changes, no parallel worker and no surrounding security restriction."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-invocation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "member": "regress_priv_user5",
+            "role": "regress_priv_group2",
+            "securityDefiner": true
+          },
+          "freshRegistration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "membership-inventory",
+            "effective-grantor"
+          ],
+          "routine": "dogrant_ok",
+          "rule": "grant",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"errfunc\"() RETURNS INTEGER SET \"transaction_read_only\" TO 'on' LANGUAGE sql AS 'SELECT 1';",
+      "index": 3392,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.0A000",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "0A000"
+      },
+      "sql": "CREATE FUNCTION errfunc() RETURNS int LANGUAGE SQL AS 'SELECT 1'\nSET transaction_read_only = on;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_property",
+            "message": "Function property outside the CREATE profile"
+          },
+          "registration": {
+            "diagnostic": "postgresql.0A000",
+            "status": "invalid"
+          },
+          "rule": "setting",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.0A000",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "name": "transaction_read_only",
+            "value": "on"
+          },
+          "freshRegistration": {
+            "diagnostic": "postgresql.0A000",
+            "status": "invalid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "configuration-hook",
+            "installation-privilege"
+          ],
+          "routine": "errfunc",
+          "rule": "setting",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"f1\"() RETURNS TEXT LANGUAGE sql AS 'SELECT \"sepgsql_getcon\"()';",
+      "index": 3399,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION f1 () RETURNS text\n    AS 'SELECT sepgsql_getcon()'\n    LANGUAGE sql;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [],
+            "assignment": "text",
+            "callee": "sepgsql_getcon",
+            "schema": null,
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"f2\"() RETURNS TEXT LANGUAGE sql AS 'SELECT \"sepgsql_getcon\"()';",
+      "index": 3400,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION f2 () RETURNS text\n    AS 'SELECT sepgsql_getcon()'\n    LANGUAGE sql;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [],
+            "assignment": "text",
+            "callee": "sepgsql_getcon",
+            "schema": null,
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"f4\"() RETURNS TEXT LANGUAGE sql AS 'SELECT \"sepgsql_getcon\"()';",
+      "index": 3402,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION f4 () RETURNS text\n    AS 'SELECT sepgsql_getcon()'\n    LANGUAGE sql;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [],
+            "assignment": "text",
+            "callee": "sepgsql_getcon",
+            "schema": null,
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"f5\"(TEXT) RETURNS \"bool\" LANGUAGE sql AS 'SELECT \"sepgsql_setcon\"($1)';",
+      "index": 3403,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION f5 (text) RETURNS bool\n\tAS 'SELECT sepgsql_setcon($1)'\n    LANGUAGE sql;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [
+              "text"
+            ],
+            "assignment": "boolean",
+            "callee": "sepgsql_setcon",
+            "schema": null,
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"func\"() RETURNS void LANGUAGE sql AS 'ALTER SUBSCRIPTION \"regress_testsub\" SET PUBLICATION \"mypub\" WITH (\"refresh\" = ''true'')';",
+      "index": 3425,
+      "native": {
+        "kind": "f",
+        "registration": {
+          "argumentOids": [],
+          "languageOid": 14,
+          "resultOid": 2278,
+          "status": "valid"
+        },
+        "securityDefiner": false,
+        "stage": "sql-invocation",
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION func() RETURNS VOID AS\n$$ ALTER SUBSCRIPTION regress_testsub SET PUBLICATION mypub WITH (refresh = true) $$ LANGUAGE SQL;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_utility_execution",
+            "message": "The quoted SQL utility needs catalog or result rules for execution"
+          },
+          "registration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "rule": "subscription",
+          "stage": "sql-invocation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The subscription is absent at invocation"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "The bootstrap superuser sqlean_test uses the stock SQL validator and catalog OIDs in postgres, with check_function_bodies enabled.",
+          "Invocation follows creation with no intervening catalog or session changes, no parallel worker and no surrounding security restriction."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-invocation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "publication": "mypub",
+            "subscription": "regress_testsub"
+          },
+          "freshRegistration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "subscription-owner",
+            "publication-refresh-context"
+          ],
+          "routine": "func",
+          "rule": "subscription",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"functest_is_4b\"(\"x\" INTEGER DEFAULT \"functest_is_4a\"()) RETURNS INTEGER LANGUAGE sql AS 'SELECT \"x\"';",
+      "index": 3454,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION functest_IS_4b(x int DEFAULT functest_IS_4a()) RETURNS int LANGUAGE SQL AS 'SELECT x';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "parameter-default",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [],
+            "assignment": "integer",
+            "callee": "functest_is_4a",
+            "schema": null,
+            "site": "parameter-default"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"functest_is_5\"(\"x\" INTEGER DEFAULT \"nextval\"('functest1')) RETURNS INTEGER LANGUAGE sql AS 'SELECT \"x\"';",
+      "index": 3455,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42P01",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42P01"
+      },
+      "sql": "CREATE FUNCTION functest_IS_5(x int DEFAULT nextval('functest1'))\n    RETURNS int\n    LANGUAGE SQL\n    AS 'SELECT x';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "regclass-input",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Unresolved relation name in a regclass input"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "Use the selected routine's input scope, the effective search path, complete visible bindings and standard coercions. A table list alone supplies no negative evidence for missing types, sequences or overloads.",
+            "Only static binding and result conversion are considered. Installation privileges, execution and value-dependent failures remain external."
+          ],
+          "detail": {
+            "default": true,
+            "name": "functest1"
+          },
+          "kind": "regclass-input",
+          "obligations": [
+            "visibleRelations",
+            "stock-nextval",
+            "int8-to-int4-assignment"
+          ],
+          "routine": "functest_is_5",
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"functest_is_6\"() RETURNS INTEGER LANGUAGE sql RETURN \"nextval\"('functest1');",
+      "index": 3456,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42P01",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42P01"
+      },
+      "sql": "CREATE FUNCTION functest_IS_6()\n    RETURNS int\n    LANGUAGE SQL\n    RETURN nextval('functest1');",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "regclass-input",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "Unresolved relation name in a regclass input"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "Use the selected routine's input scope, the effective search path, complete visible bindings and standard coercions. A table list alone supplies no negative evidence for missing types, sequences or overloads.",
+            "Only static binding and result conversion are considered. Installation privileges, execution and value-dependent failures remain external."
+          ],
+          "detail": {
+            "default": false,
+            "name": "functest1"
+          },
+          "kind": "regclass-input",
+          "obligations": [
+            "visibleRelations",
+            "stock-nextval",
+            "int8-to-int4-assignment"
+          ],
+          "routine": "functest_is_6",
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"mv_action\"() RETURNS \"bool\" LANGUAGE sql AS 'DECLARE \"c\" CURSOR WITH HOLD FOR SELECT \"unwanted_grant\"(); SELECT TRUE';",
+      "index": 3525,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION mv_action() RETURNS bool LANGUAGE sql AS\n\t'DECLARE c CURSOR WITH HOLD FOR SELECT unwanted_grant(); SELECT true';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "held-cursor",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [],
+            "assignment": null,
+            "callee": "unwanted_grant",
+            "schema": null,
+            "site": "held-cursor"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"priv_testfunc7a\"(\"a\" INTEGER DEFAULT (CAST('(0,1)' AS \"priv_testtype1\")).\"a\") RETURNS INTEGER LANGUAGE sql AS 'SELECT $1';",
+      "index": 3572,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42704",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION priv_testfunc7a(a int DEFAULT ('(0,1)'::priv_testtype1).a) RETURNS int LANGUAGE SQL AS $$ SELECT $1 $$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine.default_operand",
+            "message": "This expression needs another parameter default rule"
+          },
+          "registration": null,
+          "rule": "composite-default",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Unknown cast target in the first default"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "Use the selected routine's input scope, the effective search path, complete visible bindings and standard coercions. A table list alone supplies no negative evidence for missing types, sequences or overloads.",
+            "Only static binding and result conversion are considered. Installation privileges, execution and value-dependent failures remain external."
+          ],
+          "detail": {
+            "field": "a",
+            "name": "priv_testtype1"
+          },
+          "kind": "composite-default",
+          "obligations": [
+            "two-integer-fields",
+            "row-input",
+            "default-assignment"
+          ],
+          "routine": "priv_testfunc7a",
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"priv_testfunc7b\"(\"a\" INTEGER DEFAULT (CAST('(0,1)' AS \"priv_testtype1\")).\"a\") RETURNS INTEGER LANGUAGE sql AS 'SELECT $1';",
+      "index": 3573,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42704",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION priv_testfunc7b(a int DEFAULT ('(0,1)'::priv_testtype1).a) RETURNS int LANGUAGE SQL AS $$ SELECT $1 $$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine.default_operand",
+            "message": "This expression needs another parameter default rule"
+          },
+          "registration": null,
+          "rule": "composite-default",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Unknown cast target in the first default"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "Use the selected routine's input scope, the effective search path, complete visible bindings and standard coercions. A table list alone supplies no negative evidence for missing types, sequences or overloads.",
+            "Only static binding and result conversion are considered. Installation privileges, execution and value-dependent failures remain external."
+          ],
+          "detail": {
+            "field": "a",
+            "name": "priv_testtype1"
+          },
+          "kind": "composite-default",
+          "obligations": [
+            "two-integer-fields",
+            "row-input",
+            "default-assignment"
+          ],
+          "routine": "priv_testfunc7b",
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"public\".\"sql_func_with_transform\"(INTEGER) RETURNS INTEGER LANGUAGE \"sql\" AS 'select $1 + 1' TRANSFORM FOR TYPE INTEGER;",
+      "index": 3577,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42704",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION public.sql_func_with_transform(int) RETURNS int LANGUAGE sql\nAS 'select $1 + 1'\nTRANSFORM FOR TYPE int;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "language_routine.catalog",
+            "message": "Additional evidence is required for creation namespace and languages"
+          },
+          "registration": {
+            "diagnostic": "postgresql.42704",
+            "status": "invalid"
+          },
+          "rule": "transform",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": [
+            "INTEGER"
+          ],
+          "freshRegistration": {
+            "diagnostic": "postgresql.42704",
+            "status": "invalid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "type-oids",
+            "language-transforms"
+          ],
+          "routine": "sql_func_with_transform",
+          "rule": "transform",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"s\".\"const\"() RETURNS \"bool\" IMMUTABLE LANGUAGE sql AS 'SELECT \"public\".\"setter\"()';",
+      "index": 3599,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.3F000",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "3F000"
+      },
+      "sql": "CREATE FUNCTION s.const() RETURNS bool IMMUTABLE\n  LANGUAGE SQL AS $$SELECT public.setter()$$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "Schema 's' is absent from the initial catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [],
+            "assignment": "boolean",
+            "callee": "setter",
+            "schema": "public",
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1\"(INTEGER) RETURNS INTEGER LANGUAGE \"sql\" AS 'a', 'b';",
+      "index": 3625,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42P13",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42P13"
+      },
+      "sql": "CREATE FUNCTION test1 (int) RETURNS int LANGUAGE SQL\n    AS 'a', 'b';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "language_routine.catalog",
+            "message": "Additional evidence is required for creation namespace and languages"
+          },
+          "registration": {
+            "diagnostic": "postgresql.42P13",
+            "status": "invalid"
+          },
+          "rule": "two-as-strings",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": null,
+          "freshRegistration": {
+            "diagnostic": "postgresql.42P13",
+            "status": "invalid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "one-sql-body"
+          ],
+          "routine": "test1",
+          "rule": "two-as-strings",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"unwanted_grant\"() RETURNS void LANGUAGE sql AS 'GRANT \"regress_priv_group2\" TO \"regress_sro_user\"';",
+      "index": 3708,
+      "native": {
+        "kind": "f",
+        "registration": {
+          "argumentOids": [],
+          "languageOid": 14,
+          "resultOid": 2278,
+          "status": "valid"
+        },
+        "securityDefiner": false,
+        "stage": "sql-invocation",
+        "state": "42704"
+      },
+      "sql": "CREATE FUNCTION unwanted_grant() RETURNS void LANGUAGE sql AS\n\t'GRANT regress_priv_group2 TO regress_sro_user';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_utility_execution",
+            "message": "The quoted SQL utility needs catalog or result rules for execution"
+          },
+          "registration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "rule": "grant",
+          "stage": "sql-invocation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "A required role in the grant is absent at invocation"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "The bootstrap superuser sqlean_test uses the stock SQL validator and catalog OIDs in postgres, with check_function_bodies enabled.",
+          "Invocation follows creation with no intervening catalog or session changes, no parallel worker and no surrounding security restriction."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-invocation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "member": "regress_sro_user",
+            "role": "regress_priv_group2",
+            "securityDefiner": false
+          },
+          "freshRegistration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "membership-inventory",
+            "effective-grantor"
+          ],
+          "routine": "unwanted_grant",
+          "rule": "grant",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"voidtest2\"(\"a\" INTEGER, \"b\" INTEGER) RETURNS void LANGUAGE sql AS 'SELECT \"voidtest1\"((\"a\" + \"b\"))';",
+      "index": 3719,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE FUNCTION voidtest2(a int, b int) RETURNS VOID LANGUAGE SQL AS\n$$ SELECT voidtest1(a + b) $$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [
+              "integer"
+            ],
+            "assignment": null,
+            "callee": "voidtest1",
+            "schema": null,
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE FUNCTION \"functest1\"(\"a\" INTEGER) RETURNS INTEGER LANGUAGE \"sql\" WINDOW AS 'SELECT $1';",
+      "index": 4212,
+      "native": {
+        "kind": "w",
+        "registration": {
+          "argumentOids": [
+            23
+          ],
+          "languageOid": 14,
+          "resultOid": 23,
+          "status": "valid"
+        },
+        "securityDefiner": false,
+        "stage": "sql-creation",
+        "state": "00000"
+      },
+      "sql": "CREATE OR REPLACE FUNCTION functest1(a int) RETURNS int LANGUAGE SQL WINDOW AS 'SELECT $1';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "language_routine.catalog",
+            "message": "Additional evidence is required for creation namespace and languages"
+          },
+          "registration": {
+            "argumentOids": [
+              23
+            ],
+            "languageOid": 14,
+            "resultOid": 23,
+            "status": "valid"
+          },
+          "rule": "window",
+          "stage": "sql-creation"
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "procedure": false
+          },
+          "freshRegistration": {
+            "argumentOids": [
+              23
+            ],
+            "languageOid": 14,
+            "resultOid": 23,
+            "status": "valid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "window-function-kind",
+            "sql-validator"
+          ],
+          "routine": "functest1",
+          "rule": "window",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE FUNCTION \"large_val\"() RETURNS TEXT LANGUAGE sql AS 'SELECT CAST(\"array_agg\"(\"fipshash\"(CAST(\"g\" AS TEXT))) AS TEXT) FROM \"generate_series\"(1, 256) AS \"g\"';",
+      "index": 4214,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "CREATE OR REPLACE FUNCTION large_val() RETURNS TEXT LANGUAGE SQL AS\n'select array_agg(fipshash(g::text))::text from generate_series(1, 256) g';",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "array-aggregate",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [
+              "text"
+            ],
+            "assignment": null,
+            "callee": "fipshash",
+            "schema": null,
+            "site": "array-aggregate"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE PROCEDURE \"proc_with_utility_stmt\"() LANGUAGE sql AS 'SHOW \"pg_stat_statements\".\"track\"; SHOW \"pg_stat_statements\".\"track\"; SHOW \"pg_stat_statements\".\"track_utility\"';",
+      "index": 4249,
+      "native": {
+        "kind": "p",
+        "registration": {
+          "argumentOids": [],
+          "languageOid": 14,
+          "resultOid": 2278,
+          "status": "valid"
+        },
+        "securityDefiner": false,
+        "stage": "sql-invocation",
+        "state": "42704"
+      },
+      "sql": "CREATE OR REPLACE PROCEDURE proc_with_utility_stmt()\nLANGUAGE SQL\nAS $$\n  SHOW pg_stat_statements.track;\n  show pg_stat_statements.track;\n  SHOW pg_stat_statements.track_utility;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_utility_execution",
+            "message": "The quoted SQL utility needs catalog or result rules for execution"
+          },
+          "registration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "rule": "show",
+          "stage": "sql-invocation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The setting requested by SHOW is absent at invocation"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "The bootstrap superuser sqlean_test uses the stock SQL validator and catalog OIDs in postgres, with check_function_bodies enabled.",
+          "Invocation follows creation with no intervening catalog or session changes, no parallel worker and no surrounding security restriction."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-invocation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": [
+            [
+              "pg_stat_statements",
+              "track"
+            ],
+            [
+              "pg_stat_statements",
+              "track"
+            ],
+            [
+              "pg_stat_statements",
+              "track_utility"
+            ]
+          ],
+          "freshRegistration": {
+            "argumentOids": [],
+            "languageOid": 14,
+            "resultOid": 2278,
+            "status": "valid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "installed-session-settings"
+          ],
+          "routine": "proc_with_utility_stmt",
+          "rule": "show",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"e\" TEXT := ''1''; BEGIN FOR \"i\" IN 1 .. 15 LOOP \"e\" := ((((''('' || \"e\") || ''&'') || \"e\") || '')''); END LOOP; PERFORM CAST((''0|'' || \"e\") AS \"query_int\"); END; END';",
+      "index": 8645,
+      "native": {
+        "registration": null,
+        "stage": "plpgsql-first-use",
+        "state": "42704"
+      },
+      "sql": "DO $$\nDECLARE\n  e text := '1';\nBEGIN\n  FOR i IN 1..15 LOOP\n    e := '(' || e || '&' || e || ')';\n  END LOOP;\n  PERFORM ('0|' || e)::query_int;\nEND;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "cast_type",
+            "message": "Cast target is outside the concrete PostgreSQL scalar profile"
+          },
+          "queryTypeLimit": {
+            "bytes": 131071,
+            "items": 65537,
+            "iterations": 15,
+            "offset": -65536,
+            "stage": "inline-execution",
+            "type": "query_int",
+            "typeOid": null
+          },
+          "registration": null,
+          "rule": "cast-target",
+          "stage": "plpgsql-first-use"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The cast target does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "PostgreSQL 16.15 UTF8, implicit pg_catalog then public, no temporary schema, complete type lookup and unmodified intarray 1.5 or ltree 1.2 when present.",
+          "Stock extension input routines, text operators and PL/pgSQL. No hooks, cancellation or resource failure. The bounded tree has single-byte operands and no other failing input limits."
+        ],
+        "inlineCompilation": {
+          "source": "\nDECLARE\n  e text := '1';\nBEGIN\n  FOR i IN 1..15 LOOP\n    e := '(' || e || '&' || e || ')';\n  END LOOP;\n  PERFORM ('0|' || e)::query_int;\nEND;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-first-use",
+        "staticContract": {
+          "bytes": 131071,
+          "conditions": [
+            "PostgreSQL 16.15 UTF8, implicit pg_catalog then public, no temporary schema, complete type lookup and unmodified intarray 1.5 or ltree 1.2 when present.",
+            "Stock extension input routines, text operators and PL/pgSQL. No hooks, cancellation or resource failure. The bounded tree has single-byte operands and no other failing input limits."
+          ],
+          "iterations": 15,
+          "kind": "query-type-limit",
+          "obligations": [
+            "Supply the visible target and extension input routine or a complete negative type lookup."
+          ],
+          "offset": -65536,
+          "stage": "inline-execution",
+          "type": "query_int"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"e\" TEXT := ''a''; BEGIN FOR \"i\" IN 1 .. 14 LOOP \"e\" := ((((''('' || \"e\") || ''&'') || \"e\") || '')''); END LOOP; PERFORM CAST((''b|'' || \"e\") AS \"ltxtquery\"); END; END';",
+      "index": 8646,
+      "native": {
+        "registration": null,
+        "stage": "plpgsql-first-use",
+        "state": "42704"
+      },
+      "sql": "DO $$\nDECLARE\n  e text := 'a';\nBEGIN\n  FOR i IN 1..14 LOOP\n    e := '(' || e || '&' || e || ')';\n  END LOOP;\n  PERFORM ('b|' || e)::ltxtquery;\nEND;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "cast_type",
+            "message": "Cast target is outside the concrete PostgreSQL scalar profile"
+          },
+          "queryTypeLimit": {
+            "bytes": 65535,
+            "items": 32769,
+            "iterations": 14,
+            "offset": 32768,
+            "stage": "inline-execution",
+            "type": "ltxtquery",
+            "typeOid": null
+          },
+          "registration": null,
+          "rule": "cast-target",
+          "stage": "plpgsql-first-use"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The cast target does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "PostgreSQL 16.15 UTF8, implicit pg_catalog then public, no temporary schema, complete type lookup and unmodified intarray 1.5 or ltree 1.2 when present.",
+          "Stock extension input routines, text operators and PL/pgSQL. No hooks, cancellation or resource failure. The bounded tree has single-byte operands and no other failing input limits."
+        ],
+        "inlineCompilation": {
+          "source": "\nDECLARE\n  e text := 'a';\nBEGIN\n  FOR i IN 1..14 LOOP\n    e := '(' || e || '&' || e || ')';\n  END LOOP;\n  PERFORM ('b|' || e)::ltxtquery;\nEND;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-first-use",
+        "staticContract": {
+          "bytes": 65535,
+          "conditions": [
+            "PostgreSQL 16.15 UTF8, implicit pg_catalog then public, no temporary schema, complete type lookup and unmodified intarray 1.5 or ltree 1.2 when present.",
+            "Stock extension input routines, text operators and PL/pgSQL. No hooks, cancellation or resource failure. The bounded tree has single-byte operands and no other failing input limits."
+          ],
+          "iterations": 14,
+          "kind": "query-type-limit",
+          "obligations": [
+            "Supply the visible target and extension input routine or a complete negative type lookup."
+          ],
+          "offset": 32768,
+          "stage": "inline-execution",
+          "type": "ltxtquery"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"detail\" TEXT; BEGIN PERFORM \"wait_pid\"(\"crash_pid\") FROM \"dblink\"(\"connection_parameters\"(), ''\n\t\tSELECT pg_backend_pid() FROM dblink(\n\t\t\t''''service=test_ldap ''''||connection_parameters(),\n\t\t\t-- This string concatenation is a hack to shoehorn a\n\t\t\t-- set_pgservicefile call into the SQL statement.\n\t\t\t''''SELECT 1'''' || set_pgservicefile(''''pg_service.conf'''')\n\t\t) t(c int)\n\t'') AS \"t\" (\"crash_pid\" INTEGER); EXCEPTION WHEN OTHERS THEN GET STACKED DIAGNOSTICS \"detail\" = PG_EXCEPTION_DETAIL; IF (NOT (\"detail\" LIKE ''syntax error in service file%'')) THEN RAISE; END IF; END; END';",
+      "index": 8666,
+      "native": {
+        "registration": null,
+        "stage": "plpgsql-first-use",
+        "state": "42883"
+      },
+      "sql": "DO $pl$\nDECLARE\n\tdetail text;\nBEGIN\n\tPERFORM wait_pid(crash_pid)\n\tFROM dblink(connection_parameters(), $$\n\t\tSELECT pg_backend_pid() FROM dblink(\n\t\t\t'service=test_ldap '||connection_parameters(),\n\t\t\t-- This string concatenation is a hack to shoehorn a\n\t\t\t-- set_pgservicefile call into the SQL statement.\n\t\t\t'SELECT 1' || set_pgservicefile('pg_service.conf')\n\t\t) t(c int)\n\t$$) AS t(crash_pid int);\nEXCEPTION WHEN OTHERS THEN\n\tGET STACKED DIAGNOSTICS detail = PG_EXCEPTION_DETAIL;\n\t-- Expected error in a non-LDAP build.\n\tIF NOT detail LIKE 'syntax error in service file%' THEN RAISE; END IF;\nEND\n$pl$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "rangeArgument": {
+            "callee": "connection_parameters",
+            "detail": "",
+            "outer": "dblink",
+            "rethrown": true,
+            "sqlstate": "42883"
+          },
+          "registration": null,
+          "rule": "range-argument",
+          "stage": "plpgsql-first-use"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No matching zero-argument function resolves connection_parameters"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "Stock PostgreSQL 16.15 with pg_catalog before public and no temporary objects, search path changes or hooks. Complete lookup excludes all visible overloads and coercion types. No resource errors intervene.",
+          "The inline exception handler observes empty PG_EXCEPTION_DETAIL for a missing function. Its negative LIKE condition holds, so it rethrows before any range-function execution."
+        ],
+        "inlineCompilation": {
+          "source": "\nDECLARE\n\tdetail text;\nBEGIN\n\tPERFORM wait_pid(crash_pid)\n\tFROM dblink(connection_parameters(), $$\n\t\tSELECT pg_backend_pid() FROM dblink(\n\t\t\t'service=test_ldap '||connection_parameters(),\n\t\t\t-- This string concatenation is a hack to shoehorn a\n\t\t\t-- set_pgservicefile call into the SQL statement.\n\t\t\t'SELECT 1' || set_pgservicefile('pg_service.conf')\n\t\t) t(c int)\n\t$$) AS t(crash_pid int);\nEXCEPTION WHEN OTHERS THEN\n\tGET STACKED DIAGNOSTICS detail = PG_EXCEPTION_DETAIL;\n\t-- Expected error in a non-LDAP build.\n\tIF NOT detail LIKE 'syntax error in service file%' THEN RAISE; END IF;\nEND\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-first-use",
+        "staticContract": {
+          "callee": "connection_parameters",
+          "conditions": [
+            "Stock PostgreSQL 16.15 with pg_catalog before public and no temporary objects, search path changes or hooks. Complete lookup excludes all visible overloads and coercion types. No resource errors intervene.",
+            "The inline exception handler observes empty PG_EXCEPTION_DETAIL for a missing function. Its negative LIKE condition holds, so it rethrows before any range-function execution."
+          ],
+          "kind": "range-argument",
+          "obligations": [
+            "Supply plpgsqlRoutineAbsence for the zero-argument call in the range-function arguments."
+          ],
+          "outer": "dblink",
+          "stage": "inline-execution"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"func_with_bad_set\"() RETURNS INTEGER SET \"default_text_search_config\" TO 'no_such_config' LANGUAGE sql AS 'SELECT 1';",
+      "index": 26414,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.22023",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "22023"
+      },
+      "sql": "create function func_with_bad_set() returns int as $$ select 1 $$\nlanguage sql\nset default_text_search_config = no_such_config;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_property",
+            "message": "Function property outside the CREATE profile"
+          },
+          "registration": {
+            "diagnostic": "postgresql.22023",
+            "status": "invalid"
+          },
+          "rule": "setting",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "name": "default_text_search_config",
+            "value": "no_such_config"
+          },
+          "freshRegistration": {
+            "diagnostic": "postgresql.22023",
+            "status": "invalid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "configuration-hook",
+            "installation-privilege"
+          ],
+          "routine": "func_with_bad_set",
+          "rule": "setting",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"set_and_report_role\"() RETURNS TEXT PARALLEL \"safe\" SET \"role\" TO 'regress_parallel_worker' LANGUAGE sql AS 'SELECT \"current_setting\"(''role'')';",
+      "index": 26550,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.22023",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "22023"
+      },
+      "sql": "create function set_and_report_role() returns text as\n  $$ select current_setting('role') $$ language sql parallel safe\n  set role = regress_parallel_worker;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_property",
+            "message": "Function property outside the CREATE profile"
+          },
+          "registration": {
+            "diagnostic": "postgresql.22023",
+            "status": "invalid"
+          },
+          "rule": "setting",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "name": "role",
+            "value": "regress_parallel_worker"
+          },
+          "freshRegistration": {
+            "diagnostic": "postgresql.22023",
+            "status": "invalid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "configuration-hook",
+            "installation-privilege"
+          ],
+          "routine": "set_and_report_role",
+          "rule": "setting",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"set_role_and_error\"(INTEGER) RETURNS INTEGER PARALLEL \"safe\" SET \"role\" TO 'regress_parallel_worker' LANGUAGE sql AS 'SELECT (1 / $1)';",
+      "index": 26551,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.22023",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "22023"
+      },
+      "sql": "create function set_role_and_error(int) returns int as\n  $$ select 1 / $1 $$ language sql parallel safe\n  set role = regress_parallel_worker;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "routine_property",
+            "message": "Function property outside the CREATE profile"
+          },
+          "registration": {
+            "diagnostic": "postgresql.22023",
+            "status": "invalid"
+          },
+          "rule": "setting",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.22023",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+            "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+            "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+            "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+          ],
+          "detail": {
+            "name": "role",
+            "value": "regress_parallel_worker"
+          },
+          "freshRegistration": {
+            "diagnostic": "postgresql.22023",
+            "status": "invalid"
+          },
+          "kind": "sql-installation",
+          "obligations": [
+            "languageRoutineState",
+            "configuration-hook",
+            "installation-privilege"
+          ],
+          "routine": "set_role_and_error",
+          "rule": "setting",
+          "stage": "conditional-sql-creation"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"sql_recurse\"(\"float8\") RETURNS \"float8\" LANGUAGE sql AS 'SELECT \"recurse\"($1) LIMIT 1';",
+      "index": 26562,
+      "native": {
+        "registration": {
+          "diagnostic": "postgresql.42883",
+          "status": "invalid"
+        },
+        "stage": "sql-creation",
+        "state": "42883"
+      },
+      "sql": "create function sql_recurse(float8) returns float8 as\n$$ select recurse($1) limit 1; $$ language sql;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "priorDiagnostic": {
+            "code": "function_signature",
+            "message": "User-defined functions and other built-ins require a separate signature profile"
+          },
+          "registration": null,
+          "rule": "projection",
+          "stage": "sql-creation"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No visible routine or type matches the first call"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it."
+        ],
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "sql-creation",
+        "staticContract": {
+          "conditions": [
+            "The registry closes ordinary overloads on the listed usable application schemas in order, after stock pg_catalog. An explicit qualifier restricts lookup to that schema. No additional type, cast or operator competes.",
+            "Creation namespace, overload identity, EXECUTE privilege and execution are external. This is SQL body and default-expression typing only."
+          ],
+          "kind": "sql-callee",
+          "lookup": {
+            "arguments": [
+              "double precision"
+            ],
+            "assignment": "double precision",
+            "callee": "recurse",
+            "schema": null,
+            "site": "projection"
+          },
+          "obligations": [
+            "routineRegistry",
+            "resolve-input-overload",
+            "assign-selected-result"
+          ],
+          "stage": "conditional-sql-body"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DO LANGUAGE plpgsql 'BEGIN DECLARE \"r\" INTEGER; BEGIN SELECT \"dfunc\"(\"a\" => 1) INTO \"r\"; RAISE INFO ''r = %'', \"r\"; END; END';",
+      "index": 29133,
+      "native": {
+        "registration": null,
+        "stage": "plpgsql-first-use",
+        "state": "42883"
+      },
+      "sql": "do $$\n  declare r integer;\n  begin\n    select dfunc(a=>-- comment\n      1) into r;\n    raise info 'r = %', r;\n  end;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "bodyLookup": {
+          "entryObservation": {
+            "sqlstate": "42883",
+            "value": null
+          },
+          "priorDiagnostic": {
+            "code": "named_function_signature",
+            "message": "Named arguments require an explicit parameter-name and default-value declaration"
+          },
+          "registration": null,
+          "rule": "named-argument",
+          "stage": "plpgsql-first-use"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "The reached PL/pgSQL operation fails in the supplied context"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "A standalone statement in PostgreSQL 16.15, UTF8, bootstrap owner, empty public schema, pg_catalog then public, no additional types, relations, roles, settings, subscriptions, extensions or session state.",
+          "Stock SQL and PL/pgSQL validators enabled, stock overloads, casts and configuration hooks. An invocation is considered only when the reported stage names it.",
+          "Execution reaches this body after successful compilation. Use stock PL/pgSQL, casts, operators and settings, sufficient resources and no hooks or concurrent changes.",
+          "The named argument is int4. The visible overload is the supplied integer identity or no matching function exists."
+        ],
+        "inlineCompilation": {
+          "source": "\n  declare r integer;\n  begin\n    select dfunc(a=>-- comment\n      1) into r;\n    raise info 'r = %', r;\n  end;\n",
+          "stage": "plpgsql-inline-compilation",
+          "status": "valid"
+        },
+        "profile": "sqlean-pg16-plpgsql-block-v0.1",
+        "stage": "plpgsql-first-use",
+        "staticContract": {
+          "argument": "a",
+          "callee": "dfunc",
+          "conditions": [
+            "Execution reaches this body after successful compilation. Use stock PL/pgSQL, casts, operators and settings, sufficient resources and no hooks or concurrent changes.",
+            "The named argument is int4. The visible overload is the supplied integer identity or no matching function exists."
+          ],
+          "integer": 1,
+          "invocation": "unresolved",
+          "kind": "named-lookup",
+          "obligations": [
+            "Supply a closed negative lookup or an installed integer identity overload with that parameter name."
+          ],
+          "stage": "inline-entry"
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "76bfb6fadeaf44e144606f7d96afb4c826fdbff039926839581fc56bb531cf24"
+}

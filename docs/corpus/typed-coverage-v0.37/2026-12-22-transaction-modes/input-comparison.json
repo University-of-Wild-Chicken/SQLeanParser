@@ -1,0 +1,239 @@
+{
+  "resolvedDefault": [
+    {
+      "id": "586",
+      "sql": "SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      }
+    },
+    {
+      "id": "588",
+      "sql": "SET LOCAL SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      }
+    },
+    {
+      "id": "590",
+      "sql": "SET SESSION SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      }
+    },
+    {
+      "id": "593",
+      "sql": "SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE , DEFERRABLE",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          },
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      }
+    },
+    {
+      "id": "594",
+      "sql": "SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE DEFERRABLE",
+      "priorDiagnostic": "guc_catalog",
+      "result": "valid",
+      "action": {
+        "changes": [
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          },
+          {
+            "input": {
+              "kind": "display",
+              "value": "on"
+            },
+            "key": "default_transaction_deferrable"
+          }
+        ],
+        "kind": "transactionModes",
+        "target": "defaults"
+      }
+    }
+  ],
+  "snapshot": {
+    "tables": {
+      "tables": []
+    },
+    "raw": {
+      "tables": [],
+      "rawModeVariables": []
+    }
+  },
+  "cohort": "PostgreSQL-accepted nonempty generated scripts and type names",
+  "digestFields": [
+    "id",
+    "mode",
+    "sqlSha256",
+    "status",
+    "diagnostic",
+    "staticContractKind"
+  ],
+  "before": {
+    "parserSha256": "9181115c9b438e43bf3206249db2e26ac40e177fa582f5dee25e70cadfca40e1",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 589,
+        "unsupported": 2444,
+        "ofUnsupportedWithContract": 2444,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 589,
+        "unsupported": 2444,
+        "ofUnsupportedWithContract": 2444,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "f28eea308eaa4575a7f3461f2a0991a9fcb30575e8e28e152b750bf6a8a05e43",
+    "tablesSha256": "f28eea308eaa4575a7f3461f2a0991a9fcb30575e8e28e152b750bf6a8a05e43"
+  },
+  "after": {
+    "parserSha256": "62c9b29413603cd0b008b53cad4fee80cfbcaad77d6c800d9b0c9c91dfa3b87e",
+    "raw": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 594,
+        "unsupported": 2439,
+        "ofUnsupportedWithContract": 2439,
+        "invalid": 3171
+      }
+    },
+    "tables": {
+      "type-name": {
+        "valid": 103,
+        "unsupported": 349,
+        "ofUnsupportedWithContract": 349,
+        "invalid": 10
+      },
+      "default": {
+        "valid": 594,
+        "unsupported": 2439,
+        "ofUnsupportedWithContract": 2439,
+        "invalid": 3171
+      }
+    },
+    "rawSha256": "8b5e61c6185c50fe92899c01b6e76ccdcaf15c8b21e8271abd9e222b65d5fa51",
+    "tablesSha256": "8b5e61c6185c50fe92899c01b6e76ccdcaf15c8b21e8271abd9e222b65d5fa51"
+  },
+  "comparisons": {
+    "prior": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "current": {
+      "changed": 0,
+      "transitions": [],
+      "diagnostics": []
+    },
+    "raw": {
+      "changed": 5,
+      "transitions": [
+        [
+          "guc_catalog",
+          "valid",
+          5
+        ]
+      ],
+      "diagnostics": []
+    },
+    "tables": {
+      "changed": 5,
+      "transitions": [
+        [
+          "guc_catalog",
+          "valid",
+          5
+        ]
+      ],
+      "diagnostics": []
+    }
+  },
+  "echoedInputOnly": [
+    "41",
+    "252",
+    "518",
+    "520",
+    "522",
+    "524"
+  ]
+}

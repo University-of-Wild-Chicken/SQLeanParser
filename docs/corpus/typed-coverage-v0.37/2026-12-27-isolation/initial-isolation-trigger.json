@@ -1,0 +1,332 @@
+{
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "driverSha256": "6c6d1bed00d04b5538c46a8480bd0137b28a9d58843f977b4d9dc0e85a194a76",
+  "inputs": 2,
+  "pairsSha256": "5ec667071e36a2fbe6ff3c5ec7de03986a5fb848dc23ee965cdd0562d2ef9b23",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, one enabled row trigger at depth one under each reported event and timing. The function is installed on the specified public table, without trigger arguments, filters or transition relations.",
+          "The reported row descriptors are prerequisites for invocation. Stock pg_catalog then public, ordinary live columns, default collations, built-in operators, adequate privileges, no shadowing objects or intervening DDL.",
+          "OLD and NEW are converted to text by record output for the notice. Message delivery and row values are external."
+        ],
+        "isolationTrigger": {
+          "kind": "row-notice",
+          "requiredTables": [
+            {
+              "columns": [
+                {
+                  "name": "key",
+                  "type": "text"
+                },
+                {
+                  "name": "data",
+                  "type": "text"
+                }
+              ],
+              "schema": "public",
+              "table": "trigtest"
+            }
+          ],
+          "resolution": "conditional-trigger-entry",
+          "sites": [
+            {
+              "operation": "insert",
+              "return": "new",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "before"
+            },
+            {
+              "operation": "insert",
+              "return": "null",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "after"
+            },
+            {
+              "operation": "update",
+              "return": "new",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "before"
+            },
+            {
+              "operation": "update",
+              "return": "null",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "after"
+            },
+            {
+              "operation": "delete",
+              "return": "old",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "before"
+            },
+            {
+              "operation": "delete",
+              "return": "null",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "after"
+            }
+          ]
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "priorDiagnostic": {
+          "code": "plpgsql_expression",
+          "message": "This expression needs additional PL/pgSQL binding or scalar rules"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "canonicalSha256": "3ff31bfbce78ead1afd7937d887e524093a7286ed07394bb03420edc95504860",
+      "creationSha256": "ac1fc6aa6d87a88759715022a6ef109c3b1624e02cf1aa1569121ab9875cb517",
+      "mode": "default",
+      "ordinal": 3,
+      "source": "eval-plan-qual-trigger.spec",
+      "sqlSha256": "448da41895d393ed9c692c0d2f7da307aaab565ff7c007575b306289760eaa97"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, one enabled row trigger at depth one under each reported event and timing. The function is installed on the specified public table, without trigger arguments, filters or transition relations.",
+          "The reported row descriptors are prerequisites for invocation. Stock pg_catalog then public, ordinary live columns, default collations, built-in operators, adequate privileges, no shadowing objects or intervening DDL.",
+          "A BEFORE DELETE firing on footrg1 has a writable OLD image. The visible triglog is an unrestricted writable table with exactly the listed columns. Concurrency and physical row selection are external."
+        ],
+        "isolationTrigger": {
+          "kind": "old-row-insert",
+          "requiredTables": [
+            {
+              "columns": [
+                {
+                  "name": "a",
+                  "type": "int4"
+                },
+                {
+                  "name": "b",
+                  "type": "text"
+                }
+              ],
+              "schema": "public",
+              "table": "footrg1"
+            },
+            {
+              "columns": [
+                {
+                  "name": "a",
+                  "type": "int4"
+                },
+                {
+                  "name": "b",
+                  "type": "text"
+                }
+              ],
+              "schema": "public",
+              "table": "triglog"
+            }
+          ],
+          "resolution": "conditional-trigger-entry",
+          "sites": [
+            {
+              "operation": "delete",
+              "return": "old",
+              "rowLevel": true,
+              "table": "footrg1",
+              "timing": "before"
+            }
+          ]
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "priorDiagnostic": {
+          "code": "plpgsql_field_assignment",
+          "message": "Expected a writable record variable"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "canonicalSha256": "c68c1b02de7936b9db9cd6a46db90e2545dd37f1d85384d89946a9a6220cbe91",
+      "creationSha256": "3b975b02a6512532ddf3742d9ba5be326c10ae04e760a1f0bb4bc25638dfe223",
+      "mode": "default",
+      "ordinal": 10,
+      "source": "partition-key-update-4.spec",
+      "sqlSha256": "35485fa22aa2d33d33a97c6718f83f811b29606bfd3f4e1c0f07212df4605098"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, one enabled row trigger at depth one under each reported event and timing. The function is installed on the specified public table, without trigger arguments, filters or transition relations.",
+          "The reported row descriptors are prerequisites for invocation. Stock pg_catalog then public, ordinary live columns, default collations, built-in operators, adequate privileges, no shadowing objects or intervening DDL.",
+          "OLD and NEW are converted to text by record output for the notice. Message delivery and row values are external."
+        ],
+        "isolationTrigger": {
+          "kind": "row-notice",
+          "requiredTables": [
+            {
+              "columns": [
+                {
+                  "name": "key",
+                  "type": "text"
+                },
+                {
+                  "name": "data",
+                  "type": "text"
+                }
+              ],
+              "schema": "public",
+              "table": "trigtest"
+            }
+          ],
+          "resolution": "conditional-trigger-entry",
+          "sites": [
+            {
+              "operation": "insert",
+              "return": "new",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "before"
+            },
+            {
+              "operation": "insert",
+              "return": "null",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "after"
+            },
+            {
+              "operation": "update",
+              "return": "new",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "before"
+            },
+            {
+              "operation": "update",
+              "return": "null",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "after"
+            },
+            {
+              "operation": "delete",
+              "return": "old",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "before"
+            },
+            {
+              "operation": "delete",
+              "return": "null",
+              "rowLevel": true,
+              "table": "trigtest",
+              "timing": "after"
+            }
+          ]
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "priorDiagnostic": {
+          "code": "plpgsql_expression",
+          "message": "This expression needs additional PL/pgSQL binding or scalar rules"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "canonicalSha256": "3ff31bfbce78ead1afd7937d887e524093a7286ed07394bb03420edc95504860",
+      "creationSha256": "d2bf3cac8b605d2a5124f2e039362b7819811794e51918c8a414d3216a49a071",
+      "mode": "explicit",
+      "ordinal": 3,
+      "source": "eval-plan-qual-trigger.spec",
+      "sqlSha256": "448da41895d393ed9c692c0d2f7da307aaab565ff7c007575b306289760eaa97"
+    },
+    {
+      "body": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, one enabled row trigger at depth one under each reported event and timing. The function is installed on the specified public table, without trigger arguments, filters or transition relations.",
+          "The reported row descriptors are prerequisites for invocation. Stock pg_catalog then public, ordinary live columns, default collations, built-in operators, adequate privileges, no shadowing objects or intervening DDL.",
+          "A BEFORE DELETE firing on footrg1 has a writable OLD image. The visible triglog is an unrestricted writable table with exactly the listed columns. Concurrency and physical row selection are external."
+        ],
+        "isolationTrigger": {
+          "kind": "old-row-insert",
+          "requiredTables": [
+            {
+              "columns": [
+                {
+                  "name": "a",
+                  "type": "int4"
+                },
+                {
+                  "name": "b",
+                  "type": "text"
+                }
+              ],
+              "schema": "public",
+              "table": "footrg1"
+            },
+            {
+              "columns": [
+                {
+                  "name": "a",
+                  "type": "int4"
+                },
+                {
+                  "name": "b",
+                  "type": "text"
+                }
+              ],
+              "schema": "public",
+              "table": "triglog"
+            }
+          ],
+          "resolution": "conditional-trigger-entry",
+          "sites": [
+            {
+              "operation": "delete",
+              "return": "old",
+              "rowLevel": true,
+              "table": "footrg1",
+              "timing": "before"
+            }
+          ]
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "priorDiagnostic": {
+          "code": "plpgsql_field_assignment",
+          "message": "Expected a writable record variable"
+        },
+        "profile": "sqlean-pg16-routine-body-v0.1",
+        "stage": "plpgsql-body",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      "canonicalSha256": "c68c1b02de7936b9db9cd6a46db90e2545dd37f1d85384d89946a9a6220cbe91",
+      "creationSha256": "5196c6909a0bd4eec5c3b73f6ad3e0ecdd0b1f243c8e9c1a7086c72172ee6753",
+      "mode": "explicit",
+      "ordinal": 10,
+      "source": "partition-key-update-4.spec",
+      "sqlSha256": "35485fa22aa2d33d33a97c6718f83f811b29606bfd3f4e1c0f07212df4605098"
+    }
+  ],
+  "serverVersion": 160015
+}

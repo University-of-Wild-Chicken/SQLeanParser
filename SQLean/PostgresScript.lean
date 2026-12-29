@@ -186,6 +186,13 @@ def definitionCommand : Advanced.Statement → Option (Option Advanced.WithBody)
   | .insert c => some (some (.insert c))
   | .update c => some (some (.update c))
   | .delete c => some (some (.delete c))
+  | .mutationTree t => do
+    -- The SQL function validator checks ordinary assignments at definition.
+    -- A CURRENT OF reference needs a separate cursor environment.
+    match t with
+    | .update _ _ _ (some (.currentOf _)) _ | .delete _ _ (some (.currentOf _)) _ => none
+    | .update .. | .delete .. => return some (← MutationTreeContract.bindingBody t)
+    | _ => none
   | .view _ | .catalogObject _ | .commentOn _ | .objectPrivileges _ | .extendedPrivileges _
   | .createSchema _ | .schemaElements .. | .createTable _ | .alterTable .. | .dropTable ..
   | .createIndex _ | .indexDefinition _ | .objectRemoval _ | .routineRemoval _
@@ -345,6 +352,7 @@ private def sqlAnalysisFailure (s : LanguageRoutineContract.State) (r : Advanced
       | "postgresql.22003" => some "22003"
       | "postgresql.42804" => if !r.defaults.isEmpty then some "42804" else none
       | "postgresql.42703" => if !r.defaults.isEmpty then some "42703" else none
+      | "postgresql.42P02" => some "42P02"
       | "parameter_binding" => if r.defaults.isEmpty then some "42P02" else none
       | _ => none
     match code with
@@ -619,6 +627,9 @@ inductive ItemEvidence {source : String} (ctx : StatementContract.Context) (item
 
 private def checkItem {source : String} (ctx : StatementContract.Context) (item : Item source) (fuel : Nat) :
     Except SelectContract.Failure (ItemEvidence ctx item) := do
+  if UtilityAccess.denied ctx.sessionSettings item.ast &&
+      (StatementContract.rawDefinitionError item.ast).isNone then
+    throw UtilityAccess.failure
   match shape : item.ast with
   | .routineDeclaration d =>
     if windowRegistrationApplies ctx.languageRoutines d then

@@ -1,0 +1,92 @@
+source	ordinal	line	nodeOrState	sqlSha256	difference	defaultFields	explicitFields
+alter-table-3.spec	3	10	CreateFunctionStmt	b885f3415e4220ea28602428615576e396dc7596eff60b5f1ff551c5a5b16981	routine-source	.outputRoutine.source	
+create-trigger.spec	2	9	CreateFunctionStmt	b885f3415e4220ea28602428615576e396dc7596eff60b5f1ff551c5a5b16981	routine-source	.outputRoutine.source	
+ddl-dependency-locking.spec	28	41	CreateFunctionStmt	bcf44e8aa440dfe9678ef8f584ff9bafb5a66da599d8aa177e45b28a96d5bc52	routine-source		
+ddl-dependency-locking.spec	29	42	CreateFunctionStmt	4c0ae1cc82053cb1d78f1bb3edcd4cb74ebdce0abdf733b6ac1f455e2c691d3e	routine-source		
+deadlock-parallel.spec	1	39	CreateFunctionStmt	8081e3dacd3cf3e5f29ebff060d870db75813452929c2a019a3c2b6a4ca039ad	routine-source	.isolationCalls.registration.source	.isolationCalls.registration.source
+deadlock-parallel.spec	2	42	CreateFunctionStmt	52e47c15166caa3e9afe427617b624732c0eea88d4f4f321b9286bd303b6936a	routine-source	.isolationCalls.registration.source	.isolationCalls.registration.source
+detach-partition-concurrently-3.spec	19	37	SelectStmt	6b88b8896de7886ee6208aaf61fcb68a82c4fbe087081ea748dec764f081291b	ascending-order		
+drop-index-concurrently-1.spec	6	23	PrepareStmt	37ae5601efd61e72bc1bd70563c1aa4d7091a5ebe25798af80d7e16be597bb0a	ascending-order		
+drop-index-concurrently-1.spec	7	24	PrepareStmt	685ffb79e97fc29251dff6a8d1efb875191486a57bacf8143447e6e1314fe420	ascending-order		
+drop-index-concurrently-1.spec	17	36	SelectStmt	43b7b28835dc524a498d381168c19862629dc5c14655d2f26dbeb37e17aa966a	ascending-order		
+eval-plan-qual-trigger.spec	2	5	CreateFunctionStmt	4c225bd3b73b9c4aa186beffe05a7f1454d5d32b6deed0abd4a8eef9f288a9ea	routine-source	.outputRoutine.source	
+eval-plan-qual-trigger.spec	3	15	CreateFunctionStmt	448da41895d393ed9c692c0d2f7da307aaab565ff7c007575b306289760eaa97	routine-source	.outputRoutine.source	
+eval-plan-qual-trigger.spec	7	58	SelectStmt	d7968724159b553d16ed03f72d2f4c0c6344a48c70d76416cc22d0cf4d177d01	ascending-order		
+eval-plan-qual.spec	3	13	CreateFunctionStmt	d3d53030876094c4481d017b34b386856027e5b6346d9a66a2f36da0ca90ce8e	routine-source		
+eval-plan-qual.spec	29	50	CreateFunctionStmt	ea66532f83b0caca95ef4709e3bf2fb897b6170b479364f7c64208332bd8c3ae	routine-source	.outputRoutine.source	
+eval-plan-qual.spec	56	125	SelectStmt	a19d9e97c14a300763d66be794813e66a97a214b624a326c8259ddd29eddbe37	cross-join		
+eval-plan-qual.spec	57	132	SelectStmt	246a17e699f5360320c20732d5e7519ec6f7a0390bc540b3ac579e4178ddd3bb	cross-join		
+eval-plan-qual.spec	58	137	SelectStmt	b95f631918110814f33d43659e2c32cea8a5930d596136d6f01532ed5dbd034a	cross-join		
+eval-plan-qual.spec	63	161	VariableSetStmt	5a402c61d75d8ae11a9ec65177e1c8aa191477a07e007abe1d659990b0fd0042	option-literal		
+eval-plan-qual.spec	64	162	VariableSetStmt	c00cd4c938fa97eea9d5893ac601c5e8fe87235d19c7b51eaf7ea38c42403328	option-literal		
+eval-plan-qual.spec	67	171	SelectStmt	fabd91208bf62bb47cd59db61a3fbdfbb102206d6325cb6650882d0e5c34b778	cross-join		
+eval-plan-qual.spec	68	174	ExplainStmt	2246c97d6d23a5f90bc2be38e4eb274793d11a3d017cbcb9649f52d39d1cc2cc	cross-join		
+eval-plan-qual.spec	69	178	SelectStmt	c88c3ef25f30c8bfaedcda4f1c1f8332458443e2d636b60fe48a2ea84bb2c2e9	cross-join		
+eval-plan-qual.spec	108	315	SelectStmt	67378cc5a7647a2e9f5fc920ca5fcbb50a8dec6c60694e93a0518472e9ef0c78	ascending-order		
+eval-plan-qual.spec	109	316	SelectStmt	e6b6c51ab485d956c80b1670e65640f96a0b503730f83cf84112c1f8f7cc6c15	ascending-order		
+eval-plan-qual.spec	110	317	SelectStmt	0b167509086e7e75a0e12b7ab9b4dbc0c5120d6f7ff417ddee6a7f40184af3c4	ascending-order		
+eval-plan-qual.spec	111	318	SelectStmt	7d0b2f9463f2bb8d7a57c70f8b3bf06ddc1deae575b8c32b1f3a1138b8f73f72	ascending-order		
+freeze-the-dead.spec	13	29	SelectStmt	1634607fa5ee839fdc6f55b55deb57936a576c1928c5f7b9fb22f8ac736df4a8	ascending-order		
+horizons.spec	1	11	CreateFunctionStmt	2df8f04233c789027ed61d058e2c0a866990f64c222868853fce464061b89ea6	routine-source	.outputRoutine.source	
+horizons.spec	19	92	ExplainStmt	96a6649a0b5124148c014dd18aa514acdd3c9eaca427ecb713031eeefd351cfa	ascending-order		
+insert-conflict-do-update-3.spec	7	46	SelectStmt	aba5d18acd03bd9054c03b319c5e85a1077951a3572d6b5ffed43fb074f78adb	ascending-order		
+insert-conflict-do-update-3.spec	8	53	SelectStmt	a1d0d44f51676e22ed484f352dcbab259ae9a5f85806501e9b2ceb7bad206856	ascending-order		
+insert-conflict-do-update-4.spec	8	26	SelectStmt	1c50a6ad1e68065485289bfe3cb89c902e9f7341e17c9ddbaa58cf1af0f731d1	ascending-order		
+insert-conflict-specconflict.spec	1	11	CreateFunctionStmt	29b4ba3abf061f3f2ef3ed9f125aec39de25fc21e33bf8a69f71aaa599ad81c4	routine-source	.outputRoutine.source	
+insert-conflict-specconflict.spec	2	26	CreateFunctionStmt	4938d060464bfef39d20a6be7fb449b5e6d5b8fa7f2b63f6425eefe654b64c35	routine-source	.outputRoutine.source	
+insert-conflict-specconflict.spec	3	34	CreateFunctionStmt	528c0b89849cfeca41b4489efac66948336dd7355ebf389dd9625ac1aacae987	routine-source	.isolationCalls.registration.source	.isolationCalls.registration.source
+insert-conflict-specconflict.spec	8	51	SelectStmt	1dc21936738a5c5094f22ba837f92ad6e5ec1e195927f01a355923236649ac71	cross-join		
+insert-conflict-specconflict.spec	19	63	SelectStmt	ec2a479f26d0812047dd76c52a9970c59e8831e229e3ee01a3cb08ff463b2dab	ascending-order		
+intra-grant-inplace.spec	18	59	DoStmt	cb55278db082a8abb88d9c2ff19076a9be1746ad42b191d1ebbf346ed437a2a1	inline-source	.inlineCompilation.source	.inlineCompilation.source
+merge-delete.spec	8	17	CreateFunctionStmt	85c3d1d78b3d388f7a8ebb7ce15a7277036d88fd2368ff72bcb5e774a4fc3902	routine-source	.outputRoutine.source	
+merge-match-recheck.spec	8	18	CreateFunctionStmt	85c3d1d78b3d388f7a8ebb7ce15a7277036d88fd2368ff72bcb5e774a4fc3902	routine-source	.outputRoutine.source	
+multiple-cic.spec	3	11	CreateFunctionStmt	6959cee0de07ef9568464b2bf4346c9389bdc0e0ded12966fd081465d143aa6a	routine-source	.outputRoutine.source	
+multiple-cic.spec	4	14	CreateFunctionStmt	fc31ab0919fb6a0cbae99d40ee009b4f84385cfa938a946782c55bec14845f09	routine-source	.outputRoutine.source	
+partition-drop-index-locking.spec	15	35	SelectStmt	54e68e0abde58d1fa4171c24cc6788924cd2f4264d24cd08f59e0d06895923b1	ascending-order		
+partition-key-update-1.spec	9	21	CreateFunctionStmt	db9cebc82a1efa52c22c408509aec53845412e47bc2f755ed83f774efbbd8df1	routine-source	.outputRoutine.source	
+partition-key-update-2.spec	14	39	SelectStmt	0d3b95519e4551a51c0a4e15884a3a40ab64502d010ef73cae2238ade772fd4d	ascending-order		
+partition-key-update-3.spec	13	29	SelectStmt	0d3b95519e4551a51c0a4e15884a3a40ab64502d010ef73cae2238ade772fd4d	ascending-order		
+partition-key-update-4.spec	10	22	CreateFunctionStmt	35485fa22aa2d33d33a97c6718f83f811b29606bfd3f4e1c0f07212df4605098	routine-source	.outputRoutine.source	
+partition-key-update-4.spec	20	51	SelectStmt	ffe7a154859bf0fad283f6c4f41ec4c5e406dfbd5544cfa28c508dbec69d3a92	ascending-order		
+partition-key-update-4.spec	21	52	SelectStmt	a9333c03376f98ed9e8f008f82d9df221ae006edc5fc797c6d4ef5676c7e42ec	ascending-order		
+partition-key-update-4.spec	22	53	SelectStmt	d70c26d52bc12f07bfba4e6203dee2450fd505c7fbdf5c6aaa7fc1696e37c7c9	ascending-order		
+plpgsql-toast.spec	8	35	DoStmt	183f460d85bcdc3ccb94cbe32e3a111a17d7ce561c7fa5d562513adb6740fdfd	inline-source	.inlineCompilation.source	.inlineCompilation.source
+plpgsql-toast.spec	9	51	DoStmt	554fb50622a1bd65aa9b8143989742ad7d17f37a73f729cf4029f7aec4b767c6	inline-source	.inlineCompilation.source	.inlineCompilation.source
+plpgsql-toast.spec	10	67	DoStmt	f4f3a2681cbdecfcd3eb7ab14996d19284013407a07e3f609de3f011717f3c7c	inline-source	.inlineCompilation.source	.inlineCompilation.source
+plpgsql-toast.spec	11	84	DoStmt	8be654f3ff843cea0b9d0add62a0c1efcbd9429dd02755f9e9317c21fdf8a76e	inline-source	.inlineCompilation.source	.inlineCompilation.source
+plpgsql-toast.spec	12	100	DoStmt	ea78241af465c524ce899d431fe0646ae8f3318adfb7ad711ad043ea722a8abd	inline-source	.inlineCompilation.source	.inlineCompilation.source
+plpgsql-toast.spec	13	118	DoStmt	9549ffe1e353fab443d697934de570ec410eeff9e472e119bc96eb3b90d25c61	inline-source	.inlineCompilation.source	.inlineCompilation.source
+plpgsql-toast.spec	14	138	DoStmt	fcaeec148ca6b61927f82d71649e327ff3f306c99a2d42731cf0ea8d81c30ac9	inline-source	.inlineCompilation.source	.inlineCompilation.source
+prepared-transactions.spec	25	58	SelectStmt	cc47f7bc0e089270b173322a1af748d04c15e38e27cceb8832641f45d05611a6	cross-join		
+pub-concurrent-drop.spec	11	25	SelectStmt	41db0a6916864004921f8f2d4dc6faec04739cb9eb794c52a8e7818090e80516	ascending-order		
+read-only-anomaly-2.spec	14	35	SelectStmt	2b4f45c88c8ba8ce3e51712742c4335c898578e540216a44b3573ca036eaf1f9	ascending-order		
+read-only-anomaly-3.spec	14	36	SelectStmt	2b4f45c88c8ba8ce3e51712742c4335c898578e540216a44b3573ca036eaf1f9	ascending-order		
+read-only-anomaly.spec	14	35	SelectStmt	2b4f45c88c8ba8ce3e51712742c4335c898578e540216a44b3573ca036eaf1f9	ascending-order		
+read-write-unique-3.spec	2	11	CreateFunctionStmt	27c0e84294ea69411cdc6f02ae1738fde88f27d8a1ba3e538056cf39d6105360	routine-source		
+reindex-concurrently-toast.spec	5	20	DoStmt	d7248438f343a1a853155c2bc2d79ff5103ac4f59bd66e6c7f89e4db997398ff	inline-source	.inlineCompilation.source	.inlineCompilation.source
+reindex-concurrently-toast.spec	19	51	SelectStmt	3d0457dea775c8b652cefa896e7f925a4fa8535c7b7f8188b6f2fd33517b8d40	ascending-order		
+ri-trigger.spec	3	11	CreateFunctionStmt	bb02ea92f4e6ba049f84c37663bbe6f580f91111a8d5bceec94a2a266a0f4b5e	routine-source	.outputRoutine.source	
+ri-trigger.spec	5	24	CreateFunctionStmt	13c375b42c00bfc78c36ad5592a054fd6d7780b4bdabd9bb52490fcc7cbcdedc	routine-source	.outputRoutine.source	
+serializable-parallel.spec	15	40	SelectStmt	2b4f45c88c8ba8ce3e51712742c4335c898578e540216a44b3573ca036eaf1f9	ascending-order		
+skip-locked-2.spec	5	20	SelectStmt	ed43b7e8a7c9d5fa52ffa5a5fac49298b3761fc08417048bdee85a6ced80fd76	ascending-order		
+skip-locked-2.spec	8	25	SelectStmt	ed43b7e8a7c9d5fa52ffa5a5fac49298b3761fc08417048bdee85a6ced80fd76	ascending-order		
+skip-locked-2.spec	9	26	SelectStmt	4b2b7d710da58c69b7576cbe9a7766b5f82f242816bc1bff27e298436eb5cc28	ascending-order		
+skip-locked-3.spec	5	20	SelectStmt	040d6bacf28e8ea6683ec0cb75b1bd5db059b1af71d28082246a81bb8b0de8c7	ascending-order		
+skip-locked-3.spec	8	25	SelectStmt	040d6bacf28e8ea6683ec0cb75b1bd5db059b1af71d28082246a81bb8b0de8c7	ascending-order		
+skip-locked-3.spec	11	30	SelectStmt	4b2b7d710da58c69b7576cbe9a7766b5f82f242816bc1bff27e298436eb5cc28	ascending-order		
+skip-locked-4.spec	5	19	SelectStmt	315cc3a0107e5d7d9a00bd5db74b43d8dd12bf18fca16494e9fad5ffcdf04b56	ascending-order		
+skip-locked.spec	5	20	SelectStmt	4b2b7d710da58c69b7576cbe9a7766b5f82f242816bc1bff27e298436eb5cc28	ascending-order		
+skip-locked.spec	6	21	SelectStmt	4b2b7d710da58c69b7576cbe9a7766b5f82f242816bc1bff27e298436eb5cc28	ascending-order		
+skip-locked.spec	9	26	SelectStmt	4b2b7d710da58c69b7576cbe9a7766b5f82f242816bc1bff27e298436eb5cc28	ascending-order		
+skip-locked.spec	10	27	SelectStmt	4b2b7d710da58c69b7576cbe9a7766b5f82f242816bc1bff27e298436eb5cc28	ascending-order		
+stats.spec	5	10	CreateFunctionStmt	04d09e09aae462353c22d14d31b51c91f0cec6b118bf979e7dbaaa546f21e2b6	routine-source	.outputRoutine.source	
+stats.spec	7	14	CreateFunctionStmt	bcd638b6bd6590378256a463b5c1a46462ea6fbc36aff42d9c433ea6009990fb	routine-source	.outputRoutine.source	
+stats.spec	10	21	CreateFunctionStmt	2434713766f06ca02886255c4b590446d71d37ab94823560436c7d79ec2fb345	routine-source	.outputRoutine.source	
+stats.spec	42	88	SelectStmt	245b73c0abcffc69f6d93920f13efc34d1e6279dd24233c929da6e6dd8d36fd8	ascending-order		
+stats.spec	67	155	SelectStmt	245b73c0abcffc69f6d93920f13efc34d1e6279dd24233c929da6e6dd8d36fd8	ascending-order		
+subxid-overflow.spec	3	11	CreateFunctionStmt	8f0659e8dbafa174bff305413846ada4b9c49209663ef227621589b1a0776ebe	routine-source	.outputRoutine.source	
+tablespace-dependency-locking.spec	9	38	AlterTableSpaceOptionsStmt	5908b5e900f9211c75726f441485d99879a34f87840f78123cf85adc8ef879ee	option-literal		
+tablespace-dependency-locking.spec	22	56	DoStmt	572ceeea143af73571f7ac13caaf1addad1893a509f170aaedea179f7ea11921	inline-source	.inlineCompilation.source	.inlineCompilation.source
+tablespace-dependency-locking.spec	26	77	DoStmt	32eec7a85bac8b5bc54b5855908c92ccdb90fc6532b88edb7a3dab7e23619287	inline-source	.inlineCompilation.source	.inlineCompilation.source
+temp-schema-cleanup.spec	2	6	CreateFunctionStmt	ea451cc2ac0e3af7061be029e983d4c81fd695aa8cecb08887675a80eb766253	routine-source	.outputRoutine.source	
+temp-schema-cleanup.spec	12	42	CreateFunctionStmt	ae5dabe1d2513b3aaeb199c33814d0db30f2107ed72f15f6bb93be7cc8197363	routine-source		

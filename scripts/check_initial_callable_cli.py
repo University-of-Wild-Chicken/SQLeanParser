@@ -107,13 +107,8 @@ def boolean_operators(conn):
     ]
 
 
-def observe(conn, contract):
-    """Verify successor rows inside the same transaction, using symbolic allocation slots."""
-    state = contract["outputCallableDefinitionState"]
-    extra = contract["aggregateSupportOids"]
-    objects = state["objects"]
-    procs = [f for f in objects["catalog"]["functions"] if f["oid"] >= 16384]
-    operators = objects["operators"]
+def stored_definition(conn):
+    """Read the native successor in symbolic allocation order, without consulting the parser."""
     ns = "CASE WHEN n.oid=pg_my_temp_schema() THEN 'pg_temp' ELSE n.nspname END"
     fresh = "(n.nspname='public' OR n.oid=pg_my_temp_schema())"
     rows = conn.execute(f"""
@@ -147,20 +142,35 @@ def observe(conn, contract):
     allocated = [p["oid"] for p, *_ in rows] + [op["oid"] for op in stored]
     require(all(oid >= 16384 for oid in allocated), "not newly allocated")
     slots = {oid: 16384+i for i, oid in enumerate(allocated)}
-    require(state["freshOids"] == list(range(16384+len(allocated), 16387)), "wrong number of allocations")
+    support = [0] * 5
     for p, aggregate, item, support in rows:
         for entry in (p, aggregate, item):
             entry["oid"] = slots[entry["oid"]]
-        require(support == (extra or [0]*5), (support, extra))
     for op in stored:
         for field in ("oid", "commutator", "negator"):
             if op[field]:
                 op[field] = slots[op[field]]
-    require(stored == operators, (stored, operators))
-    actual = [[row[i] for row in rows] for i in range(3)]
-    expected = [procs, objects["aggregates"], state["aggregateRows"]]
-    require(actual == expected, (actual, expected))
-    return {"operators": stored, "routines": actual, "support": extra}
+    return dict(operators=stored, routines=[r[0] for r in rows], aggregates=[r[1] for r in rows],
+                aggregateRows=[r[2] for r in rows], support=support if any(support) else [],
+                freshOids=list(range(16384+len(allocated), 16387)))
+
+
+def effect(contract):
+    state = contract["outputCallableDefinitionState"]
+    objects = state["objects"]
+    return dict(operators=objects["operators"], aggregateRows=state["aggregateRows"],
+                routines=[f for f in objects["catalog"]["functions"] if f["oid"] >= 16384],
+                aggregates=objects["aggregates"], support=contract["aggregateSupportOids"],
+                freshOids=state["freshOids"])
+
+
+def observe(conn, contract):
+    """Verify successor rows inside the same transaction, using symbolic allocation slots."""
+    observed = stored_definition(conn)
+    expected = effect(contract)
+    require(observed == expected, (observed, expected))
+    return {"operators": observed["operators"], "routines": [observed[k] for k in
+            ("routines", "aggregates", "aggregateRows")], "support": observed["support"]}
 
 
 CASES = [
@@ -241,11 +251,30 @@ def main():
             booleans = [(sql, typed(args.binary, sql)[1], code) for sql, code in boolean_operators(conn)]
             require(hashlib.sha256(json.dumps(booleans).encode()).hexdigest() == BOOLEAN_PAIRS,
                     "unreviewed operator implementation controls or canonical rendering")
-            for sql, rendered, expected in pairs + booleans:
+            from check_callable_actions_cli import inspect
+            from check_standalone_definitions_cli import inspect as standalone
+            # A separate conditional projection can require missing support
+            # functions or types. The fresh database results stay exact.
+            projected = {0, 1, 2, 3, 4, 5, 7, 8, 9, 16, 17, 19, 20, 21, 22}
+            for i, (sql, rendered, expected) in enumerate(pairs + booleans):
                 observations = []
+                supplied = []
                 for q in (sql, rendered):
                     result, _ = typed(args.binary, q)
-                    require(typed(args.binary, q, schema)[0]["status"] == "unsupported", q)
+                    compact = typed(args.binary, q, schema)[0]
+                    supplied.append(compact)
+                    if i not in projected:
+                        standalone(compact, dict(state=expected, effect=effect(result) if expected == "00000" else None))
+                    else:
+                        issue = expected if expected in {"42P13", "42601"} else None
+                        plan = inspect(i, compact, issue)
+                        if expected == "00000":
+                            after = result["outputCallableDefinitionState"]
+                            require(plan["effect"]["operators"] == after["objects"]["operators"] and
+                                    plan["effect"]["aggregateRows"] == after["aggregateRows"], q)
+                        elif not issue:
+                            cat = plan["callableDefinitionState"]["objects"]["catalog"]
+                            require(any(p["name"] == "missing" and not p["pinned"] for p in cat["functions"]), q)
                     require(result["status"] == ("valid" if expected == "00000" else "invalid")
                             and result.get("diagnostic", {}).get("code", "postgresql.00000") == "postgresql."+expected,
                             (q, result.get("diagnostic")))
@@ -258,6 +287,7 @@ def main():
                         require(exc.sqlstate == expected != "00000", (q, exc))
                         observations.append(exc.sqlstate)
                 require(observations[0] == observations[1], (sql, observations))
+                require(supplied[0] == supplied[1], ("compact callable drift", sql))
             from check_initial_privilege_controls_cli import check_promoted
             for sql in BOUNDARIES:
                 check_promoted(args.binary, sql)

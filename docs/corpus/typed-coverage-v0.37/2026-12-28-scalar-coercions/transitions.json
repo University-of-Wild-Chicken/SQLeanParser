@@ -1,0 +1,226 @@
+{
+  "binarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "disjointSources": 5244,
+  "driverSha256": "88dcccfc42486c55f51b814bc7a61cd91add76a04dfd63474237379b87edf231",
+  "helpers": {
+    "audit_scalar_coercion_calls.py": "419e7dfeeacf94a9370878df546eab553cf9391cbb5b168298a2fa9ef5544f44",
+    "check_collated_cast_inputs_cli.py": "57cf858dcad825b7489c7d4bb95d9c354ea5bed9410f22ddcfe6b01520b98e2e",
+    "check_format_coercions_cli.py": "acad30d4481bb8a9c42f7af20f801fd40f5185db2828e173bc27d372b65c9ed9",
+    "check_scalar_cast_paths_cli.py": "416659ff42a918aa6590dde8054b0d742890173ae7e98d678b55f54b847baf1c",
+    "check_trig_coercions_cli.py": "e472e7646abe3b67cdadbbd0a083099b0e30dc2b282249c51fc246b501830732"
+  },
+  "priorBinarySha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7",
+  "priorPendingSha256": "6f733fb514ef20b9aab67d2bb7347dd4ef5f2ad84655d36fd6ad398b2f04b969",
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "decisionsSha256": "5567ecbc19d53d992269cac774c6240cc876698134b5efb00990d9060573da29",
+        "newDecisions": {
+          "00000": 1278,
+          "postgresql.22003": 15,
+          "postgresql.22023": 16,
+          "postgresql.22P02": 312,
+          "postgresql.42725": 45,
+          "postgresql.42883": 693
+        },
+        "priorReportsSha256": "f0a9bc64920d4165c43326b851a7a180ab3ae4f7547f8f31c5eb07853f5f3ad3",
+        "reportsSha256": "43aa6bf6a116c5bf8de18f8cfadf7168d805e2abb2618ac1ac836a1e658932bb",
+        "transitions": {
+          "body/function_signature/invalid": 130,
+          "body/function_signature/valid": 130,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 204,
+          "diagnostic": 16,
+          "evidence": 105,
+          "statement/function_signature/invalid": 343,
+          "statement/function_signature/valid": 332,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 612,
+          "unchanged": 1376
+        }
+      },
+      "source": {
+        "decisionsSha256": "5567ecbc19d53d992269cac774c6240cc876698134b5efb00990d9060573da29",
+        "newDecisions": {
+          "00000": 1278,
+          "postgresql.22003": 15,
+          "postgresql.22023": 16,
+          "postgresql.22P02": 312,
+          "postgresql.42725": 45,
+          "postgresql.42883": 693
+        },
+        "priorReportsSha256": "21b8a340cf594a7a302fb63c1fac13a4077bd38b73fb69bb7d090ae8fc134e58",
+        "reportsSha256": "ae9f2fadfe37503560cda1d83dc7a7789f79cb33e5d520578e34aa0580b90068",
+        "transitions": {
+          "body/function_signature/invalid": 130,
+          "body/function_signature/valid": 130,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 204,
+          "diagnostic": 16,
+          "evidence": 105,
+          "statement/function_signature/invalid": 343,
+          "statement/function_signature/valid": 332,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 612,
+          "unchanged": 1376
+        }
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "decisionsSha256": "5567ecbc19d53d992269cac774c6240cc876698134b5efb00990d9060573da29",
+        "newDecisions": {
+          "00000": 1278,
+          "postgresql.22003": 15,
+          "postgresql.22023": 16,
+          "postgresql.22P02": 312,
+          "postgresql.42725": 45,
+          "postgresql.42883": 693
+        },
+        "priorReportsSha256": "572342f5a2cfe73a20cd46e7738dc917f4d3abeb7e786a999e535bebe3c574a9",
+        "reportsSha256": "c4f64b1dfbf26bf6a438d6ae6345c4e16789b3cd8569a3d71f36a90b3553a227",
+        "transitions": {
+          "body/function_signature/invalid": 130,
+          "body/function_signature/valid": 130,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 204,
+          "diagnostic": 16,
+          "evidence": 105,
+          "statement/function_signature/invalid": 343,
+          "statement/function_signature/valid": 332,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 612,
+          "unchanged": 1376
+        }
+      },
+      "source": {
+        "decisionsSha256": "5567ecbc19d53d992269cac774c6240cc876698134b5efb00990d9060573da29",
+        "newDecisions": {
+          "00000": 1278,
+          "postgresql.22003": 15,
+          "postgresql.22023": 16,
+          "postgresql.22P02": 312,
+          "postgresql.42725": 45,
+          "postgresql.42883": 693
+        },
+        "priorReportsSha256": "940d962f6b5e3a1703d0399e28cbbe88c79fbd357320913604e428c434c12ba6",
+        "reportsSha256": "5249bf166aa12827812efa6f4407afc2fa8fd831b7bb80fa5e71e5351c6b2085",
+        "transitions": {
+          "body/function_signature/invalid": 130,
+          "body/function_signature/valid": 130,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 204,
+          "diagnostic": 16,
+          "evidence": 105,
+          "statement/function_signature/invalid": 343,
+          "statement/function_signature/valid": 332,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 612,
+          "unchanged": 1376
+        }
+      }
+    }
+  },
+  "projections": {
+    "explicit": {
+      "casts": {
+        "corrected": [],
+        "priorReportsSha256": "277423607fa69518cde0ca82dd2d945bb0a24695528e53c7092d42ab251ab339",
+        "reportsSha256": "74768f610ebea98d886f90d7126d1db65f841068e13c03238ed9c9046757ea05",
+        "transitions": {
+          "invalid/invalid": 598,
+          "unsupported/valid": 526,
+          "valid/valid": 190
+        }
+      },
+      "collations": {
+        "corrected": [
+          {
+            "sql": "SELECT ('bad' COLLATE \"C\")::numeric IS NULL AS v",
+            "sqlstate": "22P02"
+          },
+          {
+            "sql": "SELECT ('2001-02-29' COLLATE \"C\")::date IS NULL AS v",
+            "sqlstate": "22008"
+          },
+          {
+            "sql": "SELECT ('\\x123' COLLATE \"C\")::bytea IS NULL AS v",
+            "sqlstate": "22023"
+          },
+          {
+            "sql": "SELECT ('{' COLLATE \"C\")::jsonb IS NULL AS v",
+            "sqlstate": "22P02"
+          },
+          {
+            "sql": "SELECT CAST('bad' COLLATE \"C\" AS numeric) AS v",
+            "sqlstate": "22P02"
+          }
+        ],
+        "priorReportsSha256": "bdeb2138e073fe6b96595a3762e993b241cc96e95eed98a354c4576face650cf",
+        "reportsSha256": "b4e29c7633e26d3878f8252be5578447ab6528e1fcb8cbeb87c24ae5a59dae5f",
+        "transitions": {
+          "unsupported/invalid": 26,
+          "unsupported/unsupported": 5,
+          "unsupported/valid": 32,
+          "valid/invalid": 5,
+          "valid/valid": 6
+        }
+      },
+      "newDecisionsAcrossSuites": 2943
+    },
+    "fresh": {
+      "casts": {
+        "corrected": [],
+        "priorReportsSha256": "a130de9f87b97995dabfb8cf0fce4fda1aeae620afc38072561e873e0f9fd029",
+        "reportsSha256": "04fa30c60e3a263bc0a56870ef816a7e742d0b18325e662a74b372399cd3f3d0",
+        "transitions": {
+          "unsupported/valid": 1113,
+          "valid/valid": 201
+        }
+      },
+      "collations": {
+        "corrected": [
+          {
+            "sql": "SELECT ('bad' COLLATE \"C\")::numeric IS NULL AS v",
+            "sqlstate": "22P02"
+          },
+          {
+            "sql": "SELECT ('2001-02-29' COLLATE \"C\")::date IS NULL AS v",
+            "sqlstate": "22008"
+          },
+          {
+            "sql": "SELECT ('\\x123' COLLATE \"C\")::bytea IS NULL AS v",
+            "sqlstate": "22023"
+          },
+          {
+            "sql": "SELECT ('{' COLLATE \"C\")::jsonb IS NULL AS v",
+            "sqlstate": "22P02"
+          },
+          {
+            "sql": "SELECT CAST('bad' COLLATE \"C\" AS numeric) AS v",
+            "sqlstate": "22P02"
+          }
+        ],
+        "priorReportsSha256": "edea7b36748d677c4bd81e78a084bc9f6793e04649a14ae1766a6fb1809f4c6a",
+        "reportsSha256": "b4e29c7633e26d3878f8252be5578447ab6528e1fcb8cbeb87c24ae5a59dae5f",
+        "transitions": {
+          "unsupported/invalid": 26,
+          "unsupported/unsupported": 5,
+          "unsupported/valid": 32,
+          "valid/invalid": 5,
+          "valid/valid": 6
+        }
+      },
+      "newDecisionsAcrossSuites": 3530
+    }
+  },
+  "sharedWithEarlierSuites": {
+    "audit_scalar_coercion_calls": 0,
+    "check_format_coercions_cli": 96,
+    "check_trig_coercions_cli": 96
+  },
+  "sourcesSha256": "d88b1d9c94d4fbce07d0f3a7facabe327d52ca9b63d88ee5337a069994f0c85a",
+  "syntaxSha256": "9f430e378702a1c81bb2f67c350bf9c09ee4faeb727dd39964332471299bb455",
+  "unionSha256": "a38f260d86cd0acd77c06babd8de539a6f48cbcd00b73add254c20144aa0ce27",
+  "uniqueSources": 3856
+}

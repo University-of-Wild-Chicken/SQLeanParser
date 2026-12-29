@@ -118,12 +118,9 @@ def checkValue (profile : Profile) (catalog : Catalog) (params : SelectContract.
         if num : t.base.numericRank.isSome then
           return ⟨_, _, .constant leaf (ht ▸ x.valid) num⟩
         if supported : extremumParameter t.base then
-          match pe : e with
-          | .parameter par =>
-            return ⟨_, x.uses, pe.symm ▸ ValueValid.boundParameter (p := par) (d := x.derivation)
-              (by rw [← pe, ← ht]; exact x.valid)
-              (by rw [← pe, ← ht]; exact x.collationValid) supported⟩
-          | _ => throw gap
+          if bound : parameterLeaf e then
+            return ⟨_, x.uses, ValueValid.boundParameter (d := x.derivation) bound
+              (ht ▸ x.valid) (ht ▸ x.collationValid) supported⟩
         throw gap
       | none => throw gap
     let ⟨c, uses, value⟩ ← checkBare profile catalog params scope keys (fuel+1) e

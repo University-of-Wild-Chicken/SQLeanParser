@@ -1,0 +1,164 @@
+{
+  "assuranceChecks": 44,
+  "binarySha256": "05c0bab59f220e2e5fa790526534d72dba8a21650c98e0cee2a0e8ed8512ce5f",
+  "decisionsSha256": "dd5f52039959b40b4912f2cb47ef90517e10265d73fa1317b1e8e58acca24593",
+  "deferredPair": "9d39797bddb72ee94631643b0fdd081ec3bc46b9317203ef8012cd7dc6ff54ae",
+  "driverSha256": "bf010cc83d54544ba276cb7790064a095e73631fda7b3bb3743d20b017d7930f",
+  "inputsSha256": "164e8a9c9bb4d7fed6db4e70883900baa74d40bc2de5789ce06e20953836487a",
+  "inventorySha256": "798ce5d3a984a71a7d5f68cad3b76bdccc0fbb302d0b9adda72df97d26bc7790",
+  "native": {
+    "0fc576377e9f1638cbad8552bae2e9125de7ddc39e56613bbbd8bddacd8ba49a": {
+      "connectionKeys": [
+        "host",
+        "port"
+      ],
+      "effect": {
+        "binary": false,
+        "enabled": false,
+        "localOptions": {
+          "disableOnError": false,
+          "origin": "any",
+          "runAsOwner": false,
+          "streaming": "off",
+          "twoPhase": "disabled"
+        },
+        "name": "candidate",
+        "owner": "sqlean_test",
+        "passwordRequired": true,
+        "publications": [
+          "example"
+        ],
+        "slotName": "candidate",
+        "synchronousCommit": "off",
+        "syncing": false,
+        "wal": {
+          "origin": 0,
+          "skip": 0
+        }
+      },
+      "operation": "subscriptionCreate",
+      "source": null,
+      "sqlstate": "00000"
+    },
+    "1b903950e170fc38e906c6be3dfd1485441db26686c4dd9e5d55dd0068e9ce49": {
+      "connectionKeys": [],
+      "effect": null,
+      "operation": "publicationMembers",
+      "source": "AlterPublication",
+      "sqlstate": "42704"
+    },
+    "3b51e94b7251e679a7435160b0e314846e5cef29ed853df334a8981008ec0605": {
+      "connectionKeys": [],
+      "effect": null,
+      "operation": "subscriptionConnection",
+      "source": "AlterSubscription",
+      "sqlstate": "42704"
+    },
+    "437c523aff829324bb51d9298c5c1516a90c63d009328dee8573b04d2e50cdd3": {
+      "connectionKeys": [],
+      "effect": null,
+      "operation": "publicationCreate",
+      "source": "RangeVarGetRelidExtended",
+      "sqlstate": "42P01"
+    },
+    "68863758445f7d032a12bf7c77c42354834e7f1274931e659553c094c691340c": {
+      "connectionKeys": [],
+      "effect": null,
+      "operation": "subscriptionOptions",
+      "source": "AlterSubscription",
+      "sqlstate": "42704"
+    },
+    "9f20bfa55dcb65e0fa456808fb444813a6cf9611e868c9a8fc88f59d39bd46f8": {
+      "connectionKeys": [
+        "password"
+      ],
+      "effect": {
+        "binary": false,
+        "enabled": false,
+        "localOptions": {
+          "disableOnError": false,
+          "origin": "any",
+          "runAsOwner": false,
+          "streaming": "off",
+          "twoPhase": "disabled"
+        },
+        "name": "demo",
+        "owner": "sqlean_test",
+        "passwordRequired": true,
+        "publications": [
+          "remote"
+        ],
+        "slotName": "demo",
+        "synchronousCommit": "off",
+        "syncing": false,
+        "wal": {
+          "origin": 0,
+          "skip": 0
+        }
+      },
+      "operation": "subscriptionCreate",
+      "source": null,
+      "sqlstate": "00000"
+    },
+    "cbe972515e448f385cdd090672152e080cb70eecbae5f844c93922038bbff80a": {
+      "connectionKeys": [
+        "port"
+      ],
+      "effect": {
+        "binary": false,
+        "enabled": false,
+        "localOptions": {
+          "disableOnError": false,
+          "origin": "any",
+          "runAsOwner": false,
+          "streaming": "off",
+          "twoPhase": "disabled"
+        },
+        "name": "candidate",
+        "owner": "sqlean_test",
+        "passwordRequired": true,
+        "publications": [
+          "example"
+        ],
+        "slotName": "candidate",
+        "synchronousCommit": "off",
+        "syncing": false,
+        "wal": {
+          "origin": 0,
+          "skip": 0
+        }
+      },
+      "operation": "subscriptionCreate",
+      "source": null,
+      "sqlstate": "00000"
+    }
+  },
+  "nativePairs": 7,
+  "pairs": 8,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "resolved": 7,
+      "retained": 1,
+      "states": {
+        "00000": 3,
+        "42704": 3,
+        "42P01": 1
+      }
+    },
+    "fresh": {
+      "resolved": 4,
+      "retained": 4,
+      "states": {
+        "00000": 3,
+        "42P01": 1
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 8,
+      "states": {}
+    }
+  },
+  "serverVersion": 160015
+}

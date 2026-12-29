@@ -63,6 +63,11 @@ def implicitCast (source target : ScalarType) : Bool :=
      | _, _ => false) ||
     (b == .catalogAtom .regtype && [ScalarType.smallInt,.int32,.int64].contains a) ||
     ((a == .catalogAtom .internalChar || a == .catalogAtom .nodeTree) && b == .text) ||
+    -- Extended statistics fields have binary casts to bytea and implicit
+    -- I/O casts to text. This applies to a bound field, without admitting
+    -- arbitrary literals or declarations of these internal types.
+    ((a matches .catalogAtom .pgNdistinct | .catalogAtom .pgDependencies | .catalogAtom .pgMcvList) &&
+      (b == .bytea || b == .text)) ||
     (a.isString && b.isString &&
       (a != .name || b == .name || b == .text)) ||
     (match a, b with
@@ -229,19 +234,19 @@ def stringMatchSignature (left right : ScalarInput) : Option FunctionOverload :=
     some ⟨[first, .text], .bool⟩
   else none
 
-private def keepBest (score : FunctionOverload → Nat) (candidates : List FunctionOverload) :
-    List FunctionOverload :=
+private def keepBest {α : Type} (score : α → Nat) (candidates : List α) : List α :=
   let best := (candidates.map score).foldl max 0
   candidates.filter fun candidate => score candidate == best
 
-private def exactScore (args : List ScalarInput) (candidate : FunctionOverload) : Nat :=
-  ((args.zip candidate.inputs).filter fun (arg, expected) =>
+private def exactScore (args : List ScalarInput) (inputs : List ScalarType) : Nat :=
+  ((args.zip inputs).filter fun (arg, expected) =>
     arg.base.any fun base => base.unmodified == expected.unmodified).length
 
-private def preferredScore (args : List ScalarInput) (candidate : FunctionOverload) : Nat :=
-  ((args.zip candidate.inputs).filter fun (arg, expected) =>
+private def preferredScore (category : ScalarType → Nat) (preferred : ScalarType → Bool)
+    (args : List ScalarInput) (inputs : List ScalarType) : Nat :=
+  ((args.zip inputs).filter fun (arg, expected) =>
     arg.base.any fun base => base.unmodified == expected.unmodified ||
-      (typeCategory base == typeCategory expected && preferredType expected)).length
+      (category base == category expected && preferred expected)).length
 
 private def unknownPosition (candidates : List FunctionOverload) (index : Nat) :
     List FunctionOverload :=
@@ -258,15 +263,21 @@ private def unknownPosition (candidates : List FunctionOverload) (index : Nat) :
       matching.filter fun candidate => (candidate.inputs[index]?).any preferredType
     else matching
 
+def FunctionOverload.accepts (args : List ScalarInput) (candidate : FunctionOverload) : Bool :=
+  candidate.inputs.length == args.length &&
+    (args.zip candidate.inputs).all (fun (arg, expected) => acceptsInput arg expected)
+
+private def rankedOverloads (catalog : List FunctionOverload) (args : List ScalarInput) :
+    List FunctionOverload :=
+  let compatible := catalog.filter (FunctionOverload.accepts args)
+  let exact := keepBest (fun c => exactScore args c.inputs) compatible
+  keepBest (fun c => preferredScore typeCategory preferredType args c.inputs) exact
+
 /-- Finite catalog overload resolution. No expression is recursively inspected.
 Only admitted overloads can be returned; ambiguous matches return none. -/
 def resolveOverload (catalog : List FunctionOverload) (args : List ScalarInput) :
     Option FunctionOverload :=
-  let compatible := catalog.filter fun candidate =>
-    candidate.inputs.length == args.length &&
-      (args.zip candidate.inputs).all (fun (arg, expected) => acceptsInput arg expected)
-  let exact := keepBest (exactScore args) compatible
-  let preferred := keepBest (preferredScore args) exact
+  let preferred := rankedOverloads catalog args
   let filtered := (args.zipIdx).foldl (fun candidates (arg, index) =>
     match arg with | .known _ => candidates | .unknown _ => unknownPosition candidates index) preferred
   match filtered with
@@ -557,14 +568,39 @@ def makeIntervalSignature (inputs : List ScalarInput) : Option ExactType := do
   let selected ← resolveOverload makeIntervalCatalog inputs
   some ⟨selected.output, inputs.any ScalarInput.nullable⟩
 
-/-- Function names handled by the contextual, implicit-resolution profile. -/
-def functionNames : List Name :=
+/-- These text and numeric families have fixed input lists in pg_proc.
+VARIADIC disables expansion but leaves all of these candidates eligible.
+Range bounds and the geometric and search overloads of length are handled
+by specializedCall before consulting the concrete signatures. -/
+def textNumericFunctions : List Name :=
   ["abs", "sign", "ceil", "ceiling", "floor", "sqrt", "exp", "ln", "cbrt", "degrees", "radians",
    "round", "trunc", "log", "power", "div", "mod", "lower", "upper", "length", "char_length",
    "character_length", "octet_length", "btrim", "ltrim", "rtrim", "replace", "substr", "substring",
-   "to_date", "to_timestamp", "now", "transaction_timestamp", "statement_timestamp",
+   "left", "right"]
+
+/-- The generated catalog has all declarations of these seven names.
+They also support implicit input coercion and contextual literal checks. -/
+def generatedTextFunctions : List Name :=
+  ["ascii", "bit_length", "chr", "md5", "repeat", "reverse", "strpos"]
+
+/-- These names have complete fixed-arity families in ExactBuiltinCatalog.
+The pg_proc inventory checks every OID, including both log10 overloads
+and every candidate for the first argument of to_char. -/
+def generatedCoercionFunctions : List Name :=
+  ["sin", "cos", "tan", "cot", "asin", "acos", "atan", "atan2",
+   "sind", "cosd", "tand", "cotd", "asind", "acosd", "atand", "atan2d",
+   "sinh", "cosh", "tanh", "asinh", "acosh", "atanh", "log10",
+   "starts_with", "encode", "decode", "to_char", "to_number"]
+
+def fixedTextNumericFunction (name : Name) : Bool :=
+  textNumericFunctions.contains name || generatedTextFunctions.contains name ||
+    generatedCoercionFunctions.contains name || name == "to_date"
+
+/-- Function names handled by the contextual, implicit-resolution profile. -/
+def functionNames : List Name :=
+  textNumericFunctions ++ ["to_date", "to_timestamp", "now", "transaction_timestamp", "statement_timestamp",
    "clock_timestamp", "pi", "random", "json_typeof", "jsonb_typeof", "json_array_length",
-   "jsonb_array_length", "jsonb_set", "concat", "concat_ws", "num_nulls", "num_nonnulls"] ++ contextFunctionNames ++ ["make_interval", "left", "right"]
+   "jsonb_array_length", "jsonb_set", "concat", "concat_ws", "num_nulls", "num_nonnulls"] ++ contextFunctionNames ++ ["make_interval"]
 
 /-- Explicit supported built-in inventory. Overloads for SQL arrays, ranges,
 composite values and other absent scalar types are not implicitly admitted. -/
@@ -577,7 +613,10 @@ def functionCatalog (name : Name) : List FunctionOverload :=
       unaryOverloads [.numeric [], .doublePrecision]
   | "cbrt" | "degrees" | "radians" => unaryOverloads [.doublePrecision]
   | "round" | "trunc" =>
-      unaryOverloads [.numeric [], .doublePrecision] ++ [⟨[.numeric [], .int32], .numeric []⟩]
+      -- An unknown unary trunc argument cannot select a type category.
+      -- Both network types compete with the two numeric candidates.
+      unaryOverloads [.numeric [], .doublePrecision] ++ [⟨[.numeric [], .int32], .numeric []⟩] ++
+      (if name == "trunc" then unaryOverloads [.catalogAtom .macaddr, .catalogAtom .macaddr8] else [])
   | "log" => unaryOverloads [.numeric [], .doublePrecision] ++ [⟨[.numeric [], .numeric []], .numeric []⟩]
   | "power" => [⟨[.numeric [], .numeric []], .numeric []⟩,
       ⟨[.doublePrecision, .doublePrecision], .doublePrecision⟩]
@@ -698,22 +737,21 @@ def backendCallOverload (name : Name) (args : List ScalarInput) : Option Functio
       some ⟨inputs, .bool⟩
   | _, _ => none
 
-/-- Stock pg_proc array length/lower/upper(anyarray,int4) and array_append(anycompatiblearray,
-anycompatible). The append rule uses an exact common element OID; PostgreSQL
-may also promote different input OIDs. Function results carry no input typmod. -/
-def arrayCallOverload (name : Name) : List ScalarInput → Option FunctionOverload
+/-- The dimension functions depend only on an array element OID and, for
+the two-argument signatures, a dimension number. -/
+private def dimensionOverload (name : Name) : List ScalarInput → Option FunctionOverload
   | [a] => do
-    -- Strict pg_proc 3179 cardinality(anyarray) -> int4. Specialize
-    -- only for an already known integer-array OID in this profile.
-    guard (name == "cardinality" && a.base.map ScalarType.unmodified == some (.array .int32))
-    return ⟨[.array .int32],.int32⟩
+    -- Both strict functions accept anyarray. A known array supplies
+    -- the element OID even when its dimensions are unknown or empty.
+    guard (name == "cardinality" || name == "array_ndims")
+    let .array element ← a.base.map ScalarType.unmodified | none
+    return ⟨[element.asArray],.int32⟩
   | [a,b] => do
     let .array element ← a.base.map ScalarType.unmodified | none
     let arg ← b.base.map ScalarType.unmodified
     if ["array_length","array_lower","array_upper"].contains name && arg == .int32 then
       return ⟨[element.asArray,.int32],.int32⟩
-    guard (name == "array_append" && element == arg)
-    return ⟨[element.asArray,element],element.asArray⟩
+    none
   | _ => none
 
 /-- The input text of a search query is evaluated by the function. Only
@@ -860,11 +898,11 @@ private def completeScalarFamily : Name → Bool
   | "hashbpcharextended" | "hash_numeric_extended" | "time_hash_extended" | "timetz_hash_extended"
   | "timestamp_hash_extended" | "interval_hash_extended" | "uuid_hash_extended" | "jsonb_hash_extended"
   | "make_timestamptz"
-  | "date_trunc" | "to_char" | "lcm" | "width_bucket"
-  | "sind" | "cosd" | "tand" | "cotd" | "asind" | "acosd" | "atan2d"
-  | "booland_statefunc" | "boolor_statefunc" | "get_bit" | "set_bit" | "encode"
-  | "string_to_array" => true
-  | _ => false
+  | "date_trunc" | "lcm" | "width_bucket"
+  | "booland_statefunc" | "boolor_statefunc" | "get_bit" | "set_bit"
+  | "string_to_array"
+  | "jsonb_delete_path" | "jsonb_strip_nulls" | "jsonb_pretty" | "jsonb_object" | "jsonb_exists" => true
+  | name => generatedTextFunctions.contains name || generatedCoercionFunctions.contains name
 
 /-- These functions have one base signature and one separately named
 seeded variant in the stock catalog. The seed has type bigint. -/
@@ -881,9 +919,10 @@ private def additionalScalarFamily : Name → Bool
   | "pg_current_xact_id" | "pg_replication_origin_create" | "parse_ident" | "xpath"
   | "array_in" | "anyrange_in"
   | "format_type" | "json_extract_path" | "json_extract_path_text"
-  | "jsonb_extract_path" | "jsonb_extract_path_text" => true
+  | "jsonb_extract_path" | "jsonb_extract_path_text" | "jsonb_delete" => true
   | "width_bucket" | "hashoid" | "hashoidextended" | "hash_array" | "hash_array_extended"
   | "array_fill" | "array_dims" | "array_to_json" | "array_shuffle" | "array_sample" | "trim_array"
+  | "array_cat" | "array_replace" | "jsonb_insert" | "jsonb_set_lax"
   | "to_json" | "to_jsonb" | "row_to_json" | "json_populate_record" | "jsonb_populate_record"
   | "array_position" | "array_positions" | "array_remove" | "ts_rewrite" | "tsquery_phrase" | "tsquery"
   | "timestamptz" | "date" | "pg_lsn" | "range_adjacent" | "range_minus"
@@ -917,8 +956,49 @@ private def compatibleElement (array value : ScalarInput) (arrayFirst : Bool) :
   guard (arrayPredicateElementTypes.contains common.unmodified || common == .catalogAtom .anonymousRecord)
   return common.unmodified
 
+/-- An anycompatiblearray position contributes its element, never the array
+itself, to common-type selection. Unknown arrays are coerced only after the
+element OID has been selected. The all-unknown case defaults to text. -/
+private def compatibleArrayInput (a : ScalarInput) : Option ScalarInput :=
+  match a.base.map ScalarType.unmodified with
+  | none => some (.unknown a.nullable)
+  | some (.array t) => some (.known ⟨t,a.nullable⟩)
+  | _ => none
+
+/-- PostgreSQL 16 pg_proc 383 and 3168. The two named functions do not
+select append or prepend like the overloaded concatenation operator.
+Dimensions and equality support in array_replace are execution checks. -/
+def arrayTransformOverload (name : Name) (args : List ScalarInput) : Option FunctionOverload := do
+  match name, args with
+  | "array_cat", [left,right] =>
+    let elem ← conditionalBase [← compatibleArrayInput left, ← compatibleArrayInput right]
+    let array := elem.unmodified.asArray
+    return ⟨[array,array],array⟩
+  | "array_replace", [array,old,new] =>
+    let elem := (← conditionalBase [← compatibleArrayInput array,old,new]).unmodified
+    guard (!elem.isArray)
+    return ⟨[elem.asArray,elem,elem],elem.asArray⟩
+  | _, _ => none
+
+/-- Unlike the || operator, the named append and prepend functions
+determine which input supplies the element and which supplies the array.
+Keep that declaration order for common-type selection. In particular,
+varchar and text coerce both ways, so their order affects the result OID. -/
+def arrayCallOverload (name : Name) (args : List ScalarInput) : Option FunctionOverload := do
+  match name, args with
+  | "array_append", [array,value] =>
+    let elem := (← conditionalBase [← compatibleArrayInput array,value]).unmodified
+    guard (!elem.isArray)
+    return ⟨[elem.asArray,elem],elem.asArray⟩
+  | "array_prepend", [value,array] =>
+    let elem := (← conditionalBase [value,← compatibleArrayInput array]).unmodified
+    guard (!elem.isArray)
+    return ⟨[elem,elem.asArray],elem.asArray⟩
+  | _, _ => dimensionOverload name args
+
 private def stockArrayCall (name : Name) (args : List ScalarInput) : Option FunctionOverload := do
   match name, args with
+  | "array_cat", _ | "array_replace", _ => arrayTransformOverload name args
   | "width_bucket", [value,array] =>
     let elem ← compatibleElement array value false
     return ⟨[elem,elem.asArray],.int32⟩
@@ -949,6 +1029,33 @@ private def stockArrayCall (name : Name) (args : List ScalarInput) : Option Func
       return ⟨[array,.int64],.int64⟩
     | _, _ => none
 
+/-- The document and result types of the stock functions whose final
+parameter is VARIADIC text[]. The four extraction signatures have no
+fixed-arity alternatives. -/
+def jsonKeyTypes : Name → Option (ScalarType × ScalarType)
+  | "json_extract_path" => some (.json,.json)
+  | "json_extract_path_text" => some (.json,.text)
+  | "jsonb_extract_path" | "jsonb_delete" => some (.jsonb,.jsonb)
+  | "jsonb_extract_path_text" => some (.jsonb,.text)
+  | _ => none
+
+/-- Ordinary calls expand the text[] parameter to one or more text keys.
+Explicit VARIADIC suppresses expansion. PostgreSQL still considers both
+fixed jsonb_delete overloads (3302 and 3303). For one ordinary key the
+fixed text signature takes precedence over the identical expanded one.
+Unknown keys therefore select text, even if they look like array literals. -/
+def jsonKeyOverload (name : Name) (packed : Bool) (args : List ScalarInput) :
+    Option FunctionOverload := do
+  let (doc,result) ← jsonKeyTypes name
+  guard (2 ≤ args.length && args.length ≤ 100)
+  let keys := if packed then [ScalarType.array .text] else List.replicate (args.length - 1) .text
+  let path : FunctionOverload := ⟨doc :: keys,result⟩
+  let fixed : List FunctionOverload := [⟨[.jsonb,.text],.jsonb⟩, ⟨[.jsonb,.int32],.jsonb⟩]
+  let candidates := if name != "jsonb_delete" then [path]
+    else if packed then path :: fixed
+    else if args.length == 2 then fixed else [path]
+  resolveOverload candidates args
+
 /-- Only bind a type-name call at a witnessed signature or via a known
 function-style cast. For regclass the TEXT-to-regclass cast is evaluated at
 run time, whereas resolving an unknown relation literal needs a catalog. -/
@@ -956,6 +1063,12 @@ private def stockFixedCall (name : Name) (args : List ScalarInput) : Option Func
   let oid := ScalarType.catalogAtom .oid
   let relation := ScalarType.catalogAtom .regclass
   match name, args with
+  | "jsonb_insert", _ | "jsonb_set_lax", _ =>
+    -- Both accept a defaulted boolean. Only set_lax permits a fifth
+    -- argument. Literal conversion uses exactly the supplied prefix.
+    let types := [ScalarType.jsonb,.array .text,.jsonb,.bool,.text]
+    guard (3 ≤ args.length && args.length ≤ (if name == "jsonb_insert" then 4 else 5))
+    resolveOverload [⟨types.take args.length,.jsonb⟩] args
   | "pg_current_xact_id", [] => return ⟨[],.catalogAtom .xid8⟩
   | "pg_replication_origin_create", [_] => resolveOverload [⟨[.text],oid⟩] args
   | "parse_ident", _ => namedScalarSignature name (args.map (fun _ => none)) args
@@ -970,12 +1083,9 @@ private def stockFixedCall (name : Name) (args : List ScalarInput) : Option Func
   | "format_type", [a,b] =>
     guard ((oidInput a || a.base == some (.catalogAtom .regtype)) && acceptsInput b .int32)
     return ⟨[oid,.int32],.text⟩
-  | "json_extract_path", a :: path | "json_extract_path_text", a :: path
-  | "jsonb_extract_path", a :: path | "jsonb_extract_path_text", a :: path =>
-    let target := if name.startsWith "jsonb_" then ScalarType.jsonb else .json
-    guard (acceptsInput a target && !path.isEmpty && path.length ≤ 99 &&
-      path.all (fun part => acceptsInput part .text))
-    return ⟨target :: path.map (fun _ => .text), if name.endsWith "_text" then .text else target⟩
+  | "json_extract_path", _ | "json_extract_path_text", _
+  | "jsonb_extract_path", _ | "jsonb_extract_path_text", _ | "jsonb_delete", _ =>
+    jsonKeyOverload name false args
   | "tsquery", [.unknown _] => return ⟨[.catalogAtom .tsquery], .catalogAtom .tsquery⟩
   | "pg_lsn", [.known t] =>
     guard (implicitCast t.base (.numeric []))
@@ -1034,7 +1144,9 @@ def populateRecordSignature (name : Name) (args : List ScalarInput) : Option Fun
 private def specializedCall (name : Name) (args : List ScalarInput) : Option FunctionOverload := do
   match name, args with
   | "to_json", [.known t] | "to_jsonb", [.known t] =>
-    guard (t.base.arrayElement == .catalogAtom .anonymousRecord)
+    -- anyelement also binds a whole array. An unknown argument cannot
+    -- supply the type needed by the JSON conversion function.
+    guard (t.base != .catalogAtom .anyarray && t.base != .catalogAtom .anyrange)
     return ⟨[t.base],if name == "to_json" then .json else .jsonb⟩
   | "row_to_json", first :: rest =>
     guard (first.base == some (.catalogAtom .anonymousRecord))
@@ -1042,9 +1154,6 @@ private def specializedCall (name : Name) (args : List ScalarInput) : Option Fun
     return ⟨.catalogAtom .anonymousRecord :: rest.map (fun _ => .bool),.json⟩
   | "json_populate_record", _ | "jsonb_populate_record", _ => populateRecordSignature name args
   | "ts_headline", [.unknown _, .unknown _, .unknown _] => none
-  | "array_prepend", [value,.known ⟨.array elem,_⟩] =>
-    guard (acceptsInput value elem.unmodified)
-    return ⟨[elem.unmodified,elem.unmodified.asArray],elem.unmodified.asArray⟩
   | "array_to_string", .known ⟨.array elem,_⟩ :: rest =>
     guard ((rest.length == 1 || rest.length == 2) && rest.all (fun a => acceptsInput a .text))
     return ⟨elem.unmodified.asArray :: List.replicate rest.length .text,.text⟩
@@ -1060,7 +1169,9 @@ private def specializedCall (name : Name) (args : List ScalarInput) : Option Fun
   | "pg_sleep", [.known t] =>
     guard (implicitCast t.base .doublePrecision)
     return ⟨[.doublePrecision],.catalogAtom .voidResult⟩
-  | "quote_nullable", [.known ⟨.varchar _,_⟩] =>
+  | "quote_nullable", [.known ⟨.varchar _,_⟩]
+  | "quote_nullable", [.known ⟨.char _,_⟩]
+  | "quote_nullable", [.known ⟨.name,_⟩] =>
     return ⟨[.text],.text⟩
   | "quote_nullable", [.known t] =>
     guard (!t.base.isString)
@@ -1080,22 +1191,195 @@ private def specializedCall (name : Name) (args : List ScalarInput) : Option Fun
     if (pathFunction? name).isSome then return ← pathSignature name false (args.map fun _ => none) args
     resolveOverload (searchCallCatalog name) args
 
+def generatedOverloads (name : Name) : List FunctionOverload :=
+  (exactBuiltinCatalog name).map fun f => ⟨f.inputs,f.output⟩
+
+/-- Restrict implicit selection to concrete inputs in the generated catalog's
+type universe. Internal types can have additional implicit edges. Unknown
+positions need category resolution against potentially omitted candidates. -/
+def generatedInput (arg : ScalarInput) : Bool :=
+  arg.base.any fun t => !(t.arrayElement matches .catalogAtom _)
+
+/-- For known inputs ranking ends after the exact and preferred steps.
+The catalog test checks all reachable vectors against unfiltered pg_proc,
+including polymorphic competitors. An empty list gives no negative evidence. -/
+def rankedBuiltins (name : Name) (args : List ScalarInput) : List FunctionOverload :=
+  if args.all generatedInput then rankedOverloads (generatedOverloads name) args else []
+
+theorem rankedBuiltins_sound {name : Name} {args : List ScalarInput} {candidate : FunctionOverload}
+    (selected : candidate ∈ rankedBuiltins name args) :
+    args.all generatedInput = true ∧ candidate.accepts args = true ∧
+      ∃ fact ∈ exactBuiltinCatalog name, candidate = ⟨fact.inputs, fact.output⟩ := by
+  unfold rankedBuiltins at selected
+  split at selected
+  · rename_i known
+    simp only [rankedOverloads, keepBest, List.mem_filter] at selected
+    obtain ⟨⟨⟨member, accepts⟩, _⟩, _⟩ := selected
+    obtain ⟨fact, entry, eq⟩ := List.mem_map.mp member
+    exact ⟨known, accepts, fact, entry, eq.symm⟩
+  · simp at selected
+
+/-- A bare NULL can take the declared type without running an input
+function. The arity witness counts even the unrepresented competitors.
+Keep non-NULL literals on their existing conversion paths. -/
+def resolveNullableBuiltin (name : Name) (args : List ScalarInput) : Option ExactBuiltin :=
+  (exactBuiltinCatalog name).find? fun fact =>
+    fact.soleAtArity && args.contains (.unknown true) &&
+      args.all (fun a => generatedInput a || a == .unknown true) &&
+      FunctionOverload.accepts args ⟨fact.inputs, fact.output⟩
+
+theorem resolveNullableBuiltin_sound {name : Name} {args : List ScalarInput} {fact : ExactBuiltin}
+    (selected : resolveNullableBuiltin name args = some fact) :
+    fact ∈ exactBuiltinCatalog name ∧ fact.soleAtArity = true ∧
+      args.all (fun a => generatedInput a || a == .unknown true) = true ∧
+      FunctionOverload.accepts args ⟨fact.inputs, fact.output⟩ = true := by
+  have accepted := List.find?_some (p := fun f : ExactBuiltin =>
+    f.soleAtArity && args.contains (.unknown true) &&
+      args.all (fun a => generatedInput a || a == .unknown true) &&
+      FunctionOverload.accepts args ⟨f.inputs, f.output⟩) selected
+  simp only [Bool.and_eq_true] at accepted
+  exact ⟨List.mem_of_find?_eq_some selected, accepted.1.1.1, accepted.1.2, accepted.2⟩
+
+/-- The competition for a bare NULL includes OID and XID overloads that
+are absent from the result catalog. OID is a preferred numeric type.
+Bit strings have their own category with VARBIT preferred. -/
+private def catalogCategory (t : ScalarType) : Nat :=
+  match t with
+  | .catalogAtom .oid => 0
+  | .bit _ | .varbit _ => 7
+  | .catalogAtom .lseg | .catalogAtom .path => 8
+  | _ => typeCategory t
+
+private def catalogPreferred (t : ScalarType) : Bool :=
+  preferredType t || (t matches .catalogAtom .oid | .varbit _)
+
+/-- Implicit edges for ranking, including the wider comparison inputs.
+PostgreSQL lifts an element coercion to its two array types. -/
+private def catalogCast : ScalarType → ScalarType → Bool
+  | .array a, .array b => catalogCast a b
+  | source, target =>
+    implicitCast source target ||
+      (target == .catalogAtom .oid && [ScalarType.smallInt,.int32,.int64].contains source) ||
+      (source == .catalogAtom .macaddr && target == .catalogAtom .macaddr8) ||
+      (source == .catalogAtom .macaddr8 && target == .catalogAtom .macaddr)
+
+/-- All unknown positions see the same shortlist. A conflict in any
+position or an empty intersection keeps the original shortlist for
+the common-known-type test (func_select_candidate in parse_func.c).
+Visible routines share this rule without assigning result types to
+comparison-only candidates. -/
+def narrowCatalogNulls {α : Type} (inputs : α → List ScalarType)
+    (args : List ScalarInput) (choices : List α) : List α :=
+  let fits := fun (index : Nat) (target : ScalarType) =>
+    let slot := choices.filterMap fun c => (inputs c)[index]?
+    let category := catalogCategory target
+    let possible := if slot.any ScalarType.isString then target.isString
+      else slot.all (fun t => catalogCategory t == category)
+    possible && (catalogPreferred target ||
+      !slot.any (fun t => catalogCategory t == category && catalogPreferred t))
+  let kept := choices.filter fun c => (args.zip (inputs c)).zipIdx.all fun ((a,t),i) =>
+    a.base.isSome || fits i t
+  let remaining := if kept.isEmpty then choices else kept
+  if remaining.length ≤ 1 then remaining else
+  match args.filterMap ScalarInput.base with
+  | [] => remaining
+  | first :: rest =>
+    let inferred := remaining.filter fun c => (inputs c).all (catalogCast first)
+    if rest.all (fun t => t.unmodified == first.unmodified) && inferred.length == 1
+    then inferred else remaining
+
+theorem narrowCatalogNulls_subset {α : Type} (inputs : α → List ScalarType)
+    (args : List ScalarInput) (choices : List α) :
+    narrowCatalogNulls inputs args choices ⊆ choices := by
+  unfold narrowCatalogNulls
+  dsimp only
+  have filtered {xs : List α} {p : α → Bool} (h : xs ⊆ choices) :
+      xs.filter p ⊆ choices := fun _ hc => h (List.mem_filter.mp hc).1
+  repeat' first | exact List.Subset.refl _ | apply filtered | split
+
+/-- Additional signatures are admitted only when the catalog generator
+has closed this arity and at least one argument is bare NULL. -/
+def catalogCallFacts (name : Name) (args : List ScalarInput) : List ExactBuiltin :=
+  if args.contains (.unknown true) then
+    exactBuiltinCatalog name ++ (nullableBuiltinCompetitors name args.length).getD []
+  else exactBuiltinCatalog name
+
+def acceptsCatalogInputs (args : List ScalarInput) (inputs : List ScalarType) : Bool :=
+  inputs.length == args.length &&
+    (args.zip inputs).all (fun (a,t) => a.base.all (catalogCast · t))
+
+def FunctionOverload.acceptsCatalog (args : List ScalarInput) (c : FunctionOverload) : Bool :=
+  acceptsCatalogInputs args c.inputs
+
+/-- Rank the entire compatible set together. A better exact score always
+takes precedence over a preferred-type match. Only a tie at both steps
+can require inference from unknown positions. -/
+def rankCatalogBy {α : Type} (inputs : α → List ScalarType) (args : List ScalarInput)
+    (candidates : List α) : List α :=
+  let compatible := candidates.filter fun c => acceptsCatalogInputs args (inputs c)
+  let exact := keepBest (fun c => exactScore args (inputs c)) compatible
+  let best := keepBest (fun c => preferredScore catalogCategory catalogPreferred args (inputs c)) exact
+  if args.any (·.base.isNone) then narrowCatalogNulls inputs args best else best
+
+theorem rankCatalogBy_sound {α : Type} {inputs : α → List ScalarType} {args : List ScalarInput}
+    {candidates : List α} {c : α} (selected : c ∈ rankCatalogBy inputs args candidates) :
+    c ∈ candidates ∧ acceptsCatalogInputs args (inputs c) = true := by
+  unfold rankCatalogBy at selected
+  dsimp only at selected
+  split at selected
+  · have h := narrowCatalogNulls_subset _ _ _ selected
+    exact List.mem_filter.mp (List.mem_filter.mp (List.mem_filter.mp h).1).1
+  · exact List.mem_filter.mp (List.mem_filter.mp (List.mem_filter.mp selected).1).1
+
+/-- Never infer ambiguity from an incomplete arity. Non-NULL literals
+have a separate input conversion contract. -/
+def rankedCatalogCalls (name : Name) (args : List ScalarInput) : List FunctionOverload := Id.run do
+  unless args.contains (.unknown true) do return rankedBuiltins name args
+  unless args.all (fun a => generatedInput a || a == .unknown true) do return []
+  let some extras := nullableBuiltinCompetitors name args.length | return []
+  let candidates := generatedOverloads name ++ extras.map (fun f => ⟨f.inputs,f.output⟩)
+  return rankCatalogBy FunctionOverload.inputs args candidates
+
+def resolveRankedBuiltin (name : Name) (args : List ScalarInput) : Option FunctionOverload :=
+  match rankedCatalogCalls name args with
+  | [winner] =>
+    ((catalogCallFacts name args).map fun f => FunctionOverload.mk f.inputs f.output).find?
+      fun f => decide (f = winner) && f.acceptsCatalog args
+  | _ => none
+
+theorem resolveRankedBuiltin_sound {name : Name} {args : List ScalarInput} {winner : FunctionOverload}
+    (selected : resolveRankedBuiltin name args = some winner) :
+    rankedCatalogCalls name args = [winner] ∧ winner.acceptsCatalog args = true ∧
+      ∃ fact ∈ catalogCallFacts name args, winner = ⟨fact.inputs, fact.output⟩ := by
+  unfold resolveRankedBuiltin at selected
+  split at selected <;> try contradiction
+  rename_i w ranked
+  have accepted := List.find?_some selected
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at accepted
+  obtain ⟨fact, entry, eq⟩ := List.mem_map.mp (List.mem_of_find?_eq_some selected)
+  exact ⟨accepted.1.symm ▸ ranked, accepted.2, fact, entry, eq.symm⟩
+
+def generatedCallOverload (name : Name) (args : List ScalarInput) : Option FunctionOverload :=
+  let selected := (resolveExactBuiltin name args).orElse fun _ =>
+    (resolvePreferredTextBuiltin name args).orElse fun _ => resolveNullableBuiltin name args
+  if let some fact := selected then some ⟨fact.inputs, fact.output⟩
+  else resolveRankedBuiltin name args
+
 def scalarCallOverload (name : Name) (args : List ScalarInput) : Option FunctionOverload :=
   if let some hit := specializedCall name args then some hit
-  else if ["array_append","cardinality","array_length","array_lower","array_upper"].contains name then arrayCallOverload name args
+  else if ["array_append","array_prepend","cardinality","array_ndims","array_length","array_lower","array_upper"].contains name then
+    arrayCallOverload name args
   else if ["pg_backend_pid", "pg_terminate_backend", "to_regclass"].contains name then backendCallOverload name args
   else if (exactBuiltinCatalog name).isEmpty then resolveOverload (functionCatalog name) args
-  else
-    let selected := (resolveExactBuiltin name args).orElse fun _ => resolvePreferredTextBuiltin name args
-    if let some fact := selected then some ⟨fact.inputs, fact.output⟩
-    else if completeScalarFamily name then
-      resolveOverload ((exactBuiltinCatalog name).map fun f => ⟨f.inputs,f.output⟩) args
+  else (generatedCallOverload name args).orElse fun _ =>
+    if completeScalarFamily name && !(rankedCatalogCalls name args matches _ :: _ :: _) then
+      resolveOverload (generatedOverloads name) args
     else none
 
 def knownFunction (name : List Name) : Bool :=
   (builtinName name).any fun callee =>
     functionNames.contains callee || !(exactBuiltinCatalog callee).isEmpty ||
-    ["array_append", "cardinality", "array_length", "array_lower", "array_upper", "jsonb_build_object", "json_build_object", "pg_backend_pid", "pg_terminate_backend", "to_regclass"].contains callee
+    ["array_append", "cardinality", "array_ndims", "array_length", "array_lower", "array_upper", "jsonb_build_object", "json_build_object", "pg_backend_pid", "pg_terminate_backend", "to_regclass"].contains callee
 
 def callSignature (name : List Name) (args : List ScalarInput) : Option ExactType := do
   let name ← builtinName name
@@ -1128,7 +1412,7 @@ def callSignature (name : List Name) (args : List ScalarInput) : Option ExactTyp
     let overload ← scalarCallOverload name args
     some ⟨overload.output, if name == "array_append" || name == "array_prepend" then false
       else if stockScalarTarget name || (pathFunction? name).isSome || (overload.inputs.head? >>= ScalarType.singleRange?).isSome ||
-          ["ts_lexize","array_fill","array_to_string","pg_sleep"].contains name || !(exactBuiltinCatalog name).isEmpty || name == "to_regclass" || ["cardinality","array_length","array_lower","array_upper"].contains name then true
+          ["ts_lexize","array_fill","array_to_string","pg_sleep"].contains name || !(exactBuiltinCatalog name).isEmpty || name == "to_regclass" || ["cardinality","array_ndims","array_length","array_lower","array_upper"].contains name then true
       else if name == "substring" then substringNullable overload args
       else name == "current_schema" || name == "system_user" || args.any ScalarInput.nullable⟩
 
@@ -1236,7 +1520,7 @@ def equalityOverload (left right : ScalarInput) : Option FunctionOverload :=
   if let some id := selectedAtom then
     let matchesAtom := fun (input : ScalarInput) => input.base.all (· == .catalogAtom id)
     if (id == .regtype && [left,right].all (fun a => a.base == some (.catalogAtom .regtype) || oidInput a)) ||
-        (id == .oid && oidInput left && oidInput right) ||
+        (id == .oid && [left, right].all (fun a => a.base.isNone || oidInput a)) ||
         ([CatalogAtom.oid, .regclass].contains id &&
           [left,right].all (fun a => (catalogType a).any fun t => t == .oid || t == .regclass)) then
       some ⟨[.catalogAtom .oid, .catalogAtom .oid], .bool⟩

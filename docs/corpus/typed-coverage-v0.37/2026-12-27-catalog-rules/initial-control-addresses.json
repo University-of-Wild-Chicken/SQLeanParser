@@ -1,0 +1,531 @@
+{
+  "binarySha256": "4a79e51bbedab92be203b7bb7a3785104b898a38421fd7aa6511a766f61e71f1",
+  "driverSha256": "744d634dcd6955eb694c2ba054a945b3eb14e356e5e2f1a68eca9293d0e2ce5d",
+  "explicitReplay": 5,
+  "inputs": 33,
+  "inventorySha256": "f926a7f761a3a04c446e51fadb22b3b33e4b191f98dca40d3e5490286dd1a42a",
+  "nativeSha256": "e1e546be2ea0ed20ca4d488f475855f2bd2345d0c583bc81e7e2067f49066d4b",
+  "oldReports": [
+    "f114c8dc536c7c019cffa0268986b91e2d12bbf3213a4eb4a7880ea33c144649",
+    "e0fc0058d5a42c95557c802c0cf5c835c9bb4b37d242883f5687656048985438"
+  ],
+  "pairsSha256": "a37b1a3ddb14796345f170859af885b63a146b7fb6abad9e90add51b79404a26",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "0837573e438cc55077e0594da744f743ec3aeda7982944c6eb759ccfe27ec3ea",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "e736098bba6fe36b4536a4ad82686d8142d914c04cf311e10d34c08345c3ea7d",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "2a93e32d2e166ec317089d6998bffb7cd1a314aa8bc68994e7ded7529be69e4e",
+        "status": "invalid"
+      },
+      "sqlSha256": "93c0714769d680964ddd6812181ca0c16e1fdd4366d39ed0326f0c7e886492b8",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "7ce675e209ea7f3aeb1956449a3d21a8d6a5a17572e57b9a2303b61bd763c999",
+      "compact": {
+        "prior": "invalid",
+        "staticSha256": "7fafd05dad0f9a3280c2004e76fe405000b1c03eaa61a5e0ec38b5e76ea3e7e1",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "512a89295c098545553a89bcde071a56ab7cc4ae61e69b86e53d8e20ebf69e2d",
+        "status": "invalid"
+      },
+      "sqlSha256": "29bfedf73b386831c0f07b8f33c071e2d875e59d1cffca7b67f25b17a2e6ea07",
+      "sqlstate": "55000"
+    },
+    {
+      "canonicalSha256": "4c8b84d9d5baa76022bcb88e917c96ba3e94099d989efe7beabc69316948920c",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "ad83c720a6eec12921fc7036f9639db93bab825c4e1030e7de41527fc085b58b",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "df9b2ac110dba62091144d66ebf7335a5e902c93e4bd4440d81221bf64cfb512",
+        "status": "invalid"
+      },
+      "sqlSha256": "be7756f4f3ba214520cedadf25fbd143ecfbf4773536e9b55022c67250f96962",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "c7ccd2b181dcec7618b9bf262f2acade59eb6bbf4020f0bb630fab12b8761d0b",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "658d3ebb2d79932f8d72c5a00edeac91ebf0c1c866c3e2eedb36e9e12146308d",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "2a93e32d2e166ec317089d6998bffb7cd1a314aa8bc68994e7ded7529be69e4e",
+        "status": "invalid"
+      },
+      "sqlSha256": "04379ee1b79864f6808eeeffbd688992b2d2fc90cb4a7aab482b17e0fad51469",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "19ab662348a8a9af17b60aa8278d3f2481172a39e86a0da085b5e1212a1a06cb",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "5d06b62bb19340ba6da8c42e264cf21cc9674a8e91e8bd2707867a2702cdc0b4",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "dee9fecd7903a370e8a350e0ef10a44b89c0fc36e803a8bc7771fe596dd0edc6",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "c056fc35683f18ffb1dd279ef0b8c95634c409f593a6fe95d1312144de5851fc",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "c43816b129cb0b97fe0c21ac1c674d64a2a3593f7edfb5a5790f5b1b795d91e6",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "7b1f14f2a3ec36007db4ad6481e81939408a20e35db6b28cbe6cf0ec63cc100f",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "0d7c9df8365b2bb3a6dd663f0b70c845258aaad8fd1d0e994981ff92f0c59b75",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "9b3b487209ef4c53f6d9f5c0fb9a8a19b2a4760e4fe2317f06f9b698a42216aa",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "5c9474e542559b97aba655918334faf86980a324d0809bb71b79f06341d7e577",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "0edb57a985d82e6471fcd6e6b5f27b64602b7c1b8574854582d50406aee98bf6",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "1aec18a4a8423f50c60a3f81e614b2f1d80b25b11dfff216907ac9395d0f2342",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "4388569ac1a75b807eb0dffb6852440f91c7ac0a2fd8995adfeb2f3693f14d86",
+        "status": "invalid"
+      },
+      "sqlSha256": "8c83bd029d412502560e2cfbea2ce0a297fc5bfed528ac5ce297fb12c457e7bf",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "92c437e81708e4f659be684c2d638a26fb48cb81463fa5ffb1a5cefe5f76ff94",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "90a149772d4e57829c09a508c4eaac8ddb2da89a7eca349acdff456255efe2ce",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "9df641cd4ebe9bbbb957342a5d578fddc8823d93a76c979a0117f7de842870fb",
+        "status": "valid"
+      },
+      "sqlSha256": "f3c5875d5bc26683d80fc8a349dd3147d49b013c389f40496d1344cf09e030fa",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "23bb7ff0ecdd324aed1e5cf1a658cf634ad408b73490c8afe35efc0729ed3139",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "bdf30793963570b9cb2a62ee1a8db6871fec9983d72fdaea5f56a6bf39d9b461",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "07d1825b332746451f4181fa021c85dd81a55e3a7a6cc4c04a32799c6ac4e39c",
+        "status": "valid"
+      },
+      "sqlSha256": "f90dfb6a0614feca62ed8575820bada4a2c7823a308cdb8cbb33ac65f965cf2e",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "84dc45305612b24973648cad04fa44fe3357ebcdcbc184094f140482d350b35a",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "0ccf4e83d4c40a33ea7f79cd1c15d0b70ea75f10b81f66f314d2e5467b16de96",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "3aa79ed46317b9374687e2352e9ccc9ddd4c4ccc1b3f2fd58fd98b80d37f6dea",
+        "status": "valid"
+      },
+      "sqlSha256": "db980949b2a284caf1a79d14c60ba57b400624d08f43db94a11461064809920d",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "c927e35f5effed00ca166144825b14157bcfae836e47f74533bbec45a41d069e",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "fabb961db493fe74e05fa1938b57e2a12f0976f4a0ba9db86b5c7522cfee5544",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "569a2e6d84b65285b1e7d8d580107bb1212fa701dc2678f4c324b3e83e0be9ff",
+        "status": "valid"
+      },
+      "sqlSha256": "91bd35fbe3c77567118e53d127b46f1c38a39149099c02c8d36ef9b5f441c3ec",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9495593e29b50172de3b1af6320b99e513b46716b88f3542a8265f5d5b8529ad",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "0590c2b3f1c32269bc242af128f4b381f3f2af35435d576e743d0b63cb2883f5",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "2a93e32d2e166ec317089d6998bffb7cd1a314aa8bc68994e7ded7529be69e4e",
+        "status": "invalid"
+      },
+      "sqlSha256": "dd1fa1325248e54ec062b86c17f1e035fda47af3b0368df3cbfbb6dd4d71ce52",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "46bcda04c1734644092dbc8349b194f8df881b13be4d3c6342cbf771e3223001",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "92614078b22a1b6423e8b98b6b76f04eecd5abd0f21e65baf3b95b8ea9b46640",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "2a93e32d2e166ec317089d6998bffb7cd1a314aa8bc68994e7ded7529be69e4e",
+        "status": "invalid"
+      },
+      "sqlSha256": "7129464f41f78a8a1c5af5811ad96f12eda646e6c5b85e70e75e97f57ead081f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "14cc259146950edeac177023dc11ab76d1f8f19e25bad36d5aa511c131622d5d",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "1040ed90a0e6049124c752990101266de236fcd73cbbce95b23b2e7336a2c6fe",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "2843a0000769753916aca8c471681061cd32768bbf3a4782e1f5b6057787e8e3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7a0e7984ef4680824d294336d5a398ca3bb80c66bcc20333e9a037a25333714a",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "1040ed90a0e6049124c752990101266de236fcd73cbbce95b23b2e7336a2c6fe",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "1a496533908b20e385a43657961cf37e707efe4b57d17082aff404d8a3ffe5e3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "deac72b6c1b98c3c9078c52a895986e32be74b8a2c27d7790c5e4c8f61b14d12",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "8c678e45af9e03decb56d862b365094bc9a150e049180708e41125175e25e3e5",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "f8e1a34704bea95a6510a9f0e868d827271c8ddcf284fe422c6852dd5fd77b1a",
+        "status": "valid"
+      },
+      "sqlSha256": "5de2aed9dc6041f576768f3be02f786897f480715859ac6a8bd90c93c65acccd",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "5ef332ed19cfe85e8c9084fd0eda42abc53af4a1d58776eab6c8723d1f90547d",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "c450f0ef030c81dcc6ce3d8418a45bad84e617d5437355ba4a80b4a6e155ed85",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "ca4f63a2190989a280e60488272259ef93424b491e0798bcf8b71776c0137ff9",
+        "status": "invalid"
+      },
+      "sqlSha256": "0448e657f784bcc6946c9e3dc84bdeee86aad9877a7c6865cf868df43ab9a14f",
+      "sqlstate": "55000"
+    },
+    {
+      "canonicalSha256": "331d6ef955172471139be8e00e5dca6cdcd9b051365cf86e18eee5d3f26ff09b",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "92530ae97388b4dc401a149b93f6e5f0c4c596ae3eac0b34d035bf26eeb6e9bc",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "ca4f63a2190989a280e60488272259ef93424b491e0798bcf8b71776c0137ff9",
+        "status": "invalid"
+      },
+      "sqlSha256": "d23e6a2046acbcd7256d3175989d3692d94680c0b109899509fc7d1ef1066743",
+      "sqlstate": "55000"
+    },
+    {
+      "canonicalSha256": "b4ddc856a7f8127c2731122f69dc7626641c4a40053e345819f3413b69ba45ce",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "f798800f7f4ca8df211c8517e1873bbc738b4f53d9946b38214df45a830a3cbc",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "8c81535cd4b71cf8ee807115958e12ae3d67e40e3254eadaeaf3897c5ee8a0a3",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "11916b4ad21bf664b0086bc3061175ad0845a3c0f1c5b6d146aebc7d37b6f8da",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "6e325b46939194d9904dad6ad4dd9da6cdf6e84f2b3896067e1e83a28cbdff78",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "c06f324f2b013cc4d91d35fddfab8a15f157ac8d7751534c0d8c69b7eb43a3d0",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "36dfaa9c55e8e3c635ab7d5b6f4d6dbedd81bb43131c7fdeb24845cf77e797af",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "d45f86c1434a36ebf4fdbe394f2c3f02319bfa5eec3ea358508334fdd3ac44b9",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "f81a499c63c3c8d202d0c68bf4bf38957ecb4077f511f2f5276a03c6dc5f454f",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "9e8e0b4adc6da7679630f7f7ff0b4d563ebb1d8336bc988da76ae76105d734a0",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "4064a964b21dc183adab0d5a833011f8ad079b919c767effe3aac094ff533327",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "a79e158bd6ee5482274bc3d93ede3bf3f82fca66f0a480db77cc88e00b131c62",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "465975ddc7271cc78836f94b672633cc2bddde763444847aca0c378bb10080c0",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "2060f1e7bbeca6ed609f153a5c30555fb663e25d60ae80e211954e1ed28bedf7",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "59ca97100b41b3821d960375dc3fc83954b577c94cb5a937d6b31d0d7a5192f0",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3d82133c5b03b3700532d6658c67b858d93b366d9ae4d13ef8aa0f3d5ae307cf",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "cace5e80e572653c0866eea886262b3bd08199e6126e308b666e224ce2d1d5f7",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "66f3dc59e37df2a42838653085b5b3a9333a8ec85ebdeb08200d12b6331f3137",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "50d555d887b18162fb41c8eb426561fdad68af1776b9aa9300461fd37e90aeb8",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "2060f1e7bbeca6ed609f153a5c30555fb663e25d60ae80e211954e1ed28bedf7",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "d226975155ba5723797193e34f1dd5eba367f7742cc73a1dd284ab21062addac",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "8985ed9f2a59b9284b9c8a4a443e228efc8631312c59d68fe6241e5002f1118e",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "cace5e80e572653c0866eea886262b3bd08199e6126e308b666e224ce2d1d5f7",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "a6dacbe6201478bd5f6402e8f33eef16c767852b75f7160ecc5423e5deed3d31",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ef5e7a47c1ce0ef4bbf1b46daeca7596ef94d93be29fe5ceb40fb245ced6c655",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "f02df2cf54f4c8df0e73caabe63b21f09976021bddf14983e21c8e1ca9ef489c",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "unsupported",
+        "staticSha256": "6c285a1cdd5fc4c0cbffe0f9b4a0c0b26f51d60286dbb9775046d867a059aae6",
+        "status": "invalid"
+      },
+      "sqlSha256": "81de3fba9bf6aa80a46e2fe37d31684c46309ce138538cce5c2aa94dd707b7c4",
+      "sqlstate": "0A000"
+    },
+    {
+      "canonicalSha256": "03d673f86abf88eb50c0dfaa51007e7bdf359e9b4bba5570f189684abac769c4",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "b0ee62fea81021b37afbe2b8de0615512d4806b8f3d134236e21a7090b6047d3",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "917c427a301fb06d7cecd1c51213e0188487b66fdcae38ae45f2db1bc07157d8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "83c39f286be790f4eabe4578f0e74130389f1abc897654c3e111099d082d6847",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "543089c7917b7fbba3e53cae3140edc65962356ef0dc1e057350ab333605cc87",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "0ab5d0d1eecca36c25782ddab7ea0f975048853faa3175cb1179ab5db67a97fa",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "80a734107b46398979c08bae9e354eef3ee6ecac76ce4df9a977b60b7a293d01",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "d2165f8d4e8bc0206a35670471a2d8d68c32db94c717e20fa24968bfea635bc4",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "c5ba09cb2e8d21d6e2a5f85bf3bdf26206bd61d18294e91bc3b3bd88f9e751d0",
+        "status": "invalid"
+      },
+      "sqlSha256": "a86c6ab9e14995a919c213ed182448500a39a9672714c061e5939acdea4376ac",
+      "sqlstate": "3F000"
+    },
+    {
+      "canonicalSha256": "caa93c83bd4816b7923837027ea73d04c6b03c5a57d5b02aaf6a1b34acd2047b",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "4e961b6536755991661241739e9853c73227936fb9ecdb5e2c199f1027688404",
+        "status": "invalid"
+      },
+      "fresh": {
+        "prior": "invalid",
+        "staticSha256": "4388569ac1a75b807eb0dffb6852440f91c7ac0a2fd8995adfeb2f3693f14d86",
+        "status": "invalid"
+      },
+      "sqlSha256": "e5ec688b9833953a9e4bb61d18011e23f2a58d79df06dbec3470036b264c5b5c",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "1f3ddae8d36d02ee381bd13e9c9db88fb5ac1edd30945a0639e51b141ea08ce7",
+      "compact": {
+        "prior": "unsupported",
+        "staticSha256": "d236c59c29e30ed469e8e70bdc96d30e47d6596272ccd2f2902952e7f53f9a0f",
+        "status": "valid"
+      },
+      "fresh": {
+        "prior": "valid",
+        "staticSha256": "03dc028225f423b49a7cc1ee962971d59e0d9d245d2941bc75bddb89d0f9483b",
+        "status": "valid"
+      },
+      "sqlSha256": "cf6ece004ef99edb002852c8dc13ee51764126515e98f2c439a128761303b571",
+      "sqlstate": "00000"
+    }
+  ],
+  "resolved": {
+    "compact": {
+      "crossDatabase": 1,
+      "destination": 1,
+      "lookup": 15,
+      "rename": 5,
+      "skipped": 10
+    },
+    "fresh": {
+      "crossDatabase": 1,
+      "destination": 1,
+      "membership": 1,
+      "rename": 5
+    }
+  },
+  "serverVersion": 160015,
+  "suppliedReports": [
+    "65c9089a066a616ed1fb57b1f5b50dbbae15e9f9d742c8b75dc537611e312005",
+    "6dc1e209badbc3e6c647c6324d0cc536f046896e7a9bb1f983fec107e0a84ddb"
+  ]
+}

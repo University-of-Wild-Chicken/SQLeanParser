@@ -1,6 +1,6 @@
 import SQLean.TypeModifierContract.Checker
 import SQLean.SchemaElementContract.Checker
-import SQLean.SessionGucContract.Checker
+import SQLean.UtilityAccess
 import SQLean.AdvancedParser
 import SQLean.AssertionContract
 import SQLean.PostgresGrammar
@@ -13,7 +13,8 @@ import SQLean.CatalogStatementContract.Checker
 import SQLean.CatalogStatementContract.Rows
 import SQLean.DDLContract.Checker
 import SQLean.TransactionControl.Checker
-import SQLean.CursorContract.Checker
+import SQLean.CursorContract.Session
+import SQLean.CursorContract.ScanJson
 import SQLean.IndexContract.Checker
 import SQLean.IndexDefinitionContract.Checker
 import SQLean.CallContract.Checker
@@ -47,6 +48,7 @@ import SQLean.RelationSettingsContract.Checker
 import SQLean.RenameContract.Checker
 import SQLean.RoutineDropContract.Checker
 import SQLean.ObjectDropContract.Checker
+import SQLean.ObjectDropContract.EffectJson
 import SQLean.CatalogObjectContract.Checker
 import SQLean.SchemaMoveContract.Checker
 import SQLean.ObjectOwnerContract.Checker
@@ -68,6 +70,7 @@ import SQLean.TablespaceContract.Checker
 import SQLean.CommentContract.Checker
 import SQLean.DefaultPrivilegeContract.CreationChecker
 import SQLean.SequenceContract.Checker
+import SQLean.SequenceContract.Creation
 import SQLean.DatabaseContract.Checker
 import SQLean.SystemConfigContract.Checker
 import SQLean.DDLContract.TableStorage
@@ -142,6 +145,7 @@ structure Context where
   viewDefinitions : Option ViewDefinitionContract.State := none
   transactionControl : Option TransactionControlContract.State := none
   cursorState : Option CursorContract.State := none
+  cursorPortals : Option CursorContract.Portals.Inventory := none
   indexState : Option IndexContract.State := none
   indexLayout : Option IndexDefinitionContract.Layout := none
   routineRegistry : Option CallContract.Registry := none
@@ -297,7 +301,7 @@ private def analyzeQuery (ctx : Context) (q : Advanced.Query) (fuel : Nat) :
         if let .ok c := CTERowsContract.check ctx.profile ctx.catalog ctx.parameters ctx.typeCatalog q fuel then return .cteRows c
         throw f
   | none => pure ()
-  match checkQuery ctx.profile ctx.catalog ctx.parameters q fuel with
+  match SelectContract.checkQuery ctx.profile ctx.catalog ctx.parameters q fuel with
   | .ok cert => return .ordinary cert
   | .error (.unsupported d) =>
     if ["aggregate","group_by"].contains d.code then
@@ -499,8 +503,37 @@ private def checkTypeEvidence (ctx : Context) (c : TypeDefinition) (fuel : Nat) 
   | some cmd,some s => BaseTypeContract.check (some s) cmd fuel
   | none,_ | some _,none => TypeDefinitionContract.check ctx.typeDefinitionState c fuel
 
+private def compactSequence (ctx : Context) : Bool :=
+  ctx.catalog.isEmpty && ctx.schemaEnvironment.isNone && ctx.roleCatalog.isNone &&
+    ctx.typeCatalog.isNone && ctx.sequenceState.isNone && ctx.defaultPrivilegeState.isNone &&
+    ctx.privileges.isNone && ctx.tableNamespace.isNone && ctx.tableStorage.isNone &&
+    ctx.indexState.isNone && ctx.transactionControl.isNone
+
+/-- Only the full certificate determines a concrete successor. In an
+empty context the caller can specialize the conditional plan using
+`SequenceContract.Creation.Plan.transition_iff`. -/
+inductive SequenceEvidence (ctx : Context) (cmd : SequenceDDL) where
+  | catalog (proof : DefaultPrivilegeContract.SequenceEvidence ctx.catalog ctx.schemaEnvironment
+      ctx.roleCatalog ctx.typeCatalog ctx.sequenceState ctx.defaultPrivilegeState ctx.privileges cmd)
+  | conditional (empty : compactSequence ctx = true) (plan : SequenceContract.Creation.Plan cmd)
+
+private def checkSequence (ctx : Context) (cmd : SequenceDDL) (fuel : Nat) :
+    Except Failure (SequenceEvidence ctx cmd) := do
+  if !ctx.parameters.isEmpty then throw (unsupported "sequence.parameters" "Sequence DDL has no query parameters")
+  if ctx.transactionState != .idle then
+    throw (unsupported "sequence.transaction" "Sequence transitions describe an autocommit session")
+  match DefaultPrivilegeContract.checkSequence ctx.catalog ctx.schemaEnvironment ctx.roleCatalog
+      ctx.typeCatalog ctx.sequenceState ctx.defaultPrivilegeState ctx.privileges cmd fuel with
+  | .ok cert => return .catalog cert
+  | .error (.unsupported d) =>
+    if d.code == "sequence.catalog" then
+      if h : compactSequence ctx then
+        if let some plan := SequenceContract.Creation.inspect? cmd then return .conditional h plan
+    throw (.unsupported d)
+  | .error failure => throw failure
+
 private def settingsEvidence (legacy : GucContract.State) (cmd : GucCommand) : Option SessionGucContract.State → Type
-  | none => GucContract.Certificate legacy cmd
+  | none => GucContract.Certificate legacy cmd ⊕ SessionGucContract.Identity.Named cmd
   | some s => SessionGucContract.Certificate s cmd
 
 private def checkSettings (ctx : Context) (cmd : GucCommand) (fuel : Nat) :
@@ -508,7 +541,13 @@ private def checkSettings (ctx : Context) (cmd : GucCommand) (fuel : Nat) :
   | some s => SessionGucContract.check s cmd fuel
   | none =>
     if ctx.transactionState != .idle then .error (unsupported "guc_transaction" "Expected an idle autocommit session")
-    else GucContract.check ctx.gucState cmd fuel
+    else match GucContract.check ctx.gucState cmd fuel with
+      | .ok c => .ok (.inl c)
+      | .error (.unsupported d) =>
+        match SessionGucContract.Identity.namedAssignment? cmd with
+        | some named => if ctx.gucState.autocommit then .ok (.inr named) else .error (.unsupported d)
+        | none => .error (.unsupported d)
+      | .error e => .error e
 
 private def tableRemovalEvidence (ctx : Context) (n : Name) (g k : Bool) : Option ObjectDropContract.State → Type
   | none => DDLContract.Certificate ctx.profile ctx.catalog ctx.parameters (.dropTable n g k)
@@ -555,11 +594,11 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) (spelling : Option Stri
   match stmt with
   | .guc c => settingsEvidence ctx.gucState c ctx.sessionSettings
   | .transactionControl c => TransactionControlContract.Certificate ctx.catalog ctx.transactionControl c
-  | .cursor c => CursorContract.Certificate ctx.profile ctx.catalog ctx.parameters ctx.cursorState c
+  | .cursor c => CursorContract.Scan.Evidence ctx.profile ctx.catalog ctx.parameters ctx.cursorState ctx.cursorPortals c
   | .indexDefinition c => IndexDefinitionContract.Certificate ctx.profile ctx.catalog ctx.indexState ctx.indexLayout c
   | .createIndex c => IndexContract.Certificate ctx.profile ctx.catalog ctx.indexState c
   | .dropRoutine c => legacyRemovalEvidence ctx c ctx.routineDropState
-  | .objectRemoval c => ObjectDropContract.Certificate ctx.objectDropState c
+  | .objectRemoval c => ObjectDropContract.Effect.Evidence c ctx.catalog ctx.typeCatalog ctx.objectDropState
   | .routineRemoval c => RoutineDropContract.Registered ctx.routineDropState c
   | .procedureCall c => CallContract.Certificate ctx.profile ctx.catalog ctx.parameters ctx.routineRegistry c
   | .createTrigger c => TriggerContract.Certificate ctx.profile ctx.catalog ctx.triggerState c
@@ -590,8 +629,7 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) (spelling : Option Stri
   | .tablespaceDDL c => TablespaceContract.Certificate ctx.schemaEnvironment ctx.roleCatalog ctx.tablespaceState c
   | .commentOn c => CommentContract.Certificate ctx.schemaEnvironment ctx.roleCatalog ctx.commentState c
   | .defaultPrivileges c => DefaultPrivilegeContract.Certificate ctx.schemaEnvironment ctx.roleCatalog ctx.defaultPrivilegeState ctx.sequenceState c
-  | .sequenceDDL c => DefaultPrivilegeContract.SequenceEvidence ctx.catalog ctx.schemaEnvironment ctx.roleCatalog ctx.typeCatalog
-      ctx.sequenceState ctx.defaultPrivilegeState ctx.privileges c
+  | .sequenceDDL c => SequenceEvidence ctx c
   | .databaseDDL c => DatabaseContract.Certificate ctx.schemaEnvironment ctx.roleCatalog c ctx.databaseMove
   | .systemConfig c => SystemConfigContract.Certificate ctx.systemConfig (MaintenanceContract.phase ctx.transactionState) c
   | .statistics c => StatisticsContract.Certificate ctx.profile ctx.catalog ctx.privileges ctx.statisticsState c
@@ -652,13 +690,31 @@ private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
     if !ctx.parameters.isEmpty then .error (unsupported "guc_parameters" "GUC commands have no parameters")
     else checkSettings ctx c fuel ctx.sessionSettings
   | .transactionControl c => TransactionControlContract.check ctx.catalog ctx.transactionControl c fuel
-  | .cursor c => CursorContract.check ctx.profile ctx.catalog ctx.parameters ctx.cursorState c fuel
+  | .cursor c =>
+    if (ctx.transactionState matches .failed _) || ctx.transactionControl.any (·.transaction == .failed) ||
+        ctx.sessionSettings.any (·.phase == "failed") then
+      .error (invalid "postgresql.25P02" "Aborted transaction requires rollback")
+    else if ctx.cursorState.isNone && ctx.cursorPortals.isNone && ctx.transactionState == .idle && fuel != 0 &&
+        ((ctx.sessionSettings.isNone && ctx.transactionControl.any (fun s =>
+            s.transaction == .idle && TransactionControlContract.consistent ctx.catalog s)) ||
+          (ctx.transactionControl.isNone && ctx.sessionSettings.any (fun s =>
+            s.phase == "idle" && !s.recovery && SessionGucContract.legal s))) &&
+        (CursorContract.Session.needsBlock? ctx.profile ctx.catalog ctx.parameters fuel c).isSome then
+      .error (invalid "postgresql.25P01" "A non-holdable cursor requires a transaction block")
+    else CursorContract.Scan.check ctx.profile ctx.catalog ctx.parameters ctx.cursorState ctx.cursorPortals c fuel
   | .indexDefinition c => IndexDefinitionContract.check ctx.profile ctx.catalog ctx.indexState ctx.indexLayout c fuel
   | .createIndex c => IndexContract.check ctx.profile ctx.catalog ctx.indexState c fuel
   | .dropRoutine c => legacyRemoval ctx c fuel ctx.routineDropState
   | .objectRemoval c =>
-    if ctx.parameters.isEmpty then ObjectDropContract.check ctx.objectDropState c fuel
-    else .error (unsupported "object_drop.parameters" "DROP has no parameter slots")
+    if !ctx.parameters.isEmpty then .error (unsupported "object_drop.parameters" "DROP has no parameter slots")
+    else if ctx.objectDropState.isNone && ctx.sessionSettings.any
+        (fun s => (ObjectDropContract.blockedIndex? s c).isSome) then
+      .error (.invalid ObjectDropContract.blockError)
+    else ObjectDropContract.Effect.check c ctx.catalog fuel
+      (ctx.objectOwners.isNone && ctx.renameState.isNone &&
+       ctx.catalogObjects.isNone && ctx.routineDropState.isNone &&
+       ctx.tableNamespace.isNone && ctx.sessionSettings.isNone && ctx.transactionControl.isNone &&
+       ctx.transactionState == .idle) ctx.typeCatalog ctx.objectDropState
   | .routineRemoval c =>
     if ctx.parameters.isEmpty then RoutineDropContract.checkRegistered ctx.routineDropState c fuel
     else .error (unsupported "routine_drop.parameters" "DROP has no parameter slots")
@@ -746,11 +802,7 @@ private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
   | .defaultPrivileges c =>
     if !ctx.parameters.isEmpty then .error (unsupported "default_privileges.parameters" "Default privilege DDL has no parameters")
     else DefaultPrivilegeContract.check ctx.schemaEnvironment ctx.roleCatalog ctx.defaultPrivilegeState ctx.sequenceState c fuel
-  | .sequenceDDL c =>
-    if !ctx.parameters.isEmpty then .error (unsupported "sequence.parameters" "Sequence DDL has no query parameters")
-    else if ctx.transactionState != .idle then .error (unsupported "sequence.transaction" "Sequence transitions describe an autocommit session")
-    else DefaultPrivilegeContract.checkSequence ctx.catalog ctx.schemaEnvironment ctx.roleCatalog ctx.typeCatalog
-      ctx.sequenceState ctx.defaultPrivilegeState ctx.privileges c fuel
+  | .sequenceDDL c => checkSequence ctx c fuel
   | .databaseDDL c =>
     if !ctx.parameters.isEmpty then .error (unsupported "database.parameters" "Database DDL has no parameters")
     else if ctx.transactionState != .idle then .error (unsupported "database.transaction" "This database profile checks standalone statements")
@@ -877,6 +929,7 @@ private def checkAt (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat) (sp
   if fuel = 0 then .error exhausted
   else if let some code := rawDefinitionError stmt then
     .error (invalid ("postgresql." ++ code) "PostgreSQL rejects this definition during raw parsing")
+  else if UtilityAccess.denied ctx.sessionSettings stmt then .error UtilityAccess.failure
   else if ctx.tableStorage.any (fun st => DDLContract.TableStorage.blocksPlainContract st stmt) then
     .error DDLContract.TableStorage.plainDiagnostic
   else analyze ctx fuel spelling stmt
@@ -884,6 +937,14 @@ private def checkAt (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat) (sp
 def check (ctx : Context) (stmt : Advanced.Statement) (fuel : Nat := 1024) :
     Except Failure (Evidence ctx stmt) :=
   checkAt ctx stmt fuel none
+
+/-- No catalog completion can supply a public statement certificate via
+this checker when the transaction blocks the command. -/
+theorem read_only_rejected {ctx : Context} (binding : ctx.sessionSettings = some s)
+    (refusal : UtilityAccess.Refusal s cmd) (fuel : Nat) (proof : Evidence ctx cmd) :
+    check ctx cmd fuel ≠ .ok proof := by
+  have denied := UtilityAccess.denied_iff.mpr ⟨s,binding,refusal⟩
+  cases h : rawDefinitionError cmd <;> by_cases f : fuel = 0 <;> simp [check,checkAt,f,h,denied]
 
 inductive Error where
   | parse (diagnostic : ParseError)
@@ -909,6 +970,8 @@ def parse (ctx : Context) (source : String) (fuel : Nat := 1024) : Except Error 
   match parsed : Advanced.parse source with
   | .error e => throw (.parse e)
   | .ok (.routine r) =>
+    if UtilityAccess.denied ctx.sessionSettings (.routine r) && (rawDefinitionError (.routine r)).isNone then
+      throw (.contract UtilityAccess.failure)
     if PostgresScript.PLDefinition.plRegistrationApplies ctx.languageRoutines r then
       let registration ← (PostgresScript.PLDefinition.registerPL source r ctx.languageRoutines ctx.parameters fuel parsed).mapError Error.contract
       return ⟨.routine r, parsed, .registeredPL registration⟩

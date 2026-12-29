@@ -35,3 +35,18 @@ DROP removes local objects owned by the selected roles. RESTRICT rejects a selec
 For every role in `clearRoles`, the caller attests that this inventory covers the operation's affected ownership, grant and dependency rows. The projection omits role-grantor dependencies, policies, default ACLs, other object classes, foreign and inherited tables, and dependents beyond schema containment and automatic implementation objects. Objects in other databases stay outside the local deletion set. Locks, event triggers, concurrent changes and successful commit are external. A missing clearance yields `ownership.dependencies`.
 
 The native gate compares both spellings of each command to PostgreSQL 16, including real `pg_class`, `pg_attribute`, `pg_namespace`, `pg_database` and `pg_tablespace` rows and their expanded ACLs. It also reparses the unchanged statements from the pinned engine regressions. [Native comparison](../scripts/check_ownership_cli.py) · [Lean tests](../Tests/Ownership.lean)
+
+## Table-only ownership checks
+
+The `bulk-ownership-prerequisites` report retains source role order,
+repeated roles, the recipient and CASCADE. Its
+[necessary conditions](../SQLean/OwnershipContract/Prerequisites.lean)
+require authorization, unpinned sources and dependency clearance.
+REASSIGN also checks recipient privileges and object classes. DROP
+requires containment and ACL checks for the surviving objects.
+
+The [registration replay](../scripts/check_utility_registration_pairs_cli.py)
+covers nine generated pairs in 19 registered comparisons. The fixtures
+separate a local owner, a pinned bootstrap role and a session acting as
+its own recipient. All nine remain open with only table metadata. Each
+has both a success and a failure under the registered inventories.

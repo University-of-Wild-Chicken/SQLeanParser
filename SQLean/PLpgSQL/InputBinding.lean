@@ -92,7 +92,7 @@ def model (h : Header bad) (oid : Nat) (row : Bool) : State :=
   let extra : TypeBinding := ⟨oid,"public",h.plan.target,true,true,none,some row⟩
   {bad.initial with types := extra :: bad.initial.types, closedTypes := false}
 
-private def header? (bad : Rejected source r) : Option (Header bad) := do
+def header? (bad : Rejected source r) : Option (Header bad) := do
   match pattern : plan? bad.initial bad.decl with
   | none => none
   | some p =>

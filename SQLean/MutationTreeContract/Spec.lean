@@ -17,16 +17,66 @@ def assignedName (target : MutationColumnTarget) : Option Name := do
   guard target.steps.isEmpty
   return target.name
 
+/-- No inner range table, unknown constants, aggregates or set-returning
+calls. These expressions keep their input scope and type in a single
+SELECT list. In particular, a string literal or NULL could acquire text
+type in a subquery before assignment coercion. -/
+private def projectionExpr : Advanced.Expr → Bool
+  | .literal (.int _) | .literal (.bool _) | .column .. => true
+  | .binary op left right =>
+    (op matches .add | .sub | .mul | .div | .mod) && projectionExpr left && projectionExpr right
+  | _ => false
+
+/-- A row supplies simultaneous assignment expressions. A SELECT without
+range, filters, grouping or pagination supplies one row for this fragment. -/
+def assignmentValues : Advanced.Expr → Option (List Advanced.Expr)
+  | .row values => do
+    guard (!values.any (fun e => e matches .pgScalar (.recordStar _) _))
+    return values
+  | .scalarQuery q => do
+    let ⟨.select ⟨items,none,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ := q | none
+    items.mapM fun
+      | .expression e _ => if projectionExpr e then some e else none
+      | _ => none
+  | _ => none
+
+def wrongWidth : MutationSet → Bool
+  | .multiple targets source => (assignmentValues source).any (fun xs => targets.length != xs.length)
+  | _ => false
+
 private def expandSet : MutationSet → Option (List Advanced.Assignment)
   | .single target value => do return [⟨← assignedName target,value⟩]
-  | .multiple targets (.row values) => do
+  | .multiple targets rhs => do
+    let values ← assignmentValues rhs
     guard (targets.length == values.length)
-    guard (!values.any (fun e => e matches .pgScalar (.recordStar _) _))
     (targets.zip values).mapM fun (t,v) => do return ⟨← assignedName t,v⟩
-  | _ => none
 
 def assignments (xs : List MutationSet) : Option (List Advanced.Assignment) := do
   return (← xs.mapM expandSet).flatten
+
+private theorem wrongWidth_none {x : MutationSet} (h : wrongWidth x = true) : expandSet x = none := by
+  cases x with
+  | single => contradiction
+  | multiple targets source =>
+    cases w : assignmentValues source with
+    | none => simp [wrongWidth, w] at h
+    | some values =>
+      simp [wrongWidth, w] at h
+      simp [expandSet, w, h, guard]
+
+theorem assignments_wrongWidth {xs : List MutationSet} (h : xs.any wrongWidth = true) :
+    assignments xs = none := by
+  have missing : xs.mapM expandSet = none := by
+    induction xs with
+    | nil => contradiction
+    | cons x xs ih =>
+      simp only [List.any_cons, Bool.or_eq_true] at h
+      cases h with
+      | inl first => simp [List.mapM_cons, wrongWidth_none first]
+      | inr later =>
+        rw [List.mapM_cons, ih later]
+        cases expandSet x <;> rfl
+  simp [assignments, missing]
 
 def filterExpr (source : Option From) : Option MutationFilter → Option (Option Advanced.Expr)
   | none => some none

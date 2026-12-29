@@ -1,0 +1,746 @@
+{
+  "binarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "controls": [
+    {
+      "canonical": "SELECT \"abs\"('bad'), \"abs\"(2);",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.22P02",
+          "message": "An unknown string is invalid for the selected argument type"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "failed-argument",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "22P02"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs('bad'), abs(2)"
+    },
+    {
+      "canonical": "SELECT \"abs\"(1), (\"abs\"(1) + \"abs\"(2));",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No stock operator accepts the two selected result types"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "failed-operator",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42883"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(1), abs(1)+abs(2)"
+    },
+    {
+      "canonical": "SELECT \"power\"(\"abs\"(1), 2) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "int32"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "boolean",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "power",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "multi-argument",
+      "postgresql": {
+        "columns": [
+          [
+            "v",
+            23
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT power(abs(1), 2) AS v"
+    },
+    {
+      "canonical": "SELECT \"abs\"(1) AS \"v\" ORDER BY \"v\" ASC;",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "order",
+      "postgresql": {
+        "columns": [
+          [
+            "v",
+            16
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(1) AS v ORDER BY v"
+    },
+    {
+      "canonical": "SELECT \"abs\"(\"x\") AS \"v\" FROM (VALUES (1)) AS \"source\"(\"x\");",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "column",
+      "postgresql": {
+        "columns": [
+          [
+            "v",
+            16
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(x) AS v FROM (VALUES (1)) AS source(x)"
+    },
+    {
+      "canonical": "SELECT \"abs\"(1) AS \"v\" WHERE \"abs\"(1);",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "filter",
+      "postgresql": {
+        "columns": [
+          [
+            "v",
+            16
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(1) AS v WHERE abs(1)"
+    },
+    {
+      "canonical": "SELECT (\"abs\"(1) + \"length\"(2)) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No stock operator accepts the two selected result types"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "length",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "wrong-kinds",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42883"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(1) + length(2) AS v"
+    },
+    {
+      "canonical": "SELECT CAST(\"abs\"(1) AS TEXT), CAST(\"abs\"(2) AS TEXT);",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          "default",
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "abs",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "abs",
+            "nullable": true,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "output-cast",
+      "postgresql": {
+        "columns": [
+          [
+            "abs",
+            25
+          ],
+          [
+            "abs",
+            25
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(1)::text, abs(2)::text"
+    },
+    {
+      "canonical": "SELECT COALESCE(\"abs\"(1), \"abs\"(2)) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "coalesce",
+      "postgresql": {
+        "columns": [
+          [
+            "v",
+            16
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT COALESCE(abs(1), abs(2)) AS v"
+    },
+    {
+      "canonical": "SELECT (CASE WHEN TRUE THEN \"abs\"(1) ELSE \"abs\"(2) END) AS \"v\";",
+      "contract": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external."
+        ],
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "v",
+            "nullable": true,
+            "type": "bool"
+          }
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "valid",
+        "typePrecision": "exact",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "case",
+      "postgresql": {
+        "columns": [
+          [
+            "v",
+            16
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT CASE WHEN true THEN abs(1) ELSE abs(2) END AS v"
+    }
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "schema": {
+    "routineRegistry": {
+      "definitions": [
+        "CREATE FUNCTION public.abs(integer) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$",
+        "CREATE FUNCTION public.length(boolean) RETURNS integer LANGUAGE SQL AS $$SELECT 20$$",
+        "CREATE FUNCTION public.length(integer) RETURNS integer LANGUAGE SQL AS $$SELECT 21$$",
+        "CREATE FUNCTION public.lower(text) RETURNS text LANGUAGE SQL AS $$SELECT 'ok'::text$$",
+        "CREATE FUNCTION public.power(boolean,integer) RETURNS integer LANGUAGE SQL AS $$SELECT 1$$"
+      ],
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    },
+    "tables": []
+  },
+  "serverVersion": 160015
+}

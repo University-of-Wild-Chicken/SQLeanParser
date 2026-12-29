@@ -1,0 +1,58 @@
+{
+  "assuranceChecks": 360,
+  "binarySha256": "8252f2ee80556a7c7453bde6d14423fe7169d97877165b15d8b2d95896fe6f1f",
+  "corrections": [
+    {
+      "after": "22003",
+      "before": "22P02",
+      "sql": "SELECT '1e1073741824bad'::numeric AS v"
+    },
+    {
+      "after": "22003",
+      "before": "22P02",
+      "sql": "SELECT '1e-1073741824bad'::numeric AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22P02",
+      "sql": "SELECT '\u000b99'::numeric AS v"
+    },
+    {
+      "after": "00000",
+      "before": "22P02",
+      "sql": "SELECT '\f0x8'::numeric AS v"
+    }
+  ],
+  "driverSha256": "5e5c50fbcf9b92456734075df27090f6991d812e1352474f2e052ba3b2ef3870",
+  "executableSha256": "6c39fa169ff466bcf794a10dc437b3da45973a432ff3e0c023474e128a348ea3",
+  "helperSha256": "f95496d9fb7c2f4c2fc385bc5721c529c0e44f4e5be21eee9f8f0ee5a65996da",
+  "nativeParseAttempts": 3120,
+  "nativeSha256": "f6c717e9e4acd2c9763940b262f54a51cd1acabe46728c2c077d9ea8728ceb74",
+  "pairs": 1560,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+  "priorReportsSha256": "9bdc06a1598c290a9d599298b6f1bae4cc0f090fde001ec38a967acc4bdb6642",
+  "reportsSha256": "95c2bda3b982a336a0839e4a0575ec2f2331f26c9d8e49015177bfbf50156846",
+  "serverVersion": 160015,
+  "sourcesSha256": "793c677b0ece8839d0c7ba3d358548da6913d8f76d28d88f7923ac6474733a15",
+  "states": {
+    "numeric/00000": 96,
+    "numeric/22003": 32,
+    "numeric/22P02": 150,
+    "nummultirange/00000": 201,
+    "nummultirange/22000": 78,
+    "nummultirange/22003": 63,
+    "nummultirange/22P02": 299,
+    "numrange/00000": 201,
+    "numrange/22000": 77,
+    "numrange/22003": 61,
+    "numrange/22P02": 302
+  },
+  "transitionsPerProfile": {
+    "22P02/00000": 2,
+    "22P02/22003": 2,
+    "unchanged": 36,
+    "unsupported/invalid": 1047,
+    "unsupported/valid": 473
+  }
+}

@@ -1,3 +1,4 @@
+import SQLean.SchemaMoveContract.PrerequisiteJson
 import SQLean.StatementContract
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
@@ -5,6 +6,11 @@ import Tests.Support
 
 namespace SQLean.Tests
 open Advanced SchemaMoveContract
+
+example (r : Prerequisites.Report source cmd) (cert : Certificate state cmd) :
+    Destination cert.before cmd cert.destination := (r.required cert).2.1
+example (cert : Certificate state cmd) : cmd.destination ≠ "pg_temp" :=
+  (destination_required cert).1
 
 private def row (cat : String) (id : Nat) (name : Name) (schema : Option Name) : ObjectOwnerContract.Object where
   catalog := cat

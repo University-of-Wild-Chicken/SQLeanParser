@@ -1,0 +1,1158 @@
+{
+  "assuranceChecks": 272,
+  "binarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "contexts": 68,
+  "driverSha256": "6b416207f95848b53e630050f7f3b8cedde6c74c9b43f2d28ec1dcec5152fe6c",
+  "nativeChecks": 136,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "priorDeferred": 68,
+  "profiles": {
+    "implicit": {
+      "nativeSha256": "9fb8f5b50367611ebc9ad5b0f982939684573cf07a86c4959c40f8005dbcd610",
+      "priorReportsSha256": "e993ae9e7e6da1fe474a53553d502cec00a83ae6b9c19afabfb368cad2dd814a",
+      "queries": {
+        "bigint": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "bigint"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "bigint",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1396,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "bigint",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "duplicate": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "int32",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "marked": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": true
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "int32",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "mixed": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "int32",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "nested": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "nestedLabel": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "length",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "pathSum": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "repeatedLabel": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "abs",
+              "int32",
+              null
+            ],
+            [
+              "abs",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "sum": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "triple": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "int32",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ],
+            [
+              "c",
+              "text",
+              "default"
+            ]
+          ]
+        ],
+        "values": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "valuesLabel": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "abs",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "valuesText": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "text",
+              "default"
+            ]
+          ]
+        ]
+      },
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ]
+    },
+    "publicFirst": {
+      "nativeSha256": "eda3c9391878977700cfcabefd8d076a7337075718f39f2c012ad3d9064f90b2",
+      "priorReportsSha256": "e993ae9e7e6da1fe474a53553d502cec00a83ae6b9c19afabfb368cad2dd814a",
+      "queries": {
+        "bigint": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "bigint"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "bigint",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": 1396,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "bigint",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "duplicate": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "bool",
+              null
+            ],
+            [
+              "b",
+              "bool",
+              null
+            ]
+          ]
+        ],
+        "marked": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": true
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "bool",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "mixed": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "bool",
+              null
+            ],
+            [
+              "b",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "nested": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "nestedLabel": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "length",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "pathSum": [
+          "42883",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          []
+        ],
+        "repeatedLabel": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "abs",
+              "bool",
+              null
+            ],
+            [
+              "abs",
+              "bool",
+              null
+            ]
+          ]
+        ],
+        "sum": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "int32",
+              null
+            ]
+          ]
+        ],
+        "triple": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "a",
+              "int32",
+              null
+            ],
+            [
+              "b",
+              "bool",
+              null
+            ],
+            [
+              "c",
+              "text",
+              "default"
+            ]
+          ]
+        ],
+        "values": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "bool",
+              null
+            ]
+          ]
+        ],
+        "valuesLabel": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "abs",
+              "bool",
+              null
+            ]
+          ]
+        ],
+        "valuesText": [
+          "00000",
+          [
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          [
+            [
+              "v",
+              "text",
+              "default"
+            ]
+          ]
+        ]
+      },
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    }
+  },
+  "programs": 34,
+  "reportsSha256": "7b70f97bf3c7950e5ac4c00462e0751fec32f33e09164178afb38669b0da893c",
+  "resolvedInvalid": 8,
+  "resolvedValid": 60,
+  "serverVersion": 160015,
+  "sourcesSha256": "d33e0e4f76432d3273c0dd8ad1b36073516c2ca664c5b0e6309c03f572de9329",
+  "stages": {
+    "do/00000": 5,
+    "do/42883": 1,
+    "plpgsql-function/00000": 5,
+    "plpgsql-function/42883": 1,
+    "plpgsql-procedure/00000": 5,
+    "plpgsql-procedure/42883": 1,
+    "select/00000": 25,
+    "select/42883": 1,
+    "sql-atomic-procedure/00000": 5,
+    "sql-atomic-procedure/42883": 1,
+    "sql-procedure/00000": 5,
+    "sql-procedure/42883": 1,
+    "sql-return/00000": 5,
+    "sql-return/42883": 1,
+    "sql-string/00000": 5,
+    "sql-string/42883": 1
+  },
+  "states": {
+    "00000": 60,
+    "42883": 8
+  },
+  "syntaxSha256": "8b0e6e623b8996a48864b947bdf4eca6cb894581b271cc92f19abae55d24e4e9",
+  "typedChecks": 136
+}

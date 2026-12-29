@@ -62,9 +62,16 @@ private def targets (p : Signature) (arity : Nat) : Option (List Nat) := do
   guard (arity ≤ p.inputs.length)
   return p.inputs.take arity
 
-private def resolve (path : List Name) (args : List Advanced.Expr) : Option Signature := do
+/-- Positional candidates include functions whose defaults or variadic
+tail cover this arity. The inventory generator rules out competition from
+unmodeled pg_proc entries before selecting its representable rows. -/
+def candidates (name : Name) (arity : Nat) : List Signature :=
+  signatures.filter fun p => p.name == name && (targets p arity).isSome
+
+/-- Unique stock candidate with all positional arguments checked. -/
+def resolve (path : List Name) (args : List Advanced.Expr) : Option Signature := do
   let name ← builtinName path
-  let [p] := signatures.filter (fun p => p.name == name && (targets p args.length).isSome) | none
+  let [p] := candidates name args.length | none
   let types ← targets p args.length
   guard (types.length == args.length && (args.zip types).all fun (e,t) => fits e t)
   return p

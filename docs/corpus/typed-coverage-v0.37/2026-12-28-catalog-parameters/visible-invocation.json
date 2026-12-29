@@ -1,0 +1,33 @@
+{
+  "assuranceChecks": 736,
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "boundaryControls": 14,
+  "decisionsSha256": "f69770ce3a99f70074dd46dec5a4c8e87e83e1b2e897d1f04a1545ce419bb7eb",
+  "declarations": 29,
+  "driverSha256": "6c3c632ea60fc42209b299b3ec01e8ee49c7e2a9849babfefb7192b1452e3fa1",
+  "inputsSha256": "e4422255341a48d70c9e8ab1a731b89e1efea2b3b331edf496dd4b2ced48bf3f",
+  "nativeCalls": 170,
+  "nativeOutcomes": {
+    "00000": 80,
+    "42804": 1,
+    "42883": 1,
+    "42P01": 3
+  },
+  "nativeSha256": "7dc76b3b61c891c1e9cd01aadf5af084cd27cd896f8d1b9ea3eccfcdc62e13d4",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8a8a5cdbcd380c96498a50305ced61648531d22129bdb8c0488294d0213491ef",
+  "priorPendingSha256": "8a2de01121600ea18df6b3cb0d482022e2284f86c3cf4387a05003f1bf387391",
+  "resolved": {
+    "mixed": 3,
+    "one": 29,
+    "repeated": 36
+  },
+  "retained": {
+    "multipleBodyFailures": 2,
+    "namedTarget": 1,
+    "plpgsql": 2,
+    "variadic": 12
+  },
+  "richerDeferrals": 170,
+  "serverVersion": 160015
+}

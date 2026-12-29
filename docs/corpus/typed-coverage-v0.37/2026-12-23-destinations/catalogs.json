@@ -1,0 +1,1590 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "byStatement": {
+    "AlterCollationStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "AlterDatabaseSetStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "AlterDatabaseStmt": {
+      "both.unsupported": 3,
+      "namespacesAndRoutines.unsupported": 3,
+      "routines.unsupported": 3,
+      "types.unsupported": 3
+    },
+    "AlterDefaultPrivilegesStmt": {
+      "both.unsupported": 26,
+      "namespacesAndRoutines.unsupported": 26,
+      "routines.unsupported": 26,
+      "types.unsupported": 26
+    },
+    "AlterDomainStmt": {
+      "both.unsupported": 33,
+      "namespacesAndRoutines.unsupported": 33,
+      "routines.unsupported": 33,
+      "types.unsupported": 33
+    },
+    "AlterEnumStmt": {
+      "both.unsupported": 48,
+      "namespacesAndRoutines.unsupported": 48,
+      "routines.unsupported": 48,
+      "types.unsupported": 48
+    },
+    "AlterEventTrigStmt": {
+      "both.unsupported": 4,
+      "namespacesAndRoutines.unsupported": 4,
+      "routines.unsupported": 4,
+      "types.unsupported": 4
+    },
+    "AlterExtensionContentsStmt": {
+      "both.unsupported": 47,
+      "namespacesAndRoutines.unsupported": 47,
+      "routines.unsupported": 47,
+      "types.unsupported": 47
+    },
+    "AlterExtensionStmt": {
+      "both.unsupported": 11,
+      "namespacesAndRoutines.unsupported": 11,
+      "routines.unsupported": 11,
+      "types.unsupported": 11
+    },
+    "AlterFdwStmt": {
+      "both.unsupported": 21,
+      "namespacesAndRoutines.unsupported": 21,
+      "routines.unsupported": 21,
+      "types.unsupported": 21
+    },
+    "AlterForeignServerStmt": {
+      "both.unsupported": 61,
+      "namespacesAndRoutines.unsupported": 61,
+      "routines.unsupported": 61,
+      "types.unsupported": 61
+    },
+    "AlterFunctionStmt": {
+      "both.unsupported": 22,
+      "namespacesAndRoutines.unsupported": 22,
+      "routines.unsupported": 22,
+      "types.unsupported": 22
+    },
+    "AlterObjectDependsStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "AlterObjectSchemaStmt": {
+      "both.unsupported": 44,
+      "namespacesAndRoutines.unsupported": 44,
+      "routines.unsupported": 44,
+      "types.unsupported": 44
+    },
+    "AlterOpFamilyStmt": {
+      "both.unsupported": 40,
+      "namespacesAndRoutines.unsupported": 40,
+      "routines.unsupported": 40,
+      "types.unsupported": 40
+    },
+    "AlterOperatorStmt": {
+      "both.unsupported": 13,
+      "namespacesAndRoutines.unsupported": 13,
+      "routines.unsupported": 13,
+      "types.unsupported": 13
+    },
+    "AlterOwnerStmt": {
+      "both.unsupported": 85,
+      "namespacesAndRoutines.unsupported": 85,
+      "routines.unsupported": 85,
+      "types.unsupported": 85
+    },
+    "AlterPublicationStmt": {
+      "both.unsupported": 27,
+      "namespacesAndRoutines.unsupported": 27,
+      "routines.unsupported": 27,
+      "types.unsupported": 27
+    },
+    "AlterRoleSetStmt": {
+      "both.unsupported": 30,
+      "namespacesAndRoutines.unsupported": 30,
+      "routines.unsupported": 30,
+      "types.unsupported": 30
+    },
+    "AlterRoleStmt": {
+      "both.unsupported": 73,
+      "namespacesAndRoutines.unsupported": 73,
+      "routines.unsupported": 73,
+      "types.unsupported": 73
+    },
+    "AlterStatsStmt": {
+      "both.unsupported": 3,
+      "namespacesAndRoutines.unsupported": 3,
+      "routines.unsupported": 3,
+      "types.unsupported": 3
+    },
+    "AlterSubscriptionStmt": {
+      "both.unsupported": 29,
+      "namespacesAndRoutines.unsupported": 29,
+      "routines.unsupported": 29,
+      "types.unsupported": 29
+    },
+    "AlterSystemStmt": {
+      "both.unsupported": 33,
+      "namespacesAndRoutines.unsupported": 33,
+      "routines.unsupported": 33,
+      "types.unsupported": 33
+    },
+    "AlterTSConfigurationStmt": {
+      "both.unsupported": 17,
+      "namespacesAndRoutines.unsupported": 17,
+      "routines.unsupported": 17,
+      "types.unsupported": 17
+    },
+    "AlterTSDictionaryStmt": {
+      "both.unsupported": 14,
+      "namespacesAndRoutines.unsupported": 14,
+      "routines.unsupported": 14,
+      "types.unsupported": 14
+    },
+    "AlterTableMoveAllStmt": {
+      "both.unsupported": 3,
+      "namespacesAndRoutines.unsupported": 3,
+      "routines.unsupported": 3,
+      "types.unsupported": 3
+    },
+    "AlterTableSpaceOptionsStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "AlterTableStmt": {
+      "both.unsupported": 38,
+      "namespacesAndRoutines.unsupported": 38,
+      "routines.unsupported": 38,
+      "types.unsupported": 38
+    },
+    "AlterTypeStmt": {
+      "both.unsupported": 5,
+      "namespacesAndRoutines.unsupported": 5,
+      "routines.unsupported": 5,
+      "types.unsupported": 5
+    },
+    "AlterUserMappingStmt": {
+      "both.unsupported": 32,
+      "namespacesAndRoutines.unsupported": 32,
+      "routines.unsupported": 32,
+      "types.unsupported": 32
+    },
+    "CallStmt": {
+      "both.invalid": 38,
+      "both.unsupported": 3,
+      "namespacesAndRoutines.invalid": 38,
+      "namespacesAndRoutines.unsupported": 3,
+      "routines.invalid": 38,
+      "routines.unsupported": 3,
+      "types.unsupported": 41
+    },
+    "ClusterStmt": {
+      "both.unsupported": 3,
+      "namespacesAndRoutines.unsupported": 3,
+      "routines.unsupported": 3,
+      "types.unsupported": 3
+    },
+    "CommentStmt": {
+      "both.unsupported": 50,
+      "namespacesAndRoutines.unsupported": 50,
+      "routines.unsupported": 50,
+      "types.unsupported": 50
+    },
+    "CompositeTypeStmt": {
+      "both.unsupported": 77,
+      "namespacesAndRoutines.unsupported": 77,
+      "routines.unsupported": 77,
+      "types.unsupported": 77
+    },
+    "ConstraintsSetStmt": {
+      "both.unsupported": 6,
+      "namespacesAndRoutines.unsupported": 6,
+      "routines.unsupported": 6,
+      "types.unsupported": 6
+    },
+    "CreateAmStmt": {
+      "both.unsupported": 7,
+      "namespacesAndRoutines.unsupported": 7,
+      "routines.unsupported": 7,
+      "types.unsupported": 7
+    },
+    "CreateCastStmt": {
+      "both.unsupported": 23,
+      "namespacesAndRoutines.unsupported": 23,
+      "routines.unsupported": 23,
+      "types.unsupported": 23
+    },
+    "CreateConversionStmt": {
+      "both.unsupported": 7,
+      "namespacesAndRoutines.unsupported": 7,
+      "routines.unsupported": 7,
+      "types.unsupported": 7
+    },
+    "CreateDomainStmt": {
+      "both.unsupported": 109,
+      "namespacesAndRoutines.unsupported": 109,
+      "routines.unsupported": 109,
+      "types.unsupported": 109
+    },
+    "CreateEnumStmt": {
+      "both.unsupported": 24,
+      "namespacesAndRoutines.unsupported": 24,
+      "routines.unsupported": 24,
+      "types.unsupported": 24
+    },
+    "CreateEventTrigStmt": {
+      "both.unsupported": 19,
+      "namespacesAndRoutines.unsupported": 19,
+      "routines.unsupported": 19,
+      "types.unsupported": 19
+    },
+    "CreateExtensionStmt": {
+      "both.unsupported": 80,
+      "namespacesAndRoutines.unsupported": 80,
+      "routines.unsupported": 80,
+      "types.unsupported": 80
+    },
+    "CreateFdwStmt": {
+      "both.unsupported": 21,
+      "namespacesAndRoutines.unsupported": 21,
+      "routines.unsupported": 21,
+      "types.unsupported": 21
+    },
+    "CreateForeignServerStmt": {
+      "both.unsupported": 44,
+      "namespacesAndRoutines.unsupported": 44,
+      "routines.unsupported": 44,
+      "types.unsupported": 44
+    },
+    "CreateForeignTableStmt": {
+      "both.unsupported": 86,
+      "namespacesAndRoutines.unsupported": 86,
+      "routines.unsupported": 86,
+      "types.unsupported": 86
+    },
+    "CreateFunctionStmt": {
+      "both.invalid": 2,
+      "both.unsupported": 671,
+      "namespacesAndRoutines.invalid": 71,
+      "namespacesAndRoutines.unsupported": 177,
+      "namespacesAndRoutines.valid": 425,
+      "routines.invalid": 13,
+      "routines.unsupported": 660,
+      "types.invalid": 102,
+      "types.unsupported": 571
+    },
+    "CreateOpClassStmt": {
+      "both.unsupported": 17,
+      "namespacesAndRoutines.unsupported": 17,
+      "routines.unsupported": 17,
+      "types.unsupported": 17
+    },
+    "CreateOpFamilyStmt": {
+      "both.unsupported": 19,
+      "namespacesAndRoutines.unsupported": 19,
+      "routines.unsupported": 19,
+      "types.unsupported": 19
+    },
+    "CreatePLangStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "CreatePolicyStmt": {
+      "both.unsupported": 1,
+      "namespacesAndRoutines.invalid": 1,
+      "routines.unsupported": 1,
+      "types.unsupported": 1
+    },
+    "CreatePublicationStmt": {
+      "both.unsupported": 37,
+      "namespacesAndRoutines.unsupported": 37,
+      "routines.unsupported": 37,
+      "types.unsupported": 37
+    },
+    "CreateRangeStmt": {
+      "both.unsupported": 21,
+      "namespacesAndRoutines.unsupported": 21,
+      "routines.unsupported": 21,
+      "types.unsupported": 21
+    },
+    "CreateRoleStmt": {
+      "both.unsupported": 36,
+      "namespacesAndRoutines.unsupported": 36,
+      "routines.unsupported": 36,
+      "types.unsupported": 36
+    },
+    "CreateSchemaStmt": {
+      "both.unsupported": 28,
+      "namespacesAndRoutines.unsupported": 28,
+      "routines.unsupported": 28,
+      "types.unsupported": 28
+    },
+    "CreateSeqStmt": {
+      "both.unsupported": 59,
+      "namespacesAndRoutines.unsupported": 59,
+      "routines.unsupported": 59,
+      "types.unsupported": 59
+    },
+    "CreateStmt": {
+      "both.unsupported": 343,
+      "namespacesAndRoutines.unsupported": 342,
+      "namespacesAndRoutines.valid": 1,
+      "routines.unsupported": 343,
+      "types.unsupported": 343
+    },
+    "CreateSubscriptionStmt": {
+      "both.unsupported": 15,
+      "namespacesAndRoutines.unsupported": 15,
+      "routines.unsupported": 15,
+      "types.unsupported": 15
+    },
+    "CreateTableAsStmt": {
+      "both.unsupported": 111,
+      "namespacesAndRoutines.unsupported": 111,
+      "routines.unsupported": 111,
+      "types.unsupported": 111
+    },
+    "CreateTableSpaceStmt": {
+      "both.unsupported": 6,
+      "namespacesAndRoutines.unsupported": 6,
+      "routines.unsupported": 6,
+      "types.unsupported": 6
+    },
+    "CreateTransformStmt": {
+      "both.unsupported": 9,
+      "namespacesAndRoutines.unsupported": 9,
+      "routines.unsupported": 9,
+      "types.unsupported": 9
+    },
+    "CreateTrigStmt": {
+      "both.unsupported": 1,
+      "namespacesAndRoutines.invalid": 1,
+      "routines.unsupported": 1,
+      "types.unsupported": 1
+    },
+    "CreateUserMappingStmt": {
+      "both.unsupported": 49,
+      "namespacesAndRoutines.unsupported": 49,
+      "routines.unsupported": 49,
+      "types.unsupported": 49
+    },
+    "CreatedbStmt": {
+      "both.unsupported": 4,
+      "namespacesAndRoutines.unsupported": 4,
+      "routines.unsupported": 4,
+      "types.unsupported": 4
+    },
+    "DeclareCursorStmt": {
+      "both.unsupported": 13,
+      "namespacesAndRoutines.unsupported": 13,
+      "routines.unsupported": 13,
+      "types.unsupported": 13
+    },
+    "DefineStmt": {
+      "both.unsupported": 299,
+      "namespacesAndRoutines.unsupported": 299,
+      "routines.unsupported": 299,
+      "types.unsupported": 299
+    },
+    "DeleteStmt": {
+      "both.unsupported": 1,
+      "namespacesAndRoutines.unsupported": 1,
+      "routines.unsupported": 1,
+      "types.unsupported": 1
+    },
+    "DoStmt": {
+      "both.unsupported": 23,
+      "namespacesAndRoutines.unsupported": 23,
+      "routines.unsupported": 23,
+      "types.unsupported": 23
+    },
+    "DropOwnedStmt": {
+      "both.unsupported": 26,
+      "namespacesAndRoutines.unsupported": 26,
+      "routines.unsupported": 26,
+      "types.unsupported": 26
+    },
+    "DropRoleStmt": {
+      "both.unsupported": 12,
+      "namespacesAndRoutines.unsupported": 12,
+      "routines.unsupported": 12,
+      "types.unsupported": 12
+    },
+    "DropStmt": {
+      "both.invalid": 3,
+      "both.unsupported": 608,
+      "both.valid": 1,
+      "namespacesAndRoutines.invalid": 3,
+      "namespacesAndRoutines.unsupported": 608,
+      "namespacesAndRoutines.valid": 1,
+      "routines.invalid": 51,
+      "routines.unsupported": 557,
+      "routines.valid": 4,
+      "types.unsupported": 612
+    },
+    "DropSubscriptionStmt": {
+      "both.unsupported": 6,
+      "namespacesAndRoutines.unsupported": 6,
+      "routines.unsupported": 6,
+      "types.unsupported": 6
+    },
+    "DropTableSpaceStmt": {
+      "both.unsupported": 5,
+      "namespacesAndRoutines.unsupported": 5,
+      "routines.unsupported": 5,
+      "types.unsupported": 5
+    },
+    "DropUserMappingStmt": {
+      "both.unsupported": 37,
+      "namespacesAndRoutines.unsupported": 37,
+      "routines.unsupported": 37,
+      "types.unsupported": 37
+    },
+    "DropdbStmt": {
+      "both.unsupported": 8,
+      "namespacesAndRoutines.unsupported": 8,
+      "routines.unsupported": 8,
+      "types.unsupported": 8
+    },
+    "ExplainStmt": {
+      "both.unsupported": 106,
+      "namespacesAndRoutines.unsupported": 106,
+      "routines.unsupported": 106,
+      "types.unsupported": 106
+    },
+    "GrantRoleStmt": {
+      "both.unsupported": 86,
+      "namespacesAndRoutines.unsupported": 86,
+      "routines.unsupported": 86,
+      "types.unsupported": 86
+    },
+    "GrantStmt": {
+      "both.unsupported": 220,
+      "namespacesAndRoutines.unsupported": 220,
+      "routines.unsupported": 220,
+      "types.unsupported": 220
+    },
+    "ImportForeignSchemaStmt": {
+      "both.unsupported": 14,
+      "namespacesAndRoutines.unsupported": 14,
+      "routines.unsupported": 14,
+      "types.unsupported": 14
+    },
+    "IndexStmt": {
+      "both.unsupported": 1,
+      "namespacesAndRoutines.unsupported": 1,
+      "routines.unsupported": 1,
+      "types.unsupported": 1
+    },
+    "InsertStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "LoadStmt": {
+      "both.unsupported": 6,
+      "namespacesAndRoutines.unsupported": 6,
+      "routines.unsupported": 6,
+      "types.unsupported": 6
+    },
+    "LockStmt": {
+      "both.unsupported": 40,
+      "namespacesAndRoutines.unsupported": 40,
+      "routines.unsupported": 40,
+      "types.unsupported": 40
+    },
+    "PrepareStmt": {
+      "both.unsupported": 14,
+      "namespacesAndRoutines.unsupported": 14,
+      "routines.unsupported": 14,
+      "types.unsupported": 14
+    },
+    "ReassignOwnedStmt": {
+      "both.unsupported": 8,
+      "namespacesAndRoutines.unsupported": 8,
+      "routines.unsupported": 8,
+      "types.unsupported": 8
+    },
+    "ReindexStmt": {
+      "both.unsupported": 32,
+      "namespacesAndRoutines.unsupported": 32,
+      "routines.unsupported": 32,
+      "types.unsupported": 32
+    },
+    "RenameStmt": {
+      "both.unsupported": 91,
+      "namespacesAndRoutines.unsupported": 91,
+      "routines.unsupported": 91,
+      "types.unsupported": 91
+    },
+    "RuleStmt": {
+      "both.unsupported": 2,
+      "namespacesAndRoutines.unsupported": 2,
+      "routines.unsupported": 2,
+      "types.unsupported": 2
+    },
+    "SecLabelStmt": {
+      "both.unsupported": 23,
+      "namespacesAndRoutines.unsupported": 23,
+      "routines.unsupported": 23,
+      "types.unsupported": 23
+    },
+    "SelectStmt": {
+      "both.invalid": 3847,
+      "both.unsupported": 464,
+      "namespacesAndRoutines.unsupported": 4311,
+      "routines.invalid": 2553,
+      "routines.unsupported": 1758,
+      "types.invalid": 1394,
+      "types.unsupported": 2917
+    },
+    "TransactionStmt": {
+      "both.unsupported": 17,
+      "namespacesAndRoutines.unsupported": 17,
+      "routines.unsupported": 17,
+      "types.unsupported": 17
+    },
+    "VacuumStmt": {
+      "both.unsupported": 16,
+      "namespacesAndRoutines.unsupported": 16,
+      "routines.unsupported": 16,
+      "types.unsupported": 16
+    },
+    "VariableSetStmt": {
+      "both.unsupported": 252,
+      "namespacesAndRoutines.unsupported": 252,
+      "routines.unsupported": 252,
+      "types.unsupported": 252
+    },
+    "VariableShowStmt": {
+      "both.unsupported": 5,
+      "namespacesAndRoutines.unsupported": 5,
+      "routines.unsupported": 5,
+      "types.unsupported": 5
+    },
+    "ViewStmt": {
+      "both.unsupported": 48,
+      "namespacesAndRoutines.unsupported": 48,
+      "routines.unsupported": 48,
+      "types.unsupported": 48
+    }
+  },
+  "deferredInAll": 4620,
+  "deferredInAllByNodeAndOriginalDiagnostic": {
+    "AlterCollationStmt": {
+      "collation_version.state": 2
+    },
+    "AlterDatabaseSetStmt": {
+      "database.inventory": 2
+    },
+    "AlterDatabaseStmt": {
+      "database.inventory": 3
+    },
+    "AlterDefaultPrivilegesStmt": {
+      "default_privileges.catalog": 26
+    },
+    "AlterDomainStmt": {
+      "domain.catalog": 7,
+      "type_definition.catalog": 26
+    },
+    "AlterEnumStmt": {
+      "type_catalog_missing": 48
+    },
+    "AlterEventTrigStmt": {
+      "event_trigger.catalog": 4
+    },
+    "AlterExtensionContentsStmt": {
+      "extension.catalog": 10,
+      "object_address.catalog": 37
+    },
+    "AlterExtensionStmt": {
+      "extension.catalog": 11
+    },
+    "AlterFdwStmt": {
+      "foreign.catalog": 21
+    },
+    "AlterForeignServerStmt": {
+      "foreign.catalog": 61
+    },
+    "AlterFunctionStmt": {
+      "routine_property.state": 22
+    },
+    "AlterObjectDependsStmt": {
+      "alter_object.state": 2
+    },
+    "AlterObjectSchemaStmt": {
+      "alter_object.state": 10,
+      "schema_move.catalog": 34
+    },
+    "AlterOpFamilyStmt": {
+      "opfamily.catalog": 40
+    },
+    "AlterOperatorStmt": {
+      "operator_object.catalog": 13
+    },
+    "AlterOwnerStmt": {
+      "database.inventory": 2,
+      "object_owner.catalog": 82,
+      "tablespace.catalog": 1
+    },
+    "AlterPublicationStmt": {
+      "replication.catalog": 27
+    },
+    "AlterRoleSetStmt": {
+      "role.catalog": 30
+    },
+    "AlterRoleStmt": {
+      "role.catalog": 73
+    },
+    "AlterStatsStmt": {
+      "statistics.catalog": 3
+    },
+    "AlterSubscriptionStmt": {
+      "replication.catalog": 29
+    },
+    "AlterSystemStmt": {
+      "alter_system.catalog": 33
+    },
+    "AlterTSConfigurationStmt": {
+      "textsearch.catalog": 17
+    },
+    "AlterTSDictionaryStmt": {
+      "textsearch.catalog": 14
+    },
+    "AlterTableMoveAllStmt": {
+      "relation_alter.catalog": 3
+    },
+    "AlterTableSpaceOptionsStmt": {
+      "tablespace.catalog": 2
+    },
+    "AlterTableStmt": {
+      "ddl_shape": 3,
+      "relation_alter.catalog": 1,
+      "relation_settings.catalog": 1,
+      "structured_type.coverage": 2,
+      "type_definition.catalog": 31
+    },
+    "AlterTypeStmt": {
+      "base_type.coverage": 3,
+      "type_definition.catalog": 2
+    },
+    "AlterUserMappingStmt": {
+      "foreign.catalog": 32
+    },
+    "CallStmt": {
+      "call_environment": 3
+    },
+    "ClusterStmt": {
+      "index_maintenance.state": 3
+    },
+    "CommentStmt": {
+      "comment.catalog": 6,
+      "object_address.catalog": 44
+    },
+    "CompositeTypeStmt": {
+      "structured_type.coverage": 1,
+      "type_definition.catalog": 76
+    },
+    "ConstraintsSetStmt": {
+      "transaction_control_environment": 6
+    },
+    "CreateAmStmt": {
+      "handler.catalog": 7
+    },
+    "CreateCastStmt": {
+      "conversion.catalog": 23
+    },
+    "CreateConversionStmt": {
+      "handler.catalog": 7
+    },
+    "CreateDomainStmt": {
+      "domain.catalog": 48,
+      "type_definition.catalog": 61
+    },
+    "CreateEnumStmt": {
+      "type_catalog_missing": 24
+    },
+    "CreateEventTrigStmt": {
+      "event_trigger.catalog": 19
+    },
+    "CreateExtensionStmt": {
+      "extension.catalog": 80
+    },
+    "CreateFdwStmt": {
+      "foreign.catalog": 21
+    },
+    "CreateForeignServerStmt": {
+      "foreign.catalog": 44
+    },
+    "CreateForeignTableStmt": {
+      "foreign_table.catalog": 86
+    },
+    "CreateFunctionStmt": {
+      "function_signature": 2,
+      "language_routine.catalog": 86,
+      "maintenance.catalog": 1,
+      "routine.default_operand": 2,
+      "routine_property": 4,
+      "routine_signature": 3,
+      "routine_utility_execution": 4
+    },
+    "CreateOpClassStmt": {
+      "opfamily.catalog": 17
+    },
+    "CreateOpFamilyStmt": {
+      "opfamily.catalog": 19
+    },
+    "CreatePLangStmt": {
+      "handler.catalog": 2
+    },
+    "CreatePublicationStmt": {
+      "replication.catalog": 37
+    },
+    "CreateRangeStmt": {
+      "structured_type.coverage": 21
+    },
+    "CreateRoleStmt": {
+      "role.catalog": 36
+    },
+    "CreateSchemaStmt": {
+      "schema.environment": 28
+    },
+    "CreateSeqStmt": {
+      "sequence.catalog": 59
+    },
+    "CreateStmt": {
+      "ddl_shape": 281,
+      "environment_type": 61
+    },
+    "CreateSubscriptionStmt": {
+      "replication.catalog": 15
+    },
+    "CreateTableAsStmt": {
+      "execute_into.coverage": 8,
+      "materialization.catalog": 79,
+      "query_materialization.coverage": 24
+    },
+    "CreateTableSpaceStmt": {
+      "tablespace.catalog": 6
+    },
+    "CreateTransformStmt": {
+      "conversion.catalog": 9
+    },
+    "CreateUserMappingStmt": {
+      "foreign.catalog": 49
+    },
+    "CreatedbStmt": {
+      "database.inventory": 4
+    },
+    "DeclareCursorStmt": {
+      "cursor_environment": 13
+    },
+    "DefineStmt": {
+      "base_type.coverage": 29,
+      "callable_definition.coverage": 188,
+      "create_collation.catalog": 40,
+      "create_text_search.catalog": 42
+    },
+    "DeleteStmt": {
+      "with_recursive_dependency": 1
+    },
+    "DoStmt": {
+      "cast_type": 2,
+      "function_signature": 1,
+      "named_function_signature": 1,
+      "plpgsql_dynamic_sql": 11,
+      "plpgsql_local_type": 8
+    },
+    "DropOwnedStmt": {
+      "ownership.state": 26
+    },
+    "DropRoleStmt": {
+      "role.catalog": 12
+    },
+    "DropStmt": {
+      "call_environment": 44,
+      "conversion.catalog": 16,
+      "object_drop.catalog": 392,
+      "operator_object.catalog": 42,
+      "opfamily.catalog": 31,
+      "routine_drop.catalog": 32
+    },
+    "DropSubscriptionStmt": {
+      "replication.catalog": 6
+    },
+    "DropTableSpaceStmt": {
+      "tablespace.catalog": 5
+    },
+    "DropUserMappingStmt": {
+      "foreign.catalog": 37
+    },
+    "DropdbStmt": {
+      "database.inventory": 8
+    },
+    "ExplainStmt": {
+      "aggregate": 1,
+      "aggregate_query": 4,
+      "aggregate_representation": 3,
+      "cast_type": 2,
+      "execute_into.coverage": 5,
+      "function_signature": 12,
+      "lateral_source": 9,
+      "materialization.catalog": 12,
+      "relation_source": 1,
+      "set_returning_select": 6,
+      "table_function_descriptor": 11,
+      "window_query": 40
+    },
+    "GrantRoleStmt": {
+      "role.catalog": 86
+    },
+    "GrantStmt": {
+      "acl.state": 95,
+      "extended_privilege.catalog": 125
+    },
+    "ImportForeignSchemaStmt": {
+      "foreign_table.catalog": 14
+    },
+    "IndexStmt": {
+      "index_environment": 1
+    },
+    "InsertStmt": {
+      "function_signature": 2
+    },
+    "LoadStmt": {
+      "load.session": 6
+    },
+    "LockStmt": {
+      "transaction_control_environment": 40
+    },
+    "PrepareStmt": {
+      "cast_type": 1,
+      "function_signature": 2,
+      "group_by": 1,
+      "prepare_type": 4,
+      "table_function_descriptor": 6
+    },
+    "ReassignOwnedStmt": {
+      "ownership.state": 8
+    },
+    "ReindexStmt": {
+      "index_maintenance.state": 32
+    },
+    "RenameStmt": {
+      "database.inventory": 2,
+      "rename.catalog": 83,
+      "role.catalog": 5,
+      "tablespace.catalog": 1
+    },
+    "RuleStmt": {
+      "rule.catalog": 2
+    },
+    "SecLabelStmt": {
+      "security_label.catalog": 23
+    },
+    "SelectStmt": {
+      "aggregate": 3,
+      "aggregate_query": 2,
+      "cast_type": 26,
+      "collation_environment": 40,
+      "composite_field": 1,
+      "function_signature": 28,
+      "geometric_input": 3,
+      "lateral_source": 2,
+      "literal_input": 152,
+      "pg_scalar_operands": 42,
+      "recursive_body_with": 1,
+      "set_returning_select": 1,
+      "subquery": 1,
+      "system_catalog_snapshot": 123,
+      "system_view_snapshot": 13,
+      "table_function_call": 2,
+      "table_function_descriptor": 8,
+      "type_catalog_missing": 10,
+      "unknown_string_context": 2,
+      "xmltable_input": 4
+    },
+    "TransactionStmt": {
+      "two_phase.inventory": 17
+    },
+    "VacuumStmt": {
+      "maintenance.catalog": 16
+    },
+    "VariableSetStmt": {
+      "guc_catalog": 243,
+      "guc_name": 9
+    },
+    "VariableShowStmt": {
+      "guc_catalog": 5
+    },
+    "ViewStmt": {
+      "aggregate": 3,
+      "cast_type": 2,
+      "collation_environment": 1,
+      "composite_field": 3,
+      "function_signature": 3,
+      "pg_scalar_operands": 9,
+      "subquery_correlation": 1,
+      "system_catalog_snapshot": 2,
+      "table_function_descriptor": 24
+    }
+  },
+  "deferredInAllSha256": "4a96b7b685e39a9b6eebc435d3a56556122d2a215c570a13c2535e2fbf599d70",
+  "differentDecisions": [],
+  "inputs": 9134,
+  "inputsSha256": "fe49b526b50e877ec4c079abae9964b8f582256a9e4b6c05b69650833c5acef6",
+  "patternOrder": [
+    "routines",
+    "types",
+    "both",
+    "namespacesAndRoutines"
+  ],
+  "patterns": {
+    "invalid invalid invalid unsupported": 159,
+    "invalid unsupported invalid invalid": 43,
+    "invalid unsupported invalid unsupported": 2394,
+    "invalid unsupported unsupported unsupported": 59,
+    "unsupported invalid invalid unsupported": 1235,
+    "unsupported invalid unsupported invalid": 38,
+    "unsupported invalid unsupported unsupported": 64,
+    "unsupported unsupported invalid unsupported": 59,
+    "unsupported unsupported unsupported invalid": 33,
+    "unsupported unsupported unsupported unsupported": 4620,
+    "unsupported unsupported unsupported valid": 426,
+    "valid unsupported unsupported unsupported": 3,
+    "valid unsupported valid valid": 1
+  },
+  "postgresqlCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "profiles": {
+    "both": {
+      "counts": {
+        "invalid": 3890,
+        "unsupported": 5243,
+        "valid": 1
+      },
+      "decisionsSha256": "31db032420910b84139d1ef9196ddd578b2564fcef372dfa360f23c157ae04de",
+      "deferredByReason": {
+        "acl.state": 95,
+        "aggregate": 7,
+        "aggregate_query": 6,
+        "aggregate_representation": 3,
+        "alter_object.state": 12,
+        "alter_system.catalog": 33,
+        "base_type.coverage": 32,
+        "call_operand": 3,
+        "callable_definition.coverage": 188,
+        "cast_type": 33,
+        "catalog_type": 10,
+        "collation_environment": 41,
+        "collation_version.state": 2,
+        "comment.catalog": 6,
+        "composite_field": 4,
+        "conversion.catalog": 48,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42,
+        "cursor_environment": 13,
+        "database.inventory": 21,
+        "ddl_shape": 285,
+        "default_privileges.catalog": 26,
+        "domain.catalog": 55,
+        "drop_routine_type": 44,
+        "enum_binding": 48,
+        "enum_creation_schema": 23,
+        "enum_namespace": 1,
+        "environment_type": 61,
+        "event_trigger.catalog": 23,
+        "execute_into.coverage": 13,
+        "extended_privilege.catalog": 125,
+        "extension.catalog": 101,
+        "foreign.catalog": 265,
+        "foreign_table.catalog": 100,
+        "function_signature": 60,
+        "geometric_input": 3,
+        "group_by": 1,
+        "guc_catalog": 248,
+        "guc_name": 9,
+        "handler.catalog": 16,
+        "index_environment": 1,
+        "index_maintenance.state": 35,
+        "language_routine.catalog": 86,
+        "lateral_source": 11,
+        "literal_input": 152,
+        "load.session": 6,
+        "maintenance.catalog": 17,
+        "materialization.catalog": 91,
+        "named_function_signature": 1,
+        "object_address.catalog": 81,
+        "object_drop.catalog": 392,
+        "object_owner.catalog": 82,
+        "operator_object.catalog": 55,
+        "opfamily.catalog": 107,
+        "ownership.state": 34,
+        "pg_scalar_operands": 51,
+        "plpgsql.creation_catalog": 494,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8,
+        "policy.catalog": 1,
+        "prepare_type": 4,
+        "query_materialization.coverage": 24,
+        "recursive_body_with": 1,
+        "relation_alter.catalog": 4,
+        "relation_settings.catalog": 1,
+        "relation_source": 1,
+        "rename.catalog": 83,
+        "replication.catalog": 114,
+        "role.catalog": 242,
+        "routine.default_operand": 2,
+        "routine_drop.catalog": 83,
+        "routine_property": 4,
+        "routine_property.state": 22,
+        "routine_signature": 67,
+        "routine_utility_execution": 4,
+        "rule.catalog": 2,
+        "schema.environment": 28,
+        "schema_move.catalog": 34,
+        "security_label.catalog": 23,
+        "sequence.catalog": 59,
+        "set_returning_select": 7,
+        "statistics.catalog": 3,
+        "structured_type.coverage": 24,
+        "subquery": 1,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 125,
+        "system_view_snapshot": 13,
+        "table_function_call": 2,
+        "table_function_descriptor": 50,
+        "tablespace.catalog": 15,
+        "textsearch.catalog": 31,
+        "transaction_control_environment": 46,
+        "trigger.catalog": 1,
+        "two_phase.inventory": 17,
+        "type_definition.catalog": 196,
+        "unknown_string_context": 2,
+        "window_query": 40,
+        "with_recursive_dependency": 1,
+        "xmltable_input": 4
+      },
+      "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        }
+      }
+    },
+    "namespacesAndRoutines": {
+      "counts": {
+        "invalid": 114,
+        "unsupported": 8593,
+        "valid": 427
+      },
+      "decisionsSha256": "91b178e24574f7e1425c38699954f4d4a3674ef78fa9545b88b249c238c0e901",
+      "deferredByReason": {
+        "acl.state": 95,
+        "aggregate": 8,
+        "aggregate_item": 1,
+        "aggregate_query": 7,
+        "aggregate_representation": 3,
+        "alter_object.state": 12,
+        "alter_system.catalog": 33,
+        "base_type.coverage": 32,
+        "call_operand": 3,
+        "callable_definition.coverage": 188,
+        "cast_type": 998,
+        "collation_environment": 41,
+        "collation_version.state": 2,
+        "comment.catalog": 6,
+        "composite_field": 7,
+        "conversion.catalog": 48,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42,
+        "cursor_environment": 13,
+        "database.inventory": 21,
+        "ddl.column_definition": 234,
+        "ddl.column_type": 106,
+        "ddl.namespace_lookup": 2,
+        "ddl_shape": 3,
+        "default_privileges.catalog": 26,
+        "domain.catalog": 55,
+        "drop_routine_type": 44,
+        "event_trigger.catalog": 23,
+        "execute_into.coverage": 13,
+        "extended_privilege.catalog": 125,
+        "extension.catalog": 101,
+        "foreign.catalog": 265,
+        "foreign_table.catalog": 100,
+        "function_signature": 1213,
+        "geometric_input": 5,
+        "group_by": 1,
+        "guc_catalog": 248,
+        "guc_name": 9,
+        "handler.catalog": 16,
+        "index_environment": 1,
+        "index_maintenance.state": 35,
+        "language_routine.catalog": 86,
+        "lateral_source": 11,
+        "literal_input": 152,
+        "load.session": 6,
+        "maintenance.catalog": 17,
+        "materialization.catalog": 91,
+        "named_function_signature": 24,
+        "object_address.catalog": 81,
+        "object_drop.catalog": 392,
+        "object_owner.catalog": 82,
+        "operator_object.catalog": 55,
+        "opfamily.catalog": 107,
+        "ownership.state": 34,
+        "pg_scalar_operands": 71,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8,
+        "prepare_type": 4,
+        "query_materialization.coverage": 24,
+        "recursive_body_with": 1,
+        "relation_alter.catalog": 4,
+        "relation_settings.catalog": 1,
+        "relation_source": 1,
+        "rename.catalog": 83,
+        "replication.catalog": 114,
+        "role.catalog": 242,
+        "routine.default_operand": 2,
+        "routine_drop.catalog": 83,
+        "routine_property": 4,
+        "routine_property.state": 22,
+        "routine_signature": 67,
+        "routine_utility_execution": 4,
+        "rule.catalog": 2,
+        "schema.environment": 28,
+        "schema_move.catalog": 34,
+        "security_label.catalog": 23,
+        "sequence.catalog": 59,
+        "set_returning_select": 9,
+        "statistics.catalog": 3,
+        "structured_type.coverage": 24,
+        "subquery": 1,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 127,
+        "system_view_snapshot": 13,
+        "table_function_call": 38,
+        "table_function_descriptor": 1241,
+        "tablespace.catalog": 15,
+        "textsearch.catalog": 31,
+        "transaction_control_environment": 46,
+        "two_phase.inventory": 17,
+        "type_catalog_missing": 521,
+        "type_definition.catalog": 196,
+        "unknown_string_context": 2,
+        "window.declarations": 7,
+        "window_query": 41,
+        "with_recursive_dependency": 1,
+        "xmltable_input": 4
+      },
+      "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tableNamespace": {
+          "createSchemas": [
+            "public",
+            "pg_temp"
+          ],
+          "creationSchema": "public",
+          "namespaces": [
+            "public",
+            "pg_temp"
+          ],
+          "relations": [],
+          "searchPath": [
+            "public"
+          ],
+          "types": []
+        },
+        "tables": []
+      }
+    },
+    "routines": {
+      "counts": {
+        "invalid": 2655,
+        "unsupported": 6475,
+        "valid": 4
+      },
+      "decisionsSha256": "4edfa5f85327ee2d83b34795f062e66af32551fe68ad8f6be601326e780c3e0f",
+      "deferredByReason": {
+        "acl.state": 95,
+        "aggregate": 8,
+        "aggregate_item": 1,
+        "aggregate_query": 6,
+        "aggregate_representation": 3,
+        "alter_object.state": 12,
+        "alter_system.catalog": 33,
+        "base_type.coverage": 32,
+        "call_operand": 3,
+        "callable_definition.coverage": 188,
+        "cast_type": 852,
+        "collation_environment": 41,
+        "collation_version.state": 2,
+        "comment.catalog": 6,
+        "composite_field": 7,
+        "conversion.catalog": 48,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42,
+        "cursor_environment": 13,
+        "database.inventory": 21,
+        "ddl_shape": 285,
+        "default_privileges.catalog": 26,
+        "domain.catalog": 55,
+        "drop_routine_type": 44,
+        "environment_type": 61,
+        "event_trigger.catalog": 23,
+        "execute_into.coverage": 13,
+        "extended_privilege.catalog": 125,
+        "extension.catalog": 101,
+        "foreign.catalog": 265,
+        "foreign_table.catalog": 100,
+        "function_signature": 62,
+        "geometric_input": 3,
+        "group_by": 1,
+        "guc_catalog": 248,
+        "guc_name": 9,
+        "handler.catalog": 16,
+        "index_environment": 1,
+        "index_maintenance.state": 35,
+        "language_routine.catalog": 86,
+        "lateral_source": 11,
+        "literal_input": 152,
+        "load.session": 6,
+        "maintenance.catalog": 17,
+        "materialization.catalog": 91,
+        "named_function_signature": 1,
+        "object_address.catalog": 81,
+        "object_drop.catalog": 392,
+        "object_owner.catalog": 82,
+        "operator_object.catalog": 55,
+        "opfamily.catalog": 107,
+        "ownership.state": 34,
+        "pg_scalar_operands": 71,
+        "plpgsql.creation_catalog": 494,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8,
+        "policy.catalog": 1,
+        "prepare_type": 4,
+        "query_materialization.coverage": 24,
+        "recursive_body_with": 1,
+        "relation_alter.catalog": 4,
+        "relation_settings.catalog": 1,
+        "relation_source": 1,
+        "rename.catalog": 83,
+        "replication.catalog": 114,
+        "role.catalog": 242,
+        "routine.default_operand": 2,
+        "routine_drop.catalog": 32,
+        "routine_property": 4,
+        "routine_property.state": 22,
+        "routine_signature": 67,
+        "routine_utility_execution": 4,
+        "rule.catalog": 2,
+        "schema.environment": 28,
+        "schema_move.catalog": 34,
+        "security_label.catalog": 23,
+        "sequence.catalog": 59,
+        "set_returning_select": 7,
+        "statistics.catalog": 3,
+        "structured_type.coverage": 24,
+        "subquery": 1,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 125,
+        "system_view_snapshot": 13,
+        "table_function_call": 2,
+        "table_function_descriptor": 52,
+        "tablespace.catalog": 15,
+        "textsearch.catalog": 31,
+        "transaction_control_environment": 46,
+        "trigger.catalog": 1,
+        "two_phase.inventory": 17,
+        "type_catalog_missing": 516,
+        "type_definition.catalog": 196,
+        "unknown_string_context": 2,
+        "window.declarations": 1,
+        "window_query": 40,
+        "with_recursive_dependency": 1,
+        "xmltable_input": 4
+      },
+      "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c",
+      "schema": {
+        "routineRegistry": {
+          "definitions": [],
+          "searchPath": [
+            "public"
+          ]
+        },
+        "tables": []
+      }
+    },
+    "types": {
+      "counts": {
+        "invalid": 1496,
+        "unsupported": 7638
+      },
+      "decisionsSha256": "a1f0aee79e25d35e0a91a32cdef5fe6946da05ab1be57eaed70c642c222e82d0",
+      "deferredByReason": {
+        "acl.state": 95,
+        "aggregate": 8,
+        "aggregate_item": 1,
+        "aggregate_query": 7,
+        "aggregate_representation": 3,
+        "alter_object.state": 12,
+        "alter_system.catalog": 33,
+        "base_type.coverage": 32,
+        "call_environment": 91,
+        "callable_definition.coverage": 188,
+        "cast_type": 52,
+        "catalog_type": 13,
+        "collation_environment": 41,
+        "collation_version.state": 2,
+        "comment.catalog": 6,
+        "composite_field": 4,
+        "conversion.catalog": 48,
+        "create_collation.catalog": 40,
+        "create_text_search.catalog": 42,
+        "cursor_environment": 13,
+        "database.inventory": 21,
+        "ddl_shape": 285,
+        "default_privileges.catalog": 26,
+        "domain.catalog": 55,
+        "enum_binding": 48,
+        "enum_creation_schema": 23,
+        "enum_namespace": 1,
+        "environment_type": 61,
+        "event_trigger.catalog": 23,
+        "execute_into.coverage": 13,
+        "extended_privilege.catalog": 125,
+        "extension.catalog": 101,
+        "foreign.catalog": 265,
+        "foreign_table.catalog": 100,
+        "function_signature": 1204,
+        "geometric_input": 5,
+        "group_by": 1,
+        "guc_catalog": 248,
+        "guc_name": 9,
+        "handler.catalog": 16,
+        "index_environment": 1,
+        "index_maintenance.state": 35,
+        "language_routine.catalog": 86,
+        "lateral_source": 11,
+        "literal_input": 152,
+        "load.session": 6,
+        "maintenance.catalog": 17,
+        "materialization.catalog": 91,
+        "named_function_signature": 24,
+        "object_address.catalog": 81,
+        "object_drop.catalog": 392,
+        "object_owner.catalog": 82,
+        "operator_object.catalog": 55,
+        "opfamily.catalog": 107,
+        "ownership.state": 34,
+        "pg_scalar_operands": 71,
+        "plpgsql.creation_catalog": 456,
+        "plpgsql_dynamic_sql": 11,
+        "plpgsql_local_type": 8,
+        "policy.catalog": 1,
+        "prepare_type": 4,
+        "query_materialization.coverage": 24,
+        "recursive_body_with": 1,
+        "relation_alter.catalog": 4,
+        "relation_settings.catalog": 1,
+        "relation_source": 1,
+        "rename.catalog": 83,
+        "replication.catalog": 114,
+        "role.catalog": 242,
+        "routine.default_operand": 2,
+        "routine_drop.catalog": 83,
+        "routine_property": 4,
+        "routine_property.state": 22,
+        "routine_signature": 3,
+        "routine_utility_execution": 4,
+        "rule.catalog": 2,
+        "schema.environment": 28,
+        "schema_move.catalog": 34,
+        "security_label.catalog": 23,
+        "sequence.catalog": 59,
+        "set_returning_select": 9,
+        "statistics.catalog": 3,
+        "structured_type.coverage": 24,
+        "subquery": 1,
+        "subquery_correlation": 1,
+        "system_catalog_snapshot": 127,
+        "system_view_snapshot": 13,
+        "table_function_call": 38,
+        "table_function_descriptor": 1241,
+        "tablespace.catalog": 15,
+        "textsearch.catalog": 31,
+        "transaction_control_environment": 46,
+        "trigger.catalog": 1,
+        "two_phase.inventory": 17,
+        "type_definition.catalog": 196,
+        "unknown_string_context": 2,
+        "window.declarations": 7,
+        "window_query": 41,
+        "with_recursive_dependency": 1,
+        "xmltable_input": 4
+      },
+      "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c",
+      "schema": {
+        "tables": [],
+        "typeCatalog": {
+          "closedNamespaces": [
+            "pg_catalog",
+            "public"
+          ],
+          "enums": [],
+          "relations": [],
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ]
+        }
+      }
+    }
+  },
+  "tables": {
+    "counts": {
+      "invalid": 19877,
+      "unsupported": 9134,
+      "valid": 8374
+    },
+    "decisionsSha256": "8e0f7c44884fc832c3976a556e46abca44eca9851461e7f6bef672a434f605ca",
+    "deferredByReason": {
+      "acl.state": 95,
+      "aggregate": 8,
+      "aggregate_item": 1,
+      "aggregate_query": 7,
+      "aggregate_representation": 3,
+      "alter_object.state": 12,
+      "alter_system.catalog": 33,
+      "base_type.coverage": 32,
+      "call_environment": 91,
+      "callable_definition.coverage": 188,
+      "cast_type": 998,
+      "collation_environment": 41,
+      "collation_version.state": 2,
+      "comment.catalog": 6,
+      "composite_field": 7,
+      "conversion.catalog": 48,
+      "create_collation.catalog": 40,
+      "create_text_search.catalog": 42,
+      "cursor_environment": 13,
+      "database.inventory": 21,
+      "ddl_shape": 285,
+      "default_privileges.catalog": 26,
+      "domain.catalog": 55,
+      "environment_type": 61,
+      "event_trigger.catalog": 23,
+      "execute_into.coverage": 13,
+      "extended_privilege.catalog": 125,
+      "extension.catalog": 101,
+      "foreign.catalog": 265,
+      "foreign_table.catalog": 100,
+      "function_signature": 1213,
+      "geometric_input": 5,
+      "group_by": 1,
+      "guc_catalog": 248,
+      "guc_name": 9,
+      "handler.catalog": 16,
+      "index_environment": 1,
+      "index_maintenance.state": 35,
+      "language_routine.catalog": 86,
+      "lateral_source": 11,
+      "literal_input": 152,
+      "load.session": 6,
+      "maintenance.catalog": 17,
+      "materialization.catalog": 91,
+      "named_function_signature": 24,
+      "object_address.catalog": 81,
+      "object_drop.catalog": 392,
+      "object_owner.catalog": 82,
+      "operator_object.catalog": 55,
+      "opfamily.catalog": 107,
+      "ownership.state": 34,
+      "pg_scalar_operands": 71,
+      "plpgsql.creation_catalog": 494,
+      "plpgsql_dynamic_sql": 11,
+      "plpgsql_local_type": 8,
+      "policy.catalog": 1,
+      "prepare_type": 4,
+      "query_materialization.coverage": 24,
+      "recursive_body_with": 1,
+      "relation_alter.catalog": 4,
+      "relation_settings.catalog": 1,
+      "relation_source": 1,
+      "rename.catalog": 83,
+      "replication.catalog": 114,
+      "role.catalog": 242,
+      "routine.default_operand": 2,
+      "routine_drop.catalog": 83,
+      "routine_property": 4,
+      "routine_property.state": 22,
+      "routine_signature": 67,
+      "routine_utility_execution": 4,
+      "rule.catalog": 2,
+      "schema.environment": 28,
+      "schema_move.catalog": 34,
+      "security_label.catalog": 23,
+      "sequence.catalog": 59,
+      "set_returning_select": 9,
+      "statistics.catalog": 3,
+      "structured_type.coverage": 24,
+      "subquery": 1,
+      "subquery_correlation": 1,
+      "system_catalog_snapshot": 127,
+      "system_view_snapshot": 13,
+      "table_function_call": 38,
+      "table_function_descriptor": 1241,
+      "tablespace.catalog": 15,
+      "textsearch.catalog": 31,
+      "transaction_control_environment": 46,
+      "trigger.catalog": 1,
+      "two_phase.inventory": 17,
+      "type_catalog_missing": 521,
+      "type_definition.catalog": 196,
+      "unknown_string_context": 2,
+      "window.declarations": 7,
+      "window_query": 41,
+      "with_recursive_dependency": 1,
+      "xmltable_input": 4
+    },
+    "parserSha256": "0cd6784c39fba0df66fea680f1b8e09fff476a33f0217ecd39b25e7f6d0fa58c"
+  }
+}

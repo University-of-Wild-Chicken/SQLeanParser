@@ -1,0 +1,861 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 10
+  },
+  "generated": [
+    {
+      "index": 273,
+      "native": {
+        "state": "00000",
+        "warning": "3D000"
+      }
+    },
+    {
+      "index": 348,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 349,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 350,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 351,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2930,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2931,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2932,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2933,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2934,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2935,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2936,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2937,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2938,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2939,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2940,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2941,
+      "native": {
+        "origin": "get_object_address_type",
+        "state": "42809",
+        "warning": null
+      }
+    },
+    {
+      "index": 2967,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2972,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2973,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2974,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2975,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2976,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 2977,
+      "native": {
+        "origin": "findDependentObjects",
+        "state": "2BP01",
+        "warning": null
+      }
+    },
+    {
+      "index": 3001,
+      "native": {
+        "origin": "get_role_oid",
+        "state": "42704",
+        "warning": null
+      }
+    },
+    {
+      "index": 3003,
+      "native": {
+        "origin": "get_tablespace_oid",
+        "state": "42704",
+        "warning": null
+      }
+    },
+    {
+      "index": 3004,
+      "native": {
+        "state": "00000",
+        "warning": "3D000"
+      }
+    }
+  ],
+  "nativeSha256": "4e394516b70ba66f8e562bfdd6b4d65242aaf9ae18bc821d3c9ce2076e9ee76e",
+  "pairSha256": "2833065192c8c53b98b7526b596238acd2231f6dc7435e70c1bebf908742e60b",
+  "parserSha256": "aad5966d2ea1cd778c87b1e0113b206a3f1a909943c13cff81c84ca9a66cd843",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "COMMENT ON ROLE \"regress_hasprivs\" IS '';",
+      "index": 2613,
+      "native": {
+        "origin": "get_role_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "COMMENT ON ROLE regress_hasprivs IS '';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "staticContract": {
+          "catalog": "pg_authid",
+          "column": null,
+          "conditions": [
+            "Resolve a complete name inventory with the effective search path, schema access and physical column numbers.",
+            "A missing database yields a warning. Writes require authority over the resolved object."
+          ],
+          "database": null,
+          "kind": "comment-prerequisites",
+          "name": "regress_hasprivs",
+          "objectKind": "ROLE",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "commentState",
+              "type": "CommentContract.State"
+            }
+          ],
+          "remove": true,
+          "resolution": "registration",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "store": "pg_shdescription",
+          "warnIfAbsent": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "COMMENT ON ROLE \"regress_hasprivs\" IS 'add the comment back';",
+      "index": 2614,
+      "native": {
+        "origin": "get_role_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "COMMENT ON ROLE regress_hasprivs IS 'add the comment back';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "staticContract": {
+          "catalog": "pg_authid",
+          "column": null,
+          "conditions": [
+            "Resolve a complete name inventory with the effective search path, schema access and physical column numbers.",
+            "A missing database yields a warning. Writes require authority over the resolved object."
+          ],
+          "database": null,
+          "kind": "comment-prerequisites",
+          "name": "regress_hasprivs",
+          "objectKind": "ROLE",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "commentState",
+              "type": "CommentContract.State"
+            }
+          ],
+          "remove": false,
+          "resolution": "registration",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "store": "pg_shdescription",
+          "warnIfAbsent": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "COMMENT ON ROLE \"regress_hasprivs\" IS 'some comment';",
+      "index": 2615,
+      "native": {
+        "origin": "get_role_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "COMMENT ON ROLE regress_hasprivs IS 'some comment';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "staticContract": {
+          "catalog": "pg_authid",
+          "column": null,
+          "conditions": [
+            "Resolve a complete name inventory with the effective search path, schema access and physical column numbers.",
+            "A missing database yields a warning. Writes require authority over the resolved object."
+          ],
+          "database": null,
+          "kind": "comment-prerequisites",
+          "name": "regress_hasprivs",
+          "objectKind": "ROLE",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "commentState",
+              "type": "CommentContract.State"
+            }
+          ],
+          "remove": false,
+          "resolution": "registration",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "store": "pg_shdescription",
+          "warnIfAbsent": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "COMMENT ON ROLE \"regress_hasprivs\" IS NULL;",
+      "index": 2616,
+      "native": {
+        "origin": "get_role_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "COMMENT ON ROLE regress_hasprivs IS NULL;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "staticContract": {
+          "catalog": "pg_authid",
+          "column": null,
+          "conditions": [
+            "Resolve a complete name inventory with the effective search path, schema access and physical column numbers.",
+            "A missing database yields a warning. Writes require authority over the resolved object."
+          ],
+          "database": null,
+          "kind": "comment-prerequisites",
+          "name": "regress_hasprivs",
+          "objectKind": "ROLE",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "commentState",
+              "type": "CommentContract.State"
+            }
+          ],
+          "remove": true,
+          "resolution": "registration",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "store": "pg_shdescription",
+          "warnIfAbsent": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "COMMENT ON ROLE \"regress_role_normal\" IS 'some comment';",
+      "index": 2617,
+      "native": {
+        "origin": "get_role_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "COMMENT ON ROLE regress_role_normal IS 'some comment';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "staticContract": {
+          "catalog": "pg_authid",
+          "column": null,
+          "conditions": [
+            "Resolve a complete name inventory with the effective search path, schema access and physical column numbers.",
+            "A missing database yields a warning. Writes require authority over the resolved object."
+          ],
+          "database": null,
+          "kind": "comment-prerequisites",
+          "name": "regress_role_normal",
+          "objectKind": "ROLE",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "commentState",
+              "type": "CommentContract.State"
+            }
+          ],
+          "remove": false,
+          "resolution": "registration",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "store": "pg_shdescription",
+          "warnIfAbsent": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "COMMENT ON SCHEMA \"foo\" IS 'This is schema foo';",
+      "index": 2622,
+      "native": {
+        "origin": "get_namespace_oid",
+        "state": "3F000",
+        "warning": null
+      },
+      "sql": "COMMENT ON SCHEMA foo IS 'This is schema foo';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "3F000",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-comment-v0.1",
+        "staticContract": {
+          "catalog": "pg_namespace",
+          "column": null,
+          "conditions": [
+            "Resolve a complete name inventory with the effective search path, schema access and physical column numbers.",
+            "A missing database yields a warning. Writes require authority over the resolved object."
+          ],
+          "database": null,
+          "kind": "comment-prerequisites",
+          "name": "foo",
+          "objectKind": "SCHEMA",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "commentState",
+              "type": "CommentContract.State"
+            }
+          ],
+          "remove": false,
+          "resolution": "registration",
+          "schema": null,
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "store": "pg_description",
+          "warnIfAbsent": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP RULE \"r2\" ON \"pg_description\";",
+      "index": 9386,
+      "native": {
+        "origin": "get_rewrite_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "DROP RULE r2 ON pg_description;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-drop-catalog-v0.1",
+        "staticContract": {
+          "cascade": false,
+          "catalog": "pg_rewrite",
+          "conditions": [
+            "PostgreSQL 16.15 with stable object identities, search path, roles and complete dependency edges.",
+            "The mode and ownership checks exclude success without predicting the first SQLSTATE."
+          ],
+          "ifExists": false,
+          "kind": "object-drop-prerequisites",
+          "obligations": [
+            {
+              "field": "objectDropState",
+              "type": "ObjectDropContract.State"
+            }
+          ],
+          "requiresTopLevel": false,
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targetCount": 1
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP STATISTICS \"pg_temp\".\"stats_ext_temp\";",
+      "index": 9507,
+      "native": {
+        "origin": "get_namespace_oid",
+        "state": "3F000",
+        "warning": null
+      },
+      "sql": "DROP STATISTICS pg_temp.stats_ext_temp;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "3F000",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-drop-catalog-v0.1",
+        "staticContract": {
+          "cascade": false,
+          "catalog": "pg_statistic_ext",
+          "conditions": [
+            "PostgreSQL 16.15 with stable object identities, search path, roles and complete dependency edges.",
+            "The mode and ownership checks exclude success without predicting the first SQLSTATE."
+          ],
+          "ifExists": false,
+          "kind": "object-drop-prerequisites",
+          "obligations": [
+            {
+              "field": "objectDropState",
+              "type": "ObjectDropContract.State"
+            }
+          ],
+          "requiresTopLevel": false,
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targetCount": 1
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TABLE \"public\".\"pg_attrdef\";",
+      "index": 9928,
+      "native": {
+        "origin": "DropErrorMsgNonExistent",
+        "state": "42P01",
+        "warning": null
+      },
+      "sql": "DROP TABLE public.pg_attrdef;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42P01",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-drop-catalog-v0.1",
+        "staticContract": {
+          "cascade": false,
+          "catalog": "pg_class",
+          "conditions": [
+            "PostgreSQL 16.15 with stable object identities, search path, roles and complete dependency edges.",
+            "The mode and ownership checks exclude success without predicting the first SQLSTATE."
+          ],
+          "ifExists": false,
+          "kind": "object-drop-prerequisites",
+          "obligations": [
+            {
+              "field": "objectDropState",
+              "type": "ObjectDropContract.State"
+            }
+          ],
+          "requiresTopLevel": false,
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targetCount": 1
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TRIGGER \"t2\" ON \"pg_description\";",
+      "index": 10247,
+      "native": {
+        "origin": "get_trigger_oid",
+        "state": "42704",
+        "warning": null
+      },
+      "sql": "DROP TRIGGER t2 ON pg_description;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "The target fails lookup or protection checks in the stated inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 UTF8 database postgres with bootstrap superuser sqlean_test, default search path, no user objects and only the stock plpgsql extension.",
+          "Current and session roles are the bootstrap owner. Stock roles, schemas, languages, access methods, operator groups, routine and type OIDs. No large objects, foreign objects, event triggers, extended statistics, publications or subscriptions.",
+          "Stock pg_catalog type, operator and pg_cast OIDs below PostgreSQL 16.15 FirstUnpinnedObjectId (12000) are pinned. No domains on the initial path. The exact int2, int4, int8 and array operator keys match the initial inventory.",
+          "The stock encoding aliases, encoding IDs and conversion functions match PostgreSQL 16.15.",
+          "The stock int4 and bit operators, SQL transform support signatures, and installed ICU and libc collation versions match the pinned Ubuntu 16.15 observations.",
+          "Stock operator, conversion, language, event tag and text search inventories. The collation name projection is checked against installed locales.",
+          "Dictionary initialization uses the pinned PostgreSQL 16.15 tsearch_data sample files, checked by SHA-256 in the initial catalog object replay.",
+          "Only databases postgres, template0 and template1 and tablespaces pg_default and pg_global exist. The public schema is empty. This backend has no temporary namespace."
+        ],
+        "objectVisibility": {
+          "changed": false,
+          "sqlstate": "42704",
+          "warning": null
+        },
+        "profile": "sqlean-pg16-object-drop-catalog-v0.1",
+        "staticContract": {
+          "cascade": false,
+          "catalog": "pg_trigger",
+          "conditions": [
+            "PostgreSQL 16.15 with stable object identities, search path, roles and complete dependency edges.",
+            "The mode and ownership checks exclude success without predicting the first SQLSTATE."
+          ],
+          "ifExists": false,
+          "kind": "object-drop-prerequisites",
+          "obligations": [
+            {
+              "field": "objectDropState",
+              "type": "ObjectDropContract.State"
+            }
+          ],
+          "requiresTopLevel": false,
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "targetCount": 1
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "8b94f23aba7b78f8a5d2aff9adee4861958c9ec0b479a0f773127e33c8b2a71e"
+}

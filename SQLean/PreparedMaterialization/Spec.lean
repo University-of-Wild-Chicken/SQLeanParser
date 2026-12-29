@@ -28,6 +28,9 @@ structure Site where
   tablespaces : List Space
   accessMethods : List (Name × Bool)
   defaultMethod : Name
+  /-- Extra table methods registered with the stock heap_tableam_handler.
+  The absence of this field authorizes no additional implementation. -/
+  heapMethods? : Option (List Name) := none
   deriving Repr, BEq, Inhabited
 
 structure Placement where
@@ -52,7 +55,9 @@ def legal (x : Site) (s : State) := MaterializationContract.legal s &&
     n.startsWith "pg_temp_" && (n.drop 8).toString.toNat?.isSome && s.schemas.contains n) &&
   (x.tablespaces.map (·.oid)).Nodup && (x.tablespaces.map (·.name)).Nodup &&
   [x.databaseSpace,x.permanentSpace,x.temporarySpace].all (fun i => x.tablespaces.any (·.oid == i)) &&
-  (x.accessMethods.map Prod.fst).Nodup && x.accessMethods.contains (x.defaultMethod,true)
+  (x.accessMethods.map Prod.fst).Nodup && x.accessMethods.contains (x.defaultMethod,true) &&
+    x.heapMethods?.all (fun ns => ns.Nodup && ns.all (fun n => DDLContract.exactName n &&
+      n != "heap" && x.accessMethods.contains (n,true)))
 
 def destinationTarget (s : State) (x : Site) (c : IntoDestination) : Result Id := do
   need (c.target.database.all (· == x.database)) "0A000"
@@ -94,7 +99,7 @@ private def heapDestinationOptions (entries : List (Name × Option Name)) : Resu
     throw (.sql "22023")
   throw (.outside "heap storage options")
 
-def destinationPlacement (s : State) (x : Site) (c : IntoDestination) (id : Id) : Result Placement := do
+private def placementHeader (s : State) (x : Site) (c : IntoDestination) (id : Id) : Result Placement := do
   need (c.persistence == .temporary || c.onCommit.isNone) "42P16"
   need (s.superuser || s.createSchemas.contains id.schema) "42501"
   let temp := x.temporarySchema == some id.schema
@@ -114,14 +119,46 @@ def destinationPlacement (s : State) (x : Site) (c : IntoDestination) (id : Id) 
   let method := c.accessMethod.getD x.defaultMethod
   let some (_,isTable) := x.accessMethods.find? (·.1 == method) | throw (.sql "42704")
   need isTable "55000"
-  covered (method == "heap") "table access method implementation"
+  covered (method == "heap" || x.heapMethods?.any (·.contains method)) "table access method implementation"
+  let persist := if temp then "t" else if c.persistence == .unlogged then "u" else "p"
+  let action := c.onCommit.bind fun a => match a with | .drop => some "drop" | .deleteRows => some "delete" | .preserveRows => none
+  return ⟨id.schema,id.name,persist,method,if space.oid == x.databaseSpace then 0 else space.oid,[],action⟩
+
+private def storageOptions (c : IntoDestination) : Result (List String) := do
   let normalized := c.storage.map fun o => (o.name,o.value.map fun
     | .identifier n | .string n | .numeric n | .operator n => n)
   covered (c.storage.all (·.namespaceName.isNone)) "TOAST or other namespaced relation options"
-  let opts ← heapDestinationOptions normalized
-  let persist := if temp then "t" else if c.persistence == .unlogged then "u" else "p"
-  let action := c.onCommit.bind fun a => match a with | .drop => some "drop" | .deleteRows => some "delete" | .preserveRows => none
-  return ⟨id.schema,id.name,persist,method,if space.oid == x.databaseSpace then 0 else space.oid,opts,action⟩
+  heapDestinationOptions normalized
+
+/-- With stock PostgreSQL heap reloptions, no catalog or default
+placement can admit this flag. An extension adding reloptions is outside
+the profile. The namespace checks can fail before this validation. -/
+def unrecognizedFlag (d : IntoDestination) : Bool :=
+  (match d.storage with
+   | [opt] => opt.namespaceName.isNone && opt.value.isNone && opt.name != "oids" &&
+      !heapOptionNames.contains opt.name
+   | _ => false) && (storageOptions d matches .error (.sql "22023"))
+
+def destinationPlacement (s : State) (x : Site) (c : IntoDestination) (id : Id) : Result Placement := do
+  let placement ← placementHeader s x c id
+  let opts ← storageOptions c
+  return {placement with options := opts}
+
+theorem placement_obligations (h : destinationPlacement s x d dest = .ok physical) :
+    (d.persistence == .temporary || d.onCommit.isNone) = true ∧ unrecognizedFlag d = false := by
+  cases header : placementHeader s x d dest with
+  | error issue => simp [destinationPlacement,header,Bind.bind,Except.bind] at h
+  | ok p =>
+    constructor
+    · unfold placementHeader at header
+      cases flag : (d.persistence == .temporary || d.onCommit.isNone) with
+      | true => rfl
+      | false =>
+        rw [flag] at header
+        simp [need,Bind.bind,Except.bind,throw,throwThe,MonadExceptOf.throw] at header
+    · cases opts : storageOptions d with
+      | error issue => simp [destinationPlacement,header,opts,Bind.bind,Except.bind] at h
+      | ok values => simp [unrecognizedFlag,opts]
 
 def target (s : State) (x : Site) (c : ExecuteInto) := destinationTarget s x c.destination
 def placement (s : State) (x : Site) (c : ExecuteInto) := destinationPlacement s x c.destination
@@ -164,7 +201,18 @@ WITH NO DATA. Assignment may narrow a successfully evaluated integer. -/
 def inputValue (e : Advanced.Expr) (t : DataType) : Result Advanced.Expr := do
   if let .null := e then return .null
   match e with
-  | .literal (.text _) => covered ([TypeName.text,.varchar].contains t.name) "string argument conversion"; return e
+  | .literal (.text raw) =>
+    match t.name with
+    | .text | .varchar => return e
+    | .bool =>
+      let some b := LiteralInput.booleanValue raw | throw (.sql "22P02")
+      return .literal (.bool b)
+    | .smallInt | .int | .bigInt =>
+      let bits := if t.name == .smallInt then 16 else if t.name == .int then 32 else 64
+      match LiteralInput.integerValue raw bits with
+      | .ok n => return integerExpr n
+      | .error code => throw (.sql code)
+    | _ => throw (.outside "string argument conversion")
   | .literal (.bool _) => covered (t.name == TypeName.bool) "Boolean argument conversion"; return e
   | _ =>
     let bits : Nat ← match t.name with

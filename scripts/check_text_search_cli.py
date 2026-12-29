@@ -95,7 +95,10 @@ def replay(psql,path,render):
     native(psql,SETUP)
     cases=[("ALTER TEXT SEARCH CONFIGURATION cfg "+s,code,"sqlean_test") for s,code in CONFIG]
     cases += [("ALTER TEXT SEARCH DICTIONARY "+s,code,"sqlean_test") for s,code in DICTIONARY]
-    cases += [("ALTER TEXT SEARCH CONFIGURATION cfg DROP MAPPING FOR word","42501","reader"),
+    cases += [("ALTER TEXT SEARCH CONFIGURATION absent.cfg ALTER MAPPING FOR word WITH absent.d","42704","sqlean_test"),
+              ("ALTER TEXT SEARCH CONFIGURATION cfg ALTER MAPPING FOR word WITH absent.d","3F000","sqlean_test"),
+              ("ALTER TEXT SEARCH DICTIONARY absent.d (Accept=true)","3F000","sqlean_test"),
+              ("ALTER TEXT SEARCH CONFIGURATION cfg DROP MAPPING FOR word","42501","reader"),
               ("ALTER TEXT SEARCH DICTIONARY d (Accept=true)","42501","reader")]
     for src,code,actor in cases:
         sql=render(src)

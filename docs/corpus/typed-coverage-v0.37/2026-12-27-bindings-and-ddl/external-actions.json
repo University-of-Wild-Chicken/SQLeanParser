@@ -1,0 +1,4068 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 63,
+    "valid": 20
+  },
+  "pairSha256": "20be3a7792aa3f10dd51a6dadae4bc06bb125eaa0c5177bbc78091cec0d07343",
+  "parserSha256": "a46423e1ef1c60d085ec5213ef550d31502272ec82cdfba73e1edd3d1a0f3bdf",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE FUNCTION \"base_fn_in\"(\"cstring\") RETURNS \"base_type\" AS 'boolin' LANGUAGE \"internal\" IMMUTABLE STRICT;",
+      "index": 3336,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "882f9e740822dd14adb476109b967369cbfc025e9b76b75417c7c6d0d42e096e"
+      },
+      "sql": "CREATE FUNCTION base_fn_in(cstring) RETURNS base_type AS 'boolin'\n    LANGUAGE internal IMMUTABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "base_fn_in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "base_type",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "boolin",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "base_fn_in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"base_fn_out\"(\"base_type\") RETURNS \"cstring\" AS 'boolout' LANGUAGE \"internal\" IMMUTABLE STRICT;",
+      "index": 3337,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type base_type does not exist"
+      },
+      "sql": "CREATE FUNCTION base_fn_out(base_type) RETURNS cstring AS 'boolout'\n    LANGUAGE internal IMMUTABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "base_fn_out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"bool2perl\"(\"bool\", \"bool\", \"bool\") RETURNS void LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"bool\", FOR TYPE BOOLEAN AS '\nmy ($x, $y, $z) = @_;\n\ndie(\"NULL mistransformed\") if (defined($z));\ndie(\"TRUE mistransformed to UNDEF\") if (!defined($x));\ndie(\"FALSE mistransformed to UNDEF\") if (!defined($y));\ndie(\"TRUE mistransformed\") if (!$x);\ndie(\"FALSE mistransformed\") if ($y);\n';",
+      "index": 3345,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION bool2perl(bool, bool, bool) RETURNS void\nLANGUAGE plperl\nTRANSFORM FOR TYPE bool, for type boolean  -- duplicate to test ruleutils\nAS $$\nmy ($x, $y, $z) = @_;\n\ndie(\"NULL mistransformed\") if (defined($z));\ndie(\"TRUE mistransformed to UNDEF\") if (!defined($x));\ndie(\"FALSE mistransformed to UNDEF\") if (!defined($y));\ndie(\"TRUE mistransformed\") if (!$x);\ndie(\"FALSE mistransformed\") if ($y);\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "bool2perl"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"casttesttype_in\"(\"cstring\") RETURNS \"casttesttype\" AS 'textin' LANGUAGE \"internal\" STRICT IMMUTABLE;",
+      "index": 3349,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "2942d1f35f6c77818ee27134fd69dc9ce2a12a74d3af73edc91e74999405677d"
+      },
+      "sql": "CREATE FUNCTION casttesttype_in(cstring)\n   RETURNS casttesttype\n   AS 'textin'\n   LANGUAGE internal STRICT IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "casttesttype_in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "casttesttype",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "textin",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "casttesttype_in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"casttesttype_out\"(\"casttesttype\") RETURNS \"cstring\" AS 'textout' LANGUAGE \"internal\" STRICT IMMUTABLE;",
+      "index": 3350,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type casttesttype does not exist"
+      },
+      "sql": "CREATE FUNCTION casttesttype_out(casttesttype)\n   RETURNS cstring\n   AS 'textout'\n   LANGUAGE internal STRICT IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "casttesttype_out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"crosstab_named\"(TEXT, TEXT) RETURNS SETOF \"my_crosstab_result\" AS '$libdir/tablefunc', 'crosstab_hash' LANGUAGE \"c\" STABLE STRICT;",
+      "index": 3365,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "c",
+        "procSha256": "b2a178d61a8c3f40b8bea38d41fcd31da509a3972d9dd3c06f018dfdced8785a"
+      },
+      "sql": "CREATE FUNCTION crosstab_named(text, text)\nRETURNS setof my_crosstab_result\nAS '$libdir/tablefunc','crosstab_hash'\nLANGUAGE C STABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract.",
+          "The pinned PostgreSQL 16.15 package includes the stock tablefunc library and its crosstab and crosstab_hash entry points. The optional hstore_plperl library is absent. Registration checks no invocation or C calling convention."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "c",
+          "languageOid": 13,
+          "libraries": [
+            {
+              "absentSymbols": [],
+              "spelling": "$libdir/tablefunc",
+              "symbols": [
+                "crosstab",
+                "crosstab_hash"
+              ]
+            }
+          ],
+          "registration": {
+            "args": [
+              25,
+              25
+            ],
+            "binary": "$libdir/tablefunc",
+            "cost": 1,
+            "kind": "f",
+            "language": 13,
+            "leakproof": false,
+            "name": "crosstab_named",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "my_crosstab_result",
+              "schema": "public"
+            },
+            "rows": 1000,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": true,
+            "source": "crosstab_hash",
+            "strict": true,
+            "volatility": "s"
+          },
+          "routine": "crosstab_named"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"crosstab_out\"(TEXT, OUT \"rowid\" TEXT, OUT \"att1\" TEXT, OUT \"att2\" TEXT, OUT \"att3\" TEXT) RETURNS SETOF \"record\" AS '$libdir/tablefunc', 'crosstab' LANGUAGE \"c\" STABLE STRICT;",
+      "index": 3366,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "c",
+        "procSha256": "1877047f20cf12a8fa5a5e9a8242f15ec6df36496bf747a20731b12d6f0326fb"
+      },
+      "sql": "CREATE FUNCTION crosstab_out(text,\n\tOUT rowid text, OUT att1 text, OUT att2 text, OUT att3 text)\nRETURNS setof record\nAS '$libdir/tablefunc','crosstab'\nLANGUAGE C STABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract.",
+          "The pinned PostgreSQL 16.15 package includes the stock tablefunc library and its crosstab and crosstab_hash entry points. The optional hstore_plperl library is absent. Registration checks no invocation or C calling convention."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "c",
+          "languageOid": 13,
+          "libraries": [
+            {
+              "absentSymbols": [],
+              "spelling": "$libdir/tablefunc",
+              "symbols": [
+                "crosstab",
+                "crosstab_hash"
+              ]
+            }
+          ],
+          "registration": {
+            "args": [
+              25
+            ],
+            "argumentNames": [
+              "",
+              "rowid",
+              "att1",
+              "att2",
+              "att3"
+            ],
+            "binary": "$libdir/tablefunc",
+            "cost": 1,
+            "kind": "f",
+            "language": 13,
+            "leakproof": false,
+            "name": "crosstab_out",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "parameterLayout": {
+              "allTypes": [
+                25,
+                25,
+                25,
+                25,
+                25
+              ],
+              "modes": [
+                "i",
+                "o",
+                "o",
+                "o",
+                "o"
+              ],
+              "variadic": 0
+            },
+            "result": 2249,
+            "rows": 1000,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": true,
+            "source": "crosstab",
+            "strict": true,
+            "volatility": "s"
+          },
+          "routine": "crosstab_out"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"crosstab_out\"(TEXT, TEXT, OUT \"rowid\" TEXT, OUT \"rowdt\" TIMESTAMP, OUT \"temperature\" \"int4\", OUT \"test_result\" TEXT, OUT \"test_startdate\" TIMESTAMP, OUT \"volts\" \"float8\") RETURNS SETOF \"record\" AS '$libdir/tablefunc', 'crosstab_hash' LANGUAGE \"c\" STABLE STRICT;",
+      "index": 3367,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "c",
+        "procSha256": "6767d19bd843dc4894948616b9b89a14b08fa8cdd63955e6c635414e3945f0c5"
+      },
+      "sql": "CREATE FUNCTION crosstab_out(text, text,\n  OUT rowid text, OUT rowdt timestamp,\n  OUT temperature int4, OUT test_result text,\n  OUT test_startdate timestamp, OUT volts float8)\nRETURNS setof record\nAS '$libdir/tablefunc','crosstab_hash'\nLANGUAGE C STABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract.",
+          "The pinned PostgreSQL 16.15 package includes the stock tablefunc library and its crosstab and crosstab_hash entry points. The optional hstore_plperl library is absent. Registration checks no invocation or C calling convention."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "c",
+          "languageOid": 13,
+          "libraries": [
+            {
+              "absentSymbols": [],
+              "spelling": "$libdir/tablefunc",
+              "symbols": [
+                "crosstab",
+                "crosstab_hash"
+              ]
+            }
+          ],
+          "registration": {
+            "args": [
+              25,
+              25
+            ],
+            "argumentNames": [
+              "",
+              "",
+              "rowid",
+              "rowdt",
+              "temperature",
+              "test_result",
+              "test_startdate",
+              "volts"
+            ],
+            "binary": "$libdir/tablefunc",
+            "cost": 1,
+            "kind": "f",
+            "language": 13,
+            "leakproof": false,
+            "name": "crosstab_out",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "parameterLayout": {
+              "allTypes": [
+                25,
+                25,
+                25,
+                1114,
+                23,
+                25,
+                1114,
+                701
+              ],
+              "modes": [
+                "i",
+                "i",
+                "o",
+                "o",
+                "o",
+                "o",
+                "o",
+                "o"
+              ],
+              "variadic": 0
+            },
+            "result": 2249,
+            "rows": 1000,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": true,
+            "source": "crosstab_hash",
+            "strict": true,
+            "volatility": "s"
+          },
+          "routine": "crosstab_out"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"customcontsel\"(\"internal\", \"oid\", \"internal\", INTEGER) RETURNS \"float8\" AS 'contsel' LANGUAGE \"internal\" STABLE STRICT;",
+      "index": 3368,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "84c5cfc0f9ff7643b7784acdc79214759bddcd2d74c2aa562c9d79f21938d62f"
+      },
+      "sql": "CREATE FUNCTION customcontsel(internal, oid, internal, integer)\nRETURNS float8 AS 'contsel' LANGUAGE internal STABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2281,
+              26,
+              2281,
+              23
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "customcontsel",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": 701,
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "contsel",
+            "strict": true,
+            "volatility": "s"
+          },
+          "routine": "customcontsel"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"hstore_to_plperl\"(\"val\" \"internal\") RETURNS \"internal\" LANGUAGE \"c\" STRICT IMMUTABLE AS '$libdir/hstore_plperl';",
+      "index": 3493,
+      "native": {
+        "creationSqlstate": "58P01",
+        "language": "c",
+        "message": "could not access file \"$libdir/hstore_plperl\": No such file or directory"
+      },
+      "sql": "CREATE FUNCTION hstore_to_plperl(val internal) RETURNS internal\nLANGUAGE C STRICT IMMUTABLE\nAS '$libdir/hstore_plperl';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.58P01",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract.",
+          "The pinned PostgreSQL 16.15 package includes the stock tablefunc library and its crosstab and crosstab_hash entry points. The optional hstore_plperl library is absent. Registration checks no invocation or C calling convention."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "c",
+          "languageOid": 13,
+          "libraries": [],
+          "registration": null,
+          "routine": "hstore_to_plperl"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int42_in\"(\"cstring\") RETURNS \"int42\" AS 'int4in' LANGUAGE \"internal\" STRICT IMMUTABLE;",
+      "index": 3497,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "2f6636e82e0370a61fc5eb487d52816cf3c71dd28ff2602bc3033c7811315efb"
+      },
+      "sql": "CREATE FUNCTION int42_in(cstring)\n   RETURNS int42\n   AS 'int4in'\n   LANGUAGE internal STRICT IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "int42_in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "int42",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int4in",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "int42_in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int42_out\"(\"int42\") RETURNS \"cstring\" AS 'int4out' LANGUAGE \"internal\" STRICT IMMUTABLE;",
+      "index": 3498,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int42 does not exist"
+      },
+      "sql": "CREATE FUNCTION int42_out(int42)\n   RETURNS cstring\n   AS 'int4out'\n   LANGUAGE internal STRICT IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int42_out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"leak\"(INTEGER, INTEGER) RETURNS BOOLEAN AS 'int4lt' LANGUAGE \"internal\" IMMUTABLE STRICT;",
+      "index": 3505,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "26025c42ad97b83610e56955d6dd8dc2f05cbf33e8f4eb6a5d4f231214361035"
+      },
+      "sql": "CREATE FUNCTION leak(integer,integer) RETURNS boolean\n  AS 'int4lt'\n  LANGUAGE internal IMMUTABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              23,
+              23
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "leak",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": 16,
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int4lt",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "leak"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"my_gen_series\"(INTEGER, INTEGER) RETURNS SETOF INTEGER LANGUAGE \"internal\" STRICT IMMUTABLE PARALLEL \"safe\" AS 'generate_series_int4' SUPPORT \"test_support_func\";",
+      "index": 3528,
+      "native": {
+        "creationSqlstate": "42883",
+        "language": "internal",
+        "message": "function test_support_func(internal) does not exist"
+      },
+      "sql": "CREATE FUNCTION my_gen_series(int, int) RETURNS SETOF integer\n  LANGUAGE internal STRICT IMMUTABLE PARALLEL SAFE\n  AS $$generate_series_int4$$\n  SUPPORT test_support_func;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "my_gen_series"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"my_int_eq\"(INTEGER, INTEGER) RETURNS \"bool\" LANGUAGE \"internal\" STRICT IMMUTABLE PARALLEL \"safe\" AS 'int4eq';",
+      "index": 3530,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "6f37b2fb96133fdd5bd154164d13292218bfe06c791606555a38ea21e66e0765"
+      },
+      "sql": "CREATE FUNCTION my_int_eq(int, int) RETURNS bool\n  LANGUAGE internal STRICT IMMUTABLE PARALLEL SAFE\n  AS $$int4eq$$;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              23,
+              23
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "my_int_eq",
+            "owner": "sqlean_test",
+            "parallelSafety": "s",
+            "result": 16,
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int4eq",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "my_int_eq"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"my_trigger_func\"() RETURNS \"trigger\" AS '\nif TD_event == \"INSERT\"\n    return TD_NEW\nelseif TD_event == \"UPDATE\"\n    return TD_NEW\nelse\n    return \"OK\"\nend\n' LANGUAGE \"plsample\";",
+      "index": 3531,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plsample",
+        "message": "language \"plsample\" does not exist"
+      },
+      "sql": "CREATE FUNCTION my_trigger_func() RETURNS trigger AS $$\nif TD_event == \"INSERT\"\n    return TD_NEW\nelseif TD_event == \"UPDATE\"\n    return TD_NEW\nelse\n    return \"OK\"\nend\n$$ language plsample;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plsample",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "my_trigger_func"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarchar_lower\"(\"myvarchar\"(100)) RETURNS \"myvarchar\"(100) LANGUAGE \"internal\" IMMUTABLE PARALLEL \"safe\" STRICT AS 'lower';",
+      "index": 3537,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type myvarchar does not exist"
+      },
+      "sql": "CREATE FUNCTION myvarchar_lower(myvarchar(100)) RETURNS myvarchar(100)\nLANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS 'lower';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myvarchar_lower"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarchar_lower\"(\"myvarchar\"(100)) RETURNS TEXT LANGUAGE \"internal\" IMMUTABLE PARALLEL \"safe\" STRICT AS 'lower';",
+      "index": 3538,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type myvarchar does not exist"
+      },
+      "sql": "CREATE FUNCTION myvarchar_lower(myvarchar(100)) RETURNS text\nLANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS 'lower';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myvarchar_lower"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarchar_lower\"(TEXT) RETURNS \"myvarchar\"(100) LANGUAGE \"internal\" IMMUTABLE PARALLEL \"safe\" STRICT AS 'lower';",
+      "index": 3539,
+      "native": {
+        "creationSqlstate": "42601",
+        "language": "internal",
+        "message": "type modifier cannot be specified for shell type \"myvarchar\""
+      },
+      "sql": "CREATE FUNCTION myvarchar_lower(text) RETURNS myvarchar(100)\nLANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS 'lower';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42601",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myvarchar_lower"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarcharin\"(\"cstring\", \"oid\", INTEGER) RETURNS \"myvarchar\" LANGUAGE \"internal\" IMMUTABLE PARALLEL \"safe\" STRICT AS 'varcharin';",
+      "index": 3540,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "d588a13a5d79b604949708b1214dd7cbe3f8ded8aaa084d45c807afd0d6658d3"
+      },
+      "sql": "CREATE FUNCTION myvarcharin(cstring, oid, integer) RETURNS myvarchar\nLANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS 'varcharin';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275,
+              26,
+              23
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "myvarcharin",
+            "owner": "sqlean_test",
+            "parallelSafety": "s",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "myvarchar",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "varcharin",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "myvarcharin"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarcharout\"(\"myvarchar\") RETURNS \"cstring\" LANGUAGE \"internal\" IMMUTABLE PARALLEL \"safe\" STRICT AS 'varcharout';",
+      "index": 3541,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type myvarchar does not exist"
+      },
+      "sql": "CREATE FUNCTION myvarcharout(myvarchar) RETURNS cstring\nLANGUAGE internal IMMUTABLE PARALLEL SAFE STRICT AS 'varcharout';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myvarcharout"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarcharrecv\"(\"internal\", \"oid\", INTEGER) RETURNS \"myvarchar\" LANGUAGE \"internal\" STABLE PARALLEL \"safe\" STRICT AS 'varcharrecv';",
+      "index": 3542,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "5a434288483e7cdf5e57cffe35df3689695a78e3479dac1d0bc557ef9ab61d20"
+      },
+      "sql": "CREATE FUNCTION myvarcharrecv(internal, oid, integer) RETURNS myvarchar\nLANGUAGE internal STABLE PARALLEL SAFE STRICT AS 'varcharrecv';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2281,
+              26,
+              23
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "myvarcharrecv",
+            "owner": "sqlean_test",
+            "parallelSafety": "s",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "myvarchar",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "varcharrecv",
+            "strict": true,
+            "volatility": "s"
+          },
+          "routine": "myvarcharrecv"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myvarcharsend\"(\"myvarchar\") RETURNS BYTEA LANGUAGE \"internal\" STABLE PARALLEL \"safe\" STRICT AS 'varcharsend';",
+      "index": 3543,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type myvarchar does not exist"
+      },
+      "sql": "CREATE FUNCTION myvarcharsend(myvarchar) RETURNS bytea\nLANGUAGE internal STABLE PARALLEL SAFE STRICT AS 'varcharsend';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myvarcharsend"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"nth_value_def\"(\"val\" \"anyelement\", \"n\" INTEGER DEFAULT 1) RETURNS \"anyelement\" LANGUAGE \"internal\" WINDOW IMMUTABLE STRICT AS 'window_nth_value';",
+      "index": 3548,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "e7e8c76c91804e0668aec165c737dc44b4c26bd135b2da4df7c12de639710d7c"
+      },
+      "sql": "CREATE FUNCTION nth_value_def(val anyelement, n integer = 1) RETURNS anyelement\n  LANGUAGE internal WINDOW IMMUTABLE STRICT AS 'window_nth_value';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2283,
+              23
+            ],
+            "argumentNames": [
+              "val",
+              "n"
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "w",
+            "language": 12,
+            "leakproof": false,
+            "name": "nth_value_def",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": 2283,
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "window_nth_value",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "nth_value_def"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"perl2int\"(INTEGER) RETURNS \"bool\" LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"bool\" AS '\nreturn shift;\n';",
+      "index": 3552,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION perl2int(int) RETURNS bool\nLANGUAGE plperl\nTRANSFORM FOR TYPE bool\nAS $$\nreturn shift;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "perl2int"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"perl2text\"(TEXT) RETURNS \"bool\" LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"bool\" AS '\nreturn shift;\n';",
+      "index": 3553,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION perl2text(text) RETURNS bool\nLANGUAGE plperl\nTRANSFORM FOR TYPE bool\nAS $$\nreturn shift;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "perl2text"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"perl2undef\"() RETURNS \"bool\" LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"bool\" AS '\nreturn undef;\n';",
+      "index": 3554,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION perl2undef() RETURNS bool\nLANGUAGE plperl\nTRANSFORM FOR TYPE bool\nAS $$\nreturn undef;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "perl2undef"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"plperl_to_hstore\"(\"val\" \"internal\") RETURNS \"hstore\" LANGUAGE \"c\" STRICT IMMUTABLE AS '$libdir/hstore_plperl';",
+      "index": 3556,
+      "native": {
+        "creationSqlstate": "58P01",
+        "language": "c",
+        "message": "could not access file \"$libdir/hstore_plperl\": No such file or directory"
+      },
+      "sql": "CREATE FUNCTION plperl_to_hstore(val internal) RETURNS hstore\nLANGUAGE C STRICT IMMUTABLE\nAS '$libdir/hstore_plperl';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.58P01",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract.",
+          "The pinned PostgreSQL 16.15 package includes the stock tablefunc library and its crosstab and crosstab_hash entry points. The optional hstore_plperl library is absent. Registration checks no invocation or C calling convention."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "c",
+          "languageOid": 13,
+          "libraries": [],
+          "registration": null,
+          "routine": "plperl_to_hstore"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"plsample_result_text\"(\"a1\" NUMERIC, \"a2\" TEXT, \"a3\" INTEGER[]) RETURNS TEXT AS '\n  Example of source with text result.\n' LANGUAGE \"plsample\";",
+      "index": 3557,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plsample",
+        "message": "language \"plsample\" does not exist"
+      },
+      "sql": "CREATE FUNCTION plsample_result_text(a1 numeric, a2 text, a3 integer[])\nRETURNS TEXT\nAS $$\n  Example of source with text result.\n$$ LANGUAGE plsample;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plsample",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "plsample_result_text"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"plsample_result_void\"(\"a1\" TEXT[]) RETURNS void AS '\n  Example of source with void result.\n' LANGUAGE \"plsample\";",
+      "index": 3558,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plsample",
+        "message": "language \"plsample\" does not exist"
+      },
+      "sql": "CREATE FUNCTION plsample_result_void(a1 text[])\nRETURNS VOID\nAS $$\n  Example of source with void result.\n$$ LANGUAGE plsample;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plsample",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "plsample_result_void"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"roundtrip\"(\"val\" JSONB, \"ref\" TEXT DEFAULT '') RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\n# can''t use Data::Dumper, but let''s at least check for unexpected ref type\ndie ''unexpected ''.(ref($_[0]) || ''not a'').'' reference''\n    if ref($_[0]) ne $_[1];\nreturn $_[0];\n';",
+      "index": 3591,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION roundtrip(val jsonb, ref text = '') RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nAS $$\n# can't use Data::Dumper, but let's at least check for unexpected ref type\ndie 'unexpected '.(ref($_[0]) || 'not a').' reference'\n    if ref($_[0]) ne $_[1];\nreturn $_[0];\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "roundtrip"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"spi_test\"() RETURNS void LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"bool\" AS '\nmy $rv = spi_exec_query(''SELECT true t, false f, NULL n'')->{rows}->[0];\n\ndie(\"TRUE mistransformed to UNDEF in SPI\") if (!defined ($rv->{t}));\ndie(\"FALSE mistransformed to UNDEF in SPI\") if (!defined ($rv->{f}));\ndie(\"NULL mistransformed in SPI\") if (defined ($rv->{n}));\ndie(\"TRUE mistransformed in SPI\") if (!$rv->{t});\ndie(\"FALSE mistransformed in SPI\") if ($rv->{f});\n';",
+      "index": 3610,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION spi_test()  RETURNS void\nLANGUAGE plperl\nTRANSFORM FOR TYPE bool\nAS $$\nmy $rv = spi_exec_query('SELECT true t, false f, NULL n')->{rows}->[0];\n\ndie(\"TRUE mistransformed to UNDEF in SPI\") if (!defined ($rv->{t}));\ndie(\"FALSE mistransformed to UNDEF in SPI\") if (!defined ($rv->{f}));\ndie(\"NULL mistransformed in SPI\") if (defined ($rv->{n}));\ndie(\"TRUE mistransformed in SPI\") if (!$rv->{t});\ndie(\"FALSE mistransformed in SPI\") if ($rv->{f});\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "spi_test"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"sqljson_mystr_in\"(\"cstring\") RETURNS \"sqljson_mystr\" AS 'textin' LANGUAGE \"internal\" IMMUTABLE STRICT;",
+      "index": 3611,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "cda11d2e0ae24273bccfcb6e6dcfb4b5d7a118318f8d05472d01538a8d6081d2"
+      },
+      "sql": "CREATE FUNCTION sqljson_mystr_in(cstring) RETURNS sqljson_mystr\n\tAS 'textin' LANGUAGE internal IMMUTABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "sqljson_mystr_in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "sqljson_mystr",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "textin",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "sqljson_mystr_in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"sqljson_mystr_out\"(\"sqljson_mystr\") RETURNS \"cstring\" AS 'textout' LANGUAGE \"internal\" IMMUTABLE STRICT;",
+      "index": 3612,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type sqljson_mystr does not exist"
+      },
+      "sql": "CREATE FUNCTION sqljson_mystr_out(sqljson_mystr) RETURNS cstring\n\tAS 'textout' LANGUAGE internal IMMUTABLE STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "sqljson_mystr_out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1\"(\"val\" \"hstore\") RETURNS INTEGER LANGUAGE \"plperlu\" TRANSFORM FOR TYPE \"hstore\" AS '\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]));\nreturn scalar(keys %{$_[0]});\n';",
+      "index": 3627,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperlu",
+        "message": "language \"plperlu\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1(val hstore) RETURNS int\nLANGUAGE plperlu\nTRANSFORM FOR TYPE hstore\nAS $$\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]));\nreturn scalar(keys %{$_[0]});\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperlu",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1\"(\"val\" \"hstore\") RETURNS INTEGER LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nassert isinstance(val, dict)\nplpy.info(sorted(val.items()))\nreturn len(val)\n';",
+      "index": 3628,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1(val hstore) RETURNS int\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nassert isinstance(val, dict)\nplpy.info(sorted(val.items()))\nreturn len(val)\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1arr\"(\"val\" \"hstore\"[]) RETURNS INTEGER LANGUAGE \"plperlu\" TRANSFORM FOR TYPE \"hstore\" AS '\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]->[0], $_[0]->[1]));\nreturn scalar(keys %{$_[0]});\n';",
+      "index": 3629,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperlu",
+        "message": "language \"plperlu\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1arr(val hstore[]) RETURNS int\nLANGUAGE plperlu\nTRANSFORM FOR TYPE hstore\nAS $$\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]->[0], $_[0]->[1]));\nreturn scalar(keys %{$_[0]});\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperlu",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1arr"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1arr\"(\"val\" \"hstore\"[]) RETURNS INTEGER LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nassert(val == [{''aa'': ''bb'', ''cc'': None}, {''dd'': ''ee''}])\nreturn len(val)\n';",
+      "index": 3630,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1arr(val hstore[]) RETURNS int\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nassert(val == [{'aa': 'bb', 'cc': None}, {'dd': 'ee'}])\nreturn len(val)\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1arr"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1bad\"() RETURNS \"hstore\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nreturn \"foo\"\n';",
+      "index": 3631,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1bad() RETURNS hstore\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nreturn \"foo\"\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1bad"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1broken\"() RETURNS \"hstore\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nclass C(dict):\n    def items(self):\n        raise ValueError(''items failed'')\nd = C()\nd[''x''] = 1\nreturn d\n';",
+      "index": 3632,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1broken() RETURNS hstore\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nclass C(dict):\n    def items(self):\n        raise ValueError('items failed')\nd = C()\nd['x'] = 1\nreturn d\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1broken"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1brokenlen\"() RETURNS \"hstore\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nclass C(dict):\n    def __len__(self):\n        raise ValueError(''len failed'')\nd = C()\nd[''x''] = 1\nreturn d\n';",
+      "index": 3633,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1brokenlen() RETURNS hstore\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nclass C(dict):\n    def __len__(self):\n        raise ValueError('len failed')\nd = C()\nd['x'] = 1\nreturn d\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1brokenlen"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1list\"(\"val\" \"hstore\") RETURNS INTEGER LANGUAGE \"plperlu\" TRANSFORM FOR TYPE \"hstore\" AS '\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]));\nreturn scalar(keys %{$_[0]});\n';",
+      "index": 3634,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperlu",
+        "message": "language \"plperlu\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1list(val hstore) RETURNS int\nLANGUAGE plperlu\nTRANSFORM FOR TYPE hstore\nAS $$\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]));\nreturn scalar(keys %{$_[0]});\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperlu",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1list"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1malformed\"() RETURNS \"hstore\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nclass C(dict):\n    def items(self):\n        return [42]\nd = C()\nd[''x''] = 1\nreturn d\n';",
+      "index": 3635,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1malformed() RETURNS hstore\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nclass C(dict):\n    def items(self):\n        return [42]\nd = C()\nd['x'] = 1\nreturn d\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1malformed"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1n\"(\"val\" \"hstore\") RETURNS INTEGER LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nassert isinstance(val, dict)\nplpy.info(sorted(val.items()))\nreturn len(val)\n';",
+      "index": 3636,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1n(val hstore) RETURNS int\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nassert isinstance(val, dict)\nplpy.info(sorted(val.items()))\nreturn len(val)\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1n"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1none\"(\"val\" \"hstore\") RETURNS INTEGER LANGUAGE \"plperlu\" AS '\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]));\nreturn scalar(keys %{$_[0]});\n';",
+      "index": 3637,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperlu",
+        "message": "language \"plperlu\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1none(val hstore) RETURNS int\nLANGUAGE plperlu\nAS $$\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_[0]));\nreturn scalar(keys %{$_[0]});\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperlu",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1none"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test1short\"() RETURNS \"hstore\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nclass C(dict):\n    def items(self):\n        return []\nd = C()\nd[''x''] = 1\nreturn d\n';",
+      "index": 3638,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test1short() RETURNS hstore\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nclass C(dict):\n    def items(self):\n        return []\nd = C()\nd['x'] = 1\nreturn d\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test1short"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test2\"() RETURNS \"hstore\" LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"hstore\" AS '\n$val = {a => 1, b => ''boo'', c => undef};\nreturn $val;\n';",
+      "index": 3639,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test2() RETURNS hstore\nLANGUAGE plperl\nTRANSFORM FOR TYPE hstore\nAS $$\n$val = {a => 1, b => 'boo', c => undef};\nreturn $val;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test2\"(\"a\" INTEGER, \"b\" TEXT) RETURNS \"hstore\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nval = {''a'': a, ''b'': b, ''c'': None}\nreturn val\n';",
+      "index": 3640,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test2(a int, b text) RETURNS hstore\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nval = {'a': a, 'b': b, 'c': None}\nreturn val\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test2arr\"() RETURNS \"hstore\"[] LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"hstore\" AS '\n$val = [{a => 1, b => ''boo'', c => undef}, {d => 2}];\nreturn $val;\n';",
+      "index": 3641,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test2arr() RETURNS hstore[]\nLANGUAGE plperl\nTRANSFORM FOR TYPE hstore\nAS $$\n$val = [{a => 1, b => 'boo', c => undef}, {d => 2}];\nreturn $val;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2arr"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test2arr\"() RETURNS \"hstore\"[] LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nval = [{''a'': 1, ''b'': ''boo'', ''c'': None}, {''d'': 2}]\nreturn val\n';",
+      "index": 3642,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test2arr() RETURNS hstore[]\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nval = [{'a': 1, 'b': 'boo', 'c': None}, {'d': 2}]\nreturn val\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2arr"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test2dom\"(\"fn\" TEXT) RETURNS \"hstore_foo\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nreturn {''a'': 1, fn: ''boo'', ''c'': None}\n';",
+      "index": 3643,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test2dom(fn text) RETURNS hstore_foo\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nreturn {'a': 1, fn: 'boo', 'c': None}\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2dom"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test3\"() RETURNS void LANGUAGE \"plperlu\" TRANSFORM FOR TYPE \"hstore\" AS '\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\n\n$rv = spi_exec_query(q{SELECT ''aa=>bb, cc=>NULL''::hstore AS col1});\nelog(INFO, Dumper($rv->{rows}[0]->{col1}));\n\n$val = {a => 1, b => ''boo'', c => undef};\n$plan = spi_prepare(q{SELECT $1::text AS col1}, \"hstore\");\n$rv = spi_exec_prepared($plan, {}, $val);\nelog(INFO, Dumper($rv->{rows}[0]->{col1}));\n';",
+      "index": 3644,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperlu",
+        "message": "language \"plperlu\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test3() RETURNS void\nLANGUAGE plperlu\nTRANSFORM FOR TYPE hstore\nAS $$\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\n\n$rv = spi_exec_query(q{SELECT 'aa=>bb, cc=>NULL'::hstore AS col1});\nelog(INFO, Dumper($rv->{rows}[0]->{col1}));\n\n$val = {a => 1, b => 'boo', c => undef};\n$plan = spi_prepare(q{SELECT $1::text AS col1}, \"hstore\");\n$rv = spi_exec_prepared($plan, {}, $val);\nelog(INFO, Dumper($rv->{rows}[0]->{col1}));\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperlu",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test3"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test3\"() RETURNS void LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nrv = plpy.execute(\"SELECT ''aa=>bb, cc=>NULL''::hstore AS col1\")\nassert(rv[0][\"col1\"] == {''aa'': ''bb'', ''cc'': None})\n\nval = {''a'': 1, ''b'': ''boo'', ''c'': None}\nplan = plpy.prepare(\"SELECT $1::text AS col1\", [\"hstore\"])\nrv = plpy.execute(plan, [val])\nassert(rv[0][\"col1\"] == ''\"a\"=>\"1\", \"b\"=>\"boo\", \"c\"=>NULL'')\n';",
+      "index": 3645,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test3() RETURNS void\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nrv = plpy.execute(\"SELECT 'aa=>bb, cc=>NULL'::hstore AS col1\")\nassert(rv[0][\"col1\"] == {'aa': 'bb', 'cc': None})\n\nval = {'a': 1, 'b': 'boo', 'c': None}\nplan = plpy.prepare(\"SELECT $1::text AS col1\", [\"hstore\"])\nrv = plpy.execute(plan, [val])\nassert(rv[0][\"col1\"] == '\"a\"=>\"1\", \"b\"=>\"boo\", \"c\"=>NULL')\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test3"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test4\"() RETURNS \"trigger\" LANGUAGE \"plperlu\" TRANSFORM FOR TYPE \"hstore\" AS '\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_TD->{new}));\nif ($_TD->{new}{a} == 1) {\n    $_TD->{new}{b} = {a => 1, b => ''boo'', c => undef};\n}\n\nreturn \"MODIFY\";\n';",
+      "index": 3646,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperlu",
+        "message": "language \"plperlu\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test4() RETURNS trigger\nLANGUAGE plperlu\nTRANSFORM FOR TYPE hstore\nAS $$\nuse Data::Dumper;\n$Data::Dumper::Sortkeys = 1;\n$Data::Dumper::Indent = 0;\nelog(INFO, Dumper($_TD->{new}));\nif ($_TD->{new}{a} == 1) {\n    $_TD->{new}{b} = {a => 1, b => 'boo', c => undef};\n}\n\nreturn \"MODIFY\";\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperlu",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test4"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"test4\"() RETURNS \"trigger\" LANGUAGE \"plpython3u\" TRANSFORM FOR TYPE \"hstore\" AS '\nassert(TD[\"new\"] == {''a'': 1, ''b'': {''aa'': ''bb'', ''cc'': None}})\nif TD[\"new\"][\"a\"] == 1:\n    TD[\"new\"][\"b\"] = {''a'': 1, ''b'': ''boo'', ''c'': None}\n\nreturn \"MODIFY\"\n';",
+      "index": 3647,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plpython3u",
+        "message": "language \"plpython3u\" does not exist"
+      },
+      "sql": "CREATE FUNCTION test4() RETURNS trigger\nLANGUAGE plpython3u\nTRANSFORM FOR TYPE hstore\nAS $$\nassert(TD[\"new\"] == {'a': 1, 'b': {'aa': 'bb', 'cc': None}})\nif TD[\"new\"][\"a\"] == 1:\n    TD[\"new\"][\"b\"] = {'a': 1, 'b': 'boo', 'c': None}\n\nreturn \"MODIFY\"\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plpython3u",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test4"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"testavtojsonb\"() RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\n$val = [{a => 1, b => ''boo'', c => undef}, {d => 2}];\nreturn $val;\n';",
+      "index": 3648,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION testAVToJsonb() RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nAS $$\n$val = [{a => 1, b => 'boo', c => undef}, {d => 2}];\nreturn $val;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "testavtojsonb"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"testhvtojsonb\"() RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\n$val = {a => 1, b => ''boo'', c => undef};\nreturn $val;\n';",
+      "index": 3649,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION testHVToJsonb() RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nAS $$\n$val = {a => 1, b => 'boo', c => undef};\nreturn $val;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "testhvtojsonb"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"testregexpresulttojsonb\"() RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\nreturn (''1'' =~ m(0\\t2));\n';",
+      "index": 3650,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION testRegexpResultToJsonb() RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nAS $$\nreturn ('1' =~ m(0\\t2));\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "testregexpresulttojsonb"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"testsvtojsonb\"() RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\n$val = 1;\nreturn $val;\n';",
+      "index": 3651,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION testSVToJsonb() RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nAS $$\n$val = 1;\nreturn $val;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "testsvtojsonb"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"testtexttojsonbobject\"(TEXT) RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\nmy $x = shift;\nreturn {a => $x};\n';",
+      "index": 3652,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION testTextToJsonbObject(text) RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nAS $$\nmy $x = shift;\nreturn {a => $x};\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "testtexttojsonbobject"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"testuvtojsonb\"() RETURNS JSONB LANGUAGE \"plperl\" TRANSFORM FOR TYPE JSONB AS '\n$val = ~0;\nreturn $val;\n';",
+      "index": 3653,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE FUNCTION testUVToJsonb() RETURNS jsonb\nLANGUAGE plperl\nTRANSFORM FOR TYPE jsonb\nas $$\n$val = ~0;\nreturn $val;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "testuvtojsonb"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"text_w_default_in\"(\"cstring\") RETURNS \"text_w_default\" AS 'textin' LANGUAGE \"internal\" STRICT IMMUTABLE;",
+      "index": 3676,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "eb4bdf6c40e25b67d9a4002aaee1df4a2866d9f2f76ba9246651c3126e3c53ad"
+      },
+      "sql": "CREATE FUNCTION text_w_default_in(cstring)\n   RETURNS text_w_default\n   AS 'textin'\n   LANGUAGE internal STRICT IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "text_w_default_in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "text_w_default",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "textin",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "text_w_default_in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"text_w_default_out\"(\"text_w_default\") RETURNS \"cstring\" AS 'textout' LANGUAGE \"internal\" STRICT IMMUTABLE;",
+      "index": 3677,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type text_w_default does not exist"
+      },
+      "sql": "CREATE FUNCTION text_w_default_out(text_w_default)\n   RETURNS cstring\n   AS 'textout'\n   LANGUAGE internal STRICT IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "text_w_default_out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE FUNCTION \"test2\"() RETURNS \"hstore\" LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"hstore\" AS '\nreturn 42;\n';",
+      "index": 4234,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE OR REPLACE FUNCTION test2() RETURNS hstore\nLANGUAGE plperl\nTRANSFORM FOR TYPE hstore\nAS $$\nreturn 42;\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE FUNCTION \"test2\"() RETURNS \"hstore\" LANGUAGE \"plperl\" TRANSFORM FOR TYPE \"hstore\" AS '\nreturn [1, 2];\n';",
+      "index": 4235,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "plperl",
+        "message": "language \"plperl\" does not exist"
+      },
+      "sql": "CREATE OR REPLACE FUNCTION test2() RETURNS hstore\nLANGUAGE plperl\nTRANSFORM FOR TYPE hstore\nAS $$\nreturn [1, 2];\n$$;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [],
+          "kind": "external-registration",
+          "language": "plperl",
+          "languageOid": null,
+          "libraries": [],
+          "registration": null,
+          "routine": "test2"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1cmp\"(\"int8\", \"int8alias1\") RETURNS INTEGER STRICT IMMUTABLE LANGUAGE \"internal\" AS 'btint8cmp';",
+      "index": 26422,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias1 does not exist"
+      },
+      "sql": "create function int8alias1cmp(int8, int8alias1) returns int\n  strict immutable language internal as 'btint8cmp';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias1cmp"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1eq\"(\"int8\", \"int8alias1\") RETURNS \"bool\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8eq';",
+      "index": 26423,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias1 does not exist"
+      },
+      "sql": "create function int8alias1eq(int8, int8alias1) returns bool\n  strict immutable language internal as 'int8eq';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias1eq"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1eq\"(\"int8alias1\", \"int8alias1\") RETURNS \"bool\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8eq';",
+      "index": 26424,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias1 does not exist"
+      },
+      "sql": "create function int8alias1eq(int8alias1, int8alias1) returns bool\n  strict immutable language internal as 'int8eq';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias1eq"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1eq\"(\"int8alias1\", \"int8alias2\") RETURNS \"bool\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8eq';",
+      "index": 26425,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias1 does not exist"
+      },
+      "sql": "create function int8alias1eq(int8alias1, int8alias2) returns bool\n  strict immutable language internal as 'int8eq';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias1eq"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1in\"(\"cstring\") RETURNS \"int8alias1\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8in';",
+      "index": 26426,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "0ebf92cd4468c60ae125b3d59e8f12dc7551aabe31b587f1626f199731036473"
+      },
+      "sql": "create function int8alias1in(cstring) returns int8alias1\n  strict immutable language internal as 'int8in';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "int8alias1in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "int8alias1",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int8in",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "int8alias1in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1lt\"(\"int8alias1\", \"int8alias1\") RETURNS \"bool\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8lt';",
+      "index": 26427,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias1 does not exist"
+      },
+      "sql": "create function int8alias1lt(int8alias1, int8alias1) returns bool\n  strict immutable language internal as 'int8lt';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias1lt"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias1out\"(\"int8alias1\") RETURNS \"cstring\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8out';",
+      "index": 26428,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias1 does not exist"
+      },
+      "sql": "create function int8alias1out(int8alias1) returns cstring\n  strict immutable language internal as 'int8out';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias1out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias2eq\"(\"int8alias2\", \"int8alias2\") RETURNS \"bool\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8eq';",
+      "index": 26429,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias2 does not exist"
+      },
+      "sql": "create function int8alias2eq(int8alias2, int8alias2) returns bool\n  strict immutable language internal as 'int8eq';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias2eq"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias2in\"(\"cstring\") RETURNS \"int8alias2\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8in';",
+      "index": 26430,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "b8c1ca146ed9a12f16ae75ebd0e49d57b2088a5e2b48c167177b93c7ead1e490"
+      },
+      "sql": "create function int8alias2in(cstring) returns int8alias2\n  strict immutable language internal as 'int8in';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "int8alias2in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "int8alias2",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int8in",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "int8alias2in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"int8alias2out\"(\"int8alias2\") RETURNS \"cstring\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int8out';",
+      "index": 26431,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type int8alias2 does not exist"
+      },
+      "sql": "create function int8alias2out(int8alias2) returns cstring\n  strict immutable language internal as 'int8out';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "int8alias2out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myinthash\"(\"myint\") RETURNS INTEGER STRICT IMMUTABLE LANGUAGE \"internal\" AS 'hashint4';",
+      "index": 26460,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type myint does not exist"
+      },
+      "sql": "create function myinthash(myint) returns integer strict immutable language\n  internal as 'hashint4';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myinthash"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myintin\"(\"cstring\") RETURNS \"myint\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int4in';",
+      "index": 26461,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "bb152d55683f0e9a0c0b560cb353135d5f613a947ec15d3fbce9699ec3981255"
+      },
+      "sql": "create function myintin(cstring) returns myint strict immutable language\n  internal as 'int4in';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "myintin",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "myint",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int4in",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "myintin"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"myintout\"(\"myint\") RETURNS \"cstring\" STRICT IMMUTABLE LANGUAGE \"internal\" AS 'int4out';",
+      "index": 26463,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type myint does not exist"
+      },
+      "sql": "create function myintout(myint) returns cstring strict immutable language\n  internal as 'int4out';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "myintout"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"psql_df_internal\"(\"float8\") RETURNS \"float8\" LANGUAGE \"internal\" IMMUTABLE PARALLEL \"safe\" STRICT AS 'dsin';",
+      "index": 26520,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "f494275aea1e914b7fa22892401ce3102b4e498b7b749bb27592e86a8a1bffbb"
+      },
+      "sql": "create function psql_df_internal (float8)\n  returns float8\n  language internal immutable parallel safe strict\n  as 'dsin';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              701
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "psql_df_internal",
+            "owner": "sqlean_test",
+            "parallelSafety": "s",
+            "result": 701,
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "dsin",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "psql_df_internal"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"xfloat4in\"(\"cstring\") RETURNS \"xfloat4\" IMMUTABLE STRICT LANGUAGE \"internal\" AS 'int4in';",
+      "index": 26636,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "9eb6bd3a24313f9e83367d7aca12bc07a41ebebab45755f9255fca65bacffffe"
+      },
+      "sql": "create function xfloat4in(cstring) returns xfloat4 immutable strict\n  language internal as 'int4in';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "xfloat4in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "xfloat4",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int4in",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "xfloat4in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"xfloat4out\"(\"xfloat4\") RETURNS \"cstring\" IMMUTABLE STRICT LANGUAGE \"internal\" AS 'int4out';",
+      "index": 26637,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type xfloat4 does not exist"
+      },
+      "sql": "create function xfloat4out(xfloat4) returns cstring immutable strict\n  language internal as 'int4out';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "xfloat4out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"xfloat8in\"(\"cstring\") RETURNS \"xfloat8\" IMMUTABLE STRICT LANGUAGE \"internal\" AS 'int8in';",
+      "index": 26638,
+      "native": {
+        "creationSqlstate": "00000",
+        "language": "internal",
+        "procSha256": "65c576dccff0327f7ae9d58ec7b0c87bb5b2b2f102133af3c440d839d75ad716"
+      },
+      "sql": "create function xfloat8in(cstring) returns xfloat8 immutable strict\n  language internal as 'int8in';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": {
+            "args": [
+              2275
+            ],
+            "binary": null,
+            "cost": 1,
+            "kind": "f",
+            "language": 12,
+            "leakproof": false,
+            "name": "xfloat8in",
+            "owner": "sqlean_test",
+            "parallelSafety": "u",
+            "result": {
+              "allocation": "fresh-shell",
+              "defined": false,
+              "name": "xfloat8",
+              "schema": "public"
+            },
+            "rows": 0,
+            "schema": "public",
+            "securityDefiner": false,
+            "setResult": false,
+            "source": "int8in",
+            "strict": true,
+            "volatility": "i"
+          },
+          "routine": "xfloat8in"
+        },
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE FUNCTION \"xfloat8out\"(\"xfloat8\") RETURNS \"cstring\" IMMUTABLE STRICT LANGUAGE \"internal\" AS 'int8out';",
+      "index": 26639,
+      "native": {
+        "creationSqlstate": "42704",
+        "language": "internal",
+        "message": "type xfloat8 does not exist"
+      },
+      "sql": "create function xfloat8out(xfloat8) returns cstring immutable strict\n  language internal as 'int8out';",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "PostgreSQL routine declaration or anonymous execution precondition failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Registration in public by the bootstrap superuser on PostgreSQL 16.15 with the stock type and routine inventory, no earlier user objects and check_function_bodies enabled. The declaration is a fresh insertion.",
+          "Only stock languages are installed. Internal symbols and loader observations refer to the pinned server package. The result covers pg_proc registration and any required shell return type. Invocation, ABI compatibility and effects of library initialization are outside the contract."
+        ],
+        "languageAction": {
+          "checkFunctionBodies": true,
+          "internalSymbols": [
+            "contsel",
+            "int4eq",
+            "int4lt",
+            "dsin",
+            "window_nth_value",
+            "int8in",
+            "textin",
+            "int4in",
+            "boolin",
+            "varcharin",
+            "varcharrecv",
+            "btint4cmp",
+            "hashint4extended",
+            "hashtextextended"
+          ],
+          "kind": "external-registration",
+          "language": "internal",
+          "languageOid": 12,
+          "libraries": [],
+          "registration": null,
+          "routine": "xfloat8out"
+        },
+        "profile": "sqlean-pg16-language-routines-v0.1",
+        "stage": "language-creation",
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "39c26511b3ce2a7162e6678afbccff31f79164ff4ffd3da2069acdf0fecf6d95"
+}

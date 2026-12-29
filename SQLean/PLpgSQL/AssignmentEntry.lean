@@ -16,7 +16,56 @@ private def only (doc : Json) (keys : List String) : Bool := Id.run do
   let .ok obj := doc.getObj? | return false
   return obj.toList.all (fun (key,_) => keys.contains key)
 
+/-- A singleton int4 descriptor is copied once per iteration. The only
+reference in the projection reads the old row before the target receives
+its new label. Failure is absorbing, including on a later iteration. -/
+structure RecordLoop where
+  initial : Name
+  field : Name
+  alias : Name
+  returned : Name
+  iterations : Nat
+
+namespace RecordLoop
+
+def count (reverse : Bool) (first stop : Nat) :=
+  if reverse then first + 1 - stop else stop + 1 - first
+
+theorem forward (first stop : Nat) :
+    count false first stop = if first ≤ stop then stop - first + 1 else 0 := by
+  simp only [count,Bool.false_eq_true,ite_false]
+  split <;> omega
+
+theorem backward (first stop : Nat) :
+    count true first stop = count false stop first := rfl
+
+def descriptor (p : RecordLoop) : Nat → Option Name
+  | 0 => some p.initial
+  | k+1 => if descriptor p k == some p.field then some p.alias else none
+
+/-- After the second read the descriptor is either stable or already
+failed. This bound is independent of the int4 range length. -/
+theorem bounded (p : RecordLoop) (n : Nat) :
+    p.descriptor n = p.descriptor (min n 2) := by
+  have later : ∀ k, p.descriptor (k+2) = p.descriptor 2 := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [show k+1+2 = (k+2)+1 by omega, descriptor, ih]
+      by_cases a : p.initial = p.field <;> by_cases b : p.alias = p.field <;>
+        simp [descriptor,a,b]
+  match n with
+  | 0 | 1 => rfl
+  | n+2 => rw [Nat.min_eq_right (by omega), later]
+
+def issue (p : RecordLoop) : Option String :=
+  if p.descriptor (min p.iterations 2) == some p.returned then none else some "42703"
+
+end RecordLoop
+
 inductive Shape where
+  | recordLoop (trace : RecordLoop)
   | found (taken : Bool)
   | range (lastValue : Option Nat)
   | selected (value : Option Int) (taken : Bool)
@@ -80,12 +129,31 @@ private def transfer (n : Name) (found : Bool) : PLProgram → Option Residual
     return ⟨.range last, if last.isSome then .intoRows row false [n] next else next⟩
   | _ => none
 
+/-- The loop index, FOUND and the stored integer never enter an
+expression. Replay only the descriptor-changing assignments. -/
+private def copyLoop? (n : Name) (first : Advanced.Query) (next : PLProgram) : Option Residual := do
+  let .select before := first.body | none
+  let [.expression (.literal (.int v)) (some init)] := before.items | none
+  guard (first == {body := .select {items := before.items}} && v ≤ 2147483647)
+  let .forRange none index rev (.literal (.int a)) (.literal (.int b)) none
+      (.intoRows q false [target] .done) tail := next | none
+  guard (index != n && ordinary index && target == n && a ≤ 2147483647 && b ≤ 2147483647)
+  let .select step := q.body | none
+  let [.expression (.column (some row) field none) (some label)] := step.items | none
+  guard (q == {body := .select {items := step.items}} && row == n)
+  let .returnValue (.column (some source) result none) .done := tail | none
+  guard (source == n && [init,field,label,result].all localNameValid)
+  let p : RecordLoop := ⟨init,field,label,result,RecordLoop.count rev a b⟩
+  let body := (List.replicate (min p.iterations 2) q).foldr (fun query rest =>
+    PLProgram.intoRows query false [n] rest) tail
+  return ⟨.recordLoop p,body⟩
+
 private def descriptor (n : Name) (cmd : PLProgram) : Option Residual := do
   let wrap := fun p => PLProgram.declared [.recordVar n] p .done
   if let .intoRows first false [v] next := cmd then
     guard (n == v)
     let (_,found) ← integerRow first none
-    let rest ← transfer n found next
+    let rest ← transfer n found next <|> copyLoop? n first next
     return ⟨rest.shape, wrap (.intoRows first false [v] rest.body)⟩
   let rest ← transfer n false cmd
   return ⟨rest.shape, wrap rest.body⟩
@@ -276,7 +344,14 @@ def Shape.issue : Shape → Option String
   | .width columns targets count strict _ => widthError columns targets count strict
   | _ => none
 
+def Shape.agrees (shape : Shape) (code : Option String) : Bool :=
+  match shape with
+  | .recordLoop p => code == p.issue
+  | _ => true
+
 def Shape.fields : Shape → List (String × Json)
+  | .recordLoop p => [("rule",toJson "record-loop"),("iterations",toJson p.iterations),
+      ("initial",toJson p.initial),("field",toJson p.field),("alias",toJson p.alias),("returned",toJson p.returned)]
   | .found b => [("rule",toJson "found"),("taken",toJson b)]
   | .range v => [("rule",toJson "range"),("lastValue",toJson v)]
   | .selected arg b => [("rule",toJson "positional"),("argument",toJson arg),("taken",toJson b)]
@@ -287,7 +362,7 @@ def Shape.fields : Shape → List (String × Json)
 def message : String → String
   | "42804" => "Selected row differs from the required tuple descriptor or assignment width"
   | "55000" => "The selected path reads an unassigned record"
-  | "42703" => "No such field in the final record descriptor"
+  | "42703" => "No such field in the record descriptor at the selected read"
   | "P0002" => "Strict SELECT INTO returned no rows"
   | "P0003" => "Strict SELECT INTO returned multiple rows"
   | _ => "A SQL NULL is assigned to a NOT NULL variable"
@@ -328,6 +403,17 @@ structure Witness (cat : Catalog) (caller : Caller) (schema : String) (r : Routi
   reduction : reduce? cat caller schema r shape = some plan
   code : Option String
   proof : Checked ctx plan code
+  agrees : plan.shape.agrees code = true
+
+/-- In a field-dependent loop the typed residual and full-length
+descriptor evolution must reach the same field lookup verdict. -/
+theorem Witness.recordLoop (w : Witness cat caller schema r)
+    (h : w.plan.shape = .recordLoop p) :
+    w.code = if p.descriptor p.iterations == some p.returned then none else some "42703" := by
+  rw [RecordLoop.bounded p p.iterations]
+  have exactCode := w.agrees
+  rw [h] at exactCode
+  exact eq_of_beq exactCode
 
 def check? (cat : Catalog) (caller : Caller) (schema : String) (r : Routine) :
     Option (Witness cat caller schema r) := do
@@ -336,17 +422,21 @@ def check? (cat : Catalog) (caller : Caller) (schema : String) (r : Routine) :
     match reduction : reduce? cat caller schema r p with
     | none => none
     | some plan =>
+      let finish := fun {code : Option String} (proof : Checked ctx plan code) =>
+        if agrees : plan.shape.agrees code = true then
+          some (⟨p,parsed,ctx,signature,plan,reduction,code,proof,agrees⟩ : Witness cat caller schema r)
+        else none
       match h : checkCompiled .basicV37 (plan.context ctx) 1024 ctx.entryLocals plan.body with
       | .ok body =>
         if returns : (!ctx.needsReturn || alwaysReturns plan.body) = true then
-          return ⟨p,parsed,ctx,signature,plan,reduction,_,.typed body.down returns⟩
+          return ← finish (.typed body.down returns)
         none
       | .error (.invalid d) =>
         if kind : d.code = "plpgsql_record_result" then
           if selected : plan.shape matches .selected .. then
-            return ⟨p,parsed,ctx,signature,plan,reduction,_,.mismatch h kind selected⟩
+            return ← finish (.mismatch h kind selected)
         if kind : ["postgresql.42703","postgresql.55000"].contains d.code then
-          return ⟨p,parsed,ctx,signature,plan,reduction,_,.field h kind⟩
+          return ← finish (.field h kind)
         none
       | _ => none
   | _,_ => none

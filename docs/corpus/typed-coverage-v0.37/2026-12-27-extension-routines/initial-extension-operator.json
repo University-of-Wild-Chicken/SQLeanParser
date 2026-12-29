@@ -1,0 +1,347 @@
+{
+  "binarySha256": "1d870010fb98e8feeadb8641dc24c25dd52e6697b6d4c85e15dc83f0fbdeb8f1",
+  "compact": 6,
+  "controls": 8,
+  "default": 6,
+  "driverSha256": "519626dc60a2294c2102453fb140706a58161bf415e842902acd9dd7031aef90",
+  "inputs": 6,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "f0039df31599ff4ac86ac0f7d4633c3b8e8f27a370c8e65a265afabf237ec93e",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "&&",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "&&",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 44,
+      "ordinal": 10,
+      "source": "intarray--1.0--1.1.sql",
+      "sqlSha256": "dc209db4168303d846e300d23f5ff5fc5c49186952fae8276f177847bb007f12",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "b4d1b23c91d2ec781b9025f931a03ae528ae05a2e59d9a440ddcf8370d7ca5ab",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "@>",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "@>",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 45,
+      "ordinal": 11,
+      "source": "intarray--1.0--1.1.sql",
+      "sqlSha256": "2a87002fd59d47a9e957edf66cdcdede7b6ab7f944e67ba97c9955d0e0427165",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "5aa6da89539956ff4b8ef8b4a40d6d5403792b36df9d7a1a9b4819f63598a6e1",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "<@",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "<@",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 46,
+      "ordinal": 12,
+      "source": "intarray--1.0--1.1.sql",
+      "sqlSha256": "6ac2a90de58ab2c3dace6638514f362428d76bc7530e6841f11a5071392844d8",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "5b49c19e85b58603f81e53fe22c26862c2e0c5e547f9fafc62b32d8f036bb3e2",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "@",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "@",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 48,
+      "ordinal": 13,
+      "source": "intarray--1.0--1.1.sql",
+      "sqlSha256": "ecda2c50b5750c81a56b7c222f28e32577d24797c85b6170ee0d0adf6a96e40d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f9bbd5d4634fa584bba312aebb2bcafd15cd1e73fbd129b4ccdfbd5dbcf83656",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "~",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "~",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 49,
+      "ordinal": 14,
+      "source": "intarray--1.0--1.1.sql",
+      "sqlSha256": "cdb406e928dfe2fa1fa6edd8c2117055d9e64e4f22a899243cd7ecaa82c7632b",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "9ca20c841a7b8ac91183334148c8b07693a8c9ac50f952213061f9b56807d8a1",
+      "compact": {
+        "operandOids": [
+          25,
+          25
+        ],
+        "operator": "%",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          25,
+          25
+        ],
+        "operator": "%",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 14,
+      "ordinal": 3,
+      "source": "pg_trgm--1.4--1.5.sql",
+      "sqlSha256": "0c6e23e87d3be477671c0a08b4bcba4f81f97ab616a12ea5bc1029e840de73ad",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "fd1dfff165ff36075232d96704ae2bc41ce1c5bea2c3afeb32249215acc75579",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "@>",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "@>",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": null,
+        "stage": "operator-lookup"
+      },
+      "line": 1,
+      "ordinal": 1,
+      "source": "control",
+      "sqlSha256": "30603bcc96cb0f615c6e9bbc2260da7acb67b0ad8ab2a0055501e4a327ee8e5b",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f1091b835eb7b6ac33f4f9bec08690ad66b28f1c086a7cd6ad78d91edbd9381d",
+      "compact": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "&&",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": "pg_catalog",
+        "stage": "operator-lookup"
+      },
+      "default": {
+        "operandOids": [
+          1007,
+          1007
+        ],
+        "operator": "&&",
+        "priorDiagnostic": {
+          "code": "operator_object.catalog",
+          "message": "Supply complete names, type and routine signatures, privileges and dependencies"
+        },
+        "schema": "pg_catalog",
+        "stage": "operator-lookup"
+      },
+      "line": 2,
+      "ordinal": 2,
+      "source": "control",
+      "sqlSha256": "91db3feca9b016a00f0ac6993b41cf8cc775f2fa1c4e09024f2754bc9ec1f52c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "37eb78a82f3b0f23c5d1ed985c7738d94cfc6bcaf58f02007ead965f1d843c97",
+      "compact": null,
+      "default": null,
+      "line": 3,
+      "ordinal": 3,
+      "source": "control",
+      "sqlSha256": "527322e7f510947d796c216423911ff5a5b4147417204a5cb124cc6067ac0e6d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "b8fe6817a9fa00b83c4fd89d3b9e9912888a7e57ba2c4855e9afa8c3cd61e2d9",
+      "compact": null,
+      "default": null,
+      "line": 4,
+      "ordinal": 4,
+      "source": "control",
+      "sqlSha256": "4d8a22d26a8440a3bd59d4422dd8f96d14087501c2c733fc127ca2f42b15625b",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "9cb5d751d9be5adf8dfe865b7c9e4affc72a70307a1fb414ac61d8705605a2f3",
+      "compact": null,
+      "default": null,
+      "line": 5,
+      "ordinal": 5,
+      "source": "control",
+      "sqlSha256": "38bf4c0ef90fc2cbe9db1750df51a7f95b048e5502d292787156bf9f182c43e0",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9d89aa48dcc361b645772938339c3d0083b60d6ab8496cbdb3b57b05727a37e6",
+      "compact": null,
+      "default": null,
+      "line": 6,
+      "ordinal": 6,
+      "source": "control",
+      "sqlSha256": "85ed137a476f77bb872ea2ca29670f77ae045f91e4d4d6f73285e909536eb412",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "eef090cab66f701c265e618cc3065274f50ef76d46534c83439f064bc8d3dfc9",
+      "compact": null,
+      "default": null,
+      "line": 7,
+      "ordinal": 7,
+      "source": "control",
+      "sqlSha256": "a39e67f8850c05ccdbfc9e7db27be4228f5523e888ac6e5c164444e383fa5a27",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "97e786e08454cd60ba07a0adf30071f2e1ae47f0fc1907bb2a7da3eb6030c1ba",
+      "compact": null,
+      "default": null,
+      "line": 8,
+      "ordinal": 8,
+      "source": "control",
+      "sqlSha256": "643e2b7233840705874fcc0f27417dce38fe2814de0a229949bc4a95fa2cfd5d",
+      "sqlstate": "42704"
+    }
+  ],
+  "serverVersion": 160015,
+  "sqlstates": {
+    "42883": 6
+  }
+}

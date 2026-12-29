@@ -144,13 +144,15 @@ def counts(items):
             **{key: outcomes[key] for key in STATUSES}}
 
 
-# The newly supplied stock view changes just one result in this population.
-# Compare with the complete preceding replay, including the 212 decisions
-# it added. Review against the separate PL/pgSQL stock-relation gate.
+# Check the two corrections against the frozen witness replay. The
+# PL/pgSQL stock-relation gate checks the view. Local fixture t8518
+# independently describes the array parameter and output on PostgreSQL.
 PREVIOUS = ROOT / "docs/corpus/typed-coverage-v0.37/2026-12-16-witnesses/fresh-static-replay.json"
 PREVIOUS_SHA = "2ec2874f208b55a0218c7ff2064c79f4b22013db7e4eca3c2c66ee6a483ea8de"
 ACTIVITY_SOURCE = "0d616077dae1482f4f2d03ec7bd9522e83b8f6a73bf5e27c716373b490c5accc"
 ACTIVITY_TYPED = "66423fa72949982e288288e0fc72e6e09d1aa373a6428eecaf7708207f73d3a8"
+ARRAY_SOURCE = hashlib.sha256(b"SELECT $1::TEXT[];").hexdigest()
+ARRAY_TYPED = "d03bc8193d16132c30d44a53d7e147e60a53f562781c5f2da70c5714c3dda674"
 
 
 def corrections(results):
@@ -163,14 +165,20 @@ def corrections(results):
                 ("previous replay input mismatch", old["id"]))
         if old["status"] != new["status"]:
             changes.append((old, new))
-    require(len(changes) == 1, ("unexpected changed decisions", [old["id"] for old, _ in changes]))
-    old, new = changes[0]
+    ids = [old["id"] for old, _ in changes]
+    require(ids == ["r6831", "r11262"], ("unexpected changed decisions", ids))
+    (before, after), (old, new) = changes
+    require(before["sqlSha256"] == ARRAY_SOURCE and before["diagnostic"] == "parameter_binding"
+            and before["status"] == "invalid" and after["status"] == "valid"
+            and after["diagnostic"] is None and after["typedSha256"] == ARRAY_TYPED,
+            ("changed inferred text[] parameter correction", after))
     require(old["sqlSha256"] == ACTIVITY_SOURCE and old["diagnostic"] == "relation_binding"
             and old["status"] == "invalid" and new["status"] == "valid"
             and new["diagnostic"] is None and new["typedSha256"] == ACTIVITY_TYPED,
             ("changed PL/pgSQL stock relation correction", new))
-    return {"priorReportSha256": PREVIOUS_SHA, "preservedDecisions": len(results) - len(EMPTY) - 1,
-            "changes": [{"prior": old, "current": new, "relation": "pg_catalog.pg_stat_activity"}]}
+    return {"priorReportSha256": PREVIOUS_SHA, "preservedDecisions": len(results) - len(EMPTY) - len(changes),
+            "changes": [{"prior": before, "current": after, "parameterOids": [1009], "fixture": "t8518"},
+                        {"prior": old, "current": new, "relation": "pg_catalog.pg_stat_activity"}]}
 
 
 def summarize(rows, selected, observations, results, hashes):

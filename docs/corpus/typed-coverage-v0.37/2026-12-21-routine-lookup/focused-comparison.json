@@ -1,0 +1,266 @@
+{
+  "afterParserSha256": "1da6a2eb4bb50535e7f4514faee105237fbbb58a101dbe90fccf8a977f6d9c1e",
+  "beforeParserSha256": "bee3e460cd47e855396e9cd9b43bcfff6bc2bcf7ae68e67259f48596d1f59177",
+  "checks": {
+    "column_authority": {
+      "after": {
+        "invalid": 429,
+        "unsupported": 0,
+        "valid": 450
+      },
+      "baselineObservations": [
+        "Column authority 879 {'00000': 450, '0LP01': 108, '42501': 252, '42703': 69} 147"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 879,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Column authority 879 {'00000': 450, '0LP01': 108, '42501': 252, '42703': 69} 147"
+      ],
+      "native": {
+        "00000": 450,
+        "0LP01": 108,
+        "42501": 252,
+        "42703": 69
+      },
+      "resolved": 879,
+      "script": "scripts/check_column_authority_cli.py",
+      "scriptSha256": "acba7300ae74b8ee7e09466e86a49e230a66b022b9be33e86ea50d1cf124817e"
+    },
+    "extension_placement": {
+      "after": {
+        "invalid": 97,
+        "unsupported": 0,
+        "valid": 3
+      },
+      "baselineObservations": [
+        "Extension placement 100 {'00000': 3, '0A000': 8, '3F000': 9, '42501': 25, '42704': 54, '55000': 1} 681c3d5997265fbe3606e014d7aa98beeb55ae640fc98ea6742da3cdacd67fe0"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 100,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Extension placement 100 {'00000': 3, '0A000': 8, '3F000': 9, '42501': 25, '42704': 54, '55000': 1} 681c3d5997265fbe3606e014d7aa98beeb55ae640fc98ea6742da3cdacd67fe0"
+      ],
+      "native": {
+        "00000": 3,
+        "0A000": 8,
+        "3F000": 9,
+        "42501": 25,
+        "42704": 54,
+        "55000": 1
+      },
+      "resolved": 100,
+      "script": "scripts/check_extension_placement_cli.py",
+      "scriptSha256": "3049f0ff47d6be4424d69ce448bcebc2f9a2e7ae82bacbed7511efea3d326d70"
+    },
+    "partial_moves": {
+      "after": {
+        "invalid": 1332,
+        "unsupported": 36,
+        "valid": 102
+      },
+      "baselineObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 60 moved, 1,328 refused and 40 deferred."
+      ],
+      "before": {
+        "invalid": 1328,
+        "unsupported": 40,
+        "valid": 102
+      },
+      "candidateObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 60 moved, 1,332 refused and 36 deferred."
+      ],
+      "priorScriptSha256": "08dfcd6a1965e375c0057c9a127cde7f9cc7a9f88917142ef0ee7a6e3b2deec3",
+      "resolved": 4,
+      "script": "scripts/check_partial_moves_cli.py",
+      "scriptSha256": "9f2ca3402908629f11680e9526fc52c201604b03c46065dd72b8ba1d7c84fe0c"
+    },
+    "plpgsql_composite_into": {
+      "after": {
+        "invalid": 527,
+        "unsupported": 0,
+        "valid": 205
+      },
+      "baselineObservations": [
+        "Composite SELECT INTO 732 {('upstream', '00000'): 44, ('derived', '00000'): 161, ('derived', '22003'): 33, ('derived', '22P02'): 185, ('derived', 'P0002'): 91, ('upstream', '42804'): 38, ('derived', '42804'): 107, ('upstream', '22P02'): 14, ('derived', '22001'): 59}"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 732,
+        "valid": 0
+      },
+      "bySource": [
+        {
+          "cases": 44,
+          "source": "upstream",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 161,
+          "source": "derived",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 33,
+          "source": "derived",
+          "sqlstate": "22003"
+        },
+        {
+          "cases": 185,
+          "source": "derived",
+          "sqlstate": "22P02"
+        },
+        {
+          "cases": 91,
+          "source": "derived",
+          "sqlstate": "P0002"
+        },
+        {
+          "cases": 38,
+          "source": "upstream",
+          "sqlstate": "42804"
+        },
+        {
+          "cases": 107,
+          "source": "derived",
+          "sqlstate": "42804"
+        },
+        {
+          "cases": 14,
+          "source": "upstream",
+          "sqlstate": "22P02"
+        },
+        {
+          "cases": 59,
+          "source": "derived",
+          "sqlstate": "22001"
+        }
+      ],
+      "candidateObservations": [
+        "Composite SELECT INTO 732 {('upstream', '00000'): 44, ('derived', '00000'): 161, ('derived', '22003'): 33, ('derived', '22P02'): 185, ('derived', 'P0002'): 91, ('upstream', '42804'): 38, ('derived', '42804'): 107, ('upstream', '22P02'): 14, ('derived', '22001'): 59}"
+      ],
+      "native": {
+        "00000": 205,
+        "22001": 59,
+        "22003": 33,
+        "22P02": 199,
+        "42804": 145,
+        "P0002": 91
+      },
+      "resolved": 732,
+      "script": "scripts/check_plpgsql_composite_into_cli.py",
+      "scriptSha256": "5b054b8f084851f7b56f421d77d584fdebfa4cf59724198f947ca1e1ddcc64d4"
+    },
+    "polymorphic_filters": {
+      "after": {
+        "invalid": 1156,
+        "unsupported": 0,
+        "valid": 782
+      },
+      "baselineObservations": [
+        "Range filters 1938 {'sql': {'00000': 598, '42702': 80, '42703': 320, '42804': 238, '42883': 80, '42P01': 80, '42P10': 80}, 'plpgsql': {'00000': 135, '22003': 6, '42702': 17, '42703': 70, '42804': 49, '42883': 19, '42P01': 17, '42P10': 17}, 'record': {'00000': 49, '42701': 12, '42702': 12, '42703': 24, '42804': 13, '42P01': 12, '42P13': 10}} 5b27c3bb61129c79751945e52736dab764208e98fc4680eded7bf0672ea52732"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1938,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 135,
+          "22003": 6,
+          "42702": 17,
+          "42703": 70,
+          "42804": 49,
+          "42883": 19,
+          "42P01": 17,
+          "42P10": 17
+        },
+        "record": {
+          "00000": 49,
+          "42701": 12,
+          "42702": 12,
+          "42703": 24,
+          "42804": 13,
+          "42P01": 12,
+          "42P13": 10
+        },
+        "sql": {
+          "00000": 598,
+          "42702": 80,
+          "42703": 320,
+          "42804": 238,
+          "42883": 80,
+          "42P01": 80,
+          "42P10": 80
+        }
+      },
+      "candidateObservations": [
+        "Range filters 1938 {'sql': {'00000': 598, '42702': 80, '42703': 320, '42804': 238, '42883': 80, '42P01': 80, '42P10': 80}, 'plpgsql': {'00000': 135, '22003': 6, '42702': 17, '42703': 70, '42804': 49, '42883': 19, '42P01': 17, '42P10': 17}, 'record': {'00000': 49, '42701': 12, '42702': 12, '42703': 24, '42804': 13, '42P01': 12, '42P13': 10}} 5b27c3bb61129c79751945e52736dab764208e98fc4680eded7bf0672ea52732"
+      ],
+      "native": {
+        "00000": 782,
+        "22003": 6,
+        "42701": 12,
+        "42702": 109,
+        "42703": 414,
+        "42804": 300,
+        "42883": 99,
+        "42P01": 109,
+        "42P10": 97,
+        "42P13": 10
+      },
+      "resolved": 1938,
+      "script": "scripts/check_polymorphic_filters_cli.py",
+      "scriptSha256": "066abfa5eb54e4e0b47647ee6bf79dec77314aec6070b4bb17ec2e648cbb9664"
+    },
+    "routine_lookup": {
+      "after": {
+        "invalid": 339,
+        "unsupported": 0,
+        "valid": 93
+      },
+      "baselineObservations": [
+        "Routine references 432 {'00000': 93, '42501': 12, '42704': 68, '42723': 6, '42809': 12, '42883': 208, '55000': 33} fd44621a37a06d998497e1355a0299c91be0ce7dc00d40fcfe364ec9f9353716"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 432,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Routine references 432 {'00000': 93, '42501': 12, '42704': 68, '42723': 6, '42809': 12, '42883': 208, '55000': 33} fd44621a37a06d998497e1355a0299c91be0ce7dc00d40fcfe364ec9f9353716"
+      ],
+      "native": {
+        "00000": 93,
+        "42501": 12,
+        "42704": 68,
+        "42723": 6,
+        "42809": 12,
+        "42883": 208,
+        "55000": 33
+      },
+      "resolved": 432,
+      "script": "scripts/check_routine_lookup_cli.py",
+      "scriptSha256": "4de2fa41b0f60f504384a403477a3ab962a5996241537310e3bd0fcdea72ffb9"
+    }
+  },
+  "countedChecks": [
+    "routine_lookup",
+    "extension_placement",
+    "column_authority",
+    "polymorphic_filters",
+    "plpgsql_composite_into"
+  ],
+  "netReduction": 4081,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 4081,
+  "scope": "The five new comparisons contribute to the total. The previous schema move comparison is reported separately to keep its original denominator.",
+  "unit": "One invocation or statement per supplied context in each comparison. Source and canonical spellings count together."
+}

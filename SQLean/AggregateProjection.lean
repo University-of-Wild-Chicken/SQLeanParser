@@ -140,20 +140,24 @@ inductive Result where
   | projected (output : List OutputColumn)
   | explained (output : List ExplainContract.PlanColumn)
 
-inductive StatementValid : Advanced.Statement → Result → Prop where
-  | select (valid : Valid .basicV37 [] q output) : StatementValid (.query q) (.projected output)
-  | explain (options : ExplainContract.OptionsValid opts) (valid : Valid .basicV37 [] q output) :
-      StatementValid (.explain opts q) (.explained [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩])
+inductive StatementValidIn (tables : Catalog) : Advanced.Statement → Result → Prop where
+  | select (valid : Valid .basicV37 tables q output) : StatementValidIn tables (.query q) (.projected output)
+  | explain (options : ExplainContract.OptionsValid opts) (valid : Valid .basicV37 tables q output) :
+      StatementValidIn tables (.explain opts q) (.explained [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩])
 
-def statement? : (s : Advanced.Statement) → Option {r // StatementValid s r}
+def statementIn? (tables : Catalog) : (s : Advanced.Statement) → Option {r // StatementValidIn tables s r}
   | .query q => do
-    let .ok c := check .basicV37 [] q 1024 | none
+    let .ok c := check .basicV37 tables q 1024 | none
     return ⟨_,.select c.property⟩
   | .explain opts q => do
     if h : ExplainContract.OptionsValid opts then
-      let .ok c := check .basicV37 [] q 1024 | none
+      let .ok c := check .basicV37 tables q 1024 | none
       return ⟨_,.explain h c.property⟩
     none
   | _ => none
+
+-- The original entry points use the closed table environment.
+abbrev StatementValid := StatementValidIn []
+abbrev statement? := statementIn? []
 
 end SQLean.AggregateProjection

@@ -1,0 +1,64 @@
+{
+ "prior": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "current": {
+  "changed": 0,
+  "transitions": [],
+  "diagnostics": []
+ },
+ "raw": {
+  "changed": 177,
+  "transitions": [
+   [
+    "relation_settings.catalog",
+    "invalid",
+    66
+   ],
+   [
+    "relation_settings.catalog",
+    "valid",
+    3
+   ],
+   [
+    "relation_alter.catalog",
+    "valid",
+    4
+   ],
+   [
+    "relation_alter.catalog",
+    "invalid",
+    104
+   ]
+  ],
+  "diagnostics": []
+ },
+ "tables": {
+  "changed": 177,
+  "transitions": [
+   [
+    "relation_settings.catalog",
+    "invalid",
+    66
+   ],
+   [
+    "relation_settings.catalog",
+    "valid",
+    3
+   ],
+   [
+    "relation_alter.catalog",
+    "valid",
+    4
+   ],
+   [
+    "relation_alter.catalog",
+    "invalid",
+    104
+   ]
+  ],
+  "diagnostics": []
+ }
+}

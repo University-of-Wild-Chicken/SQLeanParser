@@ -1,0 +1,213 @@
+{
+  "binarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "casesSha256": "74e9902b54bdcef2392a9edc5e213a00bb2b0d40b1b3cf359fd4021bae0ce28d",
+  "casts": [
+    [
+      "bit",
+      "varbit",
+      "b"
+    ],
+    [
+      "bpchar",
+      "name",
+      "f"
+    ],
+    [
+      "bpchar",
+      "text",
+      "f"
+    ],
+    [
+      "bpchar",
+      "varchar",
+      "f"
+    ],
+    [
+      "date",
+      "timestamp",
+      "f"
+    ],
+    [
+      "date",
+      "timestamptz",
+      "f"
+    ],
+    [
+      "float4",
+      "float8",
+      "f"
+    ],
+    [
+      "int2",
+      "float4",
+      "f"
+    ],
+    [
+      "int2",
+      "float8",
+      "f"
+    ],
+    [
+      "int2",
+      "int4",
+      "f"
+    ],
+    [
+      "int2",
+      "int8",
+      "f"
+    ],
+    [
+      "int2",
+      "numeric",
+      "f"
+    ],
+    [
+      "int4",
+      "float4",
+      "f"
+    ],
+    [
+      "int4",
+      "float8",
+      "f"
+    ],
+    [
+      "int4",
+      "int8",
+      "f"
+    ],
+    [
+      "int4",
+      "numeric",
+      "f"
+    ],
+    [
+      "int8",
+      "float4",
+      "f"
+    ],
+    [
+      "int8",
+      "float8",
+      "f"
+    ],
+    [
+      "int8",
+      "numeric",
+      "f"
+    ],
+    [
+      "name",
+      "text",
+      "f"
+    ],
+    [
+      "numeric",
+      "float4",
+      "f"
+    ],
+    [
+      "numeric",
+      "float8",
+      "f"
+    ],
+    [
+      "text",
+      "bpchar",
+      "b"
+    ],
+    [
+      "text",
+      "name",
+      "f"
+    ],
+    [
+      "text",
+      "varchar",
+      "b"
+    ],
+    [
+      "time",
+      "interval",
+      "f"
+    ],
+    [
+      "time",
+      "timetz",
+      "f"
+    ],
+    [
+      "timestamp",
+      "timestamptz",
+      "f"
+    ],
+    [
+      "varbit",
+      "bit",
+      "b"
+    ],
+    [
+      "varchar",
+      "bpchar",
+      "b"
+    ],
+    [
+      "varchar",
+      "name",
+      "f"
+    ],
+    [
+      "varchar",
+      "text",
+      "b"
+    ]
+  ],
+  "catalogSha256": "06d082a4a944c71c3881a9a632843f29e3b2ee48cf58dd33d177babefc45a272",
+  "driverSha256": "800f0f206b9e9fea7e4fb71b510c8df718a7c84aa7ec4729cb8ba81d8a03d355",
+  "indexLinesSha256": "9f87c4e85664924b7f6ba2b48e6de9b6b50588206242d3c6b6b21231b4ef98a4",
+  "names": 607,
+  "native": {
+    "00000": 6116,
+    "42725": 6
+  },
+  "nativeSha256": "9eaa83ce41129afeca70e53da5c90515711309c7817e14359d2b67ad44f9c131",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "canonicalSha256": "82ec1cafee71ae80e57074568109bb71d41895f2ad2758e2b325475fc9b631d0",
+      "counts": {
+        "deferred": 4333,
+        "matched": 1789
+      },
+      "deferredNames": 570,
+      "deferredSha256": "1f810d4b028210c08409418b9d131918c32d4dcdffab1eb624e7c1cdd16666de",
+      "detail": {
+        "marked/deferred/pg_scalar_operands": 2816,
+        "marked/matched/valid": 245,
+        "ordinary/deferred/function_signature": 1517,
+        "ordinary/matched/valid": 1544
+      },
+      "sourceSha256": "82ec1cafee71ae80e57074568109bb71d41895f2ad2758e2b325475fc9b631d0"
+    },
+    "fresh": {
+      "canonicalSha256": "05b512d8292f51a991023638ecfad8cf047b4397d9e2865141eb0fc0a78fb09f",
+      "counts": {
+        "deferred": 4434,
+        "matched": 1688
+      },
+      "deferredNames": 570,
+      "deferredSha256": "1da496e60ca2751e860c7dfffe14564802fef3d032d90e6ce50c59b5b9a10dd3",
+      "detail": {
+        "marked/deferred/pg_scalar_operands": 2816,
+        "marked/matched/valid": 245,
+        "ordinary/deferred/function_signature": 1618,
+        "ordinary/matched/valid": 1443
+      },
+      "sourceSha256": "05b512d8292f51a991023638ecfad8cf047b4397d9e2865141eb0fc0a78fb09f"
+    }
+  },
+  "programs": 6122,
+  "serverVersion": 160015,
+  "syntaxSha256": "b69574b1d60be6b80256b9611a47b5f6bac0fa29176b2336eba93089c7f69e34"
+}

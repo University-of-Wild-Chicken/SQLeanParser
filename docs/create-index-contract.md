@@ -4,7 +4,9 @@ The typed frontend parses standalone `CREATE [UNIQUE] INDEX` on named columns, w
 
 ## Catalog input and output
 
-Alongside the ordinary table catalog, supply an `indexState` property in the `--schema` JSON. This example assumes a public table, no existing standalone indexes, and no additional relation-name collisions.
+A [closed list of standalone tables](stored-targets.md) suffices to rule
+out certain missing tables, key columns and included columns. To check
+a successful definition and its effect on the catalog, supply an `indexState` property in the `--schema` JSON. This example assumes a public table, no existing standalone indexes, and no additional relation-name collisions.
 
 ```json
 {

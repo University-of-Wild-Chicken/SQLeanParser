@@ -9,6 +9,7 @@ import re
 import subprocess
 
 from check_assurance_cli import EXE
+from plpgsql_dynamic_context import command_caller
 from check_embedded_statement_shapes_cli import sources as embedded_sources
 from check_initial_routine_options_cli import assurance, fingerprint, typed
 from check_invocation_supplements_cli import source
@@ -70,7 +71,10 @@ def unbound(name, rule, item):
             registration["stage"] == "plpgsql-creation" and
             (not missing or registration["diagnostic"]["code"] == "postgresql.3F000"),
             ("registration must stay independent", name, registration))
-    body = registration["bodyAssurance"]
+    entry = registration["bodyAssurance"]
+    body = command_caller(entry)
+    for env in supplied(name, rule):
+        require(env in entry["commandContext"]["bindings"], ("missing command binding", name, env))
     require(body["status"] == "unsupported" and body["diagnostic"]["code"] == "plpgsql_dynamic_sql"
             and body["evidence"] == "none" and "dynamicCommandBinding" not in body, (name, body))
     contract = body["staticContract"]
@@ -174,7 +178,8 @@ def guards(binary, items, path):
         sql = src[name].replace(before,after)
         item = typed(binary,sql)
         for row in (item,typed(binary,item["canonical"])):
-            require("staticContract" not in row["static"].get("bodyAssurance",{}), (sql,row["static"]))
+            require(not {"staticContract","commandContext"}.intersection(row["static"].get("bodyAssurance",{})),
+                    (sql,row["static"]))
     path.write_text('{"tables":[]}')
     for name in ["observe_create","analyze_literal","signed_capture","test_tag","frame_observe"]:
         item, = json.loads(subprocess.check_output([binary,"--postgres-typed","--schema",path],
@@ -184,6 +189,19 @@ def guards(binary, items, path):
         path2.write_text(json.dumps({"tables":[],"plpgsqlCommandText":"SELECT missing",
                                      "plpgsqlInitialCatalog":True}))
         row = assurance(binary,src[name],"contract",path2)
+        if name in {"analyze_literal", "frame_observe"}:
+            # Both first commands fail before installation. The checked
+            # handlers return normally, once as text and once as JSON text.
+            plan = name == "analyze_literal"
+            expected = dict(command="PREPARE" if plan else "CREATE TEMP VIEW",
+                            name="literal_probe" if plan else "framed",
+                            stage="analysis", commandState="42703",
+                            returned="42703" if plan else '["42703"]')
+            require(row["status"] == "valid" and row["evidence"] == "declarative-derivation"
+                    and row["dynamicCommandBinding"] == BINDING["prepare" if plan else "view"]
+                    and row["sessionFailure"] == expected and row["externalConditions"], (name,row))
+            path2.write_text(json.dumps({"tables": [], "plpgsqlCommandText": "SELECT missing"}))
+            row = assurance(binary,src[name],"contract",path2)
         require(row["status"] != "valid" and "dynamicCommandBinding" not in row, (name,row))
 
 

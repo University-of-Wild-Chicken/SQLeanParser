@@ -1,0 +1,509 @@
+{
+  "accessible": {
+    "actor": "lookup_user",
+    "counts": {
+      "invalid": 8,
+      "valid": 8
+    },
+    "native": {
+      "00000": 8,
+      "42704": 8
+    },
+    "records": [
+      {
+        "canonical": "DROP CAST (\"int4\" AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (int4 AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (\"priv_testdomain1\" AS \"priv_testdomain3b\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (priv_testdomain1 AS priv_testdomain3b);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS TEXT);",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS text);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_schema\".\"bar\");",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_schema.bar);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_type2\");",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_type2);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_schema\".\"foo\" AS INTEGER);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (no_such_schema.foo AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_type1\" AS INTEGER);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (no_such_type1 AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (TEXT AS TEXT);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (text AS text);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"foo\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR foo LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"foo\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE foo;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR INTEGER LANGUAGE \"sql\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR int LANGUAGE SQL;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"fake_type\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR fake_type LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"fake_lang\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE fake_lang;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      }
+    ]
+  },
+  "bootstrap": {
+    "actor": "sqlean_test",
+    "counts": {
+      "invalid": 8,
+      "unsupported": 2,
+      "valid": 6
+    },
+    "native": {
+      "00000": 8,
+      "42704": 8
+    },
+    "records": [
+      {
+        "canonical": "DROP CAST (\"int4\" AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (int4 AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (\"priv_testdomain1\" AS \"priv_testdomain3b\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (priv_testdomain1 AS priv_testdomain3b);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS TEXT);",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS text);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_schema\".\"bar\");",
+        "diagnostic": "conversion.catalog",
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_schema.bar);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_type2\");",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_type2);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_schema\".\"foo\" AS INTEGER);",
+        "diagnostic": "conversion.catalog",
+        "sql": "DROP CAST IF EXISTS (no_such_schema.foo AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_type1\" AS INTEGER);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (no_such_type1 AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (TEXT AS TEXT);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (text AS text);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"foo\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR foo LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"foo\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE foo;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR INTEGER LANGUAGE \"sql\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR int LANGUAGE SQL;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"fake_type\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR fake_type LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"fake_lang\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE fake_lang;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      }
+    ]
+  },
+  "denied": {
+    "actor": "lookup_user",
+    "counts": {
+      "invalid": 8,
+      "unsupported": 2,
+      "valid": 6
+    },
+    "native": {
+      "00000": 6,
+      "42501": 2,
+      "42704": 8
+    },
+    "records": [
+      {
+        "canonical": "DROP CAST (\"int4\" AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (int4 AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (\"priv_testdomain1\" AS \"priv_testdomain3b\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (priv_testdomain1 AS priv_testdomain3b);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS TEXT);",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS text);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_schema\".\"bar\");",
+        "diagnostic": "conversion.catalog",
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_schema.bar);",
+        "sqlstate": "42501",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_type2\");",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_type2);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_schema\".\"foo\" AS INTEGER);",
+        "diagnostic": "conversion.catalog",
+        "sql": "DROP CAST IF EXISTS (no_such_schema.foo AS INTEGER);",
+        "sqlstate": "42501",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_type1\" AS INTEGER);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (no_such_type1 AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (TEXT AS TEXT);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (text AS text);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"foo\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR foo LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"foo\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE foo;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR INTEGER LANGUAGE \"sql\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR int LANGUAGE SQL;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"fake_type\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR fake_type LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"fake_lang\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE fake_lang;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      }
+    ]
+  },
+  "ordinary": {
+    "actor": "lookup_user",
+    "counts": {
+      "invalid": 8,
+      "unsupported": 2,
+      "valid": 6
+    },
+    "native": {
+      "00000": 8,
+      "42704": 8
+    },
+    "records": [
+      {
+        "canonical": "DROP CAST (\"int4\" AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (int4 AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (\"priv_testdomain1\" AS \"priv_testdomain3b\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (priv_testdomain1 AS priv_testdomain3b);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS \"casttesttype\");",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS casttesttype);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST (TEXT AS TEXT);",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP CAST (text AS text);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_schema\".\"bar\");",
+        "diagnostic": "conversion.catalog",
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_schema.bar);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (INTEGER AS \"no_such_type2\");",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (INTEGER AS no_such_type2);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_schema\".\"foo\" AS INTEGER);",
+        "diagnostic": "conversion.catalog",
+        "sql": "DROP CAST IF EXISTS (no_such_schema.foo AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (\"no_such_type1\" AS INTEGER);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (no_such_type1 AS INTEGER);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP CAST IF EXISTS (TEXT AS TEXT);",
+        "diagnostic": null,
+        "sql": "DROP CAST IF EXISTS (text AS text);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"foo\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR foo LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"foo\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE foo;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR hstore LANGUAGE plperl;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM FOR INTEGER LANGUAGE \"sql\";",
+        "diagnostic": "postgresql.42704",
+        "sql": "DROP TRANSFORM FOR int LANGUAGE SQL;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"fake_type\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR fake_type LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"fake_lang\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE fake_lang;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP TRANSFORM IF EXISTS FOR \"hstore\" LANGUAGE \"plperl\";",
+        "diagnostic": null,
+        "sql": "DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plperl;",
+        "sqlstate": "00000",
+        "status": "valid"
+      }
+    ]
+  },
+  "pairSha256": "b5544c5ddf7edc91561817c2ee3b8a9e6b0fe66778699090dcdf419edaaba0db",
+  "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867",
+  "postgres": 160015
+}

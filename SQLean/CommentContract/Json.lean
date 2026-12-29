@@ -22,4 +22,14 @@ def decode (source : String) : Except String State := do
   let result : State ← Lean.fromJson? raw
   unless toJson result == raw do throw "Missing or unmodeled comment snapshot fields"
   return result
+
+/-- One source of object and description facts per statement. -/
+def decodeSource (source : String) (explicit : Option String) : Except String (Option State) := do
+  let embedded := (← (← Json.parse source).getObj?).get? "commentState"
+  match explicit, embedded with
+  | some _, some _ => throw "Supply commentState or --comment-state, not both"
+  | some raw, none => return some (← decode raw)
+  | none, some obj => return some (← decode obj.compress)
+  | none, none => return none
+
 end SQLean.CommentContract

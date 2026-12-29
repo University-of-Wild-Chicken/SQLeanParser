@@ -60,6 +60,20 @@ def expandedRangeOutput (profile : SelectContract.Profile) (catalog : Advanced.C
     let base := column.type.base.dataType.sqlType
     ⟨column.name, if column.type.nullable then base.asNullable else base⟩
 
+/-- Only the exact checker can distinguish e.g. name[] and text[].
+Keep the original executable rejection on a failed retry. Exhaustion
+never establishes a negative judgment. -/
+def expandedPredicateOutput (profile : SelectContract.Profile) (catalog : Advanced.Catalog)
+    (params : SelectContract.ParameterEnv) (query : Advanced.Query) (fuel : Nat)
+    (failure : ValidationError) : Except ValidationError (List ColumnDef) := do
+  unless Advanced.predicateRequiresDescriptor failure.message do throw failure
+  match expandedRangeOutput profile catalog params query fuel with
+  | .ok cols =>
+    Advanced.checkParameterUses (Advanced.queryParameters fuel query)
+    return cols
+  | .error (.inconclusive _) => throw ⟨"advanced validation depth exhausted"⟩
+  | .error _ => throw failure
+
 /-- The existing expanded check, exposed with an explicit resource bound and
 ordered output names. Its result types are the older coarse SqlType families. -/
 def expandedCheck (catalog : Advanced.Catalog) (params : Advanced.ParameterEnv)
@@ -76,6 +90,8 @@ def expandedCheck (catalog : Advanced.Catalog) (params : Advanced.ParameterEnv)
         (expandedRangeOutput .basicV37 catalog [] query fuel).mapError fun
           | .invalid d | .unsupported d => ⟨d.message⟩
           | .inconclusive _ => ⟨"advanced validation depth exhausted"⟩
+      else if params.isEmpty && Advanced.predicateRequiresDescriptor e.message then
+        expandedPredicateOutput .basicV37 catalog [] query fuel e
       else .error e
     | .ok cols => .ok cols
   Advanced.checkParameterUses (Advanced.queryParameters fuel query)
@@ -100,9 +116,11 @@ def checkExpanded (catalog : Advanced.Catalog) (params : Advanced.ParameterEnv)
   | .ok output => .checked ⟨output, h⟩
   | .error error =>
       -- The compatibility checker predates typed diagnostics. This bridge maps
-      -- its one resource-exhaustion diagnostic without changing its old API.
+      -- depth exhaustion, parameter lookup and numeric overflow to distinct outcomes.
       if error.message == "advanced validation depth exhausted" then
         .inconclusive ⟨"resource.depth", error.message⟩
+      else if error.message == Advanced.zeroParameter then .rejected ⟨"postgresql.42P02",error.message⟩
+      else if error.message == Advanced.decimalOutOfRange then .rejected ⟨"postgresql.22003",error.message⟩
       else .rejected ⟨"expanded.rejected", error.message⟩
 
 /-- Exact parameter declarations for the contract API, including precision,

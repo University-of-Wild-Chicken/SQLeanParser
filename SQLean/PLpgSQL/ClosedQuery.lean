@@ -416,13 +416,24 @@ structure Invocation (source : String) (r : Routine) where
 def Invocation.result {source r} (cert : Invocation source r) : Result :=
   .query cert.proof.site.action cert.proof.rows cert.proof.outcome
 
-def function? (source : String) (r : Routine) (reason : String) : Option (Invocation source r) := do
-  guard (fallback reason)
+private def invocation? (source : String) (r : Routine) : Option (Invocation source r) := do
   if h : emptyTables source = true ∧ ordinary r = true then
     match b : r.body with
     | .plpgsql p => return ⟨h.1,h.2,p,b,← evaluate? false p⟩
     | _ => none
   else none
+
+def function? (source : String) (r : Routine) (reason : String) : Option (Invocation source r) := do
+  guard (fallback reason)
+  invocation? source r
+
+/-- A well-typed scalar subquery can still yield more than one row.
+Only a proved cardinality violation can override a positive body check. -/
+def scalarMany? (source : String) (r : Routine) :
+    Option {cert : Invocation source r // cert.proof.outcome = .scalarMany} := do
+  let cert ← invocation? source r
+  if h : cert.proof.outcome = .scalarMany then return ⟨cert,h⟩
+  none
 
 inductive Inline (source : String) (p : PLProgram) where
   | query (tables : emptyTables source = true) (proof : Evaluation true p)

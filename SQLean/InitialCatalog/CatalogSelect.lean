@@ -1,6 +1,9 @@
 import SQLean.AdvancedQueryValidation
 import SQLean.PostgresGrammar.Generated.Symbols
 import SQLean.InitialCatalog.SystemRelations
+import SQLean.InitialCatalog.FunctionInventory
+import SQLean.SelectContract.StockOperators
+import SQLean.SelectContract.PgScalarSignatures
 
 /-! Projections over the complete stock catalog descriptors.
 
@@ -122,16 +125,21 @@ private def argumentOid : String → Option Nat
   | "double precision" | "float8" => some 701
   | _ => none
 
-private def signature (s : String) : Option (String × List Nat) := do
+private def signature (extended : Bool) (s : String) : Option (String × List Nat) := do
   guard (s.endsWith ")")
   let [fn,raw] := (s.dropEnd 1).toString.splitOn "(" | none
   let args := if raw.isEmpty then [] else raw.splitOn ","
-  let types ← args.mapM (fun a => argumentOid a.trimAscii.toString)
+  let types ← args.mapM (fun a =>
+    let t := a.trimAscii.toString
+    if extended && t == "oid" then some 26
+    else if extended && t == "float4" then some 700
+    else if extended && t == "\"char\"" then some 18
+    else argumentOid t)
   return (fn,types)
 
 /-- Simple registry input spellings, without quoted components or search
 path dependencies. A pg_temp name is only absent in the initial session. -/
-private def registry (k : CatalogAtom) (s : String) : Check Unit := do
+private def registry (extended : Bool) (k : CatalogAtom) (s : String) : Check Unit := do
   if k == .regcollation && ["\"default\"","\"C\"","\"POSIX\""].contains s then return ()
   if (k == .regclass || k == .regnamespace) && decimal s then return ()
   if k == .regtype && ["information_schema.yes_or_no","\"any\""].contains s then return ()
@@ -140,20 +148,52 @@ private def registry (k : CatalogAtom) (s : String) : Check Unit := do
     if roleNames.contains s then return ()
     return ← reject "42704"
   if k == .regoperator then
-    let (op,types) ← requireSome (signature s)
+    let (op,types) ← requireSome (signature extended s)
     need ((["=","<>"].contains op && [[16,16],[23,23],[25,25]].contains types) ||
-      (["+", "pg_catalog.+"].contains op && types == [701,701]))
+      (["+", "pg_catalog.+"].contains op && types == [701,701]) ||
+      (extended && ["=","pg_catalog.="].contains op && types == [18,18]) ||
+      (extended && ["+","-","pg_catalog.+","pg_catalog.-"].contains op &&
+        (types == [700,700] || types == [701,701])))
+    return ()
+  -- regprocedure input resolves all argument type identities first.
+  -- The inventory records positive signatures, not a complete list of
+  -- overloads. Only a missing name or an empty namespace proves absence.
+  if extended && k == .regprocedure then
+    if let some (fn,args) := signature true s then
+      match fn.splitOn "." with
+      | ["public",name] =>
+        need (ident name)
+        return ← reject "42883"
+      | [name] | ["pg_catalog",name] =>
+        need (ident name)
+        if !routineNames.contains name then return ← reject "42883"
+        if FunctionInventory.signatures.any (fun f => f.name == name && f.inputs == args) then
+          return ()
+      | _ => return ← outside
+  if extended && k == .regcollation && ["pg_catalog.\"C\"","pg_catalog.\"POSIX\"","pg_catalog.\"default\""].contains s then
+    return ()
+  -- regclassin also accepts a single unquoted name with punctuation.
+  -- Exclude quoting, whitespace, qualification and numeric OID input.
+  if extended && k == .regclass && TableNamespace.idOK s &&
+      s.toList.any (fun c => "%$@#".toList.contains c) &&
+      s.toList.all (fun c => c.isLower || c.isDigit || "_%$@#".toList.contains c) then
+    if !relationNames.contains s then return ← reject "42P01"
     return ()
   let n ← match s.splitOn "." with
     | [v] | ["pg_catalog",v] => pure v
     | [ns,v] =>
       need (ident ns && ident v && (ns == "pg_temp" || ns == "public" || unknownSchema ns))
       if k == .regclass then reject "42P01"
+      else if extended && unknownSchema ns && k == .regtype &&
+          (PostgresGrammar.Generated.keyword v).isNone then reject "3F000"
+      else if extended && ns == "public" && k == .regtype &&
+          ((PostgresGrammar.Generated.keyword v).isNone || v == "xml") then reject "42704"
       else if k == .regconfig || k == .regdictionary then reject "42704"
       else outside
     | _ => outside
   if k == .regproc then
-    need (["array_subscript_handler","dispell_init","btequalimage"].contains n)
+    need (["array_subscript_handler","dispell_init","btequalimage"].contains n ||
+      (extended && n == "heap_tableam_handler" && routineNames.contains n))
     return ()
   if k == .regprocedure then
     -- regprocedurein resolves the argument type list before searching
@@ -165,7 +205,7 @@ private def registry (k : CatalogAtom) (s : String) : Check Unit := do
             (argumentOid t).isNone then
           if let some (.noType _) := QueryLookup.expression 3 (.cast .null ⟨.named none t,[]⟩) then
             return ← reject "42704"
-    let (fn,types) ← requireSome (signature n)
+    let (fn,types) ← requireSome (signature extended n)
     need (match fn,types with
       | "shell_in",[2275] | "shell_out",[2278] => true
       | "count",[] | "row_number",[] | "version",[] | "rank",[] | "dense_rank",[] | "jsonb_extract_path",[3802,1009]
@@ -180,6 +220,7 @@ private def registry (k : CatalogAtom) (s : String) : Check Unit := do
       need (["text","int4","bool","int8","name","float8","oid"].contains elem)
       return ()
     need (ident n && ((PostgresGrammar.Generated.keyword n).isNone ||
+      (extended && ["json","jsonb"].contains n) ||
       ["interval","xml","bool","text","varchar","name","numeric","int4","int8","int2","oid"].contains n))
     if !catalogNames.contains n then return ← reject "42704"
     return ()
@@ -193,14 +234,22 @@ private def lsn (s : String) : Check Unit := do
     c.isDigit || ('a' ≤ c && c ≤ 'f')
   if !good a || !good b then reject "22P02"
 
-private def cast (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Check Value := do
+private def cast (extended : Bool) (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Check Value := do
   let ty := x.base
   let val := fun target => {collect target [x] with nullable := x.nullable}
+  if arg == .null && t.modifiers.isEmpty then
+    if let some target := expressionScalarType t then
+      if target.numericRank.isSome || target.isString ||
+          [charType, .bytea, .bool, .date, .time [], .timeTZ [], .timestamp [],
+           .timestampTZ [], .interval [], .json, .jsonb, .uuid].contains target then
+        return {base := target}
   match t with
   | ⟨.named ns n,[]⟩ =>
     need (ns.all (· == "pg_catalog"))
     if n == "oid" && (arg == .null || integral ty) then return val oid
     if n == "int2" && integral ty then return val .smallInt
+    if extended && n == "float8" && ty == .real then return val .doublePrecision
+    if extended && n == "bool" && ty == .text && !x.unknown then return val .bool
     if n == "oidvector" then
       if ty == .text && !x.unknown then return val oidVector
       let .literal (.text s) := arg | outside
@@ -215,7 +264,9 @@ private def cast (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Che
         if s == "pg_temp" then return ← reject "3F000"
         need (schemas.contains s || unknownSchema s)
         if unknownSchema s then return ← reject "3F000"
-      else registry k s
+      else registry extended k s
+      return val target
+    if extended && k == .regprocedure && ((ty == .text && !x.unknown) || ty == .catalogAtom .regproc) then
       return val target
     if (ty == .catalogAtom .regtype && k == .regclass) ||
         (ty == .catalogAtom .regclass && k == .regtype) then return ← reject "42846"
@@ -227,6 +278,7 @@ private def cast (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Che
     return val target
   | ⟨.text,[]⟩ =>
     need (comparable ty || ty == .catalogAtom .nodeTree || ty == .catalogAtom .int2vector ||
+      (extended && [ScalarType.catalogAtom .xid,.catalogAtom .xid8].contains ty) ||
       [ScalarType.array .text,.array oid,.array .name,.array charType,.array (.catalogAtom .aclitem)].contains ty)
     return {val .text with coll := some (x.coll.getD .databaseDefault)}
   | ⟨.smallInt,[]⟩ => need (integral ty); return val .smallInt
@@ -240,11 +292,15 @@ private def cast (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Che
     need (ty == oid || integral ty || ty == .real || (ty == .text && !x.unknown))
     return val (if t.name == .bigInt then .int64 else .int32)
   | ⟨.array .text,[]⟩ =>
-    need (ty == .array (.catalogAtom .aclitem) || ty == .array .name || ty == .array .text)
+    need (ty == .array (.catalogAtom .aclitem) || ty == .array .name || ty == .array .text ||
+      (extended && (arg == .literal (.text "{}") || ty == .array charType)))
     return val (.array .text)
   | ⟨.array .int,[]⟩ =>
-    need (ty == .array .int32)
-    return val ty
+    need (ty == .array .int32 || (extended && ty == .array oid))
+    return val (.array .int32)
+  | ⟨.array (.named ns "aclitem"),[]⟩ =>
+    need (extended && ns.all (· == "pg_catalog") && arg == .null)
+    return val (.array (.catalogAtom .aclitem))
   | ⟨.array (.named ns "regtype"),[]⟩ =>
     need (ns.all (· == "pg_catalog") && ty == oidVector)
     return val (.array (.catalogAtom .regtype))
@@ -256,6 +312,7 @@ private def cast (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Che
     return val (.array (.catalogAtom .regnamespace))
   | ⟨.name,[]⟩ => need (textual ty); return val .name
   | ⟨.array .name,[]⟩ =>
+    if extended && ty == .array .text then return val (.array .name)
     let .literal (.text raw) := arg | outside
     need (raw.startsWith "{" && raw.endsWith "}" &&
       (((raw.drop 1).dropEnd 1).toString.splitOn ",").all ident)
@@ -267,6 +324,10 @@ private def cast (arg : Advanced.Expr) (x : Value) (t : Advanced.DataType) : Che
     need (ty == .array oid)
     return val (.array .int64)
   | ⟨.array (.named ns "oid"),[]⟩ =>
+    if extended && ns.all (· == "pg_catalog") then
+      if let .literal (.text input) := arg then
+        if input.startsWith "{" && input.endsWith "}" &&
+            (((input.drop 1).dropEnd 1).toString.splitOn ",").all decimal then return val (.array oid)
     need (ns.all (· == "pg_catalog") &&
       (arg == .literal (.text "{}") || ty == oidVector || ty == .array (.catalogAtom .regtype) || ty == .array oid))
     return val (.array oid)
@@ -301,7 +362,30 @@ private def element? : (t : ScalarType) → Option {e // ArrayElement t e}
 
 private def arrayBase (t : ScalarType) := (element? t).map Subtype.val
 
-private def scalarCall (n : Name) (ts : List ScalarType) : Option ScalarType := do
+/-- Exact input OIDs for stock metadata queries. No overload selection by
+name alone and no implicit application of defaults, polymorphism or SRFs. -/
+private def metadataCall (name : Name) (args : List ScalarType) : Option ScalarType := do
+  let inputs ← args.mapM fun t => match t with
+    | .catalogAtom .oid => some 26
+    | .bool => some 16
+    | _ => none
+  guard (["pg_get_ruledef","pg_get_function_sqlbody","pg_get_function_result",
+    "pg_function_is_visible","pg_opclass_is_visible","pg_stat_get_tuples_hot_updated",
+    "pg_current_xact_id"].contains name)
+  let signature ← FunctionInventory.signatures.find? (fun f => f.name == name && f.inputs == inputs)
+  guard (!signature.returnsSet && signature.outputs.isEmpty)
+  FunctionInventory.scalar signature.result
+
+private def scalarCall (extended : Bool) (n : Name) (ts : List ScalarType) : Option ScalarType := do
+  if extended then
+    if let some t := metadataCall n ts then return t
+    if n == "pg_get_viewdef" && ts == [oid,.bool] then return .text
+    if n == "pg_get_expr" && ts == [.catalogAtom .nodeTree,oid,.bool] then return .text
+    if n == "starts_with" && ts == [.name,.text] then return .bool
+    if n == "octet_length" && ts == [.bytea] then return .int32
+    if n == "get_byte" && ts == [.bytea,.int32] then return .int32
+    if ts.isEmpty && ["json_build_array","json_build_object"].contains n then return .json
+    if ts.isEmpty && ["jsonb_build_array","jsonb_build_object"].contains n then return .jsonb
   if ["json_build_object","jsonb_build_object","json_build_array","jsonb_build_array"].contains n then
     guard (!ts.isEmpty && ts.length ≤ 100 &&
       (n.endsWith "array" || ts.length % 2 == 0) &&
@@ -327,6 +411,9 @@ private def scalarCall (n : Name) (ts : List ScalarType) : Option ScalarType := 
   | "replace",[.text,.text,.text] => return .text
   | "pg_typeof",[_] => return .catalogAtom .regtype
   | "array_length",[t,.int32] | "array_upper",[t,.int32] | "array_lower",[t,.int32] =>
+    guard (element? t).isSome
+    return .int32
+  | "array_ndims",[t] | "cardinality",[t] =>
     guard (element? t).isSome
     return .int32
   | "array_dims",[t] =>
@@ -453,11 +540,66 @@ private def sameType (xs : List Value) : Option ScalarType := do
   guard (rest.all (fun x => x.base == first.base && x.coll == first.coll))
   return first.base
 
-private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection) :
+/-- Unqualified operands resolve columns before table aliases. A unique
+local alias is itself a legal whole-row input when no visible column
+matches it. This grants no scalar type or overload to the composite. -/
+private def operand (rs outer : Sources) (visit : Advanced.Expr → Check Value)
+    (e : Advanced.Expr) : Check Unit := do
+  if let .column none n none := e then
+    if TableNamespace.idOK n && !["cmin","cmax"].contains n &&
+        !(rs ++ outer).any (fun r => r.2.any (·.name == n)) &&
+        (rs.filter (·.1 == n)).length == 1 then return ()
+  let _ ← visit e
+  return ()
+
+/-- PostgreSQL transforms the left and right arguments before looking
+up an operator. A present symbol without a proved overload stays open. -/
+private def operatorResult (present : Bool) (left right : Check Unit) : Check Value :=
+  match left with
+  | .error failure => .error failure
+  | .ok () => match right with
+    | .error failure => .error failure
+    | .ok () => if present then outside else reject "42883"
+
+private theorem operator_bound_first (present : Bool) (failure : Option String) :
+    operatorResult present (.ok ()) (.error failure) = .error failure := by rfl
+
+private theorem missing_operator_requires_bound {a b : Check Unit}
+    (ha : a ≠ reject "42883") (hb : b ≠ reject "42883")
+    (h : operatorResult present a b = reject "42883") :
+    a = .ok () ∧ b = .ok () ∧ present = false := by
+  cases a with
+  | error _ => exact False.elim (ha (by simpa [operatorResult, reject] using h))
+  | ok a =>
+    cases a
+    cases b with
+    | error _ => exact False.elim (hb (by simpa [operatorResult, reject] using h))
+    | ok b =>
+      cases b
+      cases present
+      · exact ⟨rfl,rfl,rfl⟩
+      · simp [operatorResult, reject, outside] at h
+
+/-- Preserve a bound catalog field's native identity until overload selection,
+including pg_node_tree and the three extended statistics types. Only
+collatable input targets can pass their collation on to a text result. -/
+private def fixedScalar (path : List Name) (args : List Advanced.Expr) (ts : List Value) : Check Value := do
+  let n ← requireSome (builtinName path)
+  need (generatedCoercionFunctions.contains n || n == "to_date")
+  let inputs := ts.map fun t => if t.unknown then ScalarInput.unknown t.nullable
+                                else .known ⟨t.base,t.nullable⟩
+  match fixedCallSelection path inputs (args.map functionStringLiteral) with
+  | .error err => throw err.sqlstate
+  | .ok selected =>
+    let coerced := ts.zipWith (fun t target =>
+      if target.collatable then t else { t with coll := none }) selected.inputs
+    return { collect selected.result.base coerced with nullable := selected.result.nullable }
+
+private def expr (extended : Bool) (rs outer : Sources) (sub : Advanced.Query → Check Projection) :
     Nat → Advanced.Expr → Check Value
   | 0,_ => outside
   | fuel+1,e => do
-    let visit : Advanced.Expr → Check Value := expr rs outer sub fuel
+    let visit : Advanced.Expr → Check Value := expr extended rs outer sub fuel
     match e with
     | .literal (.int n) | .unary .neg (.literal (.int n)) =>
       need (n ≤ 2147483647)
@@ -476,11 +618,11 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
         let x ← visit a
         need (x.base == .bool)
         return collect .text [x]
-      cast (.call path [a]) (← visit (.call path [a])) ⟨.text,[]⟩
+      cast extended (.call path [a]) (← visit (.call path [a])) ⟨.text,[]⟩
     | .cast a ty =>
       if let .named ns n := ty.name then
         need (ns.all (· == "pg_catalog") && catalogNames.contains n)
-      cast a (← visit a) ty
+      cast extended a (← visit a) ty
     | .collate a path =>
       let x ← visit a
       if let [n] := path then
@@ -491,6 +633,18 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
     | .array xs =>
       let ts ← xs.mapM visit
       if ts.all (·.base == .catalogAtom .nodeTree) && !ts.isEmpty then return ← reject "42704"
+      -- Catalog name fields carry C, while format_type and the text
+      -- representation of an OID have implicit database-default collation.
+      -- For this pair the non-default collation wins.
+      if extended && !ts.isEmpty && ts.all (fun t => t.base == .text &&
+          (t.coll == some .c || t.coll == some .databaseDefault)) then
+        return collect (.array .text) ts
+      if extended && !ts.isEmpty && ts.all (fun t => integral t.base) then
+        let base := if ts.any (·.base == .int64) then ScalarType.int64
+          else if ts.any (·.base == .int32) then .int32 else .smallInt
+        return collect (.array base) ts
+      if extended && ts.any (·.base == .name) && ts.all (fun t => t.unknown || t.base == .name) then
+        return collect (.array .name) ts
       let t ← requireSome (sameType ts)
       need (comparable t && t != oidVector)
       return collect (.array t) ts
@@ -498,14 +652,42 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
       let ts ← args.mapM visit
       need (ts.any (·.base == .int32) && ts.all (fun t => t.base == .smallInt || t.base == .int32))
       return collect .int32 ts
+    | .pgScalar (.operatorCall op false) [a,b] =>
+      need (extended && op.symbol.utf8ByteSize ≤ 63 &&
+        (op.qualifiers.isEmpty || op.qualifiers == ["pg_catalog"]))
+      let symbol := if op.symbol == "!=" then "<>" else op.symbol
+      -- The integer bitwise overloads take like widths. Two integral
+      -- arguments widen to the larger width, including a bound int2vector
+      -- element compared with an int4 mask.
+      if symbol == "&" then
+        let x ← visit a
+        let y ← visit b
+        need (integral x.base && integral y.base)
+        let width := if x.base == .int64 || y.base == .int64 then ScalarType.int64
+          else if x.base == .int32 || y.base == .int32 then .int32 else .smallInt
+        return collect width [x,y]
+      operatorResult (stockOperatorNames.contains symbol)
+        (operand rs outer visit a) (operand rs outer visit b)
     | .pgScalar .absolute [a] =>
       let x ← visit a
       if x.base == .text && !x.unknown then return ← reject "42883"
       outside
-    | .coalesce [a,b] => requireSome (coalesce [a,b] (← visit a) (← visit b))
+    | .coalesce [a,b] =>
+      let x ← visit a
+      let y ← visit b
+      if extended && x.base == .int64 && y.base == .int32 then
+        return {collect .int64 [x,y] with nullable := x.nullable && y.nullable}
+      requireSome (coalesce [a,b] x y)
+    | .coalesce args =>
+      need (extended && !args.isEmpty)
+      let ts ← args.mapM visit
+      let t ← requireSome (sameType ts)
+      need (oidLike t && ts.all (!·.unknown))
+      return {collect t ts with nullable := ts.all (·.nullable)}
     | .nullIf a b =>
       let x ← visit a
       let y ← visit b
+      if extended && x.base == .text && y.base == .text then return collect .text [x,y]
       need (x.base == oid && y.base == .int32)
       return collect oid [x,y]
     | .substring .from [a,b] =>
@@ -532,6 +714,15 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
       let y ← visit b
       need (comparablePair x y)
       return {collect .bool [x,y] with nullable := false}
+    | .between a lo hi _ =>
+      -- Both comparisons exist on the OID domain, with nonnegative
+      -- int4 literal endpoints. No data or selectivity is inferred.
+      need (extended && (lo matches .literal (.int _)) && (hi matches .literal (.int _)))
+      let x ← visit a
+      need (x.base == oid)
+      let l ← visit lo
+      let h ← visit hi
+      return collect .bool [x,l,h]
     | .binary op (.row xs) (.row ys) =>
       need (op == .eq && xs.length == ys.length && !xs.isEmpty)
       let left ← xs.mapM visit
@@ -554,6 +745,8 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
       if x.base == .catalogAtom .pgLsn && [.eq,.ne,.lt,.le,.gt,.ge].contains op then
         let .literal (.text raw) := b | outside
         lsn raw
+        return collect .bool [x,y]
+      if extended && op == .eq && x.base == charType && y.base == .text && !y.unknown then
         return collect .bool [x,y]
       if op == .or || op == .and then boolean y
       else need ([.eq,.ne,.lt,.le,.gt,.ge].contains op && comparablePair x y)
@@ -584,6 +777,13 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
         need (left.length == rhs.length && (left.zip rhs).all fun (x,y) => comparablePair x y)
         return rhs
       return collect .bool (left ++ right.flatten)
+    | .subscript a [.slice (some lo) (some hi)] =>
+      need extended
+      let x ← visit a
+      let i ← visit lo
+      let j ← visit hi
+      need (x.base.isArray && i.base == .int32 && j.base == .int32)
+      return collect x.base [x,i,j]
     | .subscript a [.index index] =>
       let x ← visit a
       let i ← visit index
@@ -606,7 +806,9 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
       let xs ← args.mapM visit
       need (!xs.isEmpty && xs.all (comparablePair x) &&
         ((sameType xs).isSome || (xs.all fun el => integral el.base || el.base == oid) ||
-          (x.base == oid && xs.all fun el => el.base == .int32 || el.base == .catalogAtom .regcollation)))
+          (x.base == oid && xs.all fun el => el.base == .int32 || el.base == .catalogAtom .regcollation) ||
+          (extended && x.base == .name && xs.all fun el => el.base == .name || el.unknown) ||
+          (extended && x.base == oid && xs.all fun el => el.base == oid || el.base == .catalogAtom .regnamespace)))
       return collect .bool (x :: xs)
     | .quantifiedComparison .eq _ a b =>
       let x ← visit a
@@ -616,8 +818,12 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
         (x.base == oid && element == .catalogAtom .regnamespace) ||
         (oidLike x.base && element == oid) ||
         (x.unknown && element == charType) ||
+        (extended && x.unknown && element == .text) ||
         (x.base == .smallInt && element == .smallInt))
       return collect .bool [x,y]
+    | .pgScalar (.quantifiedCall .variadic path labels []) args =>
+      need (labels.length == args.length && labels.all Option.isNone && path.all TableNamespace.idOK)
+      fixedScalar path args (← args.mapM visit)
     | .call path args =>
       if let [.column none field none] := args then
         if (builtinName path).any (fun n => ["to_jsonb","row_to_json","json_agg","jsonb_agg"].contains n) &&
@@ -636,6 +842,8 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
         need (ts.all fun t => ![.catalogAtom .anonymousRecord,.catalogAtom .pgStatistic].contains t.base)
         return ← reject "42883"
       let n ← requireSome (builtinName path)
+      if generatedCoercionFunctions.contains n || n == "to_date" then
+        return ← fixedScalar path args ts
       if n == "has_column_privilege" && ts.map (·.base) == [oid,.int32,.text] then
         return ← reject "42883"
       if aggName n then
@@ -676,10 +884,14 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
         let [a,b] := ts | outside
         need ((a.unknown || a.base == charType) && b.base == oid)
         return collect (.array (.catalogAtom .aclitem)) ts
-      return collect (← requireSome (scalarCall n (ts.map (·.base)))) ts
+      return collect (← requireSome (scalarCall extended n (ts.map (·.base)))) ts
     | .aggregate fn a false =>
       need (fn == .min || fn == .max)
       let x ← visit a
+      if extended && integral x.base then
+        let localKey := fun (k : Key) => rs.any (·.1 == k.1)
+        need (!x.aggregate && x.direct.any localKey)
+        return {base := x.base, aggregate := true, free := x.free.filter (!localKey ·)}
       requireSome (aggregate rs (if fn == .min then "min" else "max") [x] [])
     | .countAll => return {base := .int64, aggregate := true, nullable := false}
     | .pgScalar (.appliedWindow (.inline _)) (.call path [a] :: _) =>
@@ -711,7 +923,10 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
       let x ← visit a
       let y ← visit predicate
       if outer.isEmpty && x.aggregate && y.aggregate && y.base == .bool then return ← reject "42803"
-      need (x.aggregate && x.free.isEmpty && !y.aggregate && !y.child && y.base == .bool &&
+      -- A correlated EXISTS has already resolved its own query level.
+      -- Its remaining references must all belong to this aggregate.
+      need (x.aggregate && x.free.isEmpty && !y.aggregate &&
+        (!y.child || (extended && a == .countAll && (predicate matches .exists _))) && y.base == .bool &&
         y.free.all (fun k => rs.any (·.1 == k.1)))
       return x
     | .exists q =>
@@ -733,6 +948,10 @@ private def expr (rs outer : Sources) (sub : Advanced.Query → Check Projection
       let child ← sub q
       let [x] := child.columns | outside
       if x.type.base == .catalogAtom .nodeTree then return ← reject "42704"
+      -- ARRAY(subquery) adds a dimension to an array result, leaving its
+      -- PostgreSQL type OID unchanged. Rectangularity is checked at runtime.
+      if extended && x.type.base.isArray then
+        return {base := x.type.base, coll := x.collation, free := child.remote, child := true}
       need ((comparable x.type.base || x.type.base == .jsonb || x.type.base == .json) && x.type.base != oidVector)
       return {base := .array x.type.base, coll := x.collation, free := child.remote, child := true}
     | _ => outside
@@ -750,10 +969,17 @@ private def Source.scope (source : Source) : Sources :=
 private def nullable (rows : Sources) : Sources :=
   rows.map fun (r,cols) => (r,cols.map nullableColumn)
 
-private def fromCall (name rangeName : Name) (args : List Value) : Check (List OutputColumn) := do
+private def fromCall (extended : Bool) (name rangeName : Name) (args : List Value) : Check (List OutputColumn) := do
   let col := fun n t => OutputColumn.mk n ⟨t,true⟩ t.defaultCollation
   match name,args.map (·.base) with
   | "generate_series",[ScalarType.int32,ScalarType.int32] => return [col rangeName .int32]
+  | "generate_series",[ScalarType.smallInt,ScalarType.int32]
+  | "generate_series",[ScalarType.int32,ScalarType.smallInt] =>
+    need extended
+    return [col rangeName .int32]
+  | "generate_subscripts",[.array _,.int32] =>
+    need extended
+    return [col rangeName .int32]
   | "unnest",[a] =>
     let t ← requireSome (arrayBase a)
     return [col rangeName t]
@@ -772,11 +998,12 @@ private def fromCall (name rangeName : Name) (args : List Value) : Check (List O
 /-- Table functions in FROM can see preceding sources even without the
 LATERAL keyword. Join predicates only see their two children. A derived
 query is checked without preceding sources unless explicitly lateral. -/
-private def ranges (derived : Sources → Advanced.Query → Check Projection) (env outer : Sources) :
+private def ranges (extended : Bool) (derived : Sources → Advanced.Query → Check Projection) (env outer : Sources) :
     Nat → Sources → Advanced.From → Check Source
   | 0,_,_ => outside
   | _+1,_,.table n alias [] ns => do
     let key := alias.getD n
+    if extended && ns == some "public" && TableNamespace.idOK n then return ← reject "42P01"
     need (ns.all (· == "pg_catalog") && TableNamespace.idOK key)
     if ns.isNone then
       if let some (_,cols) := env.find? (·.1 == n) then return { rows := [(key,cols)] }
@@ -790,7 +1017,7 @@ private def ranges (derived : Sources → Advanced.Query → Check Projection) (
     need (fields.length == names.length && fields.length ≤ 1600 && !fields.isEmpty &&
       (alias :: names).all TableNamespace.idOK && names.eraseDups == names &&
       fields.all (· matches .cast (.literal (.text _)) ⟨.text,[]⟩ | .array _))
-    let ts ← fields.mapM (expr [] [] (fun _ => outside) 32)
+    let ts ← fields.mapM (expr extended [] [] (fun _ => outside) 32)
     need (ts.all fun t => !t.aggregate && !t.child && (t.base == .text || t.base == .array .text))
     return {rows := [(alias,(names.zip ts).map fun (n,t) => ⟨n,⟨t.base,t.nullable⟩,t.coll⟩)]}
   | _+1,prior,.derived q alias [] lateral => do
@@ -804,23 +1031,23 @@ private def ranges (derived : Sources → Advanced.Query → Check Projection) (
     let rangeName := alias.getD name
     need (TableNamespace.idOK rangeName && names.all TableNamespace.idOK)
     let external := outer.filter fun r => !prior.any (·.1 == r.1)
-    let a ← args.mapM (expr prior external (fun _ => outside) 32)
+    let a ← args.mapM (expr extended prior external (fun _ => outside) 32)
     need (a.all fun x => !x.aggregate && !x.child)
-    let cols ← fromCall name rangeName a
+    let cols ← fromCall extended name rangeName a
     let cols := if ord then cols ++ [⟨"ordinality",⟨.int64,false⟩,none⟩] else cols
     need (names.length ≤ cols.length)
     return {rows := [(rangeName,renameOutput names cols)],remote := a.flatMap (·.free)}
   | fuel+1,prior,.join k l r cond => do
     need (k == .inner || k == .left || k == .cross)
-    let a ← ranges derived env outer fuel prior l
-    let b ← ranges derived env outer fuel (prior ++ a.scope) r
+    let a ← ranges extended derived env outer fuel prior l
+    let b ← ranges extended derived env outer fuel (prior ++ a.scope) r
     let both := a.scope ++ b.scope
     unless distinct both do return ← reject "42712"
     let other := outer.filter fun row => !both.any (·.1 == row.1)
     let keys ← match cond with
       | .on predicate => do
         need (k == .inner || k == .left)
-        let v ← expr both other (fun _ => outside) 64 predicate
+        let v ← expr extended both other (fun _ => outside) 64 predicate
         need (!v.aggregate)
         boolean v
         pure v.free
@@ -869,7 +1096,7 @@ private def key (rs : Sources) (targets : List Advanced.SelectItem) (e : Advance
   let [k] := x.free | outside
   return k
 
-private def sortValue (rs outer : Sources) (items : List (OutputColumn × Value)) (order : Advanced.OrderBy)
+private def sortValue (extended : Bool) (rs outer : Sources) (items : List (OutputColumn × Value)) (order : Advanced.OrderBy)
     (isDistinct : Bool) : Check Value := do
   need (order.direction matches .basic _)
   match order.expr with
@@ -878,20 +1105,20 @@ private def sortValue (rs outer : Sources) (items : List (OutputColumn × Value)
     need (n ≤ 2147483647)
     let some (_,term) := items[n-1]? | reject "42P10"
     if term.base == .json then return ← reject "42883"
-    need (comparable term.base)
+    need (comparable term.base || (extended && term.base == .array oid))
     return term
   | .column none name none =>
     let named := items.filter (·.1.name == name)
     if !named.isEmpty then
       let [(_,term)] := named | outside
-      need (comparable term.base)
+      need (comparable term.base || (extended && term.base == .array oid))
       return term
   | _ => pure ()
   need (!isDistinct && (order.expr matches .column .. | .collate (.column ..) _))
   if let .collate (.column q n none) path := order.expr then
     let t ← bind rs outer q n
     if t.base == .catalogAtom .pgMcvList && path == ["C"] then return t
-  let x ← expr rs outer (fun _ => outside) 8 order.expr
+  let x ← expr extended rs outer (fun _ => outside) 8 order.expr
   need (comparable x.base)
   return x
 
@@ -913,7 +1140,7 @@ private def heapKeys (src : Source) (keys : List Key) : List Key :=
       ((src.scope.find? (·.1 == r)).map Prod.snd).getD [] |>.map fun c => (r,c.name)
     else []
 
-private def project (src : Source) (outer : Sources) (child : Advanced.Query → Check Projection)
+private def project (extended : Bool) (src : Source) (outer : Sources) (child : Advanced.Query → Check Projection)
     (item : Advanced.SelectItem) : Check (List (OutputColumn × Value)) := do
   match item with
   | .expression e alias =>
@@ -921,13 +1148,13 @@ private def project (src : Source) (outer : Sources) (child : Advanced.Query →
     let v ← match e with
       | .call path [arg] => do
         if builtinName path == some "unnest" then
-          let a ← expr src.scope outer child 96 arg
+          let a ← expr extended src.scope outer child 96 arg
           -- An SRF in a target list retains its argument dependencies.
           -- This does not confer the same permission inside WHERE.
           need (!a.aggregate && !a.child && (a.base == .catalogAtom .int2vector || a.base == oidVector))
           pure (collect (← requireSome (arrayBase a.base)) [a])
-        else expr src.scope outer child 96 e
-      | _ => expr src.scope outer child 96 e
+        else expr extended src.scope outer child 96 e
+      | _ => expr extended src.scope outer child 96 e
     let name ← requireSome (alias <|> itemLabel e)
     return [(OutputColumn.mk name ⟨v.base,v.nullable⟩ v.coll,v)]
   | .all q none =>
@@ -953,25 +1180,33 @@ private def combineColumns (a b : OutputColumn) : Check OutputColumn := do
     else if a.collation == some .c || b.collation == some .c then some .c else t.defaultCollation
   return ⟨a.name,⟨t,a.type.nullable || b.type.nullable⟩,coll⟩
 
-private def query : Nat → Sources → Sources → Advanced.Query → Check Projection
+private def query (extended : Bool) : Nat → Sources → Sources → Advanced.Query → Check Projection
   | 0,_,_,_ => outside
   | fuel+1,env,outer,q => do
     if let .set .union true l r := q.body then
-      need (q.ctes.isEmpty && !q.recursive && q.orderBy.isEmpty && q.locking.isEmpty &&
+      need (q.ctes.isEmpty && !q.recursive && (q.orderBy.isEmpty || extended) && q.locking.isEmpty &&
         q.limit.isNone && q.offset.isNone)
-      let a ← query fuel env outer l
-      let b ← query fuel env outer r
+      let a ← query extended fuel env outer l
+      let b ← query extended fuel env outer r
       need (a.columns.length == b.columns.length)
       let resolve := fun (branch : Advanced.Query) (i : Nat) (c other : OutputColumn) => Id.run do
         if let .select s := branch.body then
           if s.items.all (· matches .expression ..) then
             if let some (.expression .null _) := s.items[i]? then
               return OutputColumn.mk c.name ⟨other.type.base,true⟩ other.collation
+            if extended && other.type.base == .array .text then
+              if let some (.expression (.literal (.text "{}")) _) := s.items[i]? then
+                return OutputColumn.mk c.name ⟨other.type.base,false⟩ other.collation
             if let some (.expression (.literal (.text _)) _) := s.items[i]? then
               if other.type.base == .name then return OutputColumn.mk c.name ⟨.name,false⟩ other.collation
         return c
       let cols ← (a.columns.zip b.columns).zipIdx.mapM fun ((x,y),i) =>
         combineColumns (resolve l i x y) (resolve r i y x)
+      for order in q.orderBy do
+        let .literal (.int n) := order.expr | outside
+        need (n > 0 && n ≤ 2147483647 && (order.direction matches .basic _))
+        let some c := cols[n-1]? | return ← reject "42P10"
+        need (comparable c.type.base)
       return ⟨cols,a.remote ++ b.remote⟩
     let .select s := q.body | outside
     let page := fun (e : Advanced.Expr) => match e with
@@ -983,26 +1218,26 @@ private def query : Nat → Sources → Sources → Advanced.Query → Check Pro
     for c in q.ctes do
       need (c.options == {} && TableNamespace.idOK c.name &&
         !ctes.any (·.1 == c.name) && !relationNames.contains c.name)
-      let result ← query fuel ctes [] c.query
+      let result ← query extended fuel ctes [] c.query
       need (result.remote.isEmpty && c.columns.length ≤ result.columns.length &&
         c.columns.all TableNamespace.idOK)
       ctes := (c.name,renameOutput c.columns result.columns) :: ctes
     let src ← match s.source with
-      | some f => ranges (query fuel ctes) ctes outer 64 [] f
+      | some f => ranges extended (query extended fuel ctes) ctes outer 64 [] f
       | none => pure {rows := []}
     let rs := src.scope
     -- A local alias masks the outer range of the same name.
     let outer := outer.map fun (n,cols) =>
       if rs.any (·.1 == n) then ("",cols) else (n,cols)
     need (distinct (rs ++ outer))
-    let child := query fuel ctes (rs ++ outer)
-    let items := (← s.items.mapM (project src outer child)).flatten
+    let child := query extended fuel ctes (rs ++ outer)
+    let items := (← s.items.mapM (project extended src outer child)).flatten
     need (items.length + q.orderBy.length + s.groupBy.length ≤ 1664)
-    let whereTerm ← s.whereClause.mapM (expr rs outer child 96)
+    let whereTerm ← s.whereClause.mapM (expr extended rs outer child 96)
     if let some t := whereTerm then
       need (!t.aggregate)
       boolean t
-    let orders ← q.orderBy.mapM (fun o => sortValue rs outer items o s.distinct)
+    let orders ← q.orderBy.mapM (fun o => sortValue extended rs outer items o s.distinct)
     let groups ← s.groupBy.mapM (key rs s.items)
     need (s.distinctOn.isEmpty && (!s.distinct || items.all (fun i => comparable i.2.base)))
     let terms := items.map Prod.snd ++ orders
@@ -1055,7 +1290,7 @@ def supplemental (q : Advanced.Query) : Bool := Id.run do
   return s.source.any (· matches .join .cross
     (.derived ⟨.values [_],[],false,[],none,none,[],false⟩ _ _ false) (.derived _ _ _ true) .none)
 
-private def analyze (q : Advanced.Query) : Check Projection := do
+private def analyze (extended : Bool) (q : Advanced.Query) : Check Projection := do
   if let .select s := q.body then
     if s.source.any (· matches .table _ _ _ (some "information_schema")) then return ← information q
     if !s.distinctOn.isEmpty then
@@ -1071,13 +1306,15 @@ private def analyze (q : Advanced.Query) : Check Projection := do
       need (!heapFields.any (·.name == name) && !["cmin","cmax"].contains name &&
         !d.fields.any (·.name == name) && d.fields.any (·.base == .catalogAtom .anyarray))
       return ← reject "42883"
-  query 12 [] [] q
+  query extended 12 [] [] q
 
-def evaluate (q : Advanced.Query) : Option (Except String (List OutputColumn)) :=
-  match analyze q with
+private def evaluateWith (extended : Bool) (q : Advanced.Query) : Option (Except String (List OutputColumn)) :=
+  match analyze extended q with
   | .ok r => if r.remote.isEmpty then some (.ok r.columns) else none
   | .error (some code) => some (.error code)
   | .error none => none
+
+def evaluate (q : Advanced.Query) := evaluateWith false q
 
 /-- The named whole row is the relation's catalog composite type. Its
 identity survives aliases, unlike a scalar assignment of type record. -/
@@ -1105,10 +1342,10 @@ def composite? (q : Advanced.Query) : Option {row // whole q = some row} :=
 /-- Every accepted ordinary projection comes from a completed analysis.
 No column binding remains to be discharged by an enclosing query. -/
 private theorem projection_closed {q : Advanced.Query} {cols : List OutputColumn}
-    (h : evaluate q = some (.ok cols)) :
-    ∃ r : Projection, analyze q = .ok r ∧ r.columns = cols ∧ r.remote = [] := by
-  unfold evaluate at h
-  cases hc : analyze q with
+    {extended : Bool} (h : evaluateWith extended q = some (.ok cols)) :
+    ∃ r : Projection, analyze extended q = .ok r ∧ r.columns = cols ∧ r.remote = [] := by
+  unfold evaluateWith at h
+  cases hc : analyze extended q with
   | error e => cases e <;> simp [hc] at h
   | ok r =>
     cases hr : r.remote with
@@ -1142,5 +1379,20 @@ def check? (q : Advanced.Query) : Option (Certificate q) :=
   match h : evaluate q with
   | none => none
   | some c => some ⟨c,h⟩
+
+/-- An additional stock-only derivation, guarded by failure of the original
+projection calculus. The caller must also preserve prior decisions of other
+contracts, and supply an unshadowed catalog with empty public schema. -/
+structure ExtendedCertificate (q : Advanced.Query) where
+  result : Except String (List OutputColumn)
+  prior : evaluate q = none
+  derived : evaluateWith true q = some result
+
+def extended? (q : Advanced.Query) : Option (ExtendedCertificate q) :=
+  match old : evaluate q with
+  | some _ => none
+  | none => match h : evaluateWith true q with
+    | none => none
+    | some result => some ⟨result,old,h⟩
 
 end SQLean.InitialCatalog.CatalogSelect

@@ -1,0 +1,641 @@
+{
+  "assuranceChecks": 112,
+  "binarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "driverSha256": "ebd1114c1241e558af9cf4bf3418ab645857c1e611284f45b6bc62ff58694c46",
+  "inputSha256": "2c04303a90bee7de9451ea9122c3eeaf2bceab4a0b30a87963c79808ef692288",
+  "nativeSha256": "002a9b778b45128224ca0c30812aa16773f0c9de44f137621b0d8f42796d8548",
+  "newlyDecided": 28,
+  "pairs": 52,
+  "pairsSha256": "9dbd1a511995b5f09017cfe126740d7019b96fb72be853cf3e9a7fb30897dc5f",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "previousSha256": "3310b997143c9ac71d8f52dd974d5381d62f5a8de4a911fb56991578a22565f7",
+  "priorBinarySha256": "8a8a5cdbcd380c96498a50305ced61648531d22129bdb8c0488294d0213491ef",
+  "records": [
+    {
+      "astSha256": "5ce63d7e2d0b17012ddb8146251e1ba96076ad2298a2a631b316a0ba3cf01bda",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" =% \"s\")) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": null,
+      "fields": [],
+      "original": true,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname=%s\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "42703",
+      "statementSha256": "16e2b22bff8c76c776f91faa218b937163b7485e9485530e628af6f1b1a6a458"
+    },
+    {
+      "astSha256": "778dcb7bceeac5979796298fd8e4a2e477cefc12613043b3c78f89f05e650c02",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" = 'weight')) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": [
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "typbasetype",
+          26
+        ],
+        [
+          "typtypmod",
+          23
+        ],
+        [
+          "typnotnull",
+          16
+        ],
+        [
+          "typdefault",
+          25
+        ],
+        [
+          "typname",
+          19
+        ],
+        [
+          "array_agg",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname='weight'\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "00000",
+      "statementSha256": "287690d38ee46131b19bba9930aeca1693916e014567bde9b2201141fdbd8e5d"
+    },
+    {
+      "astSha256": "d8124ac5dd86bb217ca5156dfac297d155a0b2a877b6c8d67420e11b840ee5c0",
+      "canonical": "SELECT \"src\".\"oid\", \"src\".\"typbasetype\", \"src\".\"typtypmod\", \"src\".\"typnotnull\", \"src\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"src\".\"oid\")) FROM (\"pg_type\" AS \"src\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"src\".\"typarray\") AND (\"a\".\"typelem\" = \"src\".\"oid\"))) WHERE ((((\"src\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"src\".\"typname\" = 'hue')) AND (\"src\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"src\".\"typnamespace\"));",
+      "collations": [
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "typbasetype",
+          26
+        ],
+        [
+          "typtypmod",
+          23
+        ],
+        [
+          "typnotnull",
+          16
+        ],
+        [
+          "typdefault",
+          25
+        ],
+        [
+          "typname",
+          19
+        ],
+        [
+          "array_agg",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT src.oid,src.typbasetype,src.typtypmod,src.typnotnull,src.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=src.oid)\n            FROM pg_type src JOIN pg_type a ON a.oid=src.typarray AND a.typelem=src.oid\n            WHERE src.typnamespace='public'::regnamespace AND src.typname='hue'\n              AND src.typtype='d' AND a.typnamespace=src.typnamespace",
+      "sqlstate": "00000",
+      "statementSha256": "4e421abd99c496fa07ff592ae79fb421bf40df7b64862d3f068593eaf1d29bb5"
+    },
+    {
+      "astSha256": "df71edde45f0cb935320067a5b2306df47b030d3a26ccf19a637d6134a4edf4a",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('no_such_ns' AS \"regnamespace\")) AND (\"t\".\"typname\" = 'weight')) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='no_such_ns'::regnamespace AND t.typname='weight'\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "3F000",
+      "statementSha256": "7a6b8255f290f25082b63be078c812e130bdfc32646566b5d620523594ff193e"
+    },
+    {
+      "astSha256": "38d837ae6ef7376819a53da7a8e280b649af2a66e9f5e6937c216b89b6803815",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\" AS \"companion\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" = 'weight')) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": [
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "typbasetype",
+          26
+        ],
+        [
+          "typtypmod",
+          23
+        ],
+        [
+          "typnotnull",
+          16
+        ],
+        [
+          "typdefault",
+          25
+        ],
+        [
+          "companion",
+          19
+        ],
+        [
+          "array_agg",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname AS companion,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname='weight'\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "00000",
+      "statementSha256": "e6d350f8b92d321cc70b6ea0d6014c16da82b8ed5f8560fa86d25325fc59512f"
+    },
+    {
+      "astSha256": "f34f901ef46acc3b16ce179e6bb81dd130efc5a1cef25d8b45c1a3b47d21d36f",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"missing\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" = 'weight')) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE missing=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname='weight'\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "42703",
+      "statementSha256": "c8903d3b5704367175bdcf9150b042e5bb0c840a4279c29e4d85630f5abe16fe"
+    },
+    {
+      "astSha256": "2a03808ba7e56e3c99dcb4845fae8d503dc5940aa31393219591f84521c001e7",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" =% \"t\".\"oid\")) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname=%t.oid\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "42883",
+      "statementSha256": "36fd441a45d2fcd754ed228e1c36a62567f319b6e522c85df8e4584e0a812e8d"
+    },
+    {
+      "astSha256": "e83a9b1b8197d91d0e61e938b2ab5e722d85bd8e2be148abb6ca3e9995a29fdb",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" =% \"oid\")) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname=%oid\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "42702",
+      "statementSha256": "601695199116a3f9e67c4845d954ed0bac2428577b4720f2d27ae73c121fd3de"
+    },
+    {
+      "astSha256": "8f604827e41cf0ccf41d910a17c080e073eaa1716e5135f32229747aa7338ab6",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" =% \"missing_var\")) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname=%missing_var\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "42703",
+      "statementSha256": "f1035f3baf19c87bc89d2ee41117db1f94f60c8eede1b9ced74c64f7a3f5cf23"
+    },
+    {
+      "astSha256": "ab47f45e03ff4324fc6f7ff6bf45ef218163a138d19e99633b55d2c618ed6f2c",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "ff73286095ce4a4982e9f4ca10f6b2c61e97b651b7d85986522e0d5b16ac51ba"
+    },
+    {
+      "astSha256": "deebb2f8d3590dedb6de55f706a5a1fa6c1f54288886033ca98d7aed78224350",
+      "canonical": "SELECT \"pg_catalog\".\"pg_type\".\"oid\" AS \"object_id\", (SELECT \"pg_catalog\".\"array_agg\"(\"pg_catalog\".\"pg_get_constraintdef\"(\"pg_constraint\".\"oid\", TRUE)) AS \"definitions\" FROM \"pg_catalog\".\"pg_constraint\" WHERE (\"pg_constraint\".\"contypid\" = \"pg_type\".\"oid\")) FROM \"pg_catalog\".\"pg_type\";",
+      "collations": [
+        null,
+        "default"
+      ],
+      "fields": [
+        [
+          "object_id",
+          26
+        ],
+        [
+          "definitions",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_catalog.pg_type.oid AS object_id, (SELECT pg_catalog.array_agg(pg_catalog.pg_get_constraintdef(pg_constraint.oid,true)) AS definitions FROM pg_catalog.pg_constraint WHERE pg_constraint.contypid=pg_type.oid) FROM pg_catalog.pg_type",
+      "sqlstate": "00000",
+      "statementSha256": "9229555d3a2b01143b142f14a9a5399a961ea75fdbc8bee4c438e7e33f9e20e1"
+    },
+    {
+      "astSha256": "ecb46d96a411ed9fd1b3fde50cdc720381509d3891f405d5c473ecd24ecfc235",
+      "canonical": "SELECT \"p\".\"typdefault\", \"p\".\"typtypmod\", \"p\".\"typnotnull\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        null,
+        null,
+        "default"
+      ],
+      "fields": [
+        [
+          "typdefault",
+          25
+        ],
+        [
+          "typtypmod",
+          23
+        ],
+        [
+          "typnotnull",
+          16
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typdefault, p.typtypmod, p.typnotnull, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "8ec1a657f680f43280f4872c397c206d59a6aa96d8c392e75a036bcc966f7201"
+    },
+    {
+      "astSha256": "e598aa6f86fe1b3bcdf7ee5eea380b0d411b204c593e5cb55379c9130fcd0bd5",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"contypid\" = \"p\".\"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint c WHERE contypid=p.oid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "a81f3de2ebc4a99709a4e14bd8958f3c913ffed801fb98ea2f388890deb898f1"
+    },
+    {
+      "astSha256": "b41d3fdb1bc357638a587d2b70db688c5e110044a59a1a90c6d49c1846c0c0c5",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\", FALSE)) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid, false)) FROM pg_constraint c WHERE c.contypid=p.oid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "0a70a691e6869b08076d511a65bb7c6660a2154f4805d66b291939624313bacf"
+    },
+    {
+      "astSha256": "76f0e6d06b8118308b674ecfbf866544d1b04136f79553a97667cd9c94f3b1a4",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"absent\".\"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=absent.oid) AS checks FROM pg_type p",
+      "sqlstate": "42P01",
+      "statementSha256": "088a69779890b933e1c55bba219d21ae3c4e4b5041d36906163beaf46f6be93e"
+    },
+    {
+      "astSha256": "7ad551b66e468abe8804c29e19d29c5124c1bd034499479b2202c311eb103747",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=oid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "fdcae69185d83d0a7654d12fdaabd9485fe38d69e80b35523554a7da1a1e1314"
+    },
+    {
+      "astSha256": "e01be9ab2e56e35cfbc66fc05bd8ddb9c097271714fced04a3920703c7e40ae8",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"p\".\"oid\")) FROM \"pg_constraint\" AS \"p\" WHERE (\"p\".\"contypid\" = \"p\".\"oid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(p.oid)) FROM pg_constraint p WHERE p.contypid=p.oid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "7018a9a8369fec5baf8707fb032637b2c129862975c9c5bbdffeb48581ac6d2e"
+    },
+    {
+      "astSha256": "72dc21e50f5618bd2221b8e8c81b42f45e347cd7a7223712990f1aad788f332c",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"p\".\"oid\")) FROM \"pg_constraint\" AS \"p\" WHERE (\"p\".\"contypid\" = \"p\".\"typrelid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": null,
+      "fields": [],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(p.oid)) FROM pg_constraint p WHERE p.contypid=p.typrelid) AS checks FROM pg_type p",
+      "sqlstate": "42703",
+      "statementSha256": "44f8d39fd6bf73bd41eaf00d87ebeaad2156d026a90abe1551e9682f132e0066"
+    },
+    {
+      "astSha256": "fe6e2984e3895381cbb5baaf78d9f7337623818077e2e7de088b8d3160395a76",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"typrelid\")) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=typrelid) AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "1a1cb380144adc4730b39ae9bdc6fd641a3997c7727f69c997489bb57539e5b5"
+    },
+    {
+      "astSha256": "02a446d6ef9d6061754febb2694b95be0d4c36a05718dddc353bb86f05ce76fb",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE ((\"c\".\"contypid\" = \"p\".\"oid\") AND (\"c\".\"contype\" = 'c'))) AS \"checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid AND c.contype='c') AS checks FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "2d9172b8fd1e7f3857c6f9a8806445b7d98139867d3fa84d9722a6a0d5a52d40"
+    },
+    {
+      "astSha256": "943d38e69899c8d4d5569cc6b1b4ef052a90d315426a5f4dad4795a6d9768373",
+      "canonical": "SELECT \"p\".\"typname\" AS \"Title\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) AS \"Checks\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "Title",
+          19
+        ],
+        [
+          "Checks",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname AS \"Title\", (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid) AS \"Checks\" FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "9e46333561ea844951d86b2a646b2f552f2c1bf83affe7952f452bf8f8cf497a"
+    },
+    {
+      "astSha256": "01d35716700c7a77db8538e3ae8c3f061c62cc4bcddffb96abe28dd360be8e79",
+      "canonical": "SELECT \"p\".\"oid\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        null,
+        "default"
+      ],
+      "fields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "array_agg",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.oid, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid) FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "64251a397399e5f66ad28fbfb409d38f73ebdbb2c4b36b421eccd05bff5f8397"
+    },
+    {
+      "astSha256": "905b46b20f7818721cf9734b7b5ab386d36fc50285c49298218c23733d8443b4",
+      "canonical": "SELECT \"p\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) AS \"first_copy\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE (\"c\".\"contypid\" = \"p\".\"oid\")) AS \"second_copy\" FROM \"pg_type\" AS \"p\";",
+      "collations": [
+        "C",
+        "default",
+        "default"
+      ],
+      "fields": [
+        [
+          "typname",
+          19
+        ],
+        [
+          "first_copy",
+          1009
+        ],
+        [
+          "second_copy",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT p.typname, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid) AS first_copy, (SELECT array_agg(pg_get_constraintdef(c.oid)) FROM pg_constraint c WHERE c.contypid=p.oid) AS second_copy FROM pg_type p",
+      "sqlstate": "00000",
+      "statementSha256": "eaa375d5dbe3fb7fb42dc54bd27475be4925b8bbcbd71216bd11e2ea43036974"
+    },
+    {
+      "astSha256": "dda3b981cbcc6147b2815e3fa3870f62b3dd2e9f37cad86bd1a1de77149ff6a1",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE (((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" = 'd')) OR (((\"a\".\"typname\" IS NOT NULL) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\")));",
+      "collations": [
+        null,
+        null,
+        null,
+        null,
+        "C",
+        "C",
+        "default"
+      ],
+      "fields": [
+        [
+          "oid",
+          26
+        ],
+        [
+          "typbasetype",
+          26
+        ],
+        [
+          "typtypmod",
+          23
+        ],
+        [
+          "typnotnull",
+          16
+        ],
+        [
+          "typdefault",
+          25
+        ],
+        [
+          "typname",
+          19
+        ],
+        [
+          "array_agg",
+          1009
+        ]
+      ],
+      "original": false,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname='d' OR a.typname IS NOT NULL\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlstate": "00000",
+      "statementSha256": "7a46822f31d80fde37cf7c78e92a2b23cafa1e71907ab4f395ae0aa41abbce8b"
+    },
+    {
+      "astSha256": "665130f09c15c5f1f87983eaa788f37e2dc04445cf4abb14083e7cb886e4ebec",
+      "canonical": "SELECT (\"pg_collation_for\"((SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE FALSE)) = '\"default\"');",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_collation_for((SELECT array_agg(pg_get_constraintdef(c.oid))\n                     FROM pg_constraint c WHERE false))='\"default\"'",
+      "sqlstate": "00000",
+      "statementSha256": "5f85ebe7911ccce1f5d5cb97a4b0b61908183fd0634c5789f5e3eb28bdb7b4cb"
+    },
+    {
+      "astSha256": "d44e16fd001878809d8200845c4e05d3a9e49f69b89a131378164b9ea4e8d414",
+      "canonical": "SELECT \"pg_collation_for\"((SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE FALSE));",
+      "collations": [
+        "default"
+      ],
+      "fields": [
+        [
+          "pg_collation_for",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_collation_for((SELECT array_agg(pg_get_constraintdef(c.oid))\n                     FROM pg_constraint c WHERE false))",
+      "sqlstate": "00000",
+      "statementSha256": "ec00abc00317c8fced0f2dc5e765f84e0f3e1ceda685120c81d51ac13e506f31"
+    },
+    {
+      "astSha256": "d41e569d82330d2f76355b5742e70e21764e68660eee8ed31836b7dc7860e117",
+      "canonical": "SELECT \"pg_collation_for\"((SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE FALSE)) AS \"collation_name\";",
+      "collations": [
+        "default"
+      ],
+      "fields": [
+        [
+          "collation_name",
+          25
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_collation_for((SELECT array_agg(pg_get_constraintdef(c.oid))\n                     FROM pg_constraint c WHERE false)) AS collation_name",
+      "sqlstate": "00000",
+      "statementSha256": "541da9e4c6533ed859809d47a646f8d933763daffe997ed6573d4d1c117a8d91"
+    },
+    {
+      "astSha256": "bc7f22d82ad1356284035fd8be4838848a129c8406cf77a6fc10b94e4c10d839",
+      "canonical": "SELECT (\"pg_collation_for\"((SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"c\".\"oid\")) FROM \"pg_constraint\" AS \"c\" WHERE FALSE)) <> 'unrelated');",
+      "collations": [
+        null
+      ],
+      "fields": [
+        [
+          "?column?",
+          16
+        ]
+      ],
+      "original": false,
+      "source": "SELECT pg_collation_for((SELECT array_agg(pg_get_constraintdef(c.oid))\n                     FROM pg_constraint c WHERE false))<>'unrelated'",
+      "sqlstate": "00000",
+      "statementSha256": "fc594ba4290967111be85cdecff18554e7bfe616ed79517ce113836327db53e7"
+    }
+  ],
+  "retainedReports": 256,
+  "retainedSha256": "0be50a130a1b0b251f7a3209ddf402dd45107616cff6c6b0dfadc72fe5368e4e",
+  "serverVersion": 160015,
+  "states": {
+    "00000": 20,
+    "3F000": 1,
+    "42702": 1,
+    "42703": 4,
+    "42883": 1,
+    "42P01": 1
+  }
+}

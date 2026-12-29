@@ -1,0 +1,571 @@
+{
+  "assuranceChecks": 768,
+  "binarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "contexts": 192,
+  "driverSha256": "b2ed26d0bf4a3c8eceab3bff4bea86a54279727d891eb9ab99cde6f3a4fcccc8",
+  "nativeChecks": 384,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "priorDeferred": 192,
+  "profiles": {
+    "implicit": {
+      "nativeSha256": "115aa2307189147021d93176982b6321bab38d0a127ed61a2868e24935cb4dd4",
+      "priorReportsSha256": "7e3eef51cb351f0b38daf9e92b2a7112e50a781be7a73d648b04258d14fcb724",
+      "queries": [
+        [
+          "00000",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "22P02",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": true
+          },
+          null
+        ],
+        [
+          "22P02",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": true
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "length",
+            "result": "integer",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 1317,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "lower",
+            "result": "text",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 870,
+            "variadicNotation": false
+          },
+          "default"
+        ],
+        [
+          "42725",
+          {
+            "candidateInputs": [
+              [
+                "bigint"
+              ],
+              [
+                "integer"
+              ]
+            ],
+            "candidates": 2,
+            "inputs": [
+              "unknown"
+            ],
+            "name": "to_hex",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "42725",
+          {
+            "candidateInputs": [
+              [
+                "bigint"
+              ],
+              [
+                "integer"
+              ]
+            ],
+            "candidates": 2,
+            "inputs": [
+              "unknown"
+            ],
+            "name": "to_hex",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "variadicNotation": true
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "mod",
+            "result": "integer",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 941,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "22P02",
+          {
+            "inputs": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "mod",
+            "result": "integer",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 941,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text",
+              "text[]"
+            ],
+            "kind": "function",
+            "name": "gcd",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": null,
+            "variadic": {
+              "element": "text",
+              "expanded": 1
+            },
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text",
+              "text[]"
+            ],
+            "kind": "function",
+            "name": "gcd",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": null,
+            "variadic": {
+              "element": "text",
+              "expanded": 0
+            },
+            "variadicNotation": true
+          },
+          null
+        ]
+      ],
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ]
+    },
+    "publicFirst": {
+      "nativeSha256": "854716bc6f2fa3ab93e470889c98ce90280b572b98478d62e238a59866fd746a",
+      "priorReportsSha256": "7e3eef51cb351f0b38daf9e92b2a7112e50a781be7a73d648b04258d14fcb724",
+      "queries": [
+        [
+          "00000",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "22P02",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": true
+          },
+          null
+        ],
+        [
+          "22P02",
+          {
+            "inputs": [
+              "double precision"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "double precision",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": 1395,
+            "variadicNotation": true
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "length",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "lower",
+            "result": "text",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          "default"
+        ],
+        [
+          "42725",
+          {
+            "candidateInputs": [
+              [
+                "bigint"
+              ],
+              [
+                "integer"
+              ]
+            ],
+            "candidates": 2,
+            "inputs": [
+              "unknown"
+            ],
+            "name": "to_hex",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "42725",
+          {
+            "candidateInputs": [
+              [
+                "bigint"
+              ],
+              [
+                "integer"
+              ]
+            ],
+            "candidates": 2,
+            "inputs": [
+              "unknown"
+            ],
+            "name": "to_hex",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "variadicNotation": true
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "mod",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "22P02",
+          {
+            "inputs": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "mod",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text",
+              "text[]"
+            ],
+            "kind": "function",
+            "name": "gcd",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadic": {
+              "element": "text",
+              "expanded": 1
+            },
+            "variadicNotation": false
+          },
+          null
+        ],
+        [
+          "00000",
+          {
+            "inputs": [
+              "text",
+              "text[]"
+            ],
+            "kind": "function",
+            "name": "gcd",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadic": {
+              "element": "text",
+              "expanded": 0
+            },
+            "variadicNotation": true
+          },
+          null
+        ]
+      ],
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    }
+  },
+  "programs": 96,
+  "reportsSha256": "599757d975f50de428ccd3bfbbacf5ecde67edd323140ac896af2d899fdef6b1",
+  "resolvedInvalid": 80,
+  "resolvedValid": 112,
+  "serverVersion": 160015,
+  "sourcesSha256": "58756e09444a6c730ec60631c7e8df1785e3f139efd9c78ff7a3e65d9e4eba83",
+  "stages": {
+    "do/00000": 14,
+    "do/22P02": 6,
+    "do/42725": 4,
+    "plpgsql-function/00000": 14,
+    "plpgsql-function/22P02": 6,
+    "plpgsql-function/42725": 4,
+    "plpgsql-procedure/00000": 14,
+    "plpgsql-procedure/22P02": 6,
+    "plpgsql-procedure/42725": 4,
+    "select/00000": 14,
+    "select/22P02": 6,
+    "select/42725": 4,
+    "sql-atomic-procedure/00000": 14,
+    "sql-atomic-procedure/22P02": 6,
+    "sql-atomic-procedure/42725": 4,
+    "sql-procedure/00000": 14,
+    "sql-procedure/22P02": 6,
+    "sql-procedure/42725": 4,
+    "sql-return/00000": 14,
+    "sql-return/22P02": 6,
+    "sql-return/42725": 4,
+    "sql-string/00000": 14,
+    "sql-string/22P02": 6,
+    "sql-string/42725": 4
+  },
+  "states": {
+    "00000": 112,
+    "22P02": 48,
+    "42725": 32
+  },
+  "syntaxSha256": "1e37e086489e3e4c3705a16b92724851476b0f54d1a7cda5f0a79481ec664d7b",
+  "typedChecks": 384
+}

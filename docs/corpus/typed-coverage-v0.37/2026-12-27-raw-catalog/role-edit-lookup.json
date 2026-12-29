@@ -1,0 +1,1218 @@
+{
+  "baseline": false,
+  "controls": [
+    {
+      "canonical": "ALTER ROLE ALL IN DATABASE \"postgres\" SET SESSION AUTHORIZATION 'absent_user';",
+      "id": "control-0",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": "postgres",
+            "role": null,
+            "values": [
+              "session_authorization=absent_user"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL IN DATABASE postgres SET SESSION AUTHORIZATION absent_user"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_USER IN DATABASE \"postgres\" SET ROLE 'role_ab';",
+      "id": "control-1",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": "postgres",
+            "role": "sqlean_test",
+            "values": [
+              "role=role_ab"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_USER IN DATABASE postgres SET ROLE role_ab"
+    },
+    {
+      "canonical": "ALTER ROLE SESSION_USER SET SCHEMA 'abc';",
+      "id": "control-2",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "search_path=abc"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE SESSION_USER SET SCHEMA 'abc'"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET TIME ZONE 'UTC';",
+      "id": "control-3",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "TimeZone=UTC"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET TIME ZONE 'UTC'"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_USER SET XML OPTION CONTENT;",
+      "id": "control-4",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "xmloption=CONTENT"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER USER CURRENT_USER SET XML OPTION CONTENT"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET SESSION AUTHORIZATION DEFAULT;",
+      "id": "control-5",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET SESSION AUTHORIZATION DEFAULT"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_USER SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;",
+      "id": "control-6",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER USER CURRENT_USER SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET \"not_a_switch\" TO DEFAULT;",
+      "id": "control-7",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET not_a_switch TO DEFAULT"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_USER SET \"not_a_switch\" FROM CURRENT;",
+      "id": "control-8",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER ROLE CURRENT_USER SET not_a_switch FROM CURRENT"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET NAMES 'UTF8';",
+      "id": "control-9",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": null,
+            "values": [
+              "client_encoding=UTF8"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET NAMES 'UTF8'"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET NAMES 'no_such_encoding';",
+      "id": "control-10",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "22023"
+      },
+      "sql": "ALTER ROLE ALL SET NAMES 'no_such_encoding'"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER DROP USER SESSION_USER, CURRENT_USER;",
+      "id": "control-11",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER GROUP SESSION_USER DROP USER SESSION_USER, CURRENT_USER"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER ADD USER CURRENT_USER, CURRENT_USER;",
+      "id": "control-12",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0LP01"
+      },
+      "sql": "ALTER GROUP SESSION_USER ADD USER CURRENT_USER, CURRENT_USER"
+    },
+    {
+      "canonical": "GRANT \"absent_group\", \"absent_group\" TO SESSION_USER GRANTED BY SESSION_USER;",
+      "id": "control-13",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "GRANT absent_group, absent_group TO SESSION_USER GRANTED BY SESSION_USER"
+    },
+    {
+      "canonical": "REVOKE \"absent_group\", \"absent_group\" FROM SESSION_USER GRANTED BY SESSION_USER;",
+      "id": "control-14",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "REVOKE absent_group, absent_group FROM SESSION_USER GRANTED BY SESSION_USER"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"pg_catalog\".\"right\"(TEXT, INTEGER) CALLED ON NULL INPUT;",
+      "id": "control-15",
+      "native": {
+        "change": {
+          "after": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 3061,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          },
+          "before": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 3061,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          },
+          "inputTypeOids": [
+            25,
+            23
+          ],
+          "name": "right",
+          "resultTypeOid": 25
+        },
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION pg_catalog.\"right\"(text, integer) CALLED ON NULL INPUT"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"now\"() STRICT;",
+      "id": "control-16",
+      "native": {
+        "change": {
+          "after": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 1299,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "stable"
+          },
+          "before": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 1299,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "stable"
+          },
+          "inputTypeOids": [],
+          "name": "now",
+          "resultTypeOid": 1184
+        },
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION now() STRICT"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"overlaps\" NO DEPENDS ON EXTENSION \"absent_dep\";",
+      "id": "control-17",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42725"
+      },
+      "sql": "ALTER FUNCTION overlaps NO DEPENDS ON EXTENSION absent_dep"
+    },
+    {
+      "canonical": "ALTER PROCEDURE \"overlaps\" DEPENDS ON EXTENSION \"absent_dep\";",
+      "id": "control-18",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER PROCEDURE overlaps DEPENDS ON EXTENSION absent_dep"
+    },
+    {
+      "canonical": "ALTER AGGREGATE \"missing_agg\"(INTEGER ORDER BY BIGINT) SET SCHEMA \"unknown_schema\";",
+      "id": "control-19",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER AGGREGATE missing_agg(int ORDER BY bigint) SET SCHEMA unknown_schema"
+    },
+    {
+      "canonical": "ALTER AGGREGATE \"missing_agg\"(INTEGER ORDER BY BIGINT) OWNER TO CURRENT_USER;",
+      "id": "control-20",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER AGGREGATE missing_agg(int ORDER BY bigint) OWNER TO CURRENT_USER"
+    },
+    {
+      "canonical": "ALTER OPERATOR + (INTEGER, BIGINT) SET (\"bad_key\" = NONE);",
+      "id": "control-21",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42601"
+      },
+      "sql": "ALTER OPERATOR + (int,bigint) SET (bad_key = NONE)"
+    },
+    {
+      "canonical": "ALTER OPERATOR ~ (BIGINT, INTEGER) SET (\"bad_key\" = NONE);",
+      "id": "control-22",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER OPERATOR ~ (bigint,int) SET (bad_key = NONE)"
+    },
+    {
+      "canonical": "DROP OPERATOR FAMILY \"remote_db\".\"ns\".\"op\" USING \"btree\";",
+      "id": "control-23",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "DROP OPERATOR FAMILY remote_db.ns.op USING btree"
+    },
+    {
+      "canonical": "CREATE DOMAIN \"remote_db\".\"ns\".\"d\" AS \"bool\";",
+      "id": "control-24",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "CREATE DOMAIN remote_db.ns.d bool"
+    },
+    {
+      "canonical": "CREATE SCHEMA AUTHORIZATION CURRENT_USER GRANT ALL PRIVILEGES ON TABLE \"absent_rel\" TO CURRENT_ROLE;",
+      "id": "control-25",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42P01"
+      },
+      "sql": "CREATE SCHEMA AUTHORIZATION CURRENT_USER GRANT ALL ON absent_rel TO CURRENT_ROLE"
+    },
+    {
+      "canonical": "ALTER GROUP \"sqlean_test\" ADD USER CURRENT_ROLE, \"nonmember\";",
+      "id": "control-26",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER GROUP sqlean_test ADD USER CURRENT_ROLE, nonmember"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE, \"nonmember\";",
+      "id": "control-27",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE, nonmember"
+    }
+  ],
+  "nativeSha256": "2ea8ac768619496552eb312017f6d2975e51916f13050f5979793a8886f9eb11",
+  "pairSha256": "08512648c5e459d9f50249665cdc9ba53e197e61f502529dc07ba1932d975b0b",
+  "parserSha256": "c95d1d2c5d507afe32c25da42bc55df7bafc148c34f41781a9d79e7a8b2b4f96",
+  "postgres": 160015,
+  "priorSha256": "299dca73206dbb13c8bfae4bdb7572f6c1bdc663cd16e7939faacff5210ab782",
+  "records": [
+    {
+      "canonical": "ALTER COLLATION \"witness_1\".\"witness_1\".\"witness_1\" REFRESH VERSION;",
+      "id": "r106",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "ALTER COLLATION witness_1 . witness_1 . witness_1 REFRESH VERSION;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"current_schema\" STRICT;",
+      "id": "r610",
+      "native": {
+        "change": {
+          "after": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 1402,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "stable"
+          },
+          "before": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 1402,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "stable"
+          },
+          "inputTypeOids": [],
+          "name": "current_schema",
+          "resultTypeOid": 19
+        },
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION CURRENT_SCHEMA STRICT;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"left\" STRICT;",
+      "id": "r618",
+      "native": {
+        "change": {
+          "after": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 3060,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          },
+          "before": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 3060,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          },
+          "inputTypeOids": [
+            25,
+            23
+          ],
+          "name": "left",
+          "resultTypeOid": 25
+        },
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION LEFT STRICT;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"like\" STRICT;",
+      "id": "r619",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42725"
+      },
+      "sql": "ALTER FUNCTION LIKE STRICT;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"overlaps\" STRICT;",
+      "id": "r623",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42725"
+      },
+      "sql": "ALTER FUNCTION OVERLAPS STRICT;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"right\" STRICT;",
+      "id": "r624",
+      "native": {
+        "change": {
+          "after": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 3061,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          },
+          "before": {
+            "config": [],
+            "cost": 1,
+            "leakproof": false,
+            "oid": 3061,
+            "parallelSafety": "safe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          },
+          "inputTypeOids": [
+            25,
+            23
+          ],
+          "name": "right",
+          "resultTypeOid": 25
+        },
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION RIGHT STRICT;"
+    },
+    {
+      "canonical": "ALTER GROUP \"witness_1\" ADD USER CURRENT_ROLE, CURRENT_ROLE;",
+      "id": "r663",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER GROUP witness_1 ADD USER CURRENT_ROLE , CURRENT_ROLE;"
+    },
+    {
+      "canonical": "ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE, CURRENT_ROLE;",
+      "id": "r673",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0LP01"
+      },
+      "sql": "ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE , CURRENT_ROLE;"
+    },
+    {
+      "canonical": "ALTER GROUP CURRENT_ROLE DROP USER CURRENT_ROLE, CURRENT_ROLE;",
+      "id": "r677",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER GROUP CURRENT_ROLE DROP USER CURRENT_ROLE , CURRENT_ROLE;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"current_schema\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r713",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER FUNCTION CURRENT_SCHEMA DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"left\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r721",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER FUNCTION LEFT DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"like\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r722",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42725"
+      },
+      "sql": "ALTER FUNCTION LIKE DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"overlaps\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r726",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42725"
+      },
+      "sql": "ALTER FUNCTION OVERLAPS DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER FUNCTION \"right\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r727",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER FUNCTION RIGHT DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER PROCEDURE \"current_schema\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r741",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER PROCEDURE CURRENT_SCHEMA DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER PROCEDURE \"left\" DEPENDS ON EXTENSION \"witness_1\";",
+      "id": "r749",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER PROCEDURE LEFT DEPENDS ON EXTENSION witness_1;"
+    },
+    {
+      "canonical": "ALTER AGGREGATE \"witness_1\"(ORDER BY INTEGER) SET SCHEMA \"witness_1\";",
+      "id": "r781",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER AGGREGATE witness_1 ( ORDER BY INT ) SET SCHEMA witness_1;"
+    },
+    {
+      "canonical": "ALTER AGGREGATE \"witness_1\"(INTEGER ORDER BY INTEGER) SET SCHEMA \"witness_1\";",
+      "id": "r782",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER AGGREGATE witness_1 ( INT ORDER BY INT ) SET SCHEMA witness_1;"
+    },
+    {
+      "canonical": "ALTER AGGREGATE \"witness_1\"(ORDER BY INTEGER) OWNER TO CURRENT_ROLE;",
+      "id": "r828",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER AGGREGATE witness_1 ( ORDER BY INT ) OWNER TO CURRENT_ROLE;"
+    },
+    {
+      "canonical": "ALTER AGGREGATE \"witness_1\"(INTEGER ORDER BY INTEGER) OWNER TO CURRENT_ROLE;",
+      "id": "r829",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER AGGREGATE witness_1 ( INT ORDER BY INT ) OWNER TO CURRENT_ROLE;"
+    },
+    {
+      "canonical": "ALTER OPERATOR ~ (INTEGER, INTEGER) SET (\"witness_1\" = NONE);",
+      "id": "r853",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42883"
+      },
+      "sql": "ALTER OPERATOR ~ ( INT , INT ) SET ( witness_1 = NONE );"
+    },
+    {
+      "canonical": "ALTER OPERATOR ~ (NONE, INTEGER) SET (\"witness_1\" = NONE);",
+      "id": "r854",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42601"
+      },
+      "sql": "ALTER OPERATOR ~ ( NONE , INT ) SET ( witness_1 = NONE );"
+    },
+    {
+      "canonical": "ALTER TYPE \"witness_1\".\"witness_1\".\"witness_1\" DROP ATTRIBUTE \"witness_1\" RESTRICT;",
+      "id": "r1214",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "ALTER TYPE witness_1 . witness_1 . witness_1 DROP ATTRIBUTE witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET TRANSACTION DEFERRABLE;",
+      "id": "r1309",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET TRANSACTION DEFERRABLE;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE;",
+      "id": "r1310",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET \"witness_1\" TO DEFAULT;",
+      "id": "r1311",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET witness_1 TO DEFAULT;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET \"witness_1\" FROM CURRENT;",
+      "id": "r1312",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET witness_1 FROM CURRENT;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET TIME ZONE 'witness_1';",
+      "id": "r1313",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "TimeZone=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET TIME ZONE witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET SCHEMA 'value_1';",
+      "id": "r1315",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "search_path=value_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET SCHEMA 'value_1';"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET ROLE 'witness_1';",
+      "id": "r1316",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "role=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET ROLE witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET SESSION AUTHORIZATION 'witness_1';",
+      "id": "r1317",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "session_authorization=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET SESSION AUTHORIZATION witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET SESSION AUTHORIZATION DEFAULT;",
+      "id": "r1318",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET SESSION AUTHORIZATION DEFAULT;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET XML OPTION DOCUMENT;",
+      "id": "r1319",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "xmloption=DOCUMENT"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET XML OPTION DOCUMENT;"
+    },
+    {
+      "canonical": "ALTER ROLE CURRENT_ROLE SET TRANSACTION SNAPSHOT 'value_1';",
+      "id": "r1320",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE CURRENT_ROLE SET TRANSACTION SNAPSHOT 'value_1';"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET TRANSACTION DEFERRABLE;",
+      "id": "r1325",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET TRANSACTION DEFERRABLE;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE;",
+      "id": "r1326",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET \"witness_1\" TO DEFAULT;",
+      "id": "r1327",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET witness_1 TO DEFAULT;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET \"witness_1\" FROM CURRENT;",
+      "id": "r1328",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER ROLE ALL SET witness_1 FROM CURRENT;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET TIME ZONE 'witness_1';",
+      "id": "r1329",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": null,
+            "values": [
+              "TimeZone=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET TIME ZONE witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET SCHEMA 'value_1';",
+      "id": "r1331",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": null,
+            "values": [
+              "search_path=value_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET SCHEMA 'value_1';"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET ROLE 'witness_1';",
+      "id": "r1332",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": null,
+            "values": [
+              "role=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET ROLE witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET SESSION AUTHORIZATION 'witness_1';",
+      "id": "r1333",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": null,
+            "values": [
+              "session_authorization=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET SESSION AUTHORIZATION witness_1;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET SESSION AUTHORIZATION DEFAULT;",
+      "id": "r1334",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET SESSION AUTHORIZATION DEFAULT;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET XML OPTION DOCUMENT;",
+      "id": "r1335",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": null,
+            "values": [
+              "xmloption=DOCUMENT"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET XML OPTION DOCUMENT;"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET TRANSACTION SNAPSHOT 'value_1';",
+      "id": "r1336",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER ROLE ALL SET TRANSACTION SNAPSHOT 'value_1';"
+    },
+    {
+      "canonical": "ALTER ROLE ALL SET NAMES 'value_1';",
+      "id": "r1337",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "22023"
+      },
+      "sql": "ALTER ROLE ALL SET NAMES 'value_1';"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE SET TRANSACTION DEFERRABLE;",
+      "id": "r1344",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER USER CURRENT_ROLE SET TRANSACTION DEFERRABLE;"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE;",
+      "id": "r1345",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER USER CURRENT_ROLE SET SESSION CHARACTERISTICS AS TRANSACTION DEFERRABLE;"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE SET \"witness_1\" TO DEFAULT;",
+      "id": "r1346",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "00000"
+      },
+      "sql": "ALTER USER CURRENT_ROLE SET witness_1 TO DEFAULT;"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE SET \"witness_1\" FROM CURRENT;",
+      "id": "r1347",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "ALTER USER CURRENT_ROLE SET witness_1 FROM CURRENT;"
+    },
+    {
+      "canonical": "ALTER USER CURRENT_ROLE SET TIME ZONE 'witness_1';",
+      "id": "r1348",
+      "native": {
+        "change": null,
+        "settings": [
+          {
+            "database": null,
+            "role": "sqlean_test",
+            "values": [
+              "TimeZone=witness_1"
+            ]
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER USER CURRENT_ROLE SET TIME ZONE witness_1;"
+    },
+    {
+      "canonical": "ALTER STATISTICS \"witness_1\".\"witness_1\".\"witness_1\" SET STATISTICS 1;",
+      "id": "r1464",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "ALTER STATISTICS witness_1 . witness_1 . witness_1 SET STATISTICS 1;"
+    },
+    {
+      "canonical": "ALTER TEXT SEARCH DICTIONARY \"witness_1\".\"witness_1\".\"witness_1\" (\"witness_1\");",
+      "id": "r1562",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "ALTER TEXT SEARCH DICTIONARY witness_1 . witness_1 . witness_1 ( witness_1 );"
+    },
+    {
+      "canonical": "CREATE DOMAIN \"witness_1\".\"witness_1\".\"witness_1\" AS INTEGER;",
+      "id": "r2282",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "CREATE DOMAIN witness_1 . witness_1 . witness_1 INT;"
+    },
+    {
+      "canonical": "CREATE OPERATOR FAMILY \"witness_1\".\"witness_1\".\"witness_1\" USING \"witness_1\";",
+      "id": "r2709",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "0A000"
+      },
+      "sql": "CREATE OPERATOR FAMILY witness_1 . witness_1 . witness_1 USING witness_1;"
+    },
+    {
+      "canonical": "CREATE SCHEMA AUTHORIZATION CURRENT_ROLE GRANT ALL PRIVILEGES ON TABLE \"witness_1\" TO CURRENT_ROLE;",
+      "id": "r2987",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42P01"
+      },
+      "sql": "CREATE SCHEMA AUTHORIZATION CURRENT_ROLE GRANT ALL ON witness_1 TO CURRENT_ROLE;"
+    },
+    {
+      "canonical": "DROP OPERATOR CLASS \"witness_1\".\"witness_1\".\"witness_1\" USING \"witness_1\";",
+      "id": "r3924",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "DROP OPERATOR CLASS witness_1 . witness_1 . witness_1 USING witness_1;"
+    },
+    {
+      "canonical": "DROP OPERATOR FAMILY \"witness_1\".\"witness_1\".\"witness_1\" USING \"witness_1\";",
+      "id": "r3974",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "DROP OPERATOR FAMILY witness_1 . witness_1 . witness_1 USING witness_1;"
+    },
+    {
+      "canonical": "GRANT \"select\", \"select\" TO \"witness_1\";",
+      "id": "r4649",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "GRANT SELECT , SELECT TO witness_1;"
+    },
+    {
+      "canonical": "GRANT \"select\", \"select\" TO CURRENT_ROLE GRANTED BY CURRENT_ROLE;",
+      "id": "r4652",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "GRANT SELECT , SELECT TO CURRENT_ROLE GRANTED BY CURRENT_ROLE;"
+    },
+    {
+      "canonical": "REVOKE \"select\", \"select\" FROM \"witness_1\";",
+      "id": "r5548",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "REVOKE SELECT , SELECT FROM witness_1;"
+    },
+    {
+      "canonical": "REVOKE \"select\", \"select\" FROM CURRENT_ROLE GRANTED BY CURRENT_ROLE;",
+      "id": "r5551",
+      "native": {
+        "change": null,
+        "settings": [],
+        "state": "42704"
+      },
+      "sql": "REVOKE SELECT , SELECT FROM CURRENT_ROLE GRANTED BY CURRENT_ROLE;"
+    }
+  ],
+  "treeSha256": "4284a41c30d43ecbeccc60b39e434b8eaa8140dc1ddf5780ea5df25925968f70"
+}

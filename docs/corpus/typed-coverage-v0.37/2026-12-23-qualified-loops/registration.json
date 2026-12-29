@@ -1,0 +1,89 @@
+{
+  "binaries": {
+    "current": "9c534c3fbb282576e7e255fe0838e66e80d004c2c8c180ddee72b7bcd199e1ea",
+    "prior": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+  },
+  "bodyReportsSha256": "155a1064f7112d5f87ef663cebd730c836fffec6652840aeaeaa787c9b2c14f8",
+  "byBodyAndRegistration": [
+    {
+      "body": "invalid",
+      "count": 17,
+      "registration": "invalid"
+    },
+    {
+      "body": "invalid",
+      "count": 111,
+      "registration": "valid"
+    },
+    {
+      "body": "unsupported",
+      "count": 50,
+      "registration": "invalid"
+    },
+    {
+      "body": "unsupported",
+      "count": 156,
+      "registration": "valid"
+    },
+    {
+      "body": "valid",
+      "count": 2,
+      "registration": "invalid"
+    },
+    {
+      "body": "valid",
+      "count": 158,
+      "registration": "valid"
+    }
+  ],
+  "currentRegistration": {
+    "invalid": 69,
+    "valid": 425
+  },
+  "nativeResultsSha256": "ad84ed55ff1ee7f903430450052dcebb2af6922a75e1114da148ef787f1f0417",
+  "outcomes": {
+    "f": 420,
+    "p": 5,
+    "postgresql.3F000": 5,
+    "postgresql.42501": 1,
+    "postgresql.42601": 11,
+    "postgresql.42704": 43,
+    "postgresql.42804": 2,
+    "postgresql.42P01": 4,
+    "postgresql.42P13": 3
+  },
+  "priorRegistration": {
+    "unsupported": 494
+  },
+  "schema": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tableNamespace": {
+      "createSchemas": [
+        "public",
+        "pg_temp"
+      ],
+      "creationSchema": "public",
+      "namespaces": [
+        "public",
+        "pg_temp"
+      ],
+      "relations": [],
+      "searchPath": [
+        "public"
+      ],
+      "types": []
+    },
+    "tables": []
+  },
+  "sourcePairsSha256": "5e58f0534f434bcf54395291c9b00021ee46667e3240b5d9e2d47a556df1a327",
+  "unchangedBody": {
+    "invalid": 128,
+    "unsupported": 206,
+    "valid": 160
+  }
+}

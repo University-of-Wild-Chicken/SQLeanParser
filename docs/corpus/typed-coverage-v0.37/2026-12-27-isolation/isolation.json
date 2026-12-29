@@ -1,0 +1,905 @@
+{
+  "accepted": 2339,
+  "acceptedDistinct": 1401,
+  "before": {
+    "binarySha256": "1d870010fb98e8feeadb8641dc24c25dd52e6697b6d4c85e15dc83f0fbdeb8f1",
+    "rowsSha256": "c3c0e6fa2692a4d9ce356f70659b96623d85d3b1a10e8f655bc02134070b82bb",
+    "summary": {
+      "canonicalSyntax": {
+        "typed": 2337
+      },
+      "default": {
+        "": 2,
+        "invalid": 1257,
+        "unsupported": 60,
+        "valid": 1020
+      },
+      "defaultBody": {
+        "": 2317,
+        "invalid": 3,
+        "unsupported": 12,
+        "valid": 7
+      },
+      "explicit": {
+        "": 2,
+        "invalid": 1152,
+        "unsupported": 56,
+        "valid": 1129
+      },
+      "explicitBody": {
+        "": 2318,
+        "invalid": 3,
+        "unsupported": 11,
+        "valid": 7
+      },
+      "fixedPoint": {
+        "true": 2337
+      },
+      "nativeCanonical": {
+        "accepted": 2337
+      },
+      "sameAst": {
+        "true": 2337
+      },
+      "sameRawTree": {
+        "false": 89,
+        "true": 2248
+      },
+      "syntax": {
+        "typed": 2337,
+        "typed-unavailable": 2
+      }
+    },
+    "summaryDistinct": {
+      "canonicalSyntax": {
+        "typed": 1399
+      },
+      "default": {
+        "": 2,
+        "invalid": 1013,
+        "unsupported": 33,
+        "valid": 353
+      },
+      "defaultBody": {
+        "": 1381,
+        "invalid": 3,
+        "unsupported": 12,
+        "valid": 5
+      },
+      "explicit": {
+        "": 2,
+        "invalid": 931,
+        "unsupported": 30,
+        "valid": 438
+      },
+      "explicitBody": {
+        "": 1382,
+        "invalid": 3,
+        "unsupported": 11,
+        "valid": 5
+      },
+      "fixedPoint": {
+        "true": 1399
+      },
+      "nativeCanonical": {
+        "accepted": 1399
+      },
+      "sameAst": {
+        "true": 1399
+      },
+      "sameRawTree": {
+        "false": 75,
+        "true": 1324
+      },
+      "syntax": {
+        "typed": 1399,
+        "typed-unavailable": 2
+      }
+    }
+  },
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "blocksTotal": 1722,
+  "bridgeSha256": "757fe19e03e35e992dabb0fbb8860fc077fbd3d0666463ae85f957eebc760860",
+  "changes": {
+    "distinct": 49,
+    "evidence": {
+      "initial-isolation-calls.json": 11,
+      "initial-isolation-catalog.json": 16,
+      "initial-isolation-session.json": 5,
+      "initial-isolation-settings.json": 36,
+      "initial-isolation-toast.json": 1,
+      "initial-isolation-trigger.json": 2,
+      "initial-isolation-utility.json": 5
+    },
+    "occurrences": 76,
+    "specs": 28
+  },
+  "differences": {
+    "default": {
+      "Body": 0,
+      "Reason": 0,
+      "StaticSha256": 35,
+      "status": 0
+    },
+    "explicit": {
+      "Body": 0,
+      "Reason": 0,
+      "StaticSha256": 14,
+      "status": 0
+    }
+  },
+  "distinct": 1401,
+  "driverSha256": "d276735a329521365476fd1a397a6a28350da2e4d93a1ec966b2bd38f6b7fe78",
+  "emptyBlocks": [
+    {
+      "block": 8,
+      "endChar": 1070,
+      "kind": "step",
+      "line": 29,
+      "session": "s1",
+      "source": "detach-partition-concurrently-3.spec",
+      "startChar": 1070,
+      "step": "s1noop"
+    },
+    {
+      "block": 6,
+      "endChar": 1401,
+      "kind": "step",
+      "line": 31,
+      "session": "s1",
+      "source": "detach-partition-concurrently-4.spec",
+      "startChar": 1401,
+      "step": "s1noop"
+    },
+    {
+      "block": 23,
+      "endChar": 3662,
+      "kind": "step",
+      "line": 84,
+      "session": "s1",
+      "source": "insert-conflict-specconflict.spec",
+      "startChar": 3662,
+      "step": "s1_noop"
+    },
+    {
+      "block": 29,
+      "endChar": 4134,
+      "kind": "step",
+      "line": 96,
+      "session": "s2",
+      "source": "insert-conflict-specconflict.spec",
+      "startChar": 4134,
+      "step": "s2_noop"
+    }
+  ],
+  "files": {
+    "aborted-keyrevoke.spec": [
+      "f5aeb58ed08bc9da97a18c1acdf4d5fa22048bdd2b60cc84d5a2de6b19983aa1",
+      11,
+      12
+    ],
+    "alter-table-1.spec": [
+      "7866d3e6238d88ccb2a730729c81eeb4b25b4bda5b202bc70007be6fb2656213",
+      13,
+      16
+    ],
+    "alter-table-2.spec": [
+      "e20e2466d842a22f55cca3396f827c78020c03197e2f06886a3276f7d5bd6ced",
+      11,
+      14
+    ],
+    "alter-table-3.spec": [
+      "362fdbc8d40cc26a9e8b54222771d521aa2b02d06935a262552d931afd407e5d",
+      10,
+      14
+    ],
+    "alter-table-4.spec": [
+      "6254cae596ad3fdf78bfb9f823fddeab88725e814288c53478c66f5586fdfc65",
+      9,
+      14
+    ],
+    "async-notify.spec": [
+      "90507aa7815f18520793bade99616d011e58945b109540abefb9bee19013657b",
+      21,
+      53
+    ],
+    "classroom-scheduling.spec": [
+      "3f019b9af34fa3f07a3030207d08e639624d1983025faa4c64ac9df70980b5cb",
+      10,
+      11
+    ],
+    "cluster-conflict-partition.spec": [
+      "cafe03c371d75a972f1a74ed72b7ce981ee8ea11da6abf879dcf648e43e1c5fa",
+      9,
+      15
+    ],
+    "cluster-conflict.spec": [
+      "af08d77855de6d72f8627d88af44467f0030533bb31bffb1b4233942dd44d502",
+      8,
+      12
+    ],
+    "create-trigger.spec": [
+      "99b4a2c448d2fc74bf95952006d2397f28cbf55c24f76050bd52a743d1911a2b",
+      9,
+      12
+    ],
+    "ddl-dependency-locking.spec": [
+      "6f48084c7a838b0494c5a815c9ba9b44e644eb4d907be19f3b6e0ac817169e5c",
+      24,
+      48
+    ],
+    "deadlock-hard.spec": [
+      "2db1d098446b32e6f09954e6153da2c172148e5a8367d3787f2f21fd09db8af5",
+      34,
+      49
+    ],
+    "deadlock-parallel.spec": [
+      "b3bfd2cd1e65b7b4b6c4a22f62d0b6a5d5326238e0fd62c23b705b7d7b994d7d",
+      16,
+      45
+    ],
+    "deadlock-simple.spec": [
+      "be7eafc4fedc27ede8bf9a4fae40fe24e15b1d8444c7e7ec94837ff5f5574662",
+      10,
+      10
+    ],
+    "deadlock-soft-2.spec": [
+      "44b9132083124dc404309bd4e15780c9887691e81baadff540a14e198edcf929",
+      16,
+      21
+    ],
+    "deadlock-soft.spec": [
+      "205aac6daa1b362249a10d05c974e164746bfccf7cdc861f71e69961dbd37ed4",
+      16,
+      21
+    ],
+    "delete-abort-savept-2.spec": [
+      "a4bbacba1b3ce5f59cdc7d540dcf20776846a27ce223d4092d8e2b359ad41c01",
+      12,
+      13
+    ],
+    "delete-abort-savept.spec": [
+      "f821a4e50a3ee2fe21a4200abd16fc98a62cb96001045e76fcce4b399247b9b2",
+      11,
+      12
+    ],
+    "detach-partition-concurrently-1.spec": [
+      "ebc95ab8a0b8c967748378c75d683d08e496ad4169e5c33d1cb624d43de4fb8b",
+      19,
+      23
+    ],
+    "detach-partition-concurrently-2.spec": [
+      "dfc04ae0a1a8ea0fa6b788394d4ddd03f0f434757cf1b8f1212a4440dc1b7c1f",
+      10,
+      15
+    ],
+    "detach-partition-concurrently-3.spec": [
+      "db486115c52903db28d89260233e44c54ecca7522bd764e2cf7c90a56031e49d",
+      24,
+      27
+    ],
+    "detach-partition-concurrently-4.spec": [
+      "e018628357bfb3863fcea8c70b41bff1bb33c40352c8905b37bc18d595729769",
+      21,
+      28
+    ],
+    "drop-index-concurrently-1.spec": [
+      "2a1b52b4802014a612a33e3b7dc5608a8714d250c5cca0b66938aa2681e3078b",
+      18,
+      20
+    ],
+    "drop-owned-grant.spec": [
+      "47124afa449842f94d3e51c6bbf12c54374b03f6e217b05cdf0c1f48b6db719b",
+      6,
+      14
+    ],
+    "eval-plan-qual-trigger.spec": [
+      "2c7da20ef3af40431e4a355cdb2ac191523b463221e0128bb249161a6955410e",
+      36,
+      45
+    ],
+    "eval-plan-qual.spec": [
+      "760006e96b491c24af2561ba3888c186b25c51f860f8f5d8829737e595832b05",
+      72,
+      114
+    ],
+    "fk-contention.spec": [
+      "16e9fca001e76e96db663cc84b09223707fa0ce6d31b07733eb08a591e079ebd",
+      6,
+      8
+    ],
+    "fk-deadlock.spec": [
+      "1e672cf4b262c533fad02553f11597f76c444fc272d03808c267e2f34806516f",
+      10,
+      14
+    ],
+    "fk-deadlock2.spec": [
+      "2d540ebcb45f4760c29db3243285e8885a677b6d3d9adbd43cf2cc5ec32d015a",
+      10,
+      15
+    ],
+    "fk-partitioned-1.spec": [
+      "6a0c072d87ac82c9d977469485f2983d57e7ef138c272c930fb9186681d6279e",
+      8,
+      14
+    ],
+    "fk-partitioned-2.spec": [
+      "d7bbbfa8ca212c8cc843ffebaf0c57f5887982fa551dd2e47728290651951616",
+      9,
+      15
+    ],
+    "fk-snapshot.spec": [
+      "4b0388b4c6b1faece7841862dd1c8b20722086d19daff80ff188258c0c61cbd0",
+      20,
+      28
+    ],
+    "freeze-the-dead.spec": [
+      "cac524910cb80601b4ef48306bd9c886a745b40c6f6eaf678fd9eeaa5ca02213",
+      14,
+      20
+    ],
+    "horizons.spec": [
+      "65758d8dc8e6f7c83a5e99cc9a454d76b3717434bd4f59319f3a8354ef4bdb2b",
+      14,
+      19
+    ],
+    "index-only-scan.spec": [
+      "694f55a390407e0476b9a3ca8366cab54e7d86cd36e1f8fb6cfecc8f9f2b1fb7",
+      10,
+      22
+    ],
+    "inherit-temp.spec": [
+      "4f71bfff67a7c4669cff6b66459bf134cf8d22d8eca799cb4f2a9a72df15ad42",
+      23,
+      23
+    ],
+    "inplace-inval.spec": [
+      "0171d13960692a64d1ac8cbaaa0b6aab582ad13b4523527427867106b8d6cde0",
+      7,
+      9
+    ],
+    "insert-conflict-do-nothing-2.spec": [
+      "1cf1b52fa6a96b6399c1b5e6aa644dfdb8c46f240d46c8de6814f405b635406a",
+      11,
+      11
+    ],
+    "insert-conflict-do-nothing.spec": [
+      "fff47a3dddcf4d0e892b328bd34257232a0f2d96bc5de61e8d9ae4736faf1f8b",
+      10,
+      10
+    ],
+    "insert-conflict-do-update-2.spec": [
+      "822bbb0f842fbfa3150e4742a785c10a3a5eb83347195dcde0c787802633b38c",
+      10,
+      11
+    ],
+    "insert-conflict-do-update-3.spec": [
+      "6dc5dda0a0ba40cd4d00b3520560b6e99627f490ec78693f4a2cc70769dec6c6",
+      9,
+      12
+    ],
+    "insert-conflict-do-update-4.spec": [
+      "d0addd18cc74730c7922d36cc68210838e06154d19f9385487ee3ec3976f123a",
+      12,
+      15
+    ],
+    "insert-conflict-do-update.spec": [
+      "d252b698fef685a8de6a0c9229c10879db236801b2c6d5d1f599435bd18a0c97",
+      10,
+      10
+    ],
+    "insert-conflict-serializable.spec": [
+      "22dacb81e9ca45d8646ae06a9a17c82b36603246ebce6feaba79bcc9b448a374",
+      12,
+      14
+    ],
+    "insert-conflict-specconflict.spec": [
+      "79c107d3949fb37618f7e006b5e12522ee5a34c28533c94944116967946ccbe9",
+      29,
+      33
+    ],
+    "intra-grant-inplace-db.spec": [
+      "653cc9a6550f725a6500708191e9a0da4f524edd85cda459442fd8b2b8d56a27",
+      9,
+      10
+    ],
+    "intra-grant-inplace.spec": [
+      "5568b1396afd85cdbcad6774d062e77b81caf2d862d04b2fd9ca4f2e97742e12",
+      21,
+      21
+    ],
+    "lock-committed-keyupdate.spec": [
+      "40c5ff494d506df10b850c7e506f0bd16b39e08d49bd7abe345820e66d222c64",
+      15,
+      18
+    ],
+    "lock-committed-update.spec": [
+      "1a682bc4c35f25dcc62077ebfca5c14601ca5d3c8030220cc54f1e1f8e79d339",
+      15,
+      17
+    ],
+    "lock-update-delete.spec": [
+      "366de3cc6606ff0c41b9acc373db6e83078cf1e072d2b899dd6c14fd5d677610",
+      12,
+      14
+    ],
+    "lock-update-traversal.spec": [
+      "27f2f96e6b013d8e3a45129b925313bbdac710d231330d735326a3ba4de67e45",
+      12,
+      13
+    ],
+    "matview-write-skew.spec": [
+      "4354362c18af83d86cb40b24fad10e172280ae3c3abfd8b94a04e8543c3434c1",
+      10,
+      15
+    ],
+    "merge-delete.spec": [
+      "a0b689152132405034c1c2712f1701ca1d3c0b96cbebca7cd8e99c0e33dfa5a5",
+      20,
+      32
+    ],
+    "merge-insert-update.spec": [
+      "a9e2e753adb41c2935fec7c01860c888a31dfa3707bcdd206885f47464931cc0",
+      13,
+      13
+    ],
+    "merge-join.spec": [
+      "2003a30c87375c7e195ccb463d9d78df4b9c37c1dc1252c94d1127a72e3f5ede",
+      14,
+      20
+    ],
+    "merge-match-recheck.spec": [
+      "e46fc755f25fb04417da959dba284f345f6382ca1de63993c6251960dcee86c0",
+      33,
+      45
+    ],
+    "merge-update.spec": [
+      "c87b5e5d2cd0dad75b0bc64c94001a7c3875f523dcf886ae71f2a1ad963dae88",
+      21,
+      32
+    ],
+    "multiple-cic.spec": [
+      "d598bc280666a28abeb4937277b8a5aae62860335e9daa1598fb8cec4596011c",
+      6,
+      11
+    ],
+    "multiple-row-versions.spec": [
+      "bff2b7826a261204508c77cd7b01f50185869950e3594a549bf29410449a122b",
+      17,
+      19
+    ],
+    "multixact-no-deadlock.spec": [
+      "fb7044912e5f02157b2998290e7ad38b15ab3120e6d49523516755b7e96f901e",
+      13,
+      14
+    ],
+    "multixact-no-forget.spec": [
+      "e9c4d44f0eceb4d8c2d945351985e7e97cd276cf907611f8494714daa369951f",
+      13,
+      14
+    ],
+    "nowait-2.spec": [
+      "9fb089f3b8c910cdf430f9f01043f60f50a5c5cc97efabe2473ac37b5edf47d7",
+      9,
+      10
+    ],
+    "nowait-3.spec": [
+      "14af9c99544dfc76ac7992b2a527a31dbfbc44e09429061a5c0977e269cca1b8",
+      11,
+      12
+    ],
+    "nowait-4.spec": [
+      "d26c17f9223c7dba7c3fedaa0a43bc137b548deb9a5fed57504a23e661fc165c",
+      11,
+      12
+    ],
+    "nowait-5.spec": [
+      "540842aa910e3526c84833aa697dc3f874a19f6fb1b07dc5759dd57823f047d0",
+      10,
+      17
+    ],
+    "nowait.spec": [
+      "66685e6584bca631fec06ddb7907133bafccce21f0955cea227bae2190d31f75",
+      8,
+      9
+    ],
+    "partial-index.spec": [
+      "95a2337585385be768af2cdceda70ab76f672fd0faa9ff81ed4cf377d4d0e820",
+      10,
+      13
+    ],
+    "partition-concurrent-attach.spec": [
+      "4633dbf053c40556e3fe157eaa9b6ee2a865c7dd5fe3784370e8a69d199f44f5",
+      10,
+      21
+    ],
+    "partition-drop-index-locking.spec": [
+      "4e9e90c12dcca872bc6884c109bfe80a58b2d55c2decebfd60c573cec121fa61",
+      11,
+      15
+    ],
+    "partition-key-update-1.spec": [
+      "c390a9f0c0d0d5ad6e8e0a146b26e3cadccc9f1656fef1099e9fe4a4b553ee65",
+      15,
+      34
+    ],
+    "partition-key-update-2.spec": [
+      "054134c4530824071ac6b44894af1a781dfb468e2c75a137593d2b78e1b44264",
+      12,
+      15
+    ],
+    "partition-key-update-3.spec": [
+      "521a79c3f380b27c1731b5337bafdd042165b59a6f28cc5bf26f9050119c3e75",
+      14,
+      17
+    ],
+    "partition-key-update-4.spec": [
+      "728e996a337aa8020bcc61d1c0ceecb2a35e113951ae1b671503edade6a7913a",
+      15,
+      29
+    ],
+    "plpgsql-toast.spec": [
+      "ba29196bea461e2c455962075bbdda90865feedbe68440bcadb9c8efada11492",
+      14,
+      18
+    ],
+    "predicate-gin.spec": [
+      "4b64e44386d49049c2f537a2a36c10ee14218dc548d931d5990f7b2d29e6f709",
+      17,
+      24
+    ],
+    "predicate-gist.spec": [
+      "25735bbd7d81b99e12d465205f6913fa5cb42a22e36d676fdfd0278d24bcdc03",
+      14,
+      22
+    ],
+    "predicate-hash.spec": [
+      "a464129f075b8f1d16e563aa6cd389af7c6724f4926e51080b941a111a9cf2eb",
+      14,
+      25
+    ],
+    "predicate-lock-hot-tuple.spec": [
+      "764b9afa6cf5d4044fd7376f6946e864f4d70c1aae1ec0110d0728daaba2ac2a",
+      10,
+      12
+    ],
+    "prepared-transactions-cic.spec": [
+      "54130959aaee112f0aadae8f4d0340f5c51c2083fe311d94c7d07218b38e64bc",
+      8,
+      11
+    ],
+    "prepared-transactions.spec": [
+      "58fe7e5780b69b198ed2065df8a1988c3f741eaf7a33e0fd637f4cf4c70cde21",
+      16,
+      25
+    ],
+    "project-manager.spec": [
+      "aff8d9aa3cfe7009a8bfad12206cefe064527895da28c822cb8185472be1c867",
+      10,
+      12
+    ],
+    "propagate-lock-delete.spec": [
+      "77b4ca9eb77bf388722a1f51bf7a1984ed77d9d254fb121cdeb603a651b69458",
+      14,
+      19
+    ],
+    "pub-concurrent-drop.spec": [
+      "f13addbb5cb72dcd15c6aba1a1cfd8549cb32129f63d33f318d750ac8bbe1cee",
+      5,
+      11
+    ],
+    "read-only-anomaly-2.spec": [
+      "278ac02a76bf8121d376b59ccc4a704bdbc49b5b20f561a4fc8096d09046593d",
+      14,
+      15
+    ],
+    "read-only-anomaly-3.spec": [
+      "9b625c53ae83adde680eb590dca7eb35973fb6edad6fc83488b062296beb8af7",
+      14,
+      15
+    ],
+    "read-only-anomaly.spec": [
+      "870ed274ea7c8d7a666daf91d2554033c643259ac39fd7fedc9e6bad8758e94f",
+      14,
+      15
+    ],
+    "read-write-unique-2.spec": [
+      "60a9d476a7c4cd69d8d72ccf2b76d60620ba782f28a631c4008e0271658cad02",
+      10,
+      10
+    ],
+    "read-write-unique-3.spec": [
+      "f0f3d28aba9870bf804b3cb9d215f6d85edb37bcb50ff09d14bc14f6f08f89be",
+      8,
+      10
+    ],
+    "read-write-unique-4.spec": [
+      "c921ca966a3cb3ee62d412d05c8d44fe452746915d94e44f35d3f1ad60e19f5d",
+      10,
+      11
+    ],
+    "read-write-unique.spec": [
+      "3a553ccef7034594d5cc5fdcff4bd786d5703a46765c7c04453feccc65517614",
+      10,
+      10
+    ],
+    "receipt-report.spec": [
+      "9f6b4b9fe7ba67bd7e69cf4d02a6f9087f5840a3c03b6ef60ffd9d91b3730f00",
+      12,
+      16
+    ],
+    "referential-integrity.spec": [
+      "7aea820d5373e57dc10ef444a5d1cdffea3163e075f84d9affa39913b3c74646",
+      11,
+      13
+    ],
+    "reindex-concurrently-toast.spec": [
+      "46984ca01a436b9b3b40356037b5f0b5154194953ecb2884045d2ec59520de9f",
+      15,
+      19
+    ],
+    "reindex-concurrently.spec": [
+      "8da6ec8d87357901fd594cdb7dee01358b2135a32dfa8967d92d821f70ae101f",
+      11,
+      15
+    ],
+    "reindex-schema.spec": [
+      "6b7a0bc1bef20a37de9413284738cb885d1c6ea64055b54e6587b7cda3c31206",
+      8,
+      10
+    ],
+    "ri-trigger.spec": [
+      "1be655015fc05f8420e04e4985ba5ee64d704605629e6e6bbfae3e2b7fad214d",
+      9,
+      17
+    ],
+    "sequence-ddl.spec": [
+      "10fe22c9a96d3c5b5c207b3d96b5dc651611095390c2c9ee3b2be7d982f3a12b",
+      10,
+      10
+    ],
+    "serializable-parallel-2.spec": [
+      "0b602e097c5c7bb079a4be5dc0c15665790f2746676b410eaa811587bd1ceb05",
+      9,
+      16
+    ],
+    "serializable-parallel-3.spec": [
+      "c04aabd62362cab7ec57cbd800effdc73d2506b941503fc3943589d3327288d7",
+      16,
+      21
+    ],
+    "serializable-parallel.spec": [
+      "0de5951e1a2c299dee89cce2201aeeaf98ac2f2825b0c8b35d13329d7b917a08",
+      14,
+      16
+    ],
+    "simple-write-skew.spec": [
+      "18d600585db44e4720c078da68bc19cce8a98ecfd03691063bfb48c2188dfa25",
+      8,
+      9
+    ],
+    "skip-locked-2.spec": [
+      "d604293623b2b870896b9be9c082d282ca1a6e8084b1b5a766a43ddfaf35a3b9",
+      9,
+      10
+    ],
+    "skip-locked-3.spec": [
+      "475c578974b961f8587333c65105f26d0f9bf3c36064f759f4ec8b59897e83c6",
+      11,
+      12
+    ],
+    "skip-locked-4.spec": [
+      "7567e6b70d431962796ec731bbe898d4a5e33b04a7145c3cc80bbc22ff526a26",
+      11,
+      12
+    ],
+    "skip-locked.spec": [
+      "c82ad857ec18ee306b4ecf842c8229bed2bc7c44c01cf9b983d843891b6cb12f",
+      10,
+      11
+    ],
+    "stats.spec": [
+      "27668a01d2becf86829bbf19682f8843df6c8dba41b101ed99e572d9a34f26f7",
+      54,
+      69
+    ],
+    "subxid-overflow.spec": [
+      "0dacf1994ac9b6b638905e448172498a31cf93107e42cec2e7e79f10bcb6fd87",
+      14,
+      23
+    ],
+    "tablespace-dependency-locking.spec": [
+      "5acd3f73f588959131441858124c09d3b231ab8eb90699aeeb564787d4fed4df",
+      18,
+      26
+    ],
+    "temp-schema-cleanup.spec": [
+      "0aafa1808683b62eb4981267064c10585b5ad9a638118ddab46e1dba92a87214",
+      9,
+      18
+    ],
+    "temporal-range-integrity.spec": [
+      "7fc69308b87ee439d5efffa8f94240e496693067d49f36623dbe6b5690441777",
+      10,
+      12
+    ],
+    "timeouts.spec": [
+      "1fb658b12ec1225b2e203a80f0050540542400c8add38e92468f304889283bf6",
+      14,
+      17
+    ],
+    "total-cash.spec": [
+      "25e11a27394fb07be637bf6474f4b60555d59ab8e0549a0eccfe2264f904fc1b",
+      10,
+      11
+    ],
+    "truncate-conflict.spec": [
+      "5b9720e150f64852447bd1a70f68dcf1de9136466ced69a1554ffab37ab642b8",
+      9,
+      11
+    ],
+    "tuplelock-conflict.spec": [
+      "145b1601625be6139ae9f26d15d18ccb9282c0be82265e7bf7ad1b1e0e875b5d",
+      13,
+      16
+    ],
+    "tuplelock-partition.spec": [
+      "ceed77a71a4e74249ba5d1944ab47298ff85c7ffe67da18f2be44a9ee96f11c0",
+      7,
+      13
+    ],
+    "tuplelock-update.spec": [
+      "187d394fce0561e16177efef56ca31f50a554ea425976d7ab57e86ba95e9db77",
+      13,
+      15
+    ],
+    "tuplelock-upgrade-no-deadlock.spec": [
+      "4805ceff1aa66d5612f79eb96e66338cb7fb05318cd56398f05b60688747c827",
+      31,
+      33
+    ],
+    "two-ids.spec": [
+      "bf169873bc13a994efeb06350b171d0eabe628f74b56d1212f83a69fccd9e76b",
+      11,
+      14
+    ],
+    "update-conflict-out.spec": [
+      "e88bf67012a4c8e8d98ae8ae3bb8e000d6869ca6ce7801106c35fda92abd6d21",
+      14,
+      16
+    ],
+    "update-locked-tuple.spec": [
+      "4c31a28a01f816d23a0dfa05ec1e6a69b4a42564c34f6126ede7499e0667fffe",
+      9,
+      13
+    ],
+    "vacuum-concurrent-drop.spec": [
+      "6a1862cdcc01e588f895299b7afc33929b3a87d85b2485d6dd90952156c10a93",
+      10,
+      14
+    ],
+    "vacuum-conflict.spec": [
+      "06cbd492953b529ecefab7505d7cd399aefdd1c3d0fba3f7ce4d14620a6212b8",
+      10,
+      12
+    ],
+    "vacuum-no-cleanup-lock.spec": [
+      "e48230aa06f901dc4f40e90539d69dfaaeb651ed56f3f7cf0741d2de85efc1b0",
+      17,
+      22
+    ],
+    "vacuum-skip-locked.spec": [
+      "4c3f980936dcd55b139a6653f974affe57a2fc864384bd3901194ddd26f00e9b",
+      13,
+      19
+    ]
+  },
+  "indexSha256": "3698de942d82cf845b844c17499df7c7c7e229485a984986d8718aaab32525a2",
+  "inventorySha256": "8df45d375cd6758b70e817255ca48c85661ded08016498a45234303800df0347",
+  "nativeTagDifferences": 0,
+  "nodeTagsSha256": "00b0e3a2ea5af09e3749545f2fd8818279f8f01f0cb98c43523bfe377f13b7cb",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "rendering": {
+    "ascending-order": 40,
+    "cross-join": 8,
+    "inline-source": 11,
+    "option-literal": 3,
+    "routine-source": 29
+  },
+  "replaySha256": "411de636eb8a0533afc0d1378cdab40247ba529a151731e0398b2cdd2158f188",
+  "rowsSha256": "26b7969331105be3719b2c663baca3b71777daf5ba292066a901f27c97e7d9fe",
+  "rowsTotal": 2339,
+  "scheduleSha256": "99cce7d6688b40c7b318502e0f9ee42fc98491af148263df13adaa9438409562",
+  "summary": {
+    "canonicalSyntax": {
+      "typed": 2339
+    },
+    "default": {
+      "invalid": 1265,
+      "valid": 1074
+    },
+    "defaultBody": {
+      "": 2317,
+      "invalid": 5,
+      "valid": 17
+    },
+    "explicit": {
+      "invalid": 1156,
+      "valid": 1183
+    },
+    "explicitBody": {
+      "": 2317,
+      "invalid": 5,
+      "valid": 17
+    },
+    "fixedPoint": {
+      "true": 2339
+    },
+    "nativeCanonical": {
+      "accepted": 2339
+    },
+    "sameAst": {
+      "true": 2339
+    },
+    "sameRawTree": {
+      "false": 91,
+      "true": 2248
+    },
+    "syntax": {
+      "typed": 2339
+    }
+  },
+  "summaryDistinct": {
+    "canonicalSyntax": {
+      "typed": 1401
+    },
+    "default": {
+      "invalid": 1020,
+      "valid": 381
+    },
+    "defaultBody": {
+      "": 1381,
+      "invalid": 5,
+      "valid": 15
+    },
+    "explicit": {
+      "invalid": 935,
+      "valid": 466
+    },
+    "explicitBody": {
+      "": 1381,
+      "invalid": 5,
+      "valid": 15
+    },
+    "fixedPoint": {
+      "true": 1401
+    },
+    "nativeCanonical": {
+      "accepted": 1401
+    },
+    "sameAst": {
+      "true": 1401
+    },
+    "sameRawTree": {
+      "false": 77,
+      "true": 1324
+    },
+    "syntax": {
+      "typed": 1401
+    }
+  },
+  "unsupported": {
+    "default": {
+      "distinct": 0,
+      "groups": [],
+      "occurrences": 0
+    },
+    "explicit": {
+      "distinct": 0,
+      "groups": [],
+      "occurrences": 0
+    }
+  },
+  "version": "160015|16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)"
+}

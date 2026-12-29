@@ -1,0 +1,3529 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 44,
+    "valid": 23
+  },
+  "generated": [
+    {
+      "index": 89,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "witness_1",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2670,
+      "native": {
+        "effect": null,
+        "origin": "get_namespace_oid",
+        "state": "3F000"
+      }
+    },
+    {
+      "index": 2959,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "abort",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2960,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "between",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2961,
+      "native": {
+        "effect": null,
+        "origin": "get_namespace_oid",
+        "state": "3F000"
+      }
+    },
+    {
+      "index": 2962,
+      "native": {
+        "effect": null,
+        "origin": "get_namespace_oid",
+        "state": "3F000"
+      }
+    },
+    {
+      "index": 2963,
+      "native": {
+        "effect": null,
+        "origin": "DeconstructQualifiedName",
+        "state": "0A000"
+      }
+    }
+  ],
+  "nativeSha256": "aa6f4b18006a93b865a2a2ebdb047d68831ff7f2c59656d7d4aee3fce8783193",
+  "pairSha256": "d4ef5fdbae2352fb44456cb4b653f147afa9f875def72e0f63ff90882279c66a",
+  "parserSha256": "aad5966d2ea1cd778c87b1e0113b206a3f1a909943c13cff81c84ca9a66cd843",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER TYPE \"int_custom\" SET (\"analyze\" = \"int_custom_typanalyze_false\");",
+      "index": 2136,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE int_custom SET (ANALYZE = int_custom_typanalyze_false);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"int_custom\" SET (\"analyze\" = \"int_custom_typanalyze_invalid\");",
+      "index": 2137,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE int_custom SET (ANALYZE = int_custom_typanalyze_invalid);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TYPE \"myvarchar\" SET (\"send\" = \"myvarcharsend\", \"receive\" = \"myvarcharrecv\", \"typmod_in\" = \"varchartypmodin\", \"typmod_out\" = \"varchartypmodout\", \"analyze\" = \"ts_typanalyze\", \"subscript\" = \"raw_array_subscript_handler\");",
+      "index": 2138,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "ALTER TYPE myvarchar SET (\n    send = myvarcharsend,\n    receive = myvarcharrecv,\n    typmod_in = varchartypmodin,\n    typmod_out = varchartypmodout,\n    -- these are bogus, but it's safe as long as we don't use the type:\n    analyze = ts_typanalyze,\n    subscript = raw_array_subscript_handler\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"case_agg\" (\"Sfunc1\" = \"int4pl\", \"Basetype\" = \"int4\", \"Stype1\" = \"int4\", \"Initcond1\" = '0', \"Parallel\" = \"safe\");",
+      "index": 2879,
+      "native": {
+        "effect": null,
+        "origin": "DefineAggregate",
+        "state": "42P13"
+      },
+      "sql": "CREATE AGGREGATE case_agg ( -- old syntax\n\t\"Sfunc1\" = int4pl,\n\t\"Basetype\" = int4,\n\t\"Stype1\" = int4,\n\t\"Initcond1\" = '0',\n\t\"Parallel\" = safe\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42P13"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"case_agg\"(\"float8\") (\"Stype\" = \"internal\", \"Sfunc\" = \"ordered_set_transition\", \"Finalfunc\" = \"percentile_disc_final\", \"Finalfunc_extra\" = TRUE, \"Finalfunc_modify\" = \"read_write\", \"Parallel\" = \"safe\");",
+      "index": 2880,
+      "native": {
+        "effect": null,
+        "origin": "DefineAggregate",
+        "state": "42P13"
+      },
+      "sql": "CREATE AGGREGATE case_agg(float8)\n(\n\t\"Stype\" = internal,\n\t\"Sfunc\" = ordered_set_transition,\n\t\"Finalfunc\" = percentile_disc_final,\n\t\"Finalfunc_extra\" = true,\n\t\"Finalfunc_modify\" = read_write,\n\t\"Parallel\" = safe\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42P13"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"invalidsumdouble\"(\"float8\") (\"stype\" = \"float8\", \"sfunc\" = \"float8pl\", \"mstype\" = \"float8\", \"msfunc\" = \"float8pl\", \"minvfunc\" = \"float8mi_n\");",
+      "index": 2881,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE invalidsumdouble (float8)\n(\n    stype = float8,\n    sfunc = float8pl,\n    mstype = float8,\n    msfunc = float8pl,\n    minvfunc = float8mi_n\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"logging_agg_nonstrict\"(\"anyelement\") (\"stype\" = TEXT, \"sfunc\" = \"logging_sfunc_nonstrict\", \"mstype\" = TEXT, \"msfunc\" = \"logging_msfunc_nonstrict\", \"minvfunc\" = \"logging_minvfunc_nonstrict\");",
+      "index": 2882,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE logging_agg_nonstrict (anyelement)\n(\n\tstype = text,\n\tsfunc = logging_sfunc_nonstrict,\n\tmstype = text,\n\tmsfunc = logging_msfunc_nonstrict,\n\tminvfunc = logging_minvfunc_nonstrict\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"logging_agg_nonstrict_initcond\"(\"anyelement\") (\"stype\" = TEXT, \"sfunc\" = \"logging_sfunc_nonstrict\", \"mstype\" = TEXT, \"msfunc\" = \"logging_msfunc_nonstrict\", \"minvfunc\" = \"logging_minvfunc_nonstrict\", \"initcond\" = 'I', \"minitcond\" = 'MI');",
+      "index": 2883,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE logging_agg_nonstrict_initcond (anyelement)\n(\n\tstype = text,\n\tsfunc = logging_sfunc_nonstrict,\n\tmstype = text,\n\tmsfunc = logging_msfunc_nonstrict,\n\tminvfunc = logging_minvfunc_nonstrict,\n\tinitcond = 'I',\n\tminitcond = 'MI'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"logging_agg_strict\"(TEXT) (\"stype\" = TEXT, \"sfunc\" = \"logging_sfunc_strict\", \"mstype\" = TEXT, \"msfunc\" = \"logging_msfunc_strict\", \"minvfunc\" = \"logging_minvfunc_strict\");",
+      "index": 2884,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE logging_agg_strict (text)\n(\n\tstype = text,\n\tsfunc = logging_sfunc_strict,\n\tmstype = text,\n\tmsfunc = logging_msfunc_strict,\n\tminvfunc = logging_minvfunc_strict\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"logging_agg_strict_initcond\"(\"anyelement\") (\"stype\" = TEXT, \"sfunc\" = \"logging_sfunc_strict\", \"mstype\" = TEXT, \"msfunc\" = \"logging_msfunc_strict\", \"minvfunc\" = \"logging_minvfunc_strict\", \"initcond\" = 'I', \"minitcond\" = 'MI');",
+      "index": 2885,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE logging_agg_strict_initcond (anyelement)\n(\n\tstype = text,\n\tsfunc = logging_sfunc_strict,\n\tmstype = text,\n\tmsfunc = logging_msfunc_strict,\n\tminvfunc = logging_minvfunc_strict,\n\tinitcond = 'I',\n\tminitcond = 'MI'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"myavg\"(NUMERIC) (\"stype\" = \"internal\", \"sfunc\" = \"numeric_avg_accum\", \"finalfunc\" = \"numeric_avg\", \"serialfunc\" = \"numeric_avg_serialize\", \"deserialfunc\" = \"numeric_avg_deserialize\", \"combinefunc\" = \"numeric_avg_combine\", \"finalfunc_modify\" = \"shareable\");",
+      "index": 2947,
+      "native": {
+        "effect": {
+          "aggregateRows": [
+            {
+              "argumentNames": [
+                null
+              ],
+              "combine": 3337,
+              "finalExtra": false,
+              "finalFn": 1837,
+              "finalModify": "s",
+              "initial": null,
+              "oid": 16384,
+              "parallel": "u",
+              "space": 0,
+              "stateType": 2281,
+              "trans": 2858,
+              "variadic": 0
+            }
+          ],
+          "aggregates": [
+            {
+              "dependents": false,
+              "directCount": 0,
+              "kind": "n",
+              "oid": 16384,
+              "protectedObject": false
+            }
+          ],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [],
+          "routines": [
+            {
+              "args": [
+                1700
+              ],
+              "executable": true,
+              "kind": "a",
+              "name": "myavg",
+              "oid": 16384,
+              "owned": true,
+              "pinned": false,
+              "result": 1700,
+              "schema": "public",
+              "setResult": false,
+              "volatility": "i"
+            }
+          ],
+          "support": [
+            2740,
+            2741,
+            0,
+            0,
+            0
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE AGGREGATE myavg (numeric)\n(\n\tstype = internal,\n\tsfunc = numeric_avg_accum,\n\tfinalfunc = numeric_avg,\n\tserialfunc = numeric_avg_serialize,\n\tdeserialfunc = numeric_avg_deserialize,\n\tcombinefunc = numeric_avg_combine,\n\tfinalfunc_modify = shareable  -- just to test a non-default setting\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [
+              {
+                "argumentNames": [
+                  null
+                ],
+                "combine": 3337,
+                "finalExtra": false,
+                "finalFn": 1837,
+                "finalModify": "s",
+                "initial": null,
+                "oid": 16384,
+                "parallel": "u",
+                "space": 0,
+                "stateType": 2281,
+                "trans": 2858,
+                "variadic": 0
+              }
+            ],
+            "aggregates": [
+              {
+                "dependents": false,
+                "directCount": 0,
+                "kind": "n",
+                "oid": 16384,
+                "protectedObject": false
+              }
+            ],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [],
+            "routines": [
+              {
+                "args": [
+                  1700
+                ],
+                "executable": true,
+                "kind": "a",
+                "name": "myavg",
+                "oid": 16384,
+                "owned": true,
+                "pinned": false,
+                "result": 1700,
+                "schema": "public",
+                "setResult": false,
+                "volatility": "i"
+              }
+            ],
+            "support": [
+              2740,
+              2741,
+              0,
+              0,
+              0
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"myavg\"(NUMERIC) (\"stype\" = \"internal\", \"sfunc\" = \"numeric_avg_accum\", \"serialfunc\" = \"numeric_avg_deserialize\", \"deserialfunc\" = \"numeric_avg_deserialize\");",
+      "index": 2948,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE myavg (numeric)\n(\n\tstype = internal,\n\tsfunc = numeric_avg_accum,\n\tserialfunc = numeric_avg_deserialize,\n\tdeserialfunc = numeric_avg_deserialize\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"myavg\"(NUMERIC) (\"stype\" = \"internal\", \"sfunc\" = \"numeric_avg_accum\", \"serialfunc\" = \"numeric_avg_serialize\");",
+      "index": 2949,
+      "native": {
+        "effect": null,
+        "origin": "DefineAggregate",
+        "state": "42P13"
+      },
+      "sql": "CREATE AGGREGATE myavg (numeric)\n(\n\tstype = internal,\n\tsfunc = numeric_avg_accum,\n\tserialfunc = numeric_avg_serialize\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42P13"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"myavg\"(NUMERIC) (\"stype\" = \"internal\", \"sfunc\" = \"numeric_avg_accum\", \"serialfunc\" = \"numeric_avg_serialize\", \"deserialfunc\" = \"numeric_avg_deserialize\", \"combinefunc\" = \"int4larger\");",
+      "index": 2950,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE myavg (numeric)\n(\n\tstype = internal,\n\tsfunc = numeric_avg_accum,\n\tserialfunc = numeric_avg_serialize,\n\tdeserialfunc = numeric_avg_deserialize,\n\tcombinefunc = int4larger\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"myavg\"(NUMERIC) (\"stype\" = \"internal\", \"sfunc\" = \"numeric_avg_accum\", \"serialfunc\" = \"numeric_avg_serialize\", \"deserialfunc\" = \"numeric_avg_serialize\");",
+      "index": 2951,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE myavg (numeric)\n(\n\tstype = internal,\n\tsfunc = numeric_avg_accum,\n\tserialfunc = numeric_avg_serialize,\n\tdeserialfunc = numeric_avg_serialize\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"priv_testagg1a\"(\"priv_testdomain1\") (\"sfunc\" = \"int4_sum\", \"stype\" = BIGINT);",
+      "index": 2960,
+      "native": {
+        "effect": null,
+        "origin": "interpret_function_parameter_list",
+        "state": "42704"
+      },
+      "sql": "CREATE AGGREGATE priv_testagg1a(priv_testdomain1) (sfunc = int4_sum, stype = bigint);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"priv_testagg1b\"(\"priv_testdomain1\") (\"sfunc\" = \"int4_sum\", \"stype\" = BIGINT);",
+      "index": 2961,
+      "native": {
+        "effect": null,
+        "origin": "interpret_function_parameter_list",
+        "state": "42704"
+      },
+      "sql": "CREATE AGGREGATE priv_testagg1b(priv_testdomain1) (sfunc = int4_sum, stype = bigint);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"sum_int_randomrestart\"(\"int4\") (\"stype\" = \"int4\", \"sfunc\" = \"int4pl\", \"mstype\" = \"int4\", \"msfunc\" = \"int4pl\", \"minvfunc\" = \"sum_int_randrestart_minvfunc\");",
+      "index": 2965,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE sum_int_randomrestart (int4)\n(\n\tstype = int4,\n\tsfunc = int4pl,\n\tmstype = int4,\n\tmsfunc = int4pl,\n\tminvfunc = sum_int_randrestart_minvfunc\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"sumdouble\"(\"float8\") (\"stype\" = \"float8\", \"sfunc\" = \"float8pl\", \"mstype\" = \"float8\", \"msfunc\" = \"float8pl\", \"minvfunc\" = \"float8mi\");",
+      "index": 2966,
+      "native": {
+        "effect": {
+          "aggregateRows": [
+            {
+              "argumentNames": [
+                null
+              ],
+              "combine": 0,
+              "finalExtra": false,
+              "finalFn": 0,
+              "finalModify": "r",
+              "initial": null,
+              "oid": 16384,
+              "parallel": "u",
+              "space": 0,
+              "stateType": 701,
+              "trans": 218,
+              "variadic": 0
+            }
+          ],
+          "aggregates": [
+            {
+              "dependents": false,
+              "directCount": 0,
+              "kind": "n",
+              "oid": 16384,
+              "protectedObject": false
+            }
+          ],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [],
+          "routines": [
+            {
+              "args": [
+                701
+              ],
+              "executable": true,
+              "kind": "a",
+              "name": "sumdouble",
+              "oid": 16384,
+              "owned": true,
+              "pinned": false,
+              "result": 701,
+              "schema": "public",
+              "setResult": false,
+              "volatility": "i"
+            }
+          ],
+          "support": [
+            0,
+            0,
+            701,
+            218,
+            219
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE AGGREGATE sumdouble (float8)\n(\n    stype = float8,\n    sfunc = float8pl,\n    mstype = float8,\n    msfunc = float8pl,\n    minvfunc = float8mi\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [
+              {
+                "argumentNames": [
+                  null
+                ],
+                "combine": 0,
+                "finalExtra": false,
+                "finalFn": 0,
+                "finalModify": "r",
+                "initial": null,
+                "oid": 16384,
+                "parallel": "u",
+                "space": 0,
+                "stateType": 701,
+                "trans": 218,
+                "variadic": 0
+              }
+            ],
+            "aggregates": [
+              {
+                "dependents": false,
+                "directCount": 0,
+                "kind": "n",
+                "oid": 16384,
+                "protectedObject": false
+              }
+            ],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [],
+            "routines": [
+              {
+                "args": [
+                  701
+                ],
+                "executable": true,
+                "kind": "a",
+                "name": "sumdouble",
+                "oid": 16384,
+                "owned": true,
+                "pinned": false,
+                "result": 701,
+                "schema": "public",
+                "setResult": false,
+                "volatility": "i"
+              }
+            ],
+            "support": [
+              0,
+              0,
+              701,
+              218,
+              219
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"wrongreturntype\"(\"float8\") (\"stype\" = \"float8\", \"sfunc\" = \"float8pl\", \"mstype\" = \"float8\", \"msfunc\" = \"float8pl\", \"minvfunc\" = \"float8mi_int\");",
+      "index": 2979,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "CREATE AGGREGATE wrongreturntype (float8)\n(\n    stype = float8,\n    sfunc = float8pl,\n    mstype = float8,\n    msfunc = float8pl,\n    minvfunc = float8mi_int\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR !+! (\"procedure\" = \"int4pl\", \"leftarg\" = \"priv_testdomain1\", \"rightarg\" = \"priv_testdomain1\");",
+      "index": 4125,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "CREATE OPERATOR !+! (PROCEDURE = int4pl, LEFTARG = priv_testdomain1, RIGHTARG = priv_testdomain1);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR ## (\"leftarg\" = \"path\", \"rightarg\" = \"path\", \"function\" = \"path_inter\", \"commutator\" = ##);",
+      "index": 4128,
+      "native": {
+        "effect": {
+          "aggregateRows": [],
+          "aggregates": [],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [
+            {
+              "canHash": false,
+              "canMerge": false,
+              "commutator": 16384,
+              "dependents": false,
+              "implementation": 973,
+              "joinEstimator": 0,
+              "left": 602,
+              "name": "##",
+              "negator": 0,
+              "oid": 16384,
+              "owned": true,
+              "protectedObject": false,
+              "restriction": 0,
+              "result": 16,
+              "right": 602,
+              "schema": "public"
+            }
+          ],
+          "routines": [],
+          "support": []
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE OPERATOR ## (\n   leftarg = path,\n   rightarg = path,\n   function = path_inter,\n   commutator = ##\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [],
+            "aggregates": [],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [
+              {
+                "canHash": false,
+                "canMerge": false,
+                "commutator": 16384,
+                "dependents": false,
+                "implementation": 973,
+                "joinEstimator": 0,
+                "left": 602,
+                "name": "##",
+                "negator": 0,
+                "oid": 16384,
+                "owned": true,
+                "protectedObject": false,
+                "restriction": 0,
+                "result": 16,
+                "right": 602,
+                "schema": "public"
+              }
+            ],
+            "routines": [],
+            "support": []
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR #@%# (\"rightarg\" = \"int8\", \"procedure\" = \"factorial\", \"invalid_att\" = \"int8\");",
+      "index": 4138,
+      "native": {
+        "effect": {
+          "aggregateRows": [],
+          "aggregates": [],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [
+            {
+              "canHash": false,
+              "canMerge": false,
+              "commutator": 0,
+              "dependents": false,
+              "implementation": 1376,
+              "joinEstimator": 0,
+              "left": 0,
+              "name": "#@%#",
+              "negator": 0,
+              "oid": 16384,
+              "owned": true,
+              "protectedObject": false,
+              "restriction": 0,
+              "result": 1700,
+              "right": 20,
+              "schema": "public"
+            }
+          ],
+          "routines": [],
+          "support": []
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE OPERATOR #@%# (\n   rightarg = int8,\n   procedure = factorial,\n   invalid_att = int8\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [],
+            "aggregates": [],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [
+              {
+                "canHash": false,
+                "canMerge": false,
+                "commutator": 0,
+                "dependents": false,
+                "implementation": 1376,
+                "joinEstimator": 0,
+                "left": 0,
+                "name": "#@%#",
+                "negator": 0,
+                "oid": 16384,
+                "owned": true,
+                "protectedObject": false,
+                "restriction": 0,
+                "result": 1700,
+                "right": 20,
+                "schema": "public"
+              }
+            ],
+            "routines": [],
+            "support": []
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR <<< (\"procedure\" = \"op_leak\", \"leftarg\" = \"record\", \"rightarg\" = \"record\", \"restrict\" = \"scalarltsel\");",
+      "index": 4142,
+      "native": {
+        "effect": null,
+        "origin": "LookupFuncName",
+        "state": "42883"
+      },
+      "sql": "CREATE OPERATOR <<< (procedure = op_leak, leftarg = record, rightarg = record,\n                     restrict = scalarltsel);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR === (\"Leftarg\" = \"box\", \"Rightarg\" = \"box\", \"Procedure\" = \"area_equal_function\", \"Commutator\" = ===, \"Negator\" = !==, \"Restrict\" = \"area_restriction_function\", \"Join\" = \"area_join_function\", \"Hashes\", \"Merges\");",
+      "index": 4147,
+      "native": {
+        "effect": null,
+        "origin": "DefineOperator",
+        "state": "42P13"
+      },
+      "sql": "CREATE OPERATOR ===\n(\n\t\"Leftarg\" = box,\n\t\"Rightarg\" = box,\n\t\"Procedure\" = area_equal_function,\n\t\"Commutator\" = ===,\n\t\"Negator\" = !==,\n\t\"Restrict\" = area_restriction_function,\n\t\"Join\" = area_join_function,\n\t\"Hashes\",\n\t\"Merges\"\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42P13"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P13",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR === (\"leftarg\" = BOOLEAN, \"rightarg\" = BOOLEAN, \"procedure\" = \"alter_op_test_fn\", \"commutator\" = ===, \"negator\" = !==, \"restrict\" = \"customcontsel\", \"join\" = \"contjoinsel\", \"hashes\", \"merges\");",
+      "index": 4149,
+      "native": {
+        "effect": null,
+        "origin": "LookupFuncName",
+        "state": "42883"
+      },
+      "sql": "CREATE OPERATOR === (\n    LEFTARG = boolean,\n    RIGHTARG = boolean,\n    PROCEDURE = alter_op_test_fn,\n    COMMUTATOR = ===,\n    NEGATOR = !==,\n    RESTRICT = customcontsel,\n    JOIN = contjoinsel,\n    HASHES, MERGES\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE AGGREGATE \"myavg\"(NUMERIC) (\"stype\" = \"internal\", \"sfunc\" = \"numeric_avg_accum\", \"finalfunc\" = \"numeric_avg\", \"serialfunc\" = \"numeric_avg_serialize\", \"deserialfunc\" = \"numeric_avg_deserialize\", \"combinefunc\" = \"numeric_avg_combine\", \"finalfunc_modify\" = \"shareable\");",
+      "index": 4188,
+      "native": {
+        "effect": {
+          "aggregateRows": [
+            {
+              "argumentNames": [
+                null
+              ],
+              "combine": 3337,
+              "finalExtra": false,
+              "finalFn": 1837,
+              "finalModify": "s",
+              "initial": null,
+              "oid": 16384,
+              "parallel": "u",
+              "space": 0,
+              "stateType": 2281,
+              "trans": 2858,
+              "variadic": 0
+            }
+          ],
+          "aggregates": [
+            {
+              "dependents": false,
+              "directCount": 0,
+              "kind": "n",
+              "oid": 16384,
+              "protectedObject": false
+            }
+          ],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [],
+          "routines": [
+            {
+              "args": [
+                1700
+              ],
+              "executable": true,
+              "kind": "a",
+              "name": "myavg",
+              "oid": 16384,
+              "owned": true,
+              "pinned": false,
+              "result": 1700,
+              "schema": "public",
+              "setResult": false,
+              "volatility": "i"
+            }
+          ],
+          "support": [
+            2740,
+            2741,
+            0,
+            0,
+            0
+          ]
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE OR REPLACE AGGREGATE myavg (numeric)\n(\n\tstype = internal,\n\tsfunc = numeric_avg_accum,\n\tfinalfunc = numeric_avg,\n\tserialfunc = numeric_avg_serialize,\n\tdeserialfunc = numeric_avg_deserialize,\n\tcombinefunc = numeric_avg_combine,\n\tfinalfunc_modify = shareable  -- just to test a non-default setting\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [
+              {
+                "argumentNames": [
+                  null
+                ],
+                "combine": 3337,
+                "finalExtra": false,
+                "finalFn": 1837,
+                "finalModify": "s",
+                "initial": null,
+                "oid": 16384,
+                "parallel": "u",
+                "space": 0,
+                "stateType": 2281,
+                "trans": 2858,
+                "variadic": 0
+              }
+            ],
+            "aggregates": [
+              {
+                "dependents": false,
+                "directCount": 0,
+                "kind": "n",
+                "oid": 16384,
+                "protectedObject": false
+              }
+            ],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [],
+            "routines": [
+              {
+                "args": [
+                  1700
+                ],
+                "executable": true,
+                "kind": "a",
+                "name": "myavg",
+                "oid": 16384,
+                "owned": true,
+                "pinned": false,
+                "result": 1700,
+                "schema": "public",
+                "setResult": false,
+                "volatility": "i"
+              }
+            ],
+            "support": [
+              2740,
+              2741,
+              0,
+              0,
+              0
+            ]
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE OR REPLACE AGGREGATE \"myavg\"(ORDER BY NUMERIC) (\"stype\" = NUMERIC, \"sfunc\" = \"numeric_add\");",
+      "index": 4191,
+      "native": {
+        "effect": {
+          "aggregateRows": [
+            {
+              "argumentNames": [
+                null
+              ],
+              "combine": 0,
+              "finalExtra": false,
+              "finalFn": 0,
+              "finalModify": "w",
+              "initial": null,
+              "oid": 16384,
+              "parallel": "u",
+              "space": 0,
+              "stateType": 1700,
+              "trans": 1724,
+              "variadic": 0
+            }
+          ],
+          "aggregates": [
+            {
+              "dependents": false,
+              "directCount": 0,
+              "kind": "o",
+              "oid": 16384,
+              "protectedObject": false
+            }
+          ],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [],
+          "routines": [
+            {
+              "args": [
+                1700
+              ],
+              "executable": true,
+              "kind": "a",
+              "name": "myavg",
+              "oid": 16384,
+              "owned": true,
+              "pinned": false,
+              "result": 1700,
+              "schema": "public",
+              "setResult": false,
+              "volatility": "i"
+            }
+          ],
+          "support": []
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE OR REPLACE AGGREGATE myavg (order by numeric)\n(\n\tstype = numeric,\n\tsfunc = numeric_add\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [
+              {
+                "argumentNames": [
+                  null
+                ],
+                "combine": 0,
+                "finalExtra": false,
+                "finalFn": 0,
+                "finalModify": "w",
+                "initial": null,
+                "oid": 16384,
+                "parallel": "u",
+                "space": 0,
+                "stateType": 1700,
+                "trans": 1724,
+                "variadic": 0
+              }
+            ],
+            "aggregates": [
+              {
+                "dependents": false,
+                "directCount": 0,
+                "kind": "o",
+                "oid": 16384,
+                "protectedObject": false
+              }
+            ],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [],
+            "routines": [
+              {
+                "args": [
+                  1700
+                ],
+                "executable": true,
+                "kind": "a",
+                "name": "myavg",
+                "oid": 16384,
+                "owned": true,
+                "pinned": false,
+                "result": 1700,
+                "schema": "public",
+                "setResult": false,
+                "volatility": "i"
+              }
+            ],
+            "support": []
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"base_type\" (\"input\" = \"base_fn_in\", \"output\" = \"base_fn_out\");",
+      "index": 7717,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE base_type(INPUT = base_fn_in, OUTPUT = base_fn_out);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"base_type\";",
+      "index": 7718,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "base_type",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE base_type;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "base_type",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "base_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus_type\" (\"Internallength\" = 4, \"Input\" = \"int42_in\", \"Output\" = \"int42_out\", \"Alignment\" = \"int4\", \"Default\" = 42, \"Passedbyvalue\");",
+      "index": 7722,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE bogus_type (\n\t\"Internallength\" = 4,\n\t\"Input\" = int42_in,\n\t\"Output\" = int42_out,\n\t\"Alignment\" = int4,\n\t\"Default\" = 42,\n\t\"Passedbyvalue\"\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus_type\" (\"input\" = \"array_in\", \"output\" = \"array_out\", \"element\" = INT, \"internallength\" = 32);",
+      "index": 7723,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE bogus_type (INPUT = array_in,\n    OUTPUT = array_out,\n    ELEMENT = int,\n    INTERNALLENGTH = 32);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"bogus_type\";",
+      "index": 7724,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "bogus_type",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE bogus_type;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "bogus_type",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "bogus_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"casttesttype\" (\"internallength\" = \"variable\", \"input\" = \"casttesttype_in\", \"output\" = \"casttesttype_out\", \"alignment\" = \"int4\");",
+      "index": 7726,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE casttesttype (\n   internallength = variable,\n   input = casttesttype_in,\n   output = casttesttype_out,\n   alignment = int4\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"casttesttype\";",
+      "index": 7727,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "casttesttype",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE casttesttype;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "casttesttype",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "casttesttype"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"city_budget\" (\"internallength\" = 16, \"input\" = \"int44in\", \"output\" = \"int44out\", \"element\" = \"int4\", \"category\" = 'x', \"preferred\" = TRUE);",
+      "index": 7728,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE city_budget (\n   internallength = 16,\n   input = int44in,\n   output = int44out,\n   element = int4,\n   category = 'x',   -- just to verify the system will take it\n   preferred = true  -- ditto\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"int42\" (\"internallength\" = 4, \"input\" = \"int42_in\", \"output\" = \"int42_out\", \"alignment\" = \"int4\", \"default\" = 42, \"passedbyvalue\");",
+      "index": 7741,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE int42 (\n   internallength = 4,\n   input = int42_in,\n   output = int42_out,\n   alignment = int4,\n   default = 42,\n   passedbyvalue\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"int42\";",
+      "index": 7742,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "int42",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE int42;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "int42",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "int42"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"myshell\";",
+      "index": 7748,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "myshell",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE myshell;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "myshell",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "myshell"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"myvarchar\" (\"input\" = \"myvarcharin\", \"output\" = \"myvarcharout\", \"alignment\" = INTEGER, \"storage\" = \"main\");",
+      "index": 7751,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE myvarchar (\n    input = myvarcharin,\n    output = myvarcharout,\n    alignment = integer,\n    storage = main\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"myvarchar\";",
+      "index": 7752,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "myvarchar",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE myvarchar;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "myvarchar",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "myvarchar"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"shell\";",
+      "index": 7763,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "shell",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE shell;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "shell",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "shell"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"sqljson_mystr\" (\"input\" = \"sqljson_mystr_in\", \"output\" = \"sqljson_mystr_out\", \"like\" = TEXT, \"category\" = 'S');",
+      "index": 7764,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE sqljson_mystr (\n\tINPUT = sqljson_mystr_in,\n\tOUTPUT = sqljson_mystr_out,\n\tLIKE = text,\n\tCATEGORY = 'S'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"test_ext_type\";",
+      "index": 7770,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "test_ext_type",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE test_ext_type;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "test_ext_type",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "test_ext_type"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"text_w_default\" (\"internallength\" = \"variable\", \"input\" = \"text_w_default_in\", \"output\" = \"text_w_default_out\", \"alignment\" = \"int4\", \"default\" = 'zippo');",
+      "index": 7778,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE text_w_default (\n   internallength = variable,\n   input = text_w_default_in,\n   output = text_w_default_out,\n   alignment = int4,\n   default = 'zippo'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"text_w_default\";",
+      "index": 7779,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "text_w_default",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE TYPE text_w_default;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "text_w_default",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "text_w_default"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"widget\" (\"internallength\" = 24, \"input\" = \"widget_in\", \"output\" = \"widget_out\", \"typmod_in\" = \"numerictypmodin\", \"typmod_out\" = \"numerictypmodout\", \"alignment\" = DOUBLE);",
+      "index": 7790,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "CREATE TYPE widget (\n   internallength = 24,\n   input = widget_in,\n   output = widget_out,\n   typmod_in = numerictypmodin,\n   typmod_out = numerictypmodout,\n   alignment = double\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"cleast_agg\"(VARIADIC \"items\" \"anycompatiblearray\") (\"stype\" = \"anycompatible\", \"sfunc\" = \"cleast_accum\");",
+      "index": 26135,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "create aggregate cleast_agg(variadic items anycompatiblearray) (\n  stype = anycompatible, sfunc = cleast_accum\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"first_el_agg_f8\"(\"float8\") (\"sfunc\" = \"array_append\", \"stype\" = \"float8\"[], \"finalfunc\" = \"first_el\");",
+      "index": 26137,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "create aggregate first_el_agg_f8(float8) (\n  SFUNC = array_append,\n  STYPE = float8[],\n  FINALFUNC = first_el\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"least_agg\"(VARIADIC \"items\" \"anyarray\") (\"stype\" = \"anyelement\", \"sfunc\" = \"least_accum\");",
+      "index": 26140,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "create aggregate least_agg(variadic items anyarray) (\n  stype = anyelement, sfunc = least_accum\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"my_avg_init\"(\"int4\") (\"stype\" = \"avg_state\", \"sfunc\" = \"avg_transfn\", \"finalfunc\" = \"avg_finalfn\", \"initcond\" = '(10,0)');",
+      "index": 26142,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "create aggregate my_avg_init(int4)\n(\n   stype = avg_state,\n   sfunc = avg_transfn,\n   finalfunc = avg_finalfn,\n   initcond = '(10,0)'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"my_avg_init2\"(\"int4\") (\"stype\" = \"avg_state\", \"sfunc\" = \"avg_transfn\", \"finalfunc\" = \"avg_finalfn\", \"initcond\" = '(4,0)');",
+      "index": 26143,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "create aggregate my_avg_init2(int4)\n(\n   stype = avg_state,\n   sfunc = avg_transfn,\n   finalfunc = avg_finalfn,\n   initcond = '(4,0)'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"my_percentile_disc\"(\"float8\" ORDER BY \"anyelement\") (\"stype\" = \"internal\", \"sfunc\" = \"ordered_set_transition\", \"finalfunc\" = \"percentile_disc_final\", \"finalfunc_extra\" = TRUE, \"finalfunc_modify\" = \"read_write\");",
+      "index": 26145,
+      "native": {
+        "effect": {
+          "aggregateRows": [
+            {
+              "argumentNames": [
+                null,
+                null
+              ],
+              "combine": 0,
+              "finalExtra": true,
+              "finalFn": 3973,
+              "finalModify": "w",
+              "initial": null,
+              "oid": 16384,
+              "parallel": "u",
+              "space": 0,
+              "stateType": 2281,
+              "trans": 3970,
+              "variadic": 0
+            }
+          ],
+          "aggregates": [
+            {
+              "dependents": false,
+              "directCount": 1,
+              "kind": "o",
+              "oid": 16384,
+              "protectedObject": false
+            }
+          ],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [],
+          "routines": [
+            {
+              "args": [
+                701,
+                2283
+              ],
+              "executable": true,
+              "kind": "a",
+              "name": "my_percentile_disc",
+              "oid": 16384,
+              "owned": true,
+              "pinned": false,
+              "result": 2283,
+              "schema": "public",
+              "setResult": false,
+              "volatility": "i"
+            }
+          ],
+          "support": []
+        },
+        "state": "00000"
+      },
+      "sql": "create aggregate my_percentile_disc(float8 ORDER BY anyelement) (\n  stype = internal,\n  sfunc = ordered_set_transition,\n  finalfunc = percentile_disc_final,\n  finalfunc_extra = true,\n  finalfunc_modify = read_write\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [
+              {
+                "argumentNames": [
+                  null,
+                  null
+                ],
+                "combine": 0,
+                "finalExtra": true,
+                "finalFn": 3973,
+                "finalModify": "w",
+                "initial": null,
+                "oid": 16384,
+                "parallel": "u",
+                "space": 0,
+                "stateType": 2281,
+                "trans": 3970,
+                "variadic": 0
+              }
+            ],
+            "aggregates": [
+              {
+                "dependents": false,
+                "directCount": 1,
+                "kind": "o",
+                "oid": 16384,
+                "protectedObject": false
+              }
+            ],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [],
+            "routines": [
+              {
+                "args": [
+                  701,
+                  2283
+                ],
+                "executable": true,
+                "kind": "a",
+                "name": "my_percentile_disc",
+                "oid": 16384,
+                "owned": true,
+                "pinned": false,
+                "result": 2283,
+                "schema": "public",
+                "setResult": false,
+                "volatility": "i"
+              }
+            ],
+            "support": []
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"my_rank\"(VARIADIC \"any\" ORDER BY VARIADIC \"any\") (\"stype\" = \"internal\", \"sfunc\" = \"ordered_set_transition_multi\", \"finalfunc\" = \"rank_final\", \"finalfunc_extra\" = TRUE, \"hypothetical\");",
+      "index": 26146,
+      "native": {
+        "effect": {
+          "aggregateRows": [
+            {
+              "argumentNames": [
+                null
+              ],
+              "combine": 0,
+              "finalExtra": true,
+              "finalFn": 3987,
+              "finalModify": "w",
+              "initial": null,
+              "oid": 16384,
+              "parallel": "u",
+              "space": 0,
+              "stateType": 2281,
+              "trans": 3971,
+              "variadic": 2276
+            }
+          ],
+          "aggregates": [
+            {
+              "dependents": false,
+              "directCount": 1,
+              "kind": "h",
+              "oid": 16384,
+              "protectedObject": false
+            }
+          ],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [],
+          "routines": [
+            {
+              "args": [
+                2276
+              ],
+              "executable": true,
+              "kind": "a",
+              "name": "my_rank",
+              "oid": 16384,
+              "owned": true,
+              "pinned": false,
+              "result": 20,
+              "schema": "public",
+              "setResult": false,
+              "volatility": "i"
+            }
+          ],
+          "support": []
+        },
+        "state": "00000"
+      },
+      "sql": "create aggregate my_rank(VARIADIC \"any\" ORDER BY VARIADIC \"any\") (\n  stype = internal,\n  sfunc = ordered_set_transition_multi,\n  finalfunc = rank_final,\n  finalfunc_extra = true,\n  hypothetical\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [
+              {
+                "argumentNames": [
+                  null
+                ],
+                "combine": 0,
+                "finalExtra": true,
+                "finalFn": 3987,
+                "finalModify": "w",
+                "initial": null,
+                "oid": 16384,
+                "parallel": "u",
+                "space": 0,
+                "stateType": 2281,
+                "trans": 3971,
+                "variadic": 2276
+              }
+            ],
+            "aggregates": [
+              {
+                "dependents": false,
+                "directCount": 1,
+                "kind": "h",
+                "oid": 16384,
+                "protectedObject": false
+              }
+            ],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [],
+            "routines": [
+              {
+                "args": [
+                  2276
+                ],
+                "executable": true,
+                "kind": "a",
+                "name": "my_rank",
+                "oid": 16384,
+                "owned": true,
+                "pinned": false,
+                "result": 20,
+                "schema": "public",
+                "setResult": false,
+                "volatility": "i"
+              }
+            ],
+            "support": []
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"my_sum_init\"(\"int4\") (\"stype\" = \"avg_state\", \"sfunc\" = \"avg_transfn\", \"finalfunc\" = \"sum_finalfn\", \"initcond\" = '(10,0)');",
+      "index": 26149,
+      "native": {
+        "effect": null,
+        "origin": "typenameType",
+        "state": "42704"
+      },
+      "sql": "create aggregate my_sum_init(int4)\n(\n   stype = avg_state,\n   sfunc = avg_transfn,\n   finalfunc = sum_finalfn,\n   initcond = '(10,0)'\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE AGGREGATE \"newavg2\" (\"sfunc\" = \"int4pl\", \"basetype\" = \"int4\", \"stype\" = \"int4\", \"finalfunc\" = \"int2um\", \"initcond\" = '0');",
+      "index": 26150,
+      "native": {
+        "effect": null,
+        "origin": "lookup_agg_function",
+        "state": "42883"
+      },
+      "sql": "create aggregate newavg2 (sfunc = int4pl,\n\t\t\t  basetype = int4,\n\t\t\t  stype = int4,\n\t\t\t  finalfunc = int2um,\n\t\t\t  initcond = '0');",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42883"
+        },
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE OPERATOR \"pg_temp\".@@ (\"leftarg\" = \"int4\", \"rightarg\" = \"int4\", \"procedure\" = \"int4mi\");",
+      "index": 26893,
+      "native": {
+        "effect": {
+          "aggregateRows": [],
+          "aggregates": [],
+          "freshOids": [
+            16385,
+            16386
+          ],
+          "operators": [
+            {
+              "canHash": false,
+              "canMerge": false,
+              "commutator": 0,
+              "dependents": false,
+              "implementation": 181,
+              "joinEstimator": 0,
+              "left": 23,
+              "name": "@@",
+              "negator": 0,
+              "oid": 16384,
+              "owned": true,
+              "protectedObject": false,
+              "restriction": 0,
+              "result": 23,
+              "right": 23,
+              "schema": "pg_temp"
+            }
+          ],
+          "routines": [],
+          "support": []
+        },
+        "state": "00000"
+      },
+      "sql": "create operator pg_temp.@@ (leftarg = int4, rightarg = int4, procedure = int4mi);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "aggregateRows": [],
+            "aggregates": [],
+            "freshOids": [
+              16385,
+              16386
+            ],
+            "operators": [
+              {
+                "canHash": false,
+                "canMerge": false,
+                "commutator": 0,
+                "dependents": false,
+                "implementation": 181,
+                "joinEstimator": 0,
+                "left": 23,
+                "name": "@@",
+                "negator": 0,
+                "oid": 16384,
+                "owned": true,
+                "protectedObject": false,
+                "restriction": 0,
+                "result": 23,
+                "right": 23,
+                "schema": "pg_temp"
+              }
+            ],
+            "routines": [],
+            "support": []
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Unmodified PostgreSQL 16.15 database postgres, superuser sqlean_test, empty public schema, stock support functions and default privileges.",
+          "Fresh object OIDs starting at 16384 denote symbolic slots in allocation order. pg_temp is the logical name of the current backend's newly allocated schema."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-aggregate-operator-creation-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"int8alias1\" (\"input\" = \"int8alias1in\", \"output\" = \"int8alias1out\", \"like\" = \"int8\");",
+      "index": 28799,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "create type int8alias1 (\n    input = int8alias1in,\n    output = int8alias1out,\n    like = int8\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"int8alias1\";",
+      "index": 28800,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "int8alias1",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "create type int8alias1;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "int8alias1",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "int8alias1"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"int8alias2\" (\"input\" = \"int8alias2in\", \"output\" = \"int8alias2out\", \"like\" = \"int8\");",
+      "index": 28801,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "create type int8alias2 (\n    input = int8alias2in,\n    output = int8alias2out,\n    like = int8\n);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"int8alias2\";",
+      "index": 28802,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "int8alias2",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "create type int8alias2;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "int8alias2",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "int8alias2"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"myint\" (\"input\" = \"myintin\", \"output\" = \"myintout\", \"like\" = \"int4\");",
+      "index": 28814,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "create type myint (input = myintin, output = myintout, like = int4);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"myint\";",
+      "index": 28815,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "myint",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "create type myint;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "myint",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "myint"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"xfloat4\" (\"input\" = \"xfloat4in\", \"output\" = \"xfloat4out\", \"like\" = \"float4\");",
+      "index": 28846,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "create type xfloat4 (input = xfloat4in, output = xfloat4out, like = float4);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"xfloat4\";",
+      "index": 28847,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "xfloat4",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "create type xfloat4;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "xfloat4",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "xfloat4"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"xfloat8\" (\"input\" = \"xfloat8in\", \"output\" = \"xfloat8out\", \"like\" = \"float8\");",
+      "index": 28848,
+      "native": {
+        "effect": null,
+        "origin": "DefineType",
+        "state": "42710"
+      },
+      "sql": "create type xfloat8 (input = xfloat8in, output = xfloat8out, like = float8);",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": null,
+          "sqlstate": "42710"
+        },
+        "diagnostic": {
+          "code": "postgresql.42710",
+          "message": "Definition fails under the reported type and routine inventory."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TYPE \"xfloat8\";",
+      "index": 28849,
+      "native": {
+        "effect": {
+          "shell": {
+            "defined": false,
+            "input": 2398,
+            "kind": "p",
+            "name": "xfloat8",
+            "output": 2399,
+            "owner": "sqlean_test",
+            "schema": "public"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "create type xfloat8;",
+      "static": {
+        "assurance": "declarative",
+        "definitionLookup": {
+          "effect": {
+            "shell": {
+              "defined": false,
+              "input": 2398,
+              "kind": "p",
+              "name": "xfloat8",
+              "output": 2399,
+              "owner": "sqlean_test",
+              "schema": "public"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Fresh PostgreSQL 16.15 database postgres, bootstrap role sqlean_test, default search path, empty public schema, no user objects, event triggers or customized default privileges.",
+          "The logical name pg_temp denotes this backend's newly allocated temporary namespace. Stock scalar signatures, standard_conforming_strings on and the pinned UTF8 ICU and libc collation inventory are assumed.",
+          "Base-type names and shell occupancy are closed in the target namespace. Each command starts without user-defined types or support functions."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-base-types-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 utility checks in a stable session without intervening catalog changes, hooks or event triggers.",
+            "When supplied, the type-definition inventory covers the target schemas, effective CREATE and USAGE, current search path and closed type names. The relation inventory closes type names in listed namespaces only."
+          ],
+          "failureOrder": [
+            {
+              "predicate": "base-type-superuser-required",
+              "sqlstate": "42501"
+            },
+            {
+              "predicate": "missing-creation-schema",
+              "sqlstate": "3F000"
+            },
+            {
+              "predicate": "type-name-conflict-or-missing-shell",
+              "sqlstate": "42710"
+            }
+          ],
+          "kind": "definition-prerequisites",
+          "obligations": [
+            {
+              "field": "typeDefinitionState",
+              "type": "TypeDefinitionContract.State"
+            }
+          ],
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "xfloat8"
+          ]
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "67f298ce4264670bf09bf482574639df1437af4d7ffca74507a9d1763a860845"
+}

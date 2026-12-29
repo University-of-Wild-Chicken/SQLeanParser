@@ -11,7 +11,7 @@ open Lean (Json toJson)
 abbrev State := SessionGucContract.State
 abbrev Site := SessionGucContract.Site
 
-private def key (n : String) : Bool :=
+def key (n : String) : Bool :=
   ["work_mem","maintenance_work_mem","client_min_messages","search_path","application_name",
    "statement_timeout","lock_timeout","enable_nestloop","enable_hashjoin",
    "extra_float_digits","enable_seqscan","synchronous_commit"].contains n.toLower
@@ -76,7 +76,7 @@ inductive Tail (r : Routine) : Option Advanced.Query → Prop where
   | select (proof : RoutineContract.Certificate .basicV37 [] {r with body := .quoted [.query q]} {}) :
       Tail r (some q)
 
-private def tail? (r : Routine) : (q : Option Advanced.Query) → Option (PLift (Tail r q))
+def tail? (r : Routine) : (q : Option Advanced.Query) → Option (PLift (Tail r q))
   | none => do
     if h : (r.result == .procedure || r.result == .voidFunction) = true then return ⟨.utility h⟩
     none

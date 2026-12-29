@@ -14,6 +14,17 @@ def decode (source : String) : Except String (Option TableNamespace.State) := do
   unless toJson (st : TableNamespace.State) == j do throw "Unexpected tableNamespace fields"
   return some st
 
+/-- A names-only registration can refute a type lookup. Additional
+metadata must go through the checker for the supplied catalog. -/
+def namesOnly? (source : String) : Option TableNamespace.State := do
+  let fields ← ((← (Json.parse source).toOption).getObj?).toOption
+  guard (fields.contains "tableNamespace" && fields.get? "tables" == some (.arr #[]) &&
+    fields.toList.all fun (k,v) => k == "tables" || k == "tableNamespace" ||
+      (k == "rawModeVariables" && v == .arr #[]))
+  let some s ← (decode source).toOption | none
+  guard (TableNamespace.wellFormed s && s.searchPath.contains "pg_catalog")
+  return s
+
 private def failure : Error → Failure
   | .missingParent => invalid "postgresql.42P01" "No source relation in the registered search path"
   | .missingType => invalid "postgresql.42704" "The declared OF type does not exist"

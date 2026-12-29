@@ -125,6 +125,19 @@ def validate(receipt, row):
             == _expected(node, row["canonical"], state), (row["sql"], receipt))
 
 
+def previous_prepared(row, fresh):
+    """Require the inferred signature and saved SQL to match the stock session."""
+    extra = {"priorDiagnostic", "contextCommand", "externalConditions"}
+    require({k: v for k, v in row.items() if k not in extra} ==
+            {k: v for k, v in fresh.items() if k not in extra}, (row, fresh))
+    expected = (dict(rule="parameter-gap", sqlstate="42P18", position=1, used=2) if "diagnostic" in fresh
+                else dict(rule="infer-parameter", sqlstate=None, position=1, parameterType="INTEGER"))
+    require(row["contextCommand"] == expected and row["externalConditions"] and
+            row["priorDiagnostic"]["code"] == "prepare_inference", row)
+    return dict(assurance=row["assurance"], status="unsupported", evidence="none",
+                diagnostic=row["priorDiagnostic"], profile=row["profile"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
@@ -211,16 +224,41 @@ def main():
         # Presence of a snapshot, even an empty one, opts out of the projection.
         path = Path(tmp) / "context.json"
         path.write_text('{"tables":[]}')
-        for text, gap in [("CLOSE ALL", "cursor_environment"),
-                          ("SET CONSTRAINTS ALL IMMEDIATE", "transaction_control_environment"),
-                          ("COMMIT PREPARED 't'", "two_phase.inventory")]:
-            report(text, "contract", "unsupported", gap, ["--schema", path])
+        unconditional = report("CLOSE ALL", "contract", "valid", extra=["--schema", path])
+        require("outputCursorState" not in unconditional, unconditional)
+        for tier, status in (("contract", "valid"), ("checked", "checked")):
+            conditional = report("CLOSE c", tier, status, extra=["--schema", path])
+            require(conditional["profile"] == "sqlean-pg16-named-cursor-v0.1" and
+                    conditional["staticContract"]["requiresPortal"] == "c" and
+                    conditional["cursorEffect"]["whenAbsent"] == "excluded" and
+                    "outputCursorState" not in conditional, conditional)
+        for text, status, code in [("SET CONSTRAINTS ALL IMMEDIATE", "valid", None),
+                                   ("COMMIT PREPARED 't'", "invalid", "postgresql.42704")]:
+            lookup = report(text, "contract", status, code, ["--schema", path])
+            require(lookup["transactionLookup"] and lookup["externalConditions"] and
+                    lookup["staticContract"]["resolution"] == "registration", lookup)
         path.write_text(json.dumps({"tables": [], "cursorState": {
             "transaction": "active", "readOnly": False, "cursors": []}}))
+        report("CLOSE c", "contract", "invalid", "cursor_missing", ["--schema", path])
         report("DECLARE c CURSOR FOR SELECT 1", "contract", "valid", extra=["--schema", path])
         path.write_text('{"tables":[]}')
-        for text, _ in added:
-            report(text, "contract", "unsupported", extra=["--schema", path])
+        rich = Path(tmp) / "variables.json"
+        rich.write_text(json.dumps({"tables": [], "rawModeVariables": ["v"]}))
+        for text, code in added:
+            if text.startswith("DECLARE "):
+                row = report(text, "contract", "invalid", "postgresql." + code, ["--schema", path])
+                require(row["externalConditions"] and not row["cursorDeclaration"]["opened"], row)
+            elif text.startswith("SET CONSTRAINTS") and code in ("3F000", "0A000"):
+                row = report(text, "contract", "invalid", "postgresql." + code, ["--schema", path])
+                require(row["externalConditions"] and row["transactionLookup"]["sqlstate"] == code, row)
+            elif text.startswith("SET CONSTRAINTS") and code == "42809":
+                for tier, status in (("contract", "invalid"), ("checked", "rejected")):
+                    prior = report(text, tier, "unsupported", "transaction_control_environment", ["--schema", rich])
+                    row = report(text, tier, status, "postgresql." + code, ["--schema", path])
+                    require(row["snapshotObligation"] == prior["diagnostic"] and row["externalConditions"]
+                            and row["staticContract"]["resolution"] == "registration" and row["warnings"], row)
+            else:
+                report(text, "contract", "unsupported", extra=["--schema", path])
         state_path = Path(tmp) / "registry.json"
         for source, name, count in [
             ("PREPARE untyped AS SELECT $1::int", "untyped", 1),
@@ -229,9 +267,18 @@ def main():
             item, = json.loads(subprocess.check_output(
                 [args.binary, "--postgres-typed"], input=source, text=True, timeout=30))["statements"]
             for text in [source, item["canonical"]]:
-                report(text, "contract", "unsupported", "prepare_inference", ["--schema", path])
                 out = report(text, "contract", "valid")
                 checked = report(text, "checked", "checked")
+                if count == 1:
+                    previous_prepared(report(text, "contract", "valid", extra=["--schema", path]), out)
+                    previous_prepared(report(text, "checked", "checked", extra=["--schema", path]), checked)
+                else:
+                    for tier, stock in (("contract", out), ("checked", checked)):
+                        prior = report(text, tier, "unsupported", "prepare_inference", ["--schema", rich])
+                        row = report(text, tier, stock["status"], extra=["--schema", path])
+                        require(row["snapshotObligation"] == prior["diagnostic"] and row["externalConditions"]
+                                and row["outputPreparedState"] == stock["outputPreparedState"]
+                                and row["inferredPosition"] == count, row)
                 saved = out["outputPreparedState"]
                 entry, = saved["statements"]
                 require(checked["outputPreparedState"] == saved and entry["sql"].strip() == text.strip() and
@@ -258,11 +305,11 @@ def main():
                         (text, observation))
         hole = "PREPARE hole AS SELECT $2::int"
         repeated = "PREPARE repeat_arg AS SELECT $1::int, $1::text"
-        for text in [hole,repeated]:
-            report(text, "contract", "unsupported", "prepare_inference", ["--schema", path])
         rejected = report(hole, "contract", "invalid", "postgresql.42P18")
+        previous_prepared(report(hole, "contract", "invalid", "postgresql.42P18", ["--schema", path]), rejected)
         require("inferredPosition" not in rejected, rejected)
         accepted = report(repeated, "contract", "valid")
+        previous_prepared(report(repeated, "contract", "valid", extra=["--schema", path]), accepted)
         require(accepted["inferredPosition"] == 1, accepted)
         saved = accepted["outputPreparedState"]
         entry, = saved["statements"]

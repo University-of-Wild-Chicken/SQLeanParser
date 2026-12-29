@@ -42,8 +42,8 @@ private def membership (s : State) (actor : Entry) (cmd : MembershipCommand) :
       | none => throw (unknownRole s name)
       | some member =>
         let ⟨eq⟩ ← needs (member.name = name) unknown
-        let ⟨tOK⟩ ← needs (ordinary cmd.role = true) (unsupported "membership.system" "An ordinary target role is required")
-        let ⟨mOK⟩ ← needs (ordinary member.name = true) (unsupported "membership.system" "An ordinary member role is required")
+        let ⟨tOK⟩ ← needs (membershipParticipant cmd.role = true) (unsupported "membership.system" "Unsupported membership target")
+        let ⟨mOK⟩ ← needs (membershipParticipant member.name = true) (unsupported "membership.system" "Unsupported membership recipient")
         let ⟨auth⟩ ← needs (membershipAuthority actor target = true) denied
         match bound : issuer s g actor cmd with
         | none => throw (unsupported "membership.issuer" "Supply an unambiguous inherited or explicit grantor")
@@ -57,6 +57,23 @@ private def membership (s : State) (actor : Entry) (cmd : MembershipCommand) :
           let ⟨deps⟩ ← needs (restrictOK g cmd member.name name = true)
             (invalid "membership.dependencies" "RESTRICT prevents removal of dependent grants")
           return ⟨g,target,member,name,⟨graph,targetBound,eq ▸ resolved,eq ▸ memberKnown,tOK,mOK,auth,bound,known,ok,cycle,chain,deps⟩⟩
+
+/-- ALTER GROUP resolves every member against the input catalog before
+changing an edge. Projecting the graph can change a role's administrative
+privileges, but cannot create a missing role or change the active users. -/
+theorem GroupChanges.resolved (steps : GroupChanges actor role grantor add s members out)
+    (member : SchemaRole) (present : member ∈ members) :
+    ∃ name, targetName s member = some name ∧ (s.lookup name).isSome = true := by
+  induction steps with
+  | nil => contradiction
+  | @cons state ref graph target entry rest after step _ ih =>
+    rcases List.mem_cons.mp present with same | later
+    · subst member
+      exact ⟨entry.name,step.memberBound,by rw [step.memberKnown]; rfl⟩
+    · obtain ⟨name,bound,known⟩ := ih later
+      refine ⟨name,?_,?_⟩
+      · cases member <;> exact bound
+      · simpa only [State.lookup,projected,List.find?_map,Function.comp_def,Option.isSome_map] using known
 
 private def groupChanges (actor : Entry) (role issuer : Name) (add : Bool) (s : State) :
     (refs : List SchemaRole) → Except Failure {out // GroupChanges actor role issuer add s refs out}
@@ -96,8 +113,25 @@ private def grantedRoles (actor : Entry) (m : MembershipList) (edit : Membership
       let tail ← grantedRoles actor m edit group.val rest
       return ⟨tail.val,.cons (members ▸ MemberChanges.cons head.valid group.property) tail.property⟩
 
+private def resetKey (n : Name) : Except Failure (PLift (resettable n = true)) :=
+  needs (resettable n = true) (unsupported "guc_name" "The setting needs a persistent reset contract")
+
+private def booleanKey (n : Name) : Except Failure (PLift (booleanName n = true)) :=
+  needs (booleanName n = true) (unsupported "guc_name" "The setting is outside the registered Boolean USERSET settings")
+
 def settingsEdit (cfg : Settings) (role db : Option Name) (super : Bool) :
     (edit : PersistentEdit) → Except Failure {out // SettingsUpdate cfg role db super edit out}
+  | .configuration (.special .implicit (.timeZone (.value v))) => do
+    match h : numericLiteral "timezone" (zoneText v) with
+    | some true => return ⟨_,.zone h⟩
+    | some false => throw (invalid "postgresql.22023" "Invalid time zone offset")
+    | none => throw (unsupported "role.parameter" "Time zone name or offset requires additional evidence")
+  | .configuration (.special .implicit (.timeZone .defaultZone)) => .ok ⟨_,.zoneDefault⟩
+  | .configuration (.special .implicit (.timeZone .localZone)) => .ok ⟨_,.zoneLocal⟩
+  | .configuration (.special .implicit (.names (some v))) => do
+    match h : ClientEncoding.check v with
+    | .ok _ => return ⟨_,.names h⟩
+    | .error code => throw (invalid ("postgresql." ++ code) "Client encoding negotiation failed")
   | .configuration cmd => do
     match h : persistentValue cfg role db super cmd with
     | .ok (_,_) => return ⟨_,.configuration h⟩
@@ -108,18 +142,28 @@ def settingsEdit (cfg : Settings) (role db : Option Name) (super : Bool) :
       (unsupported "role.reset_all" "An ordinary user's RESET ALL must account for contexts of all stored settings")
     return ⟨_,.resetAll ok⟩
   | .reset n => do
-    if h : appName n = true then return ⟨_,.resetApplication h⟩
-    let k ← GucContract.key n
-    return ⟨_,.reset k.property⟩
+    let ⟨k⟩ ← resetKey n
+    return ⟨_,.reset k⟩
   | .set n none => do
-    if h : appName n = true then return ⟨_,.application h⟩
-    let k ← GucContract.key n
-    return ⟨_,.defaultValue k.property⟩
+    let ⟨k⟩ ← resetKey n
+    return ⟨_,.defaultValue k⟩
   | .set n (some v) => do
+    if key : encodingKey n then
+      match h : ClientEncoding.check v with
+      | .ok _ => return ⟨_,.encoding key h⟩
+      | .error code => throw (invalid ("postgresql." ++ code) "Client encoding negotiation failed")
     if h : appName n = true then return ⟨_,.application h⟩
-    let k ← GucContract.key n
-    if h : GucContract.accepts v true then return ⟨_,.literal k.property h⟩
-    if h : GucContract.accepts v false then return ⟨_,.literal k.property h⟩
+    match h : numericLiteral n v with
+    | some true => return ⟨_,.numeric h⟩
+    | some false => throw (invalid "postgresql.22023" "Invalid value for a numeric configuration parameter")
+    | none => pure ()
+    match h : enumLiteral n v with
+    | some true => return ⟨_,.enumeration h⟩
+    | some false => throw (invalid "postgresql.22023" "Invalid value for an enumerated configuration parameter")
+    | none => pure ()
+    let ⟨k⟩ ← booleanKey n
+    if h : GucContract.accepts v true then return ⟨_,.literal k h⟩
+    if h : GucContract.accepts v false then return ⟨_,.literal k h⟩
     throw (invalid "postgresql.22023" "Invalid value for a Boolean configuration parameter")
   | .fromCurrent n => do
     let k ← GucContract.key n
@@ -128,15 +172,26 @@ def settingsEdit (cfg : Settings) (role db : Option Name) (super : Bool) :
     | some _ => return ⟨_,.fromCurrent k.property h⟩
 
 private def settingScope (s : State) (actor : Entry) (db : Option Name) : (t : Option SchemaRole) →
-    Except Failure {role // SettingScope s actor t role}
+    Except Failure {role // SettingScope s actor db t role}
   | none => do
-    let ⟨super⟩ ← needs (actor.flags.contains .superuser = true) (if db.isSome then
-      unsupported "role.database_owner" "Database-wide settings require ownership or superuser authority" else denied)
-    return ⟨none,.all super⟩
+    if super : actor.flags.contains .superuser = true then return ⟨none,.all super⟩
+    match boundDb : db with
+    | none => throw denied
+    | some name =>
+      if !(s.roles.settings.any (·.databases.contains name)) then
+        throw (invalid "postgresql.3D000" "The database does not exist")
+      match access : databaseRoleAccess? s name with
+      | none => throw (unsupported "role.database_owner" "Supply the database owner and effective memberships")
+      | some false => throw (invalid "postgresql.42501" "The current role does not own the database")
+      | some true => return ⟨none,boundDb.symm ▸ SettingScope.database access⟩
   | some target => do
     match bound : targetName s target with
     | none => throw missingPublic
     | some name =>
+      if plain : writtenReserved target = false then
+        if self : name = s.schema.currentUser then
+          if known : s.lookup s.schema.currentUser = some actor then
+            return ⟨some s.schema.currentUser,.current plain (bound.trans (congrArg some self)) known⟩
       if name.startsWith "pg_" then throw (systemName s name)
       match known : s.lookup name with
       | none => throw (unknownRole s name)
@@ -180,6 +235,14 @@ private def checkEdit (s : State) (actor : Entry) : (cmd : RoleDDL) → Except F
       match hm : members with
       | [] => throw (invalid "group.members" "Expected a nonempty member list")
       | first :: rest =>
+        -- AlterRole checks authority on the group before resolving the
+        -- whole member list. A missing recipient precedes any cycle.
+        if s.roles.memberships.isSome then
+          let some target := s.lookup n | throw (unknownRole s n)
+          unless membershipAuthority actor target do throw denied
+          for member in first :: rest do
+            let some name := targetName s member | throw missingPublic
+            unless s.schema.roles.contains name do throw (unknownRole s name)
         let cmd := groupCommand n add first
         let head ← membership s actor cmd
         let next := projected s actor (head.graph.updated n head.member.name head.grantor

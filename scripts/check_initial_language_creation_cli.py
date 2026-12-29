@@ -387,7 +387,8 @@ def main():
                 assert checked["status"] == ("checked" if expected == "00000" else "rejected")
                 assert checked.get("outputRoutine") == contract.get("outputRoutine")
                 assert checked.get("diagnostic") == contract.get("diagnostic")
-                assert direct(text, ["--schema", str(empty)])["status"] == "unsupported"
+                from check_external_actions_cli import inspect
+                inspect(direct(text, ["--schema", str(empty)]), contract)
                 probe(pg, text, key, digest(canonical), expected, contract)
                 counts[expected] += 1
         assert counts == {"00000": 40, "42704": 118, "42883": 2, "42601": 2, "58P01": 4}, counts
@@ -405,13 +406,24 @@ def main():
                     schema="public", name="new_shell", defined=False, allocation="fresh-shell")
             else:
                 assert actual["diagnostic"]["code"] == "postgresql." + code
-            assert direct(sql, ["--schema", str(empty)])["status"] == "unsupported"
+            projected = direct(sql, ["--schema", str(empty)])
+            if code == "42883" and "LANGUAGE internal" in sql:
+                inspect(projected, actual)
+            else:
+                # These loader and array controls rely on the release-specific
+                # initial registration rules, outside the projected inventory.
+                assert projected["status"] == "unsupported" and "languageAction" not in projected
         record = "CREATE FUNCTION f(text) RETURNS SETOF record LANGUAGE c AS '$libdir/tablefunc','crosstab'"
         unsafe = "CREATE FUNCTION f(text) RETURNS internal LANGUAGE c AS '$libdir/hstore_plperl'"
         assert direct(record)["outputRoutine"]["result"] == 2249
         assert direct(unsafe)["diagnostic"]["code"] == "postgresql.42P13"
-        for source in [record, unsafe]:
-            assert direct(source, ["--schema", str(empty)])["status"] == "unsupported"
+        projected = direct(record, ["--schema", str(empty)])
+        assert projected["status"] == "valid" and projected["outputRoutine"] == direct(record)["outputRoutine"]
+        assert projected["initialExtensionRoutine"]["symbol"] == "crosstab" and projected["externalConditions"]
+        assert direct(unsafe, ["--schema", str(empty)])["status"] == "unsupported"
+        session = empty.with_name("session.json")
+        session.write_text('{"tables":[],"rawModeVariables":["x"]}')
+        assert direct(record, ["--schema", str(session)])["status"] == "unsupported"
     print("83 declarations in both spellings compared at CREATE only", dict(counts))
 
 

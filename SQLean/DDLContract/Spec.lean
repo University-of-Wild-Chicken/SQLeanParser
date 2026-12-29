@@ -260,6 +260,26 @@ theorem IndexConflict.noTransition (failure : IndexConflict catalog stmt code) :
     | create _ _ free _ => exact knownIndex_not_free occupied (Bool.and_eq_true_iff.mp free).2
     | createExisting _ _ h _ | createExistingIndex _ h _ _ => simp [required] at h
 
+/-- Relation lookup precedes planning the individual column actions. A
+visible base table or a key index can occupy the name. Even when the
+schedule is outside the transition language, this is a separate necessary
+condition for opening the target in the closed standalone profile. -/
+inductive Occupant (catalog : Catalog) (name : Name) : Prop where
+  | table (member : t ∈ catalog) (visible : t.matchesReference name = true)
+  | index (member : t ∈ catalog) (named : name ∈ t.namedKeys.map Prod.fst)
+
+theorem noOccupant (absent : exposed catalog name = []) (free : indexNameFree catalog name = true) :
+    ¬ Occupant catalog name := by
+  intro h
+  cases h with
+  | @table t member visible =>
+    have hit : t ∈ exposed catalog name := List.mem_filter.mpr ⟨member,visible⟩
+    rw [absent] at hit
+    contradiction
+  | @index t member named =>
+    have clean := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp free t member)).2
+    simp [named] at clean
+
 /-- Evidence for early errors on the standalone, closed table profile.
 ALTER without IF EXISTS must bind its relation before these column actions.
 ON COMMIT on a permanent heap fails before ordinary name duplication, except
@@ -268,7 +288,7 @@ or LIKE relation can intervene on the empty declarations admitted here. -/
 inductive EarlyFailure (catalog : Catalog) : Advanced.Statement → String → Prop where
   | missing (nameValid : exactName name = true) (missing : exposed catalog name = [])
       (free : indexNameFree catalog name = true) :
-      EarlyFailure catalog (.alterTable name [action]) "42P01"
+      EarlyFailure catalog (.alterTable name (action :: rest)) "42P01"
   | drop (nameValid : exactName name = true) (missing : exposed catalog name = [])
       (free : indexNameFree catalog name = true) :
       EarlyFailure catalog (.dropTable name false true) "42P01"
@@ -277,6 +297,11 @@ inductive EarlyFailure (catalog : Catalog) : Advanced.Statement → String → P
         c.options.onCommit.isSome && c.options == {onCommit := c.options.onCommit} && exactName c.name &&
         (!c.ifNotExists || namespaceAvailable catalog c.name)) :
       EarlyFailure catalog (.createTable c) "42P16"
+
+theorem EarlyFailure.excludesOccupant (failure : EarlyFailure catalog (.alterTable name actions) code) :
+    ¬ Occupant catalog name := by
+  cases failure with
+  | missing _ absent free => exact noOccupant absent free
 
 theorem EarlyFailure.noTransition (failure : EarlyFailure catalog stmt code) :
     ¬ Transition catalog stmt result := by
@@ -296,9 +321,13 @@ def earlyFailure? (catalog : Catalog) (stmt : Advanced.Statement) :
         let parts := Bool.and_eq_true_iff.mp h
         return ⟨"42P01",.drop parts.1 m parts.2⟩
     none
-  | .alterTable name [a] => do
-    guard (a matches .setType .. | .setNotNull _ | .dropNotNull _ | .setDefault .. |
-      .dropDefault _ | .dropColumn _ _ true)
+  | .alterTable name (a :: more) => do
+    if more.isEmpty then
+      guard (a matches .setType .. | .setNotNull _ | .dropNotNull _ | .setDefault .. |
+        .dropDefault _ | .dropColumn _ _ true)
+    else
+      guard ((a :: more).all (fun cmd => !(cmd matches .renameColumn .. | .renameTable _)) &&
+        catalog.all (fun t => t.namedKeys.all (fun key => exactName key.1)))
     if h : exactName name && indexNameFree catalog name then
       if m : exposed catalog name = [] then
         let parts := Bool.and_eq_true_iff.mp h

@@ -1,0 +1,247 @@
+{
+  "afterParserSha256": "9181115c9b438e43bf3206249db2e26ac40e177fa582f5dee25e70cadfca40e1",
+  "beforeParserSha256": "a60e13f7828e67f90bdfbd2aa053b72e9f68fff75f6802159e2b71228ddce219",
+  "checks": {
+    "plpgsql_scalar_helper": {
+      "after": {
+        "invalid": 0,
+        "unsupported": 0,
+        "valid": 180
+      },
+      "baselineObservations": [
+        "180 PL/pgSQL comparison helper calls {(155, False, False): 6, (155, False, None): 10, (155, False, True): 20, (228, False, True): 21, (228, False, None): 10, (228, False, False): 5, (265, False, True): 29, (265, False, False): 7, ('variant', False, True): 29, ('variant', False, False): 7, ('variant', True, None): 11, ('variant', True, False): 5, ('variant', True, True): 20} guards 28"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 180,
+        "valid": 0
+      },
+      "bySource": [
+        {
+          "cases": 6,
+          "source": 155,
+          "strict": false,
+          "value": false
+        },
+        {
+          "cases": 10,
+          "source": 155,
+          "strict": false,
+          "value": null
+        },
+        {
+          "cases": 20,
+          "source": 155,
+          "strict": false,
+          "value": true
+        },
+        {
+          "cases": 21,
+          "source": 228,
+          "strict": false,
+          "value": true
+        },
+        {
+          "cases": 10,
+          "source": 228,
+          "strict": false,
+          "value": null
+        },
+        {
+          "cases": 5,
+          "source": 228,
+          "strict": false,
+          "value": false
+        },
+        {
+          "cases": 29,
+          "source": 265,
+          "strict": false,
+          "value": true
+        },
+        {
+          "cases": 7,
+          "source": 265,
+          "strict": false,
+          "value": false
+        },
+        {
+          "cases": 29,
+          "source": "variant",
+          "strict": false,
+          "value": true
+        },
+        {
+          "cases": 7,
+          "source": "variant",
+          "strict": false,
+          "value": false
+        },
+        {
+          "cases": 11,
+          "source": "variant",
+          "strict": true,
+          "value": null
+        },
+        {
+          "cases": 5,
+          "source": "variant",
+          "strict": true,
+          "value": false
+        },
+        {
+          "cases": 20,
+          "source": "variant",
+          "strict": true,
+          "value": true
+        }
+      ],
+      "candidateObservations": [
+        "180 PL/pgSQL comparison helper calls {(155, False, False): 6, (155, False, None): 10, (155, False, True): 20, (228, False, True): 21, (228, False, None): 10, (228, False, False): 5, (265, False, True): 29, (265, False, False): 7, ('variant', False, True): 29, ('variant', False, False): 7, ('variant', True, None): 11, ('variant', True, False): 5, ('variant', True, True): 20} guards 28"
+      ],
+      "native": {
+        "00000": 180
+      },
+      "resolved": 180,
+      "script": "scripts/check_plpgsql_scalar_helper_cli.py",
+      "scriptSha256": "7f8dda05ec4f096858cf264f4de6027de6c69335acca380f96441035be0cef08"
+    },
+    "polymorphic_pagination": {
+      "after": {
+        "invalid": 1232,
+        "unsupported": 0,
+        "valid": 634
+      },
+      "baselineObservations": [
+        "Range pagination 1866 {'sql': {'00000': 480, '22003': 80, '2201W': 80, '2201X': 80, '42703': 240, '42804': 284, '42P01': 80, '42P10': 116}, 'plpgsql': {'00000': 106, '22003': 23, '2201W': 19, '2201X': 17, '42703': 51, '42804': 64, '42883': 2, '42P01': 17, '42P10': 21}, 'record': {'00000': 48, '2201X': 10, '42701': 12, '42702': 12, '42804': 1, '42P10': 13, '42P13': 10}} cc90b555f3eef8ed03591c5980b40416ec8c9f9b66bcb1a9576fd6291cb2b9d3"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1866,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 106,
+          "22003": 23,
+          "2201W": 19,
+          "2201X": 17,
+          "42703": 51,
+          "42804": 64,
+          "42883": 2,
+          "42P01": 17,
+          "42P10": 21
+        },
+        "record": {
+          "00000": 48,
+          "2201X": 10,
+          "42701": 12,
+          "42702": 12,
+          "42804": 1,
+          "42P10": 13,
+          "42P13": 10
+        },
+        "sql": {
+          "00000": 480,
+          "22003": 80,
+          "2201W": 80,
+          "2201X": 80,
+          "42703": 240,
+          "42804": 284,
+          "42P01": 80,
+          "42P10": 116
+        }
+      },
+      "candidateObservations": [
+        "Range pagination 1866 {'sql': {'00000': 480, '22003': 80, '2201W': 80, '2201X': 80, '42703': 240, '42804': 284, '42P01': 80, '42P10': 116}, 'plpgsql': {'00000': 106, '22003': 23, '2201W': 19, '2201X': 17, '42703': 51, '42804': 64, '42883': 2, '42P01': 17, '42P10': 21}, 'record': {'00000': 48, '2201X': 10, '42701': 12, '42702': 12, '42804': 1, '42P10': 13, '42P13': 10}} cc90b555f3eef8ed03591c5980b40416ec8c9f9b66bcb1a9576fd6291cb2b9d3"
+      ],
+      "native": {
+        "00000": 634,
+        "22003": 103,
+        "2201W": 99,
+        "2201X": 107,
+        "42701": 12,
+        "42702": 12,
+        "42703": 291,
+        "42804": 349,
+        "42883": 2,
+        "42P01": 97,
+        "42P10": 150,
+        "42P13": 10
+      },
+      "resolved": 1866,
+      "script": "scripts/check_polymorphic_pagination_cli.py",
+      "scriptSha256": "4e34a947376aaf2a72b18b8b79281111fd904ba4c725d3c53b23c7d88b8a1243"
+    },
+    "role_attribute_actions": {
+      "after": {
+        "invalid": 18,
+        "unsupported": 0,
+        "valid": 839
+      },
+      "baselineObservations": [
+        "Role planner actions 289 {'00000': 271, '22023': 18, 'changed': 217} 1048d2b313ceb11054b48804b8349641ec544422d02ac511b653c87f30eefb4e",
+        "Role password actions {'cases': 568, 'changed': 284, 'clear': 200} fbab18d4eb2839cef59ec569c7c2e7539fc221b47fc3e69843ee25f12a19721c"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 857,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Role planner actions 289 {'00000': 271, '22023': 18, 'changed': 217} 1048d2b313ceb11054b48804b8349641ec544422d02ac511b653c87f30eefb4e",
+        "Role password actions {'cases': 568, 'changed': 284, 'clear': 200} fbab18d4eb2839cef59ec569c7c2e7539fc221b47fc3e69843ee25f12a19721c"
+      ],
+      "changed": 501,
+      "native": {
+        "00000": 839,
+        "22023": 18
+      },
+      "password": {
+        "cases": 568,
+        "changed": 284,
+        "clear": 200
+      },
+      "resolved": 857,
+      "script": "scripts/check_role_attribute_actions_cli.py",
+      "scriptSha256": "8e533b783803942d345c1ab27aa3a4e9edd7b3c50f9ce51c6b22df6b0ab53aaa"
+    },
+    "stock_values": {
+      "after": {
+        "invalid": 297,
+        "unsupported": 0,
+        "valid": 492
+      },
+      "baselineObservations": [
+        "Stock values 789 {'00000': 492, '22023': 297} ea45380785e4398433e5bbd4c76b9bf7350035d366496f4d951959d6393ae455"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 789,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Stock values 789 {'00000': 492, '22023': 297} ea45380785e4398433e5bbd4c76b9bf7350035d366496f4d951959d6393ae455"
+      ],
+      "native": {
+        "00000": 492,
+        "22023": 297
+      },
+      "resolved": 789,
+      "script": "scripts/check_stock_values_cli.py",
+      "scriptSha256": "5ae7ed729a9136190a02d63ed2dc41aeedf50ae3dd16da25ad62feb5f7668b02"
+    }
+  },
+  "countedChecks": [
+    "stock_values",
+    "role_attribute_actions",
+    "polymorphic_pagination",
+    "plpgsql_scalar_helper"
+  ],
+  "netReduction": 3692,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 3692,
+  "scope": "Stock values use an empty table list. Role actions cover symbolic and supplied projections. Function calls assume installation and supplied inputs.",
+  "unit": "One invocation or statement per test context in each comparison. Source and canonical spellings count together."
+}

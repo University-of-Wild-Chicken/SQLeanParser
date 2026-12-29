@@ -16,6 +16,16 @@ structure Variable where
   fields : List (List Name × DataType) := []
   deriving Repr, BEq, Inhabited
 
+/-- A defined user type and the generated array identified by pg_type.typarray. -/
+structure TypeBinding where
+  schema : Name
+  name : Name
+  kind : String
+  oid : Nat
+  arrayName : Name
+  arrayOid : Nat
+  deriving Repr, BEq, DecidableEq
+
 structure Context where
   catalog : Option Advanced.Catalog := none
   variables : Option (List Variable) := none
@@ -23,6 +33,7 @@ structure Context where
   typeCatalog : Option NominalContract.Snapshot := none
   initialTypes : Bool := false
   typeNamespaces : Option (List Name) := none
+  typeBindings : List TypeBinding := []
   deriving Inhabited
 
 inductive Denotation where
@@ -31,9 +42,33 @@ inductive Denotation where
   | assignment (declared : DataType) (effective : ScalarType)
   deriving Repr
 
+/-- These scalar spellings come from GenericType in the raw PostgreSQL
+grammar. In contrast, INTEGER and other SQL-standard heads name system
+types directly. The AST keeps the scalar constructors for both classes. -/
+def lookupSpelling? : TypeName → Option (Option Name × Name)
+  | .named ns n => some (ns,n)
+  | .text => some (none,"text") | .name => some (none,"name")
+  | .date => some (none,"date") | .bytea => some (none,"bytea")
+  | .json => some (none,"json") | .jsonb => some (none,"jsonb")
+  | .uuid => some (none,"uuid")
+  | _ => none
+
+/-- A scalar shortcut must not bypass an earlier open namespace or shadow. -/
+def stockVisible (snap : Option NominalContract.Snapshot) (t : TypeName) : Bool := Id.run do
+  let some s := snap | return true
+  let some (none,n) := lookupSpelling? t | return true
+  for ns in s.searchPath do
+    if ns == "pg_catalog" then return true
+    let key : NominalContract.Identity := ⟨ns,n⟩
+    if !s.closedNamespaces.contains ns || s.otherTypes.contains key || s.relations.contains key ||
+        s.enums.any (·.id == key) then
+      return false
+  return false
+
 def resolvedDeclaration (snap : Option NominalContract.Snapshot) :
     RoutineTargetType → TypeModifierContract.Result (DataType × Bool)
   | .named t => do
+    unless stockVisible snap t.base.name do throw .outside
     if t.base.modifierValues.isEmpty then
       if NominalContract.requiresNominal snap t.base then throw .outside
       return (t.lookupType,t.setOf)
@@ -41,7 +76,9 @@ def resolvedDeclaration (snap : Option NominalContract.Snapshot) :
     let head := match t.base.name with | .negativeScaleNumeric .. => TypeName.numeric | n => n
     let target := {t with base := ⟨head,[]⟩}
     return (← TypeModifierContract.declaration snap target (ConversionContract.modifierExprs t.base),t.setOf)
-  | .modified t args [] => do return (← TypeModifierContract.declaration snap t args,t.setOf)
+  | .modified t args [] => do
+    unless stockVisible snap t.base.name do throw .outside
+    return (← TypeModifierContract.declaration snap t args,t.setOf)
   | _ => throw .outside
 
 def concreteDeclaration (t : RoutineTargetType) := (resolvedDeclaration none t).toOption

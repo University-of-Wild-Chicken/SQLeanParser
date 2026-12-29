@@ -127,8 +127,7 @@ def prepare_inputs(psql, cases):
 
 
 def literal_inputs(psql):
-    # Date, interval and bit-string targets use the exact SELECT checker
-    # even in executable mode. Pin its profile and SQLSTATE for both forms.
+    # A third field pins the executable checker's profile for both spellings.
     cases = [
         ("SELECT DATE '2000-02-29' = '2000-02-29'", "00000"),
         ("SELECT '2026-02-30' < DATE '2026-01-01'", "22008", "contract"),
@@ -148,8 +147,10 @@ def literal_inputs(psql):
         ("SELECT 'missing'::text::regclass = 'missing'::text::pg_catalog.regclass", "00000"),
         ("SELECT 'x'::integer", "22P02"),
         ("SELECT 'x'::text::integer", "00000"),
-        ("SELECT left(NULL,CAST('bad' AS INTEGER))", "22P02"),
-        ("SELECT left(NULL,CAST('bad'::text AS INTEGER))", "00000"),
+        # LEFT's exact signature exposes the literal failure at PREPARE.
+        # Casting from text delays conversion and keeps the expanded check.
+        ("SELECT left(NULL,CAST('bad' AS INTEGER))", "22P02", "contract"),
+        ("SELECT left(NULL,CAST('bad'::text AS INTEGER))", "00000", "checked"),
         ("SELECT false AND ('x'::int = 0)", "22P02"),
         ("SELECT 0 WHERE 'x'::int = 0", "22P02"),
         ("SELECT '  +32_767 '::smallint", "00000"),
@@ -220,6 +221,10 @@ def literal_inputs(psql):
                 checked = assert_report(["--assurance", "checked", sql], "rejected", "checked", profile=profile)
                 if delegation:
                     assert checked["diagnostic"]["code"] == "postgresql." + state, (sql, checked)
+            elif delegation:
+                checked = assert_report(["--assurance", "checked", sql], "checked", "checked",
+                                        profile=PROFILES[delegation[0]])
+                assert checked["outputColumns"] == doc["outputColumns"], (sql, checked, doc)
     prepare_inputs(psql, spellings)
     return len(spellings)
 

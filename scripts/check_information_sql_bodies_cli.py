@@ -132,9 +132,9 @@ def name_inputs(conn):
 
     with conn.transaction(force_rollback=True):
         conn.execute("SET TRANSACTION READ ONLY")
-        descriptor_source = relations.MODULE.read_text()
+        descriptor_source = (ROOT / "SQLean/PgCatalogContract/StockFields.lean").read_text()
         expected = descriptor_source[descriptor_source.index("private def part0"):
-                                     descriptor_source.index("\n\nprivate def info0")]
+                                     descriptor_source.index("\n\nend SQLean.InitialCatalog.SystemRelations")]
         require(relations.render(relations.descriptors(conn)) == expected, "catalog row fields changed")
         known = [name for name, in conn.execute("""
             SELECT DISTINCT proname::text COLLATE "C" FROM pg_proc
@@ -352,6 +352,31 @@ def validate(line, result, state, pg, tier):
 
 
 
+def array_body(body, names, tier, installed):
+    expected = ("checked", "checker-acceptance") if tier == "checked" else ("valid", "declarative-derivation")
+    require((body["status"], body["evidence"]) == expected and body["stage"] == "sql-body"
+            and body["profile"] == "sqlean-pg16-routine-body-v0.1"
+            and body["externalConditions"] and body["outputColumns"] == [], body)
+    require(body["arrayRangeBody"] == {
+        "setReturning": True, "outputs": names,
+        "rangeSource": "pg_catalog.generate_series(integer,integer,integer)",
+        "specializations": [{"argument": t + "[]", "results": [t, "integer"]} for _, _, t in ELEMENTS],
+    }, body)
+    caller = body["invocationAssurance"]
+    require(caller["status"] == "unsupported" and caller["diagnostic"]["code"] == "routine_polymorphic_invocation"
+            and caller["staticContract"]["rule"] == "array-range"
+            and caller["staticContract"]["declaredOutputs"] == names, caller)
+    if installed:
+        require(body["familyContext"] == dict(schema="public", domain="broad", policy="uniform",
+                                              count=7, admitted=7, refused=0), body)
+        vectors = [{"types": [t + "[]"], "expectedRecord": None} for _, _, t in ELEMENTS]
+        require(caller["polymorphicFamily"]["broadDecisions"] == dict(
+            count=7, validCount=7, accepted=vectors, refutations=[]), caller)
+    else:
+        require(not {"outputRoutine", "creationAssurance", "familyContext"}.intersection(body), body)
+    return caller
+
+
 def registration(view, pg, source_digest, tier):
     creation = view if tier == "typed" else view["creationAssurance"]
     required = "checked" if tier == "checked" else "valid"
@@ -370,6 +395,8 @@ def registration(view, pg, source_digest, tier):
                 proc["parameterLayout"] == {"allTypes": list(map(int, pg["args"])),
                                             "modes": pg["modes"], "variadic": 0}, (proc, pg))
     body = view["bodyAssurance"] if tier == "typed" else view
+    if pg["set"]:
+        body = array_body(body, pg["names"][1:], tier, True)
     require(body["status"] == "unsupported" and body["stage"] == "sql-body"
             and body["profile"] == "sqlean-pg16-routine-body-v0.1"
             and body["diagnostic"]["code"] == "routine_polymorphic_invocation", body)
@@ -433,8 +460,24 @@ def main():
                     else:
                         validate(n, view, state, pg, tier)
                 supplied = cli(binary, text, schema=empty)["static"]
-                require(supplied["status"] == "unsupported" and "informationSQL" not in supplied
-                        and "outputRoutine" not in supplied, ("stock fallback with supplied schema", n, supplied))
+                if n in LINES[1:] or n < 0:
+                    require(supplied["initialSql"]["priorDiagnostic"]["code"] == "routine_signature"
+                            and supplied["externalConditions"], (n, supplied))
+                    if state == "00000":
+                        proc = supplied["outputRoutine"]
+                        require(supplied["status"] == "valid" and supplied["stage"] == "sql-creation"
+                                and proc["schema"] == "public" and proc["language"] == 14
+                                and proc["name"] == pg["name"] and proc["args"] == list(map(int, pg["inputs"]))
+                                and proc["result"] == int(pg["result"]) and proc["source"] == "" and pg["inline"],
+                                (n, proc, pg))
+                    else:
+                        validate(n, supplied, state, pg, "typed")
+                        require("outputRoutine" not in supplied, supplied)
+                elif n == 43:
+                    array_body(supplied, pg["names"][1:], "typed", False)
+                else:
+                    require(supplied["status"] == "unsupported" and "informationSQL" not in supplied
+                            and "outputRoutine" not in supplied, ("stock fallback with supplied schema", n, supplied))
                 if pg and not pg["inline"]:
                     invocation(binary, text, Path(temp) / "context.json", pg["descriptors"])
                     # The exact same signatures already exist in the stock
@@ -443,16 +486,21 @@ def main():
                     duplicate = text.replace("CREATE FUNCTION ", f"CREATE FUNCTION {namespace}.", 1)
                     existing = cli(binary, duplicate)["static"]
                     require(existing["status"] != "valid" and "outputRoutine" not in existing, (n, existing))
-        for source, rendered, _, _ in guards:
+        for source, rendered, _, code in guards:
             for text in (source, rendered):
                 item = cli(binary, text)
                 creation = item["static"]
                 body = creation["bodyAssurance"]
                 require(item["canonical"] == rendered and creation["status"] == "valid"
-                        and body["status"] == "unsupported"
+                        and body["status"] == "invalid" and body["stage"] == "sql-body"
+                        and body["controlBody"] == {
+                            "rule": "invocation-error",
+                            "analysis": {"elements": [name for _, _, name in ELEMENTS], "sqlstate": code},
+                        }
                         and body.get("staticContract", {}).get("rule") not in {"array-range", "qualified-text-output"},
                         (text, body))
-                require(body["diagnostic"]["code"] == "routine_polymorphic_invocation" and
+                require(body["priorDiagnostic"]["code"] == "routine_polymorphic_invocation" and
+                        body["diagnostic"]["code"] == "postgresql." + code and body["externalConditions"] and
                         "sqlBodyFailure" not in body and "sqlBodyFailure" not in creation, (text, body))
         invalid_invocations(binary, guards, Path(temp) / "invalid-context.json")
     counts = dict(Counter(state for state, _, _ in records))

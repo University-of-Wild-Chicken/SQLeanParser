@@ -12,10 +12,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from check_assurance_cli import EXE, ROOT
+import check_family_transitions_cli as families
 from check_initial_callable_cli import stock as callable_inventory
 from check_initial_database_transitions_cli import local_cluster
 from check_initial_definitions_cli import typed
 from check_initial_operators_cli import inventory as integer_inventory
+import check_operator_transitions_cli as operators
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance
@@ -24,6 +26,10 @@ FAMILY = "sqlean-pg16-initial-operator-ddl-v0.1"
 CALLABLE = "sqlean-pg16-aggregate-operator-creation-v0.1"
 OBJECT = "sqlean-pg16-initial-objects-v0.1"
 SPEC = ROOT / "SQLean/InitialCatalog"
+COMPACT_PRIOR = "88ff250cbbbc08ac8603870ed2b896a7f274948e8308b591881a759aa50bd824"
+COMPACT_TREES = "d892a102e488051f7ef9f44656dddd3bdc5b2d84d549480a47b9aa3041005b2f"
+CLASS_CASES = {11, 17, 22, 23, 25, 26, 27, 28, 30, 32, 34, 36, 59, 60, 61, 62, 63, 85}
+OBJECT_CASES = {12, 13, 39, 40, 41, 43, 44, 47, 48, 49, 50, 73, 74, 75, 77, 78, 79, 80, 86, 87, 88}
 
 CASES = [
     ('CREATE OPERATOR app.~#~ (LEFTARG=int,RIGHTARG=int,FUNCTION=int4eq,COMMUTATOR=OPERATOR(app.~#~),NEGATOR=OPERATOR(app.!#));', '3F000'),
@@ -377,15 +383,60 @@ def main():
     with TemporaryDirectory() as tmp:
         empty = Path(tmp) / "empty.json"
         empty.write_text('{"tables":[]}')
-        for (query, canonical, _), record in zip(pairs, records, strict=True):
+        # The prepared fixture contains public.<^, absent from the stock cluster.
+        classes = families.conditional_cases(args, empty, pairs, CLASS_CASES, COMPACT_TREES,
+                                             {26: "00000", 27: "23505"})
+        prior = []
+        from check_callable_actions_cli import inspect
+        from check_initial_standalone_operators_cli import DEFINITIONS, confirm
+        for i, ((query, canonical, _), record) in enumerate(zip(pairs, records, strict=True)):
             for form in (query, canonical):
                 result, stable = typed(args.binary, form)
                 require(stable == canonical, ("rendering", form))
                 check(result, record, form)
                 for tier in ("contract", "checked"):
                     check(assurance(args.binary, form, tier), record, form, tier == "checked")
-                require(typed(args.binary, form, empty)[0]["status"] == "unsupported",
-                        ("fresh catalog assumptions used with explicit schema", form))
+                compact = typed(args.binary, form, empty)[0]
+                if i in DEFINITIONS or len(CASES) <= i < len(CASES) + 4:
+                    original = confirm(compact, result)
+                elif i in CLASS_CASES or i in OBJECT_CASES:
+                    if i in CLASS_CASES:
+                        native = classes[i]
+                        families.inspect(compact, native)
+                        original = families.previous(compact)
+                    else:
+                        # All these commands fail before a fresh schema can change.
+                        blank = dict(operators=[], procedures=[], aggregates=[])
+                        native = dict(state=record[0], before=blank, after=blank)
+                        operators.inspect(compact, native)
+                        original = operators.previous(compact)
+                    state = native["state"]
+                    require(compact["externalConditions"] and compact["status"] ==
+                            ("valid" if state == "00000" else "invalid") and
+                            compact.get("diagnostic", {}).get("code", "postgresql.00000") == "postgresql." + state,
+                            ("conditional operator DDL", form, state))
+                elif i in {0, 2, 3, 4, 7, 8, 9, 10, 45, 46, 52, 53, 55, 57}:
+                    from check_standalone_definitions_cli import inspect as standalone, previous
+                    state, _, op = record
+                    standalone(compact, dict(state=state, effect=dict(operator=op) if op else None))
+                    original = previous(compact)
+                else:
+                    original = compact
+                prior.append(original)
+                compact = original
+                if i in {1, 5, 6, 51, 54, 56}:
+                    state, _, effect = record
+                    plan = inspect(i, compact, None if state == "00000" else state)
+                    if effect is not None:
+                        require(plan["effect"]["operators"] == [effect], ("conditional operator", form))
+                elif "STORAGE int, STORAGE int" in query:
+                    require(compact["status"] == "invalid" and compact["diagnostic"]["code"] == "opfamily.repeated_storage"
+                            and compact.get("refutation") == "operator-family-members", ("repeated storage", form))
+                else:
+                    require(compact["status"] == "unsupported",
+                            ("fresh catalog assumptions used with explicit schema", form))
+        require(prior[::2] == prior[1::2] and digest(encoded(prior[::2])) == COMPACT_PRIOR,
+                "historical operator DDL prerequisites changed")
         from check_initial_privilege_controls_cli import check_promoted
         for query in GUARDS:
             check_promoted(args.binary, query)

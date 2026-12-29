@@ -1,0 +1,69 @@
+{
+  "binarySha256": "35febbfaabb278575fd8136558c949e50591ada5233af0b9064880d783e9b5e1",
+  "byUnknownPositions": {
+    "1": 3550,
+    "2": 2192,
+    "3": 802,
+    "4": 400,
+    "5": 152,
+    "6": 38,
+    "7": 4
+  },
+  "canonicalSha256": "1adff2a759490e64d9392b5891da5b659e7c04a3b19f03b21180cf683f5b3204",
+  "contexts": 14276,
+  "definitions": 989,
+  "driverSha256": "78a062753e13fe960f7e37b4858af6cc42d2b1c1461d9991797dae216bcadded",
+  "indexSha256": "f26707e1bcfeecb9d4afad53cd439f6e80bae4f3b64e54453cc6de796fc3cbc0",
+  "inventorySha256": "77a8229701eba2f0da167d156129a1a63728b26fe817cc1a65aceb609f4ae6c0",
+  "names": 774,
+  "nativeChecks": 28552,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "implicit": {
+      "decisions": {
+        "unsupported": 7138
+      },
+      "deferredByReason": {
+        "function_signature": 7138
+      },
+      "nativeSha256": "75fdadbe2112760f6406311fc35d580e180854a24c337ddd661ca056e1693455",
+      "nativeStates": {
+        "00000": 6944,
+        "42725": 194
+      },
+      "nativeWinners": {
+        "pg_catalog": 6944
+      },
+      "reportsSha256": "85cb0bd61a5aa956f9a9bad958dd47c0e1cad9b753f2d38dfc9fbde31fb17b2d",
+      "searchPath": [
+        "public"
+      ]
+    },
+    "publicFirst": {
+      "decisions": {
+        "unsupported": 7138
+      },
+      "deferredByReason": {
+        "function_signature": 7138
+      },
+      "nativeSha256": "e35a9bbae37e59c2ef2df84b2aa8053135ba3b27c8cd6553a42c07ca8871e4a2",
+      "nativeStates": {
+        "00000": 6944,
+        "42725": 194
+      },
+      "nativeWinners": {
+        "public": 6944
+      },
+      "reportsSha256": "85cb0bd61a5aa956f9a9bad958dd47c0e1cad9b753f2d38dfc9fbde31fb17b2d",
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    }
+  },
+  "programs": 7138,
+  "serverVersion": 160015,
+  "sourcesSha256": "67617c0f8f1c0e95e5341a896b8e6a3a997d2cbea33940f12c3b4ccc34705f1a",
+  "syntaxSha256": "db8f2d6067731e62522c1843b9ce793c017332d772c085b37dc013280a26f6a6",
+  "typedChecks": 28552
+}

@@ -123,7 +123,7 @@ def check(binary, conn, explicit):
             "destination command or canonical spelling changed")
     initial(conn)
     explicit.write_text('{"tables":[]}')
-    for source, canonical, code in pairs:
+    for index, (source, canonical, code) in enumerate(pairs):
         first = typed(binary, source)[0]
         for text in (source, canonical):
             result, stable = typed(binary, text)
@@ -141,7 +141,13 @@ def check(binary, conn, explicit):
                 checked = dict(result, assurance="executable", status="rejected")
             require(direct(binary, "contract", text) == result and direct(binary, "checked", text) == checked,
                     ("inconsistent assurance", text, checked))
-            require(typed(binary, text, explicit)[0]["status"] == "unsupported", ("explicit catalog", text))
+            supplied = typed(binary, text, explicit)[0]
+            from check_initial_standalone_ddl_cli import previous as before_ddl
+            supplied = before_ddl(supplied, result, text)
+            if index not in (2, 6, 16, 44, 45, 47):
+                from check_initial_standalone_destinations_cli import confirm
+                supplied = confirm(supplied, result)
+            require(supplied["status"] == "unsupported", ("explicit catalog", text))
             probe(conn, text, code, result)
 
 

@@ -209,6 +209,18 @@ private def typeWithModifiers (s : State) (t : DataType) (items : List Advanced.
 def typeOid (s : State) (t : DataType) (allowedPseudo : List Nat := []) : Except Error Nat :=
   typeWithModifiers s t (ConversionContract.modifierExprs {t with name := t.name.scalarBase}) allowedPseudo
 
+/-- A failed lookup for the base name precedes any array or modifier
+lookup. Closed registrations report a missing type in either case. -/
+theorem typeOid_absent {s : State} {t : DataType} {ns : Option Name} {n : Name}
+    (base : t.name.scalarBase = .named ns n)
+    (path : ns.all s.searchPath.contains = true)
+    (closed : s.closedTypes = true) (ok : ConversionContract.nameOk n = true)
+    (absent : (ns.map List.singleton |>.getD s.searchPath).findSome? (fun schema =>
+      s.types.find? fun ty => ty.schema == schema && ty.name == n) = none) :
+    typeOid s t = .error (.sql "42704") := by
+  simp [typeOid,typeWithModifiers,base,ConversionContract.typeName,path,closed,ok,absent]
+  rfl
+
 /-- Keep written typmods at the point PostgreSQL visits the corresponding
 argument. A later malformed typmod must not mask an earlier missing type. -/
 private def signatureTypeOid (s : State) (r : RoutineDeclaration) (pos : RoutineTypePosition)
@@ -411,7 +423,9 @@ def parameters (s : State) (r : RoutineDeclaration) : Except Error Parameters :=
   let sql := r.languages == ["sql"] || (r.language.isNone && r.hasInlineBody)
   let pseudo := if pl || sql then 2249 :: (simpleFamily ++ compatibleFamily)
     else if r.languages == ["internal"] then [2275,2281,2283]
-    else if s.freshShellTypes && r.languages == ["c"] then [2281] else []
+    -- A C input function can receive cstring. A record argument,
+    -- internal pointers and polymorphic slots use their own pg_type OIDs.
+    else if s.freshShellTypes && r.languages == ["c"] then [2249,2275,2281,2283,3500] else []
   let mut args := #[]
   let mut outputs := #[]
   let mut allTypes := #[]
@@ -461,9 +475,71 @@ def parameters (s : State) (r : RoutineDeclaration) : Except Error Parameters :=
   let layout := if modes.all (· == "i") then none else some (ParameterLayout.mk allTypes.toList modes.toList variadic)
   return ⟨args.toList,outputs.toList,layout⟩
 
-/-- One trailing int4 literal in an all-input internal or PL/pgSQL signature. PostgreSQL
-stores the default expression separately from the pg_proc identity. -/
+/-- The declaration position is one-based. OUT parameters occupy positions
+but do not consume entries in pg_proc.proargdefaults. -/
+structure InputDefault where
+  position : Nat
+  typeOid : Nat
+  value : String
+  deriving Repr, BEq, DecidableEq
+
+/-- Stock literal conversions for INTERNAL declarations. Bounded whole
+numbers are exact in all three target types. Limit decimal input to
+short, unsigned finite values and container input to empty constructors.
+The value retains the source literal before the assignment cast. -/
+private def internalLiteral? (oid : Nat) : Advanced.Expr → Option String
+  | .literal (.bool b) => if oid == 16 then some (toString b) else none
+  | .literal (.int n) => do
+    guard ([20,23,701].contains oid && n >= 0 && n <= 2147483647)
+    return toString n
+  | .decimal v => do
+    let [whole,fraction] := v.splitOn "." | none
+    guard (oid == 701 && v.length <= 16 && !whole.isEmpty && !fraction.isEmpty &&
+      whole.toList.all Char.isDigit && fraction.toList.all Char.isDigit)
+    return v
+  | .literal (.text v) => do
+    guard ((oid == 25 && !v.toList.contains '\u0000') ||
+      (v == "{}" && [1009,3802].contains oid))
+    return v
+  | _ => none
+
+/-- Defaults form a suffix of the input positions, including VARIADIC.
+Resolve the written type at each position before considering the literal.
+The initial catalog supplies the built-in types and assignment casts. -/
+def internalDefaults? (s : State) (r : RoutineDeclaration) : Option (List InputDefault) := do
+  guard (s.freshShellTypes && r.languages == ["internal"] && r.typeColumns.isEmpty &&
+    r.result != .procedure)
+  let inputs := r.arguments.zipIdx.filterMap fun (a,i) =>
+    if a.mode == .output then none else some i
+  guard (r.defaults.map Prod.fst == inputs.drop (inputs.length - r.defaults.length))
+  r.defaults.mapM fun (i,value) => do
+    let a ← r.arguments[i]?
+    let oid ← (signatureTypeOid s r (.argument i) a.type []).toOption
+    return ⟨i + 1,oid,← internalLiteral? oid value⟩
+
+/-- C functions in the initialized database can also declare input
+defaults before their OUT columns. Retain the input position, target
+OID and original literal. A NULL or integer accepted here is assigned
+only to a known built-in scalar, never an arbitrary domain or shell. -/
+def objectDefaults? (s : State) (r : RoutineDeclaration) : Option (List InputDefault) := do
+  guard (s.freshShellTypes && r.languages == ["c"] && r.typeColumns.isEmpty &&
+    r.result != .procedure && r.arguments.all (fun a => a.mode == .input || a.mode == .output))
+  let inputs := r.arguments.zipIdx.filterMap fun (a,i) => if a.mode == .input then some i else none
+  guard (r.defaults.map Prod.fst == inputs.drop (inputs.length - r.defaults.length))
+  r.defaults.mapM fun (i,value) => do
+    let a ← r.arguments[i]?
+    let oid ← (signatureTypeOid s r (.argument i) a.type []).toOption
+    guard ([16,20,23,25,26].contains oid)
+    let literal ← match value with
+      | .null => some "NULL"
+      | .literal (.int n) => if oid == 26 && n ≤ 2147483647 then some (toString n) else internalLiteral? oid value
+      | _ => internalLiteral? oid value
+    return ⟨i + 1,oid,literal⟩
+
+/-- In other catalogs retain the single trailing int4 default for
+all-input internal and PL/pgSQL signatures. -/
 private def literalDefault (s : State) (r : RoutineDeclaration) : Bool := Id.run do
+  if (internalDefaults? s r).isSome || (objectDefaults? s r).isSome then return true
   unless r.arguments.all (·.mode == .input) do return false
   unless r.languages == ["internal"] ||
       (r.languages == ["plpgsql"] && r.typeColumns.isEmpty && r.writtenTypes.isEmpty) do return false
@@ -472,17 +548,16 @@ private def literalDefault (s : State) (r : RoutineDeclaration) : Bool := Id.run
   unless i + 1 == r.arguments.length && n >= 0 && n <= 2147483647 do return false
   return (signatureTypeOid s r (.argument i) a.type []).toOption == some 23
 
-/-- PostgreSQL can allocate a shell scalar result for an internal or C
-declaration and a shell SETOF result for C. Missing argument types cannot take this path.
+/-- PostgreSQL can allocate a scalar or SETOF shell result for an
+internal or C declaration. Missing argument types cannot take this path.
 The identity is a fresh binding, not a guessed physical OID. -/
 def shellResult? (s : State) (r : RoutineDeclaration) : Option Name := do
   guard (s.freshShellTypes && s.closedTypes && s.superuser &&
     (r.languages == ["internal"] || r.languages == ["c"]))
   guard (s.searchPath == ["pg_catalog","public"] && s.creationSchema == "public" &&
-    s.createSchemas.contains "public" && r.typeColumns.isEmpty && r.arguments.all (·.mode == .input))
+    s.createSchemas.contains "public" && r.typeColumns.isEmpty)
   let t ← match r.result with
-    | .scalar t => some t
-    | .setOf t => if r.languages == ["c"] then some t else none
+    | .scalar t | .setOf t => some t
     | _ => none
   -- If an array lookup failed because the named base is absent,
   -- ProcedureCreate receives the shell for the base name. The new
@@ -500,8 +575,14 @@ private def inputAndResult (s : State) (r : RoutineDeclaration) : Except Error (
   let sql := r.languages == ["sql"] || (r.language.isNone && r.hasInlineBody)
   let argPseudo := if pl || sql then 2249 :: (simpleFamily ++ compatibleFamily) else []
   let resultPseudo := if pl || sql then [2278,2279,3838] ++ argPseudo
-    else if r.languages == ["internal"] then [2283]
-    else if s.freshShellTypes && r.languages == ["c"] then [2249,2281] else argPseudo
+    else if r.languages == ["internal"] then
+      if s.freshShellTypes && (r.arguments.filter fun a =>
+          a.mode == .output || a.mode == .inout).length >= 2 then [2283,2249,2281]
+      else if s.freshShellTypes then [2283,2281] else [2283]
+    -- RECORD, INTERNAL, TRIGGER and the installed PL, FDW, index access
+    -- method and TABLESAMPLE handlers. No invocation rights follow.
+    else if s.freshShellTypes && r.languages == ["c"] then [2249,2281,2279,2280,3115,325,3310]
+    else argPseudo
   unless (r.writtenTypes.map Prod.fst).Nodup do throw (.outside "duplicate written type")
   for (pos,_) in r.writtenTypes do
     let present : Bool := match pos with
@@ -530,7 +611,13 @@ private def inputAndResult (s : State) (r : RoutineDeclaration) : Except Error (
       if (shellResult? s r).isSome then do
         unless t.modifierValues.isEmpty do throw (Error.sql "42601")
         pure 0
-      else signatureTypeOid s r .result t resultPseudo
+      else
+        match signatureTypeOid s r .result t resultPseudo with
+        | .error (.sql "42704") =>
+          if s.freshShellTypes && (r.languages == ["c"] || r.languages == ["internal"]) then
+            throw (Error.outside "unmodeled shell result namespace or spelling")
+          else throw (Error.sql "42704")
+        | other => other
     | .inferredOutput | .table _ => match implied with
       | some oid => pure oid
       | none => throw (Error.sql "42P13")
@@ -542,7 +629,8 @@ def signature (s : State) (r : RoutineDeclaration) : Except Error (List Nat × N
   let sql := r.languages == ["sql"] || (r.language.isNone && r.hasInlineBody)
   let (p,result,set) ← inputAndResult s r
   unless (result :: p.outputs).all (determinedByInputs p.inputs) do throw (Error.sql "42P13")
-  if s.freshShellTypes && r.languages == ["c"] && (result :: p.outputs).contains 2281 &&
+  if s.freshShellTypes && (r.languages == ["c"] || r.languages == ["internal"]) &&
+      (result :: p.outputs).contains 2281 &&
       !p.inputs.contains 2281 then throw (Error.sql "42P13")
   if s.checkFunctionBodies && [2279,3838].contains result then
     if sql || (pl && !p.inputs.isEmpty) then throw (Error.sql "42P13")

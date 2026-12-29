@@ -1,0 +1,143 @@
+{
+  "binarySha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335",
+  "driverSha256": "b3ce4e70cdd2a208ea62ee61fdf62cc49f4680fae86a5211d3cbac238d7f2c95",
+  "helpers": {
+    "audit_json_utilities.py": "c5b31362bc47a329a0407fbfb60aa83506eb10f8faa89ed06af6aa3a7c1cf2b1",
+    "check_array_promotion_cli.py": "4a8b8f00626c3ecbd67a345cc5dc5ef8487230ffe570e9597bdd565b61f90309",
+    "check_fixed_variadic_cli.py": "6023b8593ac8360ecb32fcdb53dd4d37bb764a2b6f3dc28e137c40aee1c5be04",
+    "check_json_delete_bodies_cli.py": "422c6da148b2dc9a55ca02f26e951e5c7b887615092fcc9f7100588a4fd7cc86",
+    "check_json_extract_bodies_cli.py": "4721be525e98a430d1e343984b577d2ed3ce0f4ea29717ac35023447c5dd9237"
+  },
+  "priorBinarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "priorPendingSha256": {
+    "explicit": [
+      3434,
+      "7ca7385eda208496c17a82039e93c48b20dc33edfee2eee2ef7f808fb8157a46"
+    ],
+    "fresh": [
+      3436,
+      "7526eb24472b4aa6bfcbae62422080d7750e6e36986038fa70db2b5b94655a79"
+    ]
+  },
+  "profiles": {
+    "explicit": {
+      "canonical": {
+        "newDecisions": {
+          "00000": 2435,
+          "postgresql.22P02": 184,
+          "postgresql.42804": 16,
+          "postgresql.42883": 799
+        },
+        "outcomesSha256": "3e5969ef5dbeb24790d33dd16018c7e419f5147fbd5f033ce36571c6e6da9d80",
+        "priorReportsSha256": "43d42b2ac6bb27af164516592dcea872b32d919b197ca5c6ca494c13f4674c8a",
+        "reportsSha256": "be4628b6775584d8c845d757ff5b4746db7822697861c12a8cd635d386bbf1bc",
+        "transitions": {
+          "body/function_signature/invalid": 98,
+          "body/function_signature/valid": 146,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 468,
+          "evidence": 20,
+          "nullability": 2,
+          "statement/function_signature/invalid": 293,
+          "statement/function_signature/valid": 417,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 1404,
+          "typeCorrection": 2,
+          "unchanged": 2086
+        }
+      },
+      "source": {
+        "newDecisions": {
+          "00000": 2435,
+          "postgresql.22P02": 184,
+          "postgresql.42804": 16,
+          "postgresql.42883": 799
+        },
+        "outcomesSha256": "3e5969ef5dbeb24790d33dd16018c7e419f5147fbd5f033ce36571c6e6da9d80",
+        "priorReportsSha256": "ecf7b0ff7353ed1bc4d3e39b6cae8cad799a4792c0a905818ed414e45043791d",
+        "reportsSha256": "19416cb000c09760ce47d88cbf5fd1a905094026d6a5428ef5669dd3bdd8b855",
+        "transitions": {
+          "body/function_signature/invalid": 98,
+          "body/function_signature/valid": 146,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 468,
+          "evidence": 20,
+          "nullability": 2,
+          "statement/function_signature/invalid": 293,
+          "statement/function_signature/valid": 417,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 1404,
+          "typeCorrection": 2,
+          "unchanged": 2086
+        }
+      }
+    },
+    "fresh": {
+      "canonical": {
+        "newDecisions": {
+          "00000": 2437,
+          "postgresql.22P02": 184,
+          "postgresql.42804": 16,
+          "postgresql.42883": 799
+        },
+        "outcomesSha256": "4db22f47b67ae30158acfd9910a449872c0842b5c2c49f3ff2a205bb09f799f4",
+        "priorReportsSha256": "c8ffef8fe2e241b4131552535b7c1a615dd71d39b51ea00a7ac6c6128b79aaaa",
+        "reportsSha256": "0954b277576502b48515225b42b2b4808832dccf73bc03004f5f3d50a82a926e",
+        "transitions": {
+          "body/function_signature/invalid": 98,
+          "body/function_signature/valid": 146,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 468,
+          "evidence": 20,
+          "statement/function_signature/invalid": 293,
+          "statement/function_signature/valid": 419,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 1404,
+          "typeCorrection": 2,
+          "unchanged": 2086
+        }
+      },
+      "source": {
+        "newDecisions": {
+          "00000": 2437,
+          "postgresql.22P02": 184,
+          "postgresql.42804": 16,
+          "postgresql.42883": 799
+        },
+        "outcomesSha256": "4db22f47b67ae30158acfd9910a449872c0842b5c2c49f3ff2a205bb09f799f4",
+        "priorReportsSha256": "009f9792e06d40aa6dd34799642672d004071f0211f3c61ab732cd9a13cff018",
+        "reportsSha256": "8df6069a7d23d0650608b72edab3fe24c22ac445274bb4bb7a74406c97a0d1c5",
+        "transitions": {
+          "body/function_signature/invalid": 98,
+          "body/function_signature/valid": 146,
+          "body/pg_scalar_operands/invalid": 152,
+          "body/pg_scalar_operands/valid": 468,
+          "evidence": 20,
+          "statement/function_signature/invalid": 293,
+          "statement/function_signature/valid": 419,
+          "statement/pg_scalar_operands/invalid": 456,
+          "statement/pg_scalar_operands/valid": 1404,
+          "typeCorrection": 2,
+          "unchanged": 2086
+        }
+      }
+    }
+  },
+  "programs": {
+    "delete": 808,
+    "extract": 1728,
+    "fixed": 2080,
+    "promotion": 512,
+    "utilities": 552
+  },
+  "sharedWithEarlierSuites": {
+    "delete": 40,
+    "extract": 96,
+    "fixed": 0,
+    "promotion": 0,
+    "utilities": 0
+  },
+  "sourcesSha256": "ecb39bf1750079d6e0c0beed803d516790a5cbfd7f7008eaad0f1ba3cda706f7",
+  "syntaxSha256": "7ae5fd627592813cd956d8d6c81dfe8c05b14e1595e9fdc269d0ce12a33f77c4",
+  "uniqueSources": 5544
+}

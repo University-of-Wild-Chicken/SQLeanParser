@@ -1,0 +1,209 @@
+{
+  "afterParserSha256": "230f17ade30688ad435be907c02c54c243f7d5a30ef4b95c1d1e5fcdd6275321",
+  "beforeParserSha256": "cd8eeea75378ac65e2dce5b77cf29b20d8e8735024ec413b9344b0db4a120dc9",
+  "checks": {
+    "destination_lookup": {
+      "after": {
+        "invalid": 268,
+        "unsupported": 218,
+        "valid": 156
+      },
+      "baselineObservations": [
+        "both Counter({'invalid': 67, 'valid': 37, 'unsupported': 7}) d9b18f4a577c5e7a8b16a0332c4e3c8e82a9b60b04692811d991c48219052062",
+        "free Counter({'unsupported': 79, 'valid': 23, 'invalid': 9}) 96249862c82f98c51cf332f90e5c9ea6de0eb092ff9342f8aeb077e7f44eac73",
+        "reader Counter({'unsupported': 56, 'invalid': 32, 'valid': 23}) 74960e4a4982e5d47d4fb09fa1086cc39627a2413f2dcbc29ae12f66d478d402",
+        "occupied Counter({'invalid': 41, 'valid': 38, 'unsupported': 32}) e334cc843297bda8e1eb4289e1b3b791bac272eebcd75a4fbfde3ec70097ace5",
+        "names Counter({'invalid': 37, 'unsupported': 37, 'valid': 25}) 650e5c59cc14d95338cb5637fe5fcfeca512df0e737d77723a0ef54d27f1df1b",
+        "reader_names Counter({'unsupported': 61, 'invalid': 28, 'valid': 10}) e8aa741c2c7e368f1a3fbbd8b11b742ce8ae70af579396107d6b040fb24d309d",
+        "destination cases 642 Counter({'unsupported': 272, 'invalid': 214, 'valid': 156}) direct TEMP Counter({'valid': 36, 'invalid': 12})"
+      ],
+      "before": {
+        "invalid": 214,
+        "unsupported": 272,
+        "valid": 156
+      },
+      "candidateObservations": [
+        "both Counter({'invalid': 69, 'valid': 37, 'unsupported': 5}) a01e901831094983917db726f08eab78bc40ba5e48095d2c36cb662aff8b384f",
+        "free Counter({'unsupported': 65, 'invalid': 23, 'valid': 23}) c712c0c6260ac7aa611ae2dccfcd10bf0aafff135d9c8950b2fb29b4736f2b23",
+        "reader Counter({'invalid': 49, 'unsupported': 39, 'valid': 23}) 6da0a35c1001574e9d7a82027851a4f774b70d8720565276519323530004ea24",
+        "occupied Counter({'invalid': 43, 'valid': 38, 'unsupported': 30}) 7d0611c3f9573991a8df45eb85382428d8c66f599a8415d89e850f2ae647a8ee",
+        "names Counter({'invalid': 39, 'unsupported': 35, 'valid': 25}) 70c5c2f751529d1be7b9463da218c013aeed5217fde88c8b005862f3d97cb315",
+        "reader_names Counter({'invalid': 45, 'unsupported': 44, 'valid': 10}) 2b517557f3491dfb7ce522cc6ba2779b79650ca151af86b58b790b00eb5c611c",
+        "destination cases 642 Counter({'invalid': 268, 'unsupported': 218, 'valid': 156}) direct TEMP Counter({'valid': 36, 'invalid': 12})"
+      ],
+      "priorScriptSha256": "a194682ec14f5c50c8c26786a4029b13053c4661bc518088c5ee330ab05cd07d",
+      "resolved": 54,
+      "script": "scripts/check_destination_lookup_cli.py",
+      "scriptSha256": "c5ef79110350badd48800cdacfb94d8034233d47af8a3c8a4f74759233494a3f"
+    },
+    "destination_registration": {
+      "after": {
+        "invalid": 259,
+        "unsupported": 4,
+        "valid": 171
+      },
+      "baselineObservations": [
+        "free Counter({'unsupported': 122}) 747f48b5cbb3bf3776f0e8ddb86b8f2267336f5687d11af67ad5f8959c9fb908",
+        "blocked Counter({'unsupported': 122}) aef508d6cbc0cd0a7ff3f49bf1ef357d8e48040f7be6ad095dab9006add36239",
+        "occupied Counter({'unsupported': 122}) 100c27dcc03159830e51e60cb62318c67703f63981169444d612bd17cfd84076",
+        "prepared Counter({'unsupported': 34}) a861398516c66001e2b629bd8913240b95fe9dc0c46e8b7b32e4e5ef9b7d1174",
+        "parameter Counter({'unsupported': 34}) 06f24a4951b257c0e0a8e828e4131a5a4322a037f187c761d52a2d394cd41915",
+        "destination registrations 434 Counter({'unsupported': 434}) 0"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 434,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "free Counter({'valid': 65, 'invalid': 57}) e2000ebc2d8fb4b0405dca065a08fe8e3dc860261e54d40aceb62b6dbfa5a542",
+        "blocked Counter({'invalid': 86, 'valid': 36}) d37629d4346a1567afeb7626f523cb6073fd555bb032462f0a7d25b4331c0006",
+        "occupied Counter({'invalid': 86, 'valid': 32, 'unsupported': 4}) 48198d9c908328336d939b15228a729415a89ab984aa3029df75b13e6aa957f9",
+        "prepared Counter({'valid': 32, 'invalid': 2}) 8c2c3e2f4daea649c8d2f0058ff3249e8e4ab634806ac512e00f9945a7c2bfba",
+        "parameter Counter({'invalid': 28, 'valid': 6}) 2a6e6e92e74d439a3c318697f7bc5d16fe8d94e18b2adce3ef1c824245fa8cdb",
+        "destination registrations 434 Counter({'invalid': 259, 'valid': 171, 'unsupported': 4}) 115"
+      ],
+      "createdStores": 115,
+      "resolved": 430,
+      "script": "scripts/check_destination_registration_cli.py",
+      "scriptSha256": "ed92d883e7c32f3115c5ab0a73f4e9ec18a659845e8e7f5a62f027ffe0ca1e7d"
+    },
+    "owner_acl_transitions": {
+      "after": {
+        "invalid": 240,
+        "unsupported": 0,
+        "valid": 843
+      },
+      "baselineObservations": [
+        "Owner ACL transitions 1083 {'00000': 843, '0A000': 15, '0LP01': 57, '42703': 111, '42704': 18, '42809': 24, '42P01': 15}"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1083,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Owner ACL transitions 1083 {'00000': 843, '0A000': 15, '0LP01': 57, '42703': 111, '42704': 18, '42809': 24, '42P01': 15}"
+      ],
+      "outcomes": {
+        "00000": 843,
+        "0A000": 15,
+        "0LP01": 57,
+        "42703": 111,
+        "42704": 18,
+        "42809": 24,
+        "42P01": 15
+      },
+      "resolved": 1083,
+      "script": "scripts/check_owner_acl_transitions_cli.py",
+      "scriptSha256": "e5614d5b80ff548d54c425d1fb95548987b9b87e7a34c49a7cf4b5f31879fb00"
+    },
+    "partial_privileges": {
+      "after": {
+        "invalid": 1675,
+        "unsupported": 472,
+        "valid": 654
+      },
+      "baselineObservations": [
+        "ACL projection precedence {'objectOwners': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'renameState': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'catalogObjects': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1})}",
+        "ACL projection restricted {'objectOwners': Counter({'42501': 2, '0A000': 1}), 'renameState': Counter({'42501': 2, '0A000': 1}), 'catalogObjects': Counter({'42501': 2, '0A000': 1})}",
+        "ACL projection absent {'objectOwners': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'renameState': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4})}",
+        "ACL projection main {'objectOwners': Counter({'deferred': 52, '00000': 19, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 52, '00000': 19, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 52, '00000': 19, '42809': 8, '3D000': 4, '42704': 4})}",
+        "ACL projection sequence {'objectOwners': Counter({'deferred': 26, '42704': 24, '00000': 21, '3F000': 12, '3D000': 4}), 'renameState': Counter({'deferred': 26, '42704': 24, '00000': 21, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'deferred': 26, '42704': 24, '00000': 21, '3F000': 12, '3D000': 4})}",
+        "ACL projection reader {'objectOwners': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4})}",
+        "Role projection absent {'renameState': Counter({'42704': 421, 'deferred': 26, '00000': 2}), 'catalogObjects': Counter({'42704': 421, 'deferred': 26, '00000': 2})}",
+        "Role projection installed {'renameState': Counter({'00000': 259, '42501': 130}), 'catalogObjects': Counter({'00000': 259, '42501': 130})}"
+      ],
+      "before": {
+        "invalid": 1651,
+        "unsupported": 496,
+        "valid": 654
+      },
+      "candidateObservations": [
+        "ACL projection precedence {'objectOwners': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'renameState': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1}), 'catalogObjects': Counter({'deferred': 7, '42704': 5, '00000': 4, '0A000': 2, '3F000': 2, '42P01': 1, '42809': 1, '42601': 1, '0LP01': 1})}",
+        "ACL projection restricted {'objectOwners': Counter({'42501': 2, '0A000': 1}), 'renameState': Counter({'42501': 2, '0A000': 1}), 'catalogObjects': Counter({'42501': 2, '0A000': 1})}",
+        "ACL projection absent {'objectOwners': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'renameState': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4}), 'catalogObjects': Counter({'42P01': 47, '42704': 24, '3F000': 12, '3D000': 4})}",
+        "ACL projection main {'objectOwners': Counter({'deferred': 52, '00000': 19, '42809': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 52, '00000': 19, '42809': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 52, '00000': 19, '42809': 8, '3D000': 4, '42704': 4})}",
+        "ACL projection sequence {'objectOwners': Counter({'42704': 24, '00000': 21, 'deferred': 18, '3F000': 12, '42703': 8, '3D000': 4}), 'renameState': Counter({'42704': 24, '00000': 21, 'deferred': 18, '3F000': 12, '42703': 8, '3D000': 4}), 'catalogObjects': Counter({'42704': 24, '00000': 21, 'deferred': 18, '3F000': 12, '42703': 8, '3D000': 4})}",
+        "ACL projection reader {'objectOwners': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4}), 'renameState': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4}), 'catalogObjects': Counter({'deferred': 63, '42809': 8, '42501': 8, '3D000': 4, '42704': 4})}",
+        "Role projection absent {'renameState': Counter({'42704': 421, 'deferred': 26, '00000': 2}), 'catalogObjects': Counter({'42704': 421, 'deferred': 26, '00000': 2})}",
+        "Role projection installed {'renameState': Counter({'00000': 259, '42501': 130}), 'catalogObjects': Counter({'00000': 259, '42501': 130})}"
+      ],
+      "priorScriptSha256": "27aa0a8cedf3d0a615f2e40776609fd254a50eb3983e3ec080c4e861efe395b9",
+      "resolved": 24,
+      "script": "scripts/check_partial_privileges_cli.py",
+      "scriptSha256": "0b0c56f5cc0f94778e585d7f54859849be94c549ee75d4c164e498b88599dd42"
+    },
+    "plpgsql_dynamic_rows": {
+      "after": {
+        "invalid": 59,
+        "unsupported": 0,
+        "valid": 393
+      },
+      "baselineObservations": [
+        "SQLSTATE observers 15 120 {'42P02': 45, '22012': 15, '42601': 45, '22004': 15}",
+        "Dynamic rows 17 332 {'00000': 273, '22012': 4, '22003': 9, 'P0001': 11, '22004': 3, '42P02': 10, '42804': 12, '42601': 10} {'00000': 150, '22012': 18, '22003': 24, '42P02': 41, '42804': 48, '42601': 40, '22004': 10, '22023': 1} 16"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 452,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQLSTATE observers 15 120 {'42P02': 45, '22012': 15, '42601': 45, '22004': 15}",
+        "Dynamic rows 17 332 {'00000': 273, '22012': 4, '22003': 9, 'P0001': 11, '22004': 3, '42P02': 10, '42804': 12, '42601': 10} {'00000': 150, '22012': 18, '22003': 24, '42P02': 41, '42804': 48, '42601': 40, '22004': 10, '22023': 1} 16"
+      ],
+      "outcomes": {
+        "00000": 393,
+        "22003": 9,
+        "22004": 3,
+        "22012": 4,
+        "42601": 10,
+        "42804": 12,
+        "42P02": 10,
+        "P0001": 11
+      },
+      "resolved": 452,
+      "returnedSQLSTATE": {
+        "22004": 15,
+        "22012": 15,
+        "42601": 45,
+        "42P02": 45
+      },
+      "script": "scripts/check_plpgsql_dynamic_rows_cli.py",
+      "scriptSha256": "e435f2a2ddad2bb970630029df276e9782913a68d5b1cf30587630d611669f39"
+    },
+    "polymorphic_variadic": {
+      "after": {
+        "invalid": 92,
+        "unsupported": 0,
+        "valid": 122
+      },
+      "baselineObservations": [
+        "SQL variadic pairs [{'00000': 83, '42704': 6, '42804': 6, '42883': 43}, {'00000': 39, '42601': 4, '42804': 1, '42883': 32}]"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 214,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL variadic pairs [{'00000': 83, '42704': 6, '42804': 6, '42883': 43}, {'00000': 39, '42601': 4, '42804': 1, '42883': 32}]"
+      ],
+      "outcomes": {
+        "00000": 122,
+        "42601": 4,
+        "42704": 6,
+        "42804": 7,
+        "42883": 75
+      },
+      "resolved": 214,
+      "script": "scripts/check_polymorphic_variadic_cli.py",
+      "scriptSha256": "8dcb110e2a9bd0c72e90564cfded6e60bfceb7a59e8abc643a42ed39a6eadba2"
+    }
+  },
+  "postgresql": "16.15",
+  "resolvedCases": 2257,
+  "scope": "Supplied contexts. Excludes additional guard checks and the independent upstream body totals.",
+  "unit": "One declaration or statement under one test context. Source and canonical forms count once. Inputs may recur across comparisons."
+}

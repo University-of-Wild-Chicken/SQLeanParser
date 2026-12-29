@@ -9,21 +9,27 @@ import json
 from pathlib import Path
 import re
 
+from sql_family_context import unbound
 from check_postgresql_grammar_cli import COMMIT, require
+from check_postgresql_pair_boundary import validate_report as validate_pair_boundary
 from check_fresh_static_replay import validate_report as validate_fresh_replay
 import check_sql_additional_invocations_cli as additional
 import check_sql_extended_invocations_cli as extended
+import check_plpgsql_delayed_compilation_cli as delayed
 import check_sql_polymorphic_families_cli as families
 import check_plpgsql_catalog_bodies_cli as catalog_bodies
 import check_initial_relation_audit_cli as bindings
 import check_initial_pl_stock_relations_cli as stock
-from check_polymorphic_source_calls import comparison as compare_polymorphic_calls
-from check_initial_pl_bodies_cli import check_replay as check_initial_bodies
+from check_polymorphic_source_calls import comparison as compare_polymorphic_calls, cohort_member
+from check_initial_pl_bodies_cli import (argument_entries, check_replay as check_initial_bodies,
+                                         composite_entries, signature_entries)
 from check_initial_pl_inline_cli import check_replay as check_inline_failures
+from plpgsql_composite_context import same
+from plpgsql_installed_context import installed_entries
 from check_postgresql_static_progress import population, validate as validate_progress
 from check_vendored_guc_contracts import (COHORT as SETTINGS_COHORT, CONTROLS as SETTINGS_CONTROLS,
                                           ROLES, baseline as compare_settings, initial_cohort,
-                                          supplied_comparison, targets)
+                                          COMPACT_COUNTS, compact_progress, named_action, session_action, supplied_comparison, targets)
 
 
 def select(report, *fields):
@@ -84,6 +90,24 @@ def inline_digest(sql):
     return text_digest("".join(part[1:-1].replace("''", "'") for part in re.findall(quoted, literal)))
 
 
+def check_backend_polling(template, row):
+    """Bind the polling judgment to the psql expansion and both command texts."""
+    body = row["emptyCatalogContract"]
+    pid = row.get("psqlInputs", {}).get("oldpid")
+    # Historical reports left this block unresolved. Other templates use
+    # unrelated psql variables and cannot carry a polling receipt.
+    if "backendPolling" not in body and (pid is None or body["status"] == "unsupported"):
+        return
+    require(isinstance(pid, str) and re.fullmatch(r"[1-9][0-9]{0,9}", pid)
+            and int(pid) <= 2147483647 and template.count(":'oldpid'") == 1
+            and template.replace(":'oldpid'", f"'{pid}'") == row["serverSql"]
+            and f'"pid" = {pid})' in row["canonicalSql"], "changed backend polling PID")
+    expected = dict(stage="inline-entry", pid=int(pid), counter="c", initial=0,
+                    maxClears=2147483647, overflowSqlstate="22003", refresh="pg_stat_clear_snapshot")
+    require(body["status"] == "valid" and body.get("externalConditions")
+            and same(body.get("backendPolling"), expected), "changed backend polling contract")
+
+
 def check_plpgsql_sources(pl, source):
     """Bind compiler observations to the original source spans and public canonical SQL."""
     inputs = {text_digest(row["sql"]): row for row in source["rows"]}
@@ -107,6 +131,7 @@ def check_plpgsql_sources(pl, source):
                 canonical = row["canonicalSql"]
                 expected = text_digest(canonical)
                 require(expected == row["canonicalSqlSha256"], "changed expanded DO rendering")
+                check_backend_polling(original["sql"], row)
             else:
                 require(original["native"] == "accepted" and "serverSqlSha256" not in row,
                         "unexpected direct PL/pgSQL input")
@@ -174,6 +199,7 @@ def compare_catalog_rows(rows, baseline):
 
 def session_settings(source, settings):
     cohort = initial_cohort(source["rows"])
+    spellings = {text_digest(r["sql"]): r["canonical"] for r in cohort}
     expected = {text_digest(row["sql"]): text_digest(row["canonical"]) for row in cohort}
     bound = settings["withRoles"]
     require(settings["cohortSha256"] == SETTINGS_COHORT and settings["controls"] == len(SETTINGS_CONTROLS)
@@ -185,6 +211,48 @@ def session_settings(source, settings):
              and r["sqlSha256"] in role_inputs}
     require(len(set(bound["roles"])) == len(bound["roles"]) == 136 and bound["inputs"] == 153
             and bound["counts"] == {"valid": 153}, "missing role fixtures")
+    for group, expected_roles, totals in [
+        (settings, role_inputs, {"valid": 8, "invalid": 153, "unsupported": 1}),
+        (bound, roles, {"valid": 73, "unsupported": 80}),
+    ]:
+        subset = group["identityProjection"]
+        checks = subset["rows"]
+        supplied = {r["sqlSha256"]: r["status"] for r in group["rows"]}
+        require(len(checks) == len(expected_roles) and {r["sqlSha256"] for r in checks} == expected_roles
+                and subset["counts"] == Counter(r["status"] for r in checks) == totals
+                and all("action" not in r if r["status"] == "unsupported" else
+                        "action" in r and r["status"] == supplied[r["sqlSha256"]] for r in checks),
+                "partial role binding drift")
+    compact = Counter(row["compactStatus"] for row in settings["rows"])
+    # Earlier reports measured the prerequisite before the stock lookup.
+    # compact_progress checks the full SQL digest set for each generation.
+    resolved = sum(r.get("compactAction", {}).get("kind") == "sessionLookup" for r in settings["rows"])
+    expected_compact = COMPACT_COUNTS if resolved else {"valid": 620, "invalid": 16, "unsupported": 23}
+    require(compact == settings["compactCounts"] == expected_compact
+            and settings["compactProgress"] == compact_progress(settings["rows"])
+            and settings["compactProgress"]["preserved"] + sum(settings["compactProgress"]["resolved"].values())
+            == compact["valid"] + compact["invalid"],
+            "incorrect compact setting counts")
+    for row in settings["rows"]:
+        if row["compactStatus"] == "unsupported":
+            require("compactAction" not in row, "unexpected action for unresolved setting")
+        else:
+            action = row["compactAction"]
+            if action["kind"] == "sessionLookup":
+                require(action == session_action(row["native"]) and row["compactStatus"] == row["status"],
+                        "compact session lookup disagrees with backend")
+                continue
+            if action["kind"] == "conditionalIdentity":
+                require(row["sqlSha256"] in role_inputs and row["compactStatus"] == "valid"
+                        and action == named_action(spellings[row["sqlSha256"]])
+                        and row["native"]["sqlstate"] == ("00000" if row["status"] == "valid" else action["absent"]),
+                        "conditional identity does not match the target or the initial catalog")
+                continue
+            require(row["compactStatus"] == row["status"] and
+                    (action == {"kind": "refuse", "sqlState": row["native"]["sqlstate"]}
+                     if row["status"] == "invalid" else action["kind"] in
+                     ("display", "restore", "identifier", "searchPath", "dateStyle", "transactionModes", "restoreIdentity")),
+                    "compact setting outcome disagrees with backend")
     for batch in (settings, bound):
         rows = batch["rows"]
         keys = {r["sqlSha256"] for r in rows}
@@ -202,7 +270,8 @@ def session_settings(source, settings):
                     (row["status"] == "invalid" and native["sqlstate"] != "00000" and
                      row["diagnostic"] == "postgresql." + native["sqlstate"])), "unmatched setting decision")
     return {**select(settings, "profile", "snapshotSha256", "cohortSha256", "inputs", "counts",
-                     "previousSessionCatalog", "controls", "previousProjection", "hookCatalog"),
+                     "previousSessionCatalog", "controls", "previousProjection", "hookCatalog", "compactCounts",
+                     "compactProgress"),
             "withRoles": {"roleCount": len(bound["roles"]), **select(bound, "snapshotSha256", "inputs", "counts")}}
 
 
@@ -224,10 +293,10 @@ def body_diagnostic(row):
 
 
 def concrete_calls(calls, declarations, programs):
-    """Require one result per deferred polymorphic declaration and both call receipts."""
+    """Require one result per original polymorphic declaration and both call receipts."""
     expected = {(lang, r["source"], r["line"], r["sqlSha256"])
                 for lang, rows in (("sql", declarations), ("plpgsql", programs))
-                for r in rows if body_diagnostic(r) == "routine_polymorphic_invocation"}
+                for r in rows if cohort_member(r, lang)}
     rows = calls["calls"]
     observed = {(r["language"], r["source"], r["line"], r["sqlSha256"]) for r in rows}
     require(expected == observed and len(rows) == len(expected), "polymorphic invocation population changed")
@@ -554,6 +623,366 @@ CONTEXTS_CHECKPOINT = CONTEXTS_REFERENCE.with_name("checkpoint.json")
 CONTEXTS_CHECKPOINT_SHA256 = "0d8cb0391ba19b327f2108510c19ba97a3db93466757b12ee0a12561ee8d976b"
 CONTEXTS_OPEN = CONTEXTS_REFERENCE.with_name("open-obligations.tsv")
 CONTEXTS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+NAMESPACES_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-16-namespaces/postgresql-static-progress.json"
+NAMESPACES_REFERENCE_SHA256 = "ab79dbcb67b2a2bda7c3c9a66a740dd719752f247578d779e0af4e2775765830"
+NAMESPACES_INDEX = NAMESPACES_REFERENCE.with_name("definition-replay.tsv")
+NAMESPACES_INDEX_SHA256 = "04f9bd08ed5457f5bab52cb03f6cf0c22e1a98d659ddc48c6ca925f66248082f"
+NAMESPACES_CHECKPOINT = NAMESPACES_REFERENCE.with_name("checkpoint.json")
+NAMESPACES_CHECKPOINT_SHA256 = "71a84adc31ba15aa071005830076ca2386f7f500068d130c1c9a5c3d7d0e1334"
+NAMESPACES_OPEN = NAMESPACES_REFERENCE.with_name("open-obligations.tsv")
+NAMESPACES_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+DOMAINS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-domains/postgresql-static-progress.json"
+DOMAINS_REFERENCE_SHA256 = "6c72abb68fa7ea6620f4f66b1ce395ccc1456835946fcc4f18fa78073173119a"
+DOMAINS_INDEX = DOMAINS_REFERENCE.with_name("definition-replay.tsv")
+DOMAINS_INDEX_SHA256 = "bf5f156675f621f85f9ae75d8679a515239484d8f82e8b0d93323153cf21aa9f"
+DOMAINS_CHECKPOINT = DOMAINS_REFERENCE.with_name("checkpoint.json")
+DOMAINS_CHECKPOINT_SHA256 = "0b3e34ffdcca39c9be9579c7910fc2a83595f30601aaa9f7d058db35a313b0f7"
+DOMAINS_OPEN = DOMAINS_REFERENCE.with_name("open-obligations.tsv")
+DOMAINS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+ROWS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-rows/postgresql-static-progress.json"
+ROWS_REFERENCE_SHA256 = "d006b9fc94b33db1d0febad8e7cdb4e839bd332081a551e5629139dfa2e8f3f2"
+ROWS_INDEX = ROWS_REFERENCE.with_name("definition-replay.tsv")
+ROWS_INDEX_SHA256 = "8834a32c6af25657409e3a72b39629bd3f1d70dc62824eaba18bb81746928337"
+ROWS_CHECKPOINT = ROWS_REFERENCE.with_name("checkpoint.json")
+ROWS_CHECKPOINT_SHA256 = "60fc0f9b2556b89c5da73169982a397be3d076198d25ee214502c7e8427b799c"
+ROWS_OPEN = ROWS_REFERENCE.with_name("open-obligations.tsv")
+ROWS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+LOCALS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-locals/postgresql-static-progress.json"
+LOCALS_REFERENCE_SHA256 = "b88516d4b6ad4335ca55cffe2b4fd7a3785dfd6264c5eabdc9570c224b78f9c2"
+LOCALS_INDEX = LOCALS_REFERENCE.with_name("definition-replay.tsv")
+LOCALS_INDEX_SHA256 = "0478c7c443d9ce687adc4cad74e5efd98f165fe5b7ce16324157252d9a39b8a8"
+LOCALS_CHECKPOINT = LOCALS_REFERENCE.with_name("checkpoint.json")
+LOCALS_CHECKPOINT_SHA256 = "2eac1448bcb375647187f58c19c8aeb0eb4707ae7399bcf280cfbfb036d71182"
+LOCALS_OPEN = LOCALS_REFERENCE.with_name("open-obligations.tsv")
+LOCALS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+TYPE_NAMES_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-types/postgresql-static-progress.json"
+TYPE_NAMES_REFERENCE_SHA256 = "fd29867a4b2c9e725ef3e52e78f9fee076c4832c3dabea3e421a0a25691eef8e"
+TYPE_NAMES_INDEX = TYPE_NAMES_REFERENCE.with_name("definition-replay.tsv")
+TYPE_NAMES_INDEX_SHA256 = "482a8e6d2446af311e8ba2b9a29f7320a172b7de5b01dfe70bc224a682eb8c67"
+TYPE_NAMES_CHECKPOINT = TYPE_NAMES_REFERENCE.with_name("checkpoint.json")
+TYPE_NAMES_CHECKPOINT_SHA256 = "b3fdc11181ef96d77ca94f4e926977a11f746e044f1a43fd64c897ab77f51530"
+TYPE_NAMES_OPEN = TYPE_NAMES_REFERENCE.with_name("open-obligations.tsv")
+TYPE_NAMES_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+RELSET_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-settings/postgresql-static-progress.json"
+RELSET_REFERENCE_SHA256 = "a0b99ba6aac23e95daa5a69a77b703f77a40730fab030be1196c07db64e9de1c"
+RELSET_INDEX = RELSET_REFERENCE.with_name("definition-replay.tsv")
+RELSET_INDEX_SHA256 = "a4f88cf69daed123865b353128e867af6765e36c20365a939e202994099812a7"
+RELSET_CHECKPOINT = RELSET_REFERENCE.with_name("checkpoint.json")
+RELSET_CHECKPOINT_SHA256 = "4d1d879dfad96d9c4f62dd143336b949b97704758fb62f2b308ecbf1606fdc30"
+RELSET_OPEN = RELSET_REFERENCE.with_name("open-obligations.tsv")
+RELSET_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+RENAME_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-renames/postgresql-static-progress.json"
+RENAME_CHECKS_REFERENCE_SHA256 = "403b8c32e1494b1aa82bf3f480e75fcb53d758a9e8022ab0c63f0df2d5c1d286"
+RENAME_CHECKS_INDEX = RENAME_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+RENAME_CHECKS_INDEX_SHA256 = "f654becab7e38313cd1d5f0ac6a794158218808c022967f268783492f36faf15"
+RENAME_CHECKS_CHECKPOINT = RENAME_CHECKS_REFERENCE.with_name("checkpoint.json")
+RENAME_CHECKS_CHECKPOINT_SHA256 = "d6b61d0d27f15ff49e6b0583c9d4bacca5a345d380d6caf34b536629f5afa477"
+RENAME_CHECKS_OPEN = RENAME_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+RENAME_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+PRIV_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-privileges/postgresql-static-progress.json"
+PRIV_CHECKS_REFERENCE_SHA256 = "fc9cc7eda68eaa279ad361e33ad814a68eb90399b22cff0ba4e427b56e76edec"
+PRIV_CHECKS_INDEX = PRIV_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+PRIV_CHECKS_INDEX_SHA256 = "a2ca527b6017c3607713f31bb198e7eb18ca52d982c307eeb6fdb9718487c288"
+PRIV_CHECKS_CHECKPOINT = PRIV_CHECKS_REFERENCE.with_name("checkpoint.json")
+PRIV_CHECKS_CHECKPOINT_SHA256 = "77ec964a9f4a5d6416449aff0278c79cf45d9b2d56a3a7b88076a78624172eed"
+PRIV_CHECKS_OPEN = PRIV_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+PRIV_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+LOOKUP_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-lookups/postgresql-static-progress.json"
+LOOKUP_CHECKS_REFERENCE_SHA256 = "d03480abbd418c6be3abdd1a653ed8c09f66c7acbd0561ba513d47ecfe9895ab"
+LOOKUP_CHECKS_INDEX = LOOKUP_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+LOOKUP_CHECKS_INDEX_SHA256 = "dd67e0c5a84b37d847003514c57c4a5f53728af365361f1a6080b8161e468024"
+LOOKUP_CHECKS_CHECKPOINT = LOOKUP_CHECKS_REFERENCE.with_name("checkpoint.json")
+LOOKUP_CHECKS_CHECKPOINT_SHA256 = "0d274f536bcb702f7aa91dc9c00ed79036582505839526ea9adf7196bb146ae4"
+LOOKUP_CHECKS_OPEN = LOOKUP_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+LOOKUP_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+REGISTRATION_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-19-registrations/postgresql-static-progress.json"
+REGISTRATION_CHECKS_REFERENCE_SHA256 = "fff7fc8f4ef57eb46dd3bcfa0ee7bd3d0fdcaab8510bf20679ba6250decab880"
+REGISTRATION_CHECKS_INDEX = REGISTRATION_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+REGISTRATION_CHECKS_INDEX_SHA256 = "44329234ea60253b4c57ada09869826bc76ee0a80e99c0b5209d8ea369123f41"
+REGISTRATION_CHECKS_CHECKPOINT = REGISTRATION_CHECKS_REFERENCE.with_name("checkpoint.json")
+REGISTRATION_CHECKS_CHECKPOINT_SHA256 = "880181c5f469b229af872fce6ffe92b0f972ac3b1078efbe775ff2e24ae68571"
+REGISTRATION_CHECKS_OPEN = REGISTRATION_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+REGISTRATION_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+ROUTINE_INPUTS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-routine-inputs/postgresql-static-progress.json"
+ROUTINE_INPUTS_REFERENCE_SHA256 = "fdba27285ce37057636a97c38442718f276922fe6b647437dcf367819688bb29"
+ROUTINE_INPUTS_INDEX = ROUTINE_INPUTS_REFERENCE.with_name("definition-replay.tsv")
+ROUTINE_INPUTS_INDEX_SHA256 = "c7d4c6b1b0dfef15e3f04008b09a5ba9651cf61f93c36e5177e7bd55fd245adb"
+ROUTINE_INPUTS_CHECKPOINT = ROUTINE_INPUTS_REFERENCE.with_name("checkpoint.json")
+ROUTINE_INPUTS_CHECKPOINT_SHA256 = "f2927c8bb1aaae98a67eb7f3e93cd0dc4a485f8718a8ee490d3018d2c8aa7a92"
+ROUTINE_INPUTS_OPEN = ROUTINE_INPUTS_REFERENCE.with_name("open-obligations.tsv")
+ROUTINE_INPUTS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+BINDINGS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-bindings/postgresql-static-progress.json"
+BINDINGS_CHECKS_REFERENCE_SHA256 = "5e357ca9978dc79db588203abaf9f6ff6c9d8289c1666daf91d87d0e9df9faf0"
+BINDINGS_CHECKS_INDEX = BINDINGS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+BINDINGS_CHECKS_INDEX_SHA256 = "baedccfc5076593532459afa16898ea8a4ce5f066253fe02a9c4d1403389f9b5"
+BINDINGS_CHECKS_CHECKPOINT = BINDINGS_CHECKS_REFERENCE.with_name("checkpoint.json")
+BINDINGS_CHECKS_CHECKPOINT_SHA256 = "eb0226f677d48ffd6f67dc1509a5bac2dba5f987a5b689df01b61deb680d965d"
+BINDINGS_CHECKS_OPEN = BINDINGS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+BINDINGS_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+TRANSITIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-transitions/postgresql-static-progress.json"
+TRANSITIONS_CHECKS_REFERENCE_SHA256 = "461e75b23c961bb827a6ccce960f947656a376e1fbd78c8173da979d24f4ff93"
+TRANSITIONS_CHECKS_INDEX = TRANSITIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+TRANSITIONS_CHECKS_INDEX_SHA256 = "d55ff9af422702de755a261eea6ffbc91694ca74073dc45d40e0958cbf5c2ad4"
+TRANSITIONS_CHECKS_CHECKPOINT = TRANSITIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+TRANSITIONS_CHECKS_CHECKPOINT_SHA256 = "cda4fb8c65c455fbd0f54fece754d34d6e4ffc5f4f1378c3b18bbef9838480a2"
+TRANSITIONS_CHECKS_OPEN = TRANSITIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+TRANSITIONS_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+IDENTITIES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-identities/postgresql-static-progress.json"
+IDENTITIES_CHECKS_REFERENCE_SHA256 = "6af4f9775336baf8533b251ef64b9b0899e751b20de57eb551fdf068a9e1de4d"
+IDENTITIES_CHECKS_INDEX = IDENTITIES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+IDENTITIES_CHECKS_INDEX_SHA256 = "2fe6942777667df03f524d4584f4df41660114d048aa7dc3ae8a4d0e6105b662"
+IDENTITIES_CHECKS_CHECKPOINT = IDENTITIES_CHECKS_REFERENCE.with_name("checkpoint.json")
+IDENTITIES_CHECKS_CHECKPOINT_SHA256 = "07add4cf760db3d985839ad8fb773f9d5e62d596c95a00b69cbd865f77b53644"
+IDENTITIES_CHECKS_OPEN = IDENTITIES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+IDENTITIES_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+RESOLUTIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-resolutions/postgresql-static-progress.json"
+RESOLUTIONS_CHECKS_REFERENCE_SHA256 = "11cfdcc98355e1f512f490285e68364bcdf39d776c304460bc1c28000a42795a"
+RESOLUTIONS_CHECKS_INDEX = RESOLUTIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+RESOLUTIONS_CHECKS_INDEX_SHA256 = "5f10dac1092cb38661fb3c498dfc5204a5226b2c4ee4bf6e07203fe231d1ec4b"
+RESOLUTIONS_CHECKS_CHECKPOINT = RESOLUTIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+RESOLUTIONS_CHECKS_CHECKPOINT_SHA256 = "6c556c6142d141fc455fe29ac1ca17c6e6fdc3ab11153b41fed012a358be5bbb"
+RESOLUTIONS_CHECKS_OPEN = RESOLUTIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+RESOLUTIONS_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+ATTRIBUTES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-attributes/postgresql-static-progress.json"
+ATTRIBUTES_CHECKS_REFERENCE_SHA256 = "a39605b7f0b42bfe401653bd0767f8267711d79a489be953f15c49079c79cdbc"
+ATTRIBUTES_CHECKS_INDEX = ATTRIBUTES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+ATTRIBUTES_CHECKS_INDEX_SHA256 = "6859c80fc694a2e8f4ddd9b30ba6997ec0abdbff08a4e9d9a63465af09b1469c"
+ATTRIBUTES_CHECKS_CHECKPOINT = ATTRIBUTES_CHECKS_REFERENCE.with_name("checkpoint.json")
+ATTRIBUTES_CHECKS_CHECKPOINT_SHA256 = "8184731169d30091aa6410fd2f34ce3ac1ee76542212b058643337622169ac76"
+ATTRIBUTES_CHECKS_OPEN = ATTRIBUTES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+ATTRIBUTES_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+PORTALS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-portals/postgresql-static-progress.json"
+PORTALS_CHECKS_REFERENCE_SHA256 = "b3960ce774f8636ac1cd6aa4bc623cdab343a6fe33623d6f2596fceeb2aac5c5"
+PORTALS_CHECKS_INDEX = PORTALS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+PORTALS_CHECKS_INDEX_SHA256 = "2437120c6d578d646e8d1dd12243bccf01a2d552d5e798a50ecbf7ab7c2f2ab6"
+PORTALS_CHECKS_CHECKPOINT = PORTALS_CHECKS_REFERENCE.with_name("checkpoint.json")
+PORTALS_CHECKS_CHECKPOINT_SHA256 = "98b83f1c80fb0c66bbcf4932bec27b0197fb8c48a6632d756c67be94c5a1efdd"
+PORTALS_CHECKS_OPEN = PORTALS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+PORTALS_CHECKS_OPEN_SHA256 = "aaf62d0cebdb45cd6fdfd2f7629f160dd7f359e6bd4e620286b22ae68e7dd937"
+COMPILATION_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-compilation/postgresql-static-progress.json"
+COMPILATION_CHECKS_REFERENCE_SHA256 = "b880d765f08136a3e146a792a91262d54353f03db16c96c5cb45341069e1e78a"
+COMPILATION_CHECKS_INDEX = COMPILATION_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+COMPILATION_CHECKS_INDEX_SHA256 = "b27113cf866ed7d474ecc389ef2680bdb123713250abc708bd9a986111a30c93"
+COMPILATION_CHECKS_CHECKPOINT = COMPILATION_CHECKS_REFERENCE.with_name("checkpoint.json")
+COMPILATION_CHECKS_CHECKPOINT_SHA256 = "ae728d17eac934118dae3b586024db1cf1be4c25952835e6e228cf63a4a0ea04"
+COMPILATION_CHECKS_OPEN = COMPILATION_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+COMPILATION_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+LITERALS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-literals/postgresql-static-progress.json"
+LITERALS_CHECKS_REFERENCE_SHA256 = "2d0a17518428606bc0bc6b60acdb3439fad8124cb269b68a7870cd276fc74c8c"
+LITERALS_CHECKS_INDEX = LITERALS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+LITERALS_CHECKS_INDEX_SHA256 = "39c66cc81e6d1c211cb06d5d421eed85733652a5702d0e825666adeddb49f422"
+LITERALS_CHECKS_CHECKPOINT = LITERALS_CHECKS_REFERENCE.with_name("checkpoint.json")
+LITERALS_CHECKS_CHECKPOINT_SHA256 = "5235d8e7dbf816b36da485fe5119ff4cbb498d933357707db0fcb0f508cb907b"
+LITERALS_CHECKS_OPEN = LITERALS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+LITERALS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+DESTINATIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-destinations/postgresql-static-progress.json"
+DESTINATIONS_CHECKS_REFERENCE_SHA256 = "d40628649d6f871a1d405da17271608f27b3eec0661d8c294cc2db5fff48ae48"
+DESTINATIONS_CHECKS_INDEX = DESTINATIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+DESTINATIONS_CHECKS_INDEX_SHA256 = "1c958b772302d3bc1e8c22cc2da2f7f651e56c40ddbe03538269213c6f90764a"
+DESTINATIONS_CHECKS_CHECKPOINT = DESTINATIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+DESTINATIONS_CHECKS_CHECKPOINT_SHA256 = "78beab9f7083b923d940535d0a54b96d34f04a4fad71a94e5bcdf649f62f2f91"
+DESTINATIONS_CHECKS_OPEN = DESTINATIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+DESTINATIONS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+REGISTRATIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-registrations/postgresql-static-progress.json"
+REGISTRATIONS_CHECKS_REFERENCE_SHA256 = "1b180b32e8bc759f338cbb16c66b32ac6bf3e2a320b878eb6b9b6e98cfd80b1a"
+REGISTRATIONS_CHECKS_INDEX = REGISTRATIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+REGISTRATIONS_CHECKS_INDEX_SHA256 = "4b23b0271870d1e2547bd289082ca1207975429425aedde00ab0d832f8b41333"
+REGISTRATIONS_CHECKS_CHECKPOINT = REGISTRATIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+REGISTRATIONS_CHECKS_CHECKPOINT_SHA256 = "a4e79a6741bd60d274bac46d3c748bcd6908a909017ad7b6f8557cf9ad7e9726"
+REGISTRATIONS_CHECKS_OPEN = REGISTRATIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+REGISTRATIONS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+EXECUTION_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-execution/postgresql-static-progress.json"
+EXECUTION_CHECKS_REFERENCE_SHA256 = "ea79f8e9abbd44cd48aa40805357502e9e6993dbce9a4b260d5813557a4b0499"
+EXECUTION_CHECKS_INDEX = EXECUTION_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+EXECUTION_CHECKS_INDEX_SHA256 = "1d6edd2fc1deee73d3a6f82d26239b6ce33f40a5536dbefc31965a770f225743"
+EXECUTION_CHECKS_CHECKPOINT = EXECUTION_CHECKS_REFERENCE.with_name("checkpoint.json")
+EXECUTION_CHECKS_CHECKPOINT_SHA256 = "ee693b6226aaa0efc88050128137a880dfcd4a51257578a89180a2c1fb8b62ef"
+EXECUTION_CHECKS_OPEN = EXECUTION_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+EXECUTION_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+TYPE_PATHS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-type-paths/postgresql-static-progress.json"
+TYPE_PATHS_CHECKS_REFERENCE_SHA256 = "bd4c68036744d62b8bc9eb36def5eec93c5205da944d6541ef18ae72e0480fff"
+TYPE_PATHS_CHECKS_INDEX = TYPE_PATHS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+TYPE_PATHS_CHECKS_INDEX_SHA256 = "b9b9b03a8dbed3b2886291871db172e9721616785bf21c895dab37ceccc261c0"
+TYPE_PATHS_CHECKS_CHECKPOINT = TYPE_PATHS_CHECKS_REFERENCE.with_name("checkpoint.json")
+TYPE_PATHS_CHECKS_CHECKPOINT_SHA256 = "afaa2927a62a46bfa64446e0f28cf1c4aa0a89d821cb010406405b1ac0579992"
+TYPE_PATHS_CHECKS_OPEN = TYPE_PATHS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+TYPE_PATHS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+OBJECT_PATHS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-object-paths/postgresql-static-progress.json"
+OBJECT_PATHS_CHECKS_REFERENCE_SHA256 = "80212845418cef06f56d5dba36cb2c22d1940b3e4d11b0be1a8747938008b76c"
+OBJECT_PATHS_CHECKS_INDEX = OBJECT_PATHS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+OBJECT_PATHS_CHECKS_INDEX_SHA256 = "63ac00ae59450c76cadc02fd7ca390bc41ac3ac84acaee7fd41ef70461165492"
+OBJECT_PATHS_CHECKS_CHECKPOINT = OBJECT_PATHS_CHECKS_REFERENCE.with_name("checkpoint.json")
+OBJECT_PATHS_CHECKS_CHECKPOINT_SHA256 = "97761d032e06f956d3413a01ba065cd26ccf03ab90dd45e4936f2fab8174b4a9"
+OBJECT_PATHS_CHECKS_OPEN = OBJECT_PATHS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+OBJECT_PATHS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+DEPENDENCIES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-dependencies/postgresql-static-progress.json"
+DEPENDENCIES_CHECKS_REFERENCE_SHA256 = "b9cbb1b4a19f3cb96de4fe129ac6e5c51adeec1cef318e86cae6ac588ba08460"
+DEPENDENCIES_CHECKS_INDEX = DEPENDENCIES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+DEPENDENCIES_CHECKS_INDEX_SHA256 = "105615ae578a293ec0edc622dac76f796f73ca168beaa239211ca8393082a225"
+DEPENDENCIES_CHECKS_CHECKPOINT = DEPENDENCIES_CHECKS_REFERENCE.with_name("checkpoint.json")
+DEPENDENCIES_CHECKS_CHECKPOINT_SHA256 = "ec14c117b4e2a70faef74dc86b03d5fd3cd3d7139afc57373fba8133e5509f37"
+DEPENDENCIES_CHECKS_OPEN = DEPENDENCIES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+DEPENDENCIES_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+RELOCATIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-relocations/postgresql-static-progress.json"
+RELOCATIONS_CHECKS_REFERENCE_SHA256 = "0842d3836db91170172f05440fe95fa32d21b02aaf709d0e94a6e91ea4c8007e"
+RELOCATIONS_CHECKS_INDEX = RELOCATIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+RELOCATIONS_CHECKS_INDEX_SHA256 = "e70dad1597825e4b157d404b2d6357e72ad5a00050ab19e62500fab51f630395"
+RELOCATIONS_CHECKS_CHECKPOINT = RELOCATIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+RELOCATIONS_CHECKS_CHECKPOINT_SHA256 = "a7fbc693afead1d55967442f5a4c15e380a02778d4aa3433690d344675bada8b"
+RELOCATIONS_CHECKS_OPEN = RELOCATIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+RELOCATIONS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+ROUTINE_LOOKUP_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-routine-lookup/postgresql-static-progress.json"
+ROUTINE_LOOKUP_CHECKS_REFERENCE_SHA256 = "6f5b8753be2f54eb7b9abd9bc15c1f008d74259cbddf7553d1eee3b33c38d7fe"
+ROUTINE_LOOKUP_CHECKS_INDEX = ROUTINE_LOOKUP_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+ROUTINE_LOOKUP_CHECKS_INDEX_SHA256 = "9d25ae73273066a8f45f9efb87e965978817ae999aab3259a64f909f915ea245"
+ROUTINE_LOOKUP_CHECKS_CHECKPOINT = ROUTINE_LOOKUP_CHECKS_REFERENCE.with_name("checkpoint.json")
+ROUTINE_LOOKUP_CHECKS_CHECKPOINT_SHA256 = "11979eef41680cd5a65d6ebe1e14424f2c8a34d215d963714da1b5b43d169217"
+ROUTINE_LOOKUP_CHECKS_OPEN = ROUTINE_LOOKUP_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+ROUTINE_LOOKUP_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+SESSION_ACTIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-session-actions/postgresql-static-progress.json"
+SESSION_ACTIONS_CHECKS_REFERENCE_SHA256 = "30c635735194f6202920f2f3acc7b210a7bfd1c5c5cf508bd074925179876677"
+SESSION_ACTIONS_CHECKS_INDEX = SESSION_ACTIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+SESSION_ACTIONS_CHECKS_INDEX_SHA256 = "dcd938aedf39b758ab63542418263203b04bcecfde19abfc95dd9cabd6b2f041"
+SESSION_ACTIONS_CHECKS_CHECKPOINT = SESSION_ACTIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+SESSION_ACTIONS_CHECKS_CHECKPOINT_SHA256 = "ea74d877b1d4ff7242e3ed1c3879d5030180d248acb809241fa84ad7b673b911"
+SESSION_ACTIONS_CHECKS_OPEN = SESSION_ACTIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+SESSION_ACTIONS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+STOCK_SETTINGS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-21-stock-settings/postgresql-static-progress.json"
+STOCK_SETTINGS_CHECKS_REFERENCE_SHA256 = "ba14635a8eeed1dc72c5dbd2d24b9c4e976180774fff2c536c59303950838fdb"
+STOCK_SETTINGS_CHECKS_INDEX = STOCK_SETTINGS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+STOCK_SETTINGS_CHECKS_INDEX_SHA256 = "34257933eff1f85b2a4e1cc43690489769f285b392eb12e309cea381522d5e7c"
+STOCK_SETTINGS_CHECKS_CHECKPOINT = STOCK_SETTINGS_CHECKS_REFERENCE.with_name("checkpoint.json")
+STOCK_SETTINGS_CHECKS_CHECKPOINT_SHA256 = "292310c8c0eb1bed9929791df3cab366131e02dd1aff4f7c81a210394d96f810"
+STOCK_SETTINGS_CHECKS_OPEN = STOCK_SETTINGS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+STOCK_SETTINGS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+STOCK_VALUES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-stock-values/postgresql-static-progress.json"
+STOCK_VALUES_CHECKS_REFERENCE_SHA256 = "ccdeb36c741333202b949bdfe7491a6605e9c10265cd7713370394bf32ed01b1"
+STOCK_VALUES_CHECKS_INDEX = STOCK_VALUES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+STOCK_VALUES_CHECKS_INDEX_SHA256 = "6eeed4b6a9dbb9c005432f00d680f4fc63c9fde35bf0f1ae36d7d776cc5f9cf7"
+STOCK_VALUES_CHECKS_CHECKPOINT = STOCK_VALUES_CHECKS_REFERENCE.with_name("checkpoint.json")
+STOCK_VALUES_CHECKS_CHECKPOINT_SHA256 = "b12c58ea3864fe3bc862044d7bf359065b708b8fd9a8ea87aebb0845d67dc4e3"
+STOCK_VALUES_CHECKS_OPEN = STOCK_VALUES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+STOCK_VALUES_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+TRANSACTION_MODES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-transaction-modes/postgresql-static-progress.json"
+TRANSACTION_MODES_CHECKS_REFERENCE_SHA256 = "a9eb2fbe18ddb1e4166c82ae70201690cf9318e0429bea1573577317d429261a"
+TRANSACTION_MODES_CHECKS_INDEX = TRANSACTION_MODES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+TRANSACTION_MODES_CHECKS_INDEX_SHA256 = "ce598feb5bd68dbe960f7d84c45b3355f11a961ae3e7827b26b1c06589e9ef88"
+TRANSACTION_MODES_CHECKS_CHECKPOINT = TRANSACTION_MODES_CHECKS_REFERENCE.with_name("checkpoint.json")
+TRANSACTION_MODES_CHECKS_CHECKPOINT_SHA256 = "74dd306df0fe4843f0e23d490c0bdf81b48e202fb8db26bf06eb2672e0162378"
+TRANSACTION_MODES_CHECKS_OPEN = TRANSACTION_MODES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+TRANSACTION_MODES_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+IDENTITY_ACTIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-identity-actions/postgresql-static-progress.json"
+IDENTITY_ACTIONS_CHECKS_REFERENCE_SHA256 = "df0465afc176134845dd3147b02e9b472715e8de0cbafdcdd15a388772c5daa3"
+IDENTITY_ACTIONS_CHECKS_INDEX = IDENTITY_ACTIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+IDENTITY_ACTIONS_CHECKS_INDEX_SHA256 = "04c0c45c965b40511ac2ad4e8736f648e88fbe36b577c07eecc5dc52d4a07b2f"
+IDENTITY_ACTIONS_CHECKS_CHECKPOINT = IDENTITY_ACTIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+IDENTITY_ACTIONS_CHECKS_CHECKPOINT_SHA256 = "88869f25910e2109450e74e61f64b71874a0c053a3281a9996a461bb09ffaa4b"
+IDENTITY_ACTIONS_CHECKS_OPEN = IDENTITY_ACTIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+IDENTITY_ACTIONS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+TRANSACTION_CONTROL_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-transaction-control/postgresql-static-progress.json"
+TRANSACTION_CONTROL_CHECKS_REFERENCE_SHA256 = "493dccc25f29660da422a521f748e758535b1c48bfbe3b09fd604d63bc61f8f3"
+TRANSACTION_CONTROL_CHECKS_INDEX = TRANSACTION_CONTROL_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+TRANSACTION_CONTROL_CHECKS_INDEX_SHA256 = "c1b0aa7aefd5e07ed0fdfd792d86d8dca2b5ea80ba30a9e0752879aaeec2774e"
+TRANSACTION_CONTROL_CHECKS_CHECKPOINT = TRANSACTION_CONTROL_CHECKS_REFERENCE.with_name("checkpoint.json")
+TRANSACTION_CONTROL_CHECKS_CHECKPOINT_SHA256 = "d10f505a036c3f57afe2fdb2b623ef68a47e1ed21f7fe809317eee2780fa97e3"
+TRANSACTION_CONTROL_CHECKS_OPEN = TRANSACTION_CONTROL_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+TRANSACTION_CONTROL_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+CURSOR_SESSIONS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-cursor-sessions/postgresql-static-progress.json"
+CURSOR_SESSIONS_CHECKS_REFERENCE_SHA256 = "f94dd4132e79ca7924cf49747ebcb0db34de3ad147c81cb0f257289d87f2964c"
+CURSOR_SESSIONS_CHECKS_INDEX = CURSOR_SESSIONS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+CURSOR_SESSIONS_CHECKS_INDEX_SHA256 = "4cb659f1edc3ca9d11508c0b1d947282cec6baacf6124368e464c8e1f94b7116"
+CURSOR_SESSIONS_CHECKS_CHECKPOINT = CURSOR_SESSIONS_CHECKS_REFERENCE.with_name("checkpoint.json")
+CURSOR_SESSIONS_CHECKS_CHECKPOINT_SHA256 = "ed30af6afa983588b9aac0e459f0b501bd871b055171b07169efd2fd923213cd"
+CURSOR_SESSIONS_CHECKS_OPEN = CURSOR_SESSIONS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+CURSOR_SESSIONS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+SYSTEM_TYPES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-system-types/postgresql-static-progress.json"
+SYSTEM_TYPES_CHECKS_REFERENCE_SHA256 = "505447b0dc7eb7652d2c44b9834f82c525fc4e87683ee154b662dc81725a4002"
+SYSTEM_TYPES_CHECKS_INDEX = SYSTEM_TYPES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+SYSTEM_TYPES_CHECKS_INDEX_SHA256 = "c9a44312a80921693a9388cdc2179af0f5ccac6c6f17c0a2d16a9a542099a84f"
+SYSTEM_TYPES_CHECKS_CHECKPOINT = SYSTEM_TYPES_CHECKS_REFERENCE.with_name("checkpoint.json")
+SYSTEM_TYPES_CHECKS_CHECKPOINT_SHA256 = "fef9d8a75d99688626e9af54287d35f70033831d4d5ce21fe09a18dac190f78a"
+SYSTEM_TYPES_CHECKS_OPEN = SYSTEM_TYPES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+SYSTEM_TYPES_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+ROLE_BOOLEANS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-role-booleans/postgresql-static-progress.json"
+ROLE_BOOLEANS_CHECKS_REFERENCE_SHA256 = "6479396919b53f4f6e07789bf8bf432e69e73259f400815a92644a70197d803e"
+ROLE_BOOLEANS_CHECKS_INDEX = ROLE_BOOLEANS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+ROLE_BOOLEANS_CHECKS_INDEX_SHA256 = "c89e0380668a38fc4338a69d37b48f934926bd3f89f3533a372a5f7a47166c5c"
+ROLE_BOOLEANS_CHECKS_CHECKPOINT = ROLE_BOOLEANS_CHECKS_REFERENCE.with_name("checkpoint.json")
+ROLE_BOOLEANS_CHECKS_CHECKPOINT_SHA256 = "d01c2774af71a59765ab093d8b14acaef4073cff097f267fcbc2c46df1a440ba"
+ROLE_BOOLEANS_CHECKS_OPEN = ROLE_BOOLEANS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+ROLE_BOOLEANS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+CURSOR_CARDINALITY_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-cursor-cardinality/postgresql-static-progress.json"
+CURSOR_CARDINALITY_CHECKS_REFERENCE_SHA256 = "ecfd6faae36964c310ebda6576dc99aa195bac790a8cfa5f099a4586cd153e42"
+CURSOR_CARDINALITY_CHECKS_INDEX = CURSOR_CARDINALITY_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+CURSOR_CARDINALITY_CHECKS_INDEX_SHA256 = "54139156ceaa4be1286328d4125c2845c30f0440346394fd81234c8a2e0b37a4"
+CURSOR_CARDINALITY_CHECKS_CHECKPOINT = CURSOR_CARDINALITY_CHECKS_REFERENCE.with_name("checkpoint.json")
+CURSOR_CARDINALITY_CHECKS_CHECKPOINT_SHA256 = "1a3ba4330711190bf3b427ef96143b1ea2aff1106d9057146cc130d36eba7b4b"
+CURSOR_CARDINALITY_CHECKS_OPEN = CURSOR_CARDINALITY_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+CURSOR_CARDINALITY_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+FIXED_SETTINGS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-fixed-settings/postgresql-static-progress.json"
+FIXED_SETTINGS_CHECKS_REFERENCE_SHA256 = "bd9ed9eb075b6e3ea8efcb404ac808cb2f252d798b6a8579037df5f1c48dd3ed"
+FIXED_SETTINGS_CHECKS_INDEX = FIXED_SETTINGS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+FIXED_SETTINGS_CHECKS_INDEX_SHA256 = "ea7f2ef493d5799bde869ba275684d2f9e4b8e2dc1a527e7d92f3c9476984adc"
+FIXED_SETTINGS_CHECKS_CHECKPOINT = FIXED_SETTINGS_CHECKS_REFERENCE.with_name("checkpoint.json")
+FIXED_SETTINGS_CHECKS_CHECKPOINT_SHA256 = "9a672f7716ca17fa01dfd9fb8a7fd7751a689fbac0c96105f5bf1bcb7589f15c"
+FIXED_SETTINGS_CHECKS_OPEN = FIXED_SETTINGS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+FIXED_SETTINGS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+ROLE_ENUMS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-role-enums/postgresql-static-progress.json"
+ROLE_ENUMS_CHECKS_REFERENCE_SHA256 = "6ecda5e54cae67248abef4656407fe986fa4de587cd6eff839807c9f56d6060b"
+ROLE_ENUMS_CHECKS_INDEX = ROLE_ENUMS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+ROLE_ENUMS_CHECKS_INDEX_SHA256 = "117806fce0a5a880877453d22a8ded0dd70229382cb0364915b0f197404f6866"
+ROLE_ENUMS_CHECKS_CHECKPOINT = ROLE_ENUMS_CHECKS_REFERENCE.with_name("checkpoint.json")
+ROLE_ENUMS_CHECKS_CHECKPOINT_SHA256 = "c7b7195f494f3dccd8e1f10d8dc75b2abd74f9c7948c95f3526111ab933402bf"
+ROLE_ENUMS_CHECKS_OPEN = ROLE_ENUMS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+ROLE_ENUMS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+CLIENT_ENCODING_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-client-encoding/postgresql-static-progress.json"
+CLIENT_ENCODING_CHECKS_REFERENCE_SHA256 = "5bd82cb7783e243b518dfc9ccc983a3a68f637233ef29115debaeb9a3c43bfc2"
+CLIENT_ENCODING_CHECKS_INDEX = CLIENT_ENCODING_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+CLIENT_ENCODING_CHECKS_INDEX_SHA256 = "d2fefcf835a593324b0296b04f920051b9a2d0fbe6d1dddfb6ec463c04a676fd"
+CLIENT_ENCODING_CHECKS_CHECKPOINT = CLIENT_ENCODING_CHECKS_REFERENCE.with_name("checkpoint.json")
+CLIENT_ENCODING_CHECKS_CHECKPOINT_SHA256 = "a2a7423e68e555da9291ebbce038681ea0417f294a43ccd3998d8673ab4f296e"
+CLIENT_ENCODING_CHECKS_OPEN = CLIENT_ENCODING_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+CLIENT_ENCODING_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+ROLE_NUMBERS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-role-numbers/postgresql-static-progress.json"
+ROLE_NUMBERS_CHECKS_REFERENCE_SHA256 = "d1184f9726838bab47061807d0ecfac25a989cb93288ddd259d122ab41ba4a36"
+ROLE_NUMBERS_CHECKS_INDEX = ROLE_NUMBERS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+ROLE_NUMBERS_CHECKS_INDEX_SHA256 = "6d5d6be1c5572e566c2f349cc6f757580309eb0e23a263dc01b4d198cfc7d9c5"
+ROLE_NUMBERS_CHECKS_CHECKPOINT = ROLE_NUMBERS_CHECKS_REFERENCE.with_name("checkpoint.json")
+ROLE_NUMBERS_CHECKS_CHECKPOINT_SHA256 = "a4d5e22663cc0ac4eb870c6e8809e5fa7b099f4adc5b4de660390553865003fa"
+ROLE_NUMBERS_CHECKS_OPEN = ROLE_NUMBERS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+ROLE_NUMBERS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-membership-identities/postgresql-static-progress.json"
+MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE_SHA256 = "7aab6e9aa4423c953efdd90122b0444111da1cc09306a52d30e2a60d9109c867"
+MEMBERSHIP_IDENTITIES_CHECKS_INDEX = MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+MEMBERSHIP_IDENTITIES_CHECKS_INDEX_SHA256 = "525dfee6916c1c3ce6d45a200c1c606bf9a10cc1f50f4096dbbe6c2524837960"
+MEMBERSHIP_IDENTITIES_CHECKS_CHECKPOINT = MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE.with_name("checkpoint.json")
+MEMBERSHIP_IDENTITIES_CHECKS_CHECKPOINT_SHA256 = "e52fd112bbd5b99b8cb65ce9d6eca5c74dd051f1a8ae8102960d5a07b2edba42"
+MEMBERSHIP_IDENTITIES_CHECKS_OPEN = MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+MEMBERSHIP_IDENTITIES_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+TIME_ZONE_OFFSETS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-time-zone-offsets/postgresql-static-progress.json"
+TIME_ZONE_OFFSETS_CHECKS_REFERENCE_SHA256 = "ac9b60ef74e8407998943e547c2fea8b0cd9c95a18484d9a772bc843aa5bf4c5"
+TIME_ZONE_OFFSETS_CHECKS_INDEX = TIME_ZONE_OFFSETS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+TIME_ZONE_OFFSETS_CHECKS_INDEX_SHA256 = "c18941adb289dc5ed7772ac917fcd1adb4e23118a606912db77a0fafdadc619a"
+TIME_ZONE_OFFSETS_CHECKS_CHECKPOINT = TIME_ZONE_OFFSETS_CHECKS_REFERENCE.with_name("checkpoint.json")
+TIME_ZONE_OFFSETS_CHECKS_CHECKPOINT_SHA256 = "a795c93b9d823ad08acdce04c94094196d8f2ab633f375c40a40ae2324f6b589"
+TIME_ZONE_OFFSETS_CHECKS_OPEN = TIME_ZONE_OFFSETS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+TIME_ZONE_OFFSETS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+RUNNING_MODES_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-running-modes/postgresql-static-progress.json"
+RUNNING_MODES_CHECKS_REFERENCE_SHA256 = "3261940634d309ab46eab879bcd7b2229723f90b429456d5d6f433cecb6955a1"
+RUNNING_MODES_CHECKS_INDEX = RUNNING_MODES_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+RUNNING_MODES_CHECKS_INDEX_SHA256 = "48694931a9f9cafaff4f0076548a523b1a720703bcaf558356ab5ec6851a8bb8"
+RUNNING_MODES_CHECKS_CHECKPOINT = RUNNING_MODES_CHECKS_REFERENCE.with_name("checkpoint.json")
+RUNNING_MODES_CHECKS_CHECKPOINT_SHA256 = "54caa37c1716899af1d57ec9f167c0abcd4e905485382ffbb8f46403f9f1a08c"
+RUNNING_MODES_CHECKS_OPEN = RUNNING_MODES_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+RUNNING_MODES_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
+SETTING_HOOKS_CHECKS_REFERENCE = PRIOR_INDEX.parents[1] / "2026-12-22-setting-hooks/postgresql-static-progress.json"
+SETTING_HOOKS_CHECKS_REFERENCE_SHA256 = "04e49113cb930827b26dd03d399b3187124fb2af93bab2cd3dcb88593a9d5393"
+SETTING_HOOKS_CHECKS_INDEX = SETTING_HOOKS_CHECKS_REFERENCE.with_name("definition-replay.tsv")
+SETTING_HOOKS_CHECKS_INDEX_SHA256 = "e9fef717ed1fd29847c8d0e41547ee5e68c43484d0a2348caecd10a9a914e77c"
+SETTING_HOOKS_CHECKS_CHECKPOINT = SETTING_HOOKS_CHECKS_REFERENCE.with_name("checkpoint.json")
+SETTING_HOOKS_CHECKS_CHECKPOINT_SHA256 = "8f162016385b1b7c7b0e5247137f22d0e1d6d62ad4a0c5e114f980e93d0b593f"
+SETTING_HOOKS_CHECKS_OPEN = SETTING_HOOKS_CHECKS_REFERENCE.with_name("open-obligations.tsv")
+SETTING_HOOKS_CHECKS_OPEN_SHA256 = "41c07c49e1b10079f4c7f728545218555970189e332fc33c8c302dbf6b3b1d59"
 
 
 def preserve_invocations(rows, reference=FOREIGN_CHECKPOINT, reference_sha=FOREIGN_CHECKPOINT_SHA256):
@@ -568,7 +997,8 @@ def preserve_invocations(rows, reference=FOREIGN_CHECKPOINT, reference_sha=FOREI
     return len(prior)
 
 
-def preserve_static_cases(rows, *, reference=STATIC_REFERENCE, reference_sha=STATIC_REFERENCE_SHA256):
+def preserve_static_cases(rows, *, reference=STATIC_REFERENCE, reference_sha=STATIC_REFERENCE_SHA256,
+                          family_contexts=None):
     """Preserve both spellings, native results, descriptors and any invocation receipts."""
     raw = reference.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == reference_sha, "static reference changed")
@@ -577,7 +1007,16 @@ def preserve_static_cases(rows, *, reference=STATIC_REFERENCE, reference_sha=STA
     prior = json.loads(raw)["rows"]
     for old in prior:
         key = old["sqlSha256"]
-        require(key in current and all(current[key].get(k) == v for k, v in old.items()),
+        # Earlier registrations only recorded the unbound caller. Add the
+        # separately checked certificate for this exact occurrence. Keep all
+        # prior fields, the order and multiplicity of the registrations.
+        if family_contexts and "initialCreation" in old:
+            for item in old["initialCreation"]:
+                occurrence = key, item["source"], item["line"]
+                if (item["stage"] == "sql-creation" and "deferredBody" in item
+                        and occurrence in family_contexts):
+                    item.setdefault("familyContext", family_contexts[occurrence])
+        require(key in current and all(k in current[key] and current[key][k] == v for k, v in old.items()),
                 ("lost static result", key))
     return len(prior)
 
@@ -625,6 +1064,26 @@ def definition_progress(index, *, reference=PRIOR_INDEX, reference_sha=PRIOR_IND
         if after == "unsupported":
             unresolved["/".join((*key[:2], entry["emptyCatalogDiagnostic"]))] += 1
     return {"priorIndexSha256": reference_sha, "transitions": transitions, "unsupportedDiagnostics": unresolved}
+
+
+def check_initial_sql_families(sql):
+    """Recount conditional decisions and preserve the earlier unbound-call cohort."""
+    selected = [r for r in sql["definitions"] if "initialCreationContract" in r]
+    require(len(selected) == 90, "changed initial SQL family population")
+    contexts = []
+    for row in selected:
+        caller = unbound(row)
+        require(caller["contract"] == "unsupported" and caller.get("diagnostic") == "routine_polymorphic_invocation"
+                and all(row["initialCreationContract"][form]["status"] == "valid" for form in ("source", "canonical")),
+                "changed SQL registration or caller requirement")
+        if "familyContext" in row:
+            contexts.append(row["familyContext"])
+    if contexts or "initialFamilyContexts" in sql:
+        totals = Counter(c["policy"] for c in contexts)
+        totals.update({key: sum(c[key] for c in contexts) for key in ("count", "admitted", "refused")})
+        require(len(contexts) == len(selected) and totals == sql.get("initialFamilyContexts"),
+                "changed SQL family coverage")
+    return len(selected)
 
 
 def open_obligations(source, sql, pl):
@@ -789,6 +1248,35 @@ def summarize(directory, index_path=None, open_path=None):
     raw = read("native-raw-actions.json")
     script = read("typed-script.json")
     pairs = read("production-pairs.json")
+    boundary = validate_pair_boundary(read("pair-boundary.json"), pairs)
+    require(set(pairs["initialStatic"]) == {"default", "type-name"}
+            and pairs["initialStatic"].keys() <= pairs["acceptedStatic"].keys(),
+            "missing initial production comparison")
+    require(pairs["prerequisiteKinds"].keys() == pairs["acceptedStatic"].keys(),
+            "missing production prerequisite inventory")
+    require(pairs["byMode"].keys() == pairs["acceptedStatic"].keys(),
+            "missing static comparison for a parser mode")
+    for mode, counts in pairs["acceptedStatic"].items():
+        for snapshot in (counts, pairs["initialStatic"].get(mode, {})):
+            require(snapshot.keys() <= {"valid", "invalid", "unsupported", "emptyScript"}
+                    and all(type(n) is int and n >= 0 for n in snapshot.values()),
+                    ("invalid production decision counts", mode))
+        require(sum(counts.values()) == pairs["byMode"][mode]["nativeAcceptedTyped"],
+                ("unaccounted typed production inputs", mode))
+        prerequisites = pairs["prerequisiteKinds"][mode]
+        if mode == "type-name":
+            require(set(prerequisites) <= {"type-lookup"} and not counts.get("emptyScript", 0),
+                    "unexpected type-name prerequisite or empty fragment")
+        require(all(kind and type(n) is int and n > 0 for kind, n in prerequisites.items())
+                and sum(prerequisites.values()) == counts.get("unsupported", 0),
+                ("unaccounted production prerequisites", mode))
+        if mode in pairs["initialStatic"]:
+            initial = pairs["initialStatic"][mode]
+            require(initial.get("unsupported", 0) == 0
+                    and counts.get("emptyScript", 0) == initial.get("emptyScript", 0),
+                    ("incomplete initial production decisions", mode))
+            require(sum(counts.values()) == sum(initial.values()),
+                    ("different compact and initial production populations", mode))
     fresh = validate_fresh_replay(read("fresh-static-replay.json"),
                                   pairs["parserSha256"], pairs["postgresSha256"])
     source = read("postgresql-vendored-statements.json")
@@ -853,12 +1341,12 @@ def summarize(directory, index_path=None, open_path=None):
     execution = plpgsql_execution(programs, pl_replay)
     initial = check_initial_bodies(pl["definitions"])
     inline_failures = check_inline_failures(pl["definitions"])
-    deferred_creations = [r for r in sql["definitions"] if "initialCreationContract" in r]
-    require(len(deferred_creations) == 90 and all(
-        r["contract"] == "unsupported" and r.get("diagnostic") == "routine_polymorphic_invocation" and
-        all(r["initialCreationContract"][form]["status"] == "valid" for form in ("source", "canonical"))
-        for r in deferred_creations), "changed deferred SQL registration observations")
-    require(initial == pl["initialBodyCounts"], "changed initial PL/pgSQL invocation totals")
+    registered_families = check_initial_sql_families(sql)
+    require(initial == pl["initialBodyCounts"], "changed initial PL/pgSQL body totals")
+    signatures = signature_entries(pl["definitions"])
+    composites = composite_entries(pl["definitions"])
+    arguments = argument_entries(pl["definitions"])
+    installed = installed_entries(pl["definitions"])
     # Preserve occurrence multiplicity. The whole-statement replay, by
     # contrast, counts a given server command just once across locations.
     invocations = [
@@ -880,6 +1368,8 @@ def summarize(directory, index_path=None, open_path=None):
     index = definition_index(sql["definitions"], programs)
     bodies_progress = definition_progress(index)
     static_progress = validate_progress(source, progress, sql, pl)
+    family_contexts = {(r["sqlSha256"], r["source"], r["line"]): r["familyContext"]
+                       for r in sql["definitions"] if "familyContext" in r}
     for since, preserved, idx, idx_sha, ref, ref_sha in (
         ("sinceDecember15Static", "preservedDecember15", STATIC_INDEX, STATIC_INDEX_SHA256,
          STATIC_REFERENCE, STATIC_REFERENCE_SHA256),
@@ -951,10 +1441,101 @@ def summarize(directory, index_path=None, open_path=None):
          ROUTINE_LOOKUPS_REFERENCE, ROUTINE_LOOKUPS_REFERENCE_SHA256),
         ("sinceDecember16Contexts", "preservedDecember16Contexts", CONTEXTS_INDEX, CONTEXTS_INDEX_SHA256,
          CONTEXTS_REFERENCE, CONTEXTS_REFERENCE_SHA256),
+        ("sinceDecember16Namespaces", "preservedDecember16Namespaces", NAMESPACES_INDEX, NAMESPACES_INDEX_SHA256,
+         NAMESPACES_REFERENCE, NAMESPACES_REFERENCE_SHA256),
+        ("sinceDecember19Domains", "preservedDecember19Domains", DOMAINS_INDEX, DOMAINS_INDEX_SHA256,
+         DOMAINS_REFERENCE, DOMAINS_REFERENCE_SHA256),
+        ("sinceDecember19Rows", "preservedDecember19Rows", ROWS_INDEX, ROWS_INDEX_SHA256,
+         ROWS_REFERENCE, ROWS_REFERENCE_SHA256),
+        ("sinceDecember19Locals", "preservedDecember19Locals", LOCALS_INDEX, LOCALS_INDEX_SHA256,
+         LOCALS_REFERENCE, LOCALS_REFERENCE_SHA256),
+        ("sinceDecember19Types", "preservedDecember19Types", TYPE_NAMES_INDEX, TYPE_NAMES_INDEX_SHA256,
+         TYPE_NAMES_REFERENCE, TYPE_NAMES_REFERENCE_SHA256),
+        ("sinceDecember19Settings", "preservedDecember19Settings", RELSET_INDEX, RELSET_INDEX_SHA256,
+         RELSET_REFERENCE, RELSET_REFERENCE_SHA256),
+        ("sinceDecember19Renames", "preservedDecember19Renames", RENAME_CHECKS_INDEX, RENAME_CHECKS_INDEX_SHA256,
+         RENAME_CHECKS_REFERENCE, RENAME_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember19Privileges", "preservedDecember19Privileges", PRIV_CHECKS_INDEX, PRIV_CHECKS_INDEX_SHA256,
+         PRIV_CHECKS_REFERENCE, PRIV_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember19Lookups", "preservedDecember19Lookups", LOOKUP_CHECKS_INDEX, LOOKUP_CHECKS_INDEX_SHA256,
+         LOOKUP_CHECKS_REFERENCE, LOOKUP_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember19Registrations", "preservedDecember19Registrations", REGISTRATION_CHECKS_INDEX, REGISTRATION_CHECKS_INDEX_SHA256,
+         REGISTRATION_CHECKS_REFERENCE, REGISTRATION_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21RoutineInputs", "preservedDecember21RoutineInputs", ROUTINE_INPUTS_INDEX, ROUTINE_INPUTS_INDEX_SHA256,
+         ROUTINE_INPUTS_REFERENCE, ROUTINE_INPUTS_REFERENCE_SHA256),
+        ("sinceDecember21Bindings", "preservedDecember21Bindings", BINDINGS_CHECKS_INDEX, BINDINGS_CHECKS_INDEX_SHA256,
+         BINDINGS_CHECKS_REFERENCE, BINDINGS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Transitions", "preservedDecember21Transitions", TRANSITIONS_CHECKS_INDEX, TRANSITIONS_CHECKS_INDEX_SHA256,
+         TRANSITIONS_CHECKS_REFERENCE, TRANSITIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Identities", "preservedDecember21Identities", IDENTITIES_CHECKS_INDEX, IDENTITIES_CHECKS_INDEX_SHA256,
+         IDENTITIES_CHECKS_REFERENCE, IDENTITIES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Resolutions", "preservedDecember21Resolutions", RESOLUTIONS_CHECKS_INDEX, RESOLUTIONS_CHECKS_INDEX_SHA256,
+         RESOLUTIONS_CHECKS_REFERENCE, RESOLUTIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Attributes", "preservedDecember21Attributes", ATTRIBUTES_CHECKS_INDEX, ATTRIBUTES_CHECKS_INDEX_SHA256,
+         ATTRIBUTES_CHECKS_REFERENCE, ATTRIBUTES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Portals", "preservedDecember21Portals", PORTALS_CHECKS_INDEX, PORTALS_CHECKS_INDEX_SHA256,
+         PORTALS_CHECKS_REFERENCE, PORTALS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Compilation", "preservedDecember21Compilation", COMPILATION_CHECKS_INDEX, COMPILATION_CHECKS_INDEX_SHA256,
+         COMPILATION_CHECKS_REFERENCE, COMPILATION_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Literals", "preservedDecember21Literals", LITERALS_CHECKS_INDEX, LITERALS_CHECKS_INDEX_SHA256,
+         LITERALS_CHECKS_REFERENCE, LITERALS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Destinations", "preservedDecember21Destinations", DESTINATIONS_CHECKS_INDEX, DESTINATIONS_CHECKS_INDEX_SHA256,
+         DESTINATIONS_CHECKS_REFERENCE, DESTINATIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Registrations", "preservedDecember21Registrations", REGISTRATIONS_CHECKS_INDEX, REGISTRATIONS_CHECKS_INDEX_SHA256,
+         REGISTRATIONS_CHECKS_REFERENCE, REGISTRATIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Execution", "preservedDecember21Execution", EXECUTION_CHECKS_INDEX, EXECUTION_CHECKS_INDEX_SHA256,
+         EXECUTION_CHECKS_REFERENCE, EXECUTION_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21TypePaths", "preservedDecember21TypePaths", TYPE_PATHS_CHECKS_INDEX, TYPE_PATHS_CHECKS_INDEX_SHA256,
+         TYPE_PATHS_CHECKS_REFERENCE, TYPE_PATHS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21ObjectPaths", "preservedDecember21ObjectPaths", OBJECT_PATHS_CHECKS_INDEX, OBJECT_PATHS_CHECKS_INDEX_SHA256,
+         OBJECT_PATHS_CHECKS_REFERENCE, OBJECT_PATHS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Dependencies", "preservedDecember21Dependencies", DEPENDENCIES_CHECKS_INDEX, DEPENDENCIES_CHECKS_INDEX_SHA256,
+         DEPENDENCIES_CHECKS_REFERENCE, DEPENDENCIES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21Relocations", "preservedDecember21Relocations", RELOCATIONS_CHECKS_INDEX, RELOCATIONS_CHECKS_INDEX_SHA256,
+         RELOCATIONS_CHECKS_REFERENCE, RELOCATIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21RoutineLookup", "preservedDecember21RoutineLookup", ROUTINE_LOOKUP_CHECKS_INDEX, ROUTINE_LOOKUP_CHECKS_INDEX_SHA256,
+         ROUTINE_LOOKUP_CHECKS_REFERENCE, ROUTINE_LOOKUP_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21SessionActions", "preservedDecember21SessionActions", SESSION_ACTIONS_CHECKS_INDEX, SESSION_ACTIONS_CHECKS_INDEX_SHA256,
+         SESSION_ACTIONS_CHECKS_REFERENCE, SESSION_ACTIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember21StockSettings", "preservedDecember21StockSettings", STOCK_SETTINGS_CHECKS_INDEX, STOCK_SETTINGS_CHECKS_INDEX_SHA256,
+         STOCK_SETTINGS_CHECKS_REFERENCE, STOCK_SETTINGS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22StockValues", "preservedDecember22StockValues", STOCK_VALUES_CHECKS_INDEX, STOCK_VALUES_CHECKS_INDEX_SHA256,
+         STOCK_VALUES_CHECKS_REFERENCE, STOCK_VALUES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22TransactionModes", "preservedDecember22TransactionModes", TRANSACTION_MODES_CHECKS_INDEX, TRANSACTION_MODES_CHECKS_INDEX_SHA256,
+         TRANSACTION_MODES_CHECKS_REFERENCE, TRANSACTION_MODES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22IdentityActions", "preservedDecember22IdentityActions", IDENTITY_ACTIONS_CHECKS_INDEX, IDENTITY_ACTIONS_CHECKS_INDEX_SHA256,
+         IDENTITY_ACTIONS_CHECKS_REFERENCE, IDENTITY_ACTIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22TransactionControl", "preservedDecember22TransactionControl", TRANSACTION_CONTROL_CHECKS_INDEX, TRANSACTION_CONTROL_CHECKS_INDEX_SHA256,
+         TRANSACTION_CONTROL_CHECKS_REFERENCE, TRANSACTION_CONTROL_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22CursorSessions", "preservedDecember22CursorSessions", CURSOR_SESSIONS_CHECKS_INDEX, CURSOR_SESSIONS_CHECKS_INDEX_SHA256,
+         CURSOR_SESSIONS_CHECKS_REFERENCE, CURSOR_SESSIONS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22SystemTypes", "preservedDecember22SystemTypes", SYSTEM_TYPES_CHECKS_INDEX, SYSTEM_TYPES_CHECKS_INDEX_SHA256,
+         SYSTEM_TYPES_CHECKS_REFERENCE, SYSTEM_TYPES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22RoleBooleans", "preservedDecember22RoleBooleans", ROLE_BOOLEANS_CHECKS_INDEX, ROLE_BOOLEANS_CHECKS_INDEX_SHA256,
+         ROLE_BOOLEANS_CHECKS_REFERENCE, ROLE_BOOLEANS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22CursorCardinality", "preservedDecember22CursorCardinality", CURSOR_CARDINALITY_CHECKS_INDEX, CURSOR_CARDINALITY_CHECKS_INDEX_SHA256,
+         CURSOR_CARDINALITY_CHECKS_REFERENCE, CURSOR_CARDINALITY_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22FixedSettings", "preservedDecember22FixedSettings", FIXED_SETTINGS_CHECKS_INDEX, FIXED_SETTINGS_CHECKS_INDEX_SHA256,
+         FIXED_SETTINGS_CHECKS_REFERENCE, FIXED_SETTINGS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22RoleEnums", "preservedDecember22RoleEnums", ROLE_ENUMS_CHECKS_INDEX, ROLE_ENUMS_CHECKS_INDEX_SHA256,
+         ROLE_ENUMS_CHECKS_REFERENCE, ROLE_ENUMS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22ClientEncoding", "preservedDecember22ClientEncoding", CLIENT_ENCODING_CHECKS_INDEX, CLIENT_ENCODING_CHECKS_INDEX_SHA256,
+         CLIENT_ENCODING_CHECKS_REFERENCE, CLIENT_ENCODING_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22RoleNumbers", "preservedDecember22RoleNumbers", ROLE_NUMBERS_CHECKS_INDEX, ROLE_NUMBERS_CHECKS_INDEX_SHA256,
+         ROLE_NUMBERS_CHECKS_REFERENCE, ROLE_NUMBERS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22MembershipIdentities", "preservedDecember22MembershipIdentities", MEMBERSHIP_IDENTITIES_CHECKS_INDEX, MEMBERSHIP_IDENTITIES_CHECKS_INDEX_SHA256,
+         MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE, MEMBERSHIP_IDENTITIES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22TimeZoneOffsets", "preservedDecember22TimeZoneOffsets", TIME_ZONE_OFFSETS_CHECKS_INDEX, TIME_ZONE_OFFSETS_CHECKS_INDEX_SHA256,
+         TIME_ZONE_OFFSETS_CHECKS_REFERENCE, TIME_ZONE_OFFSETS_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22RunningModes", "preservedDecember22RunningModes", RUNNING_MODES_CHECKS_INDEX, RUNNING_MODES_CHECKS_INDEX_SHA256,
+         RUNNING_MODES_CHECKS_REFERENCE, RUNNING_MODES_CHECKS_REFERENCE_SHA256),
+        ("sinceDecember22SettingHooks", "preservedDecember22SettingHooks", SETTING_HOOKS_CHECKS_INDEX, SETTING_HOOKS_CHECKS_INDEX_SHA256,
+         SETTING_HOOKS_CHECKS_REFERENCE, SETTING_HOOKS_CHECKS_REFERENCE_SHA256),
     ):
         latest = definition_progress(index, reference=idx, reference_sha=idx_sha)
         bodies_progress[since] = select(latest, "priorIndexSha256", "transitions")
-        static_progress[preserved] = preserve_static_cases(progress["rows"], reference=ref, reference_sha=ref_sha)
+        static_progress[preserved] = preserve_static_cases(
+            progress["rows"], reference=ref, reference_sha=ref_sha, family_contexts=family_contexts)
         old_keys = {r["sqlSha256"] for r in json.loads(ref.read_bytes())["rows"]}
         static_progress[since] = Counter(
             "/".join((r["node"], r["status"], r["sourceSqlstate"]))
@@ -963,13 +1544,29 @@ def summarize(directory, index_path=None, open_path=None):
     pending, pending_counts = open_obligations(source, sql, pl)
     supplied_bodies = catalog_bodies.validate(pl, catalog_body_report)
     conditions = conditional_bodies(pending, sql, pl)
-    require(family_results["occurrences"] == family_results["symbolicBodies"] ==
-            conditions["stages"]["after-binding"] == pending_counts["sql-body"]
+    # Earlier reports kept every SQL family open. Conditional certificates
+    # retain the unbound callers but no longer belong to the open body index.
+    certified = sum("familyContext" in row for row in sql["definitions"])
+    require(family_results["occurrences"] == family_results["symbolicBodies"] == registered_families
+            and registered_families == certified + pending_counts["sql-body"]
+            and conditions["stages"]["after-binding"] == pending_counts["sql-body"]
             and family_results["symbolicBodyCalls"] == family_results["validDecisions"],
             "incomplete polymorphic body value coverage")
-    require(supplied_bodies["independentBody"]["occurrences"] == pending_counts["plpgsql-body"] ==
-            sum(n for stage, n in conditions["stages"].items() if stage != "after-binding"),
-            "incomplete PL/pgSQL body conditions")
+    compiled = []
+    for row in pl["definitions"]:
+        key = row["source"], row["line"]
+        if key in delayed.CASES:
+            delayed.verify_row(key, row)
+            compiled.append({**select(row, "source", "line", "sqlSha256"),
+                             "canonicalSha256": row["nativeDefinition"]["canonicalSha256"],
+                             "failure": row["initialBodyContract"]["source"]["compileFailure"]})
+    require(len(compiled) == len(delayed.CASES)
+            and supplied_bodies["independentBody"]["occurrences"] ==
+                pending_counts["plpgsql-body"] + len(compiled) + len(signatures) + len(composites)
+                + len(arguments) + len(installed)
+            and pending_counts["plpgsql-body"] == sum(
+                n for stage, n in conditions["stages"].items() if stage != "after-binding"),
+            "incomplete PL/pgSQL compiler or entry evidence")
     if open_path is not None:
         open_path.write_bytes(pending)
     if index_path is not None:
@@ -1031,7 +1628,97 @@ def summarize(directory, index_path=None, open_path=None):
                             "sinceDecember16Lookups": prior_obligations(
                                 pending, ROUTINE_LOOKUPS_OPEN, ROUTINE_LOOKUPS_OPEN_SHA256),
                             "sinceDecember16Contexts": prior_obligations(
-                                pending, CONTEXTS_OPEN, CONTEXTS_OPEN_SHA256)},
+                                pending, CONTEXTS_OPEN, CONTEXTS_OPEN_SHA256),
+                            "sinceDecember16Namespaces": prior_obligations(
+                                pending, NAMESPACES_OPEN, NAMESPACES_OPEN_SHA256),
+                            "sinceDecember19Domains": prior_obligations(
+                                pending, DOMAINS_OPEN, DOMAINS_OPEN_SHA256),
+                            "sinceDecember19Rows": prior_obligations(
+                                pending, ROWS_OPEN, ROWS_OPEN_SHA256),
+                            "sinceDecember19Locals": prior_obligations(
+                                pending, LOCALS_OPEN, LOCALS_OPEN_SHA256),
+                            "sinceDecember19Types": prior_obligations(
+                                pending, TYPE_NAMES_OPEN, TYPE_NAMES_OPEN_SHA256),
+                            "sinceDecember19Settings": prior_obligations(
+                                pending, RELSET_OPEN, RELSET_OPEN_SHA256),
+                            "sinceDecember19Renames": prior_obligations(
+                                pending, RENAME_CHECKS_OPEN, RENAME_CHECKS_OPEN_SHA256),
+                            "sinceDecember19Privileges": prior_obligations(
+                                pending, PRIV_CHECKS_OPEN, PRIV_CHECKS_OPEN_SHA256),
+                            "sinceDecember19Lookups": prior_obligations(
+                                pending, LOOKUP_CHECKS_OPEN, LOOKUP_CHECKS_OPEN_SHA256),
+                            "sinceDecember19Registrations": prior_obligations(
+                                pending, REGISTRATION_CHECKS_OPEN, REGISTRATION_CHECKS_OPEN_SHA256),
+                            "sinceDecember21RoutineInputs": prior_obligations(
+                                pending, ROUTINE_INPUTS_OPEN, ROUTINE_INPUTS_OPEN_SHA256),
+                            "sinceDecember21Bindings": prior_obligations(
+                                pending, BINDINGS_CHECKS_OPEN, BINDINGS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Transitions": prior_obligations(
+                                pending, TRANSITIONS_CHECKS_OPEN, TRANSITIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Identities": prior_obligations(
+                                pending, IDENTITIES_CHECKS_OPEN, IDENTITIES_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Resolutions": prior_obligations(
+                                pending, RESOLUTIONS_CHECKS_OPEN, RESOLUTIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Attributes": prior_obligations(
+                                pending, ATTRIBUTES_CHECKS_OPEN, ATTRIBUTES_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Portals": prior_obligations(
+                                pending, PORTALS_CHECKS_OPEN, PORTALS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Compilation": prior_obligations(
+                                pending, COMPILATION_CHECKS_OPEN, COMPILATION_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Literals": prior_obligations(
+                                pending, LITERALS_CHECKS_OPEN, LITERALS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Destinations": prior_obligations(
+                                pending, DESTINATIONS_CHECKS_OPEN, DESTINATIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Registrations": prior_obligations(
+                                pending, REGISTRATIONS_CHECKS_OPEN, REGISTRATIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Execution": prior_obligations(
+                                pending, EXECUTION_CHECKS_OPEN, EXECUTION_CHECKS_OPEN_SHA256),
+                            "sinceDecember21TypePaths": prior_obligations(
+                                pending, TYPE_PATHS_CHECKS_OPEN, TYPE_PATHS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21ObjectPaths": prior_obligations(
+                                pending, OBJECT_PATHS_CHECKS_OPEN, OBJECT_PATHS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Dependencies": prior_obligations(
+                                pending, DEPENDENCIES_CHECKS_OPEN, DEPENDENCIES_CHECKS_OPEN_SHA256),
+                            "sinceDecember21Relocations": prior_obligations(
+                                pending, RELOCATIONS_CHECKS_OPEN, RELOCATIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21RoutineLookup": prior_obligations(
+                                pending, ROUTINE_LOOKUP_CHECKS_OPEN, ROUTINE_LOOKUP_CHECKS_OPEN_SHA256),
+                            "sinceDecember21SessionActions": prior_obligations(
+                                pending, SESSION_ACTIONS_CHECKS_OPEN, SESSION_ACTIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember21StockSettings": prior_obligations(
+                                pending, STOCK_SETTINGS_CHECKS_OPEN, STOCK_SETTINGS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22StockValues": prior_obligations(
+                                pending, STOCK_VALUES_CHECKS_OPEN, STOCK_VALUES_CHECKS_OPEN_SHA256),
+                            "sinceDecember22TransactionModes": prior_obligations(
+                                pending, TRANSACTION_MODES_CHECKS_OPEN, TRANSACTION_MODES_CHECKS_OPEN_SHA256),
+                            "sinceDecember22IdentityActions": prior_obligations(
+                                pending, IDENTITY_ACTIONS_CHECKS_OPEN, IDENTITY_ACTIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22TransactionControl": prior_obligations(
+                                pending, TRANSACTION_CONTROL_CHECKS_OPEN, TRANSACTION_CONTROL_CHECKS_OPEN_SHA256),
+                            "sinceDecember22CursorSessions": prior_obligations(
+                                pending, CURSOR_SESSIONS_CHECKS_OPEN, CURSOR_SESSIONS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22SystemTypes": prior_obligations(
+                                pending, SYSTEM_TYPES_CHECKS_OPEN, SYSTEM_TYPES_CHECKS_OPEN_SHA256),
+                            "sinceDecember22RoleBooleans": prior_obligations(
+                                pending, ROLE_BOOLEANS_CHECKS_OPEN, ROLE_BOOLEANS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22CursorCardinality": prior_obligations(
+                                pending, CURSOR_CARDINALITY_CHECKS_OPEN, CURSOR_CARDINALITY_CHECKS_OPEN_SHA256),
+                            "sinceDecember22FixedSettings": prior_obligations(
+                                pending, FIXED_SETTINGS_CHECKS_OPEN, FIXED_SETTINGS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22RoleEnums": prior_obligations(
+                                pending, ROLE_ENUMS_CHECKS_OPEN, ROLE_ENUMS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22ClientEncoding": prior_obligations(
+                                pending, CLIENT_ENCODING_CHECKS_OPEN, CLIENT_ENCODING_CHECKS_OPEN_SHA256),
+                            "sinceDecember22RoleNumbers": prior_obligations(
+                                pending, ROLE_NUMBERS_CHECKS_OPEN, ROLE_NUMBERS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22MembershipIdentities": prior_obligations(
+                                pending, MEMBERSHIP_IDENTITIES_CHECKS_OPEN, MEMBERSHIP_IDENTITIES_CHECKS_OPEN_SHA256),
+                            "sinceDecember22TimeZoneOffsets": prior_obligations(
+                                pending, TIME_ZONE_OFFSETS_CHECKS_OPEN, TIME_ZONE_OFFSETS_CHECKS_OPEN_SHA256),
+                            "sinceDecember22RunningModes": prior_obligations(
+                                pending, RUNNING_MODES_CHECKS_OPEN, RUNNING_MODES_CHECKS_OPEN_SHA256),
+                            "sinceDecember22SettingHooks": prior_obligations(
+                                pending, SETTING_HOOKS_CHECKS_OPEN, SETTING_HOOKS_CHECKS_OPEN_SHA256)},
         "bodyProgress": bodies_progress, "conditionalBodies": conditions,
         "postgresCommit": COMMIT, "serverVersion": 160015, "parserSha256": pairs["parserSha256"],
         "grammarSha256": pairs["grammarSha256"], "postgresSha256": pairs["postgresSha256"],
@@ -1043,9 +1730,11 @@ def summarize(directory, index_path=None, open_path=None):
                              "positive_contract_disagreements", "source_canonical_sqlstate_differences",
                              "unmatched_contract_rejections", "unrepresented_native_rejection_stages"),
         "typedScripts": script,
+        "pairBoundary": boundary,
         "productionPairs": select(pairs, "inputs", "contextualInputs", "targetEdges", "observedEdges",
                                   "observedInTargetContext", "nativeAcceptedEdges", "nativeAcceptedCanonical",
-                                  "initialStatic", "acceptedStatic", "initialContext", "initialOutcomesSha256"),
+                                  "initialStatic", "acceptedStatic", "initialContext", "initialOutcomesSha256",
+                                  "prerequisiteKinds"),
         "incidence": {**select(incidence, "sourceProductions", "sourceReachableProductions",
                                "witnessCount", "productionCounts", "tokenOnlyProduction"),
                       "augmented": select(incidence["augmented"], "vendoredAdditionalProductions",
@@ -1067,7 +1756,8 @@ def summarize(directory, index_path=None, open_path=None):
         "polymorphicCalls": concrete,
         "additionalPolymorphicCalls": additional_calls(extra_calls, calls),
         "polymorphicFamilies": family_results,
-        "initialPolymorphicSqlCreations": len(deferred_creations),
+        "initialPolymorphicSqlCreations": registered_families,
+        **({"initialFamilyContexts": sql["initialFamilyContexts"]} if "initialFamilyContexts" in sql else {}),
         "initialInlineCompilerRejections": inline_failures,
         "sessionSettings": sessions,
         "createTable": select(table, "scenario", "catalogInputs", "preservedDecisions", "dispositions",
@@ -1139,6 +1829,101 @@ def summarize(directory, index_path=None, open_path=None):
                         invocations, ROUTINE_LOOKUPS_CHECKPOINT, ROUTINE_LOOKUPS_CHECKPOINT_SHA256),
                     "preservedDecember16ContextsInvocations": preserve_invocations(
                         invocations, CONTEXTS_CHECKPOINT, CONTEXTS_CHECKPOINT_SHA256),
+                    "preservedDecember16NamespacesInvocations": preserve_invocations(
+                        invocations, NAMESPACES_CHECKPOINT, NAMESPACES_CHECKPOINT_SHA256),
+                    "preservedDecember19DomainsInvocations": preserve_invocations(
+                        invocations, DOMAINS_CHECKPOINT, DOMAINS_CHECKPOINT_SHA256),
+                    "preservedDecember19RowsInvocations": preserve_invocations(
+                        invocations, ROWS_CHECKPOINT, ROWS_CHECKPOINT_SHA256),
+                    "preservedDecember19LocalsInvocations": preserve_invocations(
+                        invocations, LOCALS_CHECKPOINT, LOCALS_CHECKPOINT_SHA256),
+                    "preservedDecember19TypesInvocations": preserve_invocations(
+                        invocations, TYPE_NAMES_CHECKPOINT, TYPE_NAMES_CHECKPOINT_SHA256),
+                    "preservedDecember19SettingsInvocations": preserve_invocations(
+                        invocations, RELSET_CHECKPOINT, RELSET_CHECKPOINT_SHA256),
+                    "preservedDecember19RenamesInvocations": preserve_invocations(
+                        invocations, RENAME_CHECKS_CHECKPOINT, RENAME_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember19PrivilegesInvocations": preserve_invocations(
+                        invocations, PRIV_CHECKS_CHECKPOINT, PRIV_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember19LookupsInvocations": preserve_invocations(
+                        invocations, LOOKUP_CHECKS_CHECKPOINT, LOOKUP_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember19RegistrationsInvocations": preserve_invocations(
+                        invocations, REGISTRATION_CHECKS_CHECKPOINT, REGISTRATION_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21RoutineInputsInvocations": preserve_invocations(
+                        invocations, ROUTINE_INPUTS_CHECKPOINT, ROUTINE_INPUTS_CHECKPOINT_SHA256),
+                    "preservedDecember21BindingsInvocations": preserve_invocations(
+                        invocations, BINDINGS_CHECKS_CHECKPOINT, BINDINGS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21TransitionsInvocations": preserve_invocations(
+                        invocations, TRANSITIONS_CHECKS_CHECKPOINT, TRANSITIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21IdentitiesInvocations": preserve_invocations(
+                        invocations, IDENTITIES_CHECKS_CHECKPOINT, IDENTITIES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21ResolutionsInvocations": preserve_invocations(
+                        invocations, RESOLUTIONS_CHECKS_CHECKPOINT, RESOLUTIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21AttributesInvocations": preserve_invocations(
+                        invocations, ATTRIBUTES_CHECKS_CHECKPOINT, ATTRIBUTES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21PortalsInvocations": preserve_invocations(
+                        invocations, PORTALS_CHECKS_CHECKPOINT, PORTALS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21CompilationInvocations": preserve_invocations(
+                        invocations, COMPILATION_CHECKS_CHECKPOINT, COMPILATION_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21LiteralsInvocations": preserve_invocations(
+                        invocations, LITERALS_CHECKS_CHECKPOINT, LITERALS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21DestinationsInvocations": preserve_invocations(
+                        invocations, DESTINATIONS_CHECKS_CHECKPOINT, DESTINATIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21RegistrationsInvocations": preserve_invocations(
+                        invocations, REGISTRATIONS_CHECKS_CHECKPOINT, REGISTRATIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21ExecutionInvocations": preserve_invocations(
+                        invocations, EXECUTION_CHECKS_CHECKPOINT, EXECUTION_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21TypePathsInvocations": preserve_invocations(
+                        invocations, TYPE_PATHS_CHECKS_CHECKPOINT, TYPE_PATHS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21ObjectPathsInvocations": preserve_invocations(
+                        invocations, OBJECT_PATHS_CHECKS_CHECKPOINT, OBJECT_PATHS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21DependenciesInvocations": preserve_invocations(
+                        invocations, DEPENDENCIES_CHECKS_CHECKPOINT, DEPENDENCIES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21RelocationsInvocations": preserve_invocations(
+                        invocations, RELOCATIONS_CHECKS_CHECKPOINT, RELOCATIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21RoutineLookupInvocations": preserve_invocations(
+                        invocations, ROUTINE_LOOKUP_CHECKS_CHECKPOINT, ROUTINE_LOOKUP_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21SessionActionsInvocations": preserve_invocations(
+                        invocations, SESSION_ACTIONS_CHECKS_CHECKPOINT, SESSION_ACTIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember21StockSettingsInvocations": preserve_invocations(
+                        invocations, STOCK_SETTINGS_CHECKS_CHECKPOINT, STOCK_SETTINGS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22StockValuesInvocations": preserve_invocations(
+                        invocations, STOCK_VALUES_CHECKS_CHECKPOINT, STOCK_VALUES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22TransactionModesInvocations": preserve_invocations(
+                        invocations, TRANSACTION_MODES_CHECKS_CHECKPOINT, TRANSACTION_MODES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22IdentityActionsInvocations": preserve_invocations(
+                        invocations, IDENTITY_ACTIONS_CHECKS_CHECKPOINT, IDENTITY_ACTIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22TransactionControlInvocations": preserve_invocations(
+                        invocations, TRANSACTION_CONTROL_CHECKS_CHECKPOINT, TRANSACTION_CONTROL_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22CursorSessionsInvocations": preserve_invocations(
+                        invocations, CURSOR_SESSIONS_CHECKS_CHECKPOINT, CURSOR_SESSIONS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22SystemTypesInvocations": preserve_invocations(
+                        invocations, SYSTEM_TYPES_CHECKS_CHECKPOINT, SYSTEM_TYPES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22RoleBooleansInvocations": preserve_invocations(
+                        invocations, ROLE_BOOLEANS_CHECKS_CHECKPOINT, ROLE_BOOLEANS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22CursorCardinalityInvocations": preserve_invocations(
+                        invocations, CURSOR_CARDINALITY_CHECKS_CHECKPOINT, CURSOR_CARDINALITY_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22FixedSettingsInvocations": preserve_invocations(
+                        invocations, FIXED_SETTINGS_CHECKS_CHECKPOINT, FIXED_SETTINGS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22RoleEnumsInvocations": preserve_invocations(
+                        invocations, ROLE_ENUMS_CHECKS_CHECKPOINT, ROLE_ENUMS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22ClientEncodingInvocations": preserve_invocations(
+                        invocations, CLIENT_ENCODING_CHECKS_CHECKPOINT, CLIENT_ENCODING_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22RoleNumbersInvocations": preserve_invocations(
+                        invocations, ROLE_NUMBERS_CHECKS_CHECKPOINT, ROLE_NUMBERS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22MembershipIdentitiesInvocations": preserve_invocations(
+                        invocations, MEMBERSHIP_IDENTITIES_CHECKS_CHECKPOINT, MEMBERSHIP_IDENTITIES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22TimeZoneOffsetsInvocations": preserve_invocations(
+                        invocations, TIME_ZONE_OFFSETS_CHECKS_CHECKPOINT, TIME_ZONE_OFFSETS_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22RunningModesInvocations": preserve_invocations(
+                        invocations, RUNNING_MODES_CHECKS_CHECKPOINT, RUNNING_MODES_CHECKS_CHECKPOINT_SHA256),
+                    "preservedDecember22SettingHooksInvocations": preserve_invocations(
+                        invocations, SETTING_HOOKS_CHECKS_CHECKPOINT, SETTING_HOOKS_CHECKS_CHECKPOINT_SHA256),
+                    "delayedCompilationFailures": compiled,
+                    "signatureEntries": signatures,
+                    "compositeReturns": composites,
+                    "argumentEntries": arguments,
+                    "installedBodies": installed,
                     "pendingInitialBodies": pending_initial_bodies(pl["definitions"]),
                     **select(pl_replay, "sourceSqlstates", "canonicalSqlstates", "differences",
                              "registrationCounts", "registrationComparison", "inlineCompilationCounts",

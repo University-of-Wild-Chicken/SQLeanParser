@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from audit_application_contracts import observe as describe
 from check_assurance_cli import EXE, ROOT
+from check_composite_creation_cli import check_plan
 from check_initial_database_transitions_cli import initial, local_cluster
 from check_initial_definitions_cli import composite, typed as explicit
 from check_initial_routine_options_cli import assurance, fingerprint, typed
@@ -107,9 +108,13 @@ def check(binary, text, empty, i, receipt):
     script = typed(binary, text)["static"]
     contract, checked = (assurance(binary, text, tier) for tier in ("contract", "checked"))
     supplied = explicit(binary, text, empty)[0]
-    missing = "type_definition.catalog" if i in (0, 15) else "callable_definition.coverage"
-    require(supplied["status"] == "unsupported" and supplied["diagnostic"]["code"] == missing,
-            ("initial judgment leaked into caller environment", text, supplied))
+    if i in (0, 15):
+        stored = receipt["outputComposite"]
+        check_plan(supplied, [stored["id"]["name"]], stored["slots"])
+    else:
+        from check_initial_callable_cli import effect
+        from check_standalone_definitions_cli import inspect
+        inspect(supplied, dict(state=receipt["sqlstate"], effect=effect(script) if i == 16 else None))
     for item, is_checked in ((script, False), (contract, False), (checked, True)):
         if i == 16:
             require(item["status"] == ("checked" if is_checked else "valid"),

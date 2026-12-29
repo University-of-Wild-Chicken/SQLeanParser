@@ -72,9 +72,12 @@ private def quoted (delimiter : Char) (opening : SourcePos) :
         else .ok (String.ofList acc.reverse, cs, advance p c)
       | [] => .ok (String.ofList acc.reverse, [], advance p c)
     else quoted delimiter opening cs (advance p c) (c :: acc)
-private def skipLine : List Char → SourcePos → List Char × SourcePos
+/-- PostgreSQL scan.l ends a line comment at either CR or LF. SQLite
+continues across a bare CR. Do not normalize line breaks in literal data. -/
+private def skipLine (newline : Char → Bool) : List Char → SourcePos → List Char × SourcePos
   | [], p => ([], p)
-  | c :: cs, p => if c == '\n' then (cs, advance p c) else skipLine cs (advance p c)
+  | c :: cs, p =>
+    if newline c then (cs, advance p c) else skipLine newline cs (advance p c)
 private def skipBlock (nested : Bool) :
     Nat → Nat → List Char → SourcePos → Except ParseError (List Char × SourcePos)
   | 0, _, _, p => .error { position := p, message := "unterminated block comment" }
@@ -147,95 +150,97 @@ private def readPgOperator (allowCustom : Bool) (input : List Char) (p : SourceP
     throw {position := p, message := s!"unsupported PostgreSQL operator '{operator}'"}
   pure (operator, input.drop chars.length, chars.foldl advance p)
 
-private def lexLoop (sqlite allowCustom procedural : Bool) : Nat → List Char → SourcePos → List LexToken → Except ParseError (List LexToken)
+private def lexLoop (sqlite allowCustom : Bool) : Nat → List Char → SourcePos → List LexToken → Except ParseError (List LexToken)
   | 0, _, p, _ => .error { position := p, message := "lexer input bound exceeded" }
   | fuel + 1, input, p, acc => do
     match input with
     | [] => pure (({kind := .eof, position := p} :: acc).reverse)
     | c :: cs =>
-      if c == ' ' || c == '\t' || c == '\r' || c == '\n' then
-        lexLoop sqlite allowCustom procedural fuel cs (advance p c) acc
+      if PostgresGrammar.isSqlSpace c && (!sqlite || c != '\u000c') then
+        lexLoop sqlite allowCustom fuel cs (advance p c) acc
       else if !sqlite && (c == '\'' || (c.toLower == 'e' && cs.head? == some '\'') ||
           (c == '$' && !cs.head?.any digit) || (c.toLower == 'u' && cs.take 2 == ['&','\''])) then
         let (value, size) ← (PostgresGrammar.scanTextLiteral input).mapError (fun msg => ⟨p, msg⟩)
         let next := (input.take size).foldl advance p
-        lexLoop sqlite allowCustom procedural fuel (input.drop size) next ({kind := .text value, position := p} :: acc)
+        lexLoop sqlite allowCustom fuel (input.drop size) next ({kind := .text value, position := p} :: acc)
       else if !sqlite && c.toLower == 'u' && cs.take 2 == ['&','"'] then
         let (value,size) ← (PostgresGrammar.scanUnicodeIdentifier input).mapError (⟨p,·⟩)
-        lexLoop sqlite allowCustom procedural fuel (input.drop size) ((input.take size).foldl advance p)
+        lexLoop sqlite allowCustom fuel (input.drop size) ((input.take size).foldl advance p)
           ({kind := .quoted value, position := p} :: acc)
       else if wordStart c then
         let (name, rest, next) := readWhile wordChar cs (advance p c) [c]
         let spelling := if sqlite then name else name.toLower
-        lexLoop sqlite allowCustom procedural fuel rest next ({kind := .word spelling, position := p} :: acc)
+        lexLoop sqlite allowCustom fuel rest next ({kind := .word spelling, position := p} :: acc)
       else if digit c || (c == '.' && cs.head?.any digit) then
         let (raw, rest, next) ← if sqlite then readNumeric input p else do
           let (value,n) ← (PostgresGrammar.normalizedNumericPrefix input).mapError (fun msg => (⟨p,msg⟩ : ParseError))
           pure (value,input.drop n,{p with offset := p.offset + n, column := p.column + n})
-        lexLoop sqlite allowCustom procedural fuel rest next ({kind := .number raw, position := p} :: acc)
+        lexLoop sqlite allowCustom fuel rest next ({kind := .number raw, position := p} :: acc)
       else if c == '\'' || c == '"' then
         let (value, rest, next) ← quoted c p cs (advance p c) []
         if c == '"' && value.isEmpty then throw {position := p, message := "empty identifier"}
         let kind := if c == '\'' then Lexeme.text value else .quoted value
-        lexLoop sqlite allowCustom procedural fuel rest next ({kind, position := p} :: acc)
+        lexLoop sqlite allowCustom fuel rest next ({kind, position := p} :: acc)
       else if c == '?' then
         if !sqlite then
           let (operator, rest, next) ← readPgOperator allowCustom input p
-          lexLoop sqlite allowCustom procedural fuel rest next
+          lexLoop sqlite allowCustom fuel rest next
             ({kind := .symbol operator, position := p} :: acc)
         else if cs.head?.any digit then
           let (raw, rest, next) := readWhile digit cs (advance p c) []
           let some index := raw.toNat? | throw {position := p, message := "expected positive parameter index"}
           if index == 0 then throw {position := p, message := "parameter indexes begin at one"}
           if rest.head?.any wordChar then throw {position := next, message := "invalid parameter suffix"}
-          lexLoop sqlite allowCustom procedural fuel rest next
+          lexLoop sqlite allowCustom fuel rest next
             ({kind := .parameter (.numbered index), position := p} :: acc)
         else if cs.head? == some '|' || cs.head? == some '&' then
           let operator := String.ofList (c :: cs.take 1)
-          lexLoop sqlite allowCustom procedural fuel (cs.drop 1) ((cs.take 1).foldl advance (advance p c))
+          lexLoop sqlite allowCustom fuel (cs.drop 1) ((cs.take 1).foldl advance (advance p c))
             ({kind := .symbol operator, position := p} :: acc)
         else
-          lexLoop sqlite allowCustom procedural fuel cs (advance p c)
+          lexLoop sqlite allowCustom fuel cs (advance p c)
             ({kind := .symbol "?", position := p} :: acc)
       else if c == '$' then
         if sqlite then throw {position := p, message := "SQLite named $ parameters are outside this profile; use ?NNN"}
         let (raw, rest, next) := readWhile digit cs (advance p c) []
-        let some index := raw.toNat? | throw {position := p, message := "expected positive parameter index"}
-        if index == 0 && !procedural then throw {position := p, message := "parameter indexes begin at one"}
+        -- PostgreSQL accepts $0 as a ParamRef. SQL binding rejects it, while
+        -- a PL/pgSQL namespace can provide a variable with exactly that name.
+        let some index := raw.toNat? | throw {position := p, message := "expected a parameter index"}
         if rest.head?.any wordChar then throw {position := next, message := "invalid parameter suffix"}
-        lexLoop sqlite allowCustom procedural fuel rest next ({kind := .parameter (.numbered index), position := p} :: acc)
+        lexLoop sqlite allowCustom fuel rest next ({kind := .parameter (.numbered index), position := p} :: acc)
       else
         match cs with
         | d :: ds =>
           if c == '-' && d == '-' then
-            let (rest, next) := skipLine ds (advance (advance p c) d)
-            lexLoop sqlite allowCustom procedural fuel rest next acc
+            let newline := if sqlite then (· == '\n') else PostgresGrammar.isSqlNewline
+            let (rest, next) := skipLine newline ds (advance (advance p c) d)
+            lexLoop sqlite allowCustom fuel rest next acc
           else if c == '/' && d == '*' then
             let (rest, next) ← skipBlock (!sqlite) (input.length + 1) 1 ds (advance (advance p c) d)
-            lexLoop sqlite allowCustom procedural fuel rest next acc
+            lexLoop sqlite allowCustom fuel rest next acc
           else if !sqlite && pgOperatorChar c then
             let (operator, rest, next) ← readPgOperator allowCustom input p
-            lexLoop sqlite allowCustom procedural fuel rest next
+            lexLoop sqlite allowCustom fuel rest next
               ({kind := .symbol operator, position := p} :: acc)
           else if c == '!' && d == '~' then
             match ds with
             | '*' :: rest =>
-              lexLoop sqlite allowCustom procedural fuel rest (advance (advance (advance p c) d) '*')
+              lexLoop sqlite allowCustom fuel rest (advance (advance (advance p c) d) '*')
                 ({kind := .symbol "!~*", position := p} :: acc)
             | _ =>
-              lexLoop sqlite allowCustom procedural fuel ds (advance (advance p c) d)
+              lexLoop sqlite allowCustom fuel ds (advance (advance p c) d)
                 ({kind := .symbol "!~", position := p} :: acc)
           else if (!sqlite && c == '.' && d == '.') || (c == '<' && (d == '>' || d == '=')) || (c == '>' && d == '=') ||
               (c == '!' && d == '=') || (c == ':' && (d == ':' || d == '=')) || (c == '|' && d == '|') ||
               (c == '~' && d == '*') then
-            lexLoop sqlite allowCustom procedural fuel ds (advance (advance p c) d)
+            lexLoop sqlite allowCustom fuel ds (advance (advance p c) d)
               ({kind := .symbol (String.ofList [c,d]), position := p} :: acc)
           else if "(),;*./%+-=<>[]:~".contains c then
-            lexLoop sqlite allowCustom procedural fuel cs (advance p c) ({kind := .symbol (String.singleton c), position := p} :: acc)
+            lexLoop sqlite allowCustom fuel cs (advance p c) ({kind := .symbol (String.singleton c), position := p} :: acc)
           else throw {position := p, message := s!"unsupported character '{c}'"}
         | [] =>
           if "(),;*./%+-=<>[]:~".contains c then
-            lexLoop sqlite allowCustom procedural fuel cs (advance p c) ({kind := .symbol (String.singleton c), position := p} :: acc)
+            lexLoop sqlite allowCustom fuel cs (advance p c) ({kind := .symbol (String.singleton c), position := p} :: acc)
           else throw {position := p, message := s!"unsupported character '{c}'"}
 
 /-- The entire state is restored by parser alternatives. Only a consumed
@@ -487,6 +492,9 @@ private def arraySuffixes (fuel : Nat) (element : TypeName) : Parser TypeName :=
   for _ in [:fuel] do
     unless ← eat "[" do break
     let bound ← if !keyword && (← isAt "]") then pure none else some <$> natural
+    -- Both array-bound productions require Iconst, even when a later
+    -- catalog lookup erases the bound and retains only the array OID.
+    if bound.any (· > 2147483647) then fail "array bound exceeds a PostgreSQL integer"
     expect "]"
     bounds := bounds.push bound
     if keyword then break
@@ -552,9 +560,10 @@ private def simpleTypeHead : Parser TypeName := do
     | .word "bytea" => pure .bytea
     | _ => namedType token
 
-/-- PL/pgSQL declarations and CYCLE constants retain written type
-modifiers for validation by the corresponding static rule. -/
-private def simpleType (fuel : Nat) (plLocal := false) : Parser DataType := do
+/-- Retain bounds for static checks in PL/pgSQL declarations, CYCLE
+constants and routine property identities. In a routine identity even
+excess time precision is legal and does not change the input type OID. -/
+private def simpleType (fuel : Nat) (deferModifiers := false) (retainTimePrecision := false) : Parser DataType := do
   let typeName ← simpleTypeHead
   let hasArguments ← eat "("
   if hasArguments && typeName == .numeric then
@@ -565,10 +574,10 @@ private def simpleType (fuel : Nat) (plLocal := false) : Parser DataType := do
       let scale ← natural
       expect ")"
       if negative && scale > 0 then return ⟨.negativeScaleNumeric precision scale,[]⟩
-      if !plLocal && (precision == 0 || precision > 1000 || scale > 1000) then fail "unsupported NUMERIC precision/scale"
+      if !deferModifiers && (precision == 0 || precision > 1000 || scale > 1000) then fail "unsupported NUMERIC precision/scale"
       return ⟨.numeric,[precision,scale]⟩
     expect ")"
-    if !plLocal && (precision == 0 || precision > 1000) then fail "unsupported NUMERIC precision"
+    if !deferModifiers && (precision == 0 || precision > 1000) then fail "unsupported NUMERIC precision"
     return ⟨.numeric,[precision]⟩
   let modifiers ← if hasArguments then do
     let values ← separated natural fuel
@@ -594,23 +603,25 @@ private def simpleType (fuel : Nat) (plLocal := false) : Parser DataType := do
   match typeName, modifiers with
   | _, [] => pure ()
   | .bit, [n] | .varbit, [n] =>
-      if !plLocal && (n == 0 || n > 83886080) then fail "bit length must be between 1 and 83886080"
-  | .varchar, [n] => if !plLocal && (n == 0) then fail "VARCHAR length must be positive"
+      if !deferModifiers && (n == 0 || n > 83886080) then fail "bit length must be between 1 and 83886080"
+  | .varchar, [n] => if !deferModifiers && (n == 0) then fail "VARCHAR length must be positive"
   | .char, [n] =>
-      if !plLocal && (n == 0 || n > 10485760) then fail "character length must be between 1 and 10485760"
+      if !deferModifiers && (n == 0 || n > 10485760) then fail "character length must be between 1 and 10485760"
   | .numeric, [p] => if p == 0 || p > 1000 then fail "NUMERIC precision must be between 1 and 1000"
   | .numeric, [p,s] => if p == 0 || p > 1000 || s > 1000 then fail "unsupported NUMERIC precision/scale"
   | .time, [p] | .timeTZ, [p] | .timestamp, [p] | .timestampTZ, [p] | .interval, [p] =>
-      if p > 6 then fail "fractional-second precision must be between 0 and 6"
+      if !retainTimePrecision && p > 6 then fail "fractional-second precision must be between 0 and 6"
   | .intervalRange fields, [_] =>
       if !fields.allowsPrecision then fail "invalid interval field precision"
   | .named .., _ => pure ()
   | _, _ => fail "invalid type modifiers"
   pure {name := typeName, modifiers}
 
-private def dataType (fuel : Nat) : Parser DataType := do
-  let base ← simpleType fuel
+private def dataTypeWith (propertyIdentity : Bool) (fuel : Nat) : Parser DataType := do
+  let base ← simpleType fuel (deferModifiers := propertyIdentity) (retainTimePrecision := propertyIdentity)
   return {base with name := ← arraySuffixes fuel base.name}
+
+private def dataType := dataTypeWith false
 
 private def objectTypeBounds (fuel : Nat) (setOf : Bool) (base : DataType) : Parser ObjectTypeName := do
   let arrayKeyword ← eat "array"
@@ -1720,7 +1731,13 @@ mutual
         expect "at"; expect "time"; expect "zone"
         let zone ← expression fuel 10 collateAllowed
         return ← tailExpr fuel minPrec (.pgScalar .atTimeZone [left,zone]) 0 collateAllowed
-      if !sqlite && collateAllowed && minPrec ≤ 5 then
+      -- Bind the left operand before reading ANY/SOME/ALL. A bare
+      -- arithmetic symbol keeps its infix precedence, while OPERATOR(...)
+      -- binds at the general operator level even when it wraps arithmetic.
+      let quantPrec := match (← peek).kind with
+        | .symbol "^" => 8
+        | token => ((binInfo token).map Prod.snd).getD 5
+      if !sqlite && collateAllowed && minPrec ≤ quantPrec then
         let state ← get
         -- The six bare comparison operators retain their existing typed
         -- quantified constructors. Other operators use the general rule.
@@ -2618,8 +2635,7 @@ private def insertStatement (fuel : Nat) : Parser Statement := do
     else pure none
   let returning ← returningItems fuel
   pure (.insert {table, schema, alias, columns, source, onConflict, returning, overriding})
-private def updateStatement (fuel : Nat) : Parser Statement := do
-  let (schema, table) ← relationName
+private def updateAfterTarget (fuel : Nat) (schema : Option Name) (table : Name) : Parser Statement := do
   let alias ← alias?
   expect "set"
   let assignments ← separated (assignment fuel) fuel
@@ -2630,9 +2646,11 @@ private def updateStatement (fuel : Nat) : Parser Statement := do
   let whereClause ← if ← eat "where" then pure (some (← expression fuel 0)) else pure none
   let returning ← returningItems fuel
   pure (.update {table, schema, alias, assignments, whereClause, returning, fromSource})
-private def deleteStatement (fuel : Nat) : Parser Statement := do
-  expect "from"
-  let (schema, table) ← relationName
+private def updateStatement (fuel : Nat) : Parser Statement := do
+  let (schema,table) ← relationName
+  updateAfterTarget fuel schema table
+
+private def deleteAfterTarget (fuel : Nat) (schema : Option Name) (table : Name) : Parser Statement := do
   let alias ← alias?
   let usingSource ← if ← eat "using" then do
     if ← read then fail "Joined mutation sources require the PostgreSQL contract"
@@ -2641,6 +2659,11 @@ private def deleteStatement (fuel : Nat) : Parser Statement := do
   let whereClause ← if ← eat "where" then pure (some (← expression fuel 0)) else pure none
   let returning ← returningItems fuel
   pure (.delete {table, schema, alias, whereClause, returning, usingSource})
+
+private def deleteStatement (fuel : Nat) : Parser Statement := do
+  expect "from"
+  let (schema,table) ← relationName
+  deleteAfterTarget fuel schema table
 
 private def columnConstraints : Nat → Column → Parser Column
   | 0, _ => fail "column definition input bound exceeded"
@@ -2833,18 +2856,49 @@ private def fkActions : Nat → Parser (List (Bool × ReferenceAction))
         else pure (if nulls then .setNullColumns cols else .setDefaultColumns cols)
     return (deletion,action) :: (← fkActions n)
 
-private def identityOptions : Nat → Parser (List IdentityOption)
-  | 0 => fail "identity option depth exceeded"
-  | n+1 => do
-    if ← eat ")" then return []
-    if ← eat "cycle" then return .cycle true :: (← identityOptions n)
-    if ← eat "no" then do expect "cycle"; return .cycle false :: (← identityOptions n)
-    let start ← if ← eat "start" then do let _ ← eat "with"; pure true
-      else do expect "increment"; let _ ← eat "by"; pure false
-    let neg ← eat "-"
-    let val := Int.ofNat (← natural)
-    let k := if neg then -val else val
-    return (if start then .start k else .increment k) :: (← identityOptions n)
+/-- NumericOnly accepts signed constants, including forms whose bigint input
+will fail during sequence creation. Keep those spellings in the tree. -/
+private def sequenceConstant : Parser (Int ⊕ String) := do
+  let negative ← eat "-"
+  unless negative do let _ ← eat "+"
+  let .number num := (← pop).kind | fail "expected a sequence number"
+  if let some n := num.toNat? then
+    return .inl (if negative then -(n : Int) else n)
+  return .inr ((if negative then "-" else "") ++ num)
+
+private def identityOption (fuel : Nat) : Parser IdentityOption := do
+  if ← eat "as" then return .asType (← simpleType fuel)
+  if ← eat "cycle" then return .cycle true
+  if ← eat "logged" then return .logged true
+  if ← eat "unlogged" then return .logged false
+  if ← eat "sequence" then do expect "name"; return .sequenceName (← qualifiedName fuel)
+  if ← eat "owned" then do expect "by"; return .ownedBy (← qualifiedName fuel)
+  if ← eat "no" then
+    if ← eat "minvalue" then return .minimum none
+    if ← eat "maxvalue" then return .maximum none
+    expect "cycle"
+    return .cycle false
+  let restart ← eat "restart"
+  if restart && !(← eat "with") then
+    unless (← peek).kind matches .number _ | .symbol "+" | .symbol "-" do return .restart none
+  let kind : SequenceNumberKind ← if restart then pure .restart
+    else if ← eat "start" then do let _ ← eat "with"; pure .start
+    else if ← eat "increment" then do let _ ← eat "by"; pure .increment
+    else if ← eat "minvalue" then pure .min
+    else if ← eat "maxvalue" then pure .max
+    else do expect "cache"; pure .cache
+  match ← sequenceConstant with
+  | .inr text => return .numericLiteral kind text
+  | .inl n => return match kind with
+    | .start => .start n | .increment => .increment n | .cache => .cache n
+    | .min => .minimum (some n) | .max => .maximum (some n) | .restart => .restart (some n)
+
+private def identityOptions (fuel : Nat) : Parser (List IdentityOption) := do
+  let mut options := #[]
+  for _ in [:fuel] do
+    options := options.push (← identityOption fuel)
+    if ← eat ")" then return options.toList
+  fail "identity option depth exceeded"
 
 private def isRuleStart : Parser Bool := do
   return ["primary","unique","constraint","check","references","foreign","exclude","generated","compression","collate","storage",
@@ -3283,10 +3337,11 @@ private def mutationAssignment (fuel : Nat) : Parser MutationSet := do
   expect "="
   return .single t (← expression fuel 0)
 
-private def arrayWriteTarget (fuel : Nat) : Parser ArrayWriteTarget := do
-  let col ← columnIdentifier
-  let indices ← if ← isAt "[" then subscriptGroups fuel else pure []
-  return ⟨col,indices⟩
+private def mergeArrayTarget (t : MutationColumnTarget) : Option ArrayWriteTarget := do
+  let groups ← t.steps.mapM fun step => match step with
+    | .subscripts xs => some xs
+    | _ => none
+  return ⟨t.name,groups.flatten⟩
 
 private def mergeWhen (fuel : Nat) : Parser MergeWhen := do
   expect "when"
@@ -3304,9 +3359,7 @@ private def mergeWhen (fuel : Nat) : Parser MergeWhen := do
       let sets ← separated (mutationAssignment fuel) fuel
       let plain : Option (List (ArrayWriteTarget × Expr)) := sets.mapM fun (set : MutationSet) => do
         let .single t e := set | none
-        let indices ← t.steps.mapM fun (step : RoutineNameStep) => match step with
-          | .subscripts xs => some xs | _ => none
-        return (ArrayWriteTarget.mk t.name indices.flatten, e)
+        return (← mergeArrayTarget t, e)
       match plain with
       | none => pure (.updateSets sets)
       | some writes =>
@@ -3319,7 +3372,7 @@ private def mergeWhen (fuel : Nat) : Parser MergeWhen := do
       pure .insertDefaults
     else
       let targets ← if ← eat "(" then do
-        let ts ← separated (arrayWriteTarget fuel) fuel
+        let ts ← separated (mutationColumnTarget fuel) fuel
         expect ")"
         pure ts
         else pure []
@@ -3328,8 +3381,11 @@ private def mergeWhen (fuel : Nat) : Parser MergeWhen := do
       expect "("
       let values ← separated (expression fuel 0) fuel
       expect ")"
-      if targets.any (fun t => !t.indices.isEmpty) then pure (.insertTargets targets values overriding)
-      else pure (.insert (targets.map (·.column)) values overriding)
+      match targets.mapM mergeArrayTarget with
+      | none => pure (.insertFields targets values overriding)
+      | some writes =>
+        if writes.any (fun t => !t.indices.isEmpty) then pure (.insertTargets writes values overriding)
+        else pure (.insert (writes.map (·.column)) values overriding)
   pure {condition, action}
 
 private def mergeClauses : Nat → Parser (List MergeWhen)
@@ -3686,9 +3742,9 @@ private def statement (fuel : Nat) : Parser Statement := do
   return .query (← query fuel)
 
 private def runComplete {α : Type} (source : String) (parser : Nat → Parser α)
-    (sqlite : Bool := false) (allowCustom : Bool := true) (procedural : Bool := false) : Except ParseError α := do
+    (sqlite : Bool := false) (allowCustom : Bool := true) : Except ParseError α := do
   let chars := source.toList
-  let tokens ← lexLoop sqlite allowCustom procedural (chars.length + 1) chars {} []
+  let tokens ← lexLoop sqlite allowCustom (chars.length + 1) chars {} []
   let parseTokens := fun (preserveOperatorRuns : Bool) => (do
     let value ← parser (max tokens.length chars.length * 12 + 64)
     let _ ← eat ";"
@@ -3713,7 +3769,7 @@ private def runComplete {α : Type} (source : String) (parser : Nat → Parser �
 
 /-- PostgreSQL 16 pl_reserved_kwlist.h. An unreserved PL word such as
 PERFORM can name an assignment target at the beginning of a statement. -/
-private def plReserved := ["all", "begin", "by", "case", "declare", "else", "end", "execute", "for",
+def plReserved := ["all", "begin", "by", "case", "declare", "else", "end", "execute", "for",
   "foreach", "from", "if", "in", "into", "loop", "not", "null", "or", "strict", "then", "to",
   "using", "when", "while"]
 
@@ -3786,25 +3842,44 @@ private def plRaiseOption (fuel : Nat) : Parser (PLRaiseOption × Expr) := do
 
 private def plFieldTarget : Parser (Name × Option Name) := do
   let name ← plTarget
-  if ← eat "." then return (name,some (← columnIdentifier))
+  -- The cursor component is a PL identifier. Unquoted SQL keywords
+  -- such as SELECT work here, but PL reserved words still need quotes.
+  if ← eat "." then return (name,some (← plName))
   return (name,none)
 
-private def plDiagnostic : Parser ((Name × Option Name) × PLDiagnostic) := do
-  let dest ← plFieldTarget
+/-- The scanner consumes a dot only when another PL/pgSQL identifier
+follows. For example, a trailing `.*` belongs to the surrounding SQL. -/
+private def plDatumSuffix : Parser (Option Name) := do
+  unless ← isAt "." do return none
+  let some tok := (← get).tokens[1]? | return none
+  match tok.kind with
+  | .word w => if plReserved.contains w then return none
+  | .quoted _ => pure ()
+  | _ => return none
+  let _ ← pop
+  return some (← plName)
+
+/-- PL/pgSQL scans up to three components of a destination as one datum.
+After the third name, any further dot or subscript belongs to the SQL
+operand, just as in pl_scanner.c. Keep two-part names ambiguous until
+lexical resolution. -/
+private def plDatumTarget : Parser PLLoopTarget := do
+  let first ← plTarget
+  let some second ← plDatumSuffix | return ⟨none,first,none⟩
+  let some third ← plDatumSuffix | return ⟨none,first,some second⟩
+  return ⟨some first,second,some third⟩
+
+private def plDiagnostic : Parser (PLLoopTarget × PLDiagnostic) := do
+  let dest ← plDatumTarget
   unless ← eat ":=" do expect "="
   let .word key := (← pop).kind.keyword | fail "expected a PL/pgSQL diagnostic item"
   let some item := PLDiagnostic.all.find? (fun d => d.keyword == key) | fail "unknown PL/pgSQL diagnostic item"
   return (dest,item)
 
-private def plIntoFields (fuel : Nat) : Parser (Bool × List (Name × Option Name)) := do
+private def plIntoFields (fuel : Nat) : Parser (Bool × List PLLoopTarget) := do
   expect "into"
   let strict ← eat "strict"
-  return (strict, ← separated plFieldTarget fuel)
-
-private def plInto (fuel : Nat) : Parser (Bool × List Name) := do
-  expect "into"
-  let strict ← eat "strict"
-  return (strict, ← separated plTarget fuel)
+  return (strict, ← separated plDatumTarget fuel)
 
 private def plActuals (fuel : Nat) : Parser (List CallArgument) := do
   unless ← eat "(" do return []
@@ -3813,11 +3888,11 @@ private def plActuals (fuel : Nat) : Parser (List CallArgument) := do
   expect ")"
   return actuals
 
-private def plCursorLoopRef (fuel : Nat) : Parser (Name × List CallArgument) := do
-  let n ← plTarget
+private def plCursorLoopRef (fuel : Nat) : Parser (Option Name × Name × List CallArgument) := do
+  let (n,field) ← plFieldTarget
   let args ← plActuals fuel
   unless ← isAt "loop" do fail "expected LOOP after cursor reference"
-  return (n,args)
+  return (field.map (fun _ => n),field.getD n,args)
 
 /-- PL/pgSQL expressions use the PostgreSQL PL expression parse mode. A
 query tail belongs to the implicit SELECT and keeps its original spelling. -/
@@ -3869,15 +3944,207 @@ private def routineUtilityUntil {α : Type} (terminator : Lexeme) (parse : Strin
 private def routineUtility {α : Type} (parse : String → Except ParseError α) : Parser α :=
   routineUtilityUntil (.symbol ";") parse
 
+private def plCondition : Parser PLCondition := do
+  if ← eat "others" then return .others
+  if ← eat "sqlstate" then
+    let .text code := (← pop).kind | fail "expected SQLSTATE code literal"
+    return .sqlstate code
+  let n ← plName
+  return if n == "others" then .others else .named n
+
+private def plConditions : Nat → Parser (List PLCondition)
+  | 0 => fail "PL/pgSQL condition list bound exceeded"
+  | n + 1 => do
+    let first ← plCondition
+    if ← eat "or" then return first :: (← plConditions n)
+    return [first]
+
+private def mutationRelation (fuel : Nat) (insert : Bool := false) : Parser MutationRelation := do
+  let only ← if insert then pure false else eat "only"
+  let enclosed ← if only then eat "(" else pure false
+  let path := (← columnIdentifier) :: (← nameTail fuel)
+  if enclosed then expect ")"
+  let star ← if insert || only then pure false else eat "*"
+  let alias ← if ← eat "as" then some <$> columnIdentifier
+    else if insert || (← isAt "set") then pure none
+    else alternative (some <$> columnIdentifier) (pure none)
+  return ⟨path,if only then .only else if star then .explicitDescendants else .descendants,alias⟩
+
+private def writtenFilter (fuel : Nat) : Parser (Option MutationFilter) := do
+  unless ← eat "where" do return none
+  if ((← get).tokens.take 2).map (·.kind.keyword) == [.word "current",.word "of"] then
+    expect "current"
+    expect "of"
+    return some (.currentOf (← columnIdentifier))
+  return some (.predicate (← expression fuel 0))
+
+/-- The same UPDATE and DELETE grammar is used at the top level and
+inside PL/pgSQL after removal of its procedural destination. -/
+private def writtenChange (fuel : Nat) : Parser MutationTree := do
+  if ← eat "update" then
+    let t ← mutationRelation fuel
+    expect "set"
+    let xs ← separated (mutationAssignment fuel) fuel
+    let src ← if ← eat "from" then some <$> fromExpr fuel else pure none
+    let filter ← writtenFilter fuel
+    return .update t xs src filter (← returningItems fuel)
+  expect "delete"
+  expect "from"
+  let t ← mutationRelation fuel
+  let src ← if ← eat "using" then some <$> fromExpr fuel else pure none
+  let filter ← writtenFilter fuel
+  return .delete t src filter (← returningItems fuel)
+
+private def nestedMutationQuery (fuel : Nat) : Parser (Query × Option SelectIntoTarget) := do
+  let start ← get
+  let q ← query fuel
+  let afterQuery ← get
+  unless ← eat "into" do return (q,none)
+  let persistence ← if ← eat "unlogged" then pure IntoPersistence.unlogged else
+    if (← eat "temp") || (← eat "temporary") then pure .temporary else pure .permanent
+  let _ ← eat "table"
+  let path := (← columnIdentifier) :: (← nameTail fuel)
+  let target : ConstraintRef ← match path with
+    | [n] => pure ⟨n,none,none⟩ | [ns,n] => pure ⟨n,some ns,none⟩
+    | [db,ns,n] => pure ⟨n,some ns,some db⟩ | _ => fail "expected SELECT INTO target"
+  let rest ← get
+  set {start with tokens := start.tokens.take (start.tokens.length - afterQuery.tokens.length) ++ rest.tokens}
+  return (← query fuel,some ⟨persistence,target⟩)
+
+private def writtenInsert (fuel : Nat) : Parser WrittenInsert := do
+  expect "into"
+  let target ← mutationRelation fuel true
+  let columns ← if ← isAt "(" then alternative (enclosedList fuel (mutationColumnTarget fuel)) (pure []) else pure []
+  let overriding ← identityOverride
+  let (source,intoTarget) ← if ← eat "default" then do expect "values"; pure (InsertSource.defaultValues,none)
+    else do
+      let (q,dest) ← nestedMutationQuery fuel
+      pure (insertQuerySource q,dest)
+  let conflict ← if ← eat "on" then do
+    expect "conflict"
+    let target ← if ← eat "on" then do expect "constraint"; pure (some (.constraint (← columnIdentifier)))
+      else if ← isAt "(" then do
+        let xs ← enclosedList fuel (writtenIndexKey fuel)
+        let pred ← if ← eat "where" then some <$> expression fuel 0 else pure none
+        pure (some (.index xs pred))
+      else pure none
+    expect "do"
+    let a ← if ← eat "nothing" then pure WrittenConflictAction.nothing else do
+      expect "update"; expect "set"
+      let xs ← separated (mutationAssignment fuel) fuel
+      let pred ← if ← eat "where" then some <$> expression fuel 0 else pure none
+      pure (.update xs pred)
+    pure (some (target,a))
+    else pure none
+  return ⟨target,columns,overriding,source,intoTarget,conflict,← returningItems fuel⟩
+
+private def mutationTree : Nat → Parser MutationTree
+  | 0 => fail "mutation expression nesting bound exceeded"
+  | fuel+1 => do
+    if ← eat "with" then
+      let recursive ← eat "recursive"
+      let bindings ← separated (do
+        let n ← columnIdentifier
+        let cols ← if ← isAt "(" then names fuel else pure []
+        expect "as"
+        let materialized ← if ← eat "not" then do expect "materialized"; pure (some false)
+          else do if ← eat "materialized" then pure (some true) else pure none
+        expect "("; let body ← mutationTree fuel; expect ")"
+        let search ← if ← eat "search" then do
+          let depth ← eat "depth"
+          unless depth do expect "breadth"
+          expect "first"; expect "by"; let keys ← separated columnIdentifier fuel
+          expect "set"; pure (some (depth,keys,← columnIdentifier))
+          else pure none
+        let cycle ← if ← eat "cycle" then do
+          let keys ← separated columnIdentifier fuel; expect "set"; let mark ← columnIdentifier
+          let values ← if ← eat "to" then do
+            let a ← expression fuel 0; expect "default"; let b ← expression fuel 0; pure (some (a,b))
+            else pure none
+          expect "using"; pure (some (keys,mark,values,← columnIdentifier))
+          else pure none
+        return (MutationCTE.mk n cols materialized search cycle,body)) fuel
+      return .common recursive bindings (← mutationTree fuel)
+    if ← eat "insert" then return .insert (← writtenInsert fuel)
+    if (← isAt "update") || (← isAt "delete") then return ← writtenChange fuel
+    if ← eat "merge" then
+      expect "into"
+      let t ← mutationRelation fuel
+      expect "using"
+      let src ← fromAtom fuel
+      let src ← joinTail fuel src
+      expect "on"
+      let qual ← expression fuel 0
+      return .merge t src qual (← mergeClauses fuel)
+    let (q,dest) ← nestedMutationQuery fuel
+    return .selectQuery q dest
+
+/-- A query alone uses the existing query nodes. Only data-modifying
+commands, including those under WITH, need a written mutation tree. -/
+private def plContainsWrite : Nat → MutationTree → Bool
+  | 0,_ => false
+  | fuel+1,.common _ bindings body =>
+    plContainsWrite fuel body || bindings.any (fun pair => plContainsWrite fuel pair.2)
+  | _+1,.insert .. | _+1,.update .. | _+1,.delete .. | _+1,.merge .. => true
+  | _+1,_ => false
+
+private def routineGrammar (source : String) : Except ParseError Unit :=
+  match PostgresGrammar.parse source with
+  | .ok _ => .ok ()
+  | .error failure =>
+    let error : PostgresGrammar.LexError := match failure with
+      | .lexical e => e
+      | .grammatical (.syntax _ token) | .grammatical (.invalidToken token) =>
+        ⟨token.startOffset, "unexpected token in PostgreSQL routine syntax"⟩
+      | .grammatical .inconclusive => ⟨0, "PostgreSQL routine grammar budget exhausted"⟩
+      | .grammatical (.invalidTables message) => ⟨0, message⟩
+    .error (PostgresGrammar.TypedTokens.sourceError source error)
+
+/-- Written DML and query bodies in WITH, with the pinned grammar action checks. -/
+def parseMutationTree (source : String) : Except ParseError MutationTree := do
+  routineGrammar source
+  runComplete source mutationTree
+
+/-- Preserve compact query and command nodes when they consume the entire
+source. Cursor declarations, OPEN FOR and FOR loops share the same typed
+fallback for field updates and writable CTEs. -/
 private def plCursorSource (fuel : Nat) (terminator : Lexeme) : Parser PLRowSource := do
   if ← isAt "show" then return .setting (← routineUtilityUntil terminator GucParser.parse)
-  plUntil terminator do
+  let compact : Parser PLRowSource := plUntil terminator do
     if ← eat "explain" then return .plan (← explainOptions fuel) (← query fuel)
     if ← isAt "with" then
       return ← alternative ((PLRowSource.statement ∘ WithBody.query) <$> query fuel) (do
         let .withStatement cmd ← withStatement fuel | fail "expected a WITH command"
         return .withCommand cmd)
     return .statement (← withBody fuel)
+  alternative compact do
+    let tree ← routineUtilityUntil terminator parseMutationTree
+    unless plContainsWrite fuel tree do fail "expected a data-modifying command"
+    return .mutationRows tree
+
+private def plRowAnchor : Parser (Option Name × Name) := do
+  let rel ← relationName
+  expect "%"
+  expect "rowtype"
+  return rel
+
+private def plTypeAnchor (fuel : Nat) : Parser (List Name) := do
+  let head ← plTarget
+  let tail ← nameTail fuel
+  expect "%"
+  expect "type"
+  return head :: tail
+
+private def plCursorType (fuel : Nat) : Parser PLCursorType :=
+  alternative (do
+    let (schema,table) ← plRowAnchor
+    return .rowType schema table)
+    (alternative (.typeRef <$> plTypeAnchor fuel) (.ordinary <$> dataType fuel))
+
+private def plainFormals (formals : List (Name × PLCursorType)) : Option (List (Name × DataType)) :=
+  formals.mapM fun (n,t) => match t with
+    | .ordinary dt => some (n,dt)
+    | _ => none
 
 private def plDeclarations : Nat → Parser (List PLDeclaration)
   | 0 => fail "PL/pgSQL declaration bound exceeded"
@@ -3898,7 +4165,7 @@ private def plDeclarations : Nat → Parser (List PLDeclaration)
       if ← eat "scroll" then pure (some true) else pure none
     if ← eat "cursor" then
       let formals ← if ← eat "(" then do
-        let fs ← separated (do return (← plName, ← dataType fuel)) fuel
+        let fs ← separated (do return (← plName, ← plCursorType fuel)) fuel
         expect ")"
         pure fs
         else pure []
@@ -3906,25 +4173,14 @@ private def plDeclarations : Nat → Parser (List PLDeclaration)
       let source ← plCursorSource fuel (.symbol ";")
       expect ";"
       let rest ← plDeclarations fuel
+      let some formals := plainFormals formals | return .anchoredCursor name scroll source formals :: rest
       if let .statement (.query q) := source then return .cursor name scroll q formals :: rest
       return .cursorStatement name scroll source formals :: rest
     unless scroll.isNone do fail "expected CURSOR after SCROLL"
-    let rowType ← alternative (do
-      let rel ← relationName
-      expect "%"
-      expect "rowtype"
-      pure (some rel)) (pure none)
-    if let some (schema,table) := rowType then
-      expect ";"
-      return .rowType name schema table :: (← plDeclarations fuel)
     let constant ← eat "constant"
-    let anchored ← alternative (do
-      let head ← plTarget
-      let tail ← nameTail fuel
-      expect "%"
-      expect "type"
-      return some (head :: tail)) (pure none)
-    let written ← if anchored.isSome then pure none else some <$> (do objectTypeBounds fuel false (← simpleType fuel true))
+    let rowType ← alternative (some <$> plRowAnchor) (pure none)
+    let anchored ← if rowType.isSome then pure none else alternative (some <$> plTypeAnchor fuel) (pure none)
+    let written ← if rowType.isSome || anchored.isSome then pure none else some <$> (do objectTypeBounds fuel false (← simpleType fuel true))
     let coll ← if ← eat "collate" then do
       let n ← plName
       pure (some (n :: (← nameTail fuel)))
@@ -3935,6 +4191,11 @@ private def plDeclarations : Nat → Parser (List PLDeclaration)
       some <$> plValueOrQuery fuel
       else pure none
     expect ";"
+    if let some (schema,table) := rowType then
+      let rest ← plDeclarations fuel
+      if !constant && !notNull && coll.isNone && initializer.isNone then
+        return .rowType name schema table :: rest
+      return .rowSpecified name schema table coll constant notNull initializer :: rest
     let expr := initializer.map (fun | .inl e => e | .inr q => .scalarQuery q)
     if let some ref := anchored then
       return .typeRef name ref constant notNull expr coll :: (← plDeclarations fuel)
@@ -3947,42 +4208,72 @@ private def plDeclarations : Nat → Parser (List PLDeclaration)
       return .recordVar name :: (← plDeclarations fuel)
     return .scalar ⟨name, type, constant, notNull, initializer⟩ :: (← plDeclarations fuel)
 
-private def plCondition : Parser PLCondition := do
-  if ← eat "others" then return .others
-  if ← eat "sqlstate" then
-    let .text code := (← pop).kind | fail "expected SQLSTATE code literal"
-    return .sqlstate code
-  let n ← plName
-  return if n == "others" then .others else .named n
+private def plOrdinaryChange (body : WithBody) (into : Option (Bool × List (Name × Option Name)))
+    (next : PLProgram) : PLProgram :=
+  match into with
+  | none => .mutation body none next
+  | some (strict,targets) =>
+    if targets.any (·.2.isSome) then .fieldInto body strict targets next
+    else .mutation body (some (strict,targets.map Prod.fst)) next
 
-private def plConditions : Nat → Parser (List PLCondition)
-  | 0 => fail "PL/pgSQL condition list bound exceeded"
-  | n + 1 => do
-    let first ← plCondition
-    if ← eat "or" then return first :: (← plConditions n)
-    return [first]
+/-- Preserve the smaller public nodes when they can express all written
+clauses. Keep a grouped assignment intact even for a single target. -/
+private def plCompactChange (tree : MutationTree) (into : Option (Bool × List (Name × Option Name)))
+    (next : PLProgram) : Option PLProgram := do
+  let (target,sets,source,filter,returning) ← match tree with
+    | .update t xs src f ret => some (t,some xs,src,f,ret)
+    | .delete t src f ret => some (t,none,src,f,ret)
+    | _ => none
+  let (schema,table) ← match target.path with
+    | [name] => some (none,name)
+    | [ns,name] => some (some ns,name)
+    | _ => none
+  let alias := target.alias
+  let inheritance := target.inheritance
+  let assignments ← sets.mapM fun xs => xs.mapM fun item => do
+    let .single ⟨column,[]⟩ value := item | none
+    return Assignment.mk column value
+  if let some (.currentOf cursor) := filter then
+    let simple := inheritance == .descendants && source.isNone && returning.isEmpty && into.isNone
+    let clauses : PLPositionedClauses := {inheritance,source,returning,into}
+    let write := match assignments with
+      | some xs => if simple then PLPositionedWrite.update schema table alias xs else .updateRows schema table alias xs clauses
+      | none => if simple then PLPositionedWrite.delete schema table alias else .deleteRows schema table alias clauses
+    return .positioned write cursor next
+  guard (inheritance == .descendants)
+  let whereClause := match filter with | some (.predicate e) => some e | _ => none
+  let cmd := match assignments with
+    | some xs => WithBody.update {schema,table,alias,assignments := xs,fromSource := source,whereClause,returning}
+    | none => .delete {schema,table,alias,usingSource := source,whereClause,returning}
+  return plOrdinaryChange cmd into next
 
-/-- CURRENT OF is a distinct PostgreSQL WHERE production. The statement prefix
-is parsed by the ordinary DML parser, with its original token positions. -/
-private def plPositioned? (fuel : Nat) : Parser (Option (PLPositionedWrite × Name)) := do
-  let st ← get
-  let before := plPrefix (.word "where") st.tokens 0
-  let whereTk :: current :: ofTk :: after := st.tokens.drop before.length | return none
-  unless whereTk.kind.keyword == .word "where" && current.kind.keyword == .word "current" &&
-      ofTk.kind.keyword == .word "of" do return none
-  set {st with tokens := before ++ [{whereTk with kind := .eof}]}
-  let command ← withBody fuel
-  unless (← peek).kind == .eof do fail "invalid positioned write prefix"
-  let write ← match command with
-    | .update u =>
-      if u.fromSource.isSome || u.whereClause.isSome || !u.returning.isEmpty then fail "unsupported positioned UPDATE clauses"
-      else pure (PLPositionedWrite.update u.schema u.table u.alias u.assignments)
-    | .delete d =>
-      if d.usingSource.isSome || d.whereClause.isSome || !d.returning.isEmpty then fail "unsupported positioned DELETE clauses"
-      else pure (.delete d.schema d.table d.alias)
-    | _ => fail "CURRENT OF requires UPDATE or DELETE"
-  modify fun s => {s with tokens := after}
-  return some (write, ← identifier)
+/-- Extract the procedural destination before parsing the SQL command.
+Keep INSERT INTO intact. Only inspect unquoted, top-level keywords. -/
+private def plChange (fuel : Nat) : Parser (PLProgram → PLProgram) := do
+  let initial ← get
+  let insert ← isAt "insert"
+  if insert && (initial.tokens.take 2).map (·.kind.keyword) != [.word "insert",.word "into"] then
+    fail "expected INSERT INTO"
+  let skip := if insert then 2 else 0
+  let front := initial.tokens.take skip ++ plPrefix (.word "into") (initial.tokens.drop skip) 0
+  let rest := initial.tokens.drop front.length
+  let into ← if rest.head?.any (·.kind.keyword == .word "into") then do
+    set {initial with tokens := rest}
+    let dest ← plIntoFields fuel
+    modify fun s => {s with tokens := front ++ s.tokens}
+    pure (some dest)
+    else pure none
+  let qualified := into.filter (fun dest => dest.2.any (·.blockName.isSome))
+  let compact := into.map (fun (strict,ts) => (strict,ts.map fun t => (t.name,t.field)))
+  if insert then
+    let cmd ← withBody fuel
+    if ← isAt "into" then fail "INTO specified more than once"
+    if let some (strict,targets) := qualified then return PLProgram.qualifiedInto cmd strict targets
+    return plOrdinaryChange cmd compact
+  let tree ← writtenChange fuel
+  if ← isAt "into" then fail "INTO specified more than once"
+  if let some (strict,targets) := qualified then return PLProgram.mutationRows tree (.qualifiedInto strict targets)
+  return fun next => (plCompactChange tree compact next).getD (.writeTree tree compact next)
 
 /-- PL/pgSQL reads a motion expression up to FROM or IN at SQL nesting
 depth zero. IN inside parentheses is part of the SQL expression. -/
@@ -4000,7 +4291,57 @@ private def plMotionExpr (fuel : Nat) : Parser Expr := do
   modify fun state => {state with tokens := rest}
   return e
 
-private def plCursorMotion (fuel : Nat) : Parser (Option PLCursorMotion) := do
+/-- The PL scanner distinguishes a datum in first position from the
+start of an SQL count expression. Keep lexical frames while parsing
+nested programs. Siblings reuse the original environment. -/
+private structure PLFrame where
+  label : Option Name
+  names : List Name
+  scalars : List Name
+
+private def plKnownScalar (ty : DataType) : Bool :=
+  -- A catalog-defined type can be a composite. A declared array is a
+  -- scalar PL datum even when its element is a composite.
+  match ty.name with
+  | .named .. => false
+  | _ => true
+
+private structure PLInput where
+  parse : String → Except ParseError Statement
+  frames : List PLFrame
+
+private def PLInput.declare (env : PLInput) (label : Option Name) (ds : List PLDeclaration) : PLInput :=
+  let names := ds.filterMap fun
+    | .misplacedLabel _ => none
+    | .scalar d => some d.name
+    | .specified n .. | .aliasVar n .. | .rowType n .. | .recordVar n | .typeRef n ..
+    | .cursorStatement n .. | .cursor n .. | .rowSpecified n .. | .anchoredCursor n .. => some n
+  let scalars := ds.filterMap fun
+    | .scalar d => if plKnownScalar d.type then some d.name else none
+    | .specified n t .. => if plKnownScalar t.base || t.arrayKeyword || !t.bounds.isEmpty then some n else none
+    | .cursorStatement n .. | .cursor n .. | .anchoredCursor n .. => some n
+    | _ => none
+  {env with frames := ⟨label,names,scalars⟩ :: env.frames}
+
+private def plMotionName : Lexeme → Option Name
+  | .word n => if plReserved.contains n then none else some n
+  | .quoted n => some n
+  | .parameter (.numbered i) => some ("$" ++ toString i)
+  | _ => none
+
+private def PLInput.startsDatum (env : PLInput) (tokens : List LexToken) : Bool := Id.run do
+  let some first := tokens.head? >>= fun t => plMotionName t.kind | return false
+  -- As in plpgsql_ns_lookup, a scalar cannot supply a field. Continue
+  -- looking for a matching label or an enclosing record in that case.
+  if !tokens[1]?.any (·.kind == .symbol ".") then
+    return env.frames.any (fun f => f.names.contains first)
+  let some second := tokens[2]? >>= fun t => plMotionName t.kind | return false
+  let field := tokens[3]?.any (·.kind == .symbol ".")
+  return env.frames.any fun f =>
+    (f.names.contains first && !f.scalars.contains first) ||
+    (f.label == some first && f.names.contains second && (!field || !f.scalars.contains second))
+
+private def plCursorMotion (env : PLInput) (fuel : Nat) : Parser (Option PLCursorMotion) := do
   if ← eat "next" then return some .next
   if ← eat "prior" then return some .prior
   if ← eat "first" then return some .first
@@ -4013,9 +4354,12 @@ private def plCursorMotion (fuel : Nat) : Parser (Option PLCursorMotion) := do
     if (← isAt "from") || (← isAt "in") then return some (if forward then .next else .prior)
     return some (.many forward (some (← plMotionExpr fuel)))
   if ← eat "all" then return some (.many true none)
-  if (← peek).kind matches .number _ | .symbol "+" | .symbol "-" | .symbol "(" then
-    return some (.many true (some (← plMotionExpr fuel)))
-  return none
+  -- read_fetch_direction treats a leading datum as a bare cursor, even
+  -- when SQL could also parse a call beginning with that name. Otherwise
+  -- try the entire count through FROM/IN, restoring bare cursor syntax
+  -- when there is no such expression.
+  if (← isAt "from") || (← isAt "in") || env.startsDatum (← get).tokens then return none
+  alternative (do return some (.many true (some (← plMotionExpr fuel)))) (pure none)
 
 /-- Retain only independently excluded SQL. An unsupported typed query can
 still have a raw derivation and must continue to its ordinary parser. -/
@@ -4042,7 +4386,7 @@ private def plPlainSelect (q : Query) : Option (List Expr × Option Expr) := do
   let values ← s.items.mapM fun | .expression e none => some e | _ => none
   return (values, s.whereClause)
 
-private def plSelectInto (fuel : Nat) : Parser (Query × Bool × List (Name × Option Name)) := do
+private def plSelectInto (fuel : Nat) : Parser (Query × Bool × List PLLoopTarget) := do
   let st ← get
   let prefixTokens := plPrefix (.word "into") st.tokens 0
   set {st with tokens := st.tokens.drop prefixTokens.length}
@@ -4113,28 +4457,76 @@ private def plCommand (fuel : Nat) : Parser PLCommand := do
 private def plUsing (fuel : Nat) : Parser (List Expr) := do
   if ← eat "using" then separated (expression fuel 0) fuel else pure []
 
-private def plDynamicInto (fuel : Nat) : Parser PLDestination := do
+private def plDestination (fuel : Nat) : Parser PLDestination := do
   let (strict,fields) ← plIntoFields fuel
-  if fields.any (·.2.isSome) then return .intoFields strict fields
-  return .into strict (fields.map Prod.fst)
+  if fields.any (·.blockName.isSome) then return .qualifiedInto strict fields
+  if fields.any (·.field.isSome) then return .intoFields strict (fields.map fun t => (t.name,t.field))
+  return .into strict (fields.map (·.name))
+
+/-- Ignore the SQL introducer in INSERT INTO or MERGE INTO, including
+when the command follows a WITH clause. plPrefix already skips nested
+queries, subscripts, strings and quoted identifiers. -/
+private def plBeforeDestination (tokens : List LexToken) : List LexToken :=
+  let first := plPrefix (.word "into") tokens 0
+  let rest := tokens.drop first.length
+  if first.getLast?.any (fun t => [Lexeme.word "insert",.word "merge"].contains t.kind.keyword) &&
+      rest.head?.any (·.kind.keyword == .word "into") then
+    first ++ rest.take 1 ++ plPrefix (.word "into") (rest.drop 1) 0
+  else first
+
+private def plMutationRows (fuel : Nat) (returning : Bool) : Parser (PLProgram → PLProgram) := do
+  let dest ← if returning then pure PLDestination.returnRows else do
+    let st ← get
+    let front := plBeforeDestination st.tokens
+    let rest := st.tokens.drop front.length
+    if rest.head?.any (·.kind.keyword == .word "into") then
+      set {st with tokens := rest}
+      let dest ← plDestination fuel
+      modify fun s => {s with tokens := front ++ s.tokens}
+      let tokens := (← get).tokens
+      if (tokens.drop (plBeforeDestination tokens).length).head?.any (·.kind.keyword == .word "into") then
+        fail "INTO specified more than once"
+      pure dest
+    else pure PLDestination.discard
+  let tree ← plUntil (.symbol ";") (mutationTree fuel)
+  unless plContainsWrite fuel tree do fail "expected a data-modifying command"
+  return fun next => .mutationRows tree dest next
+
+private def plQueryReturn (fuel : Nat) : Parser (PLProgram → PLProgram) := do
+  if let some (target,q) ← plReturnInto? then
+    return fun next => .returnIntoRelation target q next
+  let q ← plUntil (.symbol ";") (query fuel)
+  if let some ([value], condition) := plPlainSelect q then return fun next => .returnQuery value condition next
+  return fun next => .returnRows q next
+
+private def plQueryInto (fuel : Nat) : Parser (PLProgram → PLProgram) := do
+  let (q, strict, refs) ← plSelectInto fuel
+  if ← isAt "into" then fail "INTO specified more than once"
+  unless ← isAt ";" do fail "unexpected trailing SELECT INTO input"
+  if refs.any (·.blockName.isSome) then return PLProgram.qualifiedInto (.query q) strict refs
+  if refs.any (·.field.isSome) then return PLProgram.fieldInto (.query q) strict (refs.map fun t => (t.name,t.field))
+  let targets := refs.map (·.name)
+  if let some (values, predicate) := plPlainSelect q then
+    return fun next => .selectInto values strict targets predicate next
+  return fun next => .intoRows q strict targets next
 
 private def plExecution (fuel : Nat) : Parser (PLCommand × List Expr × PLDestination) := do
   let cmd ← plCommand fuel
   if ← isAt "into" then
-    let dest ← plDynamicInto fuel
+    let dest ← plDestination fuel
     return (cmd, ← plUsing fuel, dest)
   let args ← plUsing fuel
   if ← isAt "into" then
-    return (cmd, args, ← plDynamicInto fuel)
+    return (cmd, args, ← plDestination fuel)
   return (cmd, args, .discard)
 
 private inductive PLForHeader where
   | dynamic (targets : List Name) (cmd : PLCommand) (args : List Expr)
   | rejected (targets : List Name) (source : String)
-  | rows (targets : List (Name × Option Name)) (source : PLRowSource)
+  | rows (targets : List PLLoopTarget) (source : PLRowSource)
   | plan (targets : List Name) (options : List ExplainOption) (q : Query)
   | query (targets : List Name) (q : Query)
-  | cursor (recordName cursor : Name) (args : List CallArgument)
+  | cursor (recordName : Name) (blockName : Option Name) (cursor : Name) (args : List CallArgument)
   | range (name : Name) (reverse : Bool) (lo hi : Expr) (step : Option Expr)
 
 private def populateClause : Parser Bool := do
@@ -4214,22 +4606,27 @@ private def plKeyConstraint (fuel : Nat) : Parser PLKeyConstraint := do
     expect "primary"; expect "key"; pure (.primaryKey (← names fuel))
   return ⟨⟨schema,n⟩,label,key⟩
 
-private def plSequence (embedded : String → Except ParseError Statement) : Nat → Parser PLProgram
+private def plSequence (embedded : PLInput) : Nat → Parser PLProgram
   | 0 => fail "PL/pgSQL block nesting bound exceeded"
   | fuel + 1 => do
     if (← isAt "exception") || (← isAt "when") then return .done
     if (← isAt "end") || (← isAt "else") || (← isAt "elsif") || (← isAt "elseif") then return .done
     let tokens := (← get).tokens
     if tokens[1]?.any (·.kind == .symbol "[") ||
-        (tokens[1]?.any (·.kind == .symbol ".") && tokens[3]?.any (·.kind == .symbol "[")) then
+        (tokens[1]?.any (·.kind == .symbol ".") &&
+          tokens[3]?.any (fun t => t.kind == .symbol "[" || t.kind == .symbol ".")) then
       if invalidQualifiedHead (← peek) then fail "array assignment target requires a column identifier"
       let n ← plTarget
-      let f ← if ← eat "." then some <$> identifier else pure none
-      let indices ← subscriptGroups fuel
+      let steps ← assignmentSteps fuel
+      if steps.any (· matches .star) then fail "a composite wildcard is not an assignment target"
       unless ← eat ":=" do expect "="
       let e ← expression fuel 0
       expect ";"
-      return .assignSubscript n f indices e (← plSequence embedded fuel)
+      let next ← plSequence embedded fuel
+      return match steps with
+        | [.subscripts xs] => .assignSubscript n none xs e next
+        | [.field f, .subscripts xs] => .assignSubscript n (some f) xs e next
+        | _ => .assignPath ⟨n,steps⟩ e next
     if tokens[1]?.any (·.kind == .symbol ".") && tokens[3]?.any (fun t => t.kind == .symbol ":=" || t.kind == .symbol "=") then
       let n ← plTarget
       expect "."
@@ -4249,10 +4646,19 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       expect ";"
       let next ← plSequence embedded fuel
       return match value with | .inl e => .assign name e next | .inr q => .assignQuery name none q next
+    if (← isAt "grant") || (← isAt "revoke") then
+      let cmd ← routineUtility ObjectPrivilegeParser.parse
+      expect ";"
+      return .sqlStatement (.privileges cmd) (← plSequence embedded fuel)
+    if ((← isAt "alter") || (← isAt "create") || (← isAt "drop")) &&
+        tokens[1]?.any (·.kind == .word "tablespace") then
+      let cmd ← routineUtility TablespaceParser.parse
+      expect ";"
+      return .sqlStatement (.tablespace cmd) (← plSequence embedded fuel)
     if (← isAt "import") || ((← isAt "create") && tokens[1]?.any (fun t => [Lexeme.word "foreign", .word "function", .word "procedure", .word "or", .word "extension", .word "operator", .word "aggregate", .word "cast"].contains t.kind)) ||
         ((← isAt "alter") && tokens[1]?.any (·.kind == .word "extension")) then
       let state ← get
-      let parsed ← (some <$> routineUtility embedded) <|> pure none
+      let parsed ← (some <$> routineUtility embedded.parse) <|> pure none
       if let some cmd := parsed then
         expect ";"
         let next ← plSequence embedded fuel
@@ -4319,17 +4725,12 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       expect ";"
       return .routineComment ⟨k,ns,args,ordered,value⟩ (← plSequence embedded fuel)
     if (← isAt "insert") || (← isAt "update") || (← isAt "delete") then
-      if let some (write,cursor) ← plPositioned? fuel then
-        expect ";"
-        return .positioned write cursor (← plSequence embedded fuel)
-      let command ← withBody fuel
-      let into ← if ← isAt "into" then some <$> plIntoFields fuel else pure none
+      let command ← alternative (do
+        let cmd ← plChange fuel
+        unless ← isAt ";" do fail "unexpected trailing mutation input"
+        return cmd) (plMutationRows fuel false)
       expect ";"
-      let next ← plSequence embedded fuel
-      if let some (strict, targets) := into then
-        if targets.any (·.2.isSome) then return .fieldInto command strict targets next
-        return .mutation command (some (strict,targets.map Prod.fst)) next
-      return .mutation command none next
+      return command (← plSequence embedded fuel)
     if ← eat "call" then
       let cmd ← procedureInvocation fuel
       expect ";"
@@ -4342,7 +4743,8 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       if !language && (← eat "language") then
         unless ← eat "plpgsql" do fail "nested DO requires built-in plpgsql"
       expect ";"
-      let .ok nested := runComplete sql (fun _ => plBlock embedded fuel) | fail "invalid nested DO body"
+      let .ok nested := runComplete sql (fun _ => plBlock ⟨embedded.parse,[⟨none,["found"],["found"]⟩]⟩ fuel)
+        | fail "invalid nested DO body"
       return .anonymous nested (← plSequence embedded fuel)
     if (← isAt "commit") || (← isAt "rollback") then
       let commit ← eat "commit"
@@ -4397,16 +4799,17 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
     if (← isAt "fetch") || (← isAt "move") then
       let moving ← eat "move"
       unless moving do expect "fetch"
-      let direction ← plCursorMotion fuel
+      let direction ← plCursorMotion embedded fuel
       unless ← eat "from" do
         if direction.isSome then expect "in" else let _ ← eat "in"; pure ()
       let motion := direction.getD .next
       let (name,field) ← plFieldTarget
       let action ← if moving then pure (.move motion) else do
         expect "into"
-        let targets ← separated plFieldTarget fuel
-        if targets.any (·.2.isSome) then pure (.fetchFields motion targets)
-        else pure (.fetch motion (targets.map Prod.fst))
+        let targets ← separated plDatumTarget fuel
+        if targets.any (·.blockName.isSome) then pure (.fetchQualified motion targets)
+        else if targets.any (·.field.isSome) then pure (.fetchFields motion (targets.map fun t => (t.name,t.field)))
+        else pure (.fetch motion (targets.map (·.name)))
       expect ";"
       let next ← plSequence embedded fuel
       if let some f := field then return .qualifiedCursor name f (.action action) next
@@ -4418,23 +4821,26 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       let entries ← separated plDiagnostic fuel
       expect ";"
       let next ← plSequence embedded fuel
-      if entries.any (·.1.2.isSome) then return .diagnosticFields stacked entries next
-      return .diagnostics stacked (entries.map fun (dest,item) => (dest.1,item)) next
+      if entries.any (·.1.blockName.isSome) then return .qualifiedDiagnostics stacked entries next
+      if entries.any (·.1.field.isSome) then
+        return .diagnosticFields stacked (entries.map fun (t,item) => ((t.name,t.field),item)) next
+      return .diagnostics stacked (entries.map fun (t,item) => (t.name,item)) next
     if (← isAt "<<") || (← isAt "while") || (← isAt "loop") || (← isAt "for") || (← isAt "foreach") then
       let label ← plOpeningLabel
       if let some n := label then
         if (← isAt "declare") || (← isAt "begin") then
           let ds ← if ← eat "declare" then plDeclarations fuel else pure []
           expect "begin"
-          let body ← plSequence embedded fuel
-          let handlers ← if ← eat "exception" then some <$> plHandlers embedded fuel else pure none
+          let scope := embedded.declare label ds
+          let body ← plSequence scope fuel
+          let handlers ← if ← eat "exception" then some <$> plHandlers scope fuel else pure none
           plBlockEnd label
           expect ";"
           let inside := handlers.elim body (fun hs => .handled [] body hs .done)
           return .namedBlock n ds inside (← plSequence embedded fuel)
       let arrayLoop ← if ← eat "foreach" then do
-        let dest ← plFieldTarget
-        let more ← if ← eat "," then separated plFieldTarget fuel else pure []
+        let dest ← plDatumTarget
+        let more ← if ← eat "," then separated plDatumTarget fuel else pure []
         let slice ← if ← eat "slice" then natural else pure 0
         if slice > 2147483647 then fail "FOREACH slice exceeds a PostgreSQL integer"
         expect "in"
@@ -4442,11 +4848,13 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
         pure (some (dest, more, slice, ← expression fuel 0))
         else pure none
       let forHeader ← if arrayLoop.isNone && (← eat "for") then do
-        let refs ← separated plFieldTarget fuel
-        let fields := refs.any (·.2.isSome)
-        let targets := refs.map Prod.fst
+        let refs ← separated plDatumTarget fuel
+        let fields := refs.any (·.field.isSome)
+        let targets := refs.map (·.name)
         expect "in"
-        if (← isAt "insert") || (← isAt "update") || (← isAt "delete") || (← isAt "show") then
+        -- MERGE is also a legal cursor name and range expression.
+        let mergeInto := ((← get).tokens.take 2).map (·.kind.keyword) == [.word "merge",.word "into"]
+        if (← isAt "insert") || (← isAt "update") || (← isAt "delete") || mergeInto || (← isAt "show") then
           pure (some (PLForHeader.rows refs (← plCursorSource fuel (.word "loop"))))
         else if ← eat "execute" then
           let cmd ← plCommand fuel
@@ -4464,13 +4872,15 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
             alternative (some <$> rejectedSqlBefore (.word "loop")) (pure none) else pure none
           let cursor ← if rowQuery.isNone then alternative (some <$> plCursorLoopRef fuel) (pure none) else pure none
           if let some source := cte then pure (some (.rows refs source)) else
-          if let some sql := rejected then pure (some (.rejected targets sql)) else
-          if let some q := rowQuery then
+          if let some sql := rejected then do
+            if refs.any (·.blockName.isSome) then fail "invalid SQL for a block-qualified loop target"
+            pure (some (.rejected targets sql))
+          else if let some q := rowQuery then
             pure (some (if fields then .rows refs (.statement (.query q)) else .query targets q)) else
             if fields then fail "expected a row-producing SQL source for a qualified loop target" else
-            if let some (n, args) := cursor then do
+            if let some (blockName, n, args) := cursor then do
               let [recordName] := targets | fail "cursor FOR requires one record target"
-              pure (some (.cursor recordName n args))
+              pure (some (.cursor recordName blockName n args))
             else do
               let [indexName] := targets | fail "integer FOR requires one loop variable"
               let reverse ← eat "reverse"
@@ -4483,7 +4893,11 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       let condition ← if forHeader.isSome || arrayLoop.isSome then pure none else
         if ← eat "while" then some <$> expression fuel 0 else pure none
       expect "loop"
-      let body ← plSequence embedded fuel
+      let introduced := match forHeader with
+        | some (.range n ..) | some (.cursor n ..) => [n]
+        | _ => []
+      let scalars := if forHeader matches some (.range ..) then introduced else []
+      let body ← plSequence {embedded with frames := ⟨label,introduced,scalars⟩ :: embedded.frames} fuel
       expect "end"
       expect "loop"
       unless ← isAt ";" do
@@ -4493,11 +4907,17 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       let next ← plSequence embedded fuel
       if let some (dest, more, slice, array) := arrayLoop then
         let targets := dest :: more
-        if targets.any (·.2.isSome) then return .forEachTargets label targets slice array body next
-        return .forEach label dest.1 slice array body next (more.map Prod.fst)
-      if let some (.rows targets source) := forHeader then return .forRows label targets source body next
+        if targets.any (·.blockName.isSome) then return .forQualifiedEach label targets slice array body next
+        if targets.any (·.field.isSome) then
+          return .forEachTargets label (targets.map fun t => (t.name,t.field)) slice array body next
+        return .forEach label dest.name slice array body next (more.map (·.name))
+      if let some (.rows targets source) := forHeader then
+        if targets.any (·.blockName.isSome) then return .forQualifiedRows label targets source body next
+        return .forRows label (targets.map fun t => (t.name,t.field)) source body next
       if let some (.dynamic ns cmd args) := forHeader then return .forExecute label ns cmd args body next
-      if let some (.cursor recordName cursor args) := forHeader then return .forCursor label recordName cursor body next args
+      if let some (.cursor recordName blockName cursor args) := forHeader then
+        if let some n := blockName then return .forQualifiedCursor label recordName n cursor body next args
+        return .forCursor label recordName cursor body next args
       if let some (.rejected targets sql) := forHeader then return .rejectedForQuery label targets sql body next
       if let some (.plan targets opts q) := forHeader then return .forExplain label targets opts q body next
       if let some (.query targets q) := forHeader then return .forQuery label targets q body next
@@ -4514,8 +4934,9 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
     if ← eat "declare" then
       let decls ← plDeclarations fuel
       expect "begin"
-      let body ← plSequence embedded fuel
-      let handlers ← if ← eat "exception" then some <$> plHandlers embedded fuel else pure none
+      let scope := embedded.declare none decls
+      let body ← plSequence scope fuel
+      let handlers ← if ← eat "exception" then some <$> plHandlers scope fuel else pure none
       expect "end"
       expect ";"
       let next ← plSequence embedded fuel
@@ -4561,14 +4982,9 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
           let args ← plUsing fuel
           expect ";"
           return .executeSQL cmd args .returnRows (← plSequence embedded fuel)
-        if let some (target,q) ← plReturnInto? then
-          expect ";"
-          return .returnIntoRelation target q (← plSequence embedded fuel)
-        let q ← query fuel
+        let command ← alternative (plQueryReturn fuel) (plMutationRows fuel true)
         expect ";"
-        let next ← plSequence embedded fuel
-        if let some ([value], condition) := plPlainSelect q then return .returnQuery value condition next
-        return .returnRows q next
+        return command (← plSequence embedded fuel)
       unless ← isAt ";" do
         let value ← plValueOrQuery fuel
         expect ";"
@@ -4593,14 +5009,9 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
       expect ";"
       return plBranch condition yes no (← plSequence embedded fuel)
     if (← isAt "select") || (← isAt "with") then
-      let (q, strict, refs) ← plSelectInto fuel
+      let command ← alternative (plQueryInto fuel) (plMutationRows fuel false)
       expect ";"
-      let next ← plSequence embedded fuel
-      if refs.any (·.2.isSome) then return .fieldInto (.query q) strict refs next
-      let targets := refs.map Prod.fst
-      if let some (values, predicate) := plPlainSelect q then return .selectInto values strict targets predicate next
-      unless q.body matches .select _ do fail "SELECT INTO with a set operation requires additional PL/pgSQL rules"
-      return .intoRows q strict targets next
+      return command (← plSequence embedded fuel)
     if !(← isAt "perform") then
       -- An ordinary T_WORD head starts an embedded SQL command in pl_gram.y.
       -- Limit this witness to the unambiguous two-identifier command shape.
@@ -4620,16 +5031,16 @@ private def plSequence (embedded : String → Except ParseError Statement) : Nat
     expect ";"
     let next ← plSequence embedded fuel
     if let some ([value], none) := plPlainSelect q then return .perform value next
-    unless q.body matches .select _ do fail "set operations in PERFORM need a procedural rendering rule"
     return .performRows q next
 
-private def plBlock (embedded : String → Except ParseError Statement) : Nat → Parser PLProgram
+private def plBlock (embedded : PLInput) : Nat → Parser PLProgram
   | 0 => fail "PL/pgSQL block nesting bound exceeded"
   | fuel + 1 => do
     let options ← plDirectives fuel
     let label ← plOpeningLabel
     let declarations ← if ← eat "declare" then some <$> plDeclarations fuel else pure none
     expect "begin"
+    let embedded := embedded.declare label (declarations.getD [])
     let program ← plSequence embedded fuel
     let handlers ← if ← eat "exception" then some <$> plHandlers embedded fuel else pure none
     plBlockEnd label
@@ -4641,7 +5052,7 @@ private def plBlock (embedded : String → Except ParseError Statement) : Nat �
       | none,some locals => .declared locals program .done
     return if options.isEmpty then result else .configured options result
 
-private def plCaseArms (embedded : String → Except ParseError Statement) : Nat → Parser PLCaseArms
+private def plCaseArms (embedded : PLInput) : Nat → Parser PLCaseArms
   | 0 => fail "PL/pgSQL CASE nesting bound exceeded"
   | n + 1 => do
     if ← eat "when" then
@@ -4652,17 +5063,18 @@ private def plCaseArms (embedded : String → Except ParseError Statement) : Nat
     if ← eat "else" then return .elseArm (← plSequence embedded n)
     return .missing
 
-private def plHandlers (embedded : String → Except ParseError Statement) : Nat → Parser PLHandlers
+private def plHandlers (embedded : PLInput) : Nat → Parser PLHandlers
   | 0 => fail "PL/pgSQL exception handler bound exceeded"
   | n + 1 => do
     expect "when"
     let cs ← plConditions n
     expect "then"
-    let action ← plSequence embedded n
+    let names := ["sqlstate","sqlerrm"]
+    let action ← plSequence {embedded with frames := ⟨none,names,names⟩ :: embedded.frames} n
     if ← isAt "when" then return .more cs action (← plHandlers embedded n)
     return .last cs action
 
-private def plElseArm (embedded : String → Except ParseError Statement) : Nat → Parser PLProgram
+private def plElseArm (embedded : PLInput) : Nat → Parser PLProgram
   | 0 => fail "PL/pgSQL branch nesting bound exceeded"
   | fuel + 1 => do
     if (← isAt "elsif") || (← isAt "elseif") then
@@ -4709,18 +5121,6 @@ language name is an option value and cannot be mistaken for the body. -/
 def inlinePLSource? (source : String) : Option String := do
   plOptionBody? (← (PostgresGrammar.TypedTokens.parseWith source doOptions).toOption)
 
-private def routineGrammar (source : String) : Except ParseError Unit :=
-  match PostgresGrammar.parse source with
-  | .ok _ => .ok ()
-  | .error failure =>
-    let error : PostgresGrammar.LexError := match failure with
-      | .lexical e => e
-      | .grammatical (.syntax _ token) | .grammatical (.invalidToken token) =>
-        ⟨token.startOffset, "unexpected token in PostgreSQL routine syntax"⟩
-      | .grammatical .inconclusive => ⟨0, "PostgreSQL routine grammar budget exhausted"⟩
-      | .grammatical (.invalidTables message) => ⟨0, message⟩
-    .error (PostgresGrammar.TypedTokens.sourceError source error)
-
 private def routineMode : Parser (Option RoutineMode) := do
   if ← eat "in" then return some (if ← eat "out" then .inout else .input)
   if ← eat "out" then return some .output
@@ -4760,8 +5160,8 @@ private def routineArgWith (argType : Parser RoutineTypeSpelling) : Parser (Rout
   let spelling ← argType
   return (⟨some name,spelling.type,mode.getD .input⟩,spelling)
 
-private def routineArgument (fuel : Nat) : Parser RoutineArgument := do
-  let (arg,_) ← routineArgWith (do return {type := ← dataType fuel})
+private def routineArgument (deferModifiers : Bool) (fuel : Nat) : Parser RoutineArgument := do
+  let (arg,_) ← routineArgWith (do return {type := ← dataTypeWith deferModifiers fuel})
   return arg
 
 
@@ -4937,7 +5337,25 @@ private def inlineRoutineBody (fuel : Nat) : Parser RoutineBody := do
   return match queries.mapM RoutineCommand.ordinary? with
     | some plain => .atomic plain ret | none => .atomicCommands queries ret
 
-private def routineDefinitionWith (headerOnly : Bool) (parsePL : String → Except ParseError PLProgram) (fuel : Nat) : Parser Statement := do
+/-- Parameters and compiler-provided variables live in the implicit
+outer block labelled with the function or procedure name. -/
+private def plOuterFrame (r : RoutineDeclaration) : PLFrame :=
+  let outputs := match r.result with
+    | .table columns => columns.map Prod.fst
+    | .scalar ⟨.named _ "trigger",_⟩ =>
+      ["new","old","tg_name","tg_when","tg_level","tg_op","tg_relid","tg_relname",
+       "tg_table_name","tg_table_schema","tg_nargs","tg_argv"]
+    | .scalar ⟨.named _ "event_trigger",_⟩ => ["tg_event","tg_tag"]
+    | _ => []
+  let numbered := (List.range (r.arguments.length + outputs.length)).map fun i => "$" ++ toString (i+1)
+  let scalars := r.arguments.filterMap fun arg => if plKnownScalar arg.type then arg.name else none
+  let fields := match r.result with
+    | .table columns => columns.filterMap fun (n,t) => if plKnownScalar t then some n else none
+    | _ => outputs.filter (fun n => n != "new" && n != "old")
+  ⟨some r.name,"found" :: (r.arguments.filterMap (·.name) ++ outputs ++ numbered),
+    "found" :: (scalars ++ fields)⟩
+
+private def routineDefinitionWith (headerOnly : Bool) (parsePL : PLFrame → String → Except ParseError PLProgram) (fuel : Nat) : Parser Statement := do
   expect "create"
   let replace ← if ← eat "or" then do expect "replace"; pure true else pure false
   let proc ← if ← eat "procedure" then pure true else do expect "function"; pure false
@@ -4981,7 +5399,7 @@ private def routineDefinitionWith (headerOnly : Bool) (parsePL : String → Exce
         | some plain => .quoted plain | none => .quotedCommands queries)
       | .error _ => return .routineDeclaration r
     | some "plpgsql" =>
-      match parsePL src.first with
+      match parsePL (plOuterFrame r) src.first with
       | .ok b => pure (.plpgsql b)
       | .error err =>
         if missingPLBlock src.first || (plStructureError? src.first).isSome then return .routineDeclaration r
@@ -5172,6 +5590,8 @@ private def signedDomainInteger : Parser Int := do
   return if negative then -(Int.ofNat n) else Int.ofNat n
 
 private def domainDefault : Parser DomainDefault := do
+  -- An explicit unary plus survives in pg_type.typdefault. Keep its expression tree.
+  if ← eat "+" then fail "unary plus requires a written domain default"
   if ← eat "null" then return .null
   if let .text v := (← peek).kind then
     let _ ← pop
@@ -5787,14 +6207,16 @@ type_func_name_keyword. A qualified head still uses ColId. -/
 private def routineIdentityName : Parser (Option Name × Name) :=
   alternative relationName (do return (none, ← argumentName))
 
-private def alterRoutineIdentity (fuel : Nat) : Parser ConversionFunction := do
+private def alterRoutineIdentityWith (deferModifiers : Bool) (fuel : Nat) : Parser ConversionFunction := do
   let (schema,n) ← routineIdentityName
   unless ← eat "(" do return ⟨schema,n,none⟩
   if ← eat ")" then return ⟨schema,n,some []⟩
-  let args ← separated (routineArgument fuel) fuel
+  let args ← separated (routineArgument deferModifiers fuel) fuel
   expect ")"
   unless args.all (·.mode == .input) do fail "routine alteration supports input-only argument identities"
   return ⟨schema,n,some (args.map (·.type))⟩
+
+private def alterRoutineIdentity := alterRoutineIdentityWith false
 
 private def conversionFunction (fuel : Nat) : Parser ConversionFunction := do
   let (schema,n) ← routineIdentityName
@@ -6083,7 +6505,12 @@ private def extendedPrivileges (fuel : Nat) : Parser ExtendedPrivileges := do
       let number := do
         let negative ← eat "-"
         unless negative do let _ ← eat "+"
-        let .number n := (← pop).kind | fail "expected a large object number"
+        let tok ← pop
+        let .number _ := tok.kind | fail "expected a large object number"
+        -- objectTokenSql has converted ICONST to its integer value. Keep FCONST
+        -- verbatim for oidin, including radix prefixes and digit separators.
+        let width := (← peek).position.offset - tok.position.offset
+        let n := (((← get).source.drop tok.position.offset).take width).trimAscii.toString
         return (if negative then "-" else "") ++ n
       pure (.largeObjects (← separated number fuel))
     else if ← eat "parameter" then do
@@ -6106,118 +6533,6 @@ private def extendedPrivileges (fuel : Nat) : Parser ExtendedPrivileges := do
   if !grant && !cascade then let _ ← eat "restrict"; pure ()
   return ⟨if grant then .grant opt else .revoke only cascade,privs,targets,recipients,issuer⟩
 
-private def mutationRelation (fuel : Nat) (insert : Bool := false) : Parser MutationRelation := do
-  let only ← if insert then pure false else eat "only"
-  let enclosed ← if only then eat "(" else pure false
-  let path := (← columnIdentifier) :: (← nameTail fuel)
-  if enclosed then expect ")"
-  let star ← if insert then pure false else eat "*"
-  let alias ← if ← eat "as" then some <$> columnIdentifier
-    else if insert || (← isAt "set") then pure none
-    else alternative (some <$> columnIdentifier) (pure none)
-  return ⟨path,if only then .only else if star then .explicitDescendants else .descendants,alias⟩
-
-private def writtenFilter (fuel : Nat) : Parser (Option MutationFilter) := do
-  unless ← eat "where" do return none
-  if ← eat "current" then do expect "of"; return some (.currentOf (← columnIdentifier))
-  return some (.predicate (← expression fuel 0))
-
-private def nestedMutationQuery (fuel : Nat) : Parser (Query × Option SelectIntoTarget) := do
-  let start ← get
-  let q ← query fuel
-  let afterQuery ← get
-  unless ← eat "into" do return (q,none)
-  let persistence ← if ← eat "unlogged" then pure IntoPersistence.unlogged else
-    if (← eat "temp") || (← eat "temporary") then pure .temporary else pure .permanent
-  let _ ← eat "table"
-  let path := (← columnIdentifier) :: (← nameTail fuel)
-  let target : ConstraintRef ← match path with
-    | [n] => pure ⟨n,none,none⟩ | [ns,n] => pure ⟨n,some ns,none⟩
-    | [db,ns,n] => pure ⟨n,some ns,some db⟩ | _ => fail "expected SELECT INTO target"
-  let rest ← get
-  set {start with tokens := start.tokens.take (start.tokens.length - afterQuery.tokens.length) ++ rest.tokens}
-  return (← query fuel,some ⟨persistence,target⟩)
-
-private def writtenInsert (fuel : Nat) : Parser WrittenInsert := do
-  expect "into"
-  let target ← mutationRelation fuel true
-  let columns ← if ← isAt "(" then alternative (enclosedList fuel (mutationColumnTarget fuel)) (pure []) else pure []
-  let overriding ← identityOverride
-  let (source,intoTarget) ← if ← eat "default" then do expect "values"; pure (InsertSource.defaultValues,none)
-    else do
-      let (q,dest) ← nestedMutationQuery fuel
-      pure (insertQuerySource q,dest)
-  let conflict ← if ← eat "on" then do
-    expect "conflict"
-    let target ← if ← eat "on" then do expect "constraint"; pure (some (.constraint (← columnIdentifier)))
-      else if ← isAt "(" then do
-        let xs ← enclosedList fuel (writtenIndexKey fuel)
-        let pred ← if ← eat "where" then some <$> expression fuel 0 else pure none
-        pure (some (.index xs pred))
-      else pure none
-    expect "do"
-    let a ← if ← eat "nothing" then pure WrittenConflictAction.nothing else do
-      expect "update"; expect "set"
-      let xs ← separated (mutationAssignment fuel) fuel
-      let pred ← if ← eat "where" then some <$> expression fuel 0 else pure none
-      pure (.update xs pred)
-    pure (some (target,a))
-    else pure none
-  return ⟨target,columns,overriding,source,intoTarget,conflict,← returningItems fuel⟩
-
-private def mutationTree : Nat → Parser MutationTree
-  | 0 => fail "mutation expression nesting bound exceeded"
-  | fuel+1 => do
-    if ← eat "with" then
-      let recursive ← eat "recursive"
-      let bindings ← separated (do
-        let n ← columnIdentifier
-        let cols ← if ← isAt "(" then names fuel else pure []
-        expect "as"
-        let materialized ← if ← eat "not" then do expect "materialized"; pure (some false)
-          else do if ← eat "materialized" then pure (some true) else pure none
-        expect "("; let body ← mutationTree fuel; expect ")"
-        let search ← if ← eat "search" then do
-          let depth ← eat "depth"
-          unless depth do expect "breadth"
-          expect "first"; expect "by"; let keys ← separated columnIdentifier fuel
-          expect "set"; pure (some (depth,keys,← columnIdentifier))
-          else pure none
-        let cycle ← if ← eat "cycle" then do
-          let keys ← separated columnIdentifier fuel; expect "set"; let mark ← columnIdentifier
-          let values ← if ← eat "to" then do
-            let a ← expression fuel 0; expect "default"; let b ← expression fuel 0; pure (some (a,b))
-            else pure none
-          expect "using"; pure (some (keys,mark,values,← columnIdentifier))
-          else pure none
-        return (MutationCTE.mk n cols materialized search cycle,body)) fuel
-      return .common recursive bindings (← mutationTree fuel)
-    if ← eat "insert" then return .insert (← writtenInsert fuel)
-    if ← eat "update" then
-      let t ← mutationRelation fuel
-      expect "set"
-      let xs ← separated (mutationAssignment fuel) fuel
-      let src ← if ← eat "from" then some <$> fromExpr fuel else pure none
-      let filter ← writtenFilter fuel
-      return .update t xs src filter (← returningItems fuel)
-    if ← eat "delete" then
-      expect "from"
-      let t ← mutationRelation fuel
-      let src ← if ← eat "using" then some <$> fromExpr fuel else pure none
-      let filter ← writtenFilter fuel
-      return .delete t src filter (← returningItems fuel)
-    if ← eat "merge" then
-      expect "into"
-      let t ← mutationRelation fuel
-      expect "using"
-      let src ← fromAtom fuel
-      let src ← joinTail fuel src
-      expect "on"
-      let qual ← expression fuel 0
-      return .merge t src qual (← mergeClauses fuel)
-    let (q,dest) ← nestedMutationQuery fuel
-    return .selectQuery q dest
-
 private def alterForeignOptions (fuel : Nat) : Parser (List ForeignOption) := do
   expect "options"
   enclosedList fuel do
@@ -6233,16 +6548,12 @@ private def generatedWhen : Parser Bool := do
   expect "by"; expect "default"; return false
 
 private def identityNumber (kind : SequenceNumberKind) : Parser ColumnIdentityEdit := do
-  let negative ← eat "-"
-  unless negative do let _ ← eat "+"
-  let .number num := (← pop).kind | fail "expected a sequence number"
-  if let some n := num.toNat? then
-    let value := if negative then -(n : Int) else n
+  match ← sequenceConstant with
+  | .inl value =>
     return match kind with
       | .increment => .increment value | .start => .start value | .cache => .cache value
       | .restart => .restart (some value) | .min => .minimum (some value) | .max => .maximum (some value)
-  let text := (if negative then "-" else "") ++ num
-  return if kind == .restart then .numericRestart text else .numericLiteral kind text
+  | .inr text => return if kind == .restart then .numericRestart text else .numericLiteral kind text
 
 private def columnSequenceOption (fuel : Nat) : Parser ColumnIdentityEdit := do
   if ← eat "generated" then return .generated (← generatedWhen)
@@ -6287,7 +6598,7 @@ private def alterConstraintDefinition (fuel : Nat) : Parser RelationConstraint :
   let index ← constraintIndexOptions fuel true
   return .key label primary distinct target index.includes (← assertionAttributes fuel) index.options index.tablespace
 
-private def relationAlterStep (fuel : Nat) (kind : RelationCommandKind) : Parser RelationAlterStep := do
+private def relationEdit (fuel : Nat) (kind : RelationCommandKind) : Parser RelationAlterStep := do
   let save ← get
   if ← eat "cluster" then do expect "on"; return .cluster (some (← columnIdentifier))
   if ← eat "inherit" then return .inherit true (← objectNameWithSteps fuel columnIdentifier)
@@ -6331,6 +6642,10 @@ private def relationAlterStep (fuel : Nat) (kind : RelationCommandKind) : Parser
   if ← eat "alter" then
     if ← eat "constraint" then return .alterConstraint (← columnIdentifier) (← assertionAttributes fuel)
     let _ ← eat "column"
+    if let .number _ := (← peek).kind then
+      let ordinal ← natural
+      expect "set"; expect "statistics"
+      return .statistics (.numbered ordinal) (← signedDomainInteger)
     let name ← columnIdentifier
     if ← isAt "options" then return .foreignOptions (some name) (← alterForeignOptions fuel)
     if ← eat "reset" then return .reloptions (some name) true (← relationOptions fuel)
@@ -6350,6 +6665,7 @@ private def relationAlterStep (fuel : Nat) (kind : RelationCommandKind) : Parser
     else
       let beforeSet ← get
       if ← eat "set" then
+        if ← eat "statistics" then return .statistics (.named name) (← signedDomainInteger)
         if ← isAt "(" then return .reloptions (some name) false (← relationOptions fuel)
         let _ ← eat "data"
       if ← eat "type" then do
@@ -6369,6 +6685,25 @@ private def relationAlterStep (fuel : Nat) (kind : RelationCommandKind) : Parser
       if let some r ← alternative (some <$> identityEdits) (pure none) then return r
     set save
   return .legacy (← alterAction fuel)
+
+/-- Setting actions have no nested lists. Stop at a punctuation token,
+so commas inside quoted identifiers or comments never split a clause. -/
+private def relationSettingStep : Parser RelationAlterStep := do
+  let state ← get
+  let start := (← peek).position.offset
+  let rest := state.tokens.dropWhile fun tok =>
+    !(tok.kind matches .symbol "," | .symbol ";" | .eof)
+  let some endTok := rest.head? | fail "expected ALTER action"
+  let sql := ((state.source.drop start).take (endTok.position.offset - start)).toString
+  let .ok setting := RelationSettingsParser.parseSetting sql | fail "expected relation setting"
+  set {state with tokens := rest}
+  return match setting with
+    | .statistics a n => .statistics a n
+    | .logged b => .logged b
+    | other => .setting other
+
+private def relationAlterStep (fuel : Nat) (kind : RelationCommandKind) : Parser RelationAlterStep :=
+  alternative (relationEdit fuel kind) relationSettingStep
 
 private def relationAlteration (fuel : Nat) : Parser RelationAlteration := do
   expect "alter"
@@ -6480,7 +6815,7 @@ private def foreignHead (second : PostgresGrammar.SourcePiece) (rest : List Post
     (kind second "USER" && rest.head?.any (kind · "MAPPING"))
 
 /-- Parse one statement. Mixing numbered and anonymous parameters is rejected. -/
-private def nestedDefinition (parsePL : String → Except ParseError PLProgram) (source : String) : Except ParseError Statement := do
+private def nestedDefinition (parsePL : PLFrame → String → Except ParseError PLProgram) (source : String) : Except ParseError Statement := do
   let lexed ← (PostgresGrammar.lex source).mapError (PostgresGrammar.TypedTokens.sourceError source)
   let prepared := (routineSource? lexed).getD source
   if let .ok r := runComplete prepared (routineDefinition parsePL) then return r
@@ -6490,22 +6825,25 @@ private def nestedDefinition (parsePL : String → Except ParseError PLProgram) 
   if let .ok c := runComplete source callableDefinition false true then return .callableDefinition c
   parseCatalogObject source
 
-private def parsePLDepth : Nat → String → Except ParseError PLProgram
-  | 0, _ => .error ⟨{},"PL/pgSQL nested declaration bound exceeded"⟩
-  | fuel + 1, body => do
+private def parsePLDepth : Nat → PLFrame → String → Except ParseError PLProgram
+  | 0, _, _ => .error ⟨{},"PL/pgSQL nested declaration bound exceeded"⟩
+  | fuel + 1, frame, body => do
     let prepared := match PostgresGrammar.lex body with
       | .ok source => routineStrings source
       | .error _ => body
-    runComplete prepared (plBlock (nestedDefinition (parsePLDepth fuel))) (procedural := true)
+    runComplete prepared (plBlock ⟨nestedDefinition (parsePLDepth fuel),[frame]⟩)
 
-def parsePLBlock (body : String) : Except ParseError PLProgram := parsePLDepth (body.length + 1) body
+private def parsePLIn (frame : PLFrame) (body : String) : Except ParseError PLProgram :=
+  parsePLDepth (body.length + 1) frame body
+
+def parsePLBlock (body : String) : Except ParseError PLProgram := parsePLIn ⟨none,["found"],["found"]⟩ body
 
 /-- Recover the original stored AS string for a declaration checked with
 check_function_bodies disabled. Inline SQL bodies are analyzed during CREATE. -/
 def quotedRoutineHeader? (source : String) : Option RoutineDeclaration := do
   let lexed ← (PostgresGrammar.lex source).toOption
   let prepared ← routineSource? lexed
-  let .routineDeclaration r ← (runComplete prepared (routineDefinitionWith true parsePLBlock)).toOption | none
+  let .routineDeclaration r ← (runComplete prepared (routineDefinitionWith true parsePLIn)).toOption | none
   guard (!r.hasInlineBody && (r.languages == ["sql"] || r.languages == ["plpgsql"]))
   let [⟨_,none⟩] := r.sources | none
   return r
@@ -6559,6 +6897,13 @@ private def parseBase (source : String) : Except ParseError Statement :=
           let normalized := String.intercalate " " (lexed.pieces.map objectTokenSql)
           if let .ok cmd := runComplete normalized schemaMoveCommand false true then
             routineGrammar source
+            -- A written IN limits lookup to input arguments. Keep it and
+            -- any argument names in the typed signature. Unmarked positional
+            -- arguments still round-trip through the existing ALTER identity.
+            if let .catalog (.routine kind _ (some args) _) := cmd.target then
+              if (kind == .procedure || kind == .routine) &&
+                  args.any (fun a => a.mode != .unspecified || a.name.isSome) then
+                return .schemaMove cmd
             if ["FUNCTION","PROCEDURE","ROUTINE"].any (PostgresGrammar.TypedTokens.kind second) then
               if let .ok old := AlterObjectParser.parse source lexed.pieces (fun sql => runComplete sql alterRoutineIdentity) then
                 return .alterObject old
@@ -6590,7 +6935,7 @@ private def parseBase (source : String) : Except ParseError Statement :=
           return .alterObject (← AlterObjectParser.parse source lexed.pieces (fun sql => runComplete sql alterRoutineIdentity))
         if head == "alter" && ["FUNCTION","PROCEDURE","ROUTINE"].any (PostgresGrammar.TypedTokens.kind second) then
           routineGrammar source
-          return .routineProperties (← RoutinePropertyParser.parse source lexed.pieces (fun sql => runComplete sql alterRoutineIdentity))
+          return .routineProperties (← RoutinePropertyParser.parse source lexed.pieces (fun sql => runComplete sql (alterRoutineIdentityWith true)))
         if head == "alter" && PostgresGrammar.TypedTokens.kind second "SYSTEM_P" then
           routineGrammar source
           return .systemConfig (← SystemConfigParser.parse source)
@@ -6704,7 +7049,7 @@ private def parseBase (source : String) : Except ParseError Statement :=
       match routineSource? lexed with
       | some prepared => do
         routineGrammar source
-        runComplete prepared (routineDefinition parsePLBlock)
+        runComplete prepared (routineDefinition parsePLIn)
       | none => do
         let cmd ← runComplete source statement
         if cmd matches .view .. then routineGrammar source
@@ -6717,11 +7062,18 @@ private def parseBase (source : String) : Except ParseError Statement :=
       return .loadLibrary (← AlterObjectParser.library source)
     else if head == "copy" then do
       routineGrammar source
-      let body := fun sql => runComplete sql fun fuel => do
+      let compact := fun sql => runComplete sql fun fuel => do
         if ← eat "merge" then
           let .merge cmd ← mergeStatement fuel | fail "expected MERGE"
           return CopySubject.merge cmd
         return .statement (← withBody fuel)
+      -- Keep compact subjects and the existing SELECT INTO detachment.
+      -- Written mutations preserve partial targets, grouped assignments and WITH.
+      let body := fun sql => match compact sql with
+        | .ok cmd => .ok cmd
+        | .error err => match runComplete sql mutationTree with
+          | .ok (.selectQuery ..) | .error _ => .error err
+          | .ok tree => .ok (CopySubject.mutation tree)
       return .copyCommand (← CopyParser.parse source body (fun sql => runComplete sql (fun fuel => expression fuel 0)))
     else if head == "import" then do
       routineGrammar source
@@ -6970,7 +7322,7 @@ private def atomicPieces (source : String) (fallback : ParseError) :
   let some header := String.fromUTF8? (source.toUTF8.extract 0 first.startOffset) | throw fallback
   let .ok lexed := PostgresGrammar.lex header | throw fallback
   let some prepared := routineSource? lexed | throw fallback
-  let .ok (.routineDeclaration d) := runComplete prepared (routineDefinitionWith true parsePLBlock) | throw fallback
+  let .ok (.routineDeclaration d) := runComplete prepared (routineDefinitionWith true parsePLIn) | throw fallback
   let some (_,commandSymbol) := PostgresGrammar.Generated.nonterminals.find? (·.1 == "routine_body_stmt") | throw fallback
   let mut steps := #[]
   for tokens in productionTokens PostgresGrammar.Generated.grammar commandSymbol parsed.grammatical.tree do
@@ -7052,11 +7404,6 @@ coverage is checked separately by the rendering boundary. -/
 def parseSQLiteQuery (source : String) : Except ParseError Query := runComplete source query true
 
 def parseSQLite (source : String) : Except ParseError Statement := runComplete source statement true
-
-/-- Written DML and query bodies in WITH, with the pinned grammar action checks. -/
-def parseMutationTree (source : String) : Except ParseError MutationTree := do
-  routineGrammar source
-  runComplete source mutationTree
 
 /-- Decode the Typename AST after a caller has established the type-name entry
 grammar. Generic keyword type names remain distinct from SQL-standard types. -/

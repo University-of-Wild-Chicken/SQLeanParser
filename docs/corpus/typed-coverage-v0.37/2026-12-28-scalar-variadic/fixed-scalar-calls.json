@@ -1,0 +1,117 @@
+{
+  "binarySha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7",
+  "callsPerSpelling": 288,
+  "driverSha256": "bd6c4dc1e27e6b3ffee88b8c39675ff87b013f72da473eb806c780e4a857aa4e",
+  "helpers": {
+    "audit_array_json_bodies.py": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "limits": {
+    "checks": 80,
+    "reportsSha256": "7abecfb31998087a25fd8a594ccdfcf77e3ea7dbed724bc5fd35c96a167c9079",
+    "states": {
+      "42883": 10,
+      "54023": 10
+    }
+  },
+  "nativeTypeOids": {
+    "integer": 23,
+    "numeric": 1700,
+    "text": 25
+  },
+  "observationsSha256": "2c479fa526551ecb95422c51cb45ce459d37b72e9125ea958f569eac43471c24",
+  "overloads": {
+    "assuranceChecks": 1516,
+    "bodyContexts": 282,
+    "bodyGroups": {
+      "hidden": 84,
+      "qualified": 84,
+      "registered": 30,
+      "visible": 84
+    },
+    "bodyKinds": {
+      "do": 42,
+      "plpgsql-function": 42,
+      "plpgsql-procedure": 42,
+      "sql-atomic-procedure": 36,
+      "sql-procedure": 36,
+      "sql-return": 42,
+      "sql-string": 42
+    },
+    "contexts": 379,
+    "groups": {
+      "hidden": 16,
+      "implicit": 12,
+      "literal": 6,
+      "nested": 12,
+      "procedure": 2,
+      "qualified": 16,
+      "quoted": 12,
+      "registered": 7,
+      "visible": 12,
+      "window": 2
+    },
+    "helperSha256": "2a692a8c9f24abf1cc42e4451c1c135fc8b982f5ddbaaa9e29b46d44787ebe41",
+    "nativeSha256": "58b6aabfcc01702f92ae52c1f547e9392b8f2d4d7b19e79647fc06608b4305eb",
+    "queryContexts": 97,
+    "registeredSha256": "78330941708cf29114cf295c14447de3fac9a0bab3286ef21275a3dced4a78ba",
+    "reportsSha256": "38d643dd0428178c01e45569785219d90b3fe1c580522f6a239bbf5f43e69376",
+    "sourcesSha256": "5dd4c30950ad81c22faa59cd985e53c3b77fe2e526fde406815424ac95f2fd5d",
+    "typedChecks": 758
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "9d5e3461028d3794171e59ad1da6e62289a3cf0b456451b40e7bd1859a9c5335",
+  "priorReportSha256": "78516d07d788a017e7f237a7d6033a6d19a288387bdee0a95d658275c674aaee",
+  "profiles": {
+    "explicit": {
+      "byFunction": {},
+      "canonicalReportsSha256": "b04711f938ace3db63b6d0e6efc8be0ebf233109896f36a02d65bbf37d6a90de",
+      "forms": {
+        "ordinary/valid": 192,
+        "variadic/valid": 192
+      },
+      "pending": 0,
+      "pendingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sourceReportsSha256": "d0819f057dee8b5c44361c6eea46f3cccb468f36ac8c38b7700063b37979ad62",
+      "stages": {
+        "do/valid": 48,
+        "plpgsql-function/valid": 48,
+        "plpgsql-procedure/valid": 48,
+        "select/valid": 48,
+        "sql-atomic-procedure/valid": 48,
+        "sql-procedure/valid": 48,
+        "sql-return/valid": 48,
+        "sql-string/valid": 48
+      },
+      "valid": 384
+    },
+    "fresh": {
+      "byFunction": {},
+      "canonicalReportsSha256": "f3ea0fa7335263f48993b6418f1fbd3333b38bd9bd341f2ff45284c5c07d0cfe",
+      "forms": {
+        "ordinary/valid": 192,
+        "variadic/valid": 192
+      },
+      "pending": 0,
+      "pendingSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sourceReportsSha256": "74cb5e91c44f4f2113f6f6a1d727a9a9ac141d6cf5f432e678d324f776eef772",
+      "stages": {
+        "do/valid": 48,
+        "plpgsql-function/valid": 48,
+        "plpgsql-procedure/valid": 48,
+        "select/valid": 48,
+        "sql-atomic-procedure/valid": 48,
+        "sql-procedure/valid": 48,
+        "sql-return/valid": 48,
+        "sql-string/valid": 48
+      },
+      "valid": 384
+    }
+  },
+  "programs": 384,
+  "sampleDriverSha256": "c0fe113aa5be539909bbcd7ec223027a237f40994d3b4edaec1a3e2bfb2f0d50",
+  "serverVersion": 160015,
+  "sourcesSha256": "c9c62c92af697ab7a6f5396ce4a994bcf812ea482e3543f302b2c33b9cb96819",
+  "syntaxSha256": "962a192b67587bb1bed6584fe84d7ac6c9498edc5ad001671dd9d7a87cd16209"
+}

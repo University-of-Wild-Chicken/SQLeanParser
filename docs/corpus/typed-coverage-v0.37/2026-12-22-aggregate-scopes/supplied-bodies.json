@@ -1,0 +1,516 @@
+{
+  "schema": {
+    "tables": []
+  },
+  "priorSha256": "011803db0ea877f1469dfeab01e0f53b77ad15c839eb7adb8a45085a6f4e6031",
+  "currentSha256": "e70326e2151d89e75c6e922af81667f4b5a63ab3fa89f97db0072ffc559fd955",
+  "sql": {
+    "declarations": 434,
+    "orderSha256": "fed164ad62f3274bd4506d3192b0a12a4be56d50e1f71249700c70c5cef6d86a",
+    "priorCounts": {
+      "invalid": 85,
+      "unsupported": 189,
+      "valid": 160
+    },
+    "currentCounts": {
+      "invalid": 85,
+      "valid": 161,
+      "unsupported": 188
+    },
+    "unchanged": 433,
+    "changed": [
+      {
+        "source": "contrib/citext/sql/create_index_acl.sql",
+        "line": 29,
+        "statement": 15,
+        "sqlSha256": "c6f2ded95b3e25f7aeaa4e9a90dea9b34699d14b2db3903a5fa843cec1d3d49e",
+        "canonicalSha256": "c2330a731269a332e75e6c75e2b4905c1798b46db1849e2b362981c25b75e8c5",
+        "prior": {
+          "assurance": "declarative",
+          "diagnostic": {
+            "code": "routine_utility_execution",
+            "message": "The quoted SQL utility needs catalog or result rules for execution"
+          },
+          "evidence": "none",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "staticContract": {
+            "conditions": [
+              "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+              "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+              "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+              "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+            ],
+            "detail": "s",
+            "freshRegistration": {
+              "argumentOids": [],
+              "languageOid": 14,
+              "resultOid": 16,
+              "status": "valid"
+            },
+            "kind": "sql-installation",
+            "obligations": [
+              "languageRoutineState",
+              "active-session",
+              "setting-privilege"
+            ],
+            "routine": "setter",
+            "rule": "set-search-path",
+            "stage": "conditional-sql-creation"
+          },
+          "status": "unsupported"
+        },
+        "current": {
+          "assurance": "declarative",
+          "evidence": "declarative-derivation",
+          "externalConditions": [
+            "PostgreSQL 16.15 with the built-in SQL validator enabled. Namespace, signature, registration privileges and language checks succeed. The invoker can call the routine with arguments of the declared types.",
+            "Each reached setting has its standard readable USERSET entry, bounds and privileges in the same legal active transaction after snapshot acquisition. Stock hooks and 8 kB blocks apply. No concurrent changes or parallel restrictions intervene.",
+            "The plan records symbolic actions through the first refusal. SHOW reads the effective value. RESET uses the session reset value. SET LOCAL lasts through the transaction. No session images or rows are asserted."
+          ],
+          "outputCollations": [],
+          "outputColumns": [],
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "settingPlan": [
+            {
+              "action": {
+                "kind": "identifier",
+                "name": "s"
+              },
+              "command": "SET",
+              "key": "search_path",
+              "local": false
+            }
+          ],
+          "sqlInstallation": {
+            "conditions": [
+              "A newly initialized PostgreSQL 16.15 database owned by bootstrap superuser sqlean_test, with stock grants, an empty public schema and the default search path.",
+              "The stock SQL and PL/pgSQL handlers, validators and catalog OIDs match this installation. check_function_bodies is enabled. No session objects or other extensions exist.",
+              "This result checks creation only. SQL evaluation, caller-dependent bindings and execution effects require separate evidence.",
+              "Only the fresh registration field uses these bootstrap assumptions. Use the actual language, namespace, type and overload inventory for a supplied registration. Each installed utility also needs its own invocation context."
+            ],
+            "detail": "s",
+            "freshRegistration": {
+              "argumentOids": [],
+              "languageOid": 14,
+              "resultOid": 16,
+              "status": "valid"
+            },
+            "kind": "sql-installation",
+            "obligations": [
+              "languageRoutineState",
+              "active-session",
+              "setting-privilege"
+            ],
+            "routine": "setter",
+            "rule": "set-search-path",
+            "stage": "conditional-sql-creation"
+          },
+          "stage": "sql-body",
+          "status": "valid",
+          "typePrecision": "exact"
+        }
+      }
+    ]
+  },
+  "plpgsql": {
+    "directDefinitionsAndBlocks": 585,
+    "excludedPsqlTemplates": 2,
+    "orderSha256": "b5b250e75cce18f541f953c8d3a0c85fe2b60f06b634c1ac797de17644038b6b",
+    "priorCounts": {
+      "valid": 203,
+      "unsupported": 220,
+      "invalid": 162
+    },
+    "currentCounts": {
+      "valid": 207,
+      "unsupported": 216,
+      "invalid": 162
+    },
+    "unchanged": 581,
+    "changed": [
+      {
+        "source": "src/test/regress/sql/plpgsql.sql",
+        "line": 1584,
+        "statement": 308,
+        "sqlSha256": "74f4fc7e5247c896a130ced57b972150e4bbb8937f4417a273b149c194506559",
+        "nativeDefinition": {
+          "stage": "create",
+          "sourceSqlstate": "00000",
+          "canonicalSqlstate": "00000",
+          "canonicalSha256": "9c429c829ade30198c578fc3e129291f55789e7b2909e69dbba8cdf7045af1b5"
+        },
+        "prior": {
+          "status": "unsupported",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "staticContract": {
+            "conditions": [
+              "The installed PL/pgSQL function has the declared signature and properties. Compilation and invocation resolution are separate judgments.",
+              "Use PostgreSQL 16.15 stock operators with compatible collations, unshadowed built-ins, no extra assignment casts or hooks, and sufficient resources."
+            ],
+            "inputs": [
+              "anyarray"
+            ],
+            "invocation": "unresolved",
+            "kind": "plpgsql-polymorphic",
+            "obligations": [
+              "Resolve every positional input and coerce compatible arguments to their common family. The simple and compatible families are independent.",
+              "Apply strict-input bypass first. The symbolic program describes only an entered body.",
+              "Use stock array and range operations on scalar element types with array OIDs. Range families must be linked to the selected subtype and multirange.",
+              "Supply normalized ranges and empty or one-dimensional arrays. Array dimensions, bounds and sizes must remain representable after each operation."
+            ],
+            "outputs": [
+              "anyelement"
+            ],
+            "path": "return",
+            "stage": "function-invocation",
+            "strict": false,
+            "tokens": [
+              [
+                "index",
+                1,
+                1
+              ]
+            ]
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "f1"
+        },
+        "current": {
+          "status": "valid",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": null,
+          "evidence": "declarative-derivation",
+          "polymorphicReturn": {
+            "inputs": [
+              "anyarray"
+            ],
+            "operation": [
+              "index",
+              1,
+              1
+            ],
+            "result": "anyelement",
+            "scope": "all-resolved-calls",
+            "stage": "function-invocation",
+            "strict": false
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "f1"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/plpgsql.sql",
+        "line": 1595,
+        "statement": 312,
+        "sqlSha256": "04539f22d805dff02a32dfa30ca1db7c2a1c42e45f23cce6bd92ce648a0e7ff6",
+        "nativeDefinition": {
+          "stage": "create",
+          "sourceSqlstate": "00000",
+          "canonicalSqlstate": "00000",
+          "canonicalSha256": "d5d0171fafbcd05772457b1268d288c2f5b53c7c3bc27613fc3304f16b86d413"
+        },
+        "prior": {
+          "status": "unsupported",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "staticContract": {
+            "conditions": [
+              "The installed PL/pgSQL function has the declared signature and properties. Compilation and invocation resolution are separate judgments.",
+              "Use PostgreSQL 16.15 stock operators with compatible collations, unshadowed built-ins, no extra assignment casts or hooks, and sufficient resources."
+            ],
+            "inputs": [
+              "anyarray"
+            ],
+            "invocation": "unresolved",
+            "kind": "plpgsql-polymorphic",
+            "obligations": [
+              "Resolve every positional input and coerce compatible arguments to their common family. The simple and compatible families are independent.",
+              "Apply strict-input bypass first. The symbolic program describes only an entered body.",
+              "Use stock array and range operations on scalar element types with array OIDs. Range families must be linked to the selected subtype and multirange.",
+              "Supply normalized ranges and empty or one-dimensional arrays. Array dimensions, bounds and sizes must remain representable after each operation."
+            ],
+            "outputs": [
+              "anyarray"
+            ],
+            "path": "return",
+            "stage": "function-invocation",
+            "strict": false,
+            "tokens": [
+              [
+                "input",
+                1
+              ]
+            ]
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "f1"
+        },
+        "current": {
+          "status": "valid",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": null,
+          "evidence": "declarative-derivation",
+          "polymorphicReturn": {
+            "inputs": [
+              "anyarray"
+            ],
+            "operation": [
+              "input",
+              1
+            ],
+            "result": "anyarray",
+            "scope": "all-resolved-calls",
+            "stage": "function-invocation",
+            "strict": false
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "f1"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/plpgsql.sql",
+        "line": 1647,
+        "statement": 328,
+        "sqlSha256": "0fa1faf59ca5c429fbd2dced9041b41cc69ae1fbe4384ccc3dfee9b245d0279b",
+        "nativeDefinition": {
+          "stage": "create",
+          "sourceSqlstate": "00000",
+          "canonicalSqlstate": "00000",
+          "canonicalSha256": "d2c4dde0a01846dbf19c9c36b2e22a91466dcd85d710867702f1396a6ebb3d7c"
+        },
+        "prior": {
+          "status": "unsupported",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "staticContract": {
+            "conditions": [
+              "The installed PL/pgSQL function has the declared signature and properties. Compilation and invocation resolution are separate judgments.",
+              "Use PostgreSQL 16.15 stock operators with compatible collations, unshadowed built-ins, no extra assignment casts or hooks, and sufficient resources."
+            ],
+            "inputs": [
+              "anycompatiblerange",
+              "anycompatiblearray"
+            ],
+            "invocation": "unresolved",
+            "kind": "plpgsql-polymorphic",
+            "obligations": [
+              "Resolve every positional input and coerce compatible arguments to their common family. The simple and compatible families are independent.",
+              "Apply strict-input bypass first. The symbolic program describes only an entered body.",
+              "Use stock array and range operations on scalar element types with array OIDs. Range families must be linked to the selected subtype and multirange.",
+              "Supply normalized ranges and empty or one-dimensional arrays. Array dimensions, bounds and sizes must remain representable after each operation."
+            ],
+            "outputs": [
+              "anycompatiblerange"
+            ],
+            "path": "return",
+            "stage": "function-invocation",
+            "strict": false,
+            "tokens": [
+              [
+                "input",
+                1
+              ]
+            ]
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "f1"
+        },
+        "current": {
+          "status": "valid",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": null,
+          "evidence": "declarative-derivation",
+          "polymorphicReturn": {
+            "inputs": [
+              "anycompatiblerange",
+              "anycompatiblearray"
+            ],
+            "operation": [
+              "input",
+              1
+            ],
+            "result": "anycompatiblerange",
+            "scope": "all-resolved-calls",
+            "stage": "function-invocation",
+            "strict": false
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "f1"
+        }
+      },
+      {
+        "source": "src/test/regress/sql/updatable_views.sql",
+        "line": 1202,
+        "statement": 660,
+        "sqlSha256": "77d7dde133b1148ce1e62a5be4f3a0eb58409576b7619657e4a3e639098e2935",
+        "nativeDefinition": {
+          "stage": "create",
+          "sourceSqlstate": "00000",
+          "canonicalSqlstate": "00000",
+          "canonicalSha256": "7e55ab3b55bd18afcedee0218fe87837b3d52a7b1423e76beca90fd157fcbb2d"
+        },
+        "prior": {
+          "status": "unsupported",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": {
+            "code": "routine_polymorphic_invocation",
+            "message": "Supply the invocation's positional input types"
+          },
+          "evidence": "none",
+          "staticContract": {
+            "conditions": [
+              "The installed PL/pgSQL function has the declared signature and properties. Compilation and invocation resolution are separate judgments.",
+              "Use PostgreSQL 16.15 stock operators with compatible collations, unshadowed built-ins, no extra assignment casts or hooks, and sufficient resources."
+            ],
+            "inputs": [
+              "anyelement"
+            ],
+            "invocation": "unresolved",
+            "kind": "plpgsql-polymorphic",
+            "obligations": [
+              "Resolve every positional input and coerce compatible arguments to their common family. The simple and compatible families are independent.",
+              "Apply strict-input bypass first. The symbolic program describes only an entered body.",
+              "Apply the declared null-input policy before evaluating the Boolean constant."
+            ],
+            "outputs": [
+              "boolean"
+            ],
+            "path": "boolean",
+            "stage": "function-invocation",
+            "strict": true,
+            "tokens": [
+              [
+                "boolean",
+                true
+              ]
+            ]
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "leakproof"
+        },
+        "current": {
+          "status": "valid",
+          "profile": "sqlean-pg16-routine-body-v0.1",
+          "diagnostic": null,
+          "evidence": "declarative-derivation",
+          "polymorphicReturn": {
+            "inputs": [
+              "anyelement"
+            ],
+            "operation": [
+              "boolean",
+              true
+            ],
+            "result": "boolean",
+            "scope": "all-resolved-calls",
+            "stage": "function-invocation",
+            "strict": true
+          },
+          "stage": "plpgsql-body",
+          "creationAssurance": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "plpgsql.creation_catalog",
+              "message": "PL/pgSQL creation requires languageRoutineState with the namespace, signature and validator snapshot"
+            },
+            "evidence": "none",
+            "profile": "sqlean-pg16-language-routines-v0.1",
+            "stage": "plpgsql-creation",
+            "status": "unsupported"
+          },
+          "name": "leakproof"
+        }
+      }
+    ]
+  }
+}

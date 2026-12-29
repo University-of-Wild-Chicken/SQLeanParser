@@ -542,7 +542,8 @@ def TypeName.sqlType : TypeName → SqlType
 
 def DataType.sqlType (type : DataType) : SqlType := type.name.inStockCatalog.sqlType
 
-/-- Anonymous ordinals count question marks in source order, beginning at one. -/
+/-- Anonymous ordinals count question marks in source order, beginning at one.
+A numbered parameter records the token value, including zero before binding. -/
 inductive Parameter where
   | numbered (index : Nat)
   | anonymous (ordinal : Nat)
@@ -885,11 +886,13 @@ inductive MergeAction where
   | insertTargets (targets : List ArrayWriteTarget) (values : List Expr) (overriding : Option IdentityOverride)
   | insertDefaults
   | nothing (matched : Bool)
+  /-- Mixed field and subscript paths retain all steps in source order. -/
+  | insertFields (targets : List MutationColumnTarget) (values : List Expr) (overriding : Option IdentityOverride)
   deriving Repr, BEq, Inhabited
 
 def MergeAction.matched : MergeAction → Bool
   | .update _ | .updateTargets _ | .updateSets _ | .delete => true
-  | .insert .. | .insertTargets .. | .insertDefaults => false
+  | .insert .. | .insertTargets .. | .insertFields .. | .insertDefaults => false
   | .nothing matched => matched
 
 structure MergeWhen where
@@ -940,6 +943,13 @@ inductive ReferenceAction where
 
 inductive IdentityOption where
   | start (value : Int) | increment (value : Int) | cycle (enabled : Bool)
+  | minimum (value : Option Int) | maximum (value : Option Int)
+  | cache (value : Int) | restart (value : Option Int)
+  | logged (enabled : Bool)
+  | sequenceName (path : List Name)
+  | ownedBy (path : List Name)
+  | asType (type : DataType)
+  | numericLiteral (kind : SequenceNumberKind) (literal : String)
   deriving Repr, BEq, DecidableEq, Inhabited
 
 inductive ForeignKeyMatch where
@@ -1234,10 +1244,19 @@ inductive PLCursorMotion where
   | many (forward : Bool) (count : Option Expr)
   deriving Repr, BEq, Inhabited
 
+/-- A three-part destination stores its declaring block separately.
+A two-part target keeps the written pair until lexical resolution. -/
+structure PLLoopTarget where
+  blockName : Option Name
+  name : Name
+  field : Option Name
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 inductive PLCursorAction where
   | openCursor | openWith (actuals : List CallArgument) | closeCursor
   | fetch (motion : PLCursorMotion) (targets : List Name)
   | fetchFields (motion : PLCursorMotion) (targets : List (Name × Option Name))
+  | fetchQualified (motion : PLCursorMotion) (targets : List PLLoopTarget)
   | move (motion : PLCursorMotion)
   deriving Repr, BEq, Inhabited
 
@@ -2152,6 +2171,7 @@ inductive CopySubject where
   | relation (id : ConstraintRef) (columns : List Name)
   | statement (body : WithBody)
   | merge (command : Merge)
+  | mutation (tree : MutationTree)
   deriving Repr, BEq, Inhabited
 
 inductive CopyValue where
@@ -2543,6 +2563,8 @@ inductive RelationAlterStep where
   | addIdentity (name : Name) (always : Bool) (options : List ColumnIdentityEdit)
   | changeIdentity (name : Name) (options : List ColumnIdentityEdit)
   | dropIdentity (name : Name) (ifExists : Bool)
+  | statistics (column : StatisticColumn) (target : Int)
+  | setting (value : RelationSetting)
   | reloptions (column : Option Name) (reset : Bool) (options : List RelationOption)
   | foreignOptions (column : Option Name) (options : List ForeignOption)
   | constraint (constraint : RelationConstraint)
@@ -2602,6 +2624,8 @@ inductive SQLRoutineBody where
   deriving Repr, BEq, Inhabited
 
 inductive PLSQLStatement where
+  | privileges (command : ObjectPrivileges)
+  | tablespace (command : TablespaceDDL)
   /-- An external routine carries its typed signature and ordered clauses.
       Its AS strings denote link identities. No code is loaded by parsing. -/
   | linkRoutine (header : PLRoutineHeader) (clauses : List RoutineClause)
@@ -2636,14 +2660,34 @@ structure PLRoutineComment where
   value : Option String
   deriving Repr, BEq, Inhabited
 
+/-- Additional clauses on a cursor-positioned statement. The source belongs
+before CURRENT OF. RETURNING and the PL destination follow the cursor name. -/
+structure PLPositionedClauses where
+  inheritance : TruncateInheritance := .descendants
+  source : Option From := none
+  returning : List SelectItem := []
+  into : Option (Bool × List (Name × Option Name)) := none
+  deriving Repr, BEq, Inhabited
+
 inductive PLPositionedWrite where
   | update (schema : Option Name) (table : Name) (alias : Option Name) (assignments : List Assignment)
   | delete (schema : Option Name) (table : Name) (alias : Option Name)
+  | updateRows (schema : Option Name) (table : Name) (alias : Option Name) (assignments : List Assignment)
+      (clauses : PLPositionedClauses)
+  | deleteRows (schema : Option Name) (table : Name) (alias : Option Name) (clauses : PLPositionedClauses)
   deriving Repr, BEq, Inhabited
 
-def PLPositionedWrite.command : PLPositionedWrite → WithBody
-  | .update schema table alias assignments => .update {schema,table,alias,assignments}
-  | .delete schema table alias => .delete {schema,table,alias}
+def PLPositionedWrite.clauses : PLPositionedWrite → PLPositionedClauses
+  | .updateRows _ _ _ _ c | .deleteRows _ _ _ c => c
+  | .update .. | .delete .. => {}
+
+def PLPositionedWrite.command (write : PLPositionedWrite) (withReturning : Bool := true) : WithBody :=
+  let returning := if withReturning then write.clauses.returning else []
+  match write with
+  | .update schema table alias assignments | .updateRows schema table alias assignments _ =>
+    .update {schema,table,alias,assignments,returning,fromSource := write.clauses.source}
+  | .delete schema table alias | .deleteRows schema table alias _ =>
+    .delete {schema,table,alias,returning,usingSource := write.clauses.source}
 
 /-- A parsed literal and a runtime expression have different static obligations.
 The parsed form stores its SQL AST as the single source for canonical SQL. -/
@@ -2655,6 +2699,8 @@ inductive PLCommand where
   deriving Repr, BEq, Inhabited
 
 inductive PLRowSource where
+  /-- Rich mutation sources shared by record loops, cursor declarations and OPEN FOR. -/
+  | mutationRows (tree : MutationTree)
   | withCommand (command : WithStatement)
   | setting (showCommand : GucCommand)
   | statement (command : WithBody)
@@ -2665,6 +2711,14 @@ inductive PLRowSource where
 inductive PLQualifiedCursor where
   | action (command : PLCursorAction)
   | openFor (scroll : Option Bool) (source : PLRowSource)
+  deriving Repr, BEq, Inhabited
+
+/-- A cursor parameter may inherit a local type, a column type, or a
+relation descriptor. Keep the reference until declaration scope is known. -/
+inductive PLCursorType where
+  | ordinary (type : DataType)
+  | typeRef (parts : List Name)
+  | rowType (schema : Option Name) (table : Name)
   deriving Repr, BEq, Inhabited
 
 inductive PLDeclaration where
@@ -2678,6 +2732,10 @@ inductive PLDeclaration where
   | typeRef (name : Name) (parts : List Name) (constant notNull : Bool) (initializer : Option Expr) (collation : Option (List Name) := none)
   | cursorStatement (name : Name) (scroll : Option Bool) (source : PLRowSource) (formals : List (Name × DataType))
   | cursor (name : Name) (scroll : Option Bool) (query : Query) (formals : List (Name × DataType) := [])
+  | rowSpecified (name : Name) (schema : Option Name) (table : Name)
+      (collation : Option (List Name)) (constant notNull : Bool) (initial : Option (Expr ⊕ Query))
+  | anchoredCursor (name : Name) (scroll : Option Bool) (source : PLRowSource)
+      (formals : List (Name × PLCursorType))
   deriving Repr, BEq, Inhabited
 
 instance : Coe PLLocalDecl PLDeclaration := ⟨PLDeclaration.scalar⟩
@@ -2685,6 +2743,7 @@ instance : Coe (List PLLocalDecl) (List PLDeclaration) := ⟨List.map PLDeclarat
 
 inductive PLDestination where
   | intoFields (strict : Bool) (targets : List (Name × Option Name))
+  | qualifiedInto (strict : Bool) (targets : List PLLoopTarget)
   | discard | into (strict : Bool) (targets : List Name) | returnRows
   deriving Repr, BEq, Inhabited
 
@@ -2701,11 +2760,13 @@ mutual
     | routineComment (comment : PLRoutineComment) (next : PLProgram)
     | positioned (write : PLPositionedWrite) (cursor : Name) (next : PLProgram)
     | fieldInto (command : WithBody) (strict : Bool) (targets : List (Name × Option Name)) (next : PLProgram)
+    | qualifiedInto (command : WithBody) (strict : Bool) (targets : List PLLoopTarget) (next : PLProgram)
     | mutation (command : WithBody) (into : Option (Bool × List Name)) (next : PLProgram)
     | executeSQL (command : PLCommand) (args : List Expr) (dest : PLDestination) (next : PLProgram)
     | forExecute (label : Option Name) (targets : List Name) (command : PLCommand) (args : List Expr) (body next : PLProgram)
     | rethrow (next : PLProgram)
     | diagnosticFields (stacked : Bool) (entries : List ((Name × Option Name) × PLDiagnostic)) (next : PLProgram)
+    | qualifiedDiagnostics (stacked : Bool) (entries : List (PLLoopTarget × PLDiagnostic)) (next : PLProgram)
     | diagnostics (stacked : Bool) (entries : List (Name × PLDiagnostic)) (next : PLProgram)
     | openRows (name : Name) (scroll : Option Bool) (source : PLRowSource) (next : PLProgram)
     | openQuery (name : Name) (scroll : Option Bool) (query : Query) (next : PLProgram)
@@ -2713,6 +2774,9 @@ mutual
     | qualifiedCursor (label name : Name) (command : PLQualifiedCursor) (next : PLProgram)
     | cursorAction (name : Name) (action : PLCursorAction) (next : PLProgram)
     | forCursor (label : Option Name) (recordName cursor : Name) (body next : PLProgram) (actuals : List CallArgument := [])
+    | forQualifiedCursor (label : Option Name) (recordName blockName cursor : Name) (body next : PLProgram) (actuals : List CallArgument := [])
+    | forQualifiedRows (label : Option Name) (targets : List PLLoopTarget) (source : PLRowSource) (body next : PLProgram)
+    | forQualifiedEach (label : Option Name) (targets : List PLLoopTarget) (slice : Nat) (array : Expr) (body next : PLProgram)
     | rejectedForQuery (label : Option Name) (targets : List Name) (source : String) (body next : PLProgram)
     | forExplain (label : Option Name) (targets : List Name) (options : List ExplainOption) (query : Query) (body next : PLProgram)
     | forRows (label : Option Name) (targets : List (Name × Option Name)) (source : PLRowSource) (body next : PLProgram)
@@ -2739,6 +2803,8 @@ mutual
     | block (body next : PLProgram)
     | declared (locals : List PLDeclaration) (body next : PLProgram)
     | assign (name : Name) (value : Expr) (next : PLProgram)
+    /-- A PL assignment whose target needs a sequence of field and index steps. -/
+    | assignPath (target : MutationColumnTarget) (value : Expr) (next : PLProgram)
     | assignSubscript (name : Name) (field : Option Name) (indices : List Subscript) (value : Expr) (next : PLProgram)
     | assignField (name field : Name) (value : Expr) (next : PLProgram)
     | assertion (condition : Expr) (message : Option Expr) (next : PLProgram)
@@ -2751,6 +2817,11 @@ mutual
     | returnValue (value : Expr) (next : PLProgram)
     | returnSource (query : Query) (next : PLProgram)
     | returnVoid (next : PLProgram)
+    /-- Direct UPDATE or DELETE whose target modifiers or assignment groups
+    need the written SQL tree. INTO is a PL/pgSQL destination. -/
+    | writeTree (command : MutationTree) (into : Option (Bool × List (Name × Option Name))) (next : PLProgram)
+    /-- RETURN QUERY or a PL destination consuming a written SQL mutation tree. -/
+    | mutationRows (tree : MutationTree) (dest : PLDestination) (next : PLProgram)
     deriving Repr, BEq, Inhabited
 
   inductive PLCaseArms where

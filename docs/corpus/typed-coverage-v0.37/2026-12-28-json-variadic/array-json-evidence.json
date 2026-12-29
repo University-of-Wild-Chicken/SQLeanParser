@@ -1,0 +1,125 @@
+{
+  "SELECT f(array_append(ARRAY[a],b)) FROM (VALUES (1,TRUE)) v(a,b)": {
+    "columns": [],
+    "literal": {
+      "explicit": [
+        "660e92467e49bc39daebd882800e627a5cb8f6e6f18ab0e31d5cbce25fe68a63",
+        "8f47c9985812f42329f68c9412c5c788b75469e6555237363a497f41f0abaf30"
+      ],
+      "fresh": [
+        "385af84b3d4a84495c7adecb1a0dbfa0bd302c13d8fca270dd58e7722da97d88",
+        "8f47c9985812f42329f68c9412c5c788b75469e6555237363a497f41f0abaf30"
+      ]
+    },
+    "sqlstate": "42883"
+  },
+  "SELECT jsonb_delete('[]'::jsonb, 'k') AS b": {
+    "catalog": {
+      "explicit": [
+        "de4445b97e824cf5913a3b5354bdf17e0ec5ecc7960b5a2091676f73eba7d84b",
+        "064e8dfe7bfffed7bbd1411b8b494df154e0a862eb094d1336bbb0ea91c4a890"
+      ],
+      "fresh": [
+        "69e6e90531b27cddf5a8dc4f672106ef4ef880b6b7f7353017d3d6b53ab98def",
+        "064e8dfe7bfffed7bbd1411b8b494df154e0a862eb094d1336bbb0ea91c4a890"
+      ]
+    },
+    "columns": [
+      [
+        "b",
+        3802
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  "SELECT jsonb_delete('[]'::jsonb, 3) AS v": {
+    "catalog": {
+      "explicit": [
+        "d58c3f1a6efee964e5f5ec5846d42a3c5b071c95bf3be88417a7a3e816185619",
+        "d3748d0b403c0ce734eb60d24a6b13341f152d5eef87a20695382f3f9af70ba7"
+      ],
+      "fresh": [
+        "f93ca6386a01bc41c2cb0baa187a7af83210689a5b0f11637f64ae446c1e8e11",
+        "d3748d0b403c0ce734eb60d24a6b13341f152d5eef87a20695382f3f9af70ba7"
+      ]
+    },
+    "columns": [
+      [
+        "v",
+        3802
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  "SELECT jsonb_delete('null'::jsonb, 'a') AS z": {
+    "catalog": {
+      "explicit": [
+        "bf84c7f4bf575bc522175dcbdf7dc7385fcfe62107b663b70048a89aa7dfcbcf",
+        "c7d3cb9eff67490aaf08b26d8957543f31b485b4b79d6be7cc20748162e27244"
+      ],
+      "fresh": [
+        "7c14883e6844194e1e36ebc6258421120ab07bae7d587beb003125c806ed6bcb",
+        "c7d3cb9eff67490aaf08b26d8957543f31b485b4b79d6be7cc20748162e27244"
+      ]
+    },
+    "columns": [
+      [
+        "z",
+        3802
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  "SELECT jsonb_delete('{}'::jsonb, '{a,b}'::text[])": {
+    "columns": [],
+    "literal": {
+      "explicit": [
+        "e750639161ae45459a3215056e8c945d58e95c2f24ad310d19c4d20ff5d7efdf",
+        "0a6e6bdf436339ccc601ae7eaaa927b20a78fae91899dc028d7ef7422750f06e"
+      ],
+      "fresh": [
+        "4e82397cd33b779e09a5e9931bc472df8fc9ee749ec098614d04a5637d88cc14",
+        "0a6e6bdf436339ccc601ae7eaaa927b20a78fae91899dc028d7ef7422750f06e"
+      ]
+    },
+    "sqlstate": "42883"
+  },
+  "SELECT pg_catalog.jsonb_delete('[]'::jsonb, -1)": {
+    "catalog": {
+      "explicit": [
+        "94353390c55fb63f8e279ed4b20cf3716d6a6285297ff680aa701d042ff0e687",
+        "046b8c91ebdacef636aa1370f64e55c386ee9e208f6b17112befb76f5870c282"
+      ],
+      "fresh": [
+        "2f503755395ec4e7c25af69d3158bb641c460919e34ceae25533d15eacaae3c7",
+        "046b8c91ebdacef636aa1370f64e55c386ee9e208f6b17112befb76f5870c282"
+      ]
+    },
+    "columns": [
+      [
+        "jsonb_delete",
+        3802
+      ]
+    ],
+    "sqlstate": "00000"
+  },
+  "SELECT pg_catalog.jsonb_delete('{}'::jsonb,'x'::text)": {
+    "columns": [
+      [
+        "jsonb_delete",
+        3802
+      ]
+    ],
+    "literal": {
+      "explicit": [
+        "16d7de8230ee80117d3fbb1e3d93942f4fee77a6d9d23b957b4908bf0b622bd1",
+        "4bebf462057a1a85ad2a08b852aff2522952a73f74ba60da57a8462626f0797d"
+      ],
+      "fresh": [
+        "24cecf1abc2e34faadf2ad2355d840aabcfc23a9abcf42f05ef8cf7335460c75",
+        "4bebf462057a1a85ad2a08b852aff2522952a73f74ba60da57a8462626f0797d"
+      ]
+    },
+    "sqlstate": "00000"
+  }
+}

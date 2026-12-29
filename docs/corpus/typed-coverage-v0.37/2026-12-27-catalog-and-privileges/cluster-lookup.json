@@ -1,0 +1,3036 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 31,
+    "valid": 11
+  },
+  "generated": [
+    {
+      "index": 17,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 18,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 86,
+      "native": {
+        "effect": {
+          "database": {
+            "allowConnections": true,
+            "layout": {
+              "actualVersion": null,
+              "collate": "C",
+              "collationVersion": null,
+              "ctype": "C",
+              "encoding": "UTF8",
+              "icuLocale": null,
+              "icuRules": null,
+              "provider": "c",
+              "tablespace": "pg_default"
+            },
+            "limit": -1,
+            "name": "witness_1",
+            "owner": "sqlean_test",
+            "template": false
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 99,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 103,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 114,
+      "native": {
+        "effect": null,
+        "state": "58P01"
+      }
+    },
+    {
+      "index": 140,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 141,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 142,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 202,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 214,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 245,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 355,
+      "native": {
+        "effect": {
+          "absentTablespace": {
+            "name": "witness_1"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 362,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "witness_1"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 363,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 364,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "witness_1"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 668,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 669,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 670,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4456,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 4457,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4458,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4509,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 4510,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 4511,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 4728,
+      "native": {
+        "effect": {
+          "database": {
+            "allowConnections": true,
+            "layout": {
+              "actualVersion": null,
+              "collate": "C",
+              "collationVersion": null,
+              "ctype": "C",
+              "encoding": "UTF8",
+              "icuLocale": null,
+              "icuRules": null,
+              "provider": "c",
+              "tablespace": "pg_default"
+            },
+            "limit": -1,
+            "name": "witness_1",
+            "owner": "sqlean_test",
+            "template": false
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4741,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4751,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4757,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4765,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4766,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    },
+    {
+      "index": 4767,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "witness_1"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4768,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "witness_1"
+          }
+        },
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4769,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      }
+    }
+  ],
+  "nativeSha256": "8598f5b80405cebb53d7e0ceb5e3118cd2139bbffe0a1be1637735b0c52fbd27",
+  "pairSha256": "f7572ccf0159f4e4a31bfe1e00b4d18259563254967753e70076cfaaf4acfbee",
+  "parserSha256": "8413eb87a1364f364927d4bbac7de224616b323642179ac6471c3e34091bb401",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER DATABASE \"regression_tbd\" RENAME TO \"regression_utf8\";",
+      "index": 70,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE regression_tbd RENAME TO regression_utf8;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "rename",
+          "owner": null,
+          "renameTarget": "regression_utf8",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_tbd",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"regression_utf8\" CONNECTION LIMIT 123;",
+      "index": 71,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE regression_utf8 CONNECTION_LIMIT 123;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "attributes",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_utf8",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"regression_utf8\" OWNER TO \"regress_datdba_before\";",
+      "index": 72,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "ALTER DATABASE regression_utf8 OWNER TO regress_datdba_before;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "owner",
+          "owner": {
+            "kind": "named",
+            "name": "regress_datdba_before"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_utf8",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"regression_utf8\" RESET \"tablespace\";",
+      "index": 73,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE regression_utf8 RESET TABLESPACE;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "Empty pg_db_role_setting and the stock Boolean planner GUC definitions. A database setting changes future sessions."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "settings",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_utf8",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"regression_utf8\" SET TABLESPACE \"regress_tblspace\";",
+      "index": 74,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE regression_utf8 SET TABLESPACE regress_tblspace;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": "regress_tblspace",
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            },
+            {
+              "field": "databaseMove",
+              "type": "DatabaseContract.MoveSite"
+            }
+          ],
+          "operation": "move",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_utf8",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"sepgsql_test_regression\" CONNECTION LIMIT 999;",
+      "index": 75,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE sepgsql_test_regression CONNECTION LIMIT 999;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "attributes",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"sepgsql_test_regression\" SET \"search_path\" TO 'regtest_schema', 'public';",
+      "index": 76,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE sepgsql_test_regression SET search_path TO regtest_schema, public;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "Empty pg_db_role_setting and the stock Boolean planner GUC definitions. A database setting changes future sessions."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "settings",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"sepgsql_test_regression_1\" OWNER TO \"regress_sepgsql_test_user\";",
+      "index": 77,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "ALTER DATABASE sepgsql_test_regression_1 OWNER TO regress_sepgsql_test_user;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "owner",
+          "owner": {
+            "kind": "named",
+            "name": "regress_sepgsql_test_user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression_1",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER DATABASE \"sepgsql_test_regression_1\" RENAME TO \"sepgsql_test_regression\";",
+      "index": 78,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "ALTER DATABASE sepgsql_test_regression_1 RENAME TO sepgsql_test_regression;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "rename",
+          "owner": null,
+          "renameTarget": "sepgsql_test_regression",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression_1",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TABLESPACE \"regress_tblspace\" OWNER TO \"regress_tablespace_user1\";",
+      "index": 2064,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "ALTER TABLESPACE regress_tblspace OWNER TO regress_tablespace_user1;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "owner",
+          "optionNames": [],
+          "owner": {
+            "kind": "named",
+            "name": "regress_tablespace_user1"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TABLESPACE \"regress_tblspace\" RENAME TO \"regress_tblspace_renamed\";",
+      "index": 2065,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "ALTER TABLESPACE regress_tblspace RENAME TO regress_tblspace_renamed;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "rename",
+          "optionNames": [],
+          "owner": null,
+          "renameTarget": "regress_tblspace_renamed",
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TABLESPACE \"regress_tblspace\" RESET (\"random_page_cost\", \"effective_io_concurrency\");",
+      "index": 2067,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "ALTER TABLESPACE regress_tblspace RESET (random_page_cost, effective_io_concurrency);",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "reset",
+          "optionNames": [
+            [
+              "random_page_cost"
+            ],
+            [
+              "effective_io_concurrency"
+            ]
+          ],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER TABLESPACE \"regress_tblspace\" SET (\"random_page_cost\" = '1.0', \"seq_page_cost\" = '1.1');",
+      "index": 2068,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "ALTER TABLESPACE regress_tblspace SET (random_page_cost = 1.0, seq_page_cost = 1.1);",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "set",
+          "optionNames": [
+            [
+              "random_page_cost"
+            ],
+            [
+              "seq_page_cost"
+            ]
+          ],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE DATABASE \"regress_nosuch_db\";",
+      "index": 3045,
+      "native": {
+        "effect": {
+          "database": {
+            "allowConnections": true,
+            "layout": {
+              "actualVersion": null,
+              "collate": "C",
+              "collationVersion": null,
+              "ctype": "C",
+              "encoding": "UTF8",
+              "icuLocale": null,
+              "icuRules": null,
+              "provider": "c",
+              "tablespace": "pg_default"
+            },
+            "limit": -1,
+            "name": "regress_nosuch_db",
+            "owner": "sqlean_test",
+            "template": false
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE DATABASE regress_nosuch_db;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "database": {
+              "allowConnections": true,
+              "layout": {
+                "actualVersion": null,
+                "collate": "C",
+                "collationVersion": null,
+                "ctype": "C",
+                "encoding": "UTF8",
+                "icuLocale": null,
+                "icuRules": null,
+                "provider": "c",
+                "tablespace": "pg_default"
+              },
+              "limit": -1,
+              "name": "regress_nosuch_db",
+              "owner": "sqlean_test",
+              "template": false
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "create",
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_nosuch_db",
+          "template": "template1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE DATABASE \"regression_tbd\" \"encoding\" 'utf8' \"lc_collate\" 'C' \"lc_ctype\" 'C' TEMPLATE \"template0\";",
+      "index": 3046,
+      "native": {
+        "effect": {
+          "database": {
+            "allowConnections": true,
+            "layout": {
+              "actualVersion": null,
+              "collate": "C",
+              "collationVersion": null,
+              "ctype": "C",
+              "encoding": "UTF8",
+              "icuLocale": null,
+              "icuRules": null,
+              "provider": "c",
+              "tablespace": "pg_default"
+            },
+            "limit": -1,
+            "name": "regression_tbd",
+            "owner": "sqlean_test",
+            "template": false
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE DATABASE regression_tbd\n\tENCODING utf8 LC_COLLATE \"C\" LC_CTYPE \"C\" TEMPLATE template0;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "database": {
+              "allowConnections": true,
+              "layout": {
+                "actualVersion": null,
+                "collate": "C",
+                "collationVersion": null,
+                "ctype": "C",
+                "encoding": "UTF8",
+                "icuLocale": null,
+                "icuRules": null,
+                "provider": "c",
+                "tablespace": "pg_default"
+              },
+              "limit": -1,
+              "name": "regression_tbd",
+              "owner": "sqlean_test",
+              "template": false
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "The pristine initdb template0 uses the libc C locale and can be copied with a PostgreSQL server encoding."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "create",
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_tbd",
+          "template": "template0"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE DATABASE \"sepgsql_test_regression\";",
+      "index": 3047,
+      "native": {
+        "effect": {
+          "database": {
+            "allowConnections": true,
+            "layout": {
+              "actualVersion": null,
+              "collate": "C",
+              "collationVersion": null,
+              "ctype": "C",
+              "encoding": "UTF8",
+              "icuLocale": null,
+              "icuRules": null,
+              "provider": "c",
+              "tablespace": "pg_default"
+            },
+            "limit": -1,
+            "name": "sepgsql_test_regression",
+            "owner": "sqlean_test",
+            "template": false
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE DATABASE sepgsql_test_regression;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "database": {
+              "allowConnections": true,
+              "layout": {
+                "actualVersion": null,
+                "collate": "C",
+                "collationVersion": null,
+                "ctype": "C",
+                "encoding": "UTF8",
+                "icuLocale": null,
+                "icuRules": null,
+                "provider": "c",
+                "tablespace": "pg_default"
+              },
+              "limit": -1,
+              "name": "sepgsql_test_regression",
+              "owner": "sqlean_test",
+              "template": false
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "create",
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression",
+          "template": "template1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE DATABASE \"sepgsql_test_regression_1\";",
+      "index": 3048,
+      "native": {
+        "effect": {
+          "database": {
+            "allowConnections": true,
+            "layout": {
+              "actualVersion": null,
+              "collate": "C",
+              "collationVersion": null,
+              "ctype": "C",
+              "encoding": "UTF8",
+              "icuLocale": null,
+              "icuRules": null,
+              "provider": "c",
+              "tablespace": "pg_default"
+            },
+            "limit": -1,
+            "name": "sepgsql_test_regression_1",
+            "owner": "sqlean_test",
+            "template": false
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "CREATE DATABASE sepgsql_test_regression_1;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "database": {
+              "allowConnections": true,
+              "layout": {
+                "actualVersion": null,
+                "collate": "C",
+                "collationVersion": null,
+                "ctype": "C",
+                "encoding": "UTF8",
+                "icuLocale": null,
+                "icuRules": null,
+                "provider": "c",
+                "tablespace": "pg_default"
+              },
+              "limit": -1,
+              "name": "sepgsql_test_regression_1",
+              "owner": "sqlean_test",
+              "template": false
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "create",
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression_1",
+          "template": "template1"
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "CREATE TABLESPACE \"pg_foo\" LOCATION '/no/such/location';",
+      "index": 7259,
+      "native": {
+        "effect": null,
+        "state": "42939"
+      },
+      "sql": "CREATE TABLESPACE pg_foo LOCATION '/no/such/location';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42939"
+        },
+        "diagnostic": {
+          "code": "postgresql.42939",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "POSIX tablespace support. The filesystem root and /srv are searchable. The paths /no, /unverified, /different, /something_else and /srv/sample are absent, including symlinks."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": "/no/such/location",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "create",
+          "optionNames": [],
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "pg_foo"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TABLESPACE \"regress_badspace\" LOCATION '/no/such/location';",
+      "index": 7260,
+      "native": {
+        "effect": null,
+        "state": "58P01"
+      },
+      "sql": "CREATE TABLESPACE regress_badspace LOCATION '/no/such/location';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "58P01"
+        },
+        "diagnostic": {
+          "code": "postgresql.58P01",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "POSIX tablespace support. The filesystem root and /srv are searchable. The paths /no, /unverified, /different, /something_else and /srv/sample are absent, including symlinks."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": "/no/such/location",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "create",
+          "optionNames": [],
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_badspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TABLESPACE \"regress_create_idx_tblspace\" LOCATION '';",
+      "index": 7261,
+      "native": {
+        "effect": null,
+        "state": "42P17"
+      },
+      "sql": "CREATE TABLESPACE regress_create_idx_tblspace LOCATION '';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42P17"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P17",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "POSIX tablespace support. The filesystem root and /srv are searchable. The paths /no, /unverified, /different, /something_else and /srv/sample are absent, including symlinks."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": "",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "create",
+          "optionNames": [],
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_create_idx_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TABLESPACE \"regress_tblspace\" LOCATION '';",
+      "index": 7262,
+      "native": {
+        "effect": null,
+        "state": "42P17"
+      },
+      "sql": "CREATE TABLESPACE regress_tblspace LOCATION '';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42P17"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P17",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "POSIX tablespace support. The filesystem root and /srv are searchable. The paths /no, /unverified, /different, /something_else and /srv/sample are absent, including symlinks."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": "",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "create",
+          "optionNames": [],
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TABLESPACE \"regress_tblspacewith\" LOCATION '' WITH (\"random_page_cost\" = '3.0');",
+      "index": 7264,
+      "native": {
+        "effect": null,
+        "state": "42P17"
+      },
+      "sql": "CREATE TABLESPACE regress_tblspacewith LOCATION '' WITH (random_page_cost = 3.0);",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42P17"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P17",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "POSIX tablespace support. The filesystem root and /srv are searchable. The paths /no, /unverified, /different, /something_else and /srv/sample are absent, including symlinks."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": "",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "create",
+          "optionNames": [
+            [
+              "random_page_cost"
+            ]
+          ],
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspacewith"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE TABLESPACE \"regress_test_stats_tblspc\" LOCATION '';",
+      "index": 7266,
+      "native": {
+        "effect": null,
+        "state": "42P17"
+      },
+      "sql": "CREATE TABLESPACE regress_test_stats_tblspc LOCATION '';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42P17"
+        },
+        "diagnostic": {
+          "code": "postgresql.42P17",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "POSIX tablespace support. The filesystem root and /srv are searchable. The paths /no, /unverified, /different, /something_else and /srv/sample are absent, including symlinks."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": "",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "create",
+          "optionNames": [],
+          "owner": {
+            "kind": "current-user"
+          },
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_test_stats_tblspc"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE IF EXISTS \"sepgsql_test_regression\";",
+      "index": 8718,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "sepgsql_test_regression"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "DROP DATABASE IF EXISTS sepgsql_test_regression;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "clusterLookup": {
+          "effect": {
+            "absentDatabase": {
+              "name": "sepgsql_test_regression"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": true,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression",
+          "template": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE IF EXISTS \"sepgsql_test_regression_1\";",
+      "index": 8719,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "sepgsql_test_regression_1"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "DROP DATABASE IF EXISTS sepgsql_test_regression_1;",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "clusterLookup": {
+          "effect": {
+            "absentDatabase": {
+              "name": "sepgsql_test_regression_1"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": true,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression_1",
+          "template": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE \"regression_utf8\";",
+      "index": 8720,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "DROP DATABASE regression_utf8;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regression_utf8",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE \"sepgsql_test_regression\";",
+      "index": 8721,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "DROP DATABASE sepgsql_test_regression;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": false,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "sepgsql_test_regression",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TABLESPACE \"regress_create_idx_tblspace\";",
+      "index": 10178,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "DROP TABLESPACE regress_create_idx_tblspace;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "drop",
+          "optionNames": [],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_create_idx_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TABLESPACE \"regress_tblspace\";",
+      "index": 10179,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "DROP TABLESPACE regress_tblspace;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "drop",
+          "optionNames": [],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TABLESPACE \"regress_tblspace_renamed\";",
+      "index": 10180,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "DROP TABLESPACE regress_tblspace_renamed;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "drop",
+          "optionNames": [],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspace_renamed"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TABLESPACE \"regress_tblspacewith\";",
+      "index": 10181,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "DROP TABLESPACE regress_tblspacewith;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "drop",
+          "optionNames": [],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_tblspacewith"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP TABLESPACE \"regress_test_stats_tblspc\";",
+      "index": 10182,
+      "native": {
+        "effect": null,
+        "state": "42704"
+      },
+      "sql": "DROP TABLESPACE regress_test_stats_tblspc;",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "42704"
+        },
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-tablespace-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 on POSIX with stock tablespace options, I/O concurrency limits of 0 or 1000 and no interfering DDL or event triggers.",
+            "The actor, object or owner may fail to resolve before these checks. A structural rejection leaves the first SQLSTATE open."
+          ],
+          "guarded": false,
+          "kind": "tablespace-prerequisites",
+          "location": null,
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "tablespaceState",
+              "type": "TablespaceContract.State"
+            }
+          ],
+          "operation": "drop",
+          "optionNames": [],
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "regress_test_stats_tblspc"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "LOAD '$libdir/sepgsql';",
+      "index": 14530,
+      "native": {
+        "effect": null,
+        "state": "55000"
+      },
+      "sql": "LOAD '$libdir/sepgsql';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "55000"
+        },
+        "diagnostic": {
+          "code": "postgresql.55000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "LOAD starts in a fresh POSIX backend with dynamic_library_path=$libdir, no shadow files or preloaded libraries, the reviewed module identities and initialization behavior, the pinned shared object inventory, no extra files under $libdir or matching fallback names in the data directory, and no /unverified directory. Module hooks and GUC side effects are external."
+        ],
+        "profile": "sqlean-pg16-load-v0.1",
+        "staticContract": {
+          "conditions": [
+            "One POSIX PostgreSQL backend with stable path expansion, platform suffix, file identities and ABI compatibility.",
+            "Initialization is a caller observation. Loaded identities survive transaction rollback. Module-specific effects are external."
+          ],
+          "filename": "$libdir/sepgsql",
+          "kind": "library-load-prerequisites",
+          "macroValid": true,
+          "obligations": [
+            "libraryLoadState",
+            "effective-role",
+            "backend-path-resolution",
+            "file-identity",
+            "already-loaded-or-initializable"
+          ],
+          "searchPath": false
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "LOAD 'auto_explain';",
+      "index": 14531,
+      "native": {
+        "effect": {
+          "library": {
+            "identity": "auto_explain.so"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "LOAD 'auto_explain';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "library": {
+              "identity": "auto_explain.so"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "LOAD starts in a fresh POSIX backend with dynamic_library_path=$libdir, no shadow files or preloaded libraries, the reviewed module identities and initialization behavior, the pinned shared object inventory, no extra files under $libdir or matching fallback names in the data directory, and no /unverified directory. Module hooks and GUC side effects are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-load-v0.1",
+        "staticContract": {
+          "conditions": [
+            "One POSIX PostgreSQL backend with stable path expansion, platform suffix, file identities and ABI compatibility.",
+            "Initialization is a caller observation. Loaded identities survive transaction rollback. Module-specific effects are external."
+          ],
+          "filename": "auto_explain",
+          "kind": "library-load-prerequisites",
+          "macroValid": true,
+          "obligations": [
+            "libraryLoadState",
+            "effective-role",
+            "backend-path-resolution",
+            "file-identity",
+            "already-loaded-or-initializable"
+          ],
+          "searchPath": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "LOAD 'passwordcheck';",
+      "index": 14532,
+      "native": {
+        "effect": {
+          "library": {
+            "identity": "passwordcheck.so"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "LOAD 'passwordcheck';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "library": {
+              "identity": "passwordcheck.so"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "LOAD starts in a fresh POSIX backend with dynamic_library_path=$libdir, no shadow files or preloaded libraries, the reviewed module identities and initialization behavior, the pinned shared object inventory, no extra files under $libdir or matching fallback names in the data directory, and no /unverified directory. Module hooks and GUC side effects are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-load-v0.1",
+        "staticContract": {
+          "conditions": [
+            "One POSIX PostgreSQL backend with stable path expansion, platform suffix, file identities and ABI compatibility.",
+            "Initialization is a caller observation. Loaded identities survive transaction rollback. Module-specific effects are external."
+          ],
+          "filename": "passwordcheck",
+          "kind": "library-load-prerequisites",
+          "macroValid": true,
+          "obligations": [
+            "libraryLoadState",
+            "effective-role",
+            "backend-path-resolution",
+            "file-identity",
+            "already-loaded-or-initializable"
+          ],
+          "searchPath": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "LOAD 'plpgsql';",
+      "index": 14533,
+      "native": {
+        "effect": {
+          "library": {
+            "identity": "plpgsql.so"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "LOAD 'plpgsql';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": {
+            "library": {
+              "identity": "plpgsql.so"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "LOAD starts in a fresh POSIX backend with dynamic_library_path=$libdir, no shadow files or preloaded libraries, the reviewed module identities and initialization behavior, the pinned shared object inventory, no extra files under $libdir or matching fallback names in the data directory, and no /unverified directory. Module hooks and GUC side effects are external."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-load-v0.1",
+        "staticContract": {
+          "conditions": [
+            "One POSIX PostgreSQL backend with stable path expansion, platform suffix, file identities and ABI compatibility.",
+            "Initialization is a caller observation. Loaded identities survive transaction rollback. Module-specific effects are external."
+          ],
+          "filename": "plpgsql",
+          "kind": "library-load-prerequisites",
+          "macroValid": true,
+          "obligations": [
+            "libraryLoadState",
+            "effective-role",
+            "backend-path-resolution",
+            "file-identity",
+            "already-loaded-or-initializable"
+          ],
+          "searchPath": true
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "LOAD 'test_oat_hooks';",
+      "index": 14534,
+      "native": {
+        "effect": null,
+        "state": "58P01"
+      },
+      "sql": "LOAD 'test_oat_hooks';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "58P01"
+        },
+        "diagnostic": {
+          "code": "postgresql.58P01",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "LOAD starts in a fresh POSIX backend with dynamic_library_path=$libdir, no shadow files or preloaded libraries, the reviewed module identities and initialization behavior, the pinned shared object inventory, no extra files under $libdir or matching fallback names in the data directory, and no /unverified directory. Module hooks and GUC side effects are external."
+        ],
+        "profile": "sqlean-pg16-load-v0.1",
+        "staticContract": {
+          "conditions": [
+            "One POSIX PostgreSQL backend with stable path expansion, platform suffix, file identities and ABI compatibility.",
+            "Initialization is a caller observation. Loaded identities survive transaction rollback. Module-specific effects are external."
+          ],
+          "filename": "test_oat_hooks",
+          "kind": "library-load-prerequisites",
+          "macroValid": true,
+          "obligations": [
+            "libraryLoadState",
+            "effective-role",
+            "backend-path-resolution",
+            "file-identity",
+            "already-loaded-or-initializable"
+          ],
+          "searchPath": true
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "LOAD 'test_rls_hooks';",
+      "index": 14535,
+      "native": {
+        "effect": null,
+        "state": "58P01"
+      },
+      "sql": "LOAD 'test_rls_hooks';",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "58P01"
+        },
+        "diagnostic": {
+          "code": "postgresql.58P01",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations.",
+          "LOAD starts in a fresh POSIX backend with dynamic_library_path=$libdir, no shadow files or preloaded libraries, the reviewed module identities and initialization behavior, the pinned shared object inventory, no extra files under $libdir or matching fallback names in the data directory, and no /unverified directory. Module hooks and GUC side effects are external."
+        ],
+        "profile": "sqlean-pg16-load-v0.1",
+        "staticContract": {
+          "conditions": [
+            "One POSIX PostgreSQL backend with stable path expansion, platform suffix, file identities and ABI compatibility.",
+            "Initialization is a caller observation. Loaded identities survive transaction rollback. Module-specific effects are external."
+          ],
+          "filename": "test_rls_hooks",
+          "kind": "library-load-prerequisites",
+          "macroValid": true,
+          "obligations": [
+            "libraryLoadState",
+            "effective-role",
+            "backend-path-resolution",
+            "file-identity",
+            "already-loaded-or-initializable"
+          ],
+          "searchPath": true
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE IF EXISTS \"test_database_exists\" WITH (FORCE);",
+      "index": 29175,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "test_database_exists"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "drop database if exists test_database_exists (force);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "clusterLookup": {
+          "effect": {
+            "absentDatabase": {
+              "name": "test_database_exists"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": true,
+          "guarded": true,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "test_database_exists",
+          "template": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE IF EXISTS \"test_database_exists\" WITH (FORCE);",
+      "index": 29176,
+      "native": {
+        "effect": {
+          "absentDatabase": {
+            "name": "test_database_exists"
+          }
+        },
+        "state": "00000"
+      },
+      "sql": "drop database if exists test_database_exists with (force);",
+      "static": {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "clusterLookup": {
+          "effect": {
+            "absentDatabase": {
+              "name": "test_database_exists"
+            }
+          },
+          "sqlstate": null
+        },
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": true,
+          "guarded": true,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "test_database_exists",
+          "template": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE \"test_database_exists\" WITH (FORCE);",
+      "index": 29177,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "drop database test_database_exists (force);",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": true,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "test_database_exists",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "DROP DATABASE \"test_database_exists\" WITH (FORCE);",
+      "index": 29178,
+      "native": {
+        "effect": null,
+        "state": "3D000"
+      },
+      "sql": "drop database test_database_exists with (force);",
+      "static": {
+        "assurance": "declarative",
+        "clusterLookup": {
+          "effect": null,
+          "sqlstate": "3D000"
+        },
+        "diagnostic": {
+          "code": "postgresql.3D000",
+          "message": "Standalone cluster or library check failed"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Standalone command in an idle session as bootstrap superuser sqlean_test in postgres, with template0, template1 and postgres as the complete database inventory.",
+          "Only pg_default and pg_global exist in pg_tablespace. Both allow_in_place_tablespaces and allow_system_table_mods are off.",
+          "PostgreSQL 16.15 Ubuntu installation with the stock extension control files including PL/Python, only plpgsql installed, no preloaded modules, an empty postgresql.auto.conf and sufficient disk space.",
+          "The C-locale UTF8 database templates are idle and copyable. ICU and libc locale support, canonical spellings and versions match the pinned Ubuntu 24.04 host observations."
+        ],
+        "profile": "sqlean-pg16-database-ddl-v0.1",
+        "staticContract": {
+          "conditions": [
+            "PostgreSQL 16.15 standalone statement with stable roles, databases, tablespaces and activity. The built-in pg_global tablespace retains its stock name. No concurrent DDL or event triggers.",
+            "Target, authority and layout checks can fail before or during the operation. Structural rejections do not select the first SQLSTATE."
+          ],
+          "destination": null,
+          "force": true,
+          "guarded": false,
+          "kind": "database-prerequisites",
+          "obligations": [
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "roleCatalog",
+              "type": "RoleContract.Catalog"
+            },
+            {
+              "field": "roleCatalog.settings.databaseInfo",
+              "type": "DatabaseInventory"
+            }
+          ],
+          "operation": "drop",
+          "owner": null,
+          "renameTarget": null,
+          "resolution": "registration",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": "test_database_exists",
+          "template": null
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "889c2f0386b6f57e0dfccdbc0cfed7c3fb1e06d7b8c81cdf32383651182efa36"
+}

@@ -1,0 +1,82 @@
+{
+  "mode": "plpgsql-expr",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "before": {
+    "parserSha256": "8b43ec85b709f48561a407d29114f94f519b683e5c072c1cc577bf954f4ce7a7",
+    "typed": 79,
+    "sameRawTree": 71,
+    "differences": [
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT * ANY ( SELECT )",
+        "rendered": "(NOT (DEFAULT LIKE (DEFAULT * ANY (SELECT ))))"
+      },
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT * ANY ( DEFAULT )",
+        "rendered": "(NOT (DEFAULT LIKE (DEFAULT * ANY (DEFAULT))))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT * ANY ( SELECT )",
+        "rendered": "(NOT (DEFAULT ILIKE (DEFAULT * ANY (SELECT ))))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT * ANY ( DEFAULT )",
+        "rendered": "(NOT (DEFAULT ILIKE (DEFAULT * ANY (DEFAULT))))"
+      },
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT = ANY ( SELECT )",
+        "rendered": "((NOT (DEFAULT LIKE DEFAULT)) = ANY(SELECT ))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT = ANY ( SELECT )",
+        "rendered": "((NOT (DEFAULT ILIKE DEFAULT)) = ANY(SELECT ))"
+      },
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT = ANY ( DEFAULT )",
+        "rendered": "((NOT (DEFAULT LIKE DEFAULT)) = ANY(DEFAULT))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT = ANY ( DEFAULT )",
+        "rendered": "((NOT (DEFAULT ILIKE DEFAULT)) = ANY(DEFAULT))"
+      }
+    ]
+  },
+  "after": {
+    "parserSha256": "228b8c0d3cb13e8250d22610c00aa4d3470710ffa2cc8791a45f34ca4cee5afe",
+    "typed": 93,
+    "sameRawTree": 85,
+    "differences": [
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT * ANY ( SELECT )",
+        "rendered": "(NOT (DEFAULT LIKE (DEFAULT * ANY (SELECT ))))"
+      },
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT * ANY ( DEFAULT )",
+        "rendered": "(NOT (DEFAULT LIKE (DEFAULT * ANY (DEFAULT))))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT * ANY ( SELECT )",
+        "rendered": "(NOT (DEFAULT ILIKE (DEFAULT * ANY (SELECT ))))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT * ANY ( DEFAULT )",
+        "rendered": "(NOT (DEFAULT ILIKE (DEFAULT * ANY (DEFAULT))))"
+      },
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT = ANY ( SELECT )",
+        "rendered": "((NOT (DEFAULT LIKE DEFAULT)) = ANY(SELECT ))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT = ANY ( SELECT )",
+        "rendered": "((NOT (DEFAULT ILIKE DEFAULT)) = ANY(SELECT ))"
+      },
+      {
+        "source": "DEFAULT NOT LIKE DEFAULT = ANY ( DEFAULT )",
+        "rendered": "((NOT (DEFAULT LIKE DEFAULT)) = ANY(DEFAULT))"
+      },
+      {
+        "source": "DEFAULT NOT ILIKE DEFAULT = ANY ( DEFAULT )",
+        "rendered": "((NOT (DEFAULT ILIKE DEFAULT)) = ANY(DEFAULT))"
+      }
+    ]
+  }
+}

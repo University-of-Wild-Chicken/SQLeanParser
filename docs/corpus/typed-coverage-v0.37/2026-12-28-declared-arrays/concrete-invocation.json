@@ -1,0 +1,22 @@
+{
+  "assuranceChecks": 348,
+  "binarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "boundaryControls": 6,
+  "callsSha256": "3dbd389a466230f764d467bade042b657825d909658dcb258b28e751c4a30619",
+  "decisionsSha256": "350b5c00d1df06a812f7d23a632d28c69397a1c59857d6a029f23e7eaec62277",
+  "declarations": 29,
+  "driverSha256": "d1105e6b619ec22549132c580ff4b81d8ec8f7fee516e058e1f87b5ed547fa40",
+  "nativeCalls": 87,
+  "nativeSha256": "53f51c7be84cded0c01e8ea70a06bff594fac8d0c0f9171c6e4de4b0304fb081",
+  "openStatementsSha256": "9de5979b3e53a406a0136a423663c5d127bbc8d670e7fce5b79d9fe149848cdb",
+  "outcomes": {
+    "00000": 28,
+    "42P01": 1
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "05c0bab59f220e2e5fa790526534d72dba8a21650c98e0cee2a0e8ed8512ce5f",
+  "priorPendingSha256": "4cf02f7cf41c510bbb7a45430bf47e2e32e81a28f16cfc0bad40b04e5b91ecdd",
+  "retainedSha256": "5d4b0f6a98c4e92ae3ecea21e9a62adc3d9aff382b2be5783c7f3b506ca50d2d",
+  "richerDeferrals": 29,
+  "serverVersion": 160015
+}

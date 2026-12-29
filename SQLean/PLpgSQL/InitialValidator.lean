@@ -33,7 +33,9 @@ private def loops : Nat → List Name → List Name → PLProgram → Bool
   | _,_,_,_ => false
 
 private def cases : Nat → PLCaseArms → Bool
-  | _+1,.missing => true
+  -- An explicitly empty ELSE compiles like the other alternatives. On
+  -- a miss it can fall through, whereas a missing ELSE raises 20000.
+  | _+1,.missing | _+1,.elseArm .done => true
   | k+1,.whenArm xs (.returnValue (.literal (.int i)) .done) tail =>
     !xs.isEmpty && xs.all (fun | .literal (.int j) => j ≤ 2147483647 | _ => false) &&
       i ≤ 2147483647 && cases k tail

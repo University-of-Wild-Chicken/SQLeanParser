@@ -16,6 +16,27 @@ structure Plan where
   target : Target
   slice : Nat
 
+private def targetArray : Target → Bool
+  | .ints | .rows _ => true
+  | _ => false
+
+/-- PostgreSQL checks rank and the target before constructing an array
+iterator. No reachable iteration can affect a rejection at this stage. -/
+def Plan.rejects (p : Plan) : Bool :=
+  6 < p.slice || targetArray p.target != (p.slice != 0)
+
+theorem Plan.rejects_iff (p : Plan) : p.rejects = true ↔
+    ∀ rank : Nat, rank ≤ 6 → p.slice ≤ rank → targetArray p.target ≠ (p.slice != 0) := by
+  simp only [rejects,Bool.or_eq_true,decide_eq_true_eq,bne_iff_ne]
+  constructor
+  · rintro (high | mismatch) rank bound fits
+    · omega
+    · exact mismatch
+  · intro all
+    by_cases h : p.slice ≤ 6
+    · exact Or.inr (all p.slice h (Nat.le_refl _))
+    · exact Or.inl (by omega)
+
 private def localName (n : Name) :=
   exactIdentifier n && !n.startsWith "$" && !["found","sqlerrm","sqlstate"].contains n
 
@@ -25,27 +46,34 @@ private def plan? (r : Routine) : Option Plan := do
   guard (arrayPolymorphic r && r.properties.isEmpty && r.defaults.isEmpty &&
     r.writtenTypes.isEmpty && r.typeColumns.isEmpty && exactIdentifier r.name &&
     r.schema.all exactIdentifier)
-  let .plpgsql (.declared declarations (.forEach none dest slice source
-    (.raiseMessage .notice msg values .done) .done other) .done) := r.body | none
-  guard (source == .parameter (.numbered 1) && localName dest && slice ≤ 6)
+  let .plpgsql (.declared declarations (.forEach none dest slice source body .done other)
+    .done) := r.body | none
+  guard (source == .parameter (.numbered 1) && localName dest && slice ≤ 2147483647)
+  let finish (target : Target) (msg : String) (values : List Advanced.Expr) : Option Plan := do
+    let p := Plan.mk target slice
+    -- The NULL statement is admitted only when no iteration can reach it.
+    -- In the other cases the concrete evaluator models each NOTICE.
+    guard (body == .raiseMessage .notice msg values .done ||
+      (p.rejects && body == .skip .done))
+    return p
   if let [second] := other then
-    guard (localName second && dest != second && slice == 0 && msg == "x = %, y = %" &&
-      values == [ref dest,ref second] && declarations ==
+    guard (localName second && dest != second && declarations ==
         [.scalar ⟨dest,⟨.int,[]⟩,false,false,none⟩,.scalar ⟨second,⟨.int,[]⟩,false,false,none⟩])
-    return ⟨.pair,0⟩
-  guard (other.isEmpty && msg == "%" && values == [ref dest])
+    return ← finish .pair "x = %, y = %" [ref dest,ref second]
+  guard other.isEmpty
+  let single (target : Target) := finish target "%" [ref dest]
   match declarations with
   | [.recordVar n] =>
-    guard (n == dest && slice == 0)
-    return ⟨.record,0⟩
+    guard (n == dest)
+    single .record
   | [.scalar ⟨n,⟨ty,[]⟩,false,false,none⟩] =>
     guard (n == dest)
     match ty with
-    | .int => return ⟨.integer,slice⟩
-    | .array .int => return ⟨.ints,slice⟩
+    | .int => single .integer
+    | .array .int => single .ints
     | .array (.named none name) =>
-      guard (localName name && slice > 0)
-      return ⟨.rows name,slice⟩
+      guard (localName name && slice > 0 && slice ≤ 6)
+      single (.rows name)
     | _ => none
   | _ => none
 
@@ -185,10 +213,6 @@ theorem scalarRecord (xs : List (Option Int32)) (pair : Bool) :
     (scalarRows pair xs).error = none ↔ ∀ x ∈ xs, x = none := by
   simp [scalarRows,prefixLength]
 
-private def targetArray : Target → Bool
-  | .ints | .rows _ => true
-  | _ => false
-
 /-- Only matching scalar and slice assignments are in the contract.
 Record and list targets may also see scalar elements and fail at the
 first non-null datum. -/
@@ -197,7 +221,7 @@ def Plan.admits (plan : Plan) : Element → Bool
   | .pair name => match plan.target with
     | .rows n => n == name
     | .integer => plan.slice > 0
-    | .ints => false
+    | .ints => plan.rejects
     | _ => true
 
 private def slices (plan : Plan) (v : Value t) (showCell : Option (Cell t) → String) : Trace :=
@@ -231,6 +255,89 @@ theorem rankFirst (p : Plan) (v : Value t) (small : v.axes.length < p.slice) :
 theorem scalarSlice (v : Value t) (n : Nat) (positive : 0 < n) (fits : n ≤ v.axes.length) :
     run ⟨.integer,n⟩ t (some v) = failed "42804" := by
   simp [run,targetArray,Nat.not_lt.mpr fits,Nat.ne_of_gt positive]
+
+/-- An unknown argument value may hide the first SQLSTATE without
+hiding the fact of failure. This partition requires no cell data. -/
+def Plan.failure (p : Plan) : Option Nat → String
+  | none => "22004"
+  | some rank => if p.slice > rank then "2202E" else "42804"
+
+def Plan.possibleErrors (p : Plan) : List String :=
+  ["22004"] ++ (if 0 < p.slice then ["2202E"] else []) ++
+    (if p.slice ≤ 6 then ["42804"] else [])
+
+private theorem Plan.errorRanks (p : Plan) (code : String) :
+    code ∈ p.possibleErrors ↔
+      ∃ rank : Option Nat, (∀ n ∈ rank, n ≤ 6) ∧ p.failure rank = code := by
+  simp only [possibleErrors,List.mem_append,List.mem_singleton]
+  constructor
+  · rintro ((rfl | short) | fits)
+    · exact ⟨none,by simp,rfl⟩
+    · split at short
+      · rename_i h
+        simp at short
+        exact ⟨some 0,by simp,by simp [failure,h,short]⟩
+      · simp at short
+    · split at fits
+      · rename_i h
+        simp at fits
+        exact ⟨some p.slice,by simp [h],by simp [failure,fits]⟩
+      · simp at fits
+  · rintro (⟨_|rank,bound,rfl⟩)
+    · exact Or.inl (Or.inl rfl)
+    · simp at bound
+      by_cases h : rank < p.slice
+      · have h' : 0 < p.slice := by omega
+        simp [failure,h,h']
+      · have h' : p.slice ≤ 6 := by omega
+        simp [failure,h,h']
+
+structure Rejection (r : Routine) where
+  witness : Witness r
+  rejected : witness.plan.rejects = true
+
+def Witness.rejection? (w : Witness r) : Option (Rejection r) :=
+  if h : w.plan.rejects then some ⟨w,h⟩ else none
+
+theorem Rejection.exact (c : Rejection r) (t : Element) (input : Option (Value t)) :
+    run c.witness.plan t input =
+      failed (c.witness.plan.failure (input.map fun v => v.axes.length)) := by
+  cases input with
+  | none => rfl
+  | some v =>
+    by_cases h : v.axes.length < c.witness.plan.slice
+    · simp [run,Plan.failure,h]
+    · have mismatch := c.witness.plan.rejects_iff.mp c.rejected v.axes.length
+        v.bounded (Nat.le_of_not_gt h)
+      simp [run,Plan.failure,h,mismatch]
+
+/-- Each advertised code has a concrete legal input of *every*
+element type. The converse holds even for arbitrary bounds and cells. -/
+theorem Rejection.possibleErrors_exact (c : Rejection r) (t : Element) (code : String) :
+    code ∈ c.witness.plan.possibleErrors ↔
+      ∃ input : Option (Value t), run c.witness.plan t input = failed code := by
+  rw [Plan.errorRanks]
+  constructor
+  · rintro ⟨_|rank, bound, rfl⟩
+    · exact ⟨none,rfl⟩
+    · simp at bound
+      let axes : List Axis := List.replicate rank ⟨1,1⟩
+      let cells : List (Option (Cell t)) :=
+        List.replicate (if axes.isEmpty then 0 else volume axes) none
+      have legal : axes.all Axis.legal = true := by
+        apply List.all_eq_true.mpr
+        intro a ha
+        simp [axes,List.mem_replicate] at ha
+        rw [ha.2]
+        decide
+      let v : Value t := ⟨axes,cells,by simpa [axes] using bound,legal,by simp [cells]⟩
+      exact ⟨some v,by rw [c.exact]; simp [v,axes]⟩
+  · rintro ⟨input, h⟩
+    rw [c.exact] at h
+    refine ⟨input.map (fun v => v.axes.length),?_,by simpa [failed] using h⟩
+    cases input with
+    | none => simp
+    | some v => simpa using v.bounded
 
 theorem noIterations (t : Element) (v : Value t) (empty : v.axes = []) :
     run ⟨.record,0⟩ t (some v) = ⟨[],none⟩ := by
@@ -296,6 +403,14 @@ def Plan.fields (p : Plan) : List (String × Json) :=
     | .pair => "integer,integer"
     | .rows n => n ++ "[]"
   [("slice",toJson p.slice),("target",toJson target)]
+
+def rejectionConditions : List String := [
+  "The installed PL/pgSQL function enters this FOREACH with a resolved PostgreSQL array argument. The argument may be NULL. Use stock PostgreSQL 16.15, unshadowed built-in types and sufficient resources."]
+
+def Rejection.report (c : Rejection r) : Json :=
+  let p := c.witness.plan
+  Json.mkObj (p.fields ++ [("stage",toJson "function-invocation"),("scope",toJson "every-array"),
+    ("possibleSqlstates",toJson p.possibleErrors),("iterations",toJson 0),("notices",.arr #[])])
 
 def Plan.openReport (p : Plan) : Json :=
   Json.mkObj (p.fields ++ [("kind",toJson "foreach-array"),("stage",toJson "function-invocation"),

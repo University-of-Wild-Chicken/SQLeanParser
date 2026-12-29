@@ -9,7 +9,6 @@ private def outside := unsupported "operator_object.feature" "This type, estimat
 private def absent := invalid "postgresql.42883" "No object has the requested name and signature"
 private def denied := invalid "postgresql.42501" "The effective role lacks ownership or EXECUTE privilege"
 private def blocked := invalid "postgresql.2BP01" "A dependent object prevents the drop"
-private def wrongKind := invalid "postgresql.42809" "This routine is not an aggregate"
 private def need (p : Prop) [Decidable p] (f : Failure) : Except Failure (PLift p) :=
   if h : p then .ok ⟨h⟩ else .error f
 
@@ -29,49 +28,13 @@ private def estimate (s : State) (join : Bool) (old : Nat) :
       let ⟨auth⟩ ← need (p.executable = true) denied
       return ⟨p.oid,.apply scope closed found ret builtin auth⟩
 
-private def operator (s : State) (guarded cascade multi : Bool) (id : OperatorIdentity DataType) :
-    Except Failure {o // DropOperator s guarded id o} := do
-  let ⟨scope⟩ ← need (accessible s id.ref = true) snapshot
-  let ⟨closed⟩ ← need (s.closedOperators.contains id.ref.name = true) snapshot
-  match typed : operandIds s id with
-  | none => throw outside
-  | some args =>
-    match found : operatorRow s id.ref args with
-    | none =>
-      let ⟨guarded⟩ ← need (guarded = true) absent
-      return ⟨none,.skip guarded scope closed typed found⟩
-    | some row =>
-      let ⟨auth⟩ ← need ((row.owned || s.ownedSchemas.contains row.schema) = true) denied
-      if row.protectedObject then throw outside
-      let ⟨clear⟩ ← need ((!row.protectedObject && !row.dependents) = true) (if cascade || multi then outside else blocked)
-      return ⟨_,.present scope closed typed found auth clear⟩
-
-private def aggregate (s : State) (guarded cascade multi : Bool) (id : AggregateIdentity DataType) :
-    Except Failure {o // DropAggregate s guarded id o} := do
-  let ⟨scope⟩ ← need (accessible s id.ref = true) snapshot
-  let ⟨closed⟩ ← need (s.catalog.closedFunctions.contains id.ref.name = true) snapshot
-  match typed : aggregateArgs s id with
-  | none => throw outside
-  | some args =>
-    match found : procRow s id.ref args with
-    | none =>
-      let ⟨guarded⟩ ← need (guarded = true) absent
-      return ⟨none,.skip guarded scope closed typed found⟩
-    | some p =>
-      let ⟨kind⟩ ← need (p.kind = "a") wrongKind
-      match hm : s.aggregates.find? (·.oid == p.oid) with
-      | none => throw snapshot
-      | some a =>
-        let ⟨auth⟩ ← need ((p.owned || s.ownedSchemas.contains p.schema) = true) denied
-        if a.protectedObject || p.pinned then throw outside
-        let ⟨clear⟩ ← need ((!a.protectedObject && !a.dependents && !p.pinned) = true) (if cascade || multi then outside else blocked)
-        return ⟨_,.present scope closed typed found kind hm auth clear⟩
-
 private def writtenAggregate (s : State) (guarded cascade multi : Bool) (id : WrittenAggregateIdentity) :
     Except Failure {o // DropWrittenAggregate s guarded id o} := do
   match found : resolveAggregateIdentity s guarded id with
   | .error .outside => throw outside
-  | .error (.sql code) => throw (invalid ("postgresql." ++ code) "Aggregate identity cannot be resolved")
+  | .error (.sql code) =>
+    have _blocked : ∀ out, ¬ DropWrittenAggregate s guarded id out := fun _ => noAggregateDrop found
+    throw (invalid ("postgresql." ++ code) "Aggregate identity cannot be resolved")
   | .ok none => return ⟨none,.skip found⟩
   | .ok (some p) =>
     match hm : s.aggregates.find? (·.oid == p.oid) with
@@ -123,19 +86,25 @@ private def writtenFailure (s : State) (targets : List WrittenOperatorIdentity) 
 
 private def step (s : State) : (cmd : Cmd) → Except Failure {out // Transition s cmd out}
   | .dropOperatorDefinitions g c xs => do
-    match bound : xs.mapM (writtenIdentity s) with
-    | none => throw (writtenFailure s xs)
-    | some ids =>
-      let ⟨_,h⟩ ← collect (operator s g c (ids.length > 1)) ids
-      return ⟨_,.writtenDrop bound (.dropOperators h)⟩
+    match h : operatorRemoval s g c xs with
+    | .error (.sql code) =>
+      have _blocked : ∀ out, ¬ Transition s (.dropOperatorDefinitions g c xs) out := fun _ => noWrittenDrop h
+      throw (invalid ("postgresql." ++ code) "Operator operand, identity, ownership or deletion precondition failed")
+    | .error .outside => throw outside
+    | .ok out => return ⟨out,.writtenDrop h⟩
   | .dropOperators g c xs => do
-    let ⟨_,h⟩ ← collect (operator s g c (xs.length > 1)) xs
-    return ⟨_,.dropOperators h⟩
+    match h : operatorRemoval s g c (xs.map asWritten) with
+    | .error (.sql code) =>
+      have _blocked : ∀ out, ¬ Transition s (.dropOperators g c xs) out := fun _ => noDropOperators h
+      throw (invalid ("postgresql." ++ code) "Operator operand, identity, ownership or deletion precondition failed")
+    | .error .outside => throw outside
+    | .ok out => return ⟨out,.dropOperators h⟩
   | .dropAggregateDefinitions g c xs => do
     let ⟨_,h⟩ ← collect (writtenAggregate s g c (xs.length > 1)) xs
     return ⟨_,.dropAggregateDefinitions h⟩
   | .dropAggregates g c xs => do
-    let ⟨_,h⟩ ← collect (aggregate s g c (xs.length > 1)) xs
+    let ⟨_,h⟩ ← collect (P := DropAggregate s g)
+      (fun id => writtenAggregate s g c (xs.length > 1) (asWrittenAggregate id)) xs
     return ⟨_,.dropAggregates h⟩
   | .alter id xs => alterStep s id xs
   | .alterDefinition w => do
@@ -159,9 +128,9 @@ def check (input : Option State) (cmd : Cmd) (fuel : Nat := 1024) : Except Failu
   match h : input with
   | none => throw snapshot
   | some s =>
-    let ⟨valid⟩ ← need (legal s = true) snapshot
+    let ⟨valid⟩ ← need (legalFor s cmd = true) snapshot
     let ⟨out,ht⟩ ← step s cmd
-    let ⟨validOut⟩ ← need (legal out = true) snapshot
+    let ⟨validOut⟩ ← need (legalFor out cmd = true) snapshot
     return ⟨s,h,valid,out,ht,validOut⟩
 
 end SQLean.OperatorObjectContract

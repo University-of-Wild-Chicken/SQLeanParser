@@ -1,0 +1,214 @@
+{
+  "afterParserSha256": "bd544973770f2228ba19a7ac61091d753cf43329a892c5ac2767dbddb91a2b2b",
+  "beforeParserSha256": "4433c7605e9895d7fa172cdc98840c07944e31728f926c9effc11020b6c33f62",
+  "checks": {
+    "plpgsql_scan_planning": {
+      "additionalControls": 16,
+      "after": {
+        "invalid": 87,
+        "unsupported": 0,
+        "valid": 372
+      },
+      "baselineObservations": [
+        "PL/pgSQL scan planning 459 {('select-into', '00000'): 164, ('select-into', '42703'): 2, ('select-into', '42883'): 12, ('table-scan', '00000'): 116, ('variable-conflict', '00000'): 92, ('variable-conflict', '42702'): 46, ('variable-conflict', '42703'): 10, ('variable-conflict', '42804'): 17} {('bags', 'fixed'): 143, ('bags', 'variable'): 56, ('scanEmpty', 'fixed'): 146, ('scanEmpty', 'variable'): 36, ('scans', 'fixed'): 66, ('scans', 'variable'): 12} 8be3414834887bcff98753b9a83a2d7e2f5dc7c641a8fc8aab8c59d5c77cd8be bf3c07a811cb64f23d6dbdecac460a215d7aa0cb22e6c65362b14e26d1b5cd32"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 459,
+        "valid": 0
+      },
+      "byInputsAndResult": [
+        [
+          "bags",
+          "fixed",
+          143
+        ],
+        [
+          "bags",
+          "variable",
+          56
+        ],
+        [
+          "scanEmpty",
+          "fixed",
+          146
+        ],
+        [
+          "scanEmpty",
+          "variable",
+          36
+        ],
+        [
+          "scans",
+          "fixed",
+          66
+        ],
+        [
+          "scans",
+          "variable",
+          12
+        ]
+      ],
+      "byProgramAndState": [
+        [
+          "select-into",
+          "00000",
+          164
+        ],
+        [
+          "select-into",
+          "42703",
+          2
+        ],
+        [
+          "select-into",
+          "42883",
+          12
+        ],
+        [
+          "table-scan",
+          "00000",
+          116
+        ],
+        [
+          "variable-conflict",
+          "00000",
+          92
+        ],
+        [
+          "variable-conflict",
+          "42702",
+          46
+        ],
+        [
+          "variable-conflict",
+          "42703",
+          10
+        ],
+        [
+          "variable-conflict",
+          "42804",
+          17
+        ]
+      ],
+      "candidateObservations": [
+        "PL/pgSQL scan planning 459 {('select-into', '00000'): 164, ('select-into', '42703'): 2, ('select-into', '42883'): 12, ('table-scan', '00000'): 116, ('variable-conflict', '00000'): 92, ('variable-conflict', '42702'): 46, ('variable-conflict', '42703'): 10, ('variable-conflict', '42804'): 17} {('bags', 'fixed'): 143, ('bags', 'variable'): 56, ('scanEmpty', 'fixed'): 146, ('scanEmpty', 'variable'): 36, ('scans', 'fixed'): 66, ('scans', 'variable'): 12} 8be3414834887bcff98753b9a83a2d7e2f5dc7c641a8fc8aab8c59d5c77cd8be bf3c07a811cb64f23d6dbdecac460a215d7aa0cb22e6c65362b14e26d1b5cd32"
+      ],
+      "native": {
+        "00000": 372,
+        "42702": 46,
+        "42703": 12,
+        "42804": 17,
+        "42883": 12
+      },
+      "resolved": 459,
+      "script": "scripts/check_plpgsql_scan_planning_cli.py",
+      "scriptSha256": "6c76b9400b7541dc0a574e1c2660df0c7380982de606bb51e46f58ef2dfd970e"
+    },
+    "polymorphic_search_path": {
+      "after": {
+        "invalid": 30,
+        "unsupported": 14,
+        "valid": 144
+      },
+      "baselineObservations": [
+        "SQL routine lookup 188 84 14 {'00000': 144, '42601': 1, '42804': 6, '42883': 23} 39 ee15a2db9301c91b060fddd78bff78840c1a90bf4825895765bc1e8a40914b05 c6d48194215d72a22a4f1fc688f54b2315a8e8cf3d88ea3dd30301227b48c1b0 1b5c40dd0cecfaa73d72bc51cc6d80ce2d71c094c6909fc3caa9b779f5b892b9"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 188,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL routine lookup 188 84 14 {'00000': 144, '42601': 1, '42804': 6, '42883': 23} 39 ee15a2db9301c91b060fddd78bff78840c1a90bf4825895765bc1e8a40914b05 c6d48194215d72a22a4f1fc688f54b2315a8e8cf3d88ea3dd30301227b48c1b0 1b5c40dd0cecfaa73d72bc51cc6d80ce2d71c094c6909fc3caa9b779f5b892b9"
+      ],
+      "distinctDecidedPairs": 172,
+      "distinctDeclarations": 84,
+      "native": {
+        "00000": 144,
+        "42601": 1,
+        "42804": 6,
+        "42883": 23
+      },
+      "resolved": 174,
+      "script": "scripts/check_polymorphic_search_path_cli.py",
+      "scriptSha256": "be1c33d9fbfa0ff7c89eec0daed86755d67891ef3a11750baa6b1c6a07dc1f6a",
+      "supplemental": 29,
+      "upstreamOccurrences": 159
+    },
+    "relation_owner_lookup": {
+      "additionalControls": 27,
+      "after": {
+        "invalid": 845,
+        "unsupported": 0,
+        "valid": 186
+      },
+      "baselineObservations": [
+        "Relation owner lookup 1031 {'00000': 186, '22023': 3, '42501': 190, '42704': 45, '42809': 85, '42P01': 522} changes 51 guards 27 e7284916aef7570c12c928243637ca21e286b38492a5fcdaae7c03996747ec4b"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1031,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Relation owner lookup 1031 {'00000': 186, '22023': 3, '42501': 190, '42704': 45, '42809': 85, '42P01': 522} changes 51 guards 27 e7284916aef7570c12c928243637ca21e286b38492a5fcdaae7c03996747ec4b"
+      ],
+      "native": {
+        "00000": 186,
+        "22023": 3,
+        "42501": 190,
+        "42704": 45,
+        "42809": 85,
+        "42P01": 522
+      },
+      "resolved": 1031,
+      "script": "scripts/check_relation_owner_lookup_cli.py",
+      "scriptSha256": "c5729420a2bc128927abb63cbd80973dc616961007571bbdab5fd294bdef292e"
+    },
+    "system_type_names": {
+      "after": {
+        "invalid": 923,
+        "unsupported": 0,
+        "valid": 2370
+      },
+      "baselineObservations": [
+        "System type names 3293 {'00000': 2370, '22003': 1, '22023': 8, '22P02': 3, '42601': 18, '42704': 893} corrections 88 f7db961fdb0072787e7d07a45bee41a864b95532fc929dc23c1bebe0109d952c"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 3293,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "System type names 3293 {'00000': 2370, '22003': 1, '22023': 8, '22P02': 3, '42601': 18, '42704': 893} corrections 88 f7db961fdb0072787e7d07a45bee41a864b95532fc929dc23c1bebe0109d952c"
+      ],
+      "correctionsOutsideCounts": 88,
+      "inventoryNames": 613,
+      "native": {
+        "00000": 2370,
+        "22003": 1,
+        "22023": 8,
+        "22P02": 3,
+        "42601": 18,
+        "42704": 893
+      },
+      "resolved": 3293,
+      "retainedInitialControls": 77,
+      "script": "scripts/check_system_type_names_cli.py",
+      "scriptSha256": "48d40dbeab7d70667d3fa8f414da37b37b19b8e8f3ccb2a428b77efde41bdc0f"
+    }
+  },
+  "countedChecks": [
+    "system_type_names",
+    "relation_owner_lookup",
+    "polymorphic_search_path",
+    "plpgsql_scan_planning"
+  ],
+  "netReduction": 4957,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 4957,
+  "scope": "System type lookups use qualified system references, the initial catalog or supplied namespace evidence. ALTER requires ownership facts. Routine checks use registry evidence or partial scans for installed definitions. Separate diagnostic and descriptor corrections and additional controls are excluded.",
+  "unit": "One type reference, statement or invocation occurrence per test context. Source and canonical spellings count together."
+}

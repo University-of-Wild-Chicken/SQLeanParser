@@ -1,0 +1,280 @@
+{
+  "assuranceChecks": 64,
+  "binarySha256": "3ec204d9054d1cbd398f3e326848f0555267494b641f798584058b6377368083",
+  "bodyComparison": {
+    "assuranceChecks": 320,
+    "contexts": 80,
+    "driverSha256": "27b52df386873a70adae21e0cfa5892fde33e691b965c6ba866cd3d3894eca32",
+    "nativeChecks": 160,
+    "priorReportsPerPathSha256": "276659ac86e1183e830580205b9088769ea67703b7d036930c85b1fe375a1479",
+    "profiles": {
+      "implicit": {
+        "bindings": {
+          "abs": {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          "gcd": {
+            "inputs": [
+              "text[]"
+            ],
+            "kind": "function",
+            "name": "gcd",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": null,
+            "variadic": {
+              "element": "text",
+              "expanded": 2
+            },
+            "variadicNotation": false
+          },
+          "length": {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "length",
+            "result": "integer",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 1317,
+            "variadicNotation": false
+          },
+          "mod": {
+            "inputs": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "mod",
+            "result": "integer",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": 941,
+            "variadicNotation": false
+          },
+          "to_hex": {
+            "inputs": [
+              "text",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "to_hex",
+            "omittedDefaults": 1,
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        },
+        "nativeSha256": "91c80d018ef98058965a8e901446e53662fb487fae9bcbf628b9b8b64baf3c6e"
+      },
+      "publicFirst": {
+        "bindings": {
+          "abs": {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          "gcd": {
+            "inputs": [
+              "text[]"
+            ],
+            "kind": "function",
+            "name": "gcd",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadic": {
+              "element": "text",
+              "expanded": 2
+            },
+            "variadicNotation": false
+          },
+          "length": {
+            "inputs": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "length",
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          },
+          "mod": {
+            "inputs": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "mod",
+            "result": "integer",
+            "schema": "pg_catalog",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": 941,
+            "variadicNotation": false
+          },
+          "to_hex": {
+            "inputs": [
+              "text",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "to_hex",
+            "omittedDefaults": 1,
+            "result": "integer",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        },
+        "nativeSha256": "178d328c88b277c35e68416a94e59954a61bee260f62493bc3ac8cf729435918"
+      }
+    },
+    "reportsSha256": "5402455460ac4cc8089098a70259a2480e2842a33d1d1b2a557a94a1dec92be0",
+    "resolvedValid": 80,
+    "sourcesSha256": "a7313b815b41b246476474bf5b803a3e4d3868c743ebce116c0b0c294531a0cc",
+    "stages": {
+      "do": 10,
+      "plpgsql-function": 10,
+      "plpgsql-procedure": 10,
+      "select": 10,
+      "sql-atomic-procedure": 10,
+      "sql-procedure": 10,
+      "sql-return": 10,
+      "sql-string": 10
+    },
+    "syntaxSha256": "dc76444b0738562db28a080b44bdf5d7faf94735d0be83fa9adecf647b0ae1e8",
+    "typedChecks": 160
+  },
+  "byUnknownPositions": {
+    "1": 3550,
+    "2": 2192,
+    "3": 802,
+    "4": 400,
+    "5": 152,
+    "6": 38,
+    "7": 4
+  },
+  "canonicalSha256": "1adff2a759490e64d9392b5891da5b659e7c04a3b19f03b21180cf683f5b3204",
+  "contexts": 14276,
+  "definitions": 989,
+  "directReportsSha256": "696dfe1890b66ccb98f92458dd0a460b93cf2d6644acec53eb61cf0e901cdb8a",
+  "driverSha256": "83850458bf67ba60867516b5c066fbc19bd4069cdfd9a49a6ff25a33b19620d6",
+  "indexSha256": "f641c2c50734473d4cd7f11de6e5dbd10b94b73a738369146fd7935c28657536",
+  "inventorySha256": "77a8229701eba2f0da167d156129a1a63728b26fe817cc1a65aceb609f4ae6c0",
+  "names": 774,
+  "nativeChecks": 28552,
+  "oracleSha256": "78a062753e13fe960f7e37b4858af6cc42d2b1c1461d9991797dae216bcadded",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "35febbfaabb278575fd8136558c949e50591ada5233af0b9064880d783e9b5e1",
+  "priorIndexSha256": "f26707e1bcfeecb9d4afad53cd439f6e80bae4f3b64e54453cc6de796fc3cbc0",
+  "priorReportSha256": "0034a5558c187bd1119ebdd40827b4be8fb2cc36cf28950c9e1cb8cd70f12b91",
+  "profiles": {
+    "implicit": {
+      "decisions": {
+        "invalid": 194,
+        "valid": 6944
+      },
+      "deferredByReason": {},
+      "nativeSha256": "75fdadbe2112760f6406311fc35d580e180854a24c337ddd661ca056e1693455",
+      "nativeStates": {
+        "00000": 6944,
+        "42725": 194
+      },
+      "nativeWinners": {
+        "pg_catalog": 6944
+      },
+      "priorReportsSha256": "85cb0bd61a5aa956f9a9bad958dd47c0e1cad9b753f2d38dfc9fbde31fb17b2d",
+      "reportsSha256": "253f6bde00f7284ef2f3c4601cfc235e548617775333dbd7db750ce5c03d225a",
+      "resolvedInvalid": 194,
+      "resolvedValid": 6944,
+      "searchPath": [
+        "public"
+      ]
+    },
+    "publicFirst": {
+      "decisions": {
+        "invalid": 194,
+        "valid": 6944
+      },
+      "deferredByReason": {},
+      "nativeSha256": "e35a9bbae37e59c2ef2df84b2aa8053135ba3b27c8cd6553a42c07ca8871e4a2",
+      "nativeStates": {
+        "00000": 6944,
+        "42725": 194
+      },
+      "nativeWinners": {
+        "public": 6944
+      },
+      "priorReportsSha256": "85cb0bd61a5aa956f9a9bad958dd47c0e1cad9b753f2d38dfc9fbde31fb17b2d",
+      "reportsSha256": "40f0ccfc2145f01a586e83dbacc499ffaebbdcb4a823317d6a62feac9aef6696",
+      "resolvedInvalid": 194,
+      "resolvedValid": 6944,
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    }
+  },
+  "programs": 7138,
+  "resolvedInvalid": 388,
+  "resolvedValid": 13888,
+  "selectiveTypedChecks": 16,
+  "serverVersion": 160015,
+  "sourcesSha256": "67617c0f8f1c0e95e5341a896b8e6a3a997d2cbea33940f12c3b4ccc34705f1a",
+  "syntaxSha256": "db8f2d6067731e62522c1843b9ce793c017332d772c085b37dc013280a26f6a6",
+  "typedChecks": 28552
+}

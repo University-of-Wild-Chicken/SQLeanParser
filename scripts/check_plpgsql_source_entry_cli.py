@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_postgresql_cli import connection
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -55,19 +55,28 @@ def programs():
 
 def verify(path, sql, status, reason=None, **facts):
     """Compare both assurance tiers and the public typed body envelope."""
+    from check_plpgsql_creation_actions_cli import check_registration
+
     path.write_text(json.dumps({"tables": [], **facts}))
     args = ["--schema", str(path)]
     expected = {"valid": "checked", "invalid": "rejected", "unsupported": "unsupported"}
     for tier, want in (("contract", status), ("checked", expected[status])):
         run = invoke(["--assurance", tier, *args], stdin=sql)
         result = json.loads(run.stdout)
-        assert (run.returncode, result["status"]) == (EXIT_CODES[want], want), (sql, facts, tier, result)
+        assert run.returncode == EXIT_CODES[result["status"]], result
+        pending = result
+        if "bodyContext" in result:
+            from plpgsql_body_context import stock_obligation
+            assert not facts
+            site = "event" if result["staticContract"]["kind"].startswith("event-") else "call"
+            pending = stock_obligation(sql, result, site)
+        assert pending["status"] == want, (sql, facts, tier, result)
         if reason is not None:
-            assert result["diagnostic"]["code"] == reason, result
+            assert pending["diagnostic"]["code"] == reason, result
         if sql.lstrip().lower().startswith("create"):
             assert result["stage"] == "plpgsql-body"
             creation = result.pop("creationAssurance")
-            assert (creation["stage"], creation["status"]) == ("plpgsql-creation", "unsupported")
+            check_registration(EXE, path, sql, creation)
         if tier == "contract":
             body = result
             public = invoke(["--postgres-typed", *args], stdin=sql)

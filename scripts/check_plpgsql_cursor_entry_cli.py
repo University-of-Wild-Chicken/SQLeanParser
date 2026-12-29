@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_postgresql_cli import connection, sql_literal
 from check_procedure_call_cli import canonical, native
 from check_vendored_postgresql_cli import source_spans, vendored_sources
@@ -70,6 +70,7 @@ def sources():
 
 
 def verify(path, sql, schema, expected):
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text(json.dumps(schema))
     args = ["--schema", str(path)]
     for level, valid, invalid in [("contract", "valid", "invalid"), ("checked", "checked", "rejected")]:
@@ -77,10 +78,15 @@ def verify(path, sql, schema, expected):
         doc = json.loads(result.stdout)
         state = expected and expected.get("sqlstate")
         want = "unsupported" if expected is None else invalid if state else valid
-        assert (result.returncode, doc["status"]) == (EXIT_CODES[want], want), (sql, schema, want, doc)
+        assert result.returncode == EXIT_CODES[doc["status"]], (sql, doc)
+        if "bodyContext" in doc:
+            from plpgsql_body_context import stock_obligation
+            assert schema == {"tables": []} and stock_obligation(sql, doc, "call")["status"] == want
+        else:
+            assert doc["status"] == want, (sql, schema, want, doc)
         assert doc["stage"] == "plpgsql-body"
         creation = doc.pop("creationAssurance")
-        assert creation["stage"] == "plpgsql-creation" and creation["status"] == "unsupported"
+        check_registration(EXE, schema, sql, creation)
         if expected is None:
             assert "dynamicInvocation" not in doc
         else:

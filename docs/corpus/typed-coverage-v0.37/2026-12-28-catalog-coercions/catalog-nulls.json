@@ -1,0 +1,92 @@
+{
+  "auditSha256": "9e3a907b04995cabb1227296f35f55060419a0c79067923bb361235634e69abd",
+  "binarySha256": "f26687d9a81bd01000b76584b121e8e59709329dbf29c49732740b9f64b420f5",
+  "casesSha256": "9a8fde002881b4fbb35084a0b63534c8beaefc253884540c2dbc04c44afc3b14",
+  "casts": [],
+  "catalogSha256": "161e1bafdcc86023471db092892df4fc121307b39011d8cd6146a56ef45f2cc5",
+  "driverSha256": "ff80cfe881a61f3f2171f276d5eac5e48681514f4f8f80ba2232aa93f9deeb3a",
+  "fixtureSha256": "ab73a71a531f0361299a8ce4dd24fb1254c479ed2d5d86c1d8a83ba52910e16b",
+  "groups": {
+    "fixed": 1776,
+    "polymorphic": 4,
+    "sole": 5098
+  },
+  "indexLinesSha256": "2c203a3a558ac3cb25e8abae5da99c37d00a38d6e278a54167b484c584143b75",
+  "inventorySha256": "831820d7a14c8d4d15877cb19856c451f76f8e7a9aaca5460203020f22864f71",
+  "names": 736,
+  "native": {
+    "00000": 6688,
+    "42725": 190
+  },
+  "nativeSha256": "057d4807d3595d1625422f321ccda8bc57749bc02cf84ed281ca4a37d2614ef9",
+  "outsideSha256": "33becd1830826129fa7a914f12f9b4981bf8d5b47cd1021fcf2c28e9dde86299",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d",
+  "priorIndexSha256": "316304fc8f88a6b5c83f8cde5b4a772e95cced6fabf0f3431bd1a21e15ff175c",
+  "priorOutcomes": {
+    "explicit": {
+      "correctedCollation": 2,
+      "deferredToInvalid": 182,
+      "deferredToValid": 3317,
+      "retainedInvalid": 8,
+      "retainedValid": 3369
+    },
+    "fresh": {
+      "correctedCollation": 2,
+      "deferredToInvalid": 182,
+      "deferredToValid": 3345,
+      "retainedInvalid": 8,
+      "retainedValid": 3341
+    }
+  },
+  "profiles": {
+    "explicit": {
+      "canonicalSha256": "d2afb7e952fe36905014014845a82cb37687848010d64661ece6ba64a8726193",
+      "counts": {
+        "matched": 6878
+      },
+      "deferredNames": 0,
+      "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "detail": {
+        "marked/matched/invalid": 95,
+        "marked/matched/valid": 3344,
+        "ordinary/matched/invalid": 95,
+        "ordinary/matched/valid": 3344
+      },
+      "sourceSha256": "d2afb7e952fe36905014014845a82cb37687848010d64661ece6ba64a8726193"
+    },
+    "fresh": {
+      "canonicalSha256": "d2afb7e952fe36905014014845a82cb37687848010d64661ece6ba64a8726193",
+      "counts": {
+        "matched": 6878
+      },
+      "deferredNames": 0,
+      "deferredSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "detail": {
+        "marked/matched/invalid": 95,
+        "marked/matched/valid": 3344,
+        "ordinary/matched/invalid": 95,
+        "ordinary/matched/valid": 3344
+      },
+      "sourceSha256": "d2afb7e952fe36905014014845a82cb37687848010d64661ece6ba64a8726193"
+    }
+  },
+  "programs": 6878,
+  "serverVersion": 160015,
+  "solePriorOutcomes": {
+    "explicit": {
+      "deferred/function_signature": 30,
+      "deferred/pg_scalar_operands": 2199,
+      "disagreement/collation": 2,
+      "matched/valid": 2867
+    },
+    "fresh": {
+      "deferred/function_signature": 30,
+      "deferred/pg_scalar_operands": 2199,
+      "disagreement/collation": 2,
+      "matched/valid": 2867
+    }
+  },
+  "solePrograms": 5098,
+  "syntaxSha256": "e3359f2c85534a223b4e5401b859b0e42f90313b49e4275a398b7ff4883528d2"
+}

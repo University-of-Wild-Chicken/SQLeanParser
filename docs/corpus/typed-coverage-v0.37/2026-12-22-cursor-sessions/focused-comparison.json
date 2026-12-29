@@ -1,0 +1,138 @@
+{
+  "afterParserSha256": "4433c7605e9895d7fa172cdc98840c07944e31728f926c9effc11020b6c33f62",
+  "beforeParserSha256": "988b306a7c70740dd49af88aeefb741323b9bad265653787bd568dceabb57ced",
+  "checks": {
+    "cursor_session": {
+      "after": {
+        "invalid": 251,
+        "unsupported": 60,
+        "valid": 77
+      },
+      "baselineObservations": [
+        "Cursor sessions 388 {'00000': 77, '25P01': 29, '25P02': 220, '42703': 2} open 60 corrections 5 groups {'bound': 36, 'descriptor': 42, 'phase': 310} 59c399723b2a45bc5b52af5b6c920e569f0b42f18234447df1651261f1699d19"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 388,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Cursor sessions 388 {'00000': 77, '25P01': 29, '25P02': 220, '42703': 2} open 60 corrections 5 groups {'bound': 36, 'descriptor': 42, 'phase': 310} 59c399723b2a45bc5b52af5b6c920e569f0b42f18234447df1651261f1699d19"
+      ],
+      "diagnosticCorrectionsOutsideCounts": 5,
+      "groups": {
+        "bound": 36,
+        "descriptor": 42,
+        "phase": 310
+      },
+      "native": {
+        "00000": 77,
+        "25P01": 29,
+        "25P02": 220,
+        "42703": 2
+      },
+      "resolved": 328,
+      "script": "scripts/check_cursor_session_cli.py",
+      "scriptSha256": "6c3e0915e73e7411fe092516a8bdcad10ac98a33b87629c612d9e9226e488bf1"
+    },
+    "plpgsql_series_bounds": {
+      "after": {
+        "invalid": 312,
+        "unsupported": 24,
+        "valid": 148
+      },
+      "baselineObservations": [
+        "PL/pgSQL series bounds 484 {'00000': 148, '2200H': 28, '42725': 12, '42804': 184, '42809': 26, '42883': 36, '42P01': 26} guards 24 4f3770a45153bb548886828074b063a06318e5adba63bdd009fefacf9b575dba f7c45872f965e192ec08def3bcfaf502046e4d2369fab9c7297d05f0938cbef5"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 484,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL series bounds 484 {'00000': 148, '2200H': 28, '42725': 12, '42804': 184, '42809': 26, '42883': 36, '42P01': 26} guards 24 4f3770a45153bb548886828074b063a06318e5adba63bdd009fefacf9b575dba f7c45872f965e192ec08def3bcfaf502046e4d2369fab9c7297d05f0938cbef5"
+      ],
+      "native": {
+        "00000": 148,
+        "2200H": 28,
+        "42725": 12,
+        "42804": 184,
+        "42809": 26,
+        "42883": 36,
+        "42P01": 26
+      },
+      "resolved": 460,
+      "script": "scripts/check_plpgsql_series_bounds_cli.py",
+      "scriptSha256": "c3b11a9b9edafd9b2af9abba5ddead9fe4660b95a008ef0cbffc55203b54a6cf"
+    },
+    "polymorphic_mixed_values": {
+      "after": {
+        "invalid": 19,
+        "unsupported": 0,
+        "valid": 174
+      },
+      "baselineObservations": [
+        "Mixed VALUES 193 82 {'00000': 174, '42703': 3, '42804': 3, '42883': 10, '42P01': 3} e47a6428273ef908bdb10a706bc3e7766ecb0da06d433f29c4cd79a22702f22d bd9ce5a50605f8801a53a1bd0fe19a946a09ef0a38ac006d84776fdccc5a6b97"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 193,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Mixed VALUES 193 82 {'00000': 174, '42703': 3, '42804': 3, '42883': 10, '42P01': 3} e47a6428273ef908bdb10a706bc3e7766ecb0da06d433f29c4cd79a22702f22d bd9ce5a50605f8801a53a1bd0fe19a946a09ef0a38ac006d84776fdccc5a6b97"
+      ],
+      "distinctDeclarations": 82,
+      "native": {
+        "00000": 174,
+        "42703": 3,
+        "42804": 3,
+        "42883": 10,
+        "42P01": 3
+      },
+      "resolved": 193,
+      "script": "scripts/check_polymorphic_mixed_values_cli.py",
+      "scriptSha256": "80466aa676ea25834e9a2955934e35b7cd19a9c8c7184f5ceee433382a005105"
+    },
+    "role_session_access": {
+      "additionalControls": 12,
+      "after": {
+        "invalid": 452,
+        "unsupported": 0,
+        "valid": 435
+      },
+      "baselineObservations": [
+        "Role session access 887 {'00000': 435, '0LP01': 2, '25P02': 444, '42710': 6} changes 36 guards 12 7ba4128efeb79e3a4df1e2450227271bb73d0077b36fcfb7e88c74a6186047cd"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 887,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Role session access 887 {'00000': 435, '0LP01': 2, '25P02': 444, '42710': 6} changes 36 guards 12 7ba4128efeb79e3a4df1e2450227271bb73d0077b36fcfb7e88c74a6186047cd"
+      ],
+      "native": {
+        "00000": 435,
+        "0LP01": 2,
+        "25P02": 444,
+        "42710": 6
+      },
+      "resolved": 887,
+      "script": "scripts/check_role_session_access_cli.py",
+      "scriptSha256": "71a01543743557124b3ab26ae60b7902d06f58ee7778af0db4653dd633ba0668"
+    }
+  },
+  "countedChecks": [
+    "cursor_session",
+    "role_session_access",
+    "polymorphic_mixed_values",
+    "plpgsql_series_bounds"
+  ],
+  "netReduction": 1868,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 1868,
+  "scope": "Cursor checks use transaction phase, declarations or position bounds. Role checks supply session facts and, for live commands, a role inventory. Routine judgments assume installation and the supplied arguments, types or helper observations. Additional controls and five corrected diagnostics are excluded.",
+  "unit": "One statement or invocation per test context in each comparison. Source and canonical spellings count together."
+}

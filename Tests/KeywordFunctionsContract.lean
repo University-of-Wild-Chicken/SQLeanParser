@@ -97,7 +97,7 @@ def keywordFunctionsContractTests : IO Nat := do
                 s!"{name}: admitted exact inputs {first}, {second}"
             else match SelectContract.checkQuery .basicV32 [] params query with
               | .error (.invalid diagnostic) =>
-                  SQLean.Tests.assert (diagnostic.code == "function_signature")
+                  SQLean.Tests.assert (diagnostic.code == "postgresql.42883")
                     s!"{name}: incompatible declared inputs must fail signature resolution"
               | _ => throw (IO.userError s!"{name}: incompatible input accepted: {first}, {second}")
             count := count + 1
@@ -144,7 +144,7 @@ def keywordFunctionsContractTests : IO Nat := do
       let query ← expectOk sql (Advanced.parseQuery sql)
       match SelectContract.checkQuery .basicV32 [] [] query with
       | .error (.invalid diagnostic) =>
-          SQLean.Tests.assert (diagnostic.code == "function_signature") "known wrong signature is Invalid"
+          SQLean.Tests.assert (diagnostic.code == "postgresql.42883") "known wrong signature is Invalid"
       | _ => throw (IO.userError s!"{sql}: known incompatible signature accepted")
       count := count + 1
     SQLean.Tests.assert (sameOutputTypes

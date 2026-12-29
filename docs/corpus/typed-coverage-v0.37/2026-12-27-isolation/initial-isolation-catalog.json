@@ -1,0 +1,250 @@
+{
+  "binarySha256": "d5fe176d3ee489336259b15b065e8ab6bcf6711948f9e30f2127c6d5ef5d29b5",
+  "pairsSha256": "ea9bf4f2341619e27a7677da27b54c6094a65c142e39c538a581dfb3e642c096",
+  "postgresVersion": 160015,
+  "records": [
+    {
+      "canonicalSha256": "15bc367587951d2044f590deb0c549381da1c0280e35fc16a79b74a0f6b14a42",
+      "native": {
+        "columns": [
+          [
+            "accountid",
+            25,
+            100,
+            true,
+            ""
+          ],
+          [
+            "balance",
+            1700,
+            0,
+            true,
+            ""
+          ],
+          [
+            "balance2",
+            1700,
+            0,
+            false,
+            "s"
+          ]
+        ],
+        "state": "00000"
+      },
+      "ordinal": 1,
+      "rule": "generated",
+      "source": "eval-plan-qual.spec",
+      "sqlSha256": "d7881d71d0ad22e94db802ad7bf29373cff2e089d6f3f86fb66cea1409da15cc"
+    },
+    {
+      "canonicalSha256": "afa5b984bc4175d115ede25025bfbf04e6511f14ba589baa7332daf5fff063f5",
+      "native": {
+        "missing": "frozen_witness",
+        "state": "42P01"
+      },
+      "ordinal": 10,
+      "rule": "subquery",
+      "source": "intra-grant-inplace-db.spec",
+      "sqlSha256": "c51fe3f1d6a5d90bc8f480fc3443453ccb24ab1c3061ca24232be12c86139db2"
+    },
+    {
+      "canonicalSha256": "c2e8654700ff93cc187305d803104d611abedd2a6cf5b6154a236cbd7d2f8bbb",
+      "native": {
+        "missing": "intra_grant_inplace",
+        "state": "42P01"
+      },
+      "ordinal": 15,
+      "rule": "regclass",
+      "source": "intra-grant-inplace.spec",
+      "sqlSha256": "f49c0502e4f46ccb5059df7a75a05d92584cbf31eceb254aba7dc826a25a3dfe"
+    },
+    {
+      "canonicalSha256": "37dd4f62ddf132e8df2af5635c0519e6aad4c6e232be11985e319f7a5c9116a8",
+      "native": {
+        "missing": "intra_grant_inplace",
+        "state": "42P01"
+      },
+      "ordinal": 16,
+      "rule": "regclass",
+      "source": "intra-grant-inplace.spec",
+      "sqlSha256": "95adfab0f7df4ecab59adc6b7719eaf6af650d2c08a82a9eaf9ff17b4021a442"
+    },
+    {
+      "canonicalSha256": "c1e2f9fdc789ad058f93e07271a1e5ada82ed57fadbde8c0bad7b905cae7904a",
+      "native": {
+        "messages": [
+          [
+            "WARNING",
+            "got: relation \"intra_grant_inplace\" does not exist"
+          ]
+        ],
+        "state": "00000"
+      },
+      "ordinal": 18,
+      "rule": "revoke",
+      "source": "intra-grant-inplace.spec",
+      "sqlSha256": "cb55278db082a8abb88d9c2ff19076a9be1746ad42b191d1ebbf346ed437a2a1"
+    },
+    {
+      "canonicalSha256": "c9d9e8ef3736aaa766fb98db497ddc8d80c21422a5e6a83b1672b889a4f9d8fc",
+      "native": {
+        "missing": "intra_grant_inplace",
+        "state": "42P01"
+      },
+      "ordinal": 20,
+      "rule": "regclass",
+      "source": "intra-grant-inplace.spec",
+      "sqlSha256": "7348bc4a6df2b94e4dbfbab09c45e511439c74cb9e88153eb187a5f28c1c9f74"
+    },
+    {
+      "canonicalSha256": "6c567661888ff1bb619ff21f6651a50b7aba149a145dc6da7706adbd7a20833e",
+      "native": {
+        "columns": [
+          [
+            "a",
+            23,
+            0,
+            false,
+            ""
+          ]
+        ],
+        "state": "00000"
+      },
+      "ordinal": 1,
+      "rule": "series",
+      "source": "serializable-parallel-2.spec",
+      "sqlSha256": "2517ad959a67143bf8bc2d3f873ddf93780a1580f457a787e2657bfa7fc67aa2"
+    },
+    {
+      "canonicalSha256": "70d73a2b57b126135321f10c01a68279c38fbe3227fcb8bc512ad51b02756bcd",
+      "native": {
+        "columns": [
+          [
+            "a",
+            23,
+            0,
+            false,
+            ""
+          ]
+        ],
+        "state": "00000"
+      },
+      "ordinal": 1,
+      "rule": "series",
+      "source": "serializable-parallel-3.spec",
+      "sqlSha256": "d80e53549f248db5fc7b4f47662d20528d639f73ec5081f934e8bfba93739ca7"
+    },
+    {
+      "canonicalSha256": "762b8f48ab211bbc60e1e752881a70d822da684e34c5861a73b6683fb18a146f",
+      "native": {
+        "messages": [],
+        "state": "00000"
+      },
+      "ordinal": 22,
+      "rule": "skip-rename",
+      "source": "tablespace-dependency-locking.spec",
+      "sqlSha256": "572ceeea143af73571f7ac13caaf1addad1893a509f170aaedea179f7ea11921"
+    },
+    {
+      "canonicalSha256": "43bd9e2b812ed439aa324a1233b65dd29554fc8237102e7908e031d5cd068b0f",
+      "native": {
+        "messages": [
+          [
+            "NOTICE",
+            "referenced tablespace was concurrently dropped"
+          ]
+        ],
+        "state": "00000"
+      },
+      "ordinal": 26,
+      "rule": "execute-create-table",
+      "source": "tablespace-dependency-locking.spec",
+      "sqlSha256": "32eec7a85bac8b5bc54b5855908c92ccdb90fc6532b88edb7a3dab7e23619287"
+    },
+    {
+      "canonicalSha256": "2881b3824b1402a6f62fc8b9fb660e2c543f73abad61badfd281373f9600b1f6",
+      "native": {
+        "columns": [
+          [
+            "id",
+            23,
+            0,
+            false,
+            ""
+          ],
+          [
+            "t",
+            19,
+            950,
+            false,
+            ""
+          ]
+        ],
+        "state": "00000"
+      },
+      "ordinal": 1,
+      "rule": "series",
+      "source": "vacuum-no-cleanup-lock.spec",
+      "sqlSha256": "fdd2375cd867abac5dcf43452c1f1b51c626e1ba413c90ec3638a52da7d6c425"
+    },
+    {
+      "canonicalSha256": "0fbd56701a03da5abc36ce6eab4b5e857a750a4b79871ff14d6138ae1813cbd9",
+      "native": {
+        "calls": [
+          true,
+          false,
+          true,
+          null
+        ],
+        "state": "00000"
+      },
+      "ordinal": 2,
+      "rule": "compare",
+      "source": "eval-plan-qual-trigger.spec",
+      "sqlSha256": "4c225bd3b73b9c4aa186beffe05a7f1454d5d32b6deed0abd4a8eef9f288a9ea"
+    },
+    {
+      "canonicalSha256": "0fbd56701a03da5abc36ce6eab4b5e857a750a4b79871ff14d6138ae1813cbd9",
+      "native": {
+        "calls": [
+          true,
+          false,
+          true,
+          null
+        ],
+        "state": "00000"
+      },
+      "ordinal": 29,
+      "rule": "compare",
+      "source": "eval-plan-qual.spec",
+      "sqlSha256": "ea66532f83b0caca95ef4709e3bf2fb897b6170b479364f7c64208332bd8c3ae"
+    },
+    {
+      "canonicalSha256": "171fb5bf13d91ca1f569c3e883a7cc97dbc8ca688a3b701c64322ce7659c4b7b",
+      "native": {
+        "calls": [
+          "json",
+          1
+        ],
+        "state": "00000"
+      },
+      "ordinal": 1,
+      "rule": "strictJson",
+      "source": "horizons.spec",
+      "sqlSha256": "2df8f04233c789027ed61d058e2c0a866990f64c222868853fce464061b89ea6"
+    },
+    {
+      "canonicalSha256": "362608ea2e356672fe7a494499b236198615a6c9bacbd1bf4da5409c0884e661",
+      "native": {
+        "calls": [
+          "void"
+        ],
+        "state": "00000"
+      },
+      "ordinal": 2,
+      "rule": "discard",
+      "source": "temp-schema-cleanup.spec",
+      "sqlSha256": "ea451cc2ac0e3af7061be029e983d4c81fd695aa8cecb08887675a80eb766253"
+    }
+  ]
+}

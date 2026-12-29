@@ -53,11 +53,58 @@ def decideSettings (s : State) (cmd : AlterRelationSettings) (wf : legal s = tru
     if ho : legal next = true then .accepted ⟨s,next,rfl,wf,h,ho⟩
     else .inconsistent next h ho
 
-def check (state : Option State) (cmd : AlterRelationSettings) (fuel : Nat) : Except Failure (Certificate state cmd) := do
+/-- A successful preparation can still require privilege, lookup, build
+and dependency facts. Only the negative branch eliminates certificates. -/
+inductive CatalogDecision (cmd : AlterRelationSettings) where
+  | blocked (proof : ∀ state, ¬ Nonempty (Certificate state cmd))
+  | pending (openCase : impossible cmd = false)
+
+def catalogDecision (cmd : AlterRelationSettings) : CatalogDecision cmd :=
+  if h : impossible cmd then
+    .blocked (fun state => no_certificate_of_impossible state cmd h)
+  else .pending (Bool.eq_false_iff.mpr h)
+
+def catalogConditions := [
+  "PostgreSQL 16.15 relation kinds and setting methods with a stable namespace.",
+  "An exclusion rules out a successful change without predicting which lookup or privilege check fails first."]
+
+private def action : RelationSetting → String
+  | .logged b => if b then "logged" else "unlogged"
+  | .statistics .. => "statistics"
+  | .storage .. => "storage"
+  | .compression .. => "compression"
+  | .replicaIdentity .. => "replica-identity"
+  | .rowSecurity .. => "row-security"
+  | .withoutOids => "without-oids"
+  | .trigger .. => "trigger"
+  | .rule .. => "rule"
+
+def requirements (cmd : AlterRelationSettings) : Json :=
+  let kinds := eligibleKinds cmd
+  let blocked := impossible cmd
+  let resolution := if blocked then "catalog-independent-refutation"
+    else if kinds.isEmpty then "absence-only" else "lookup"
+  Json.mkObj [
+    ("kind",toJson "relation-setting-prerequisites"), ("stage",toJson "catalog-check"),
+    ("resolution",toJson resolution), ("status",toJson (if blocked then "invalid" else "unsupported")),
+    ("database",toJson cmd.relation.database), ("schema",toJson cmd.relation.schema),
+    ("name",toJson cmd.relation.name), ("ifExists",toJson cmd.ifExists),
+    ("eligibleKinds",toJson kinds), ("actions",toJson (cmd.settings.map action)),
+    ("conditions",toJson catalogConditions),
+    ("obligations",Json.arr #[Json.mkObj [("field",toJson "relationSettings"),
+      ("type",toJson "RelationSettingsContract.State")]])]
+
+def check (state : Option State) (cmd : AlterRelationSettings) (fuel : Nat)
+    (explicitSnapshot : Bool := true) : Except Failure (Certificate state cmd) := do
   if fuel == 0 then throw exhausted
   if invalidOrdinal cmd then throw (fail .value)
   match hs : state with
-  | none => throw (unsupported "relation_settings.catalog" "Supply the relation settings, attributes, indexes, triggers and rules")
+  | none =>
+    if !explicitSnapshot then throw (unsupported "relation_settings.catalog" "Supply the relation settings, attributes, indexes, triggers and rules")
+    match catalogDecision cmd with
+    | .blocked _ => throw (invalid "relation_settings.impossible"
+        "No relation kind supports all requested actions and setting values")
+    | .pending _ => throw (unsupported "relation_settings.catalog" "Supply the relation settings, attributes, indexes, triggers and rules")
   | some s =>
     if wf : legal s = true then
       match decideSettings s cmd wf with

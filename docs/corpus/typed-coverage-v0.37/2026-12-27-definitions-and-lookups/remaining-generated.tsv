@@ -1,0 +1,266 @@
+prerequisite	firstDiagnostic	probeIndex	sqlSha256	preview
+collation-definition-prerequisites	create_collation.catalog	2683	c215a97bbb54ff7457ed24ba3af00f8d32bc90694f9ea21dc355838d3bb7c0b9	CREATE COLLATION witness_1 FROM witness_1 . witness_1
+collation-definition-prerequisites	create_collation.catalog	2685	7f87cac2cc6daa38cc142e500a88674509eba3569afd2870cbee0b5bce971526	CREATE COLLATION IF NOT EXISTS witness_1 FROM witness_1 . witness_1
+foreign-prerequisites	foreign.catalog	2230	063d49ad065ca6fc7013fa8c6779e05fe8985524944a9d5a2b95e6389983e311	ALTER FOREIGN DATA WRAPPER witness_1 HANDLER witness_1 . witness_1
+foreign-prerequisites	foreign.catalog	2232	efe1fab8218ef99a980be1ea4433bbddcdbc6811d9711bc371e75a80ec3bc9bf	ALTER FOREIGN DATA WRAPPER witness_1 VALIDATOR witness_1 . witness_1
+object-address-prerequisites	object_address.catalog	154	1d01f71294f76df59074b469382987c54f0caedd904089a35b12bfbf4329f8f8	ALTER EXTENSION witness_1 ADD CAST ( INT AS INT )
+object-address-prerequisites	object_address.catalog	155	446d3f3b3e6ba9224577830b89b9f8014e5728b93a16ff063d7027e578ef2e38	ALTER EXTENSION witness_1 ADD DOMAIN INT
+object-address-prerequisites	object_address.catalog	156	8dc9cf7f5ef64c25ec8945c5ebae4c24aeaf61bd0024f7ea9984bda1c2c359a5	ALTER EXTENSION witness_1 ADD FUNCTION AUTHORIZATION
+object-address-prerequisites	object_address.catalog	158	dc53f799a8aa7e4d18542daadcabce562f49e0e0466c4f4cb65d8b25d232c2cd	ALTER EXTENSION witness_1 ADD OPERATOR CLASS witness_1 USING witness_1
+object-address-prerequisites	object_address.catalog	159	42ff8e8d450e406683405297a649a1ccb3aeb828d377ec6a5eb7df3567f1b33a	ALTER EXTENSION witness_1 ADD OPERATOR FAMILY witness_1 USING witness_1
+object-address-prerequisites	object_address.catalog	160	2a3c663e74a27cacc1e76eb06e1684730a5b6f39ea22f99ae8183a8b07d04b13	ALTER EXTENSION witness_1 ADD PROCEDURE AUTHORIZATION
+object-address-prerequisites	object_address.catalog	161	2a778abd7cf108782c22c5ca64f5d77743b4313fa49a6f12476f812e70cd1610	ALTER EXTENSION witness_1 ADD ROUTINE AUTHORIZATION
+object-address-prerequisites	object_address.catalog	162	2a8785464c1b501455347b4459abb2b421c648313f798ab7d586ac2f82526327	ALTER EXTENSION witness_1 ADD TRANSFORM FOR INT LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	163	fa4f0a166fcb8c4423aa1c8a8e3ba6bb7f61c506b7bb4cc445afac624885b46a	ALTER EXTENSION witness_1 ADD TYPE INT
+object-address-prerequisites	object_address.catalog	274	471a5619ab1ce367162c7be17fbc8045082f75aca4f2299ff286f70b79ae4628	COMMENT ON TYPE INT IS NULL
+object-address-prerequisites	object_address.catalog	275	8ce4764af2cb6b40c0474de4439f040b5443ebd9846142f2243894d7f19953d6	COMMENT ON DOMAIN INT IS NULL
+object-address-prerequisites	object_address.catalog	277	dca81ed226c370f89b906ccc1c171b4423af501a37497085791ab16519e9f707	COMMENT ON FUNCTION AUTHORIZATION IS NULL
+object-address-prerequisites	object_address.catalog	282	d168a730a4a7f515049459befb7766902b127b222a4b01d3a86ff583822b167e	COMMENT ON PROCEDURE AUTHORIZATION IS NULL
+object-address-prerequisites	object_address.catalog	283	c4f7e0b84fd590b6f83d463a629dc73f223734f404b0b3488b0ff66b88d730a1	COMMENT ON ROUTINE AUTHORIZATION IS NULL
+object-address-prerequisites	object_address.catalog	284	ae0016cd1235a314987651db778e35f0b8483156e130948e471fd2dcb9ee5066	COMMENT ON TRANSFORM FOR INT LANGUAGE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	285	323b13184dff0933381eb863a1ead11128f5089e5c3e67bd05ee73faf187b31b	COMMENT ON OPERATOR CLASS witness_1 USING witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	286	880a3beddd88889fee5dd61a08cb20e1e0acd234ccd39ae3e57dd2bdffa1cb2d	COMMENT ON OPERATOR FAMILY witness_1 USING witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	288	5ea3ece9772b8d00e03682c28fd4ada790638679c3834466b75a53e3a9d2e867	COMMENT ON CAST ( INT AS INT ) IS NULL
+object-address-prerequisites	object_address.catalog	2175	586fc33cc39e2b236db9bc5b124f99c29e928653e9ee76953ead86e466839372	ALTER EXTENSION witness_1 ADD TEXT SEARCH PARSER witness_1
+object-address-prerequisites	object_address.catalog	2176	1bfdbe9f1451e9a71569e0edbe88be8ba818d919c0baa4b0be0511936a783879	ALTER EXTENSION witness_1 ADD TEXT SEARCH DICTIONARY witness_1
+object-address-prerequisites	object_address.catalog	2177	340ece925cd12f344e1521c14094a09fd0db81c61e0cc132b533764e8334bccd	ALTER EXTENSION witness_1 ADD TEXT SEARCH TEMPLATE witness_1
+object-address-prerequisites	object_address.catalog	2181	4a38180ad401ccc1130e41b0e0af92812499bc8902e899b022e262ca910e5364	ALTER EXTENSION witness_1 DROP CAST ( INT AS INT )
+object-address-prerequisites	object_address.catalog	2182	8fc236c9eac54cb8d0007b1a1f2408eddd14744a52accf1a1c9425e72411e45e	ALTER EXTENSION witness_1 ADD CAST ( SETOF INT AS INT )
+object-address-prerequisites	object_address.catalog	2183	5258f67acef02688543de1c2056bafb100a8b1363bbc949c53f20a2e71ad7560	ALTER EXTENSION witness_1 ADD CAST ( INT ARRAY [ 1 ] AS INT )
+object-address-prerequisites	object_address.catalog	2184	5eb43bf026d2598e7ccd611438321528ba02a063a2047d69af8b46d21637a9d4	ALTER EXTENSION witness_1 ADD CAST ( SETOF INT ARRAY [ 1 ] AS INT )
+object-address-prerequisites	object_address.catalog	2185	1ab0316d31c1cd608a75c9a9be2a269340841b34f49316227bb6f7a8d51efb4d	ALTER EXTENSION witness_1 ADD CAST ( INT ARRAY AS INT )
+object-address-prerequisites	object_address.catalog	2186	774f70e98ad183775d3f5d682b88eb1aa201e8bdc039ec7bd2175e258bf95085	ALTER EXTENSION witness_1 ADD CAST ( SETOF INT ARRAY AS INT )
+object-address-prerequisites	object_address.catalog	2187	4d59594bbc7960d19a4d7e26785aff415c91d37b5a6c8a791ead5752a3f6c0c4	ALTER EXTENSION witness_1 ADD CAST ( INT AS SETOF INT )
+object-address-prerequisites	object_address.catalog	2188	54fb5cf150838e9c036ed0a8a84e1f54e4841cbcf68e5d9f26c498be05bf5b1d	ALTER EXTENSION witness_1 ADD CAST ( INT AS INT ARRAY [ 1 ] )
+object-address-prerequisites	object_address.catalog	2189	aad7f7d8342615442236254df7b7466a06d0cdd8899aa235c0952b189ab37b57	ALTER EXTENSION witness_1 ADD CAST ( INT AS SETOF INT ARRAY [ 1 ] )
+object-address-prerequisites	object_address.catalog	2190	5a1c41085ffe44a7730ef8e054d0b16d4774f27509be2a2319deff6737acbcea	ALTER EXTENSION witness_1 ADD CAST ( INT AS INT ARRAY )
+object-address-prerequisites	object_address.catalog	2191	f3ae5e7d2f15b25d1dd65042a117fd9ccf1eca69a5296646639f6f8439a77fe9	ALTER EXTENSION witness_1 ADD CAST ( INT AS SETOF INT ARRAY )
+object-address-prerequisites	object_address.catalog	2192	4fe4e19a4a0f3672564ca12adc38a6ba94c9d37dee061261e5d58a2d96ed6335	ALTER EXTENSION witness_1 DROP DOMAIN INT
+object-address-prerequisites	object_address.catalog	2193	fd7211769a06ddddd60926ed9b1c51711fd56cd7de05f33a33a3f6511c14bbed	ALTER EXTENSION witness_1 ADD DOMAIN SETOF INT
+object-address-prerequisites	object_address.catalog	2198	36c4d113b463fb3e9fa85c8a8ab1c49943eff5be62ad6a1059439be84806fec6	ALTER EXTENSION witness_1 DROP FUNCTION AUTHORIZATION
+object-address-prerequisites	object_address.catalog	2200	d7ad3e05025f5d12a4c0d8b56ae616ee1bd7dda44d5e5b7fde8e0cc1d3e9967d	ALTER EXTENSION witness_1 ADD FUNCTION witness_1
+object-address-prerequisites	object_address.catalog	2203	8201fd2c97251db0e11fd1b84ed7fbe16db67eca6aeb8b89467b03db6572d8fa	ALTER EXTENSION witness_1 DROP OPERATOR CLASS witness_1 USING witness_1
+object-address-prerequisites	object_address.catalog	2204	147561382cb132f2804837ca79e94cb2c98e38cfb9a50ba5579ba289de4756b4	ALTER EXTENSION witness_1 ADD OPERATOR CLASS witness_1 . witness_1 USING witness_1
+object-address-prerequisites	object_address.catalog	2205	b17990034b2bb39c0794811a911813949e50a8b42636b090adc0dcb230b5e5e0	ALTER EXTENSION witness_1 DROP OPERATOR FAMILY witness_1 USING witness_1
+object-address-prerequisites	object_address.catalog	2206	d6fe97b43261e7566e966e8c0b70c5ab9d75c154b1b6203e8ac13a9a3a81f1de	ALTER EXTENSION witness_1 ADD OPERATOR FAMILY witness_1 . witness_1 USING witness_1
+object-address-prerequisites	object_address.catalog	2207	7ab9fec32fee99639bbe486e53fd1326457b7290536585407e03dac8d0e420af	ALTER EXTENSION witness_1 DROP PROCEDURE AUTHORIZATION
+object-address-prerequisites	object_address.catalog	2208	1cc26260a650c1018ae94460947045d6cff5709b23755634b2a32baa4386b2b0	ALTER EXTENSION witness_1 ADD PROCEDURE witness_1 ( )
+object-address-prerequisites	object_address.catalog	2209	1a468c79f5c0f4ea7c2288affb2554f72eafbd8fb0496bba7a8396289fc79978	ALTER EXTENSION witness_1 ADD PROCEDURE witness_1
+object-address-prerequisites	object_address.catalog	2211	70065b090b76f79185876977a9108efd345e329b82e055256a63ef5520d5bd8d	ALTER EXTENSION witness_1 DROP ROUTINE AUTHORIZATION
+object-address-prerequisites	object_address.catalog	2212	a0e2b11c02d84b812f0dd57aae511829fc6ed7aba60261cb25d4afd0b1dcfa24	ALTER EXTENSION witness_1 ADD ROUTINE witness_1 ( )
+object-address-prerequisites	object_address.catalog	2213	f4b2bfb0a3beb048b36621998b884939912722098a8039988127377a9ba99290	ALTER EXTENSION witness_1 ADD ROUTINE witness_1
+object-address-prerequisites	object_address.catalog	2215	05cb70efd301b26ee0100c770c48807a2765a7050e6926c077227baebdf3ec41	ALTER EXTENSION witness_1 DROP TRANSFORM FOR INT LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2216	05757206e5490c50a7919ab9f1cb569aa4db05f4a2f58b23926181dc9fbfcc94	ALTER EXTENSION witness_1 ADD TRANSFORM FOR SETOF INT LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2217	fe0e4ad6b1a9b443a349f543bd26ab43ae76c211702b324ee92bd751b3a41e72	ALTER EXTENSION witness_1 ADD TRANSFORM FOR INT ARRAY [ 1 ] LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2218	25477d14fc4d5787d878ac0ee6494babff94c8be499f2a61ca7c41455d272689	ALTER EXTENSION witness_1 ADD TRANSFORM FOR SETOF INT ARRAY [ 1 ] LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2219	615c5a494a39245234d4302c5afc9524e1bd2b16fb4a6dd7cc4a6c453bc6788a	ALTER EXTENSION witness_1 ADD TRANSFORM FOR INT ARRAY LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2220	00cf2882ce803bed0ff8dbe1f25c3c5135aa2444fbf7d8f1350723d3ffffc6f9	ALTER EXTENSION witness_1 ADD TRANSFORM FOR SETOF INT ARRAY LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2221	6a377ff80cef6c6e88121fb4ac5d63f5599703ce04402fba8663dda9978f42ee	ALTER EXTENSION witness_1 DROP TYPE INT
+object-address-prerequisites	object_address.catalog	2222	c8a50a4ddbf76b1c5019553f19e846bdd925c553fd7b1b6e8213983d47bfb460	ALTER EXTENSION witness_1 ADD TYPE SETOF INT
+object-address-prerequisites	object_address.catalog	2223	75ed3a671b4abde9e9a86cc261575799c53749137e34c7c9c58a612b707f8fdb	ALTER EXTENSION witness_1 ADD TYPE INT ARRAY [ 1 ]
+object-address-prerequisites	object_address.catalog	2224	9f904bc6a7b387a957396997593dca58fde63e36f802cfaad0a3545dccec8ae5	ALTER EXTENSION witness_1 ADD TYPE SETOF INT ARRAY [ 1 ]
+object-address-prerequisites	object_address.catalog	2225	9be2eb50461d97381eeed1c6205ea3265fcd71fa4a089f4cfb9c6277dea9e1f1	ALTER EXTENSION witness_1 ADD TYPE INT ARRAY
+object-address-prerequisites	object_address.catalog	2226	0e732ae49d6ee1f11238236472b503800db517264e2236a8d72c0f2c3f0cb92f	ALTER EXTENSION witness_1 ADD TYPE SETOF INT ARRAY
+object-address-prerequisites	object_address.catalog	2951	39a5cb61b9cb79351b83181e672836850ffd7c1dd354fc9d002f038961577286	ALTER EXTENSION witness_1 ADD LANGUAGE witness_1
+object-address-prerequisites	object_address.catalog	2992	18d6075b8e361aa5c0c8b564ce15eb272774e21437c2116fe9cb1b5e7c210200	COMMENT ON TEXT SEARCH PARSER witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	2993	f906ee9f60322da19d3fe55804c54edd47972c5559ee7538fa22c80cc5faf30d	COMMENT ON TEXT SEARCH DICTIONARY witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	2994	c463acdd19ec353647bc300d6e83955aa102291e15cac5ee77bb80afd7f432f1	COMMENT ON TEXT SEARCH TEMPLATE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3000	98fbca85fb877ed803ee35e446205789aab68a72b1e1826bccce123305fa0253	COMMENT ON EXTENSION witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3005	03d3c8bd7149fc93552367a57b7a3f13a0b8b94386492aaf65aab42a6ff90985	COMMENT ON TYPE SETOF INT IS NULL
+object-address-prerequisites	object_address.catalog	3006	7e1988a1e177729f7b4594b0252760e874fa4c7d415f6f7a68c706e0215f5dfe	COMMENT ON TYPE INT ARRAY [ 1 ] IS NULL
+object-address-prerequisites	object_address.catalog	3007	e7bba1ceacbc10f81b1e0b0b260911a08761950950fe335f03d7a588628bc85c	COMMENT ON TYPE SETOF INT ARRAY [ 1 ] IS NULL
+object-address-prerequisites	object_address.catalog	3008	7f2f7ad21e43f7844c6a012a7c8ff79000979d6a41aac68a98f33fb4c81a3550	COMMENT ON TYPE INT ARRAY IS NULL
+object-address-prerequisites	object_address.catalog	3009	0e0c536e5b824b981c9621849223de7db27a2101d7c59086960e1173814b8f31	COMMENT ON TYPE SETOF INT ARRAY IS NULL
+object-address-prerequisites	object_address.catalog	3010	670f7441fbb6a07477c108c1e0f7737b282c59bc92bb0c96a766b443bff442a0	COMMENT ON TYPE INT IS 'value_1'
+object-address-prerequisites	object_address.catalog	3011	1207f9d2c6b76cc9a15c3db148756b000ff49b98a1052753ca4488661b950af6	COMMENT ON DOMAIN SETOF INT IS NULL
+object-address-prerequisites	object_address.catalog	3016	cd653f16706a35cc56aaeac592c054c558ed15b4ebaa1b44fd08cc155bad3732	COMMENT ON DOMAIN INT IS 'value_1'
+object-address-prerequisites	object_address.catalog	3019	4597f8e8cf83213425bb12c92e0f81763e7e6ffda37b4b489fc9723158bbe4ba	COMMENT ON FUNCTION witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3021	f4792738d69c88a1b7b111e35ed3ec8ef749570772d9322a92e574c2218f3a68	COMMENT ON FUNCTION AUTHORIZATION IS 'value_1'
+object-address-prerequisites	object_address.catalog	3025	04d8f7bdfd69956d26e9cfcbaff56d3d78648a35255fc39532a195c8e8687f77	COMMENT ON CONSTRAINT witness_1 ON DOMAIN witness_1 . witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3031	c3013651d5a2821109c292325911bbb1154d23ffc71f3e47988f639a978d3cce	COMMENT ON PROCEDURE witness_1 ( ) IS NULL
+object-address-prerequisites	object_address.catalog	3032	defd476a61eb745e6a235940cb02c5f57a4f7a33f0a0cf447bbf16e7fe9f3ae7	COMMENT ON PROCEDURE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3034	5e200c485e16ba2c804f15dd16d16067f0c3621aea31f411b3baadd84e82a3ac	COMMENT ON PROCEDURE AUTHORIZATION IS 'value_1'
+object-address-prerequisites	object_address.catalog	3035	019e2a941d9088e91e24d0a7f87213ce57744a3061b52198e096dd362d776021	COMMENT ON ROUTINE witness_1 ( ) IS NULL
+object-address-prerequisites	object_address.catalog	3036	9b895350ed20152691ecc5b26617488ad4516f2a308b1e1b67f3b45d44acdb5e	COMMENT ON ROUTINE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3038	ac5744b1b351446bdb0fedff37257a04028522e8d3c2e8720007a269c345e033	COMMENT ON ROUTINE AUTHORIZATION IS 'value_1'
+object-address-prerequisites	object_address.catalog	3039	9c7ab5818248473a7cd75baa1e9d988b032cf40e0a84e226db82ae45b71a813d	COMMENT ON TRANSFORM FOR SETOF INT LANGUAGE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3040	f602613e0ad50c6f1f5c6bc07afd1e56f807386a7e3e366998953a7c354617e6	COMMENT ON TRANSFORM FOR INT ARRAY [ 1 ] LANGUAGE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3041	7f775fa064f750e31784df58656ee770fe65bea127009353a62f0f3b6fdb4a08	COMMENT ON TRANSFORM FOR SETOF INT ARRAY [ 1 ] LANGUAGE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3042	9d4db2f3338ec39c0288ca4fa1295ff6b7a74a163417b4599462efdd6026cebc	COMMENT ON TRANSFORM FOR INT ARRAY LANGUAGE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3043	ff4f1c16d0143cbfb8779404d33657798fa7cbf11312c06c0512ef551b0188ca	COMMENT ON TRANSFORM FOR SETOF INT ARRAY LANGUAGE witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3044	eaf5a0ad1dc7cbe43296458a47dba5f075aefb6fa0c2e113615d6dc1bd13a3d4	COMMENT ON TRANSFORM FOR INT LANGUAGE witness_1 IS 'value_1'
+object-address-prerequisites	object_address.catalog	3045	ad4bc1d947a3bd3c1821fe90ca48b6465b78c0aa7a531fe29d7d9db20f062fde	COMMENT ON OPERATOR CLASS witness_1 . witness_1 USING witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3046	57138c3f6dec8eda388b73550e853a938e436ba6f973c0cd2f4fff28402634f0	COMMENT ON OPERATOR CLASS witness_1 USING witness_1 IS 'value_1'
+object-address-prerequisites	object_address.catalog	3047	a8b456086aa914cec4f8dba5d350d02e13aaaf22b40404881fc37b59b9098ae3	COMMENT ON OPERATOR FAMILY witness_1 . witness_1 USING witness_1 IS NULL
+object-address-prerequisites	object_address.catalog	3048	db6558dae2ec4ab02067a8e1b8e69692ca186b0f11a15639f3c954a47027a19a	COMMENT ON OPERATOR FAMILY witness_1 USING witness_1 IS 'value_1'
+object-address-prerequisites	object_address.catalog	3053	40b0cbc38c5bea0f48f52405a610d4ae46df09111cb2ffcb50c9663c9793f916	COMMENT ON CAST ( SETOF INT AS INT ) IS NULL
+object-address-prerequisites	object_address.catalog	3054	49299ff164b271c8f23fdb165b7380ee36d609d8ff0b1f4c68d4cbb114857a98	COMMENT ON CAST ( INT ARRAY [ 1 ] AS INT ) IS NULL
+object-address-prerequisites	object_address.catalog	3055	18fc0b85cf108d875dd0e1d789df85ed9ad5ab70040b4d8d23d5a03a12709841	COMMENT ON CAST ( SETOF INT ARRAY [ 1 ] AS INT ) IS NULL
+object-address-prerequisites	object_address.catalog	3056	4d6de58aa365298736becaa0bb9017ac296fe77d50b701025e231d417479c538	COMMENT ON CAST ( INT ARRAY AS INT ) IS NULL
+object-address-prerequisites	object_address.catalog	3057	5c8c9e7f9b77c44a3fb99311bfecc52d2811d158b20f72a64ab20b401be5de08	COMMENT ON CAST ( SETOF INT ARRAY AS INT ) IS NULL
+object-address-prerequisites	object_address.catalog	3058	ccae1edb6d8d64e26b246aa0de521bed636ff06298bd1464cd51b4d276fa9d42	COMMENT ON CAST ( INT AS SETOF INT ) IS NULL
+object-address-prerequisites	object_address.catalog	3059	0435d8a26057ac7d68cf50f0a55f557f3ce05894ab17ad4a333fafea4bdd9f53	COMMENT ON CAST ( INT AS INT ARRAY [ 1 ] ) IS NULL
+object-address-prerequisites	object_address.catalog	3060	42f577a89a41fbf5ec262a83a215311869c55312657395b1188a191daa6fbe45	COMMENT ON CAST ( INT AS SETOF INT ARRAY [ 1 ] ) IS NULL
+object-address-prerequisites	object_address.catalog	3061	160542eaa11aa2aa700fa7522951fbe01d5558052c00436c7b709cc30c990c99	COMMENT ON CAST ( INT AS INT ARRAY ) IS NULL
+object-address-prerequisites	object_address.catalog	3062	ff28ee4e2a5d57ebfff724a24de31ade87ffe01a7b526199ddc64dd4613cd803	COMMENT ON CAST ( INT AS SETOF INT ARRAY ) IS NULL
+object-address-prerequisites	object_address.catalog	3063	cae9913d5c9c70a9a8692ead921053ffed2cb65385b1865a8c7dc36b264d1c55	COMMENT ON CAST ( INT AS INT ) IS 'value_1'
+object-owner-prerequisites	object_owner.catalog	200	0ac9901a737af156a85547d64ab62365fa10a094e0efd12b1da0728aaa1d7206	ALTER AGGREGATE witness_1 ( * ) OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	203	1710b8a863ac6978f2a1019823a52e2ead6890ca0ceacaa68d44a6076b852d37	ALTER DOMAIN witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	208	246cdb79daedf4859118cea5003fc17604931105e4505786e96712994dd3fe57	ALTER OPERATOR CLASS witness_1 USING witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	209	99ad3280b2a2aa8e0f502ef7c8ae41969dd23fff8fe4e43faec56e929b66488a	ALTER OPERATOR FAMILY witness_1 USING witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	213	4fe2f023e4289fa949fafa5dd9b78ece671087fcd4d495ebb71a9ca73f2f1de8	ALTER TYPE witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4445	22d73c244dd135f59f8956cee3cf3677cf2fab4704198dd05ef820b4d08f4f2b	ALTER AGGREGATE witness_1 ( * ) OWNER TO witness_1
+object-owner-prerequisites	object_owner.catalog	4446	4efb3a060cd2f551e35c0d5143ca2d2ba56e0dcc59a8879be5668928675a0ef6	ALTER AGGREGATE witness_1 ( * ) OWNER TO CURRENT_USER
+object-owner-prerequisites	object_owner.catalog	4447	2e8f713c46f51450a510693c647bfafdb5a329af77e4eb9b777bd967f4a8e140	ALTER AGGREGATE witness_1 ( * ) OWNER TO SESSION_USER
+object-owner-prerequisites	object_owner.catalog	4448	7905e9cc6cf3cf6f25e2b2268b43014d07b48313e5567fc960e11e3595cd833a	ALTER COLLATION witness_1 . witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4452	9fcc7efd650ebede65ccc8544c59b1cd5524cc41ef4d2477b316c42d20137bf1	ALTER CONVERSION witness_1 . witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4459	06b344434d01c2da801b5ddc8cfc86fc1da81485bc1166273ffd82bae2f55ef3	ALTER DOMAIN witness_1 . witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4460	750f53e76481c73945bb62d858847ae20b4776eed28de48f6671c99a74f4edcc	ALTER DOMAIN witness_1 OWNER TO witness_1
+object-owner-prerequisites	object_owner.catalog	4461	7abea7fb4b41a1183c1991fa70009be0a64c17d74af9862ce52e534a496e91c6	ALTER DOMAIN witness_1 OWNER TO CURRENT_USER
+object-owner-prerequisites	object_owner.catalog	4462	8d9fc9e46fc0d248750b1744afc3004fe4f33b0d30120125e274fac02827b9a4	ALTER DOMAIN witness_1 OWNER TO SESSION_USER
+object-owner-prerequisites	object_owner.catalog	4482	674cfe9b1ba1f59c52b83513816f38eed32481215433c6a68d110dcfa03789c0	ALTER OPERATOR CLASS witness_1 . witness_1 USING witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4483	41b4b5e8ce7f280011f2083fe102f6e09187beb9845da347b1f9fdd0cfe751a4	ALTER OPERATOR CLASS witness_1 USING witness_1 OWNER TO witness_1
+object-owner-prerequisites	object_owner.catalog	4484	08799044000612129bf30fd9e0ff4ca3ff19db0cb4b78f625fe7dd5186c47a9a	ALTER OPERATOR CLASS witness_1 USING witness_1 OWNER TO CURRENT_USER
+object-owner-prerequisites	object_owner.catalog	4485	dc82840f35fb3ee2d8a8176ea50f746c1ccc60fd059d9c1d075cda945fe5c1b9	ALTER OPERATOR CLASS witness_1 USING witness_1 OWNER TO SESSION_USER
+object-owner-prerequisites	object_owner.catalog	4486	86bfc5d87ea92f8543840ea752be550a4a1f63248f33fc5bf96c4987fed4a16f	ALTER OPERATOR FAMILY witness_1 . witness_1 USING witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4487	d0e181ac0f759a596b83966977fec99b1e9898b70abf2b14698922bc42b960cf	ALTER OPERATOR FAMILY witness_1 USING witness_1 OWNER TO witness_1
+object-owner-prerequisites	object_owner.catalog	4488	0f14a73c0eec9e4a66887839bda18459c97b6f445609334f3e295f124da00427	ALTER OPERATOR FAMILY witness_1 USING witness_1 OWNER TO CURRENT_USER
+object-owner-prerequisites	object_owner.catalog	4489	de7a879e35dac2b944411cc9cf8b8667245255b3ad1ad7598cc65c86f2198347	ALTER OPERATOR FAMILY witness_1 USING witness_1 OWNER TO SESSION_USER
+object-owner-prerequisites	object_owner.catalog	4505	8f1cac3b3240076a47e4399dd1b11bf058347ed5c6206a449c7e3b2774254f71	ALTER TYPE witness_1 . witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4506	dcca2f4e2209880600a3ee902e4741f6bb9d6082e8f71b77fb84ae913da236b4	ALTER TYPE witness_1 OWNER TO witness_1
+object-owner-prerequisites	object_owner.catalog	4507	d1fea86699f580eabff5fed4a6e3a3430d586906d5fc56834381e01088f64be2	ALTER TYPE witness_1 OWNER TO CURRENT_USER
+object-owner-prerequisites	object_owner.catalog	4508	dba9820e1a38576323e0cd4594daf49dbd9b30a0ee29dd58b43790f92c96d6a6	ALTER TYPE witness_1 OWNER TO SESSION_USER
+object-owner-prerequisites	object_owner.catalog	4512	bcd2a3b5c431e52c37edead760f291b075b46f474b00f8b4a1d6222ebd3e1a93	ALTER STATISTICS witness_1 . witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4516	5f34e94d547abde184a5cec35f03370f7ec7bbc35503eeefbeb557ea9ebf729a	ALTER TEXT SEARCH DICTIONARY witness_1 . witness_1 OWNER TO CURRENT_ROLE
+object-owner-prerequisites	object_owner.catalog	4520	13fbd675cebc29e54e58e7d765d4339b216c2f8c2b6f5469ecfe05b1fa8f7332	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 OWNER TO CURRENT_ROLE
+operator-drop-prerequisites	operator_object.catalog	4094	ba9a2617d58dbdcc5b6b16929bf60002fd5430af1130c1c8ac21555c8bda0e55	DROP AGGREGATE IF EXISTS witness_1 ( * ) , witness_1 ( * )
+procedure-call-prerequisites	call_environment	48	40c41b0e790d0c4a5a39db2846779ae55abc8ef19a81984dcff600ea34eb0bc1	CALL witness_1 ( )
+procedure-call-prerequisites	call_environment	13732	01884d6ff42371e75cca7350723cd8cb0c0ce626668fe0b29feb4bbdc6bffa61	CALL witness_1 ( 1.25 )
+procedure-call-prerequisites	call_environment	13797	12f35de8154f1668e1323d8a42da3d9d34f460b52d5cdeae58eb9738c5d50744	CALL witness_1 ( witness_1 := 1.25 )
+procedure-call-prerequisites	call_environment	13862	db5f09b5a02ca998a5d57a1d421cc1ca37f377edfd7bb00d46e546ecca57eb4f	CALL witness_1 ( witness_1 => 1.25 )
+role-resolution	role.catalog	249	41d422e9211c8553601b917d7ea4201a9d270a5501158fcafdfa0409ad69af83	ALTER ROLE ALL SET NAMES
+role-resolution	role.catalog	251	5e4cbe5b39c3ee962447282e9477403f06d2fee0bea57a6845a1ec00b0e9eb8c	ALTER USER ALL SET NAMES
+role-resolution	role.catalog	526	4609141f6dc66c12f56189af3c94e41141f47bd71dd0b322f26a8b97c0e50a1d	ALTER ROLE CURRENT_ROLE IN DATABASE witness_1 SET NAMES
+role-resolution	role.catalog	527	b758ed35fef0a100f14f50d92afdd766af7afd71c7b14d389f53c2b9030a327d	ALTER ROLE witness_1 SET NAMES
+role-resolution	role.catalog	529	8e216d82516ce1095d286c822e70fd67b7c67e0e2f6d5fab6db168f7144e7a01	ALTER ROLE SESSION_USER SET NAMES
+role-resolution	role.catalog	531	0eaf14e41747b8855266da5c8ff2869c5668d551983aed7d6803868d397f2221	ALTER ROLE ALL IN DATABASE witness_1 SET NAMES
+role-resolution	role.catalog	533	8eb425a21384c07baa9c0f55536e725c11bfbc3ce65726ecce5fbcfbbfed02f8	ALTER USER witness_1 SET NAMES
+role-resolution	role.catalog	535	91d222f18f00c64beaf5f18205b4924cd0597694c71e8d80b1a4eb91e3b02054	ALTER USER SESSION_USER SET NAMES
+role-resolution	role.catalog	536	dc2d468ac30227e006524b6c7b0838f424824fa69b30396a50564246e1d72525	ALTER USER CURRENT_ROLE IN DATABASE witness_1 SET NAMES
+role-resolution	role.catalog	538	99f1eee17b51d4109426dac9f48975087a1299f873bbc1603b2a1edc5a80d2d6	ALTER USER ALL IN DATABASE witness_1 SET NAMES
+role-resolution	role.catalog	547	c7a54613744aee9ddd91ba1d7ff0492c69d2adad6a6fdaffc3fe45e274c91795	ALTER GROUP witness_1 ADD USER CURRENT_ROLE
+role-resolution	role.catalog	549	f4851ad5a638e9aed747c883d5e84223aa3d09da2bb2d6581626d05d69140503	ALTER GROUP SESSION_USER ADD USER CURRENT_ROLE
+role-resolution	role.catalog	550	55f01b1f39a3d44fc7f2a9fb59940f19c9ab84737cfe0653b9aab2595391fe92	ALTER GROUP CURRENT_ROLE DROP USER CURRENT_ROLE
+role-resolution	role.catalog	3270	c425772532633590aee958ec9649740fcd23cdb70f3f7ac7f0d4909e3894b936	GRANT SELECT , SELECT TO CURRENT_ROLE
+role-resolution	role.catalog	3271	54d82d1b918d7a2a371cd0bc7bbd6654053615559401a688dff4392cdd9df15c	GRANT SELECT , SELECT , SELECT TO CURRENT_ROLE
+role-resolution	role.catalog	3272	0fded753700747563b2d6ab7bb3a95d76bb34a4fb5a9c9daa79b10bfca14168b	GRANT SELECT , REFERENCES TO CURRENT_ROLE
+role-resolution	role.catalog	3273	585f2e6e5d3daf92b058d71539d6094dff2172b86635cc1b68eb5bec18d89909	GRANT SELECT , CREATE TO CURRENT_ROLE
+role-resolution	role.catalog	3274	a9807459c5d4886dde23537ec6d1050e2a8876507334260cbe98bd59fbd37270	GRANT SELECT , ALTER SYSTEM TO CURRENT_ROLE
+role-resolution	role.catalog	3275	e2a54790670873e59fa78eefb454933843d0a03e11e94268b44f198358beef4f	GRANT SELECT , witness_1 TO CURRENT_ROLE
+role-resolution	role.catalog	3319	69f2cd711f42951a1acfeb94495b174b9cb228b73251e9f7c5778e7272a9c17a	GRANT SELECT TO CURRENT_ROLE , CURRENT_ROLE
+role-resolution	role.catalog	3325	6bd2fc657fed9dd7d97418b166b7ad92e0af5d724ae4279a50d7a2d22ae4556e	REVOKE SELECT , SELECT FROM CURRENT_ROLE
+role-resolution	role.catalog	3326	b688e4ecab0bda0d01272b1a2daa81bbafbc492417dfa05413dc5a189bdbf0ce	REVOKE SELECT FROM CURRENT_ROLE , CURRENT_ROLE
+routine-drop-prerequisites	routine_drop.catalog	3549	edf709399c9af4d45f910910b56da5e14b65083d18de57f0feb0531b532e7a92	DROP FUNCTION AUTHORIZATION , AUTHORIZATION
+routine-drop-prerequisites	routine_drop.catalog	3550	76900c67f8e6d17e60e4c15488414b9cd5b9ad8fb3f3e2570b6d640e6329d8e1	DROP FUNCTION AUTHORIZATION , AUTHORIZATION , AUTHORIZATION
+routine-drop-prerequisites	routine_drop.catalog	3559	097b6dda73bb55f11a70d43108f306f4021ea03be96af297e3eef48a87c1465a	DROP FUNCTION CURRENT_SCHEMA
+routine-drop-prerequisites	routine_drop.catalog	3567	69ff38d19c910d3dd08c254e7e86b173caf82a27da7d7741c0c7b578b8e0f0b4	DROP FUNCTION LEFT
+routine-drop-prerequisites	routine_drop.catalog	3568	dc55a8a6e0e0dcc1410d309ffae34aba7684734e773c3558e8b86c044470d005	DROP FUNCTION LIKE
+routine-drop-prerequisites	routine_drop.catalog	3572	2e63ae5e5b76bed8a20aa29530777d33976080bc5d0297d9efb353296ceabca8	DROP FUNCTION OVERLAPS
+routine-drop-prerequisites	routine_drop.catalog	3573	7910e58b4b992effe758a921560753f7f5256e3d789194f4f6452be74cf9d7a5	DROP FUNCTION RIGHT
+routine-drop-prerequisites	routine_drop.catalog	4077	6b17eb7f4a0a08f5c06a406a72c234ee5244b50c1068e21fa079591062cc1cc3	DROP FUNCTION IF EXISTS AUTHORIZATION , AUTHORIZATION
+routine-drop-prerequisites	routine_drop.catalog	4080	c47b46293f790e1daddd929888351ab1ef95e6ee7846b04c035eb746e2963537	DROP PROCEDURE AUTHORIZATION , AUTHORIZATION
+routine-drop-prerequisites	routine_drop.catalog	4083	90ac74eaa668eb70a86b946c1b3661b277b1c4d65dded7bce40ccc8b5e9018c1	DROP PROCEDURE IF EXISTS AUTHORIZATION , AUTHORIZATION
+routine-drop-prerequisites	routine_drop.catalog	4086	24979a863c19a66ff10eb1fe2b0a442ac5338fb33ce1d3819cb9808b487242b9	DROP ROUTINE AUTHORIZATION , AUTHORIZATION
+routine-drop-prerequisites	routine_drop.catalog	4089	3e731997f3e916cf69c81e80a1f45fa2d7ac7f47c6f63c0c83873f41fba4a5df	DROP ROUTINE IF EXISTS AUTHORIZATION , AUTHORIZATION
+security-label-prerequisites	security_label.catalog	439	2b91511fc829dab39c2014419aade9a9041fd26cbcb22abdd1dbd0226f7423e3	SECURITY LABEL ON DATABASE witness_1 IS NULL
+security-label-prerequisites	security_label.catalog	440	b19ba93f801f5f2a728f220c6b72a01f47df1730d3f81870cc944220b494b686	SECURITY LABEL ON TYPE INT IS NULL
+security-label-prerequisites	security_label.catalog	441	933bc2eeb3ee974123d3165903544aba2d1ba07ff5a56ec34149f5780953cec6	SECURITY LABEL ON DOMAIN INT IS NULL
+security-label-prerequisites	security_label.catalog	442	768d872019776a8a734ac0d7ca4ded37787a5c4bf0bfd7322224fb0044c8d39d	SECURITY LABEL ON AGGREGATE witness_1 ( * ) IS NULL
+security-label-prerequisites	security_label.catalog	443	cc2bb37d2d85a49e74b6fba0050698e9f90157fa48427cda111e4c7548fc0c22	SECURITY LABEL ON FUNCTION AUTHORIZATION IS NULL
+security-label-prerequisites	security_label.catalog	445	4ef8f6f7a9ae0a87fd6466c27530bd9138c0e4000815f625ee6ed7b7a832fce9	SECURITY LABEL ON PROCEDURE AUTHORIZATION IS NULL
+security-label-prerequisites	security_label.catalog	446	39490f3a23e316c813ca55a319db93321e3616c8a6b9e2815396a784f59ba339	SECURITY LABEL ON ROUTINE AUTHORIZATION IS NULL
+security-label-prerequisites	security_label.catalog	3082	7f1d4627f6afbb5b5a9100daf269e045f2fc93d2e7e3d158c66ab4b253d73fc4	SECURITY LABEL FOR witness_1 ON DATABASE witness_1 IS NULL
+security-label-prerequisites	security_label.catalog	3086	8a09838746ff377b33a942f77a5e7d3f763680778f5709a239ec127bfadd40c5	SECURITY LABEL ON TABLESPACE witness_1 IS NULL
+security-label-prerequisites	security_label.catalog	3087	d08b6f605db1cab197c6d721cf01ab6dd985a26a21321eeeedd216851dc8a807	SECURITY LABEL ON DATABASE witness_1 IS 'value_1'
+security-label-prerequisites	security_label.catalog	3088	d7e39d06c121ef72ec6d7d63e19ff5aa35cbd886ddc84f3841e5d36156ebd2bf	SECURITY LABEL FOR witness_1 ON TYPE INT IS NULL
+security-label-prerequisites	security_label.catalog	3089	000255a04817770728eeafa77eb388a0e4cf5f568828bbda8e6077e6073f91e5	SECURITY LABEL ON TYPE SETOF INT IS NULL
+security-label-prerequisites	security_label.catalog	3090	8149fd0bba9e59450e1aadcd02e7cfeb185f1111254691d4382d8337e39037af	SECURITY LABEL ON TYPE INT ARRAY [ 1 ] IS NULL
+security-label-prerequisites	security_label.catalog	3091	f7106c739442226949a0a1d09e6f7e0bdf116674600b3f25a4aff6547f0a9f18	SECURITY LABEL ON TYPE SETOF INT ARRAY [ 1 ] IS NULL
+security-label-prerequisites	security_label.catalog	3092	687448e487d7295a8b3cdbbb27be56ac9d815a418c7e695dae59db6182469b1b	SECURITY LABEL ON TYPE INT ARRAY IS NULL
+security-label-prerequisites	security_label.catalog	3093	2f5c50c11df69e388cfcda4ecba990bdceebcf9867f65087b74446d351f0edb7	SECURITY LABEL ON TYPE SETOF INT ARRAY IS NULL
+security-label-prerequisites	security_label.catalog	3094	fb2d51f07b34c6055443c7bda0a66fe841dc45be4a0f637eb9cb9083249abd8e	SECURITY LABEL ON TYPE INT IS 'value_1'
+security-label-prerequisites	security_label.catalog	3095	2f8d4ff3a3ae3de08b23ce2bcdca124e378eebbaa1f9a4d2567172d25bf2588b	SECURITY LABEL FOR witness_1 ON DOMAIN INT IS NULL
+security-label-prerequisites	security_label.catalog	3096	9a9671c03d78e19dd91de687ba638f2f8dd031982e65934212bb395fcf428d32	SECURITY LABEL ON DOMAIN SETOF INT IS NULL
+security-label-prerequisites	security_label.catalog	3101	07b05e33c45bd83802eb7035fe63e4e5dfcfd0e2fed257d3ea3064d696601770	SECURITY LABEL ON DOMAIN INT IS 'value_1'
+security-label-prerequisites	security_label.catalog	3102	0c7ff89f6046565d09e97f817fce01999cc51844d364af65e1d6a101ef5f3c3e	SECURITY LABEL FOR witness_1 ON AGGREGATE witness_1 ( * ) IS NULL
+security-label-prerequisites	security_label.catalog	3103	6ddf277685dae24bb866f2e05e552c426c385a47c94aea110e1e8fd295483db0	SECURITY LABEL ON AGGREGATE witness_1 ( * ) IS 'value_1'
+security-label-prerequisites	security_label.catalog	3104	4b6c90e8db54032ac6f7b0940064fe46c02323ab5c307583cf2fb36431c1aa30	SECURITY LABEL FOR witness_1 ON FUNCTION AUTHORIZATION IS NULL
+security-label-prerequisites	security_label.catalog	3106	f34850b45f147521eeebc73fe90ae3c41eca583eca9222b4836fd4cdebd8d2a2	SECURITY LABEL ON FUNCTION witness_1 IS NULL
+security-label-prerequisites	security_label.catalog	3108	1b90766cfa506d3e1da3ddfed8c24534e16e152eb1c31a0ef6de5fc9c2e16ada	SECURITY LABEL ON FUNCTION AUTHORIZATION IS 'value_1'
+security-label-prerequisites	security_label.catalog	3112	8ec6c2e8b114bf48e6a199a3acdd5b16c1192a94207ff03b867ff11668fe8c33	SECURITY LABEL ON LARGE OBJECT 1 IS NULL
+security-label-prerequisites	security_label.catalog	3114	4ef2a1b72571ce75ec48ddc1cfe90d3dba6e02eb40e06c31791bb1e5b0630817	SECURITY LABEL FOR witness_1 ON PROCEDURE AUTHORIZATION IS NULL
+security-label-prerequisites	security_label.catalog	3115	d4e8d38675d020fc327961f4733401f81aa550516d1f8c6f97f2200474f361af	SECURITY LABEL ON PROCEDURE witness_1 ( ) IS NULL
+security-label-prerequisites	security_label.catalog	3116	89203debef6aef88c0a218a27cebdaadee51a859c3ed0ef8edb53793eacd4aa3	SECURITY LABEL ON PROCEDURE witness_1 IS NULL
+security-label-prerequisites	security_label.catalog	3118	b25afcd7ab54230a037a427dcbc0f1b721772e06b10c6972f5f1aec683b91986	SECURITY LABEL ON PROCEDURE AUTHORIZATION IS 'value_1'
+security-label-prerequisites	security_label.catalog	3119	82dde833d862ddafd1ce26336796b221494cc309d456946770fba21f9cdc3a3d	SECURITY LABEL FOR witness_1 ON ROUTINE AUTHORIZATION IS NULL
+security-label-prerequisites	security_label.catalog	3120	36bdbae14585cbb09bf42f38c553547d3158704161ac6a4f11c1a70afcb483a6	SECURITY LABEL ON ROUTINE witness_1 ( ) IS NULL
+security-label-prerequisites	security_label.catalog	3121	1d1023897ea3712d1fe39b1bfb60be07125726e9e55c19d8812668909a53f8ee	SECURITY LABEL ON ROUTINE witness_1 IS NULL
+security-label-prerequisites	security_label.catalog	3123	3ef7969f12043427d838152c14d0b94dcb0adf9acfc9acb731d7e065564d9c87	SECURITY LABEL ON ROUTINE AUTHORIZATION IS 'value_1'
+session-setting-prerequisites	guc_all	135	7e59df0d742057544fee83804a576779c39e088d2561bb3b6ff9e61337b60db7	RESET ALL
+table-prerequisites	ddl_shape	314	32c0cd5851859fdb5440d30446ee30cdf432cc26e2a7496dcfa8801882c42668	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1269	76f3b63dd71100b0ff2fa4f68bd6588fb0a4a6b7030259b95c00ef48a4db7534	CREATE TEMPORARY TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1270	230751387a947eaa34a5c1d7be3b8fa76b723cc2af988140c2cb7cb7f0eb51c2	CREATE TEMP TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1271	44c1a6a9b8b2b76f0dee490dae6c121a29d80cdee363fa78720ab4c4be720340	CREATE LOCAL TEMPORARY TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1272	e79fd0961d0de18897f58a3ef07489078dc1645f5a4d230c744308f52684d040	CREATE LOCAL TEMP TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1273	3f0f8d92373b63050087e69dbc299aa795aed2f45983487d147f577298827f6f	CREATE GLOBAL TEMPORARY TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1274	d46ed012dc8f3f7de0d3234d59702fb395e1786fc803d05e873249f65768a3c2	CREATE GLOBAL TEMP TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1275	e24328f92169be659cb110d11fa62c3438fb5259115afd2c8397b42191907d6e	CREATE UNLOGGED TABLE IF NOT EXISTS witness_1 ( )
+table-prerequisites	ddl_shape	1277	597aac84ba028acaf97b02ffe89d1f64fd3bafc730efc877a6a21fbef6e0a118	CREATE TABLE IF NOT EXISTS witness_1 ( LIKE witness_1 )
+table-prerequisites	ddl_shape	1278	48c4baa7c5fed49dbd87d3a22dc53ca27eb4741edb763eff24d95cf9a2d47f6a	CREATE TABLE IF NOT EXISTS witness_1 ( ) INHERITS ( witness_1 )
+table-prerequisites	ddl_shape	1280	6c18f495feafcf8912980a40c9a4d333d32ad2db94e07348a223ed8af00b0cc1	CREATE TABLE IF NOT EXISTS witness_1 ( ) USING witness_1
+table-prerequisites	ddl_shape	1281	1f40d61052d488b108074eab4e02cc7a1071cfbab26f8621f6d06612e84f3dec	CREATE TABLE IF NOT EXISTS witness_1 ( ) WITH ( witness_1 )
+table-prerequisites	ddl_shape	1282	7044ee10166a0c60acc50d1a0cbe7618cb109253b4b07422d88dc202d794721b	CREATE TABLE IF NOT EXISTS witness_1 ( ) WITHOUT OIDS
+table-prerequisites	ddl_shape	1286	c38832166186a7a358ca05c5c1e0e0a3380b39bdfe168e57f6d6d33c822c06e0	CREATE TABLE IF NOT EXISTS witness_1 ( ) TABLESPACE witness_1
+table-prerequisites	ddl_shape	1317	d1e0168df794d09bd9c79902537cb448a3eb4994e0c3311ac849ff32386f563d	CREATE TABLE IF NOT EXISTS witness_1 OF witness_1 WITH ( witness_1 )
+table-prerequisites	ddl_shape	1341	de2fe1b222fcbe38154dedec6330f1cddc58b6c56b9e176dd457fe00f262c0a9	CREATE TEMPORARY TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1342	21472937f3f6fee6266774cd7e21cadadaf66d0fcbd2b04c8e7611b56b9783a5	CREATE TEMP TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1343	2e3e9c8117d367569b37d94cf73a9542d8da45685a0f93badf76a46542b8b5ef	CREATE LOCAL TEMPORARY TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1344	1fcb7adb4d3ce27bd82f396f01075087229015832c6c60f1f1e2188297686d15	CREATE LOCAL TEMP TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1345	76841fa21afc3d2c28756d28161831ff0974d24ec53332b92204853c1dc83ae8	CREATE GLOBAL TEMPORARY TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1346	5bfb4cacc305457befd23d12fc7541bc349e48f00821048d8be482dd28228910	CREATE GLOBAL TEMP TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1347	4b7a1ce2c20a18d1fa6152a575729fdd156438e19e2e2f7a68c6ebbe1ce8e193	CREATE UNLOGGED TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT
+table-prerequisites	ddl_shape	1350	ddb308b851307e1b90be194d8cbf2350bf4dfe7ae3184bb662e7509b7044d95d	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 ( witness_1 ) DEFAULT
+table-prerequisites	ddl_shape	1352	7419227af5779045cbd01782a03ef87eb0dd3b7ffb7210c137e585b4e2e4b511	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 FOR VALUES IN ( DEFAULT )
+table-prerequisites	ddl_shape	1353	2ef90e0e0d0ececdeddc2011f042b8d2e674125f6a061c71597c65149daa631c	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 FOR VALUES FROM ( DEFAULT ) TO ( DEFAULT )
+table-prerequisites	ddl_shape	1355	bbc5bd05865a2b5114260bbfb390b96952eb5396cb70023f04ee8749f6b3076f	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT USING witness_1
+table-prerequisites	ddl_shape	1356	e8a1cfcff72e16a3d6b9c2a692b8f671336092b05aedcd14616cc4513da87ccd	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT WITH ( witness_1 )
+table-prerequisites	ddl_shape	1357	d01f5d1b8c2582f6ac7d25f99a240cf8aa164d2ddd80b3967c2edb91a5a66d3e	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT WITHOUT OIDS
+table-prerequisites	ddl_shape	1358	78839e4493fb014052e3776b7939013cae9ca898aa456c397067e24d75675c6d	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT ON COMMIT DROP
+table-prerequisites	ddl_shape	1359	ec304e1ce1285717796d5e8872dd84467e9fbcfea4c2b80a249a0f549441fc35	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT ON COMMIT DELETE ROWS
+table-prerequisites	ddl_shape	1360	4e8499b7395d519ede1a2d158f3f1b21ca6c13858bb7ea8fdecd9c9ca3cec139	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT ON COMMIT PRESERVE ROWS
+table-prerequisites	ddl_shape	1361	231f4f6fa23190cbd32276c2eec175d9044d683f32188cf9508a2016251dacaa	CREATE TABLE IF NOT EXISTS witness_1 PARTITION OF witness_1 DEFAULT TABLESPACE witness_1
+text-search-prerequisites	textsearch.catalog	45	1a37030bd37d55a04c42312184054c5cdff2bef7ee4a19add2e196c09697b004	ALTER TEXT SEARCH DICTIONARY witness_1 ( witness_1 )
+text-search-prerequisites	textsearch.catalog	262	93436619559e6808dd9795f35ba1b77ae5d97d0e7c168d0aa29c2e84547f039a	ALTER TEXT SEARCH CONFIGURATION witness_1 ADD MAPPING FOR witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	263	5bb46e470db09944c3225e4c2d7e2bf4737b849065e72313b22c970e6ab2c46d	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	264	4df899d9f095b85f153ed1eab72816b7b7dc483118ecc94ffb4e26cbc9e16d8e	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING REPLACE witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	265	b36103cea0751ae14561735f21ba71ae60fc2266744fb932a0b3b2b1e1671b6f	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 REPLACE witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4793	dfe563464d32746e803b5d2d64e9df83be1e7b03fefb01cdfd179e81d7cb5f4e	ALTER TEXT SEARCH DICTIONARY witness_1 . witness_1 ( witness_1 )
+text-search-prerequisites	textsearch.catalog	4794	e71b110051af9ee71842dbea7411bf1a6fa2823697d189c23c1b37ce2e4addc5	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 ADD MAPPING FOR witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4795	6bfa32a5c0124f7391afdcd1636c501a3e4416752eb2ce145a8ea2b9f5e7aa98	ALTER TEXT SEARCH CONFIGURATION witness_1 ADD MAPPING FOR witness_1 , witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4796	a06f6b49207206126b60cd16aeea7c5503b71810782e1a767211787a8e6c3100	ALTER TEXT SEARCH CONFIGURATION witness_1 ADD MAPPING FOR witness_1 WITH witness_1 , witness_1
+text-search-prerequisites	textsearch.catalog	4797	12343b183c75ea3ca600467729d4cded887f54e59a2c7ae26ea9cad43be60ffe	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 ALTER MAPPING FOR witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4798	3285732a25bc4b7e13a2f38f605764857d2beebd01fc6d67cf837af650710257	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 , witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4799	755556018ce3a1f2c102d1faf2574308c2acbb1b68b59b66fb799e80d1fabf72	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 WITH witness_1 , witness_1
+text-search-prerequisites	textsearch.catalog	4800	1c395de2436e0698577599f53a22f8a94420863bda7114ede4e2d733e344066a	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 ALTER MAPPING REPLACE witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4801	8bf4d828d15fb4d09d73d1a03cf2837bdb06a927cb129a8f76abf607d98f90e0	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING REPLACE witness_1 . witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4802	765a8fe46c9e1a2504e0489f56b31c031144ffcf615d1314d0ee18bc58ea7d86	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING REPLACE witness_1 WITH witness_1 . witness_1
+text-search-prerequisites	textsearch.catalog	4803	45d4ba4eeeb6edc6b944f980ad94f9d1a9453ecbfc0cf6ea5e2a6d98e8143981	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 ALTER MAPPING FOR witness_1 REPLACE witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4804	099ce14e9b79e080a9c039f3c7ced877fbfca51ac990cdfe22c765c5231059dc	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 , witness_1 REPLACE witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4805	792f0ed2eee434c02b3b120ac01460b49624508572707cd66471df76e74ce53d	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 REPLACE witness_1 . witness_1 WITH witness_1
+text-search-prerequisites	textsearch.catalog	4806	56e5f2aee539cf1c730b8ce79f5b664b27f58c44c5f2b9d58e91019fe1a25d8d	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 REPLACE witness_1 WITH witness_1 . witness_1
+text-search-prerequisites	textsearch.catalog	4807	11f288a0f0d7ef32e3864038a16bda9c0d8ef56ce31c7183187c515da2683551	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 DROP MAPPING FOR witness_1
+text-search-prerequisites	textsearch.catalog	4809	a2548c76250af32890c3665104dccf9bd44b66f1f7e1207e471ea964e2ca6039	ALTER TEXT SEARCH CONFIGURATION witness_1 . witness_1 DROP MAPPING IF EXISTS FOR witness_1
+text-search-prerequisites	textsearch.catalog	18225	97f3825b5035024baae3caba4b26d28498e4e20f9f3d3d59354b6843eb9da5b8	ALTER TEXT SEARCH CONFIGURATION witness_1 ADD MAPPING FOR witness_1 WITH TIME
+text-search-prerequisites	textsearch.catalog	18226	d292470d55fa147dcf0524467f016f9c66e1679080d6f48d013b35b944ef89ca	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 WITH TIME
+text-search-prerequisites	textsearch.catalog	18227	886eab1180f99a8310fd785208260c2554ba53569efd9ec0c3a17ac620d4b75d	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING REPLACE witness_1 WITH TIME
+text-search-prerequisites	textsearch.catalog	18228	a5e2b973fed1d037580906065c557a8285c63c87682457e0d216003c8d98ffbf	ALTER TEXT SEARCH CONFIGURATION witness_1 ALTER MAPPING FOR witness_1 REPLACE witness_1 WITH TIME

@@ -1,0 +1,49 @@
+{
+  "binarySha256": "3c687bba3005a627e3476e05c0b2b8924c17d0db5ffaad38248db2faa5755f29",
+  "contexts": 3888,
+  "driverSha256": "6c0bf2127956ab53707a4e771e3f559443155ddd10f9378859e7017a985f7a69",
+  "generatorSha256": "6b2812a0a16194e640114772877f3a7915125571029f6956c005bafc385aa4d4",
+  "inventorySha256": "77a8229701eba2f0da167d156129a1a63728b26fe817cc1a65aceb609f4ae6c0",
+  "marked": 955,
+  "names": 808,
+  "nativeChecks": 7776,
+  "nativeSha256": "46d77a4beaf780b44a01f78a461ec22d0b0cdcf582b7f96582dfac26811c46e0",
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "f26687d9a81bd01000b76584b121e8e59709329dbf29c49732740b9f64b420f5",
+  "priorReportsSha256": "e1fc588fb5192ff88aee681411eb231d594b2819fa6a062c0a93212601c77f2c",
+  "profiles": {
+    "implicit": {
+      "reportsSha256": "e0df6674afb1291c5f6317a47e8453f8e41d41c0a1e8a2ff6221f5e670793234",
+      "transitions": {
+        "resolved": 1927,
+        "retainedDescriptor": 17
+      },
+      "valid": 1944
+    },
+    "publicFirst": {
+      "reportsSha256": "66047f977eaefc2c46e6cd988676d2d997096de7555fa1e7c4116371a659fbbd",
+      "transitions": {
+        "correctedType": 17,
+        "resolved": 1927
+      },
+      "valid": 1944
+    }
+  },
+  "programs": 1944,
+  "serverVersion": 160015,
+  "signatures": 989,
+  "sourcesSha256": "ff9ebaf89bee4475f10553ff586edeb2624fd9ad5a425c302d00429d40f49ee1",
+  "stockRows": 1063,
+  "stockSha256": "f70efe40d7a6aa48971239878e2051010822d129d670601f0722f9436497f303",
+  "syntaxSha256": "97d2691750afc7dca9fb6a8bb9790dbaf1d5c98ab3713716b64181a5b4f5add8",
+  "typedChecks": 7776
+}

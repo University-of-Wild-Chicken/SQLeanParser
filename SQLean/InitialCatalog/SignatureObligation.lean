@@ -74,7 +74,7 @@ def derive? {source r} (blocked : Rejected source r) : Option (Conditional block
     | .error (.sql "42704"), .ok 23, .ok 16 => return .comparison proof missing castTarget result
     | _, _, _ => none
 
-private def describe {source r} {blocked : Rejected source r} (proof : Conditional blocked) : Json :=
+def describe {source r} {blocked : Rejected source r} (proof : Conditional blocked) : Json :=
   let common : List (String × Json) :=
     [("kind","signature"),("stage","signature"),("evidence","declarative-derivation"),
      ("registration",Json.mkObj [("status","invalid"),("sqlstate","42704")]),

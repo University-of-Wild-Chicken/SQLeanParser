@@ -52,6 +52,7 @@ private def accepted : List String := [
   "SELECT DISTINCT ON (id) id, COUNT(*) FILTER (WHERE amount > 1.5) FROM orders GROUP BY id HAVING COUNT(*) > 0 ORDER BY id NULLS LAST",
   "SELECT NULL, NULL::INTEGER, CAST(NULL AS NUMERIC(10,2)), 1.25, .5, 2., 3e2, 4E-3, 5e+2",
   "SELECT -1.5::DOUBLE PRECISION, (+1.25)::NUMERIC, 1.2e-30 / 2.0",
+  "SELECT $0", "SELECT $000::int", "SELECT $0, $1, $0",
   "SELECT $1, $2::TEXT, $1 + 1, $123::BOOLEAN",
   "SELECT ?, ?::TEXT, ? + 1",
   "SELECT ? BETWEEN ? AND ?, ? NOT BETWEEN 1 AND 2",
@@ -114,7 +115,7 @@ private def rejected : List String := [
   "(SELECT id FROM users ORDER BY id) ORDER BY id",
   "SELECT .", "SELECT 1e", "SELECT 1e+", "SELECT 1e-", "SELECT 1.2.3",
   "SELECT 1abc", "SELECT 1e2x", "SELECT .e2", "SELECT 1..2", "SELECT 1e2.0",
-  "SELECT $0", "SELECT $", "SELECT $-1", "SELECT $1name", "SELECT ?, $1", "SELECT $1, ?",
+  "SELECT $0x", "SELECT $0_1", "SELECT $", "SELECT $-1", "SELECT $1name", "SELECT ?, $1", "SELECT $1, ?",
   "SELECT 1 BETWEEN 0 AND", "SELECT 1 BETWEEN AND 2",
   "SELECT 1 NOT = 2", "SELECT 1 = 2 = 3", "SELECT 1 FILTER (WHERE TRUE)",
   "SELECT (COUNT(*)) FILTER (WHERE TRUE)", "SELECT COUNT(DISTINCT *)",
@@ -199,12 +200,14 @@ def advancedParsingTests : IO Nat := do
   match pg with
   | .query {body := .select {items := [.expression (.parameter (.numbered 1)) _, _, .expression (.between (.parameter (.numbered 2)) _ _ _) _], ..}, ..} => pure ()
   | _ => throw (IO.userError "anonymous parameter identity was not preserved")
-  match Advanced.parse "SELECT 1;\n$0" with
+  exprShape "$000" (.parameter (.numbered 0))
+  expectError "SQLite variable zero" (Advanced.parseSQLiteQuery "SELECT ?0")
+  match Advanced.parse "SELECT 1;\n$" with
   | .error e => SQLean.Tests.assert (e.position.line == 2 && e.position.column == 1) "parameter diagnostic lost source position"
-  | .ok _ => throw (IO.userError "invalid zero parameter accepted")
+  | .ok _ => throw (IO.userError "incomplete parameter accepted")
   match Advanced.parse "SELECT 1;\n  1e+" with
   | .error e => SQLean.Tests.assert (e.position.line == 2 && e.position.column == 3) "numeric diagnostic lost source position"
   | .ok _ => throw (IO.userError "malformed numeric exponent accepted")
-  pure (accepted.length * 2 + rejected.length + paginationAccepted.length * 2 + 28)
+  pure (accepted.length * 2 + rejected.length + paginationAccepted.length * 2 + 30)
 
 end SQLean.Tests

@@ -1,0 +1,125 @@
+{
+  "afterParserSha256": "9630a853f71fe3924fdc8bd918e70efd9f2b0226dcac2317415dd6fb6350872b",
+  "beforeParserSha256": "1bc6ca22c0af9a54fad13ab01713e7379582b7e69df2b5260d3502e379254c7a",
+  "checks": {
+    "partial_moves": {
+      "after": {
+        "invalid": 1290,
+        "unsupported": 138,
+        "valid": 42
+      },
+      "baselineObservations": [
+        "Resolved 1,133 previous deferrals. Corrected the aggregate SQLSTATE in five projections.",
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 1,290 refused and 138 deferred."
+      ],
+      "before": {
+        "invalid": 199,
+        "unsupported": 1271,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 1,290 refused and 138 deferred."
+      ],
+      "correctedSqlstate": {
+        "from": "3F000",
+        "projections": 5,
+        "to": "42704"
+      },
+      "resolved": 1133,
+      "script": "scripts/check_partial_moves_cli.py",
+      "scriptSha256": "6307e6bf331a3a9b23ddb4c358f91d4bd1181ffd6c27c8c310f2c492c18e36f1"
+    },
+    "plpgsql_domain_choices": {
+      "after": {
+        "invalid": 213,
+        "unsupported": 0,
+        "valid": 342
+      },
+      "baselineObservations": [
+        "PL/pgSQL domain choices {('direct', '00000'): 250, ('direct', '23514'): 147, ('helper', '00000'): 83, ('helper', '23514'): 53, ('direct', '22003'): 2} inline {'23514': 11, '00000': 9} guards 12"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 555,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL domain choices {('direct', '00000'): 250, ('direct', '23514'): 147, ('helper', '00000'): 83, ('helper', '23514'): 53, ('direct', '22003'): 2} inline {'23514': 11, '00000': 9} guards 12"
+      ],
+      "outcomes": {
+        "00000": 342,
+        "22003": 2,
+        "23514": 211
+      },
+      "resolved": 555,
+      "script": "scripts/check_plpgsql_domain_choices_cli.py",
+      "scriptSha256": "f0fff3c44d8d48a5941dfd8d5f74601bbc664fb7cc7f41b65b49a25dd4c092b9"
+    },
+    "polymorphic_literals": {
+      "after": {
+        "invalid": 10,
+        "unsupported": 0,
+        "valid": 71
+      },
+      "baselineObservations": [
+        "Vendored calls with scalar and array literals Counter({('plpgsql', 'deferred'): 16, ('sql', 'deferred'): 6})",
+        "Polymorphic calls with scalar and array literals Counter({'deferred': 59})"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 81,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Vendored calls with scalar and array literals Counter({('plpgsql', '00000'): 14, ('sql', '00000'): 5, ('plpgsql', '42883'): 2, ('sql', '42883'): 1})",
+        "Polymorphic calls with scalar and array literals Counter({'00000': 52, '42883': 6, '42601': 1})"
+      ],
+      "outcomes": {
+        "00000": 71,
+        "42601": 1,
+        "42883": 9
+      },
+      "resolved": 81,
+      "script": "scripts/check_polymorphic_literals_cli.py",
+      "scriptSha256": "893beacd005d9a6301344da0543f4ba205bfe0649d8ff94ddd4efd8a1d30ab40"
+    },
+    "sql_named_projection": {
+      "after": {
+        "invalid": 152,
+        "unsupported": 0,
+        "valid": 96
+      },
+      "baselineObservations": [
+        "SQL projection overloads prior unsupported 248 source/canonical pairs {'42601': 28, '42703': 12, '42P02': 8, '54023': 4, '00000': 96, '42P13': 20, '42883': 36, '42725': 28, '22P02': 4, '22003': 4, '42809': 8}"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 248,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "SQL projection overloads decisions 248 source/canonical pairs {'42601': 28, '42703': 12, '42P02': 8, '54023': 4, '00000': 96, '42P13': 20, '42883': 36, '42725': 28, '22P02': 4, '22003': 4, '42809': 8}"
+      ],
+      "outcomes": {
+        "00000": 96,
+        "22003": 4,
+        "22P02": 4,
+        "42601": 28,
+        "42703": 12,
+        "42725": 28,
+        "42809": 8,
+        "42883": 36,
+        "42P02": 8,
+        "42P13": 20,
+        "54023": 4
+      },
+      "resolved": 248,
+      "script": "scripts/check_sql_named_projection_cli.py",
+      "scriptSha256": "4b8691c3845734142348371d732ac5adc079b276b2b37622197df10f7e1b1bf5"
+    }
+  },
+  "postgresql": "16.15",
+  "resolvedCases": 2017,
+  "scope": "Focused supplied-context tests. Excludes extra boundary controls and the independent upstream declaration totals.",
+  "unit": "One declaration or statement under one test context. Source and canonical forms count once. Inputs may recur across comparisons."
+}

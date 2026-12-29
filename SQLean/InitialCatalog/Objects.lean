@@ -69,6 +69,12 @@ private def tsConfig : List Name :=
    "romanian","russian","serbian","simple","spanish",
    "swedish","tamil","turkish","yiddish"]
 
+def stockConfiguration (name : Name) : Bool := tsConfig.contains name
+
+/-- Creation order of the Snowball dictionary/configuration pairs in initdb.
+The simple configuration predates the language-specific pairs. -/
+def stockLanguages : List Name := tsConfig.filter (· != "simple")
+
 private def tsParser : List Name :=
   ["default"]
 
@@ -145,6 +151,13 @@ private def named (k : LabelNamedKind) (names : List Name) : Lookup Row := do
   | _ => throw .outside
   missing
 
+/-- The initial namespace must not already contain a target when using
+an unqualified name to construct a fresh application object. -/
+def freshName (k : LabelNamedKind) (n : Name) : Bool :=
+  match named k [n] with
+  | .error (.sql code) => code == "42704" || code == "3F000"
+  | _ => false
+
 private def typeTarget (t : DataType) : RoutineTargetType := .named ⟨t,false,false,[]⟩
 private def typeOid (t : RoutineTargetType) := RoutineLookup.inputOid ⟨none,.unspecified,t⟩
 private def typePath (p : List Name) : Lookup Row := do
@@ -188,19 +201,29 @@ private def integerOperatorNames (left : Option Nat) (right : Nat) : Option (Lis
     else if ["<<",">>"].contains n then right == 23
     else true
 
+/-- LookupOperNameTypeNames uses InvalidOid for an absent operand under
+IF EXISTS. An absent left type can still select a prefix operator. It
+cannot suppress an error in the other operand's type modifier. -/
+private def operand (guarded : Bool) (t : Option RoutineTargetType) : Lookup (Option Nat) := do
+  match t.mapM typeOid with
+  | .error (.sql code) =>
+    if guarded && ["3F000","42704"].contains code then return none
+    missing code
+  | r => r
+
 private def op (p : List Name) (left right : Option RoutineTargetType)
     (guarded := false) (dropping := false) : Lookup Row := do
-  let lhs ← left.mapM typeOid
-  let rhs ← right.mapM typeOid
+  let lhs ← operand guarded left
+  let rhs ← operand guarded right
   -- LookupOperName resolves operands before diagnosing an obsolete postfix
   -- spelling. With missing_ok even a postfix lookup returns no operator.
-  let some r := rhs | missing (if guarded then "42883" else "42601")
   -- DeconstructQualifiedName rejects an invalid qualification even
   -- when DROP IF EXISTS could mask an absent schema or operator.
   if p.all TableNamespace.idOK then
     if p.length > 3 then missing "42601"
     if let [db,_,_] := p then
       if db != "postgres" then missing "0A000"
+  let some r := rhs | missing (if guarded then "42883" else "42601")
   -- An absent operator namespace yields an empty candidate list.
   let (ns,n) ← match RoutineLookup.namespaceOf p with
     | .error (.sql "3F000") => missing "42883"
@@ -634,13 +657,16 @@ private def transformFunction (fn : RoutineTarget) (name : Name) : Lookup Unit :
 private def conversions : ConversionDDL → Lookup Row
   | .dropCast g a b _ => removal g (castTarget a b)
   | .dropTransform g t _ _ => removal g (do let _ ← typeOid t; missing "42704")
-  | .createTransform _ t "sql" (some fromFn) (some toFn) => do
-    within ((← typeOid t) == 23)
-    transformFunction fromFn "prsd_lextype"
-    transformFunction toFn "int4recv"
-    return ⟨false,"transform","int4","sql",[]⟩
-  | .createTransform _ t lang .. => do
-    let _ ← typeOid t
+  | .createTransform _ t lang fr toFn => do
+    -- CREATE TRANSFORM rejects a pseudo-type before looking up the
+    -- language. Use the resolved OID, including array companions.
+    let oid ← typeOid t
+    if creationTypes.any (fun ty => ty.oid == oid && !ty.ordinary) then missing "42809"
+    if let ("sql",some fromFn,some target) := (lang,fr,toFn) then
+      within (oid == 23)
+      transformFunction fromFn "prsd_lextype"
+      transformFunction target "int4recv"
+      return ⟨false,"transform","int4","sql",[]⟩
     named .language [lang]
   | .createCast a b method _ => do
     let _ ← typeOid a
@@ -794,7 +820,7 @@ private def dictionary (n : Name) (opts : List DefinitionOption) : Lookup Row :=
 
 /-- Complete initial pg_proc overloads for the default parser and the
 simple dictionary, and lower/upper(text/range/multirange). The transition checks both argument and return OIDs. -/
-private def searchFunctions : List BaseTypeContract.Routine :=
+def searchFunctions : List BaseTypeContract.Routine :=
   [fn 3717 "prsd_start" [2281,23] 2281, fn 3718 "prsd_nexttoken" [2281,2281,2281] 2281,
    fn 3719 "prsd_end" [2281] 2278, fn 3720 "prsd_headline" [2281,2281,3615] 2281,
    fn 3721 "prsd_lextype" [2281] 2281, fn 3725 "dsimple_init" [2281] 2281,
@@ -816,6 +842,8 @@ private def stopLists : List Name :=
   ["danish","dutch","english","finnish","french",
    "german","hungarian","italian","nepali","norwegian",
    "portuguese","russian","spanish","swedish","turkish"]
+
+def stockStopLists : List Name := stopLists
 
 private def verifiedStops : List Name := ["english","french","italian"]
 
@@ -1032,6 +1060,12 @@ private def evaluateCommand : Advanced.Statement → Lookup Row
     named .tsDictionary (path t.schema t.name)
   | .textSearch (.configuration t _) => do
     within t.database.isNone
+    -- ALTER CONFIGURATION resolves its target with missing_ok. Unlike the
+    -- dictionary lookup above it diagnoses the whole missing configuration,
+    -- even when the schema part of its name could not be resolved.
+    if t.schema.any (fun n => unknownSchema n || n == "pg_temp") then
+      within ((path t.schema t.name).all TableNamespace.idOK)
+      missing "42704"
     named .tsConfig (path t.schema t.name)
   | .createCollation cmd => collate cmd
   | .refreshCollation t => do

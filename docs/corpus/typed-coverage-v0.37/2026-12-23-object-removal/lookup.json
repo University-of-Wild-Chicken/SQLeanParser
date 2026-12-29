@@ -1,0 +1,2207 @@
+{
+  "bootstrap": {
+    "actor": "sqlean_test",
+    "counts": {
+      "invalid": 127,
+      "unsupported": 2,
+      "valid": 6
+    },
+    "native": {
+      "00000": 6,
+      "3F000": 4,
+      "42704": 12,
+      "42883": 112,
+      "42P01": 1
+    },
+    "records": [
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"foo\"(\"no_such_schema\".\"no_such_type\");",
+        "diagnostic": null,
+        "original": "call_environment",
+        "sql": "DROP FUNCTION IF EXISTS foo(no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"foo\"(\"no_such_type\");",
+        "diagnostic": null,
+        "original": "call_environment",
+        "sql": "DROP FUNCTION IF EXISTS foo(no_such_type);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"no_such_schema\".\"foo\"();",
+        "diagnostic": null,
+        "original": "call_environment",
+        "sql": "DROP FUNCTION IF EXISTS no_such_schema.foo();",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"test_ambiguous_funcname\";",
+        "diagnostic": null,
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION IF EXISTS test_ambiguous_funcname;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"base_fn_in\"(\"cstring\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION base_fn_in(cstring);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"base_fn_out\"(\"base_type\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION base_fn_out(base_type);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"check_ddl_rewrite\"(\"regclass\", TEXT);",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION check_ddl_rewrite(regclass, text);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"compare_relfilenode_part\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION compare_relfilenode_part;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"create_relfilenode_part\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION create_relfilenode_part;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"customcontsel\"(\"internal\", \"oid\", \"internal\", INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION customcontsel(internal, oid, internal, integer);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dup\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION dup(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dup\"(\"f1\" \"anycompatible\", \"f2\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION dup(f1 anycompatible, f2 anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dup\"(\"f1\" \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION dup(f1 anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"echo_me\"(\"anyenum\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION echo_me(anyenum);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"echo_me\"(\"rainbow\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION echo_me(rainbow);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"ftable_rowcount_trigf\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION ftable_rowcount_trigf;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"func\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION func;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"func_int_custom\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION func_int_custom;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"func_stats\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION func_stats;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest1\"(\"a\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest1(a int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_is_1\"(INTEGER, INTEGER, TEXT), \"functest_is_2\"(INTEGER), \"functest_is_3\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_IS_1(int, int, text), functest_IS_2(int), functest_IS_3(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_is_4a\" CASCADE;",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_IS_4a CASCADE;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_b_1\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_b_1;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_b_2\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_b_2;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"hstore_to_plperl\"(\"val\" \"internal\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION hstore_to_plperl(val internal);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"invert\"(\"x\" \"float8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION invert(x float8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"leakproof\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION leakproof(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"log_rewrite\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION log_rewrite;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"merge_sf_test\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION merge_sf_test;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"myvarcharsend\"(\"myvarchar\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION myvarcharsend(myvarchar);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"op_leak\"(\"record\", \"record\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION op_leak(record, record);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"plperl_to_hstore\"(\"val\" \"internal\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION plperl_to_hstore(val internal);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"priv_testfunc5b\"(\"a\" \"priv_testdomain1\");",
+        "diagnostic": "postgresql.42704",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION priv_testfunc5b(a priv_testdomain1);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"priv_testfunc6b\"(\"b\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION priv_testfunc6b(b int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"priv_testfunc7b\"(\"a\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION priv_testfunc7b(a int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"psql_error\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION psql_error;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"rngfuncb\"(IN \"f1\" INTEGER, INOUT \"f2\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION rngfuncb(in f1 int, inout f2 int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"rngfuncr\"(IN \"f2\" INTEGER, OUT \"f1\" INTEGER, OUT TEXT);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION rngfuncr(in f2 int, out f1 int, out text);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"row_before_insupd_trigfunc\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION row_before_insupd_trigfunc;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"snoop\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION snoop(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1\"(\"hstore\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1(hstore);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1arr\"(\"hstore\"[]);",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1arr(hstore[]);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1list\"(\"hstore\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1list(hstore);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1none\"(\"hstore\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1none(hstore);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_ambiguous_funcname\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_ambiguous_funcname;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_bytea_to_text\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_bytea_to_text;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_encoding\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_encoding;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_mblen_func\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_mblen_func;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_text_to_bytea\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_text_to_bytea;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_text_to_wchars\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_text_to_wchars;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_valid_server_encoding\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_valid_server_encoding;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_wchars_to_text\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_wchars_to_text;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"testns\".\"foo\"();",
+        "diagnostic": "postgresql.3F000",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION testns.foo();",
+        "sqlstate": "3F000",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tf1\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION tf1;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tftest\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION tftest;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tp_ins_data\"(), \"tp_chk_data\"();",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION tp_ins_data(), tp_chk_data();",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unbounded\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION unbounded;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unbounded_syntax_test1a\", \"unbounded_syntax_test1b\", \"unbounded_syntax_test2a\", \"unbounded_syntax_test2b\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION unbounded_syntax_test1a, unbounded_syntax_test1b,\n              unbounded_syntax_test2a, unbounded_syntax_test2b;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"volatile_one\", \"stable_one\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION volatile_one, stable_one;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE IF EXISTS \"test_ambiguous_procname\";",
+        "diagnostic": null,
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE IF EXISTS test_ambiguous_procname;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest1\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest1;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest1s\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest1s;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest2\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest2;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest4a\", \"ptest4c\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest4a, ptest4c;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"test_ambiguous_procname\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE test_ambiguous_procname;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"testns\".\"bar\"();",
+        "diagnostic": "postgresql.3F000",
+        "original": "call_environment",
+        "sql": "DROP PROCEDURE testns.bar();",
+        "sqlstate": "3F000",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP ROUTINE IF EXISTS \"test_ambiguous_procname\";",
+        "diagnostic": null,
+        "original": "routine_drop.catalog",
+        "sql": "DROP ROUTINE IF EXISTS test_ambiguous_procname;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP RULE \"r2\" ON \"pg_description\";",
+        "diagnostic": "postgresql.42704",
+        "original": "object_drop.catalog",
+        "sql": "DROP RULE r2 ON pg_description;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP STATISTICS \"pg_temp\".\"stats_ext_temp\";",
+        "diagnostic": "object_drop.catalog",
+        "original": "object_drop.catalog",
+        "sql": "DROP STATISTICS pg_temp.stats_ext_temp;",
+        "sqlstate": "3F000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP TABLE \"public\".\"pg_attrdef\";",
+        "diagnostic": "postgresql.42P01",
+        "original": "object_drop.catalog",
+        "sql": "DROP TABLE public.pg_attrdef;",
+        "sqlstate": "42P01",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRIGGER \"t2\" ON \"pg_description\";",
+        "diagnostic": "postgresql.42704",
+        "original": "object_drop.catalog",
+        "sql": "DROP TRIGGER t2 ON pg_description;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"make_record\"(\"n\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP function make_record(n int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyarray_anymultirange_func\"(\"anyarray\", \"anymultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyarray_anymultirange_func(anyarray, anymultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyarray_anyrange_func\"(\"anyarray\", \"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyarray_anyrange_func(anyarray, anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anycompatiblearray_anycompatiblemultirange_func\"(\"anycompatiblearray\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anycompatiblearray_anycompatiblemultirange_func(anycompatiblearray, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anycompatiblearray_anycompatiblerange_func\"(\"anycompatiblearray\", \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anycompatiblearray_anycompatiblerange_func(anycompatiblearray, anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anycompatiblerange_anycompatiblemultirange_func\"(\"anycompatiblerange\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anycompatiblerange_anycompatiblemultirange_func(anycompatiblerange, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"a\" \"anyelement\", \"b\" \"anyarray\", \"c\" \"anycompatible\", \"d\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function anyctest(a anyelement, b anyarray,\n                       c anycompatible, d anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatiblemultirange\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatiblemultirange, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatiblenonarray\", \"anycompatiblenonarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatiblenonarray, anycompatiblenonarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatiblerange\", \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatiblerange, anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(VARIADIC \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function anyctest(variadic anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"at_test_sql_partop\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function at_test_sql_partop;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"base_tab_def_view_instrig_func\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function base_tab_def_view_instrig_func;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"concat\"(TEXT, \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function concat(text, anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dfunc\"(VARIADIC \"a\" INTEGER[]);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function dfunc(a variadic int[]);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dfunc\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function dfunc(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dfunc\"(\"anyelement\", \"anyelement\", \"bool\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function dfunc(anyelement, anyelement, bool);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dummy_hashint4\"(\"a\" \"int4\", \"seed\" \"int8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function dummy_hashint4(a int4, seed int8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dump_update_new\", \"dump_update_old\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function dump_update_new, dump_update_old;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"duplic\"(\"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function duplic(anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"duplic\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function duplic(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"error2\"(\"p_name_table\" TEXT);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function error2(p_name_table text);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"a\" \"anyelement\", \"b\" \"anyarray\", \"c\" \"anycompatible\", \"d\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(a anyelement, b anyarray,\n                 c anycompatible, d anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anycompatible\", \"y\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anycompatible, y anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatible\", \"z\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anycompatiblerange, y anycompatible, z anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anycompatiblerange, y anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f_field_select\"(\"t\" \"onek\");",
+        "diagnostic": "postgresql.42704",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f_field_select(t onek);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"foreach_test\"(\"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function foreach_test(anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"formarray\"(\"anyelement\", VARIADIC \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function formarray(anyelement, variadic anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"least_accum\"(\"anycompatible\", \"anycompatible\") CASCADE;",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function least_accum(anycompatible, anycompatible) cascade;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"least_accum\"(\"anyelement\", VARIADIC \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function least_accum(anyelement, variadic anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"my_op_cmp\"(\"a\" INTEGER, \"b\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function my_op_cmp(a int, b int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"p2text\"(\"p2\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "drop function p2text(p2);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"pg_temp\".\"twophase_func\"();",
+        "diagnostic": "call_environment",
+        "original": "call_environment",
+        "sql": "drop function pg_temp.twophase_func();",
+        "sqlstate": "3F000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"a\" \"anyelement\", \"b\" \"anyarray\", \"c\" \"anycompatible\", \"d\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(a anyelement, b anyarray,\n                    c anycompatible, d anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anymultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anymultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatible\", \"y\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatible, y anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblemultirange\", \"y\" \"anycompatible\", \"z\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblemultirange, y anycompatible, z anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblemultirange\", \"y\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblemultirange, y anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatible\", \"z\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblerange, y anycompatible, z anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblerange, y anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"rngfunc1\"(\"n\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function rngfunc1(n integer);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"sql_is_distinct_from\"(\"anyelement\", \"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function sql_is_distinct_from(anyelement, anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tattle\"(\"x\" INTEGER, \"y\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function tattle(x int, y int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"testoa\"(\"x1\" INTEGER, \"x2\" INTEGER, \"x3\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function testoa(x1 int, x2 int, x3 int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unnest1\"(\"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function unnest1(anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unnest2\"(\"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function unnest2(anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest10\"(IN INTEGER, INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop procedure ptest10(in int, int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest10\"(OUT INTEGER, INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop procedure ptest10(out int, int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest10\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop procedure ptest10;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP ROUTINE \"f1\"(), \"p1\"();",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop routine f1(), p1();",
+        "sqlstate": "42883",
+        "status": "invalid"
+      }
+    ]
+  },
+  "deferredDropStatements": {
+    "call_environment": 48,
+    "conversion.catalog": 16,
+    "object_drop.catalog": 4,
+    "operator_object.catalog": 42,
+    "opfamily.catalog": 31,
+    "routine_drop.catalog": 83
+  },
+  "ordinary": {
+    "actor": "lookup_user",
+    "counts": {
+      "invalid": 127,
+      "unsupported": 2,
+      "valid": 6
+    },
+    "native": {
+      "00000": 6,
+      "3F000": 4,
+      "42704": 12,
+      "42883": 112,
+      "42P01": 1
+    },
+    "records": [
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"foo\"(\"no_such_schema\".\"no_such_type\");",
+        "diagnostic": null,
+        "original": "call_environment",
+        "sql": "DROP FUNCTION IF EXISTS foo(no_such_schema.no_such_type);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"foo\"(\"no_such_type\");",
+        "diagnostic": null,
+        "original": "call_environment",
+        "sql": "DROP FUNCTION IF EXISTS foo(no_such_type);",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"no_such_schema\".\"foo\"();",
+        "diagnostic": null,
+        "original": "call_environment",
+        "sql": "DROP FUNCTION IF EXISTS no_such_schema.foo();",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION IF EXISTS \"test_ambiguous_funcname\";",
+        "diagnostic": null,
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION IF EXISTS test_ambiguous_funcname;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"base_fn_in\"(\"cstring\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION base_fn_in(cstring);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"base_fn_out\"(\"base_type\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION base_fn_out(base_type);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"check_ddl_rewrite\"(\"regclass\", TEXT);",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION check_ddl_rewrite(regclass, text);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"compare_relfilenode_part\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION compare_relfilenode_part;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"create_relfilenode_part\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION create_relfilenode_part;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"customcontsel\"(\"internal\", \"oid\", \"internal\", INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION customcontsel(internal, oid, internal, integer);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dup\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION dup(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dup\"(\"f1\" \"anycompatible\", \"f2\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION dup(f1 anycompatible, f2 anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dup\"(\"f1\" \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION dup(f1 anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"echo_me\"(\"anyenum\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION echo_me(anyenum);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"echo_me\"(\"rainbow\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION echo_me(rainbow);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"ftable_rowcount_trigf\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION ftable_rowcount_trigf;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"func\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION func;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"func_int_custom\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION func_int_custom;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"func_stats\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION func_stats;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest1\"(\"a\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest1(a int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_is_1\"(INTEGER, INTEGER, TEXT), \"functest_is_2\"(INTEGER), \"functest_is_3\"(INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_IS_1(int, int, text), functest_IS_2(int), functest_IS_3(int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_is_4a\" CASCADE;",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_IS_4a CASCADE;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_b_1\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_b_1;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"functest_b_2\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION functest_b_2;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"hstore_to_plperl\"(\"val\" \"internal\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION hstore_to_plperl(val internal);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"invert\"(\"x\" \"float8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION invert(x float8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"leakproof\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION leakproof(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"log_rewrite\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION log_rewrite;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"merge_sf_test\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION merge_sf_test;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"myvarcharsend\"(\"myvarchar\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION myvarcharsend(myvarchar);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"op_leak\"(\"record\", \"record\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION op_leak(record, record);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"plperl_to_hstore\"(\"val\" \"internal\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION plperl_to_hstore(val internal);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"priv_testfunc5b\"(\"a\" \"priv_testdomain1\");",
+        "diagnostic": "postgresql.42704",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION priv_testfunc5b(a priv_testdomain1);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"priv_testfunc6b\"(\"b\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION priv_testfunc6b(b int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"priv_testfunc7b\"(\"a\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION priv_testfunc7b(a int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"psql_error\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION psql_error;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"rngfuncb\"(IN \"f1\" INTEGER, INOUT \"f2\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION rngfuncb(in f1 int, inout f2 int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"rngfuncr\"(IN \"f2\" INTEGER, OUT \"f1\" INTEGER, OUT TEXT);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION rngfuncr(in f2 int, out f1 int, out text);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"row_before_insupd_trigfunc\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION row_before_insupd_trigfunc;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"snoop\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION snoop(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1\"(\"hstore\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1(hstore);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1arr\"(\"hstore\"[]);",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1arr(hstore[]);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1list\"(\"hstore\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1list(hstore);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test1none\"(\"hstore\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION test1none(hstore);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_ambiguous_funcname\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_ambiguous_funcname;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_bytea_to_text\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_bytea_to_text;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_encoding\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_encoding;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_mblen_func\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_mblen_func;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_text_to_bytea\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_text_to_bytea;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_text_to_wchars\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_text_to_wchars;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_valid_server_encoding\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_valid_server_encoding;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"test_wchars_to_text\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION test_wchars_to_text;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"testns\".\"foo\"();",
+        "diagnostic": "postgresql.3F000",
+        "original": "call_environment",
+        "sql": "DROP FUNCTION testns.foo();",
+        "sqlstate": "3F000",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tf1\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION tf1;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tftest\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION tftest;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tp_ins_data\"(), \"tp_chk_data\"();",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION tp_ins_data(), tp_chk_data();",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unbounded\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION unbounded;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unbounded_syntax_test1a\", \"unbounded_syntax_test1b\", \"unbounded_syntax_test2a\", \"unbounded_syntax_test2b\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION unbounded_syntax_test1a, unbounded_syntax_test1b,\n              unbounded_syntax_test2a, unbounded_syntax_test2b;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"volatile_one\", \"stable_one\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP FUNCTION volatile_one, stable_one;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE IF EXISTS \"test_ambiguous_procname\";",
+        "diagnostic": null,
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE IF EXISTS test_ambiguous_procname;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest1\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest1;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest1s\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest1s;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest2\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest2;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest4a\", \"ptest4c\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE ptest4a, ptest4c;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"test_ambiguous_procname\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP PROCEDURE test_ambiguous_procname;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"testns\".\"bar\"();",
+        "diagnostic": "postgresql.3F000",
+        "original": "call_environment",
+        "sql": "DROP PROCEDURE testns.bar();",
+        "sqlstate": "3F000",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP ROUTINE IF EXISTS \"test_ambiguous_procname\";",
+        "diagnostic": null,
+        "original": "routine_drop.catalog",
+        "sql": "DROP ROUTINE IF EXISTS test_ambiguous_procname;",
+        "sqlstate": "00000",
+        "status": "valid"
+      },
+      {
+        "canonical": "DROP RULE \"r2\" ON \"pg_description\";",
+        "diagnostic": "postgresql.42704",
+        "original": "object_drop.catalog",
+        "sql": "DROP RULE r2 ON pg_description;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP STATISTICS \"pg_temp\".\"stats_ext_temp\";",
+        "diagnostic": "object_drop.catalog",
+        "original": "object_drop.catalog",
+        "sql": "DROP STATISTICS pg_temp.stats_ext_temp;",
+        "sqlstate": "3F000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP TABLE \"public\".\"pg_attrdef\";",
+        "diagnostic": "postgresql.42P01",
+        "original": "object_drop.catalog",
+        "sql": "DROP TABLE public.pg_attrdef;",
+        "sqlstate": "42P01",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP TRIGGER \"t2\" ON \"pg_description\";",
+        "diagnostic": "postgresql.42704",
+        "original": "object_drop.catalog",
+        "sql": "DROP TRIGGER t2 ON pg_description;",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"make_record\"(\"n\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "DROP function make_record(n int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyarray_anymultirange_func\"(\"anyarray\", \"anymultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyarray_anymultirange_func(anyarray, anymultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyarray_anyrange_func\"(\"anyarray\", \"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyarray_anyrange_func(anyarray, anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anycompatiblearray_anycompatiblemultirange_func\"(\"anycompatiblearray\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anycompatiblearray_anycompatiblemultirange_func(anycompatiblearray, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anycompatiblearray_anycompatiblerange_func\"(\"anycompatiblearray\", \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anycompatiblearray_anycompatiblerange_func(anycompatiblearray, anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anycompatiblerange_anycompatiblemultirange_func\"(\"anycompatiblerange\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anycompatiblerange_anycompatiblemultirange_func(anycompatiblerange, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"a\" \"anyelement\", \"b\" \"anyarray\", \"c\" \"anycompatible\", \"d\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function anyctest(a anyelement, b anyarray,\n                       c anycompatible, d anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatible\", \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatible, anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatiblemultirange\", \"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatiblemultirange, anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatiblenonarray\", \"anycompatiblenonarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatiblenonarray, anycompatiblenonarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(\"anycompatiblerange\", \"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function anyctest(anycompatiblerange, anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"anyctest\"(VARIADIC \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function anyctest(variadic anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"at_test_sql_partop\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function at_test_sql_partop;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"base_tab_def_view_instrig_func\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function base_tab_def_view_instrig_func;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"concat\"(TEXT, \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function concat(text, anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dfunc\"(VARIADIC \"a\" INTEGER[]);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function dfunc(a variadic int[]);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dfunc\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function dfunc(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dfunc\"(\"anyelement\", \"anyelement\", \"bool\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function dfunc(anyelement, anyelement, bool);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dummy_hashint4\"(\"a\" \"int4\", \"seed\" \"int8\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function dummy_hashint4(a int4, seed int8);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"dump_update_new\", \"dump_update_old\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function dump_update_new, dump_update_old;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"duplic\"(\"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function duplic(anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"duplic\"(\"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function duplic(anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"error2\"(\"p_name_table\" TEXT);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function error2(p_name_table text);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"a\" \"anyelement\", \"b\" \"anyarray\", \"c\" \"anycompatible\", \"d\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(a anyelement, b anyarray,\n                 c anycompatible, d anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anycompatible\", \"y\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anycompatible, y anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatible\", \"z\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anycompatiblerange, y anycompatible, z anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anycompatiblerange, y anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f1\"(\"x\" \"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f1(x anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"f_field_select\"(\"t\" \"onek\");",
+        "diagnostic": "postgresql.42704",
+        "original": "routine_drop.catalog",
+        "sql": "drop function f_field_select(t onek);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"foreach_test\"(\"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function foreach_test(anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"formarray\"(\"anyelement\", VARIADIC \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function formarray(anyelement, variadic anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"least_accum\"(\"anycompatible\", \"anycompatible\") CASCADE;",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function least_accum(anycompatible, anycompatible) cascade;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"least_accum\"(\"anyelement\", VARIADIC \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function least_accum(anyelement, variadic anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"my_op_cmp\"(\"a\" INTEGER, \"b\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function my_op_cmp(a int, b int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"p2text\"(\"p2\");",
+        "diagnostic": "postgresql.42704",
+        "original": "call_environment",
+        "sql": "drop function p2text(p2);",
+        "sqlstate": "42704",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"pg_temp\".\"twophase_func\"();",
+        "diagnostic": "call_environment",
+        "original": "call_environment",
+        "sql": "drop function pg_temp.twophase_func();",
+        "sqlstate": "3F000",
+        "status": "unsupported"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"a\" \"anyelement\", \"b\" \"anyarray\", \"c\" \"anycompatible\", \"d\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(a anyelement, b anyarray,\n                    c anycompatible, d anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anycompatiblemultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anycompatiblemultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anycompatiblerange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anycompatiblerange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anymultirange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anymultirange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function polyf(anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatible\", \"y\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatible, y anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblemultirange\", \"y\" \"anycompatible\", \"z\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblemultirange, y anycompatible, z anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblemultirange\", \"y\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblemultirange, y anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatible\", \"z\" \"anycompatible\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblerange, y anycompatible, z anycompatible);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anycompatiblerange\", \"y\" \"anycompatiblearray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anycompatiblerange, y anycompatiblearray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"polyf\"(\"x\" \"anyrange\");",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function polyf(x anyrange);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"rngfunc1\"(\"n\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function rngfunc1(n integer);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"sql_is_distinct_from\"(\"anyelement\", \"anyelement\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function sql_is_distinct_from(anyelement, anyelement);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"tattle\"(\"x\" INTEGER, \"y\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function tattle(x int, y int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"testoa\"(\"x1\" INTEGER, \"x2\" INTEGER, \"x3\" INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop function testoa(x1 int, x2 int, x3 int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unnest1\"(\"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function unnest1(anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP FUNCTION \"unnest2\"(\"anyarray\");",
+        "diagnostic": "postgresql.42883",
+        "original": "call_environment",
+        "sql": "drop function unnest2(anyarray);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest10\"(IN INTEGER, INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop procedure ptest10(in int, int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest10\"(OUT INTEGER, INTEGER, INTEGER);",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop procedure ptest10(out int, int, int);",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP PROCEDURE \"ptest10\";",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop procedure ptest10;",
+        "sqlstate": "42883",
+        "status": "invalid"
+      },
+      {
+        "canonical": "DROP ROUTINE \"f1\"(), \"p1\"();",
+        "diagnostic": "postgresql.42883",
+        "original": "routine_drop.catalog",
+        "sql": "drop routine f1(), p1();",
+        "sqlstate": "42883",
+        "status": "invalid"
+      }
+    ]
+  },
+  "pairSha256": "ebbf6a074100e69c7df1375c3759ce4c7521aede89cec46c3729c3957bc4a0b7",
+  "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867",
+  "postgres": 160015
+}

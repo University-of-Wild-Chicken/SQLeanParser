@@ -126,7 +126,11 @@ def verify(path, name, mode, sql, schema, kind, expected):
     for tier in ("contract", "checked"):
         result = invoke(["--assurance", tier, *flags], stdin=sql)
         value = json.loads(result.stdout)
-        if kind == "create":
+        if kind == "open":
+            status = "valid" if tier == "contract" else "checked"
+            assert value["outputColumns"] == [], value
+            assert value["externalConditions"] and "staticContract" not in value
+        elif kind == "create":
             status = "valid" if tier == "contract" else "checked"
             assert value.get("outputCollationDefinitionState") == expected, value
         else:
@@ -139,7 +143,7 @@ def verify(path, name, mode, sql, schema, kind, expected):
                 assert value["diagnostic"]["code"] == "plpgsql_dynamic_sql", value
         assert (value["status"], result.returncode) == (status, EXIT_CODES[status]), value
         if kind == "open":
-            contract = value["staticContract"]
+            contract = value["inlineTransition"]["requirements"]
             assert (contract["kind"], contract["stage"], contract["target"], contract["mode"]) == (
                 "database-locale", "inline-execution", name, mode)
             assert contract["obligations"] and contract["conditions"]

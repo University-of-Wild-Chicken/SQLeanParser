@@ -1,0 +1,4072 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 13,
+    "valid": 29
+  },
+  "generated": [
+    {
+      "index": 24,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      }
+    },
+    {
+      "index": 62,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      }
+    },
+    {
+      "index": 164,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 2227,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2228,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [
+              [
+                "witness_1",
+                "value_1"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2229,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42883"
+      }
+    },
+    {
+      "index": 2231,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42883"
+      }
+    },
+    {
+      "index": 2233,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2237,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42883"
+      }
+    },
+    {
+      "index": 2238,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      }
+    },
+    {
+      "index": 2240,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "witness_1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42704"
+      }
+    }
+  ],
+  "nativeSha256": "859892002b14859f942915d9c2f336dd7c9e9148b57a1af66d57f5ef8af92812",
+  "pairSha256": "0a0509661d0dfcb654962d65c10c701bf9373d7853731ca154061fd6e7849ca2",
+  "parserSha256": "dca5e8a0ea8525505734eb8c650038d7153616a054a7b03e2ef0f2443fc4a2fc",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"dblink_fdw\" OPTIONS (\"nonexistent\" 'fdw');",
+      "index": 153,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "dblink_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "dblink_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "dblink_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "dblink_fdw_validator"
+            ]
+          }
+        ],
+        "extension": "dblink",
+        "state": "HV00J"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER dblink_fdw OPTIONS (nonexistent 'fdw');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.HV00J",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "dblink_fdw",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "nonexistent"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "dblink_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "dblink_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "dblink_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "dblink_fdw_validator"
+              ]
+            }
+          ],
+          "closedFunctions": [],
+          "extension": "dblink",
+          "sqlstate": "HV00J"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"file_fdw\" OPTIONS (ADD \"force_not_null\" '*');",
+      "index": 154,
+      "native": {
+        "after": [
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          }
+        ],
+        "extension": "file_fdw",
+        "state": "HV00D"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER file_fdw OPTIONS (ADD force_not_null '*');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.HV00D",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "file_fdw",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "force_not_null"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            }
+          ],
+          "closedFunctions": [],
+          "extension": "file_fdw",
+          "sqlstate": "HV00D"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"file_fdw\" OPTIONS (ADD \"force_null\" '*');",
+      "index": 155,
+      "native": {
+        "after": [
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          }
+        ],
+        "extension": "file_fdw",
+        "state": "HV00D"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER file_fdw OPTIONS (ADD force_null '*');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.HV00D",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "file_fdw",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "force_null"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            }
+          ],
+          "closedFunctions": [],
+          "extension": "file_fdw",
+          "sqlstate": "HV00D"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" HANDLER \"invalid_fdw_handler\";",
+      "index": 156,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42883"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo HANDLER invalid_fdw_handler;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [
+            "invalid_fdw_handler"
+          ],
+          "extension": null,
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" HANDLER \"test_fdw_handler\";",
+      "index": 158,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42883"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo HANDLER test_fdw_handler;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [
+            "test_fdw_handler"
+          ],
+          "extension": null,
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" NO VALIDATOR;",
+      "index": 159,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo NO VALIDATOR;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (ADD \"d\" '5');",
+      "index": 160,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "d",
+                "5"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (ADD d '5');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "d"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "d",
+                  "5"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (ADD \"e\" '6');",
+      "index": 161,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "e",
+                "6"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (ADD e '6');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "e"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "e",
+                  "6"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (ADD \"x\" '1', DROP \"x\");",
+      "index": 162,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (ADD x '1', DROP x);",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "x",
+            "x"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (DROP \"a\", SET \"b\" '3', ADD \"c\" '4');",
+      "index": 163,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42704"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (DROP a, SET b '3', ADD c '4');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "a",
+            "b",
+            "c"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (DROP \"c\");",
+      "index": 164,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42704"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (DROP c);",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "c"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (SET \"c\" '4');",
+      "index": 165,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42704"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (SET c '4');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "c"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": "42704"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"a\" '1', \"b\" '2');",
+      "index": 166,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "a",
+                "1"
+              ],
+              [
+                "b",
+                "2"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (a '1', b '2');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "a",
+            "b"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "a",
+                  "1"
+                ],
+                [
+                  "b",
+                  "2"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"a\" '2');",
+      "index": 167,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "a",
+                "2"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (a '2');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "a"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "a",
+                  "2"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"b\" '4');",
+      "index": 168,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "b",
+                "4"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (b '4');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "b"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "b",
+                  "4"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"gotcha\" 'true');",
+      "index": 169,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "gotcha",
+                "true"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (gotcha 'true');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "gotcha"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "gotcha",
+                  "true"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"nonexistent\" 'fdw');",
+      "index": 170,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "nonexistent",
+                "fdw"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo OPTIONS (nonexistent 'fdw');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "nonexistent"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "nonexistent",
+                  "fdw"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" VALIDATOR \"bar\";",
+      "index": 175,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "42883"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo VALIDATOR bar;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [
+            "bar"
+          ],
+          "extension": null,
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"foo\" VALIDATOR \"postgresql_fdw_validator\";",
+      "index": 176,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "pg_catalog",
+              "postgresql_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER foo VALIDATOR postgresql_fdw_validator;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "pg_catalog",
+                "postgresql_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [
+            "postgresql_fdw_validator"
+          ],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"postgres_fdw\" OPTIONS (\"nonexistent\" 'fdw');",
+      "index": 179,
+      "native": {
+        "after": [
+          {
+            "handler": [
+              "public",
+              "postgres_fdw_handler"
+            ],
+            "name": "postgres_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "postgres_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": [
+              "public",
+              "postgres_fdw_handler"
+            ],
+            "name": "postgres_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "postgres_fdw_validator"
+            ]
+          }
+        ],
+        "extension": "postgres_fdw",
+        "state": "HV00D"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER postgres_fdw OPTIONS (nonexistent 'fdw');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.HV00D",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "postgres_fdw",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "nonexistent"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": [
+                "public",
+                "postgres_fdw_handler"
+              ],
+              "name": "postgres_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "postgres_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": [
+                "public",
+                "postgres_fdw_handler"
+              ],
+              "name": "postgres_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "postgres_fdw_validator"
+              ]
+            }
+          ],
+          "closedFunctions": [],
+          "extension": "postgres_fdw",
+          "sqlstate": "HV00D"
+        }
+      }
+    },
+    {
+      "canonical": "ALTER FOREIGN DATA WRAPPER \"test_fdw\" VALIDATOR \"postgresql_fdw_validator\";",
+      "index": 180,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "test_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "pg_catalog",
+              "postgresql_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": null,
+            "name": "test_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "ALTER FOREIGN DATA WRAPPER test_fdw VALIDATOR postgresql_fdw_validator;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "alter-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "test_fdw",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "test_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "pg_catalog",
+                "postgresql_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": null,
+              "name": "test_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "closedFunctions": [
+            "postgresql_fdw_validator"
+          ],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"addr_fdw\";",
+      "index": 3182,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "addr_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER addr_fdw;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "addr_fdw",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "addr_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"alt_fdw1\";",
+      "index": 3183,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "alt_fdw1",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER alt_fdw1;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "alt_fdw1",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "alt_fdw1",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"alt_fdw2\";",
+      "index": 3184,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "alt_fdw2",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER alt_fdw2;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "alt_fdw2",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "alt_fdw2",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"dummy\";",
+      "index": 3185,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "dummy",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER dummy;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "dummy",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "dummy",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"extstats_dummy_fdw\";",
+      "index": 3186,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "extstats_dummy_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER extstats_dummy_fdw;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "extstats_dummy_fdw",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "extstats_dummy_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"fdw_heap2\" VALIDATOR \"postgresql_fdw_validator\";",
+      "index": 3187,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "fdw_heap2",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "pg_catalog",
+              "postgresql_fdw_validator"
+            ]
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER fdw_heap2 VALIDATOR postgresql_fdw_validator;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "fdw_heap2",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "fdw_heap2",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "pg_catalog",
+                "postgresql_fdw_validator"
+              ]
+            }
+          ],
+          "before": [],
+          "closedFunctions": [
+            "postgresql_fdw_validator"
+          ],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"file_fdw2\" HANDLER \"file_fdw_handler\" VALIDATOR \"file_fdw_validator\";",
+      "index": 3188,
+      "native": {
+        "after": [
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          },
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw2",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          }
+        ],
+        "before": [
+          {
+            "handler": [
+              "public",
+              "file_fdw_handler"
+            ],
+            "name": "file_fdw",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "public",
+              "file_fdw_validator"
+            ]
+          }
+        ],
+        "extension": "file_fdw",
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER file_fdw2 HANDLER file_fdw_handler VALIDATOR file_fdw_validator;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "file_fdw2",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            },
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw2",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            }
+          ],
+          "before": [
+            {
+              "handler": [
+                "public",
+                "file_fdw_handler"
+              ],
+              "name": "file_fdw",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "public",
+                "file_fdw_validator"
+              ]
+            }
+          ],
+          "closedFunctions": [
+            "file_fdw_handler",
+            "file_fdw_validator"
+          ],
+          "extension": "file_fdw",
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"test wrapper\" 'true');",
+      "index": 3189,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "test wrapper",
+                "true"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foo OPTIONS (\"test wrapper\" 'true');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "test wrapper"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "test wrapper",
+                  "true"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"testing\" '1');",
+      "index": 3190,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "testing",
+                "1"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foo OPTIONS (testing '1');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "testing"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "testing",
+                  "1"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foo\" OPTIONS (\"testing\" '1', \"another\" '2');",
+      "index": 3191,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [
+              [
+                "testing",
+                "1"
+              ],
+              [
+                "another",
+                "2"
+              ]
+            ],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foo OPTIONS (testing '1', another '2');",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [
+            "testing",
+            "another"
+          ],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [
+                [
+                  "testing",
+                  "1"
+                ],
+                [
+                  "another",
+                  "2"
+                ]
+              ],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foo\" VALIDATOR \"bar\";",
+      "index": 3193,
+      "native": {
+        "after": [],
+        "before": [],
+        "extension": null,
+        "state": "42883"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foo VALIDATOR bar;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [],
+          "before": [],
+          "closedFunctions": [
+            "bar"
+          ],
+          "extension": null,
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foo\" VALIDATOR \"postgresql_fdw_validator\";",
+      "index": 3194,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "pg_catalog",
+              "postgresql_fdw_validator"
+            ]
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foo VALIDATOR postgresql_fdw_validator;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "pg_catalog",
+                "postgresql_fdw_validator"
+              ]
+            }
+          ],
+          "before": [],
+          "closedFunctions": [
+            "postgresql_fdw_validator"
+          ],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foo\";",
+      "index": 3195,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foo",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foo;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foo",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foo",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"foobar\";",
+      "index": 3196,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "foobar",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER foobar;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "foobar",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "foobar",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"postgresql\" VALIDATOR \"postgresql_fdw_validator\";",
+      "index": 3197,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "postgresql",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": [
+              "pg_catalog",
+              "postgresql_fdw_validator"
+            ]
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER postgresql VALIDATOR postgresql_fdw_validator;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "postgresql",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "postgresql",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": [
+                "pg_catalog",
+                "postgresql_fdw_validator"
+              ]
+            }
+          ],
+          "before": [],
+          "closedFunctions": [
+            "postgresql_fdw_validator"
+          ],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"test_fdw\" HANDLER \"invalid_fdw_handler\";",
+      "index": 3198,
+      "native": {
+        "after": [],
+        "before": [],
+        "extension": null,
+        "state": "42883"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER test_fdw HANDLER invalid_fdw_handler;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "test_fdw",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [],
+          "before": [],
+          "closedFunctions": [
+            "invalid_fdw_handler"
+          ],
+          "extension": null,
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"test_fdw\" HANDLER \"test_fdw_handler\";",
+      "index": 3200,
+      "native": {
+        "after": [],
+        "before": [],
+        "extension": null,
+        "state": "42883"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER test_fdw HANDLER test_fdw_handler;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "Wrapper function binding or option validation failed."
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "test_fdw",
+          "namedFunctions": true,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "schemaState",
+              "type": "SchemaContract.Context"
+            },
+            {
+              "field": "conversionState",
+              "type": "ConversionContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "invalid",
+        "wrapperTransition": {
+          "after": [],
+          "before": [],
+          "closedFunctions": [
+            "test_fdw_handler"
+          ],
+          "extension": null,
+          "sqlstate": "42883"
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"test_wrapper\";",
+      "index": 3201,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "test_wrapper",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER test_wrapper;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "test_wrapper",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "test_wrapper",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"wrapper_stats\";",
+      "index": 3202,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "wrapper_stats",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "CREATE FOREIGN DATA WRAPPER wrapper_stats;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "wrapper_stats",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "wrapper_stats",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"dummy\";",
+      "index": 26260,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "dummy",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "create foreign data wrapper dummy;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "dummy",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "dummy",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN DATA WRAPPER \"useless\";",
+      "index": 26261,
+      "native": {
+        "after": [
+          {
+            "handler": null,
+            "name": "useless",
+            "options": [],
+            "owner": "sqlean_test",
+            "usage": true,
+            "validator": null
+          }
+        ],
+        "before": [],
+        "extension": null,
+        "state": "00000"
+      },
+      "sql": "create foreign data wrapper useless;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "Bootstrap superuser sqlean_test on PostgreSQL 16.15. Search pg_catalog then public. Only the displayed extension is installed in public, in addition to plpgsql. No event triggers or user functions.",
+          "The before rows list all wrappers. No foreign servers or mappings exist. A plain ALTER target was registered with no options, handler or validator.",
+          "Stock handler and validator signatures and the stated PostgreSQL 16.15 wrapper-level validator policies apply. No foreign tables are opened."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-foreign-catalog-v0.1",
+        "staticContract": {
+          "action": "create-wrapper",
+          "conditions": [
+            "Stable PostgreSQL 16.15 foreign catalog, roles, ownership and effective USAGE. No event triggers.",
+            "Installed option validators run outside this judgment. Lookup and permission errors may precede clause errors."
+          ],
+          "guarded": false,
+          "kind": "foreign-prerequisites",
+          "name": "useless",
+          "namedFunctions": false,
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            }
+          ],
+          "options": [],
+          "resolution": "lookup",
+          "stage": "catalog-check",
+          "status": "unsupported"
+        },
+        "status": "valid",
+        "typePrecision": "exact",
+        "wrapperTransition": {
+          "after": [
+            {
+              "handler": null,
+              "name": "useless",
+              "options": [],
+              "owner": "sqlean_test",
+              "usage": true,
+              "validator": null
+            }
+          ],
+          "before": [],
+          "closedFunctions": [],
+          "extension": null,
+          "sqlstate": null
+        }
+      }
+    }
+  ],
+  "treeSha256": "e856294a06a14017a8d89ff751c97ab905f82a38a6e14f40426e0feea14d3cfc"
+}

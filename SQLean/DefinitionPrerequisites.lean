@@ -42,7 +42,8 @@ theorem Missing.impossible {cmd : CallableDefinition} (bad : Missing cmd) (s out
   | aggregate _ ok =>
     obtain ⟨_,args,_⟩ := prior ok
     obtain ⟨_,_,checked⟩ := prior args
-    obtain ⟨_,_,required⟩ := prior checked
+    obtain ⟨_,_,flags⟩ := prior checked
+    obtain ⟨_,_,required⟩ := prior flags
     cases bad with
     | stateType absent =>
       rw [absent] at required

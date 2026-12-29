@@ -1,0 +1,3694 @@
+{
+  "binaries": {
+    "first": "9c534c3fbb282576e7e255fe0838e66e80d004c2c8c180ddee72b7bcd199e1ea",
+    "prior": "d2ebe0bcc4a1bc88d271b7c392bbf189e2bdf6f90d3c94a840fb5e72276ab93e"
+  },
+  "call": "SELECT * FROM scope_probe()",
+  "cases": [
+    {
+      "case": 1,
+      "expected": [
+        101,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "a006f306399a74b6a210169c05b48bddcafbf230f5aa3ee4e64a286779a41472",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"v\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "485ccde51d3e9b6992c410e0f575511f669adf3dc7f078406db4e9676bc73041",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              101,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "ddd7b1f70b7f19e7d158a1ed5c733b1d5d1519d65876fa63b2af2dcf41dffa9f",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "assign",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            101,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "a006f306399a74b6a210169c05b48bddcafbf230f5aa3ee4e64a286779a41472",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"v\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "485ccde51d3e9b6992c410e0f575511f669adf3dc7f078406db4e9676bc73041",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              101,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "ddd7b1f70b7f19e7d158a1ed5c733b1d5d1519d65876fa63b2af2dcf41dffa9f",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; v := 101; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 2,
+      "expected": [
+        20,
+        101,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "d64ea80d45dbc724e70a718ff214e891e71b8340dbaed3cd7cebb3d334d0c869",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"src\".\"v\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "d57076174f883dd56787a6ef53c8292237f49cb6d9450aa3d754060f4bb85904",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              101,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "d4feb9926d461d8771304aa8a507f98b7f217c239479489f7b7bd4c0f994fceb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "assign",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            101,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "d64ea80d45dbc724e70a718ff214e891e71b8340dbaed3cd7cebb3d334d0c869",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"src\".\"v\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "d57076174f883dd56787a6ef53c8292237f49cb6d9450aa3d754060f4bb85904",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              101,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "d4feb9926d461d8771304aa8a507f98b7f217c239479489f7b7bd4c0f994fceb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; src.v := 101; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 3,
+      "expected": [
+        20,
+        10,
+        101,
+        11
+      ],
+      "first": {
+        "astSha256": "dcfa02fc809c38cbef15b32cce10c461c83192a4f1b3bcda65b4beb351c2465d",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"r\".\"x\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "78c3c3f3d8cdb8252d13569eea59c791532e611278a933172c71c5a53a9919a5",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              101,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "bc0b3467d0c75e956632590e5cfeab17fa825ef720e408779106e1fb74a62030",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "assign",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            101,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "dcfa02fc809c38cbef15b32cce10c461c83192a4f1b3bcda65b4beb351c2465d",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"r\".\"x\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "78c3c3f3d8cdb8252d13569eea59c791532e611278a933172c71c5a53a9919a5",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              101,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "bc0b3467d0c75e956632590e5cfeab17fa825ef720e408779106e1fb74a62030",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; r.x := 101; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 4,
+      "expected": [
+        20,
+        10,
+        21,
+        101
+      ],
+      "first": {
+        "astSha256": "02a53783b5ab2e25ac7c165ec690fbd90909265a02cf525190381c1970c25ba7",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"src\".\"r\".\"x\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "5090a18dc02068dce225ef70946085de0b37c90ccd9f27722e7ff7d53defcf3d",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              21,
+              101
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "89502e7d2921c8ae9161851f4d4e7d33e5cf49fc13e320e29ab15ea6b1dbf527",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "assign",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            101
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "02a53783b5ab2e25ac7c165ec690fbd90909265a02cf525190381c1970c25ba7",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; \"src\".\"r\".\"x\" := 101; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "5090a18dc02068dce225ef70946085de0b37c90ccd9f27722e7ff7d53defcf3d",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              21,
+              101
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "89502e7d2921c8ae9161851f4d4e7d33e5cf49fc13e320e29ab15ea6b1dbf527",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; src.r.x := 101; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 5,
+      "expected": [
+        102,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "59cf61e275d3d29965ac480380ed1083428645ee03498ee1b65933dc132961ad",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; SELECT 102 INTO STRICT \"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "48a780d7a50040b5377bb5fac44d45f58374ed08b46ecff9f77d0adfea833090",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              102,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "75408c19be94e8f14ed3e2924501e679b789590655666fc97c121a03b87ffa2a",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "select",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            102,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "59cf61e275d3d29965ac480380ed1083428645ee03498ee1b65933dc132961ad",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; SELECT 102 INTO STRICT \"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "48a780d7a50040b5377bb5fac44d45f58374ed08b46ecff9f77d0adfea833090",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              102,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "75408c19be94e8f14ed3e2924501e679b789590655666fc97c121a03b87ffa2a",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; SELECT 102 INTO STRICT v; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 6,
+      "expected": [
+        20,
+        102,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "e6c4c02fca1ff95c77f13b7c53ca001e358460b21cfb03fed15d0cdd735d92d7",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; SELECT 102 INTO STRICT \"src\".\"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "871aa38d10ba0ae41cb14f0089bb6400beb841d378a4e0ad187cd820352b5a42",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              102,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "a9518ed1af6b8cf0af2aff2ee34f059c7a6a358dfc11dbf46ea03351d7e1758c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "select",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            102,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "e6c4c02fca1ff95c77f13b7c53ca001e358460b21cfb03fed15d0cdd735d92d7",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; SELECT 102 INTO STRICT \"src\".\"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "871aa38d10ba0ae41cb14f0089bb6400beb841d378a4e0ad187cd820352b5a42",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              102,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "a9518ed1af6b8cf0af2aff2ee34f059c7a6a358dfc11dbf46ea03351d7e1758c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; SELECT 102 INTO STRICT src.v; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 7,
+      "expected": [
+        20,
+        10,
+        102,
+        11
+      ],
+      "first": {
+        "astSha256": "961ab748bda78d5ab4c54c31491422871c5adbf0ee875723d597d0ec487ee927",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; SELECT 102 INTO STRICT \"r\".\"x\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "43004f39a600948b47fc186e60481103731fcdfe12ed6fcdf666542471cb7d86",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              102,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "0fd2410a7fe2f86026946fd90b5ce3def06024eeab0b23b5632fbbf737a08691",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "select",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            102,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "961ab748bda78d5ab4c54c31491422871c5adbf0ee875723d597d0ec487ee927",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; SELECT 102 INTO STRICT \"r\".\"x\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "43004f39a600948b47fc186e60481103731fcdfe12ed6fcdf666542471cb7d86",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              102,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "0fd2410a7fe2f86026946fd90b5ce3def06024eeab0b23b5632fbbf737a08691",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; SELECT 102 INTO STRICT r.x; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 8,
+      "expected": [
+        20,
+        10,
+        21,
+        102
+      ],
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 352 }\n  { position := { offset := 350, line := 1, column := 351 },\n    message := \"in PL/pgSQL routine body: 1:197: unexpected trailing SELECT INTO input\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "57fa9fe7c08d19dae17283b519f8778263c13c52e143b4979ecff17c9be2bc7f",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "group": "select",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            102
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 352 }\n  { position := { offset := 350, line := 1, column := 351 },\n    message := \"in PL/pgSQL routine body: 1:197: unexpected trailing SELECT INTO input\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "57fa9fe7c08d19dae17283b519f8778263c13c52e143b4979ecff17c9be2bc7f",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; SELECT 102 INTO STRICT src.r.x; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 9,
+      "expected": [
+        103,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "abdc8e4ea03d13011f911bd208e4195f0a5503ede1f37b6bb590970a1835e2be",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; EXECUTE ''SELECT ($1 + 1)'' INTO STRICT \"v\" USING 102; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b757f154a5ed93ca6d9b058cc18beac3600aba919f575c0b5e6ab51b636f5e4a",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              103,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "116a2cec4fa2b0c0205b55bd3e09754c4f3e00ac3454c449babd36ab4575dd0f",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "execute",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            103,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "abdc8e4ea03d13011f911bd208e4195f0a5503ede1f37b6bb590970a1835e2be",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; EXECUTE ''SELECT ($1 + 1)'' INTO STRICT \"v\" USING 102; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b757f154a5ed93ca6d9b058cc18beac3600aba919f575c0b5e6ab51b636f5e4a",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              103,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "116a2cec4fa2b0c0205b55bd3e09754c4f3e00ac3454c449babd36ab4575dd0f",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; EXECUTE 'SELECT $1 + 1' INTO STRICT v USING 102; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 10,
+      "expected": [
+        20,
+        103,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "fd6c9fed253175c908e30918f2995999094e9b8d149515ab1ec19db4f5db6f95",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; EXECUTE ''SELECT ($1 + 1)'' INTO STRICT \"src\".\"v\" USING 102; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "02564ae3a33793613b734104470590c41ba1edd0b4329ebd903ba7a567432bdd",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              103,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "eb8ab96313e06f5841b78908954e65b303ddd2ec4e3e1eced051824b44bf62dc",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "execute",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            103,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "fd6c9fed253175c908e30918f2995999094e9b8d149515ab1ec19db4f5db6f95",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; EXECUTE ''SELECT ($1 + 1)'' INTO STRICT \"src\".\"v\" USING 102; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "02564ae3a33793613b734104470590c41ba1edd0b4329ebd903ba7a567432bdd",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              103,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "eb8ab96313e06f5841b78908954e65b303ddd2ec4e3e1eced051824b44bf62dc",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; EXECUTE 'SELECT $1 + 1' INTO STRICT src.v USING 102; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 11,
+      "expected": [
+        20,
+        10,
+        103,
+        11
+      ],
+      "first": {
+        "astSha256": "b6ad444a82ee29a238fbae69dbc37710343331d3ac13e447d2641001b4680aaf",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; EXECUTE ''SELECT ($1 + 1)'' INTO STRICT \"r\".\"x\" USING 102; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2bbe443ec298260db422a6452b3e3b60fef9819a09b297c6dab36ff194cba229",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              103,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "f51b0f5be647cf45e3f4d432409d07cb38e28acf02df36ae147fadb270d7f34a",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "execute",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            103,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "b6ad444a82ee29a238fbae69dbc37710343331d3ac13e447d2641001b4680aaf",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; EXECUTE ''SELECT ($1 + 1)'' INTO STRICT \"r\".\"x\" USING 102; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2bbe443ec298260db422a6452b3e3b60fef9819a09b297c6dab36ff194cba229",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              103,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "f51b0f5be647cf45e3f4d432409d07cb38e28acf02df36ae147fadb270d7f34a",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; EXECUTE 'SELECT $1 + 1' INTO STRICT r.x USING 102; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 12,
+      "expected": [
+        20,
+        10,
+        21,
+        103
+      ],
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 375 }\n  { position := { offset := 375, line := 1, column := 376 }, message := \"in PL/pgSQL routine body: 1:210: expected ;\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "56e3d81302e6710b257a8f47d696582841dcf25532823b36ad241ccdd7811d26",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "group": "execute",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            103
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 375 }\n  { position := { offset := 375, line := 1, column := 376 }, message := \"in PL/pgSQL routine body: 1:210: expected ;\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "56e3d81302e6710b257a8f47d696582841dcf25532823b36ad241ccdd7811d26",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; EXECUTE 'SELECT $1 + 1' INTO STRICT src.r.x USING 102; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 13,
+      "expected": [
+        104,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "2b8007c8f53e988ecfb146031798b82c49fc5b5882e6a302db00a25bbdbefc73",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; OPEN \"src\".\"cur\"; FETCH FIRST FROM \"src\".\"cur\" INTO \"v\"; CLOSE \"src\".\"cur\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2e068ab25264fedf95b15be540ed0ca41577497fcf8579e203993b7d936f805e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              104,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "9bf926b8e18a9e03324964c6067ab052b9b385d3a1618620a4205ae95f518b53",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "fetch",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            104,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "2b8007c8f53e988ecfb146031798b82c49fc5b5882e6a302db00a25bbdbefc73",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; OPEN \"src\".\"cur\"; FETCH FIRST FROM \"src\".\"cur\" INTO \"v\"; CLOSE \"src\".\"cur\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2e068ab25264fedf95b15be540ed0ca41577497fcf8579e203993b7d936f805e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              104,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "9bf926b8e18a9e03324964c6067ab052b9b385d3a1618620a4205ae95f518b53",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; OPEN src.cur; FETCH FIRST FROM src.cur INTO v; CLOSE src.cur; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 14,
+      "expected": [
+        20,
+        104,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "20625969cd5f7e24f1c1fb9c15def370505246cf675cfe0039e2099a6e5d0ad3",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; OPEN \"src\".\"cur\"; FETCH FIRST FROM \"src\".\"cur\" INTO \"src\".\"v\"; CLOSE \"src\".\"cur\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "518bb09026ec516ea73e119108e2fb737df1645590bc1b6770e63708ec1133ab",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              104,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "ebe86a5a4dc918c8cb5f93b51dab27e436a1acc8f4ec3c2edc2375f038f2d993",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "fetch",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            104,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "20625969cd5f7e24f1c1fb9c15def370505246cf675cfe0039e2099a6e5d0ad3",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; OPEN \"src\".\"cur\"; FETCH FIRST FROM \"src\".\"cur\" INTO \"src\".\"v\"; CLOSE \"src\".\"cur\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "518bb09026ec516ea73e119108e2fb737df1645590bc1b6770e63708ec1133ab",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              104,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "ebe86a5a4dc918c8cb5f93b51dab27e436a1acc8f4ec3c2edc2375f038f2d993",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; OPEN src.cur; FETCH FIRST FROM src.cur INTO src.v; CLOSE src.cur; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 15,
+      "expected": [
+        20,
+        10,
+        104,
+        11
+      ],
+      "first": {
+        "astSha256": "0b86bc84d609e70f837262afbfb210dfbbdb912c9e698bf80224b98c37f6d424",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; OPEN \"src\".\"cur\"; FETCH FIRST FROM \"src\".\"cur\" INTO \"r\".\"x\"; CLOSE \"src\".\"cur\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "e8f7ae85d3a38518f0c7d5440caaf441270ebe395f52a06ce9891d18c40e7fb1",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              104,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "3ea7de24e835267b1d19171a6a1fea3e1ae72d6dc2ba2c20d9c9c1ec687881a8",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "fetch",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            104,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "0b86bc84d609e70f837262afbfb210dfbbdb912c9e698bf80224b98c37f6d424",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; OPEN \"src\".\"cur\"; FETCH FIRST FROM \"src\".\"cur\" INTO \"r\".\"x\"; CLOSE \"src\".\"cur\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "e8f7ae85d3a38518f0c7d5440caaf441270ebe395f52a06ce9891d18c40e7fb1",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              104,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "3ea7de24e835267b1d19171a6a1fea3e1ae72d6dc2ba2c20d9c9c1ec687881a8",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; OPEN src.cur; FETCH FIRST FROM src.cur INTO r.x; CLOSE src.cur; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 16,
+      "expected": [
+        20,
+        10,
+        21,
+        104
+      ],
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 388 }\n  { position := { offset := 386, line := 1, column := 387 }, message := \"in PL/pgSQL routine body: 1:218: expected ;\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "2ddff07e619f18c03ac3ca2d616784726867065c17c15b700fc910003b5cffd8",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "group": "fetch",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            104
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 388 }\n  { position := { offset := 386, line := 1, column := 387 }, message := \"in PL/pgSQL routine body: 1:218: expected ;\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "2ddff07e619f18c03ac3ca2d616784726867065c17c15b700fc910003b5cffd8",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; OPEN src.cur; FETCH FIRST FROM src.cur INTO src.r.x; CLOSE src.cur; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 17,
+      "expected": [
+        105,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "49f008fe96a41268af3462cb30c19b77be44d944375f775e485db46da024c798",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\" INTO STRICT \"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "888a390404583aad072f2856f08e991e6b70bec746f685b9fb8e35ddee4dd7bb",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              105
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              105,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "5f965a66ad6595bc31eb5063c96bd91f777700712a01996ce0bf51a711fe6551",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "update",
+      "native": {
+        "cache": [
+          [
+            1,
+            105
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            105,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "49f008fe96a41268af3462cb30c19b77be44d944375f775e485db46da024c798",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\" INTO STRICT \"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "888a390404583aad072f2856f08e991e6b70bec746f685b9fb8e35ddee4dd7bb",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              105
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              105,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "5f965a66ad6595bc31eb5063c96bd91f777700712a01996ce0bf51a711fe6551",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; UPDATE cache SET val=105 WHERE id=1 RETURNING val INTO STRICT v; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 105,
+      "target": "v"
+    },
+    {
+      "case": 18,
+      "expected": [
+        20,
+        105,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "07280237aab83eed9c1e248c86fcbfee36f565209996eec0acd7b2ddb26ad428",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\" INTO STRICT \"src\".\"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "dd7cf8f0625fc9e340ad5a5b6a0394c9b3e1d0373b8dcc906f0fcd580e08ed7e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              105
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              105,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "a0627f426508e7a4b9a636666a6358e782d9af1fbd66c0b711d14675754cdbd0",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "update",
+      "native": {
+        "cache": [
+          [
+            1,
+            105
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            105,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "07280237aab83eed9c1e248c86fcbfee36f565209996eec0acd7b2ddb26ad428",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\" INTO STRICT \"src\".\"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "dd7cf8f0625fc9e340ad5a5b6a0394c9b3e1d0373b8dcc906f0fcd580e08ed7e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              105
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              105,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "a0627f426508e7a4b9a636666a6358e782d9af1fbd66c0b711d14675754cdbd0",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; UPDATE cache SET val=105 WHERE id=1 RETURNING val INTO STRICT src.v; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 105,
+      "target": "src.v"
+    },
+    {
+      "case": 19,
+      "expected": [
+        20,
+        10,
+        105,
+        11
+      ],
+      "first": {
+        "astSha256": "62a87d442e7bcfd2cfeea9dd2a01de2d5ffd8c478a282eb8f34dd1bf61697609",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\" INTO STRICT \"r\".\"x\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1ee1231b3f3e5b2911c7e6a4877ecd17f4ef0976cf8681d3857de9b5e2919e2f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              105
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              105,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "6e4aec1d8de5a74afa7e4cb7ad727b7ef944deca73d997246d576bc54dce6083",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "update",
+      "native": {
+        "cache": [
+          [
+            1,
+            105
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            105,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "62a87d442e7bcfd2cfeea9dd2a01de2d5ffd8c478a282eb8f34dd1bf61697609",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\" INTO STRICT \"r\".\"x\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1ee1231b3f3e5b2911c7e6a4877ecd17f4ef0976cf8681d3857de9b5e2919e2f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              105
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              105,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "6e4aec1d8de5a74afa7e4cb7ad727b7ef944deca73d997246d576bc54dce6083",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; UPDATE cache SET val=105 WHERE id=1 RETURNING val INTO STRICT r.x; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 105,
+      "target": "r.x"
+    },
+    {
+      "case": 20,
+      "expected": [
+        20,
+        10,
+        21,
+        105
+      ],
+      "first": {
+        "astSha256": "d558d32d042555b9de2f940247740164f3e7b3c10b15d894440919691c7d3397",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\".\"x\" INTO STRICT \"src\".\"r\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "95bfa272a6a78949af155b88c256a31e3e015c2879f85e3bd6531293b990dca3",
+          "status": "grammar-accepted"
+        },
+        "misplacedField": {
+          "constructor": "fieldInto",
+          "expression": {
+            "constructor": "column",
+            "name": "x",
+            "qualifier": "val",
+            "schema": null
+          },
+          "targets": [
+            [
+              "src",
+              "r"
+            ]
+          ]
+        },
+        "nativeCanonical": {
+          "context": "PL/pgSQL function scope_probe() line 1 at SQL statement",
+          "create": "00000",
+          "invoke": "42P01",
+          "message": "missing FROM-clause entry for table \"val\"",
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "caa28b20ea3432d6d2c878b23d5c41816830a74879de92a27bca6b69e2fa83f2",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "update",
+      "native": {
+        "cache": [
+          [
+            1,
+            105
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            105
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "d558d32d042555b9de2f940247740164f3e7b3c10b15d894440919691c7d3397",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; UPDATE \"cache\" SET \"val\" = 105 WHERE (\"id\" = 1) RETURNING \"val\".\"x\" INTO STRICT \"src\".\"r\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "95bfa272a6a78949af155b88c256a31e3e015c2879f85e3bd6531293b990dca3",
+          "status": "grammar-accepted"
+        },
+        "misplacedField": {
+          "constructor": "fieldInto",
+          "expression": {
+            "constructor": "column",
+            "name": "x",
+            "qualifier": "val",
+            "schema": null
+          },
+          "targets": [
+            [
+              "src",
+              "r"
+            ]
+          ]
+        },
+        "nativeCanonical": {
+          "context": "PL/pgSQL function scope_probe() line 1 at SQL statement",
+          "create": "00000",
+          "invoke": "42P01",
+          "message": "missing FROM-clause entry for table \"val\"",
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "caa28b20ea3432d6d2c878b23d5c41816830a74879de92a27bca6b69e2fa83f2",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; UPDATE cache SET val=105 WHERE id=1 RETURNING val INTO STRICT src.r.x; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 105,
+      "target": "src.r.x"
+    },
+    {
+      "case": 21,
+      "expected": [
+        106,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "078681f4ac2cb34a8343f74d02a741f063628c05ddbd469738ad741e98b0bdf1",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\" FROM \"written\" INTO STRICT \"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "7803e00d31f6623754f9d9249216ec89aec4acec343c814bb29bc71f1943172d",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              106
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              106,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "929fe23217f1f3d6d14ef5b8700cd322ad57bd18a04978056dae0118baba443c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "cte",
+      "native": {
+        "cache": [
+          [
+            1,
+            106
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            106,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "078681f4ac2cb34a8343f74d02a741f063628c05ddbd469738ad741e98b0bdf1",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\" FROM \"written\" INTO STRICT \"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "7803e00d31f6623754f9d9249216ec89aec4acec343c814bb29bc71f1943172d",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              106
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              106,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "929fe23217f1f3d6d14ef5b8700cd322ad57bd18a04978056dae0118baba443c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; WITH written AS (UPDATE cache SET val=106 WHERE id=1 RETURNING val) SELECT val INTO STRICT v FROM written; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 106,
+      "target": "v"
+    },
+    {
+      "case": 22,
+      "expected": [
+        20,
+        106,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "7a71320ba38da1e05dbf0dfae1afad83e1e9d63901312e9fa1f3e56f82ff6e67",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\" FROM \"written\" INTO STRICT \"src\".\"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "c1e9d1d48af649a4137b8470467c0dd87bc5de910546668992eafb31c623939f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              106
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              106,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "00019d849c0527adffdeed57a50130fc5d12ef4086c59a56d35f7e5b48597b74",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "cte",
+      "native": {
+        "cache": [
+          [
+            1,
+            106
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            106,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "7a71320ba38da1e05dbf0dfae1afad83e1e9d63901312e9fa1f3e56f82ff6e67",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\" FROM \"written\" INTO STRICT \"src\".\"v\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "c1e9d1d48af649a4137b8470467c0dd87bc5de910546668992eafb31c623939f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              106
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              106,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "00019d849c0527adffdeed57a50130fc5d12ef4086c59a56d35f7e5b48597b74",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; WITH written AS (UPDATE cache SET val=106 WHERE id=1 RETURNING val) SELECT val INTO STRICT src.v FROM written; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 106,
+      "target": "src.v"
+    },
+    {
+      "case": 23,
+      "expected": [
+        20,
+        10,
+        106,
+        11
+      ],
+      "first": {
+        "astSha256": "a13979836fd717a2eee07b808c8525557ab88ec1370c41af41ebe160d388d345",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\" FROM \"written\" INTO STRICT \"r\".\"x\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1bb27d662c5d0affe27d4ae9e4cda73fde995f91f2730c1835678216843caeff",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              106
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              106,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "e25cb208f326208c86a40edd41d08e6634123cc9a729f6c4d1e8bf8cb1cebb1b",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "cte",
+      "native": {
+        "cache": [
+          [
+            1,
+            106
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            106,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "a13979836fd717a2eee07b808c8525557ab88ec1370c41af41ebe160d388d345",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\" FROM \"written\" INTO STRICT \"r\".\"x\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "1bb27d662c5d0affe27d4ae9e4cda73fde995f91f2730c1835678216843caeff",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              106
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              106,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "e25cb208f326208c86a40edd41d08e6634123cc9a729f6c4d1e8bf8cb1cebb1b",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; WITH written AS (UPDATE cache SET val=106 WHERE id=1 RETURNING val) SELECT val INTO STRICT r.x FROM written; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 106,
+      "target": "r.x"
+    },
+    {
+      "case": 24,
+      "expected": [
+        20,
+        10,
+        21,
+        106
+      ],
+      "first": {
+        "astSha256": "42dc5330a9f48479d6bde5b1681c7bdafb681249c4aa37484bfdb5dfa64345b9",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\".\"x\" FROM \"written\" INTO STRICT \"src\".\"r\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ca58ca86cf78d1f97130c6f695ab2fa91919efcf2b434211651cacc5038d2446",
+          "status": "grammar-accepted"
+        },
+        "misplacedField": {
+          "constructor": "mutationRows",
+          "expression": {
+            "constructor": "column",
+            "name": "x",
+            "qualifier": "val",
+            "schema": null
+          },
+          "targets": [
+            [
+              "src",
+              "r"
+            ]
+          ]
+        },
+        "nativeCanonical": {
+          "context": "PL/pgSQL function scope_probe() line 1 at SQL statement",
+          "create": "00000",
+          "invoke": "42P01",
+          "message": "missing FROM-clause entry for table \"val\"",
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "231aad14579578857a50a6d108746049df8eea2015a487d22cfe6f5c31ed821a",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "cte",
+      "native": {
+        "cache": [
+          [
+            1,
+            106
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            106
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "42dc5330a9f48479d6bde5b1681c7bdafb681249c4aa37484bfdb5dfa64345b9",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; WITH \"written\" AS (UPDATE \"cache\" SET \"val\" = 106 WHERE (\"id\" = 1) RETURNING \"val\") SELECT \"val\".\"x\" FROM \"written\" INTO STRICT \"src\".\"r\"; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ca58ca86cf78d1f97130c6f695ab2fa91919efcf2b434211651cacc5038d2446",
+          "status": "grammar-accepted"
+        },
+        "misplacedField": {
+          "constructor": "mutationRows",
+          "expression": {
+            "constructor": "column",
+            "name": "x",
+            "qualifier": "val",
+            "schema": null
+          },
+          "targets": [
+            [
+              "src",
+              "r"
+            ]
+          ]
+        },
+        "nativeCanonical": {
+          "context": "PL/pgSQL function scope_probe() line 1 at SQL statement",
+          "create": "00000",
+          "invoke": "42P01",
+          "message": "missing FROM-clause entry for table \"val\"",
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "231aad14579578857a50a6d108746049df8eea2015a487d22cfe6f5c31ed821a",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; WITH written AS (UPDATE cache SET val=106 WHERE id=1 RETURNING val) SELECT val INTO STRICT src.r.x FROM written; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 106,
+      "target": "src.r.x"
+    },
+    {
+      "case": 25,
+      "expected": [
+        3,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "a1774d1ab66847d313a7cf748d34509c9ac2333832fef5e9da1f757dfce14c74",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; PERFORM \"n\" FROM (VALUES (2), (4), (6)) AS \"q\"(\"n\"); GET DIAGNOSTICS \"v\" = ROW_COUNT; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "174a7d748631143bd24b579341d36f96d716eb88b964a1fd19e89f62e385134a",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              3,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "487f5525819eb18f45bc5ddd6009f6a064af4b171876622d31e47176403aafeb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "diagnostics",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            3,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "a1774d1ab66847d313a7cf748d34509c9ac2333832fef5e9da1f757dfce14c74",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; PERFORM \"n\" FROM (VALUES (2), (4), (6)) AS \"q\"(\"n\"); GET DIAGNOSTICS \"v\" = ROW_COUNT; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "174a7d748631143bd24b579341d36f96d716eb88b964a1fd19e89f62e385134a",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              3,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "487f5525819eb18f45bc5ddd6009f6a064af4b171876622d31e47176403aafeb",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; PERFORM n FROM (VALUES (2),(4),(6)) AS q(n); GET CURRENT DIAGNOSTICS v = ROW_COUNT; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 26,
+      "expected": [
+        20,
+        3,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "934665c27438653ed7e3e6bb8298d16744a1599084d0446425a40a5a436a3d2f",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; PERFORM \"n\" FROM (VALUES (2), (4), (6)) AS \"q\"(\"n\"); GET DIAGNOSTICS \"src\".\"v\" = ROW_COUNT; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "63ad11d0971c38e29fed204d25fc34406cd5f87dbb0a7792f13ac4c57834f1d1",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              3,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "84cc7e1b852005eed1b2af77985cd0a5c8a534777cec2732c9b94305ec17fd75",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "diagnostics",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            3,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "934665c27438653ed7e3e6bb8298d16744a1599084d0446425a40a5a436a3d2f",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; PERFORM \"n\" FROM (VALUES (2), (4), (6)) AS \"q\"(\"n\"); GET DIAGNOSTICS \"src\".\"v\" = ROW_COUNT; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "63ad11d0971c38e29fed204d25fc34406cd5f87dbb0a7792f13ac4c57834f1d1",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              3,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "84cc7e1b852005eed1b2af77985cd0a5c8a534777cec2732c9b94305ec17fd75",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; PERFORM n FROM (VALUES (2),(4),(6)) AS q(n); GET CURRENT DIAGNOSTICS src.v = ROW_COUNT; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 27,
+      "expected": [
+        20,
+        10,
+        3,
+        11
+      ],
+      "first": {
+        "astSha256": "90b5f10937b8442f8686fbf54a5a7b57bb54175f32df073df1946a6cfeeec19a",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; PERFORM \"n\" FROM (VALUES (2), (4), (6)) AS \"q\"(\"n\"); GET DIAGNOSTICS \"r\".\"x\" = ROW_COUNT; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2518bb15436b4934cf252646473c8c366da119108e287dcb093f8d6b1b210c71",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              3,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "c4e8ca88e23a2d7a5cd4d1c355f52a7c04fe8bb2b909529aace8ce856b2df0a1",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "diagnostics",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            3,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "90b5f10937b8442f8686fbf54a5a7b57bb54175f32df073df1946a6cfeeec19a",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; PERFORM \"n\" FROM (VALUES (2), (4), (6)) AS \"q\"(\"n\"); GET DIAGNOSTICS \"r\".\"x\" = ROW_COUNT; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2518bb15436b4934cf252646473c8c366da119108e287dcb093f8d6b1b210c71",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              3,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "c4e8ca88e23a2d7a5cd4d1c355f52a7c04fe8bb2b909529aace8ce856b2df0a1",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; PERFORM n FROM (VALUES (2),(4),(6)) AS q(n); GET CURRENT DIAGNOSTICS r.x = ROW_COUNT; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 28,
+      "expected": [
+        20,
+        10,
+        21,
+        3
+      ],
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 410 }\n  { position := { offset := 408, line := 1, column := 409 }, message := \"in PL/pgSQL routine body: 1:243: expected =\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "19c9af477d87e38d4a96676dcd697a27d0715fefa4d1b5cba1e8580debf8dd66",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "group": "diagnostics",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            3
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 410 }\n  { position := { offset := 408, line := 1, column := 409 }, message := \"in PL/pgSQL routine body: 1:243: expected =\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "19c9af477d87e38d4a96676dcd697a27d0715fefa4d1b5cba1e8580debf8dd66",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; PERFORM n FROM (VALUES (2),(4),(6)) AS q(n); GET CURRENT DIAGNOSTICS src.r.x = ROW_COUNT; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 29,
+      "expected": [
+        108,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "37a6ef9e82f972130d9cd28fc7fe57b67b7e07ef0edcc5921baade20cfb22b4c",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; BEGIN RAISE EXCEPTION ''108''; EXCEPTION WHEN \"raise_exception\" THEN GET STACKED DIAGNOSTICS \"v\" = MESSAGE_TEXT; END; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2e6a9d9148beee870e9424d6abf5f0b3f545c58c01a5bb6cfac6ff8b90ce323b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              108,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "8a2bc6d0dea18070166d916a7328d78c43f171d0d239ccc648080f2e68ac5927",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "stacked",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            108,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "37a6ef9e82f972130d9cd28fc7fe57b67b7e07ef0edcc5921baade20cfb22b4c",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; BEGIN RAISE EXCEPTION ''108''; EXCEPTION WHEN \"raise_exception\" THEN GET STACKED DIAGNOSTICS \"v\" = MESSAGE_TEXT; END; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2e6a9d9148beee870e9424d6abf5f0b3f545c58c01a5bb6cfac6ff8b90ce323b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              108,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "8a2bc6d0dea18070166d916a7328d78c43f171d0d239ccc648080f2e68ac5927",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; BEGIN RAISE EXCEPTION '108'; EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS v = MESSAGE_TEXT; END; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 30,
+      "expected": [
+        20,
+        108,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "1a85195c84bd79c9d5ad1c76cd0c2223b2e410059e9665c484bbff2fe493877f",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; BEGIN RAISE EXCEPTION ''108''; EXCEPTION WHEN \"raise_exception\" THEN GET STACKED DIAGNOSTICS \"src\".\"v\" = MESSAGE_TEXT; END; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "8713dd61946ff4721b710b01e7a9a7a577160ef9ec3e449b565ff7e297ec41de",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              108,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "21db4f9adcca073ba51bb1c854f7ba7ca062b29d2377ecd8834eb82589f45f61",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "stacked",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            108,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "1a85195c84bd79c9d5ad1c76cd0c2223b2e410059e9665c484bbff2fe493877f",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; BEGIN RAISE EXCEPTION ''108''; EXCEPTION WHEN \"raise_exception\" THEN GET STACKED DIAGNOSTICS \"src\".\"v\" = MESSAGE_TEXT; END; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "8713dd61946ff4721b710b01e7a9a7a577160ef9ec3e449b565ff7e297ec41de",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              108,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "21db4f9adcca073ba51bb1c854f7ba7ca062b29d2377ecd8834eb82589f45f61",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; BEGIN RAISE EXCEPTION '108'; EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS src.v = MESSAGE_TEXT; END; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 31,
+      "expected": [
+        20,
+        10,
+        108,
+        11
+      ],
+      "first": {
+        "astSha256": "c95ac45bbdb30c12009ea9e722c90ff34d21fa24063cc9193ee7eb2e3e80bf73",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; BEGIN RAISE EXCEPTION ''108''; EXCEPTION WHEN \"raise_exception\" THEN GET STACKED DIAGNOSTICS \"r\".\"x\" = MESSAGE_TEXT; END; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "513142b0dc06ecf8a7de8299fbe0f7cdb988e628c05d3bb6a9854e1efa80d015",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              108,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "925753b1de6447fb7403cdadd6bbb4801962adecc71056062952d393ca2a4295",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "stacked",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            108,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "c95ac45bbdb30c12009ea9e722c90ff34d21fa24063cc9193ee7eb2e3e80bf73",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; BEGIN RAISE EXCEPTION ''108''; EXCEPTION WHEN \"raise_exception\" THEN GET STACKED DIAGNOSTICS \"r\".\"x\" = MESSAGE_TEXT; END; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "513142b0dc06ecf8a7de8299fbe0f7cdb988e628c05d3bb6a9854e1efa80d015",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              108,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "925753b1de6447fb7403cdadd6bbb4801962adecc71056062952d393ca2a4295",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; BEGIN RAISE EXCEPTION '108'; EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS r.x = MESSAGE_TEXT; END; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 32,
+      "expected": [
+        20,
+        10,
+        21,
+        108
+      ],
+      "first": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 438 }\n  { position := { offset := 438, line := 1, column := 439 }, message := \"in PL/pgSQL routine body: 1:263: expected =\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "3dbe660715e5b8c51d29e7f15239dfa9fb95fba484f020b857448b4158aa3afc",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "group": "stacked",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            108
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 438 }\n  { position := { offset := 438, line := 1, column := 439 }, message := \"in PL/pgSQL routine body: 1:263: expected =\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "3dbe660715e5b8c51d29e7f15239dfa9fb95fba484f020b857448b4158aa3afc",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; BEGIN RAISE EXCEPTION '108'; EXCEPTION WHEN raise_exception THEN GET STACKED DIAGNOSTICS src.r.x = MESSAGE_TEXT; END; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 33,
+      "expected": [
+        109,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "ef2dda0959b5f622058e5ec1424daec20ee490f51320a0edc7a3ce10a64a381c",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"v\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "5791adf15ab1a468469d0a1df8c1a99514a12fa36fa6bb21e2aa035c33eb9056",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              109,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "79b8508096ba8c95d82ef3fe0865a1ac2ce9d136ae8e89c7acec97d172862fc5",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "dynamicFor",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            109,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "ef2dda0959b5f622058e5ec1424daec20ee490f51320a0edc7a3ce10a64a381c",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"v\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "5791adf15ab1a468469d0a1df8c1a99514a12fa36fa6bb21e2aa035c33eb9056",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              109,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "79b8508096ba8c95d82ef3fe0865a1ac2ce9d136ae8e89c7acec97d172862fc5",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOR v IN EXECUTE 'SELECT $1' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 34,
+      "expected": [
+        20,
+        109,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "43b771aa9aa01fd1f6af933100d02e16125ffe41328d338c2813d0c57b254c07",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"src\".\"v\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ff6fa0fb82eb55a58084f94f724685dc9c4eb1123455ff5c00df3f20e448bd0a",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              109,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "1250a3289176c4a763612bfa7f442e61429e7b5c4a07a3b7a3b7bedc1ed6a984",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "dynamicFor",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            109,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "43b771aa9aa01fd1f6af933100d02e16125ffe41328d338c2813d0c57b254c07",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"src\".\"v\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ff6fa0fb82eb55a58084f94f724685dc9c4eb1123455ff5c00df3f20e448bd0a",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              109,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "1250a3289176c4a763612bfa7f442e61429e7b5c4a07a3b7a3b7bedc1ed6a984",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOR src.v IN EXECUTE 'SELECT $1' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 35,
+      "expected": [
+        20,
+        10,
+        109,
+        11
+      ],
+      "first": {
+        "astSha256": "1c3c1c9e6a61c8594cd7271d741090271ee9ba59c75a8273f3727eed1b8fc9f2",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"r\".\"x\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b31ed1cd34cb6bcdefdbbd4d3f2f4c78d38ab30d23362ce1a0f6dc143657977e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              109,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "8ad9a8d2f0002e83d0f2f184074052d06cb9fb6194de175e44ffa7aad4089b0e",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "dynamicFor",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            109,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "1c3c1c9e6a61c8594cd7271d741090271ee9ba59c75a8273f3727eed1b8fc9f2",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"r\".\"x\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b31ed1cd34cb6bcdefdbbd4d3f2f4c78d38ab30d23362ce1a0f6dc143657977e",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              109,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "8ad9a8d2f0002e83d0f2f184074052d06cb9fb6194de175e44ffa7aad4089b0e",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOR r.x IN EXECUTE 'SELECT $1' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 36,
+      "expected": [
+        20,
+        10,
+        21,
+        109
+      ],
+      "first": {
+        "astSha256": "f15887664f7776d29a600c1d645a0dce24e0cfd8a76b070485b97f1d70c42ed7",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOR \"src\".\"r\".\"x\" IN EXECUTE ''SELECT $1'' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "79acde4554c34b6d7d9a556a1fae7d24e0c32356a255ee76c104e83d385c9d9b",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              21,
+              109
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "d6801fe46997d1d23313f46ea55f46beb7a29324cfb4ec73bece48c8ebc08b78",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "dynamicFor",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            109
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 386 }\n  { position := { offset := 386, line := 1, column := 387 }, message := \"in PL/pgSQL routine body: 1:178: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "d6801fe46997d1d23313f46ea55f46beb7a29324cfb4ec73bece48c8ebc08b78",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOR src.r.x IN EXECUTE 'SELECT $1' USING 109 LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    },
+    {
+      "case": 37,
+      "expected": [
+        111,
+        10,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "61a4160ee07b09c20f3097d4350d7394c0337cf4ec47e014bbeae6814f1282df",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"v\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ca16a3631893f626f8553a260b2b74195b8edd81f3f73956ed8a1bcf30a0687d",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              111,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "6bec7d39e6915b5314095c22b01b22eefde7620b65778320f6251716f56d6cbd",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "foreach",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            111,
+            10,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "61a4160ee07b09c20f3097d4350d7394c0337cf4ec47e014bbeae6814f1282df",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"v\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "ca16a3631893f626f8553a260b2b74195b8edd81f3f73956ed8a1bcf30a0687d",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              111,
+              10,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "6bec7d39e6915b5314095c22b01b22eefde7620b65778320f6251716f56d6cbd",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOREACH v IN ARRAY ARRAY[110,111] LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "v"
+    },
+    {
+      "case": 38,
+      "expected": [
+        20,
+        111,
+        21,
+        11
+      ],
+      "first": {
+        "astSha256": "600266ba1429b03482bc0368ccb491999ab538f638704443c2ee3ebda9b286ea",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"src\".\"v\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b52da6b8d57b8f79ff787c414836888a819cf87b19de4479cfbecaf298c1a59f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              111,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "bc6a9dbbe21025acecc379c49ba132db520bd2134bba0d0ee0beb2872f355104",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "foreach",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            111,
+            21,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "600266ba1429b03482bc0368ccb491999ab538f638704443c2ee3ebda9b286ea",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"src\".\"v\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "b52da6b8d57b8f79ff787c414836888a819cf87b19de4479cfbecaf298c1a59f",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              111,
+              21,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "bc6a9dbbe21025acecc379c49ba132db520bd2134bba0d0ee0beb2872f355104",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOREACH src.v IN ARRAY ARRAY[110,111] LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.v"
+    },
+    {
+      "case": 39,
+      "expected": [
+        20,
+        10,
+        111,
+        11
+      ],
+      "first": {
+        "astSha256": "24c5ea0e7df9e48fa0e30bd1096fad61b79bb2abe682541e77bea1f0ca5bfe94",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"r\".\"x\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "3659dbb69e71cca813c1082aa90ffd9f125e843d3aa4c229a4973bc809f6e6e0",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              111,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "25830c9d6f6b6a3a7ce364e8c11adf0caf3266ed61e09b0c6dfa9b9c6171668c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "foreach",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            111,
+            11
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "astSha256": "24c5ea0e7df9e48fa0e30bd1096fad61b79bb2abe682541e77bea1f0ca5bfe94",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"r\".\"x\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "3659dbb69e71cca813c1082aa90ffd9f125e843d3aa4c229a4973bc809f6e6e0",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              111,
+              11
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "25830c9d6f6b6a3a7ce364e8c11adf0caf3266ed61e09b0c6dfa9b9c6171668c",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOREACH r.x IN ARRAY ARRAY[110,111] LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "r.x"
+    },
+    {
+      "case": 40,
+      "expected": [
+        20,
+        10,
+        21,
+        111
+      ],
+      "first": {
+        "astSha256": "1a451781ea19f1858256732ca491c1d63d2fb25351994b05baa689d381640874",
+        "canonical": "CREATE FUNCTION \"scope_probe\"() RETURNS TABLE (\"iv\" INTEGER, \"ov\" INTEGER, \"ix\" INTEGER, \"ox\" INTEGER) LANGUAGE plpgsql AS 'BEGIN <<\"src\">> DECLARE \"v\" INTEGER := 10; \"r\" RECORD; \"cur\" SCROLL CURSOR FOR SELECT 104 AS \"n\"; BEGIN SELECT 11 AS \"x\" INTO \"r\"; DECLARE \"v\" INTEGER := 20; \"r\" RECORD; BEGIN SELECT 21 AS \"x\" INTO \"r\"; FOREACH \"src\".\"r\".\"x\" IN ARRAY ARRAY[110, 111] LOOP NULL; END LOOP; RETURN QUERY SELECT \"v\", \"src\".\"v\", \"r\".\"x\", \"src\".\"r\".\"x\"; END; END \"src\"; END';",
+        "canonicalRaw": {
+          "sha256": "2c73c545086a0e52b73d508d40ce5a18644d3f3311258d5ef58588f07b3b84b1",
+          "status": "grammar-accepted"
+        },
+        "nativeCanonical": {
+          "cache": [
+            [
+              1,
+              0
+            ]
+          ],
+          "create": "00000",
+          "invoke": "00000",
+          "returned": [
+            [
+              20,
+              10,
+              21,
+              111
+            ]
+          ],
+          "rollback": true
+        },
+        "raw": {
+          "sha256": "25b69ac4f798005b37e354214332ab8bbb4cc5a5e4c815313721bf3ba3d5e666",
+          "status": "grammar-accepted"
+        },
+        "roundTrip": true,
+        "status": "typed"
+      },
+      "group": "foreach",
+      "native": {
+        "cache": [
+          [
+            1,
+            0
+          ]
+        ],
+        "create": "00000",
+        "invoke": "00000",
+        "returned": [
+          [
+            20,
+            10,
+            21,
+            111
+          ]
+        ],
+        "rollback": true
+      },
+      "prior": {
+        "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 381 }\n  { position := { offset := 379, line := 1, column := 380 }, message := \"in PL/pgSQL routine body: 1:182: expected in\" }",
+        "exit": 3,
+        "raw": {
+          "sha256": "25b69ac4f798005b37e354214332ab8bbb4cc5a5e4c815313721bf3ba3d5e666",
+          "status": "grammar-accepted"
+        },
+        "status": "typed-unavailable"
+      },
+      "sql": "CREATE FUNCTION scope_probe() RETURNS TABLE (iv int,ov int,ix int,ox int) LANGUAGE plpgsql AS $$ <<src>> DECLARE v int := 10; r record; cur SCROLL CURSOR FOR SELECT 104 AS n; BEGIN SELECT 11 AS x INTO r; DECLARE v int := 20; r record; BEGIN SELECT 21 AS x INTO r; FOREACH src.r.x IN ARRAY ARRAY[110,111] LOOP NULL; END LOOP; RETURN QUERY SELECT v,src.v,r.x,src.r.x; END; END src $$",
+      "stored": 0,
+      "target": "src.r.x"
+    }
+  ],
+  "counts": {
+    "first": {
+      "canonicalInvokeErrors": 2,
+      "exactRoundTrip": 35,
+      "nativeReplay": 33,
+      "raw": 40,
+      "typed": 35,
+      "typedUnavailable": 5
+    },
+    "prior": {
+      "canonicalInvokeErrors": 2,
+      "exactRoundTrip": 33,
+      "nativeReplay": 31,
+      "raw": 40,
+      "typed": 33,
+      "typedUnavailable": 7
+    }
+  },
+  "destinations": [
+    "v",
+    "src.v",
+    "r.x",
+    "src.r.x"
+  ],
+  "nativeOriginals": 40,
+  "postgres": 160015,
+  "reportSha256": {
+    "first": "632d6336d4f12d529dfb2801796ea70ab890dccb613dbd25098897dcc166f741",
+    "prior": "71bfb7ebe75cfff7684ef5555111b32f00a2e39283461edf3d6dab358b83340f"
+  },
+  "rollbackCheck": "SELECT to_regprocedure('scope_probe()') IS NULL",
+  "setup": [
+    "CREATE ROLE probe_runner NOLOGIN",
+    "CREATE SCHEMA typed_scope AUTHORIZATION probe_runner",
+    "SET LOCAL ROLE probe_runner",
+    "SET LOCAL search_path = typed_scope, pg_catalog",
+    "CREATE TABLE cache(id int PRIMARY KEY, val int NOT NULL)",
+    "INSERT INTO cache VALUES (1,0)"
+  ],
+  "sourceSha256": "7949ce7f1e853cb14e41fc74a0224373639c5aadfe60911a02b74e8a940733b0",
+  "store": "SELECT id, val FROM cache ORDER BY id"
+}

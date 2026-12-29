@@ -1,0 +1,42 @@
+{
+  "assuranceChecks": 144,
+  "binarySha256": "079de68f80a4cc165c0291cbdef3451dca329d14441d4ed6b4fb6e78b3b2138d",
+  "decisionsSha256": "16fc8eefb6721426920f970f8faab2874ce9615d1cf5eb804841e87e89e6b568",
+  "driverSha256": "0e4ed76b50f6be95bd80cbd59425266614a6b6a23ac6d03c6c03d6d6c8f84c14",
+  "inputsSha256": "9f8a8c6bc894b66b051e4cd73a836b5595a2f8c07d2f91e2781bee551c2fd797",
+  "nativeCommands": 24,
+  "nativeSha256": "e947519402af9b03c65f968f47b71cf8a957e71ef979047d925f8355588e89ee",
+  "openStatementsSha256": "39dd6ed9f5932acc19bf82c0b7e87b6487c882f699d7b12cd738ca30586a0156",
+  "pairs": 12,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "35136b6f693f226e829e05ef208892e824b564957920719d8401c2f72142b675",
+  "profiles": {
+    "explicit": {
+      "resolved": 2,
+      "retained": 10,
+      "states": {
+        "0A000": 1,
+        "3F000": 1
+      }
+    },
+    "fresh": {
+      "resolved": 12,
+      "retained": 0,
+      "states": {
+        "00000": 2,
+        "0A000": 4,
+        "3F000": 1,
+        "42704": 4,
+        "42809": 1
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 12,
+      "states": {}
+    }
+  },
+  "serverVersion": 160015,
+  "temporaryNamespaceAcceptances": 2,
+  "transactionRefusals": 2
+}

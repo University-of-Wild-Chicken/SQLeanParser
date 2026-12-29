@@ -1,0 +1,205 @@
+{
+  "binarySha256": "9814bdc7f1a7341a0c323c2fd01e8d639274f0af1b60040cde7cfa52d0a4ea6a",
+  "controls": 6,
+  "driverSha256": "13e49164ed209231e6beb7698233a5d67f4c88787034ca8ed229e7f39985d48e",
+  "inputs": 3,
+  "pairsSha256": "cd490dee29351d8a2c56c172bbdbc08dd9075a8509ebf3df9eebba205537d661",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "44a69077826b1af59411258119e5babeb7560bfff3100cfca39bc38e64ade81c",
+      "control": null,
+      "line": 207,
+      "row": {
+        "array": "_sql_identifier",
+        "base": "name",
+        "check": null,
+        "collation": "C",
+        "defaultValue": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "sql_identifier",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "1e143c08e846b421464366e7757195a6d0559a7e87daa6df83c15f34af233457"
+    },
+    {
+      "canonicalSha256": "eb1d2ef3a6409bdaa4eb7adf067961a4e5dc84ed1c13be944453f8d6db3d4080",
+      "control": null,
+      "line": 226,
+      "row": {
+        "array": "_time_stamp",
+        "base": "timestamptz",
+        "check": null,
+        "collation": null,
+        "defaultValue": "CURRENT_TIMESTAMP(2)",
+        "dimensions": 0,
+        "modifier": 2,
+        "name": "time_stamp",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "9883060e5dfdde2e91a6f8d8d880840753cb3f8002445d9d0ee3c6c25ab9b487"
+    },
+    {
+      "canonicalSha256": "9d202998c24dffb4c9a6476c0b620c8b27c9e6ffccc896084dd7db5aaea40ac6",
+      "control": null,
+      "line": 234,
+      "row": {
+        "array": "_yes_or_no",
+        "base": "varchar",
+        "check": {
+          "expression": "((VALUE)::text = ANY ((ARRAY['YES'::character varying, 'NO'::character varying])::text[]))",
+          "function": 67,
+          "inputCollation": 100,
+          "name": "yes_or_no_check",
+          "operator": 98,
+          "validated": true
+        },
+        "collation": "C",
+        "defaultValue": null,
+        "dimensions": 0,
+        "modifier": 7,
+        "name": "yes_or_no",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "5e7c24b352c98d7f0997380986eb017513981e38cd834446c830faa0500c89c7"
+    },
+    {
+      "canonicalSha256": "3f041674b7f4beac1c5186fe8127d53d49d6be8a319a4455dd821c772ccc4ac2",
+      "control": 1,
+      "line": null,
+      "row": {
+        "array": "_User Label",
+        "base": "name",
+        "check": null,
+        "collation": "C",
+        "defaultValue": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "User Label",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "084ceb6a619c721c8878a69c3900f5390f95b9bdb4927f2a5b3917e5b9503ede"
+    },
+    {
+      "canonicalSha256": "e494bf3099b947e3414f641f72843b80c7614686d0da56bd772e644b391e3d3d",
+      "control": 2,
+      "line": null,
+      "row": {
+        "array": "_user_label",
+        "base": "name",
+        "check": null,
+        "collation": "C",
+        "defaultValue": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "user_label",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "c202b1299305ad86f7c6fcc25c04a12140ae3241090c67be255c37effce7fd78"
+    },
+    {
+      "canonicalSha256": "a3282153f6c444715645f82e3346daf777b1d24294e9a4bdef0190ee556007eb",
+      "control": 3,
+      "line": null,
+      "row": {
+        "array": "_created_at",
+        "base": "timestamptz",
+        "check": null,
+        "collation": null,
+        "defaultValue": "CURRENT_TIMESTAMP",
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "created_at",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "4c09cf79a9a488f6b90b83ed39f8308c08779ef0ad9dd9e464c4110322a77992"
+    },
+    {
+      "canonicalSha256": "027be196895cd586551b8f7b61fefcd93c1b35f36705053d35f346f366101206",
+      "control": 4,
+      "line": null,
+      "row": {
+        "array": "_updated_at",
+        "base": "timestamptz",
+        "check": null,
+        "collation": null,
+        "defaultValue": "CURRENT_TIMESTAMP(0)",
+        "dimensions": 0,
+        "modifier": 6,
+        "name": "updated_at",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "7672043096010c7cda6a8e983e8d3ddb008f8fefb12d2129d33c780a994bd739"
+    },
+    {
+      "canonicalSha256": "fc5b1ba2dd33b896c9393abacb969397782476294a3c44308b85bb29b3266a34",
+      "control": 5,
+      "line": null,
+      "row": {
+        "array": "_season",
+        "base": "varchar",
+        "check": {
+          "expression": "((VALUE)::text = ANY ((ARRAY['SPRING'::character varying, 'SUMMER'::character varying, 'FALL'::character varying])::text[]))",
+          "function": 67,
+          "inputCollation": 100,
+          "name": "ok",
+          "operator": 98,
+          "validated": true
+        },
+        "collation": "C",
+        "defaultValue": null,
+        "dimensions": 0,
+        "modifier": 14,
+        "name": "season",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "1b543ba05719929ee6323d648750c983832cc1138a0cfd500424047c338e3ca2"
+    },
+    {
+      "canonicalSha256": "f389b9e58c2afc526c5d0e4c57faba7c31b201a8b6faa04ce84d635b7f89e8dc",
+      "control": 6,
+      "line": null,
+      "row": {
+        "array": "_tag",
+        "base": "varchar",
+        "check": {
+          "expression": "((VALUE)::text = ANY ((ARRAY['O''Reilly'::character varying, '\u96ea'::character varying])::text[]))",
+          "function": 67,
+          "inputCollation": 100,
+          "name": "Allowed",
+          "operator": 98,
+          "validated": true
+        },
+        "collation": "C",
+        "defaultValue": null,
+        "dimensions": 0,
+        "modifier": -1,
+        "name": "tag",
+        "notNull": false,
+        "owner": "sqlean_test",
+        "schema": "public"
+      },
+      "sqlSha256": "c89c2d95851724061eb02872de41a0b81df76dbe8620f5f4a3253df40312e807"
+    }
+  ],
+  "registrationsSha256": "168f4da174a5d1784043e84e2b550655032359c95d052b48b8d119c84dc94094",
+  "serverVersion": 160015,
+  "source": "information_schema.sql"
+}

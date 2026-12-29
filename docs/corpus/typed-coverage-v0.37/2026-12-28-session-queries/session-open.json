@@ -1,0 +1,41 @@
+{
+  "binarySha256": "8a8a5cdbcd380c96498a50305ced61648531d22129bdb8c0488294d0213491ef",
+  "counts": {
+    "query": 2
+  },
+  "driverSha256": "277669e222d91359551f97b2a127e163a50363dd8e1d9068beceb31498130412",
+  "records": [
+    {
+      "astSha256": "5ce63d7e2d0b17012ddb8146251e1ba96076ad2298a2a631b316a0ba3cf01bda",
+      "canonical": "SELECT \"t\".\"oid\", \"t\".\"typbasetype\", \"t\".\"typtypmod\", \"t\".\"typnotnull\", \"t\".\"typdefault\", \"a\".\"typname\", (SELECT \"array_agg\"(\"pg_get_constraintdef\"(\"oid\")) FROM \"pg_constraint\" WHERE (\"contypid\" = \"t\".\"oid\")) FROM (\"pg_type\" AS \"t\" INNER JOIN \"pg_type\" AS \"a\" ON ((\"a\".\"oid\" = \"t\".\"typarray\") AND (\"a\".\"typelem\" = \"t\".\"oid\"))) WHERE ((((\"t\".\"typnamespace\" = CAST('public' AS \"regnamespace\")) AND (\"t\".\"typname\" =% \"s\")) AND (\"t\".\"typtype\" = 'd')) AND (\"a\".\"typnamespace\" = \"t\".\"typnamespace\"));",
+      "drivers": [
+        "check_domain_registration_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "fresh.outer": "system_catalog_snapshot"
+      },
+      "ordinal": 1,
+      "source": "SELECT t.oid,t.typbasetype,t.typtypmod,t.typnotnull,t.typdefault,a.typname,\n                   (SELECT array_agg(pg_get_constraintdef(oid)) FROM pg_constraint WHERE contypid=t.oid)\n            FROM pg_type t JOIN pg_type a ON a.oid=t.typarray AND a.typelem=t.oid\n            WHERE t.typnamespace='public'::regnamespace AND t.typname=%s\n              AND t.typtype='d' AND a.typnamespace=t.typnamespace",
+      "sqlSha256": "16e2b22bff8c76c776f91faa218b937163b7485e9485530e628af6f1b1a6a458",
+      "statementSha256": "16e2b22bff8c76c776f91faa218b937163b7485e9485530e628af6f1b1a6a458"
+    },
+    {
+      "astSha256": "75c924f7b47b16aca168c3138e5ca4b4b52291025acf4bad5d4fa016f7f7c685",
+      "canonical": "SELECT \"pg_my_temp_schema\"(), \"current_schemas\"($1);",
+      "drivers": [
+        "check_session_queries_cli"
+      ],
+      "kind": "query",
+      "open": {
+        "explicit.outer": "function_signature",
+        "fresh.outer": "function_signature"
+      },
+      "ordinal": 1,
+      "source": "SELECT pg_my_temp_schema(), current_schemas($1)",
+      "sqlSha256": "d3fc0b28ad63819a981a82717e7fe403bf7f2f123a5468b22f921ea4e03ab400",
+      "statementSha256": "d3fc0b28ad63819a981a82717e7fe403bf7f2f123a5468b22f921ea4e03ab400"
+    }
+  ],
+  "replaySha256": "1f230d80019ffc4a017de9fef0f827e1df1ad7b3baa0fbadfb6940bf83ba4b83"
+}

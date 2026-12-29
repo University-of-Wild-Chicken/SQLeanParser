@@ -1,0 +1,491 @@
+{
+  "assuranceChecks": 288,
+  "assuranceSample": [
+    "ctid",
+    "tableoid",
+    "abs",
+    "to_json",
+    "record_out",
+    "concat",
+    "count",
+    "any_value",
+    "array_agg",
+    "first_value",
+    "mode",
+    "rank"
+  ],
+  "assuranceSha256": "fb374586b1e743402648222cff92d14aa34b3a8763afaab09b2f97d30b1be575",
+  "binarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "contexts": 16200,
+  "deferred": 0,
+  "differences": 0,
+  "driverSha256": "c5256a012f3e3f8617ffab0f8a93434f05dc68c816473f89231c4632ba6e6354",
+  "namesSha256": "5a0586faf04958408869a86621922d6f3bdb37c42a8d702f088d37d976483813",
+  "nativeChecks": 32400,
+  "nativeSha256": "f611e2e39263c5b0383a64d70ab5236e33421d2bc04fa308596ab584eccec20d",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "priorDecided": 0,
+  "priorDeferred": 16200,
+  "priorReportsSha256": "1b3ba364001ee6531c38d79fc69ae2b7a0c15fc1397e6a7c632f6650891c6768",
+  "priorTypedChecks": 32400,
+  "programs": 8100,
+  "projections": {
+    "tableCast": {
+      "contexts": 5400,
+      "lower": false,
+      "profiles": {
+        "implicit": {
+          "assuranceSha256": "27ef6cabc8438390844b50ca91e7c51808cc2ae752a3d324a196a6f21f5630dc",
+          "deferred": [],
+          "differences": [],
+          "effectivePath": [
+            "pg_catalog",
+            "public"
+          ],
+          "fieldKinds": {
+            "aggregate": 7,
+            "function": 24,
+            "hypothetical": 4,
+            "ordered": 1,
+            "window": 4
+          },
+          "nativeSha256": "2cc604d85e563de5ed766e55c91b2bde4553a72ec142e8f240c3293a51751ccb",
+          "nativeStates": {
+            "00000": 37,
+            "42703": 2654,
+            "42809": 9
+          },
+          "outcomes": {
+            "00000/accepted": 37,
+            "42703/rejected": 2654,
+            "42809/rejected": 9
+          },
+          "priorDeferrals": {
+            "whole_row_function": 2700
+          },
+          "priorOutcomes": {
+            "00000/deferred": 37,
+            "42703/deferred": 2654,
+            "42809/deferred": 9
+          },
+          "priorReportsSha256": "dbdb2768271ac8c763c7d4610b39919a8ba8d1b759a2b2d3389eb0df77df23bb",
+          "reportsSha256": "a9a839cacb494c67a1ecaae6c8ba397d67b91268c409ab45424eb6a4c4e55b76",
+          "searchPath": [
+            "public"
+          ],
+          "subsets": {
+            "stock": {
+              "00000/accepted": 31,
+              "42703/rejected": 2654,
+              "42809/rejected": 9
+            },
+            "system": {
+              "00000/accepted": 6
+            }
+          },
+          "syntaxSha256": "880f816431d3e6ce7957baa6c8bd3323d5514649c5477765380eacfe40d328ff",
+          "transitions": {
+            "deferred/accepted": 37,
+            "deferred/rejected": 2663
+          }
+        },
+        "publicFirst": {
+          "assuranceSha256": "27ef6cabc8438390844b50ca91e7c51808cc2ae752a3d324a196a6f21f5630dc",
+          "deferred": [],
+          "differences": [],
+          "effectivePath": [
+            "public",
+            "pg_catalog"
+          ],
+          "fieldKinds": {
+            "aggregate": 7,
+            "function": 24,
+            "hypothetical": 4,
+            "ordered": 1,
+            "window": 4
+          },
+          "nativeSha256": "2cc604d85e563de5ed766e55c91b2bde4553a72ec142e8f240c3293a51751ccb",
+          "nativeStates": {
+            "00000": 37,
+            "42703": 2654,
+            "42809": 9
+          },
+          "outcomes": {
+            "00000/accepted": 37,
+            "42703/rejected": 2654,
+            "42809/rejected": 9
+          },
+          "priorDeferrals": {
+            "whole_row_function": 2700
+          },
+          "priorOutcomes": {
+            "00000/deferred": 37,
+            "42703/deferred": 2654,
+            "42809/deferred": 9
+          },
+          "priorReportsSha256": "dbdb2768271ac8c763c7d4610b39919a8ba8d1b759a2b2d3389eb0df77df23bb",
+          "reportsSha256": "a9a839cacb494c67a1ecaae6c8ba397d67b91268c409ab45424eb6a4c4e55b76",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "subsets": {
+            "stock": {
+              "00000/accepted": 31,
+              "42703/rejected": 2654,
+              "42809/rejected": 9
+            },
+            "system": {
+              "00000/accepted": 6
+            }
+          },
+          "syntaxSha256": "880f816431d3e6ce7957baa6c8bd3323d5514649c5477765380eacfe40d328ff",
+          "transitions": {
+            "deferred/accepted": 37,
+            "deferred/rejected": 2663
+          }
+        }
+      },
+      "programs": 2700,
+      "registryDefinitions": [],
+      "source": "measurements AS m",
+      "sourcesSha256": "66eed8536372fc9ed2cb3eedb32a8fa5abd6ea2d1b95ff9713baf7012d7d4fd1",
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "flag",
+              "nullable": true,
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            },
+            {
+              "name": "n",
+              "nullable": true,
+              "type": "smallint"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      ]
+    },
+    "tableLower": {
+      "contexts": 5400,
+      "lower": true,
+      "profiles": {
+        "implicit": {
+          "assuranceSha256": "27ef6cabc8438390844b50ca91e7c51808cc2ae752a3d324a196a6f21f5630dc",
+          "deferred": [],
+          "differences": [],
+          "effectivePath": [
+            "pg_catalog",
+            "public"
+          ],
+          "fieldKinds": {
+            "aggregate": 7,
+            "function": 24,
+            "hypothetical": 4,
+            "ordered": 1,
+            "window": 4
+          },
+          "nativeSha256": "0c6d5848be606173661afbe63f16910a3d5bc779e5cfc2339df06067cadd9be6",
+          "nativeStates": {
+            "00000": 37,
+            "42703": 2654,
+            "42809": 9
+          },
+          "outcomes": {
+            "00000/accepted": 37,
+            "42703/rejected": 2654,
+            "42809/rejected": 9
+          },
+          "priorDeferrals": {
+            "whole_row_function": 2700
+          },
+          "priorOutcomes": {
+            "00000/deferred": 37,
+            "42703/deferred": 2654,
+            "42809/deferred": 9
+          },
+          "priorReportsSha256": "dbdb2768271ac8c763c7d4610b39919a8ba8d1b759a2b2d3389eb0df77df23bb",
+          "reportsSha256": "a9a839cacb494c67a1ecaae6c8ba397d67b91268c409ab45424eb6a4c4e55b76",
+          "searchPath": [
+            "public"
+          ],
+          "subsets": {
+            "stock": {
+              "00000/accepted": 31,
+              "42703/rejected": 2654,
+              "42809/rejected": 9
+            },
+            "system": {
+              "00000/accepted": 6
+            }
+          },
+          "syntaxSha256": "b0e958d6b997a7bebbf3cd5855e8bd94cd33969887d9195feea0c1e7927852cd",
+          "transitions": {
+            "deferred/accepted": 37,
+            "deferred/rejected": 2663
+          }
+        },
+        "publicFirst": {
+          "assuranceSha256": "27ef6cabc8438390844b50ca91e7c51808cc2ae752a3d324a196a6f21f5630dc",
+          "deferred": [],
+          "differences": [],
+          "effectivePath": [
+            "public",
+            "pg_catalog"
+          ],
+          "fieldKinds": {
+            "aggregate": 7,
+            "function": 24,
+            "hypothetical": 4,
+            "ordered": 1,
+            "window": 4
+          },
+          "nativeSha256": "bb51101d7399690f3431161a90dfc6f3b0f421b918b3cfdcbff5f6a2e0c9bf2e",
+          "nativeStates": {
+            "00000": 37,
+            "42703": 2654,
+            "42809": 9
+          },
+          "outcomes": {
+            "00000/accepted": 37,
+            "42703/rejected": 2654,
+            "42809/rejected": 9
+          },
+          "priorDeferrals": {
+            "whole_row_function": 2700
+          },
+          "priorOutcomes": {
+            "00000/deferred": 37,
+            "42703/deferred": 2654,
+            "42809/deferred": 9
+          },
+          "priorReportsSha256": "dbdb2768271ac8c763c7d4610b39919a8ba8d1b759a2b2d3389eb0df77df23bb",
+          "reportsSha256": "a9a839cacb494c67a1ecaae6c8ba397d67b91268c409ab45424eb6a4c4e55b76",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "subsets": {
+            "stock": {
+              "00000/accepted": 31,
+              "42703/rejected": 2654,
+              "42809/rejected": 9
+            },
+            "system": {
+              "00000/accepted": 6
+            }
+          },
+          "syntaxSha256": "b0e958d6b997a7bebbf3cd5855e8bd94cd33969887d9195feea0c1e7927852cd",
+          "transitions": {
+            "deferred/accepted": 37,
+            "deferred/rejected": 2663
+          }
+        }
+      },
+      "programs": 2700,
+      "registryDefinitions": [],
+      "source": "measurements AS m",
+      "sourcesSha256": "6017e3e8ca07bb71bfd27941005188de8102a40121bec4c7cdeeb534caa72e14",
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "flag",
+              "nullable": true,
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            },
+            {
+              "name": "n",
+              "nullable": true,
+              "type": "smallint"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      ]
+    },
+    "valuesLower": {
+      "contexts": 5400,
+      "lower": true,
+      "profiles": {
+        "implicit": {
+          "assuranceSha256": "dd26aa977367ec5a56cbabd5498876dae20bece7e2f194c2e72b3e3d2322bebe",
+          "deferred": [],
+          "differences": [],
+          "effectivePath": [
+            "pg_catalog",
+            "public"
+          ],
+          "fieldKinds": {
+            "aggregate": 7,
+            "function": 24,
+            "hypothetical": 4,
+            "ordered": 1,
+            "window": 4
+          },
+          "nativeSha256": "56fd8cdf9ad575c51ca9b548b9f31b8c5cf2b5ec24fb2df389d37f450f02d2a9",
+          "nativeStates": {
+            "00000": 31,
+            "42703": 2660,
+            "42809": 9
+          },
+          "outcomes": {
+            "00000/accepted": 31,
+            "42703/rejected": 2660,
+            "42809/rejected": 9
+          },
+          "priorDeferrals": {
+            "function_signature": 2700
+          },
+          "priorOutcomes": {
+            "00000/deferred": 31,
+            "42703/deferred": 2660,
+            "42809/deferred": 9
+          },
+          "priorReportsSha256": "3ad192653112f64ea048f04d237cbbb8de4487c3c2271fb6c537384170a7291b",
+          "reportsSha256": "3d79cfa22f83790f49c1285a87161f22a31ff9f948b402a0cb35a838470aa218",
+          "searchPath": [
+            "public"
+          ],
+          "subsets": {
+            "stock": {
+              "00000/accepted": 31,
+              "42703/rejected": 2654,
+              "42809/rejected": 9
+            },
+            "system": {
+              "42703/rejected": 6
+            }
+          },
+          "syntaxSha256": "12fdb4132e7bf8fe70453f6c0403dedffdf117102ee8db77b41172045d29b2db",
+          "transitions": {
+            "deferred/accepted": 31,
+            "deferred/rejected": 2669
+          }
+        },
+        "publicFirst": {
+          "assuranceSha256": "7d7c177dfe041b257fd628caf3b84bec594f8519bdcf7f12ef16aed58648021b",
+          "deferred": [],
+          "differences": [],
+          "effectivePath": [
+            "public",
+            "pg_catalog"
+          ],
+          "fieldKinds": {
+            "aggregate": 7,
+            "function": 24,
+            "hypothetical": 4,
+            "ordered": 1,
+            "window": 4
+          },
+          "nativeSha256": "155cd7a7ca0bcc076feef11682bea8861707ece90ef0fed0be84c9d9160fe37a",
+          "nativeStates": {
+            "00000": 31,
+            "42703": 2660,
+            "42809": 9
+          },
+          "outcomes": {
+            "00000/accepted": 31,
+            "42703/rejected": 2660,
+            "42809/rejected": 9
+          },
+          "priorDeferrals": {
+            "function_signature": 2700
+          },
+          "priorOutcomes": {
+            "00000/deferred": 31,
+            "42703/deferred": 2660,
+            "42809/deferred": 9
+          },
+          "priorReportsSha256": "3ad192653112f64ea048f04d237cbbb8de4487c3c2271fb6c537384170a7291b",
+          "reportsSha256": "594aec4ad85de062f7b58b094d27ec88d8878213c87749605345fcf0c2a6daf5",
+          "searchPath": [
+            "public",
+            "pg_catalog"
+          ],
+          "subsets": {
+            "stock": {
+              "00000/accepted": 31,
+              "42703/rejected": 2654,
+              "42809/rejected": 9
+            },
+            "system": {
+              "42703/rejected": 6
+            }
+          },
+          "syntaxSha256": "12fdb4132e7bf8fe70453f6c0403dedffdf117102ee8db77b41172045d29b2db",
+          "transitions": {
+            "deferred/accepted": 31,
+            "deferred/rejected": 2669
+          }
+        }
+      },
+      "programs": 2700,
+      "registryDefinitions": [
+        "CREATE FUNCTION public.abs(integer) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$",
+        "CREATE FUNCTION public.length(boolean) RETURNS integer LANGUAGE SQL AS $$SELECT 20$$",
+        "CREATE FUNCTION public.length(integer) RETURNS integer LANGUAGE SQL AS $$SELECT 21$$",
+        "CREATE FUNCTION public.lower(text) RETURNS text LANGUAGE SQL AS $$SELECT 'ok'::text$$",
+        "CREATE FUNCTION public.power(boolean,integer) RETURNS integer LANGUAGE SQL AS $$SELECT 1$$"
+      ],
+      "source": "(VALUES (1, true, 'a')) AS m(i,flag,label)",
+      "sourcesSha256": "bd4f96d897368cd19124b2ab044560507b1e9ca1e4eb5c7d93168fe6f3b79b30",
+      "tables": []
+    }
+  },
+  "reportsSha256": "a3e153ebd52d02ab81cda1d8072aa4489e0f6487a7604e6a5563057e16d5011a",
+  "resolvedInvalid": 15990,
+  "resolvedValid": 210,
+  "retainedInvalid": 0,
+  "retainedValid": 0,
+  "serverVersion": 160015,
+  "sourcesSha256": "60fada00442433f5b8218f7615a309980e09d35b4c132ff471c1ae301dbc3677",
+  "states": {
+    "00000": 210,
+    "42703": 15936,
+    "42809": 54
+  },
+  "stockNames": 2694,
+  "syntaxSha256": "9b05044df6908e462d3a08082523a4b18675599a14b76d0f4eeaf1eb48eb135e",
+  "systemNames": [
+    "ctid",
+    "tableoid",
+    "xmin",
+    "xmax",
+    "cmin",
+    "cmax"
+  ],
+  "transitions": {
+    "deferred/accepted": 210,
+    "deferred/rejected": 15990
+  },
+  "typedChecks": 32400,
+  "viewChecks": 420
+}

@@ -54,13 +54,39 @@ def pairs(binary):
 
 
 def check_static(sql, state, body_status, actual, explicit):
-    require(explicit["status"] == "unsupported" and actual["status"] ==
+    # Only the argument-default example has a complete stored-block
+    # derivation in the ordinary-role profile.
+    action = bool(body_status) and "DEFAULT 2" in sql
+    expected = "valid" if state == "00000" else "invalid"
+    if state == "22023":
+        setting = explicit["bodyLookup"]
+        require(explicit["stage"] == "plpgsql-first-use" and setting["rule"] == "io-setting" and
+                setting["priorDiagnostic"]["code"] == "guc.catalog" and not setting["caught"] and
+                setting["before"] == setting["current"] == setting["onRollback"] == "1" and
+                explicit["diagnostic"]["code"] == "postgresql.22023" and explicit["externalConditions"],
+                (sql, explicit))
+    elif not action:
+        fact = explicit["standaloneRoutine"]
+        require(fact["rule"] == ("pl-validator" if body_status else "first-utility")
+                and explicit["externalConditions"] and explicit.get("outputRoutine") == actual.get("outputRoutine")
+                and (state == "00000" or explicit["diagnostic"]["code"] == "postgresql." + state),
+                (sql, explicit))
+        if not body_status:
+            require(fact["compiled"] and fact["operation"] == explicit["priorDiagnostic"]["code"]
+                    and explicit["stage"] == "plpgsql-first-use"
+                    and explicit.get("catalogUnchanged") == actual.get("catalogUnchanged"), explicit)
+    require(explicit["status"] == expected and actual["status"] ==
             ("valid" if state == "00000" else "invalid"), (sql, actual, explicit))
     if state != "00000":
         require(actual["diagnostic"]["code"] == "postgresql." + state, (sql, actual))
     if body_status:
-        require(actual["stage"] == "plpgsql-creation" and explicit["diagnostic"]["code"] == "plpgsql.creation_catalog",
-                ("registration erased body result", actual))
+        require(actual["stage"] == "plpgsql-creation", ("registration erased body result", actual))
+        if action:
+            from check_plpgsql_creation_actions_cli import inspect_creation
+            require(inspect_creation(explicit) == dict(name="f", args=[23], schema="public",
+                                                       kind="f", result=23, set=False), (sql, explicit))
+        else:
+            require(explicit["priorDiagnostic"]["code"] == "plpgsql.creation_catalog", (sql, explicit))
         checked_body = actual["bodyAssurance"]
         snapshot = explicit["bodyAssurance"]
         if body_status in {"anonymous-return", "exit-loop", "implicit-exit"}:

@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_plpgsql_cursor_entry_cli import PLANNER, sources
 from check_postgresql_cli import connection, sql_literal
 from check_procedure_call_cli import canonical, native
@@ -192,6 +192,7 @@ def probe(pg, key, name, text, case):
 
 
 def verify(path, key, sql, schema, mode, case):
+    from check_plpgsql_creation_actions_cli import check_registration
     path.write_text(json.dumps(schema))
     flags = ["--schema", str(path)]
     original = "plpgsql_setting" if key in PROJECTIONS else "plpgsql_dynamic_sql"
@@ -201,7 +202,7 @@ def verify(path, key, sql, schema, mode, case):
         value = json.loads(proc.stdout)
         assert proc.returncode == EXIT_CODES[value["status"]]
         creation = value.pop("creationAssurance")
-        assert creation["status"] == "unsupported" and creation["stage"] == "plpgsql-creation"
+        check_registration(EXE, schema, sql, creation)
         assert value["stage"] == "plpgsql-body"
         if mode == "applied":
             q, count, expected = case
@@ -225,7 +226,9 @@ def verify(path, key, sql, schema, mode, case):
             want = dict(stage="function-invocation", inputRows=count, sqlstate=state, consumer=consumer)
             assert proof == {**want, **expected, **settings}, (key, q, proof, want, expected)
         else:
-            assert value["status"] == "unsupported" and value["diagnostic"]["code"] == original, (key, value)
+            from plpgsql_body_context import stock_obligation
+            pending = stock_obligation(sql, value, "call") if mode == "open" else value
+            assert pending["status"] == "unsupported" and pending["diagnostic"]["code"] == original, (key, value)
             assert "cursorTransfer" not in value
             if mode == "open":
                 proof = value["staticContract"]

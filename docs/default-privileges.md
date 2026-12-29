@@ -2,7 +2,9 @@
 
 The `sqlean-pg16-default-privileges-v0.1` profile checks the PostgreSQL 16 template catalog for future tables, sequences, routines, types and schemas. The parser accepts `FOR ROLE|USER`, `IN SCHEMA`, multiple owners, schemas and grantees, PUBLIC, ALL, explicit privileges, grant options and both revoke behaviors. Stored grantors are the template owners. Permission to alter another owner's template follows effective inheritance. PostgreSQL checks that specified namespaces exist and permits changing defaults there even when the actor cannot create an object in them.
 
-Supply `schemaState`, `roleCatalog` with its membership graph and a `defaultPrivilegeState` member of the schema JSON file.
+For a [symbolic action](default-privilege-actions.md), a table list can
+suffice when only the current role is involved. A standalone `schemaState`
+adds role and schema names. For a concrete successor, supply `schemaState`, `roleCatalog` with its membership graph and a `defaultPrivilegeState` member of the schema JSON file.
 
 ```json
 {"database":"appdb","externalObjectClear":["reader"],"rows":[

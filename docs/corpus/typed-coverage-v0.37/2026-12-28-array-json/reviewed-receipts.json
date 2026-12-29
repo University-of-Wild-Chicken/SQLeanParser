@@ -1,0 +1,118 @@
+[
+  {
+    "columns": [
+      [
+        "to_jsonb",
+        3802
+      ]
+    ],
+    "new": {
+      "diagnostic": null,
+      "id": "r6459",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "bf707e14f615655e1128c6d07668712a8bab9e2048a9feade017d5e5e50d7060",
+      "status": "valid",
+      "typedSha256": "6a38f78288cf34952b4e1c0493f41ec5ba9c3f94db24e715f65df040703e39b3"
+    },
+    "old": {
+      "diagnostic": null,
+      "id": "r6459",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "bf707e14f615655e1128c6d07668712a8bab9e2048a9feade017d5e5e50d7060",
+      "status": "valid",
+      "typedSha256": "7381e3648c2df8f912525ae41f95997726554fa081fae08d150c6d2e6d417101"
+    },
+    "sql": "select to_jsonb(timestamp '2014-05-28 12:22:35.614298');"
+  },
+  {
+    "columns": [
+      [
+        "{1,2,3,4}",
+        1007
+      ]
+    ],
+    "new": {
+      "diagnostic": null,
+      "id": "r6887",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "8fe725a73d78d070b95b7a62085e1b9284e6224547eba412a66acf0abd4b050c",
+      "status": "valid",
+      "typedSha256": "10a195b961b63adf4bc200a0c23925ae1fe80c0d02cf8d7323086b4de0b5233b"
+    },
+    "old": {
+      "diagnostic": null,
+      "id": "r6887",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "8fe725a73d78d070b95b7a62085e1b9284e6224547eba412a66acf0abd4b050c",
+      "status": "valid",
+      "typedSha256": "1488d1d2e7012e81a4c2ffb6c9e7e15f04eb5aca97095c35eb6827938b88bcd9"
+    },
+    "sql": "SELECT array_cat(ARRAY[1,2], ARRAY[3,4]) AS \"{1,2,3,4}\";"
+  },
+  {
+    "columns": [
+      [
+        "{{1,2},{3,4},{5,6}}",
+        1007
+      ]
+    ],
+    "new": {
+      "diagnostic": null,
+      "id": "r6888",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "e5e61199b30a134696380a79d2ebbc780feb35ea33cd42422603a67f4439a2e8",
+      "status": "valid",
+      "typedSha256": "3549d47117e28864b4485a11f0cc59b2aae796413695ba2d2c1441571ddbbd8f"
+    },
+    "old": {
+      "diagnostic": null,
+      "id": "r6888",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "e5e61199b30a134696380a79d2ebbc780feb35ea33cd42422603a67f4439a2e8",
+      "status": "valid",
+      "typedSha256": "2c6e8c89b8f8169a8ee1deec3f926df8fa0aa43440645c293b463ddbcafb202c"
+    },
+    "sql": "SELECT array_cat(ARRAY[1,2], ARRAY[[3,4],[5,6]]) AS \"{{1,2},{3,4},{5,6}}\";"
+  },
+  {
+    "columns": [
+      [
+        "{{3,4},{5,6},{1,2}}",
+        1007
+      ]
+    ],
+    "new": {
+      "diagnostic": null,
+      "id": "r6889",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "5e14a813f229746bd63f70115f3499b752c1c79fc7b6cff2a0c828e6c106bec6",
+      "status": "valid",
+      "typedSha256": "6c16d7d065ede5ec0b58efa383d9b57018ade0adf26ace669309fac51566e38d"
+    },
+    "old": {
+      "diagnostic": null,
+      "id": "r6889",
+      "mode": "default",
+      "native": "00000|1",
+      "origin": "raw",
+      "sqlSha256": "5e14a813f229746bd63f70115f3499b752c1c79fc7b6cff2a0c828e6c106bec6",
+      "status": "valid",
+      "typedSha256": "c96263532e96dcc6aa4d5435e80e41650678a8a84c00f08d5e1b03dc7c060162"
+    },
+    "sql": "SELECT array_cat(ARRAY[[3,4],[5,6]], ARRAY[1,2]) AS \"{{3,4},{5,6},{1,2}}\";"
+  }
+]

@@ -1,10 +1,12 @@
 import SQLean.DDLContract.TableStorageSpec
+import SQLean.DDLContract.CreationPrerequisites
 import SQLean.DDLContract.SchemaCreate
 import SQLean.InitialCatalog.CreateTable
 
 namespace SQLean.DDLContract.TableStorage
 open Advanced SelectContract
 open Lean (Json toJson)
+deriving instance Lean.FromJson, Lean.ToJson for SequenceSettings
 deriving instance Lean.FromJson, Lean.ToJson for PartitionKey, AttributeSetting, OwnedSequence, ConstraintIndex, ForeignKeyDetails
 deriving instance Lean.FromJson for StoredConstraint
 
@@ -20,7 +22,7 @@ instance : Lean.ToJson Properties where
     ("constraints",toJson p.constraints),("sequences",toJson p.sequences),("options",toJson p.options)] ++
     p.toastOptions.toList.map (fun opts => ("toastOptions",toJson opts)))
 
-deriving instance Lean.FromJson, Lean.ToJson for CompositeShape, Stored, IndexOidOrder, DefaultPartitionKeys
+deriving instance Lean.FromJson, Lean.ToJson for CompositeShape, Stored, Placement, IndexOidOrder, DefaultPartitionKeys
 deriving instance Lean.FromJson for State
 instance : Lean.ToJson State where
   toJson st := Json.mkObj ([
@@ -35,6 +37,8 @@ instance : Lean.ToJson State where
     st.builtinCasts.toList.map (fun flag => ("builtinCasts",toJson flag)) ++
     st.additionalRoutines.toList.map (fun ns => ("additionalRoutines",toJson ns)) ++
     st.defaultPartitionKeys.toList.map (fun keys => ("defaultPartitionKeys",toJson keys)) ++
+    st.copySources.toList.map (fun ids => ("copySources",toJson ids)) ++
+    st.placement.toList.map (fun p => ("placement",toJson p)) ++
     st.indexOidOrder.toList.map (fun order => ("indexOidOrder",toJson order)) ++
     st.protectedHeaps.toList.map (fun names => ("protectedHeaps",toJson names)))
 
@@ -96,11 +100,16 @@ def analyze (p : Profile) (tables : Catalog) (ps : SelectContract.ParameterEnv) 
               | none => pure ()
           throw (error detail)
       | .ok result =>
+        let some ⟨registration⟩ := registrationEvidence tables s c (st.site s c) | throw (error .unsupported)
+        let some ⟨admitted⟩ := CreationPrerequisites.evidence c | throw (error .unsupported)
         if out : TableNamespace.wellFormed result.namespaceState ∧ TableNamespace.compatible result.namespaceState result.tables ∧
             WellFormedEnvironment result.tables ps ∧ CollationEnvironment p result.tables then
           if coherent : result.storage.coherent result.namespaceState result.tables then
-              return .certified ⟨result,h,env,transition,coherent,out⟩
-            else throw (error .unsupported)
+            if registered : parentsRegistered st c then
+              if copied : copiesResolved s c then
+                if dependencies : foreignKeysInstalled tables s st c result then
+                  return .certified ⟨result,h,env,admitted,registered,copied,dependencies,registration,transition,coherent,out⟩
+          throw (error .unsupported)
         else throw (error .unsupported)
     else throw (error .unsupported)
   else throw (error .unsupported)
@@ -134,6 +143,7 @@ def blocksPlainContract (s : State) (cmd : Advanced.Statement) : Bool :=
     | .withStatement w => ctes w | _ => false
   | .copyCommand c => match c.subject with
     | .relation r _ => c.fromInput && target r.schema r.name
+    | .mutation _ => s.stored.any specialWrite
     | .statement b => body b | .merge m => target m.schema m.table | _ => false
   | .alterTable .. | .dropTable .. => true
   | _ => false

@@ -10,6 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+import check_plpgsql_delayed_compilation_cli as delayed
 from check_assurance_cli import EXE, ROOT
 from check_create_schema_cli import native
 from check_postgresql_cli import connection, sql_literal
@@ -83,7 +84,32 @@ def static_result(binary, schema, item):
     status = result["status"]
     assert {"valid":0,"invalid":1,"unsupported":3,"inconclusive":4}[status] == p.returncode, (p.stdout,p.stderr)
     body = {key: result.get(key) for key in ("status", "profile", "diagnostic", "evidence")}
-    if "staticContract" in result:
+    if "backendPolling" in result:
+        assert status == "valid" and result["externalConditions"]
+        body.update(backendPolling=result["backendPolling"], externalConditions=result["externalConditions"])
+    if "polymorphicReturn" in result:
+        assert status == "valid" and "staticContract" not in result, (item[:3], result)
+        body["polymorphicReturn"] = result["polymorphicReturn"]
+    if "recordAlternatives" in result:
+        assert status == "valid" and "staticContract" not in result, (item[:3], result)
+        body["recordAlternatives"] = result["recordAlternatives"]
+    if "bodyLookup" in result:
+        # The inline checker retains its prerequisites after a stock lookup.
+        # Keep the solved first use out of the deferred obligation count.
+        lookup = result["bodyLookup"]
+        kind, state = {"cast-target": ("query-type-limit", "42704"),
+                       "range-argument": ("range-argument", "42883"),
+                       "named-argument": ("named-lookup", "42883")}[lookup["rule"]]
+        assert status == "invalid" and result["diagnostic"]["code"] == "postgresql." + state
+        assert result["stage"] == lookup["stage"] == "plpgsql-first-use" and result["externalConditions"]
+        assert result["staticContract"]["kind"] == kind and lookup["registration"] is None
+        body.update(bodyLookup=lookup, prerequisites=result["staticContract"])
+    elif "bodyContext" in result:
+        from plpgsql_body_context import symbolic_body
+        prior = symbolic_body(result)
+        body.update(bodyContext=result["bodyContext"], prerequisites=prior["staticContract"],
+                    externalConditions=result["externalConditions"])
+    elif "staticContract" in result:
         contract = result["staticContract"]
         assert status == "unsupported" and isinstance(contract.get("kind"), str) and contract["kind"], item[:3]
         # This is a conditional judgment. Count it independently from a
@@ -95,12 +121,39 @@ def static_result(binary, schema, item):
         typed = checked_statement(binary, schema, sql)
         static = typed["static"]
         creation = result.pop("creationAssurance")
-        assert creation["stage"] == "plpgsql-creation" and creation["status"] == "unsupported", creation
+        from check_plpgsql_creation_actions_cli import inspect_creation
+        if "plpgsqlSignatureAction" in creation:
+            from check_plpgsql_signature_actions_cli import inspect_action
+            inspect_action(creation)
+            assert creation["plpgsqlSignatureAction"]["routine"] == typed["ast"]["routine"]["definition"]["name"]
+        else:
+            assert inspect_creation(creation)["name"] == typed["ast"]["routine"]["definition"]["name"], creation
         assert static == {**creation, "bodyAssurance": result}, (item[:3], static, result)
         body["stage"] = result["stage"]
         body["creationAssurance"] = creation
         body["name"] = typed["ast"]["routine"]["definition"]["name"]
     return body
+
+
+def verify_conditional(binary, schema, item, result):
+    """Every deferred direct definition needs a specific callable or inline judgment."""
+    if result["status"] != "unsupported":
+        return
+    fact = result["staticContract"]
+    assert fact["stage"] and fact["conditions"] and fact["obligations"], item[:3]
+    assert fact.get("invocation", "unresolved") == "unresolved" and "registration" not in fact, item[:3]
+    first = checked_statement(binary, schema, item[-1])
+    for text in (item[-1], first["canonical"]):
+        parsed = first if text == item[-1] else checked_statement(binary, schema, text)
+        assert parsed["ast"] == first["ast"] and parsed["canonical"] == first["canonical"], item[:3]
+        body = parsed["static"].get("bodyAssurance", parsed["static"])
+        assert body["status"] == "unsupported" and body["staticContract"] == fact, item[:3]
+        checked = subprocess.run([binary, "--assurance", "checked", "--schema", schema], input=text,
+                                 text=True, capture_output=True, timeout=60)
+        answer = json.loads(checked.stdout)
+        assert checked.returncode == 3 and answer["status"] == "unsupported" and answer["evidence"] == "none", item[:3]
+        assert answer["diagnostic"]["code"] == result["diagnostic"]["code"], item[:3]
+        assert answer["staticContract"] == fact, item[:3]
 
 
 def checked_statement(binary, schema, sql):
@@ -122,7 +175,9 @@ def compare_initial(args, rows, sources, canonical, pool):
         if result.get("stage") == inline.STAGE:
             rejection = inline.rejection(args.binary, sql, result)
             result = result["bodyAssurance"]
-        fields = ("status", "profile", "diagnostic", "evidence", "stage", "externalConditions", "independentBody", "stockRelation")
+        fields = ("status", "profile", "diagnostic", "evidence", "stage", "externalConditions", "independentBody",
+                  "stockRelation", "compileFailure", "conditionalEntry", "signatureEntry", "compositeReturn",
+                  "argumentEntry", "installedBody", "directContract", "invocationAssurance")
         body = {key: result[key] for key in fields if key in result}
         if creation := result.get("creationAssurance"):
             body["creationAssurance"] = {"stage": creation["stage"], "status": creation["status"]}
@@ -134,6 +189,8 @@ def compare_initial(args, rows, sources, canonical, pool):
         for row, (sql, rendered) in zip(rows, pairs, strict=True):
             for form in ("source", "canonical"):
                 body, rejection = next(forms)
+                if "compileFailure" in body:
+                    delayed.prior_entry((row["source"], row["line"]), body)
                 row.setdefault("initialBodyContract", {})[form] = body
                 if rejection:
                     row.setdefault("initialInlineRejection", {})[form] = rejection
@@ -142,7 +199,8 @@ def compare_initial(args, rows, sources, canonical, pool):
             if key in first_use.ALL:
                 row["initialBodyReplay"] = first_use.compare_pair(pg, sql, rendered)
     inline.check_replay(rows)
-    return first_use.check_replay(rows)
+    return first_use.check_replay(rows, require_signatures=True, require_composites=True,
+                                  require_arguments=True, require_installed=True)
 
 
 def language_catalog(snapshot, names):
@@ -193,12 +251,18 @@ def client_bodies(args, templates, schema):
             item = (path,None,line,sql)
             parsed = replay(args.binary,item)
             assert parsed["body"] == "typed", (path,sql,parsed)
+            contract = static_result(args.binary, schema, item)
+            if "oldpid" in inputs:
+                assert contract["status"] == "valid" and contract["backendPolling"] == dict(
+                    stage="inline-entry", pid=int(inputs["oldpid"]), counter="c", initial=0, maxClears=2147483647,
+                    overflowSqlstate="22003", refresh="pg_stat_clear_snapshot")
+                assert static_result(args.binary, schema, (path, None, line, canonical)) == contract
             evidence.append({**template, "clientFirstLine":first,"clientLastLine":last,"clientSql":client,
                 "clientSha256":hashlib.sha256(client.encode()).hexdigest(), "sourceFileSha256":hashlib.sha256(source.encode()).hexdigest(),
                 "psqlVersion":version, "psqlInputs":inputs, "serverSql":sql, "serverSqlSha256":parsed["sqlSha256"],
                 "body":parsed["body"],"sourceExecutionSqlstate":"00000","canonicalExecutionSqlstate":"00000",
                 "canonicalSql":canonical, "canonicalSqlSha256":hashlib.sha256(canonical.encode()).hexdigest(),
-                "emptyCatalogContract":static_result(args.binary,schema,item)})
+                "emptyCatalogContract":contract})
     return evidence
 
 def native_outcomes(args, forms, directory, names):
@@ -411,6 +475,9 @@ def main():
         templates = client_bodies(args,templates,schema)
         rows = list(pool.map(lambda item: replay(binary, item), items))
         static = list(pool.map(lambda item: static_result(binary,schema,item),items))
+        # Templates have independent psql expansions. Only the direct inputs
+        # participate in this comparison of conditional judgments.
+        list(pool.map(lambda item, result: verify_conditional(binary, schema, item, result), items, static))
         for row, observation in zip(rows,static,strict=True):
             row["emptyCatalogContract"] = observation
         native_replay, initial = compare_definitions(args, items, rows, templates, pool, Path(temp))
@@ -419,6 +486,29 @@ def main():
         row.update(startChar=begin,endChar=end,originalStatement=legacy)
     assert len(rows) == 585, len(rows)
     assert len(templates) == 2, templates
+    # Bind the separately checked ordinary-role pg_proc projections to
+    # these same source strings. The body replay below counts invocation.
+    actions = sorted((r["sqlSha256"], registration["staticContract"]["effect"]["registration"])
+                     for r in rows if (registration := r["emptyCatalogContract"].get("creationAssurance"))
+                     and "staticContract" in registration)
+    # Eleven of the accepted definitions occur twice in upstream sources.
+    assert len(actions) == 436 and len({key for key, _ in actions}) == 425
+    assert hashlib.sha256(json.dumps(actions, separators=(",", ":")).encode()).hexdigest() == (
+        "98212cd7d5d0c233a1df890d66f8da86315198611b6c58a2fa49db6e3bbe4b3b"), "PL/pgSQL creation actions changed"
+    # The remaining declarations are unique. Match their actual spellings
+    # to the audited corpus before comparing signatures and SQLSTATEs.
+    from check_plpgsql_signature_actions_cli import INDICES, NATIVE, inspect_action, native_digest
+    from check_select_dependencies_cli import corpus
+    texts = corpus()
+    by_text = {texts[i].strip().removesuffix(";").strip(): i for i in INDICES}
+    observed = []
+    for item, row in zip(items, rows, strict=True):
+        registration = row["emptyCatalogContract"].get("creationAssurance", {})
+        if "plpgsqlSignatureAction" in registration:
+            i = by_text[item[-1].strip().removesuffix(";").strip()]
+            observed.append((i, inspect_action(registration, i)))
+    observed.sort(key=lambda pair: pair[0])
+    assert [i for i, _ in observed] == INDICES and native_digest(observed) == NATIVE, observed
     original = {(r["source"],r["originalStatement"]):r for r in rows if r["originalStatement"] is not None}
     assert len(original) == 560
     for r in rows:
@@ -442,7 +532,7 @@ def main():
     print("PostgreSQL 16.15 outcomes on original and canonical PL definitions:", native_replay["sourceSqlstates"])
     print("Registration contracts against the native creation catalog:", dict(native_replay["registrationCounts"]))
     print(f"Body and DO contracts on the explicit empty catalog: {dict(Counter(o['status'] for o in static))}.")
-    print("Initial PL/pgSQL invocation and DO body outcomes", dict(initial))
+    print("Initial PL/pgSQL body judgments including conditional entries", dict(initial))
     print(f"{len(rows)} direct PL/pgSQL definitions and DO blocks in {len({r['source'] for r in rows})} of "
           f"{len(files)} pinned files. The original 560 contribute 558 ordinary typed bodies and two typed compiler rejections. "
           f"All 25 additional direct bodies have typed ASTs. Both additional psql templates expand to native-validated typed DO blocks. Direct outcomes {dict(Counter(r['body'] for r in rows))}.")

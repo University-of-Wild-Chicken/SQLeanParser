@@ -18,7 +18,7 @@ def initial(transaction="active", read_only=False):
     return {"transaction": transaction, "readOnly": read_only, "cursors": []}
 
 
-def report(path, state, sql, status="valid", params=None, tier="contract", code=None):
+def report(path, state, sql, status="valid", params=None, tier="contract", code=None, profile=PROFILE):
     doc = {"tables": TABLES}
     if state is not None:
         doc["cursorState"] = state
@@ -28,7 +28,7 @@ def report(path, state, sql, status="valid", params=None, tier="contract", code=
         options += ["--param-types", params]
     run = invoke(options, stdin=sql)
     answer = json.loads(run.stdout)
-    assert (run.returncode, answer["profile"], answer["status"]) == (EXIT_CODES[status], PROFILE, status), (sql, answer)
+    assert (run.returncode, answer["profile"], answer["status"]) == (EXIT_CODES[status], profile, status), (sql, answer)
     if code is not None:
         assert answer["diagnostic"]["code"] == code, (sql, answer)
     return answer
@@ -163,7 +163,12 @@ def main():
         damaged = copy.deepcopy(implicit)
         damaged["cursors"][0]["outputColumns"][0]["type"] = "text"
         report(path, damaged, "CLOSE ALL", "invalid", code="environment.cursorState")
-        report(path, None, "CLOSE ALL", "unsupported", code="cursor_environment")
+        universal = report(path, None, "CLOSE ALL")
+        assert "outputCursorState" not in universal and universal["staticContract"]["command"] == "close-all"
+        effect = report(path, None, "CLOSE ordinary", profile="sqlean-pg16-named-cursor-v0.1")
+        assert effect["cursorEffect"]["name"] == "ordinary" and effect["cursorEffect"]["whenBound"] == "remove"
+        assert "outputCursorState" not in effect
+        report(path, initial(), "CLOSE ordinary", "invalid", code="cursor_missing")
     pinned_sources()
     print("Passed PostgreSQL 16 original/canonical cursor sequences, native descriptors, state transitions, holdability, "
           "bind parameters and 19 SQLSTATE controls. All 131 pinned DECLARE/FETCH/CLOSE sources "

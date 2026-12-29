@@ -42,7 +42,7 @@ CASES = [
     ("IMPORT FOREIGN SCHEMA origin LIMIT TO (calculated)"+LOOP+"defaults","unsupported",None),
     ("IMPORT FOREIGN SCHEMA origin LIMIT TO (rows,calculated)"+LOOP+"defaults OPTIONS (import_generated 'false',import_default 'true')","valid",None),
     ("IMPORT FOREIGN SCHEMA origin"+LOOP+"plain OPTIONS (import_generated 'false',import_not_null 'true',import_not_null 'false',import_collate 'false')","valid",None),
-    ("IMPORT FOREIGN SCHEMA origin"+LOOP+"collision OPTIONS (unknown_option '1')","unsupported","HV00D"),
+    ("IMPORT FOREIGN SCHEMA origin"+LOOP+"collision OPTIONS (unknown_option '1')","invalid","HV00D"),
     ("IMPORT FOREIGN SCHEMA origin LIMIT TO (rows)"+LOOP+"collision OPTIONS (import_not_null 'broken')","unsupported","42601"),
     ("IMPORT FOREIGN SCHEMA origin LIMIT TO (parent,rows)"+LOOP+"collision","invalid","42P07",ROOT,"CREATE TABLE collision.rows(x int)"),
 ]
@@ -65,11 +65,11 @@ def bootstrap(db):
         CREATE TABLE origin.empty_source ();
         CREATE VIEW origin.v AS SELECT id FROM origin.rows; CREATE MATERIALIZED VIEW origin.mv AS SELECT id FROM origin.rows""")
 
-def snapshot(db,actor):
+def snapshot(db,actor,*,prefix=PREFIX,namespaces=SCHEMAS):
     def q(sql,as_actor=False):
-        pre=PREFIX+(f"SET ROLE {actor};" if as_actor else "")
+        pre=prefix+(f"SET ROLE {actor};" if as_actor else "")
         return json.loads(native(db,pre+sql))
-    schemas="("+",".join("'"+n+"'" for n in SCHEMAS)+")"
+    schemas="("+",".join("'"+n+"'" for n in namespaces)+")"
     f={"actor":actor,"sessionUser":ROOT,"roles":[ROOT,USER],"superuser":actor==ROOT}
     func=lambda id_: f"""(SELECT json_build_array(n.nspname,p.proname) FROM pg_proc p JOIN pg_namespace n
         ON n.oid=p.pronamespace WHERE p.oid={id_})"""

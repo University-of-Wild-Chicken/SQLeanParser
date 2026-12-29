@@ -74,7 +74,11 @@ def check (p : Profile) (env : Option SchemaContract.Context) (outer : Option Ta
   let ⟨created⟩ ← need (header.created = true) gap
   let ns := SchemaContract.schemaName cmd header.requestedOwner
   let ⟨names⟩ ← need (es.all (fun e => (namespaceOf e).all (· == ns)) = true) (sql "42P15")
+  let ⟨shape⟩ ← (show Except Failure (PLift (defect? es = none)) from
+    match defect? es with
+    | none => .ok ⟨rfl⟩
+    | some issue => .error (sql issue.code))
   let ⟨out,proof⟩ ← many p fuel (initial ns outer layout) (scheduled es)
-  return ⟨header,raw,condition,created,nonempty,names,out,proof⟩
+  return ⟨header,raw,shape,condition,created,nonempty,names,out,proof⟩
 
 end SQLean.SchemaElementContract

@@ -88,6 +88,7 @@ private def closedOperand : (fuel : Nat) → (arg : Advanced.Expr) → Except Fa
 /-- The top-level expression kind can prohibit a sublink before analysis
 of its query. Do not scan arbitrary descendants ahead of earlier operands. -/
 private def operandError : Advanced.Expr → Option String
+  | .setToDefault => some "42601"
   | .scalarQuery _ | .exists _ | .arrayQuery _ => some "0A000"
   | .column none _ none => some "42703"
   | .column (some _) _ _ => some "42P01"
@@ -95,6 +96,15 @@ private def operandError : Advanced.Expr → Option String
   | .countAll => some "42803"
   | .rowNumber ⟨[],[],_⟩ => some "42P20"
   | _ => none
+
+/-- Only consumed operands are transformed. A DEFAULT marker at any
+such position rules out a successful parameter derivation. -/
+theorem ArgumentsValid.no_default (valid : ArgumentsValid p cat args types) :
+    Advanced.Expr.setToDefault ∉ args := by
+  induction valid with
+  | nil => simp
+  | cons closed _ _ _ _ _ rest =>
+    cases closed <;> simp [rest]
 
 private def arguments (profile : Profile) (catalog : Catalog) : (fuel : Nat) →
     (args : List Advanced.Expr) → (declarations : List DataType) →

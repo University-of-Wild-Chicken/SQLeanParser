@@ -247,6 +247,8 @@ private def checkMergeAction (fuel : Nat) (profile : Profile) (catalog : Catalog
   | .nothing _ => return ⟨[], form.symm ▸ .nothing⟩
   | .delete => return ⟨[], form.symm ▸ .delete⟩
   | .insertDefaults => return ⟨[], form.symm ▸ .defaults⟩
+  | .insertFields .. =>
+    throw (unsupported "merge_field_descriptor" "Resolve the composite assignment path using its row descriptor")
   | .insertTargets ts values _ =>
     if present : ts ≠ [] then
       match targets : arrayTargets target.output ts with

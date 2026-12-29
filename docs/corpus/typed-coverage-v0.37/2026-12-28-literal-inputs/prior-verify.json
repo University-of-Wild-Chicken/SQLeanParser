@@ -1,0 +1,74 @@
+{
+  "binarySha256": "c8e02279e8c654f785adde3fea7a03bfe57234f0e4244cc6e9ae1ed69323e206",
+  "pairs": {
+    "quoted-search-names": 671,
+    "range-literal": 5172,
+    "tsquery-input": 721
+  },
+  "priorBinarySha256": "92f36fa02b991f092fbcf2c6f5fb1bf575e1cab3d378ea68ff0c33aa9c900da9",
+  "profiles": {
+    "explicit": {
+      "quoted-search-names": {
+        "priorReportsSha256": "865f186b46ee3a001d26de9c5b72f9d01d2c8d34a5014ac67953da61dda2a601",
+        "reportsSha256": "9631a1c650437e55bc1a3ae3c92323aaafb3cdb78f46c03e2c79d674fdd81575",
+        "syntaxSha256": "7f5e80bd7a30d6536ff71b8e6b0961d6a29427ee3a206bf973f49195d007fe0f",
+        "transitions": {
+          "unsupported/invalid": 457,
+          "unsupported/valid": 214
+        }
+      },
+      "range-literal": {
+        "priorReportsSha256": "29ab64ee6eedee8496db38bebd5465ab13d86258bbf15988e615a8fff5a5c84c",
+        "reportsSha256": "9041e53adefd283d6410817dfaa370337513249b16d0036ecffbeb1380c56644",
+        "syntaxSha256": "8d803f42b63d8f1b7e4934e4230581c5545409704d122cb2fb7cf9788d58c84c",
+        "transitions": {
+          "unchanged": 298,
+          "unsupported/invalid": 3330,
+          "unsupported/valid": 1544
+        }
+      },
+      "tsquery-input": {
+        "priorReportsSha256": "b6a2e7cf403d2992b81e3ca6133fab93ae4368b4a7a4bccf33f8f26cba2d6b49",
+        "reportsSha256": "d20201f982cd4ee10b43ea480e487f48ff05f52bbf5631a334a0214f6c9a976a",
+        "syntaxSha256": "8a19e5e364cceceb16ac45599db4eaa38007ba9216aff460c731094b77e5f4a7",
+        "transitions": {
+          "unchanged": 30,
+          "unsupported/invalid": 416,
+          "unsupported/valid": 275
+        }
+      }
+    },
+    "fresh": {
+      "quoted-search-names": {
+        "priorReportsSha256": "865f186b46ee3a001d26de9c5b72f9d01d2c8d34a5014ac67953da61dda2a601",
+        "reportsSha256": "9631a1c650437e55bc1a3ae3c92323aaafb3cdb78f46c03e2c79d674fdd81575",
+        "syntaxSha256": "7f5e80bd7a30d6536ff71b8e6b0961d6a29427ee3a206bf973f49195d007fe0f",
+        "transitions": {
+          "unsupported/invalid": 457,
+          "unsupported/valid": 214
+        }
+      },
+      "range-literal": {
+        "priorReportsSha256": "29ab64ee6eedee8496db38bebd5465ab13d86258bbf15988e615a8fff5a5c84c",
+        "reportsSha256": "9041e53adefd283d6410817dfaa370337513249b16d0036ecffbeb1380c56644",
+        "syntaxSha256": "8d803f42b63d8f1b7e4934e4230581c5545409704d122cb2fb7cf9788d58c84c",
+        "transitions": {
+          "unchanged": 298,
+          "unsupported/invalid": 3330,
+          "unsupported/valid": 1544
+        }
+      },
+      "tsquery-input": {
+        "priorReportsSha256": "b6a2e7cf403d2992b81e3ca6133fab93ae4368b4a7a4bccf33f8f26cba2d6b49",
+        "reportsSha256": "d20201f982cd4ee10b43ea480e487f48ff05f52bbf5631a334a0214f6c9a976a",
+        "syntaxSha256": "8a19e5e364cceceb16ac45599db4eaa38007ba9216aff460c731094b77e5f4a7",
+        "transitions": {
+          "unchanged": 30,
+          "unsupported/invalid": 416,
+          "unsupported/valid": 275
+        }
+      }
+    }
+  },
+  "uniqueSources": 6564
+}

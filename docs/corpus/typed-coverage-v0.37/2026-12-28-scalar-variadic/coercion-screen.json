@@ -1,0 +1,2054 @@
+{
+  "binarySha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7",
+  "callsPerSpelling": 144,
+  "driverSha256": "419e7dfeeacf94a9370878df546eab553cf9391cbb5b168298a2fa9ef5544f44",
+  "helpers": {
+    "audit_array_json_bodies.py": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "nativeTypeOids": {
+    "bool": 16,
+    "bytea": 17,
+    "date": 1082,
+    "double precision": 701,
+    "numeric": 1700,
+    "text": 25
+  },
+  "observationsSha256": "6602587f391f221d6a2cd9bedb3585803e8c1d61f3b8f8cd22ce39d778abff1e",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "byFunction": {
+        "pg_catalog.acos": 15,
+        "pg_catalog.atan": 15,
+        "pg_catalog.cos": 15,
+        "pg_catalog.decode": 15,
+        "pg_catalog.encode": 8,
+        "pg_catalog.log10": 16,
+        "pg_catalog.sin": 15,
+        "pg_catalog.starts_with": 15,
+        "pg_catalog.tanh": 15,
+        "pg_catalog.to_char": 8,
+        "pg_catalog.to_date": 8,
+        "pg_catalog.to_number": 15
+      },
+      "canonicalReportsSha256": "ccb669fadd434406d82a899f0ae50c964779793006c96112da504f5380328c20",
+      "forms": {
+        "ordinary/function_signature": 64,
+        "ordinary/valid": 32,
+        "variadic/pg_scalar_operands": 96
+      },
+      "openCases": [
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.sin(1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.sin(1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.sin(1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.sin(1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.sin(1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.sin(1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.sin(1); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.sin(VARIADIC 1) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.sin(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.sin(VARIADIC 1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.sin(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.sin(VARIADIC 1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.sin(VARIADIC 1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.sin(VARIADIC 1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.sin(VARIADIC 1); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.acos(1::smallint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.acos(1::smallint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.acos(1::smallint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.acos(1::smallint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.acos(1::smallint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.acos(1::smallint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.acos(1::smallint); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.acos(VARIADIC 1::smallint) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.acos(VARIADIC 1::smallint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.acos(VARIADIC 1::smallint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.acos(VARIADIC 1::smallint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.acos(VARIADIC 1::smallint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.acos(VARIADIC 1::smallint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.acos(VARIADIC 1::smallint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.acos(VARIADIC 1::smallint); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.cos(NULL)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.cos(NULL)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.cos(NULL)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.cos(NULL); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.cos(NULL); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.cos(NULL); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.cos(NULL); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.cos(VARIADIC NULL) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.cos(VARIADIC NULL)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.cos(VARIADIC NULL)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.cos(VARIADIC NULL)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.cos(VARIADIC NULL); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.cos(VARIADIC NULL); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.cos(VARIADIC NULL); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.cos(VARIADIC NULL); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "SELECT pg_catalog.log10(1) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.log10(1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.log10(1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.log10(1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.log10(1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.log10(1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.log10(1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.log10(1); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.log10(VARIADIC 1) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.log10(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.log10(VARIADIC 1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.log10(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.log10(VARIADIC 1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.log10(VARIADIC 1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.log10(VARIADIC 1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.log10(VARIADIC 1); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.atan(1::bigint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.atan(1::bigint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.atan(1::bigint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.atan(1::bigint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.atan(1::bigint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.atan(1::bigint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.atan(1::bigint); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.atan(VARIADIC 1::bigint) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.atan(VARIADIC 1::bigint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.atan(VARIADIC 1::bigint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.atan(VARIADIC 1::bigint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.atan(VARIADIC 1::bigint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.atan(VARIADIC 1::bigint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.atan(VARIADIC 1::bigint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.atan(VARIADIC 1::bigint); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.tanh(0::real)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.tanh(0::real)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.tanh(0::real)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.tanh(0::real); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.tanh(0::real); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.tanh(0::real); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.tanh(0::real); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.tanh(VARIADIC 0::real) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.tanh(VARIADIC 0::real)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.tanh(VARIADIC 0::real)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.tanh(VARIADIC 0::real)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.tanh(VARIADIC 0::real); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.tanh(VARIADIC 0::real); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.tanh(VARIADIC 0::real); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.tanh(VARIADIC 0::real); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,'a'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL RETURN pg_catalog.starts_with('abcd'::varchar,'a'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,'a'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL RETURN pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL AS $$SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL RETURN pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL RETURN pg_catalog.decode('YWJj'::varchar,'base64'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL RETURN pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS date LANGUAGE SQL AS $$SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS date LANGUAGE SQL RETURN pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS date LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42','99'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL RETURN pg_catalog.to_number('42','99'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42','99'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_number('42','99'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_number('42','99'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_number('42','99'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_number('42','99'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL RETURN pg_catalog.to_number('42',VARIADIC '99'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_number('42',VARIADIC '99'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_number('42',VARIADIC '99'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_number('42',VARIADIC '99'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL AS $$SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL RETURN pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END$$"
+        }
+      ],
+      "pending": 160,
+      "pendingSha256": "bb2d9b96862ff50bbd41f497d265e2c470adf43ef8efd5bd2f5c19ec45438402",
+      "sourceReportsSha256": "7c6cd800b10ad3bff2486fadfed72eb88ce7f14cfc94f3ca468dc2dcf4ef4448",
+      "stages": {
+        "do/function_signature": 9,
+        "do/pg_scalar_operands": 12,
+        "do/valid": 3,
+        "plpgsql-function/function_signature": 9,
+        "plpgsql-function/pg_scalar_operands": 12,
+        "plpgsql-function/valid": 3,
+        "plpgsql-procedure/function_signature": 9,
+        "plpgsql-procedure/pg_scalar_operands": 12,
+        "plpgsql-procedure/valid": 3,
+        "select/function_signature": 1,
+        "select/pg_scalar_operands": 12,
+        "select/valid": 11,
+        "sql-atomic-procedure/function_signature": 9,
+        "sql-atomic-procedure/pg_scalar_operands": 12,
+        "sql-atomic-procedure/valid": 3,
+        "sql-procedure/function_signature": 9,
+        "sql-procedure/pg_scalar_operands": 12,
+        "sql-procedure/valid": 3,
+        "sql-return/function_signature": 9,
+        "sql-return/pg_scalar_operands": 12,
+        "sql-return/valid": 3,
+        "sql-string/function_signature": 9,
+        "sql-string/pg_scalar_operands": 12,
+        "sql-string/valid": 3
+      },
+      "valid": 32
+    },
+    "fresh": {
+      "byFunction": {
+        "pg_catalog.acos": 15,
+        "pg_catalog.atan": 15,
+        "pg_catalog.cos": 15,
+        "pg_catalog.decode": 15,
+        "pg_catalog.encode": 8,
+        "pg_catalog.log10": 16,
+        "pg_catalog.sin": 15,
+        "pg_catalog.starts_with": 15,
+        "pg_catalog.tanh": 15,
+        "pg_catalog.to_char": 8,
+        "pg_catalog.to_date": 8,
+        "pg_catalog.to_number": 15
+      },
+      "canonicalReportsSha256": "0a9faec3401dff0f2dc8d0980ca0936fdddd7d8fb7ee048ce510430d71aef796",
+      "forms": {
+        "ordinary/function_signature": 64,
+        "ordinary/valid": 32,
+        "variadic/pg_scalar_operands": 96
+      },
+      "openCases": [
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.sin(1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.sin(1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.sin(1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.sin(1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.sin(1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.sin(1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.sin(1)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.sin(1); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.sin(VARIADIC 1) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.sin(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.sin(VARIADIC 1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.sin(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.sin(VARIADIC 1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.sin(VARIADIC 1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.sin(VARIADIC 1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.sin(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.sin(VARIADIC 1); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.acos(1::smallint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.acos(1::smallint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.acos(1::smallint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.acos(1::smallint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.acos(1::smallint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.acos(1::smallint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.acos(1::smallint)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.acos(1::smallint); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.acos(VARIADIC 1::smallint) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.acos(VARIADIC 1::smallint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.acos(VARIADIC 1::smallint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.acos(VARIADIC 1::smallint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.acos(VARIADIC 1::smallint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.acos(VARIADIC 1::smallint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.acos(VARIADIC 1::smallint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.acos(VARIADIC 1::smallint)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.acos(VARIADIC 1::smallint); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.cos(NULL)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.cos(NULL)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.cos(NULL)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.cos(NULL); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.cos(NULL); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.cos(NULL); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.cos(NULL)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.cos(NULL); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.cos(VARIADIC NULL) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.cos(VARIADIC NULL)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.cos(VARIADIC NULL)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.cos(VARIADIC NULL)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.cos(VARIADIC NULL); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.cos(VARIADIC NULL); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.cos(VARIADIC NULL); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.cos(VARIADIC NULL)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.cos(VARIADIC NULL); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "SELECT pg_catalog.log10(1) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.log10(1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.log10(1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.log10(1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.log10(1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.log10(1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.log10(1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.log10(1)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.log10(1); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.log10(VARIADIC 1) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.log10(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.log10(VARIADIC 1)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.log10(VARIADIC 1)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.log10(VARIADIC 1); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.log10(VARIADIC 1); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.log10(VARIADIC 1); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.log10(VARIADIC 1)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.log10(VARIADIC 1); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.atan(1::bigint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.atan(1::bigint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.atan(1::bigint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.atan(1::bigint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.atan(1::bigint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.atan(1::bigint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.atan(1::bigint)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.atan(1::bigint); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.atan(VARIADIC 1::bigint) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.atan(VARIADIC 1::bigint)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.atan(VARIADIC 1::bigint)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.atan(VARIADIC 1::bigint)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.atan(VARIADIC 1::bigint); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.atan(VARIADIC 1::bigint); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.atan(VARIADIC 1::bigint); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.atan(VARIADIC 1::bigint)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.atan(VARIADIC 1::bigint); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.tanh(0::real)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.tanh(0::real)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.tanh(0::real)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.tanh(0::real); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.tanh(0::real); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.tanh(0::real); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.tanh(0::real)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.tanh(0::real); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.tanh(VARIADIC 0::real) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL AS $$SELECT pg_catalog.tanh(VARIADIC 0::real)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE SQL RETURN pg_catalog.tanh(VARIADIC 0::real)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.tanh(VARIADIC 0::real)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.tanh(VARIADIC 0::real); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS double precision LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.tanh(VARIADIC 0::real); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.tanh(VARIADIC 0::real); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.tanh(VARIADIC 0::real)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.tanh(VARIADIC 0::real); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,'a'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL RETURN pg_catalog.starts_with('abcd'::varchar,'a'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,'a'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,'a'::varchar)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,'a'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE SQL RETURN pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bool LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.starts_with('abcd'::varchar,VARIADIC 'a'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL AS $$SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL RETURN pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.encode('abc'::bytea,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL RETURN pg_catalog.decode('YWJj'::varchar,'base64'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.decode('YWJj'::varchar,'base64'::varchar)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,'base64'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE SQL RETURN pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS bytea LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.decode('YWJj'::varchar,VARIADIC 'base64'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS date LANGUAGE SQL AS $$SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS date LANGUAGE SQL RETURN pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS date LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_date('2001',VARIADIC 'YYYY'::text)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_date('2001',VARIADIC 'YYYY'::text); END$$"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42','99'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL RETURN pg_catalog.to_number('42','99'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42','99'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_number('42','99'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_number('42','99'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_number('42','99'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_number('42','99'::varchar)",
+          "reason": "function_signature",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_number('42','99'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE SQL RETURN pg_catalog.to_number('42',VARIADIC '99'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_number('42',VARIADIC '99'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS numeric LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_number('42',VARIADIC '99'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_number('42',VARIADIC '99'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_number('42',VARIADIC '99'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_number('42',VARIADIC '99'::varchar); END$$"
+        },
+        {
+          "context": "select",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar) AS v"
+        },
+        {
+          "context": "sql-string",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL AS $$SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)$$"
+        },
+        {
+          "context": "sql-return",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE SQL RETURN pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL AS $$SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)$$"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE SQL BEGIN ATOMIC SELECT pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE FUNCTION f() RETURNS text LANGUAGE plpgsql AS $$BEGIN RETURN pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END$$"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "CREATE PROCEDURE f() LANGUAGE plpgsql AS $$BEGIN PERFORM pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END$$"
+        },
+        {
+          "context": "do",
+          "expression": "pg_catalog.to_char(1,VARIADIC 'FM9'::varchar)",
+          "reason": "pg_scalar_operands",
+          "sql": "DO $$BEGIN PERFORM pg_catalog.to_char(1,VARIADIC 'FM9'::varchar); END$$"
+        }
+      ],
+      "pending": 160,
+      "pendingSha256": "bb2d9b96862ff50bbd41f497d265e2c470adf43ef8efd5bd2f5c19ec45438402",
+      "sourceReportsSha256": "2f8ca6dab2cfd90763cb9e75bddfc26a026a07e46c6266b3336575715933fbd0",
+      "stages": {
+        "do/function_signature": 9,
+        "do/pg_scalar_operands": 12,
+        "do/valid": 3,
+        "plpgsql-function/function_signature": 9,
+        "plpgsql-function/pg_scalar_operands": 12,
+        "plpgsql-function/valid": 3,
+        "plpgsql-procedure/function_signature": 9,
+        "plpgsql-procedure/pg_scalar_operands": 12,
+        "plpgsql-procedure/valid": 3,
+        "select/function_signature": 1,
+        "select/pg_scalar_operands": 12,
+        "select/valid": 11,
+        "sql-atomic-procedure/function_signature": 9,
+        "sql-atomic-procedure/pg_scalar_operands": 12,
+        "sql-atomic-procedure/valid": 3,
+        "sql-procedure/function_signature": 9,
+        "sql-procedure/pg_scalar_operands": 12,
+        "sql-procedure/valid": 3,
+        "sql-return/function_signature": 9,
+        "sql-return/pg_scalar_operands": 12,
+        "sql-return/valid": 3,
+        "sql-string/function_signature": 9,
+        "sql-string/pg_scalar_operands": 12,
+        "sql-string/valid": 3
+      },
+      "valid": 32
+    }
+  },
+  "programs": 192,
+  "serverVersion": 160015,
+  "sourcesSha256": "3aafe58cabdf0eae6094b8c6b0a0c56ed0495eb297325c770a2a91e2b617c9fb",
+  "syntaxSha256": "8d6a3627f6b3e5da9a51eb99ee62313cdcd10b7e438c03cb7c2ae3db2f351cac"
+}

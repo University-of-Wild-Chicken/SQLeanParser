@@ -5,11 +5,14 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from check_sql_polymorphic_projection_cli import check_projection
 from check_assurance_cli import EXIT_CODES, invoke
 from check_create_schema_cli import canonical, native
 from check_initial_creation_cli import direct, typed
 from check_plpgsql_body_corpus import SOURCE, statements
 from check_postgresql_cli import connection
+from sql_family_context import invocation
+from plpgsql_body_context import symbolic_body
 
 
 def main():
@@ -65,7 +68,15 @@ def main():
                 outputs=[("j","int32"),("k","integer[]")])
         for i in (316,327):
             compare(originals[i], None, state="42P13")
-        compare(originals[301], None, boundary="routine_polymorphic_invocation")
+        # The bare table snapshot now supplies a stock first use. Retain
+        # the unresolved argument check under an explicit variable context.
+        compare(originals[301], None, "SELECT public.f1(42)", "43")
+        for form in (originals[301], canonical(originals[301])):
+            call = direct(form, ["--schema", str(path)])
+            assert call["bodyContext"]["site"] == "call"
+            assert symbolic_body(call)["diagnostic"]["code"] == "routine_polymorphic_invocation"
+        compare(originals[301], None, boundary="routine_polymorphic_invocation",
+                context={"rawModeVariables": []})
         compare(originals[323], ["int4range","integer","numeric"], "SELECT f1(int4range(1,2),1,2.5)",
                 state="42883")
         compare("CREATE FUNCTION test(x anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'",
@@ -147,12 +158,18 @@ def main():
                 assert observed["definitionBody"]["stage"] == "polymorphic-raw-body"
                 assert observed["definitionBody"]["statementCount"] == width
                 creation = observed["static"].copy()
-                pending = creation.pop("bodyAssurance").copy()
+                judgment = creation.pop("bodyAssurance")
+                assert ("familyContext" in judgment) == (state is None)
+                pending = invocation(judgment).copy()
                 if state is None:
+                    assert judgment["familyContext"] == dict(schema="public", domain="broad", policy="uniform",
+                                                            count=7, admitted=7, refused=0)
                     proof = pending.pop("staticContract")
                     assert proof["kind"] == "polymorphic" and proof["rule"] == "projection"
                     assert proof["derivation"]["inputPositions"] == [1] and proof["obligations"]
                 elif state == "42P01":
+                    assert judgment["status"] == "invalid" and judgment["diagnostic"]["code"] == "postgresql.42P01"
+                    assert judgment["polymorphicEntry"]["installation"] == "initial"
                     proof = pending.pop("staticContract")
                     assert proof["rule"] == "missing-range" and proof["derivation"]["sqlstate"] == state
                     assert proof["resultTypes"] is None and proof["derivation"]["relation"] == "absent_relation"
@@ -161,14 +178,28 @@ def main():
                 assert pending["stage"] == "sql-body" and pending["status"] == "unsupported"
                 assert pending["diagnostic"]["code"] == "routine_polymorphic_invocation"
                 plain = direct(form)
-                assert plain.pop("creationAssurance") == creation and plain == pending
                 checked = direct(form, level="checked")
+                for doc in (plain, checked):
+                    assert ("familyContext" in doc) == (state is None)
+                    if state is None:
+                        assert doc["familyContext"] == judgment["familyContext"]
+                        assert doc["invocationAssurance"]["staticContract"] == proof
+                plain, checked = invocation(plain), invocation(checked)
+                assert plain.pop("creationAssurance") == creation and plain == pending
                 registration = checked.pop("creationAssurance")
                 assert checked["status"] == "unsupported" and checked["diagnostic"] == pending["diagnostic"]
                 assert registration["status"] == "checked" and registration["stage"] == "sql-creation"
                 assert registration["outputRoutine"] == creation["outputRoutine"]
                 for extra in (["--schema", str(path)], ["--max-depth", "32"]):
                     for old in (typed(form, extra)["static"], direct(form, extra)):
+                        assert "familyContext" not in old
+                        if extra[0] == "--schema" and state is None:
+                            old = check_projection(old, "contract", ["input:1"])
+                            assert old["staticContract"] == proof
+                        if extra[0] == "--schema" and state == "42P01":
+                            assert old["polymorphicEntry"] == dict(judgment["polymorphicEntry"], installation="assumed")
+                            old = invocation(old)
+                            assert old["staticContract"] == proof
                         assert old["status"] == "unsupported" and old["diagnostic"] == pending["diagnostic"]
                         assert "outputRoutine" not in old and "creationAssurance" not in old
                 native(pg, "BEGIN;" + form + ";ROLLBACK")
@@ -182,6 +213,7 @@ def main():
             sql = f"CREATE FUNCTION {name}(anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'"
             for form in (sql, canonical(sql)):
                 for old in (typed(form)["static"], direct(form)):
+                    assert "familyContext" not in old
                     assert old["diagnostic"]["code"] == "routine_polymorphic_invocation"
                     assert "outputRoutine" not in old and "creationAssurance" not in old
     print(f"Checked {count} original/canonical polymorphic routine outcomes, both assurance tiers, native result "

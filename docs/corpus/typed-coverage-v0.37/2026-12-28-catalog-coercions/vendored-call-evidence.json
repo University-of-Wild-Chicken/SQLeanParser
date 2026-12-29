@@ -1,0 +1,236 @@
+{
+  "2a7f42bec8fb70d154a01e087de09164a4901f4b04b970f5383911fb32d15d5c": {
+    "canonical": "SELECT \"make_time\"(24, 0, 2.1);",
+    "columns": [
+      {
+        "name": "make_time",
+        "nullable": true,
+        "type": "time"
+      }
+    ],
+    "current": "1558802623c43276e9104e712c737aac109413eb37c550692b265b268c2043e0",
+    "prior": "5ef4b834e758a9fa46376347bd35058c7a52dea734fcf0d63c067a305388fa12",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1083,
+    "sql": "select make_time(24, 0, 2.1);"
+  },
+  "368e73d19f6e4021b6919215c9f5c3a30e5e094cc0e5dbf8b95438dc703c8d3b": {
+    "canonical": "SELECT \"make_time\"(8, 20, 0.0);",
+    "columns": [
+      {
+        "name": "make_time",
+        "nullable": true,
+        "type": "time"
+      }
+    ],
+    "current": "1558802623c43276e9104e712c737aac109413eb37c550692b265b268c2043e0",
+    "prior": "5ef4b834e758a9fa46376347bd35058c7a52dea734fcf0d63c067a305388fa12",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1083,
+    "sql": "select make_time(8, 20, 0.0);"
+  },
+  "3a4cd23418a60c4f4d7fa69cd862b0fe0ed89be90dafffbbb9878bd3aa7ffd2c": {
+    "canonical": "SELECT \"float8_regr_accum\"(CAST('{4,140,2900,1290,83075,15050}' AS \"float8\"[]), 200, 100);",
+    "columns": [
+      {
+        "name": "float8_regr_accum",
+        "nullable": true,
+        "type": "double precision[]"
+      }
+    ],
+    "current": "1465fdd5ad52b11ed54808414616475ed71fb9ea270fc92dcfde1ed55fdf3196",
+    "prior": "d9e6809f284a5af30bedee0276ab281f2c9da30d378c1f1799b0760a81286361",
+    "priorProfile": "sqlean-pg16-stock-functions-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "rawReplay": {
+      "current": "d73053cb18ff0a1c1d0c5846eb97689fab5ea1d77129c74b53d6a18e289684ed",
+      "id": "r6838",
+      "prior": "de02e23011637cbeda6f3791c1b50e4ed0e0b478cfe8d39cfb69469e0d412dea"
+    },
+    "resultOid": 1022,
+    "sql": "SELECT float8_regr_accum('{4,140,2900,1290,83075,15050}'::float8[], 200, 100);"
+  },
+  "3bf15724cbd37767b89b551f7190d9171ab30846473017fe38b2923448111a14": {
+    "canonical": "SELECT \"make_time\"(10, 55, 100.1);",
+    "columns": [
+      {
+        "name": "make_time",
+        "nullable": true,
+        "type": "time"
+      }
+    ],
+    "current": "1558802623c43276e9104e712c737aac109413eb37c550692b265b268c2043e0",
+    "prior": "5ef4b834e758a9fa46376347bd35058c7a52dea734fcf0d63c067a305388fa12",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1083,
+    "sql": "select make_time(10, 55, 100.1);"
+  },
+  "69fd8104d9b0bd71fd8c802f9b06513cdc39d092bc53728cbf79e0f0d5920ddf": {
+    "canonical": "SELECT \"scale\"(0);",
+    "columns": [
+      {
+        "name": "scale",
+        "nullable": true,
+        "type": "int32"
+      }
+    ],
+    "current": "77ef1ea6c2086c00bd5cdc345d5c37af9ba064a22cf44072b955773b29ad344f",
+    "prior": "befe0213ef6d2258ea4d8d231588d856fe940e0ae4b44facab93f7f0f9327a8c",
+    "priorProfile": "sqlean-pg16-stock-functions-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 23,
+    "sql": "select scale(0);"
+  },
+  "7091cec57c8ec04eef58990821ec66913298950aed147d86c9b72e0aa3297363": {
+    "canonical": "SELECT \"json_strip_nulls\"(NULL);",
+    "columns": [
+      {
+        "name": "json_strip_nulls",
+        "nullable": true,
+        "type": "json"
+      }
+    ],
+    "current": "69288c03bd33cfffd9673ea3a7fc2306aa7a1e6966abe16b733df272871942d3",
+    "prior": "1fa1fe979db3042c99b4cbc923f51b9da6a89dbdb6bad8c0e6be7edd9d18739c",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 114,
+    "sql": "select json_strip_nulls(null);"
+  },
+  "7d600f7263a5c2675d605e2921368a2628cf3745351a20ea247dff15a325342c": {
+    "canonical": "SELECT \"float8_accum\"(CAST('{4,140,2900}' AS \"float8\"[]), 100);",
+    "columns": [
+      {
+        "name": "float8_accum",
+        "nullable": true,
+        "type": "double precision[]"
+      }
+    ],
+    "current": "83cdc58edcd712fa3c17e2f55a3c72cc280480b3bd55ded5a730d4ab6d8d67ec",
+    "prior": "47cb7d1890459f4515a7028face2e3a49c5c9ac819f5e68f96984658ec0cf3a2",
+    "priorProfile": "sqlean-pg16-stock-functions-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "rawReplay": {
+      "current": "215888e3113e70cd1d9132dc8a97804a34223c0e727b71b12cd0a535bc8e8650",
+      "id": "r6837",
+      "prior": "75e4e1fc3c94f486a2d78747c69d6eee86e12ecb47633bfb5da70ef9e54dba1e"
+    },
+    "resultOid": 1022,
+    "sql": "SELECT float8_accum('{4,140,2900}'::float8[], 100);"
+  },
+  "7eb001c1f248692ca14bb9a8a3cb6c5b4e1de6e277995727c054094f5c0d6684": {
+    "canonical": "SELECT \"factorial\"(4);",
+    "columns": [
+      {
+        "name": "factorial",
+        "nullable": true,
+        "type": "numeric"
+      }
+    ],
+    "current": "1c8e0525792d52afc03af85784bb5cdbf5f68fbc65046c175080a9d859e3bcaf",
+    "prior": "cd7a7ad6a6e8c9ab29ab236f283d024b6f5b32ad808a60e58b3acf7dae7707d0",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1700,
+    "sql": "SELECT factorial(4);"
+  },
+  "8cd244b71c99220ea8928ba024bec3351e0b5c5b593624c7e9dc05746567d670": {
+    "canonical": "SELECT \"factorial\"(100000);",
+    "columns": [
+      {
+        "name": "factorial",
+        "nullable": true,
+        "type": "numeric"
+      }
+    ],
+    "current": "1c8e0525792d52afc03af85784bb5cdbf5f68fbc65046c175080a9d859e3bcaf",
+    "prior": "cd7a7ad6a6e8c9ab29ab236f283d024b6f5b32ad808a60e58b3acf7dae7707d0",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1700,
+    "sql": "SELECT factorial(100000);"
+  },
+  "9ff595048e9b634452f14bdd874fe0e115f73826a155ff777861bce4f742a0a4": {
+    "canonical": "SELECT \"factorial\"(15);",
+    "columns": [
+      {
+        "name": "factorial",
+        "nullable": true,
+        "type": "numeric"
+      }
+    ],
+    "current": "1c8e0525792d52afc03af85784bb5cdbf5f68fbc65046c175080a9d859e3bcaf",
+    "prior": "cd7a7ad6a6e8c9ab29ab236f283d024b6f5b32ad808a60e58b3acf7dae7707d0",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1700,
+    "sql": "SELECT factorial(15);"
+  },
+  "c7f88a34c3ff98a8d6365d0e6b21f379d6defbc205bddc588fb7e7456f7728a2": {
+    "canonical": "SELECT \"min_scale\"(0);",
+    "columns": [
+      {
+        "name": "min_scale",
+        "nullable": true,
+        "type": "int32"
+      }
+    ],
+    "current": "13329af8fbd73ae8def8457b4552609f70792c75b2cee1fe5bf7de205cb37197",
+    "prior": "7b450f0fbb017a87526c3ddfa78612617d24a805eacfb4680b4fa9d1182a5751",
+    "priorProfile": "sqlean-pg16-stock-functions-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 23,
+    "sql": "select min_scale(0);"
+  },
+  "c919b9c9457a8b9ffe4c5516ed8d77c612e0800dfc9eb00dc7e7ae8cee85dd46": {
+    "canonical": "SELECT \"factorial\"((-4));",
+    "columns": [
+      {
+        "name": "factorial",
+        "nullable": true,
+        "type": "numeric"
+      }
+    ],
+    "current": "1c8e0525792d52afc03af85784bb5cdbf5f68fbc65046c175080a9d859e3bcaf",
+    "prior": "cd7a7ad6a6e8c9ab29ab236f283d024b6f5b32ad808a60e58b3acf7dae7707d0",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1700,
+    "sql": "SELECT factorial(-4);"
+  },
+  "dee11f4df0d5f4dc02ffb60a004f9dc0d5b16ed39057a33ef0bf3c0e67a9f810": {
+    "canonical": "SELECT \"factorial\"(0);",
+    "columns": [
+      {
+        "name": "factorial",
+        "nullable": true,
+        "type": "numeric"
+      }
+    ],
+    "current": "1c8e0525792d52afc03af85784bb5cdbf5f68fbc65046c175080a9d859e3bcaf",
+    "prior": "cd7a7ad6a6e8c9ab29ab236f283d024b6f5b32ad808a60e58b3acf7dae7707d0",
+    "priorProfile": "sqlean-pg16-initial-catalog-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1700,
+    "sql": "SELECT factorial(0);"
+  },
+  "e9bd28fb3ea396b5b7b1f05ef731a3b5ea9340b051b381bc5f55f8edccf85f3d": {
+    "canonical": "SELECT \"trim_scale\"(0);",
+    "columns": [
+      {
+        "name": "trim_scale",
+        "nullable": true,
+        "type": "numeric"
+      }
+    ],
+    "current": "8e5966630166e7b1ddbb1ca9b0d280897b652cebdb581e5e46195336ea5d29f2",
+    "prior": "0d61867f25e3486117db4030d91dd9c008599819f07c92e9296a5c1deafbe670",
+    "priorProfile": "sqlean-pg16-stock-functions-v0.1",
+    "profile": "sqlean-basic-select-v0.37",
+    "resultOid": 1700,
+    "sql": "select trim_scale(0);"
+  }
+}

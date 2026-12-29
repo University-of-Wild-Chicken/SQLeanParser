@@ -21,12 +21,14 @@ SPACES = "('app','later','pg_catalog','public','blocked')"
 def aggregate(sql):
     return "(SELECT COALESCE(jsonb_agg(to_jsonb(q)), '[]'::jsonb) FROM (" + sql + ") q)"
 
-def snapshot(names=NAMES, builtins=BUILTINS, targets=TARGETS):
+def snapshot(names=NAMES, builtins=BUILTINS, targets=TARGETS, *, collations=("C","default","test0")):
     base = snapshot_query(names, builtins, targets)
     colls = aggregate("""SELECT c.oid::bigint,n.nspname AS schema,collname AS name,pg_get_userbyid(c.collowner) AS owner,
         CASE WHEN collencoding>=0 THEN pg_encoding_to_char(collencoding) END AS encoding,collprovider AS provider,
         collversion AS stored,NULL::text AS actual,false AS observed FROM pg_collation c JOIN pg_namespace n ON n.oid=c.collnamespace
         WHERE collname IN ('C','default','test0') ORDER BY c.oid""")
+    if collations != ("C","default","test0"):
+        colls = colls.replace("('C','default','test0')", "(" + sql_names(collations) + ")")
     schemas = "ARRAY(SELECT nspname FROM pg_namespace WHERE nspname IN "+SPACES+" ORDER BY oid)"
     col = f"""jsonb_build_object('database',current_database(),'encoding',current_setting('server_encoding'),
         'superuser',c->'superuser','ownedRoles',c->'owned','schemas',{schemas},
@@ -53,7 +55,7 @@ def snapshot(names=NAMES, builtins=BUILTINS, targets=TARGETS):
     return f"""WITH catalog(c) AS (SELECT to_jsonb(rowdata) FROM ({base}) b(rowdata))
       SELECT jsonb_build_object('catalog',c,'collations',{col},
         'createSchemas',ARRAY(SELECT nspname FROM pg_namespace WHERE nspname IN {SPACES} AND has_schema_privilege(oid,'CREATE') ORDER BY oid),
-        'closedCollations',ARRAY['C','default','test0','missing'],'typeUsage',ARRAY(SELECT oid::bigint FROM ({typeids}) t WHERE has_type_privilege(oid,'USAGE') ORDER BY oid),
+        'closedCollations',ARRAY[{sql_names(collations)},'missing'],'typeUsage',ARRAY(SELECT oid::bigint FROM ({typeids}) t WHERE has_type_privilege(oid,'USAGE') ORDER BY oid),
         'classes',{classes},'closedOpclassTypes',ARRAY(SELECT oid::bigint FROM ({typeids}) t ORDER BY oid),
         'binaryCoercions',COALESCE((SELECT jsonb_agg(jsonb_build_array(castsource::bigint,casttarget::bigint) ORDER BY castsource,casttarget)
            FROM pg_cast WHERE castmethod='b' AND castcontext='i' AND castsource IN ({typeids})),'[]'::jsonb),

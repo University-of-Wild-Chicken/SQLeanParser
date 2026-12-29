@@ -1,0 +1,835 @@
+{
+  "binarySha256": "1d870010fb98e8feeadb8641dc24c25dd52e6697b6d4c85e15dc83f0fbdeb8f1",
+  "counts": {
+    "00000": 8,
+    "42704": 47,
+    "42883": 27
+  },
+  "driverSha256": "e75c4ca242c907edfdd69f056427839ea1b38bc88f08a925923be4ac0718e9b3",
+  "inputs": 82,
+  "pairsSha256": "f83929cf4de9000ea77b9fe0d1b1386cecd89b422d9fa2b7be7227a218562a87",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "records": [
+    {
+      "canonicalSha256": "ed78bab41f15c340cdb8edd9ee44e7afe4da7fb37817c5613dc51de160e73392",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 3,
+      "prior": "cast_type",
+      "source": "adminpack--1.0.sql",
+      "sqlSha256": "eba1eca2d306d48c38d30c1aff69977b9c435118dcbb20154ab641fdfe2c6d6e",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "914b9f1ef3e0b64fcbf158221e477e4ccf6fef8e4f33fdd2e22b865f1ea8a08c",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 5,
+      "prior": "cast_type",
+      "source": "adminpack--1.1--2.0.sql",
+      "sqlSha256": "bfeea46d1deb647426639ad10160e76ed79e426c6f3c8c11ef24b93b62e1ad05",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "1f738c28fa0bb0843b643429fb2c996200543c4fe7c0beb72920777694181510",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "btree_gist--1.1--1.2.sql",
+      "sqlSha256": "ba7222b2955fa3bdc097eb0244e9cf2de24b7684ea7f81ff1e4a058db1585699",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "524282b7fd41ba41dbe7584f9543c37e4697d1f9664c2c41dde592d449b4c261",
+      "kind": "dropRoutine",
+      "native": true,
+      "ordinal": 3,
+      "prior": "call_environment",
+      "source": "citext--1.0--1.1.sql",
+      "sqlSha256": "59b53751a4cb0fdb208708844dccef36b547c29da20496cb0fb494cb4b7efaa5",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "d721bc66438b223bca72577432c05ba22565986728076de9f4af94d41dcb1561",
+      "kind": "dropRoutine",
+      "native": true,
+      "ordinal": 4,
+      "prior": "call_environment",
+      "source": "citext--1.0--1.1.sql",
+      "sqlSha256": "017811644bd79323470f70e5df2d9e0f4fc797035889468e1df6deb5f685bbdc",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a77b9bfe79d3f6860aa4e28289807a0a5901db769ec5a49eb2795119aba7d17d",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 5,
+      "prior": "routine_signature",
+      "source": "citext--1.0--1.1.sql",
+      "sqlSha256": "10d33c5b850b4c8923effccf1b903ca78df7f4a002188d4b1bc31e8c5cd6557e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "07af0f038969cbc3069f18c2849f56ac8d90c5c8fe9dfe4427095d1b26a38565",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 6,
+      "prior": "routine_signature",
+      "source": "citext--1.0--1.1.sql",
+      "sqlSha256": "b61501189685fed5bdc7a082c91e9133dfa2838d709d17a3527d94fd631fa35a",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "0d6957f9002ec9e4a2d82aed541ee1ee61baad3e497d4b99c76b144bf1dcd208",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 38,
+      "prior": "plpgsql_local_type",
+      "source": "citext--1.1--1.2.sql",
+      "sqlSha256": "bfcf3f26e3ffb7a5ad4b5257d0e6e227a7e8ced924cba509271240ee266cef02",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "47288ec6e8919cd82a719d5ab227bc2ef043da64d7ce962fb3cc7a85979f4f7f",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "citext--1.2--1.3.sql",
+      "sqlSha256": "1b4410f8284d4062690e5d4538fb1e0f5e907b4ac0ab7be7d5a08903fcd42d0e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "8e4c9d1db67817ef181411f7e0e580a95a4aa5c8e5331abc6362fc03a7159f7c",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 1,
+      "prior": "routine_signature",
+      "source": "citext--1.3--1.4.sql",
+      "sqlSha256": "d3906972d45480f0509dd1c5217dc29bbfdfcbbc9815bbf658b41ab4ab508c64",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f8d07cc5b9735b0716fb65d8f529f0890f847682022896cf258187aaef59248f",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 2,
+      "prior": "routine_signature",
+      "source": "citext--1.3--1.4.sql",
+      "sqlSha256": "98f6ae5e3c658f2cd942aa7c2279a4bdda4f0f2d18a13725931c8acd37982664",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "88190476b32688c50a828ce684ff9ce3aaefbc81f490845999e80ea4fc414836",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 11,
+      "prior": "conversion.catalog",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "d4d61e1fce62495e7ada3ea9e19be4f2c4121ea350b4f0c091b9fb197aebbbe1",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "835eeada4ba48dbec074c4b0b9df6f3a09a73c24c4c2deede6c25c05e5af04b5",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 12,
+      "prior": "conversion.catalog",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "2977fefe7b169b85dfdb4e5aaf388f7509ebeb0ecb87324784cf3bbe3e0c3222",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f0c9c33f2e1e037d7018c33fbc03dab1c4edd26aae862cdd58dd90282a9d4dc9",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 14,
+      "prior": "conversion.catalog",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "c6137238cb50ac07be66bb6039a3f3a480a373b27d8ed30fbe08c6ce1ba2c1c3",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "92b635e87cc590b35a18b6f1279fec274c39c26c9f95d77c54d6601dea2275ef",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 15,
+      "prior": "conversion.catalog",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "eee681126a0ffabba2cf4e01fdbefeb3d11e8a1817641c7aabe0b5e38cae4d42",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9d0c68c1196e0adccbd8a91dea711bdfe50916512f47203c802b34c488428edb",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 16,
+      "prior": "conversion.catalog",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "eccd85f5fdda20a6114b52fee5f86e4300ff9ae518918c0934a7afd6f4abefbd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "31181bc8ae91fcd708c6b649272806cd8ddf346584aeb01c7824b74f2c3c8431",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 17,
+      "prior": "conversion.catalog",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "669873b9ba736dc2445bf3a0942cc3cc95846e552a413987c97fc20e47496077",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "8e4c9d1db67817ef181411f7e0e580a95a4aa5c8e5331abc6362fc03a7159f7c",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 62,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "d3906972d45480f0509dd1c5217dc29bbfdfcbbc9815bbf658b41ab4ab508c64",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f8d07cc5b9735b0716fb65d8f529f0890f847682022896cf258187aaef59248f",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 63,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "98f6ae5e3c658f2cd942aa7c2279a4bdda4f0f2d18a13725931c8acd37982664",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "f275dbd91fc71c6174690ff6a1614265b2df6a488b5b94552d33cdc7b91a4834",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 64,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "356a4d3116dddb78e783f9a04b6ef7d552aac031ef999a93711f1365ef3b8b74",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b8c55470a8a9781e8076ff5134b0bae0560478259def57af2af1c1c926ccf6fb",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 65,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "0fedeeec21404fc3f89adb7347792071a05278f7317ab242ec7dee9f0280b07e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "feda3c47af770f857f541f919bb8bdb931df34361be7c2e8381f02b010441da4",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 66,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "a5e3f79fe94920e3f953f9fba4dec2d80341531ce60955bf2c53c239c9bb9bbc",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "0deee4ce2805c5fe5f55cfcc9d07d6d513ff055c6915806d04361e2e59a4c5ca",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 67,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "121381d5953c5a031eac7c8cfc6f820763e4b0fd796f73bb1286d11c10e81732",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "bca76840d8b51ace3ab6e666b03b7c8acc46de74013f4483c305884494baf20a",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 68,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "c2f02b580420299648a2786e28950e57ab6859a4c31555b43dfc90c6f6e5c48f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "4464cf0d9fd93eedabbc10c326c5c7ff06788033f29272a48609ef7772946a8e",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 69,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "56e718c98093aa3a53cd265a73b98d6849852adae2d652623df5cfd3432baf5e",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c065b3be97face04c884172dc25d0e0b7098eea92ec9435012bd7e555f1b6743",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 70,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "ea98b8e962778b735738e78adf7065956f133f2463141e0d6f9e3f2b95ba8787",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "be81581ae8a93dabc35fcee974579e332a5dfcae98b3d3c27968497b06ee7e2c",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 71,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "2bebbc095ee52bc234e0aad7f9b859cd75bbfce3265ea19eba800d94f1697940",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c5758e84119026a9eb27bc6e45fb1810f0961300e0a12c4c5eb0d05f265f83a9",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 72,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "f7864171690fa43ee94c1d6d18326c86ae92df97521c5b69e704c772410a2f10",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "59f07477f3736c8c972b4a767cf5be5766cd15851b8458fec719bcd10966c632",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 73,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "4db362fc3d3e41c7780200923bd5482388aed54c4bf316cc1bfc4aae3e474d77",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "0750fa56e29c64d0f0c077e08929c3d7b1570a47417d6db03ad60fd3c07ea51b",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 74,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "ec68760d9e71c15fbcb0300543c5ae7c9b397089c7d83a9ee971f17b4db147eb",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "43581994a60c517df78c2a16aa2ad922cd21067bf14121e96a1121a585df9eca",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 75,
+      "prior": "routine_signature",
+      "source": "citext--1.4.sql",
+      "sqlSha256": "e63862ea172a3a4a4896e9719ec48666f513beba3a5d8effdc86b41b86ad936c",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a3e1427f94d80b748ad055324f0bf7b953e991736f2d9e90c70044a38619e72a",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "cube--1.1--1.2.sql",
+      "sqlSha256": "dfaff4b68f47a2d437f2bf03d9d3ed7b01e8e1fba8f1f33fcbf093079edeeca6",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "8e221718edb90973116de82987a3dff0dd8f267f0679dfb3450d0deba07c1724",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "cube--1.3--1.4.sql",
+      "sqlSha256": "3911a2158d85ea61ef3708bebb93eadc5e39a1cc7e2a99b64ce65b2dffe9cc50",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "cb4a81de9425443295cbdc26afaff0b407ecba26812bcef7fc0ff9ffdcd227b6",
+      "kind": "dropRoutine",
+      "native": true,
+      "ordinal": 4,
+      "prior": "call_environment",
+      "source": "cube--1.3--1.4.sql",
+      "sqlSha256": "e996eeb2d077314c841d56e397f84a716fe25591c4c142b0c1864fa6d1b962f9",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "d2af28a414e2ead762fa0a0adec7bed610c073b95cf6e92be2197f344424cbda",
+      "kind": "dropRoutine",
+      "native": true,
+      "ordinal": 7,
+      "prior": "call_environment",
+      "source": "cube--1.3--1.4.sql",
+      "sqlSha256": "d440f67cb358fe90cbc2bfcd93e0f9eb2ce0675d661f9fad5475c11fc15d21b6",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "04330ccb3ff9165940d7830d39755a06dd7bccb96e6563ae2918e303027b3664",
+      "kind": "searchDefinition",
+      "native": true,
+      "ordinal": 3,
+      "prior": "create_text_search.catalog",
+      "source": "dict_int--1.0.sql",
+      "sqlSha256": "03584ba478c1d5235076103d9265b86e9cb69092ea0f40543bf1176898db81af",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "10dec955c635d20e5c1eabd6be72649a969d6cd5f8d9d816c49978d63e821c2f",
+      "kind": "searchDefinition",
+      "native": true,
+      "ordinal": 4,
+      "prior": "create_text_search.catalog",
+      "source": "dict_int--1.0.sql",
+      "sqlSha256": "2bb5d5a16acf025fc37192cb215787de1d21c8e9dc049ffc5b438e120dcbad64",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "547e5d62f640ab509427ba128078288f9d2824fa629a49f0d0eaa1c8fddcce99",
+      "kind": "searchDefinition",
+      "native": true,
+      "ordinal": 3,
+      "prior": "create_text_search.catalog",
+      "source": "dict_xsyn--1.0.sql",
+      "sqlSha256": "1aa76225e0c92bbbb67247d1047e13761ccd50496d372f73656977016f892206",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "21569c0994ba78be777ffa344b1df44c8ae235c34c25b8de0541f77f2967ec53",
+      "kind": "searchDefinition",
+      "native": true,
+      "ordinal": 4,
+      "prior": "create_text_search.catalog",
+      "source": "dict_xsyn--1.0.sql",
+      "sqlSha256": "2166ca3811fa528f8bd87a06420c0a2d15c6970cb536e7718a1216f3830b6379",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "a0d126e1e01da986b791d139190e3916055438dd6e7faded4ff915b09c2d449f",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 2,
+      "prior": "function_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "b8f9dfa4d9656541973488478fd96375d8f764d114f50646e0da3aff8657ba7f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "ef1fee1cfbf964c69574324d75bd862d80f07e7e2ca3564ea0e2dbf0715cf276",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 3,
+      "prior": "function_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "715eedf4ca3bcca989ab4f947906656d0656977dd7427c66d2b5b05e727fbe98",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "7dc51b3b161ce753a2c2613b8e08f2e159fab43013e7c414a8f41792aa02cb2d",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 4,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "5a15b5aabc26f249fb323514b1b9fad1cc79e160784b3c408cf8bea3ad893848",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "042cce2aba6015db280a19ab635ecd2a55f51a102c52c9f909cdca5d42c1d64f",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 5,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "14fecaa2f073d486f0b808e60ee8689a1d0c3915c5249f93406e2a6ffde494dd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "85167a3f865432991b77032c8143ca3c03c7d82325e89308a8edf5b8df2bed65",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 6,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "feb1cd76563d1ec991ccbab77fc56fb8690227042cc27ccb803918dd99b3112b",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "324ada7279323085cf7787a31aff19c0e83bc8528441a7b2250a2db7e61e271c",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 7,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "299ee3c34b6603e05f590f7d16dfae6d01e7e4f112adc0470db488d1c82c715f",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "8f6d9bf8e9b2cf5c14a410cfe8f5573832af37b35169deba19df7ffe83bd62dd",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 8,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1--1.2.sql",
+      "sqlSha256": "7f03aeb91764f7e4ae442955532dc2cdbb11812e76a7ec43be010e7ef15d74fd",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "177e0b33534f5890d1af321cbe5061d5bc6716e0bf9b32dfd48fe0975350dce5",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 3,
+      "prior": "function_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "be620bd43357ebda2f98b279875f1adc141be3475152bfd1943b699b74312d1f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "ca5ac437a7cf088df314277747f76ad2e68a608a6edb71cfdab9b0464de70e30",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 4,
+      "prior": "function_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "ca9478c5734ba15313b8c5e841c674f79bf55b2e1a31b8f7a70854999b1f8dd2",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "9dc78aa5efaa2b298f982eee59a2717b13a56ab38d55341c9dbdb4d4bb4b732a",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 5,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "9a03652594b9ceb4fadd1c78e28514aaa779d31465d932556817888a02c526fc",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "b86a117fa753b5719dba3391d3a062f4f3aa8e1d3b050398b84be9e962fe7f4b",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 6,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "eb3e3573acb3eaecf0f86b00712644f0f9432493d810e4118178c2792189b543",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "e56f93d89b73cc91f53deecc6dc31b773ba36eb809e8ff8e3b36ab775ca660da",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 7,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "76cb50c263a67c243a886b1c245d5d17faeef1f62dc11ff523d6873188570d26",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "0ee551771447a808d8b9c6ffcc5928e3dd78cec250e31423d67726698ae6364e",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 8,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "d9ddff9a9af31f4e07b033ff0b3ae09a6e5e829a6c09754c0dc16d95a354f175",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "708826172d1134e485cc69f98059fdc7c932b4598dd5d21d04501b021e55657b",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 9,
+      "prior": "routine_signature",
+      "source": "earthdistance--1.1.sql",
+      "sqlSha256": "cb674b001d31faf5cb98841daa3e8f77c1ec32b19f909e9ee891ba2417ebd871",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "57bf91ce4258b1f60700bdde8ab0f90346d37b6737b31d933a50c87d73e577a1",
+      "kind": "foreignDDL",
+      "native": true,
+      "ordinal": 3,
+      "prior": "foreign.catalog",
+      "source": "file_fdw--1.0.sql",
+      "sqlSha256": "cdf193b73155750d8c9bf13147837ff1af1c89184ca1cb29b45629d674ca1474",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "bd3681e029efda74b75908a2f9834d1de79addaa746a05ed109e8381733061c3",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "hstore--1.1--1.2.sql",
+      "sqlSha256": "bedaaff7a847d90eac493dbebdafaad436a14a2f8732967daf4e233a10add728",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "5c5a89ffc33a1f746f79cfc0898e04c449943b6855d13e250e9537781c57153d",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 2,
+      "prior": "conversion.catalog",
+      "source": "hstore--1.2--1.3.sql",
+      "sqlSha256": "596dbccc320f1ddfa283292b20900016af07f48b7b512fddcaf302a46fd0a580",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "45df0f73371828296e05710024d7db8a81a0000cfb49dd459d08fc850aea6cc5",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "hstore--1.3--1.4.sql",
+      "sqlSha256": "a25d1d1b59d4b0eaf29ece9aca1d7f4828ff228c52e5492a6cd5ea8ea2636513",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "4f9d2036d49b85d1714c2b6906ef49ee14a09acb076ab210f74aadb3b9763ccd",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 40,
+      "prior": "conversion.catalog",
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "5f1753492580cc63aac66285b070e42a0d5df1f4f7268649b56a7434d2875949",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "c339616770fb075913d81de876b5a077db0cbab199d507f092170997a596a41c",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 42,
+      "prior": "conversion.catalog",
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "611b1fb770fe41153a85f2cc0bb8764b60357d3e50bdd1b17473d3bcc77b8af9",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "5c5a89ffc33a1f746f79cfc0898e04c449943b6855d13e250e9537781c57153d",
+      "kind": "conversionDDL",
+      "native": true,
+      "ordinal": 45,
+      "prior": "conversion.catalog",
+      "source": "hstore--1.4.sql",
+      "sqlSha256": "596dbccc320f1ddfa283292b20900016af07f48b7b512fddcaf302a46fd0a580",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "50b05c963cb7c38990bb191439ff102d91c3127b42befae9db47f0b85c689f09",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 4,
+      "prior": "plpgsql_local_type",
+      "source": "intagg--1.0--1.1.sql",
+      "sqlSha256": "5bae750d2a1efbdc7f800a405b1f9f38a50adb59d7a8cb93c2aab1998cbd766f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "e7e7a5d459c447fbd4b7758ba2c2424642479ac955538bc03e962296cb489a73",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "intarray--1.1--1.2.sql",
+      "sqlSha256": "c128d03b136458716d4705be33db861812e7d0744529b9665ee2163cfc1eb917",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "6d43afed9eea31b2fde60340c96e4e35a016c386f82091619b2eb83ec6cc0be3",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 2,
+      "prior": "routine_signature",
+      "source": "lo--1.1.sql",
+      "sqlSha256": "6d21c09b44e54a7cdf42ebbc06ad4e9a6f53b4c6a16ec48ab29a42b92f5f0580",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "9753d10a231dcc942d1f361a4abb25afe1b528b6f8df83f942a19192fccb4364",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "ltree--1.0--1.1.sql",
+      "sqlSha256": "6e5e7602d5cb1215ed200fc7a638963213df3c5f19a962d2719639875b3f9a81",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7a0a5572bc56e7b0ca81f6f4b18072a4703978b6efa8b00e78526aab5bdc0f29",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 5,
+      "prior": "routine_signature",
+      "source": "pageinspect--1.3--1.4.sql",
+      "sqlSha256": "b9bb74d614325615ab88a27f2b3e0b0f17fecde0443296784ef6d01d1cffddc4",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "87c8277ec3beeebd9d9413823887dacbe6b3cfbeb93d5d70135cef1fc96abcec",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 6,
+      "prior": "routine_signature",
+      "source": "pageinspect--1.3--1.4.sql",
+      "sqlSha256": "a876ff9bf11f0b9c6f4b8b148ff589d768b3cf057a323bc78c3cb066cc974b5f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "579b18153a464100e88499395e266f9469c1ab6dce7cf68f53602f95a482aee5",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 7,
+      "prior": "routine_signature",
+      "source": "pageinspect--1.5.sql",
+      "sqlSha256": "5addc1125e700ec9ec6068c5238681f97336ac864ed55498f9e27bcbc3c70798",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3d96907f8013aa2d922d3619648b2754b38a6f8350d5173819e35767c99fc761",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 8,
+      "prior": "routine_signature",
+      "source": "pageinspect--1.5.sql",
+      "sqlSha256": "7a96363d731d1e75b5813a623df83ca3ea6ebe3103511ecd50137aa11dc6a56d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "fc4d5f749479518e64dc6ff2c2221d9bd03072c8e6285b60d71f25329f64ba67",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 2,
+      "prior": "routine_signature",
+      "source": "pg_freespacemap--1.1.sql",
+      "sqlSha256": "0a56bfd7db0e9d2a2ee63f7e3a98fc1109e6d40849d5b01c94a0c046de327230",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "82b0ff627f2dce3a00622c35e28b9a4718ff21387b566f52e80596da20aed2cb",
+      "kind": "extendedPrivileges",
+      "native": true,
+      "ordinal": 2,
+      "prior": "extended_privilege.catalog",
+      "source": "pg_surgery--1.0.sql",
+      "sqlSha256": "e2352f74ff1974494894929c30d7c4ad3588f06d559bad9496261528a45bf38e",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f1cdaa22fba7e985b9f6ba51e560b458a3507243f54338fe19bf48571fdd458e",
+      "kind": "extendedPrivileges",
+      "native": true,
+      "ordinal": 4,
+      "prior": "extended_privilege.catalog",
+      "source": "pg_surgery--1.0.sql",
+      "sqlSha256": "282cc20db0f4546672f6752539098d944be28d78bae8ee165733660d40f1597e",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2756963700a7605c7f987c08d2e0117e1640f8c1395ab06cc8e0c8784dbd2fb9",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "pg_trgm--1.2--1.3.sql",
+      "sqlSha256": "94d901d26cde075fe4f28f57601d113f9a8aab725f55a7cb7b27e38675124b48",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d91df1648905f61241be140adce4b899d27c470a6d4f58525c9465c1a27e9733",
+      "kind": "objectOwner",
+      "native": true,
+      "ordinal": 5,
+      "prior": "object_owner.catalog",
+      "source": "plpgsql--1.0.sql",
+      "sqlSha256": "b4b0bcc556e8e2917fc8c3d5961edca39c4d54ecfd8a8dbd8a9bba3758553c56",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d7670f2fe1948fb883240666599d79a487e42a6f103a79ca8d4223f53a4a23b4",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "seg--1.0--1.1.sql",
+      "sqlSha256": "ffcc020b0686a8023cf1cadb25b243d59c6c5ddd28d70c6659a3170119ead050",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "916eca421dbb580a4647ffd9863c9c18ba8fba1f7f02af798da36d9a7819dc98",
+      "kind": "doBlock",
+      "native": false,
+      "ordinal": 1,
+      "prior": "plpgsql_local_type",
+      "source": "seg--1.2--1.3.sql",
+      "sqlSha256": "a6e2716a5e58c632e8d982e681029641528a879f125aebd07104e8373be5e744",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "bf34eb74e5550e8169c18a9a9e1a5c86e7121b87f1392a88f04191a77a53c34f",
+      "kind": "dropRoutine",
+      "native": true,
+      "ordinal": 4,
+      "prior": "call_environment",
+      "source": "seg--1.2--1.3.sql",
+      "sqlSha256": "5b31d56c84a440ba2111ec00ae3e279babc04bf159076139d516ba3978d062f1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "37853647c6b6ee35cbdfa425f437c245e466ca561a0d9fee55a963efad143937",
+      "kind": "dropRoutine",
+      "native": true,
+      "ordinal": 7,
+      "prior": "call_environment",
+      "source": "seg--1.2--1.3.sql",
+      "sqlSha256": "2006384bbe8a224897e69c0a8c27653d9f79252f0166659def3f741659b34208",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "363a2b2893845bb98440bb457123b1539682d26d9438ec89faa5a9ace3479e76",
+      "kind": "searchDefinition",
+      "native": true,
+      "ordinal": 5,
+      "prior": "create_text_search.catalog",
+      "source": "unaccent--1.1.sql",
+      "sqlSha256": "c1e253700ad509db9cb09201408932b464b8953386121fb9b33bc6153bed6d12",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "302e6fad05a95dd91d221a9f357f9cce91f025366bcc16e161ee59805f3ee74d",
+      "kind": "searchDefinition",
+      "native": true,
+      "ordinal": 6,
+      "prior": "create_text_search.catalog",
+      "source": "unaccent--1.1.sql",
+      "sqlSha256": "d785dd916fd27f7964ea7fe534b41e03c44557e6b509b8230798de1f364a20b0",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "5c6b1e1e86760d64056d0b763a25129f69ccb6d89768dbc76ba508cc38b2a284",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 8,
+      "prior": "function_signature",
+      "source": "xml2--1.1.sql",
+      "sqlSha256": "7a4d6a71470466697c041f61c9b8d46c09d7a7463c9d9f27a0923c3e35fea897",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f025bde00afd53ec4b35024208ead77bd49a46293b62097e25280e5532b2eebf",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 9,
+      "prior": "function_signature",
+      "source": "xml2--1.1.sql",
+      "sqlSha256": "6635661f800d8f03384d5e3830e0e3cd0876790ea07932612a9a732cf074b519",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f5f12e27c16165860f3eaaa382cc6eae06e11add55480c57598f98c8406edf83",
+      "kind": "routine",
+      "native": false,
+      "ordinal": 10,
+      "prior": "function_signature",
+      "source": "xml2--1.1.sql",
+      "sqlSha256": "c1afb8f6f9f2f47824713ada12694bc904a32f4e196565b6d230790b2809aee4",
+      "sqlstate": "42883"
+    }
+  ],
+  "serverVersion": 160015
+}

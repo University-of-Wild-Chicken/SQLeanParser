@@ -6,6 +6,10 @@ import json
 from pathlib import Path
 import tempfile
 
+from check_assurance_cli import EXE
+from check_initial_definitions_cli import typed as supplied
+from check_initial_routine_options_cli import assurance, typed
+from check_postgresql_grammar_cli import require
 from check_plpgsql_body_corpus import SOURCE, statements
 from check_plpgsql_query_cli import function, report
 from check_postgresql_cli import connection
@@ -15,6 +19,72 @@ from check_procedure_call_cli import canonical, native
 @dataclass(frozen=True)
 class CallError:
     state: str
+
+
+# Each row pins the range, number of iterations, destination label,
+# terminal field and first-use result (None means SQLSTATE 42703).
+LOOPS = [
+    ("1..2", 2, "b", "b", None),
+    ("3..2", 0, "b", "a", 1),
+    ("3..2", 0, "b", "b", None),
+    ("1..1", 1, "b", "b", 1),
+    ("1..1", 1, "b", "a", None),
+    ("REVERSE 3..1", 3, "b", "b", None),
+    ("REVERSE 1..3", 0, "b", "a", 1),
+    ("REVERSE 8..8", 1, "b", "b", 1),
+    ("1..4", 4, "a", "a", 1),
+    ("REVERSE 4..1", 4, "a", "a", 1),
+]
+
+
+def field_loop(bounds, alias, result):
+    return function("", "int", "DECLARE v RECORD; BEGIN SELECT 1 AS a INTO v; "
+                    f"FOR i IN {bounds} LOOP SELECT v.a AS {alias} INTO v; END LOOP; RETURN v.{result}; END")
+
+
+def invoke_loop(psql, sql, result):
+    native(psql, "BEGIN;" + sql + ";ROLLBACK")
+    actual = native(psql, "BEGIN;" + sql + ";SELECT f();ROLLBACK", "42703" if result is None else None)
+    if result is not None:
+        require(actual == str(result), (sql, actual))
+
+
+def record_loops(psql, path):
+    native(psql, "DROP FUNCTION IF EXISTS f()")
+    for bounds, steps, alias, result, value in LOOPS:
+        original = field_loop(bounds, alias, result)
+        item = typed(EXE, original)
+        rendered = item["canonical"]
+        printed = typed(EXE, rendered)
+        require(printed["ast"] == item["ast"] and printed["canonical"] == rendered, original)
+        for sql in (original, rendered):
+            invoke_loop(psql, sql, value)
+            creation, _ = supplied(EXE, sql, path)
+            require(creation["status"] == "unsupported" and creation["stage"] == "plpgsql-creation", creation)
+            for body, ok, bad in [(creation["bodyAssurance"], "valid", "invalid"),
+                                  (assurance(EXE, sql, "contract", path), "valid", "invalid"),
+                                  (assurance(EXE, sql, "checked", path), "checked", "rejected")]:
+                require(body["stage"] == "plpgsql-body" and body["status"] == (bad if value is None else ok),
+                        (sql, body))
+                if value is None:
+                    require(body["diagnostic"]["code"] == "postgresql.42703", (sql, body))
+                # The ordinary checker can handle a stable descriptor.
+                if alias != "a" or "assignmentEntry" in body:
+                    expected = dict(rule="record-loop",iterations=steps,initial="a",field="a",alias=alias,returned=result)
+                    require(body["assignmentEntry"] == expected and body["externalConditions"], (sql, body))
+    source = field_loop("1..2", "b", "b")
+    for other, value in [
+        (source.replace("1..2", "1..1+1"), None),
+        (source.replace("1..2", "1..2 BY 2"), 1),
+        (source.replace("v.a AS", "v.a+1 AS"), None),
+        (source.replace("AS b INTO v;", "AS b INTO v WHERE true;"), None),
+    ]:
+        for sql in (other, canonical(other)):
+            invoke_loop(psql, sql, value)
+            for tier in ("contract", "checked"):
+                doc = assurance(EXE, sql, tier, path)
+                require(doc["status"] == "unsupported" and doc["diagnostic"]["code"] == "plpgsql_record_assignment"
+                        and "assignmentEntry" not in doc, (sql, doc))
 
 
 def main():
@@ -92,8 +162,6 @@ def main():
           "SELECT f() IS NULL","t"),
         c("int","v RECORD;","SELECT 1 AS a INTO v; IF FOUND THEN SELECT 2 AS b INTO v; END IF; RETURN v.a;",
           "SELECT f()",CallError("42703"),"invalid","postgresql.42703"),
-        c("int","v RECORD;","SELECT 1 AS a INTO v; FOR i IN 1..2 LOOP SELECT v.a AS b INTO v; END LOOP; RETURN v.b;",
-          "SELECT f()",CallError("42703"),"unsupported","plpgsql_record_assignment"),
         c(row,"v samples%ROWTYPE;","IF found THEN RETURN v; END IF;","SELECT * FROM f()",CallError("2F005"),"invalid","postgresql.2F005"),
         c("int","x int;","IF FOUND THEN RETURN 3; END IF;",
           "SELECT f()",CallError("2F005"),"invalid","postgresql.2F005"),
@@ -130,8 +198,9 @@ def main():
                 else:
                     real=native(psql,call)
                     assert real==result,(sql,call,result,real)
+        record_loops(psql, path)
         # A repeated label is harmless for an immediate positional return.
-        # Only a supplied result descriptor allows this additional rule.
+        # A scalar record may also carry either descriptor to its consumer.
         fields=[{"name":"i","type":"int"},{"name":"j","type":"int"}]
         for many in [False,True]:
             send="RETURN NEXT v; RETURN NEXT v;" if many else "RETURN v;"
@@ -143,7 +212,11 @@ def main():
                     "SELECT INTO v 5, 6; "+send+" ELSE SELECT INTO v "+projection+"; "+send+" END IF;"+tail+" END")
                 for sql in (src,canonical(src)):
                     path.write_text(json.dumps({"tables": tables}))
-                    report(path,sql,"unsupported","plpgsql_record_assignment")
+                    if many:
+                        report(path,sql,"unsupported","plpgsql_record_assignment")
+                    else:
+                        proof = report(path,sql)["recordAlternatives"]
+                        assert proof["reachableOids"] == ([[23,23]] if ok else [[23,25],[23,23]]), proof
                     path.write_text(json.dumps({"tables":tables,"plpgsqlExpectedRecord":fields}))
                     if ok:
                         report(path,sql)
@@ -183,7 +256,11 @@ def main():
         for i,name,repetitions in [(295,"test_ret_set_rec_dyn",2),(298,"test_ret_rec_dyn",1)]:
             for sql in (originals[i],canonical(originals[i])):
                 path.write_text(json.dumps({"tables":tables}))
-                report(path,sql,"unsupported","plpgsql_record_assignment")
+                if repetitions == 2:
+                    report(path,sql,"unsupported","plpgsql_record_assignment")
+                else:
+                    proof = report(path,sql)["recordAlternatives"]
+                    assert proof["reachableOids"] == [[23,1700,25],[23,23,23]], proof
                 fields=[{"name":n,"type":t} for n,t in zip("abc",["int","numeric","text"])]
                 path.write_text(json.dumps({"tables":tables,"plpgsqlExpectedRecord":fields}))
                 report(path,sql,"unsupported","plpgsql_record_assignment")
@@ -208,7 +285,7 @@ def main():
             path.write_text(json.dumps(data))
             report(path,new,status)
             native(psql,new,state)
-    print(f"Passed {len(cases)} original/canonical composite routine cases, six positional return branches, two upstream dynamic record definitions and two return-type identity replacements on PostgreSQL {version}.")
+    print(f"Passed {len(cases)} original/canonical composite routine cases, {len(LOOPS)} record loops, six positional return branches, two upstream dynamic record definitions and two return-type identity replacements on PostgreSQL {version}.")
 
 
 if __name__ == "__main__":

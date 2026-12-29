@@ -165,7 +165,27 @@ def early? (q : Advanced.Query) : Option String := do
     return "42804"
   | _ => none
 
+/-- Function notation on an anonymous row can project one field. ROW
+does not promote its unknown literals to text. Such a field cannot be a
+standalone function table even though its name resolves successfully. -/
+private def rowPlan? (q : Advanced.Query) : Option (Name × List Advanced.Expr) := do
+  let ⟨.select ⟨[.all none none],some (.rangeFunction (.call [n] [.row xs]) none [] false false),
+    none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ := q | none
+  guard (QueryLookup.bound (.row xs) && !routineNames.contains n && !catalogNames.contains n)
+  return (n,xs)
+
+private def fieldResult? (n : Name) : Advanced.Expr → Option Decision
+  | .literal (.int i) => do
+    guard (i ≤ 9223372036854775807)
+    let t := if i ≤ 2147483647 then ScalarType.int32 else ScalarType.int64
+    return .ok [⟨n,⟨t,true⟩,none⟩]
+  | .literal (.bool _) => some (.ok [⟨n,⟨.bool,true⟩,none⟩])
+  | .null | .literal (.text _) => some (.error "42804")
+  | _ => none
+
 inductive Judged (q : Advanced.Query) : Decision → Prop where
+  | field (shape : rowPlan? q = some (n,xs)) (index : QueryLookup.rowField? n xs = some i)
+      (argument : xs[i]? = some value) (selected : fieldResult? n value = some result) : Judged q result
   | set (shape : setPlan? q = some (use,child))
       (input : SetReturningContract.Valid .basicV37 [] [] [] child cols uses)
       (order : ParameterOrder uses) (selected : SetUse.resolve use cols = some out) : Judged q (.ok out)
@@ -178,6 +198,18 @@ inductive Judged (q : Advanced.Query) : Decision → Prop where
   | arrangement (failure : early? q = some state) : Judged q (.error state)
 
 def decide? (q : Advanced.Query) : Option {result // Judged q result} := do
+  match shape : rowPlan? q with
+  | some (n,xs) =>
+    match index : QueryLookup.rowField? n xs with
+    | some i =>
+      match arg : xs[i]? with
+      | some value =>
+        match selected : fieldResult? n value with
+        | some result => return ⟨result,.field shape index arg selected⟩
+        | none => none
+      | none => none
+    | none => none
+  | none => pure ()
   match h : setPlan? q with
   | some (use,child) =>
     let c ← (SetReturningContract.check 1024 .basicV37 [] [] child).toOption

@@ -19,6 +19,8 @@ from check_postgresql_grammar_cli import require
 
 
 PROFILE = "sqlean-pg16-expression-boundaries-v0.1"
+SCALAR_PROFILE = "sqlean-pg16-initial-scalar-boundaries-v0.1"
+BASIC_PROFILE = "sqlean-basic-select-v0.37"
 # Display names of the pinned PostgreSQL OIDs observed in this cohort.
 TYPES = {16: "boolean", 23: "integer", 25: "text", 3802: "jsonb"}
 
@@ -69,6 +71,41 @@ CALLS = [
     ("SELECT length(query_to_xml('not SQL', true, false, '')::text)", "00000"),
 ]
 
+STOCK_SCALARS = {
+    SCALARS[3][0]: ("subscripts", "subscript_dimensions", None),
+    SCALARS[5][0]: ("formatted-aggregate", "function_signature", "missing_handler"),
+    SCALARS[6][0]: ("formatted-aggregate", "function_signature", "md5"),
+}
+
+
+def stock_scalar(binary, explicit, source, canonical, contract, alternate, state):
+    rule, reason, callee = STOCK_SCALARS[source]
+    replay, again = typed(binary, canonical, explicit)
+    require(alternate == replay and canonical == again, (source, alternate, replay))
+    proof = alternate["standaloneCalls"]
+    require(alternate["profile"] == BASIC_PROFILE and alternate["externalConditions"]
+            and proof["profile"] == SCALAR_PROFILE and proof["rule"] == rule
+            and proof["sqlstate"] == (None if state == "00000" else state)
+            and proof["priorDiagnostic"]["code"] == reason
+            and all(alternate.get(key) == contract.get(key) for key in (
+                "assurance", "status", "diagnostic", "evidence", "catalogUnchanged",
+                "outputColumns", "outputCollations", "inferredParameterTypes", "typePrecision")),
+            (source, alternate, contract))
+    if callee:
+        obligation = alternate["staticContract"]
+        require(obligation["kind"] == "select-application" and obligation["status"] == "conditional"
+                and obligation["path"] == [callee] and obligation["actualArity"] == 1,
+                (source, obligation))
+    # A supplied application table leaves routine resolution open. The
+    # stock judgment must retain exactly this earlier diagnostic.
+    rich = explicit.with_name("application.json")
+    rich.write_text('{"tables":[{"name":"app","columns":[{"name":"n","type":"int"}]}]}')
+    for sql in (source, canonical):
+        doc, rendered = typed(binary, sql, rich)
+        require(rendered == canonical and doc["status"] == "unsupported" and doc["profile"] == BASIC_PROFILE
+                and doc["diagnostic"] == proof["priorDiagnostic"] and "standaloneCalls" not in doc,
+                (sql, doc))
+
 
 def describe(conn, sql):
     from psycopg import pq
@@ -94,24 +131,26 @@ def controls(binary, conn, explicit):
         require(native[0] == expected and native == describe(conn, canonical), (source, expected, native))
         profile = CALL_CONTEXT_PROFILE if (source, expected) in CALLS else PROFILE
         if (source, expected) in SCALARS:
-            profile = "sqlean-pg16-initial-scalar-boundaries-v0.1"
-            alternate, _ = typed(binary, source, explicit)
-            if source in {sql for sql, _ in SCALARS[:3]} or source == SCALARS[4][0]:
-                require(alternate["profile"] == SUPPLIED and alternate["status"] == status, (source,alternate))
+            profile = SCALAR_PROFILE
+            alternate, rendering = typed(binary, source, explicit)
+            require(rendering == canonical, (source, rendering))
+            if source in STOCK_SCALARS:
+                stock_scalar(binary, explicit, source, canonical, contract, alternate, expected)
             else:
-                require(alternate["status"] == "unsupported", (source, alternate))
+                require(alternate["profile"] == SUPPLIED and alternate["status"] == status, (source, alternate))
         require(contract["profile"] == profile, (source, contract))
         answer = {"status": status, "profile": profile}
         if status == "invalid":
             answer["code"] = "postgresql." + expected
         for form in (source, canonical):
             check_tiers(public(binary, form, canonical, True), answer, {"columns": native[1]}, True, form)
-    # The table-only context does not prove any unqualified function
-    # missing or exclude overloads supplied by a different operator catalog.
-    for source in [INVALID[0][0], SCALARS[3][0], INVALID[3][0]]:
+    # These stock decisions use a separate expression-resolution rule.
+    for source in [INVALID[0][0], INVALID[3][0]]:
         scoped, _ = typed(binary, source, explicit)
-        require(scoped["status"] == "unsupported" and scoped["profile"] not in [PROFILE,SUPPLIED],
-                ("leaked initial inventory",source,scoped))
+        require(scoped["profile"] not in [PROFILE, SUPPLIED], (source, scoped))
+        require(scoped["status"] == "invalid" and scoped["externalConditions"] and
+                scoped["diagnostic"]["code"] == "postgresql.42883" and
+                scoped["expressionResolution"]["sqlstate"] == "42883", (source, scoped))
     return len(cases)
 
 
@@ -213,7 +252,6 @@ def supplied(binary, conn, path):
     # Additional catalog keys and incomplete search paths cannot supply an
     # absence proof. Existing source and canonical reports remain deferred.
     for meta in [
-        {"tables": []},
         {"tables": [], "routineRegistry": {"searchPath": ["tenant", "public"], "definitions": []}},
         {"tables": [], "routineRegistry": {"searchPath": ["public"], "definitions": []}, "unmodeled": True},
     ]:

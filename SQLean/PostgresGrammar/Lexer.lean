@@ -31,8 +31,10 @@ structure Lexed (source : String) where
 def Lexed.tokens {source : String} (result : Lexed source) : List Token :=
   result.pieces.map SourcePiece.token
 
-private def space (c : Char) : Bool := " \t\n\r\u000c".contains c
-private def newline (c : Char) : Bool := c == '\n' || c == '\r'
+/-- Character classes from PostgreSQL scan.l, shared by the raw scanner
+and typed parser. Form feed separates tokens without ending a comment. -/
+def isSqlSpace (c : Char) : Bool := " \t\n\r\u000c".contains c
+def isSqlNewline (c : Char) : Bool := c == '\n' || c == '\r'
 private def digit (c : Char) : Bool := '0' ≤ c && c ≤ '9'
 private def wordStart (c : Char) : Bool :=
   c.isAlpha || c == '_' || c.toNat ≥ 128
@@ -61,14 +63,14 @@ private def trivia : Nat → List Char → Nat → Except String Nat
   | 0, _, _ => .error "trivia scanner exhausted its input bound"
   | fuel + 1, input, consumed => do
       if startsWith ['-', '-'] input then
-        let count := (input.takeWhile (!newline ·)).length
+        let count := (input.takeWhile (!isSqlNewline ·)).length
         trivia fuel (input.drop count) (consumed + count)
       else if startsWith ['/', '*'] input then
         let count ← blockComment (input.length + 1) (input.drop 2) 1 2
         trivia fuel (input.drop count) (consumed + count)
       else match input with
         | c :: rest =>
-            if space c then trivia fuel rest (consumed + 1) else pure consumed
+            if isSqlSpace c then trivia fuel rest (consumed + 1) else pure consumed
         | [] => pure consumed
 
 /-- String continuation allows whitespace and line comments, but not block
@@ -77,12 +79,12 @@ private def continuation : Nat → List Char → Nat → Bool → Option Nat
   | 0, _, _, _ => none
   | fuel + 1, input, consumed, sawNewline =>
       if startsWith ['-', '-'] input then
-        let count := (input.takeWhile (!newline ·)).length
+        let count := (input.takeWhile (!isSqlNewline ·)).length
         continuation fuel (input.drop count) (consumed + count) sawNewline
       else match input with
         | c :: rest =>
-            if space c then
-              continuation fuel rest (consumed + 1) (sawNewline || newline c)
+            if isSqlSpace c then
+              continuation fuel rest (consumed + 1) (sawNewline || isSqlNewline c)
             else if c == '\'' && sawNewline then some (consumed + 1)
             else none
         | [] => none
@@ -429,7 +431,7 @@ theorem withLA_requires_lookahead {token next : Token}
 private def unicodeEscapeChar (value : String) : Option Char :=
   match value.toList with
   | [c] =>
-      if hexDigit c || c == '+' || c == '\'' || c == '"' || space c then none else some c
+      if hexDigit c || c == '+' || c == '\'' || c == '"' || isSqlSpace c then none else some c
   | _ => none
 
 private def escapeTokenValue (raw : String) : Except String Char := do

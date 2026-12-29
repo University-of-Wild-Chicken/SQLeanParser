@@ -33,7 +33,10 @@ def check (input : Option State) (c : StructuredTypeDDL) (fuel : Nat := 1024) : 
   | some s =>
     if valid : legal s then
       let ⟨after,step⟩ ← run s c
-      if validOut : legal after then return ⟨s,h,valid,after,step,validOut⟩
+      if shape : WellShaped c then
+        if validOut : legal after then return ⟨s,h,valid,after,shape,step,validOut⟩
+      else
+        throw (failure (.outside "catalog inconsistent with PostgreSQL type definition constraints"))
     throw (failure (.outside "Consistent type, collation, namespace and allocation catalogs"))
 
 end SQLean.StructuredTypeContract

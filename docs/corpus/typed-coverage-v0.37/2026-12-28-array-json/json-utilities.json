@@ -1,0 +1,554 @@
+{
+  "binarySha256": "32ae5e0166adc32e94c724b2de42935919a929ea04b1394485ff7d846a28b1b0",
+  "callsPerSpelling": 410,
+  "driverSha256": "c5b31362bc47a329a0407fbfb60aa83506eb10f8faa89ed06af6aa3a7c1cf2b1",
+  "helpers": {
+    "audit_array_json_bodies.py": "2b66457f5fa79a5a629182c8036c5b42809d42253d00c2e364be692937e3a382",
+    "check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "check_range_literal_bodies_cli.py": "e43d0582052961a29c1d5279d563ab40312c1c889fb75621bbc3b7bb113e50e8"
+  },
+  "nativeTypeOids": {
+    "bigint[]": 1016,
+    "bool": 16,
+    "bool[]": 1000,
+    "date[]": 1182,
+    "integer": 23,
+    "integer[]": 1007,
+    "json": 114,
+    "jsonb": 3802,
+    "text": 25,
+    "text[]": 1009
+  },
+  "observationsSha256": "ff2d293fecd199c3d9f9790996157e888416864b96339291649c2a776a7ff4b6",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "explicit": {
+      "canonicalReportsSha256": "8e7a399abb2a9d8e01224091745d7351ea9994160db588662ea719723018e3f9",
+      "invalid": 0,
+      "pending": [
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "select",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "select",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "select",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        }
+      ],
+      "sourceReportsSha256": "ef1e81ef9eb5af87d4a24f2a250e04fb099586339a386abb920b2fdcff4fe653",
+      "stages": {
+        "do/function_signature": 4,
+        "do/pg_scalar_operands": 1,
+        "do/valid": 64,
+        "plpgsql-function/function_signature": 4,
+        "plpgsql-function/pg_scalar_operands": 1,
+        "plpgsql-function/valid": 64,
+        "plpgsql-procedure/function_signature": 4,
+        "plpgsql-procedure/pg_scalar_operands": 1,
+        "plpgsql-procedure/valid": 64,
+        "select/function_signature": 2,
+        "select/pg_scalar_operands": 1,
+        "select/valid": 66,
+        "sql-atomic-procedure/function_signature": 4,
+        "sql-atomic-procedure/pg_scalar_operands": 1,
+        "sql-atomic-procedure/valid": 64,
+        "sql-procedure/function_signature": 4,
+        "sql-procedure/pg_scalar_operands": 1,
+        "sql-procedure/valid": 64,
+        "sql-return/function_signature": 4,
+        "sql-return/pg_scalar_operands": 1,
+        "sql-return/valid": 64,
+        "sql-string/function_signature": 4,
+        "sql-string/pg_scalar_operands": 1,
+        "sql-string/valid": 64
+      },
+      "valid": 514
+    },
+    "fresh": {
+      "canonicalReportsSha256": "0f31277cf686508204a322fa6e060d6064e8830bf05089b2ad86de5c15cd2680",
+      "invalid": 0,
+      "pending": [
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a'::text)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "select",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,ARRAY['a','c'])",
+          "reason": "function_signature",
+          "sqlstate": "42883"
+        },
+        {
+          "context": "select",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,VARIADIC ARRAY['a','c'])",
+          "reason": "pg_scalar_operands",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "select",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('{\"a\":{\"b\":[1]},\"c\":null}'::jsonb,'a','c')",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-string",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-return",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-procedure",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "sql-atomic-procedure",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-function",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "plpgsql-procedure",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        },
+        {
+          "context": "do",
+          "expression": "jsonb_delete('[1,2]'::jsonb,0)",
+          "reason": "function_signature",
+          "sqlstate": "00000"
+        }
+      ],
+      "sourceReportsSha256": "3e3c8af3aae917c8bf2beef456f0405d8a88098114ace76d5267d7ebfeaeebf8",
+      "stages": {
+        "do/function_signature": 4,
+        "do/pg_scalar_operands": 1,
+        "do/valid": 64,
+        "plpgsql-function/function_signature": 4,
+        "plpgsql-function/pg_scalar_operands": 1,
+        "plpgsql-function/valid": 64,
+        "plpgsql-procedure/function_signature": 4,
+        "plpgsql-procedure/pg_scalar_operands": 1,
+        "plpgsql-procedure/valid": 64,
+        "select/function_signature": 2,
+        "select/pg_scalar_operands": 1,
+        "select/valid": 66,
+        "sql-atomic-procedure/function_signature": 4,
+        "sql-atomic-procedure/pg_scalar_operands": 1,
+        "sql-atomic-procedure/valid": 64,
+        "sql-procedure/function_signature": 4,
+        "sql-procedure/pg_scalar_operands": 1,
+        "sql-procedure/valid": 64,
+        "sql-return/function_signature": 4,
+        "sql-return/pg_scalar_operands": 1,
+        "sql-return/valid": 64,
+        "sql-string/function_signature": 4,
+        "sql-string/pg_scalar_operands": 1,
+        "sql-string/valid": 64
+      },
+      "valid": 514
+    }
+  },
+  "programs": 552,
+  "serverVersion": 160015,
+  "sourcesSha256": "ff509aaf6e1eb6f577ed773b0abaf50b519cdb35778dceded6502f4db39985cf",
+  "syntaxSha256": "e69e9f2ef9268c71b20a640f7b3388330d06a7ca4abe4940c77b9effc1260a2c"
+}

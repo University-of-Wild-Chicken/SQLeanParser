@@ -1,0 +1,278 @@
+{
+  "binarySha256": "0904e36a51df3fade647bdf968580feff3dd28738a69d914df06290d6473d111",
+  "contexts": 352,
+  "driverSha256": "d90de89bcf3917f4f4327dd0660a7aa3c63dacf79f7a13a1bd573dce86aef7cb",
+  "names": [
+    "abs",
+    "any_out",
+    "any_value",
+    "anycompatible_out",
+    "anycompatiblenonarray_out",
+    "anyelement_out",
+    "anynonarray_out",
+    "app_name",
+    "array_agg",
+    "concat",
+    "count",
+    "cume_dist",
+    "dense_rank",
+    "first_value",
+    "hash_record",
+    "json_agg",
+    "json_agg_strict",
+    "json_build_array",
+    "json_build_object",
+    "jsonb_agg",
+    "jsonb_agg_strict",
+    "jsonb_build_array",
+    "jsonb_build_object",
+    "lag",
+    "last_value",
+    "lead",
+    "length",
+    "lower",
+    "mode",
+    "num_nonnulls",
+    "num_nulls",
+    "percent_rank",
+    "pg_collation_for",
+    "pg_column_compression",
+    "pg_column_size",
+    "pg_typeof",
+    "quote_literal",
+    "quote_nullable",
+    "rank",
+    "record_out",
+    "record_send",
+    "row_to_json",
+    "to_json",
+    "to_jsonb"
+  ],
+  "nativeChecks": 704,
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "profiles": {
+    "implicit": {
+      "effectivePath": [
+        "pg_catalog",
+        "public"
+      ],
+      "examples": {
+        "count/cast": {
+          "collation": "default",
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "whole_row_function",
+              "message": "A missing qualified scalar column may denote PostgreSQL function-on-row notation"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 25,
+          "selectedOuterSchema": null,
+          "sql": "SELECT m.\"count\"::text AS v FROM public.measurements AS m"
+        },
+        "count/competingLower": {
+          "collation": "default",
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "function_signature",
+              "message": "A scalar function has a competing signature on the supplied search path"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 25,
+          "selectedOuterSchema": "pg_catalog",
+          "sql": "SELECT lower(m.\"count\"::text) AS v FROM public.measurements AS m"
+        },
+        "count/field": {
+          "collation": null,
+          "contract": {
+            "assurance": "declarative",
+            "catalogUnchanged": true,
+            "evidence": "declarative-derivation",
+            "externalConditions": [
+              "The registry lists all user functions in the effective search path after pg_catalog. Table visibility and stored columns match the supplied catalog.",
+              "Only the supplied row types and routines extend the stock PostgreSQL 16.15 catalog. No custom casts apply. Execution and the OID of a named row type are external."
+            ],
+            "outputCollations": [
+              null
+            ],
+            "outputColumns": [
+              {
+                "name": "v",
+                "nullable": true,
+                "type": "int32"
+              }
+            ],
+            "profile": "sqlean-pg16-supplied-field-v0.1",
+            "qualifiedBinding": "table-row-function",
+            "status": "valid",
+            "typePrecision": "exact"
+          },
+          "resultOid": 23,
+          "selectedOuterSchema": null,
+          "sql": "SELECT m.\"count\" AS v FROM public.measurements AS m"
+        },
+        "count/lower": {
+          "collation": "default",
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "whole_row_function",
+              "message": "A missing qualified scalar column may denote PostgreSQL function-on-row notation"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 25,
+          "selectedOuterSchema": "pg_catalog",
+          "sql": "SELECT lower(m.\"count\"::text) AS v FROM public.measurements AS m"
+        }
+      },
+      "nativeSha256": "d672073715ff6aee1648e43b3a67eab624621beea128347b46015271c0c0d06a",
+      "outcomes": {
+        "cast/deferred": 44,
+        "competingLower/deferred": 44,
+        "field/matched": 44,
+        "lower/deferred": 44
+      },
+      "reasons": {
+        "function_signature": 45,
+        "whole_row_function": 87
+      },
+      "reportsSha256": "1b3bf91f14ae14b36a9218dc49e889614ab5bfe70066e2c42c1268105f3dc743",
+      "syntaxSha256": "467efa4448ae4cc8b9e427bbc8a74a15a4c85e9b3d99eacbfe27a7af15d47af5"
+    },
+    "publicFirst": {
+      "effectivePath": [
+        "public",
+        "pg_catalog"
+      ],
+      "examples": {
+        "count/cast": {
+          "collation": "default",
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "whole_row_function",
+              "message": "A missing qualified scalar column may denote PostgreSQL function-on-row notation"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 25,
+          "selectedOuterSchema": null,
+          "sql": "SELECT m.\"count\"::text AS v FROM public.measurements AS m"
+        },
+        "count/competingLower": {
+          "collation": "default",
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "function_signature",
+              "message": "A scalar function has a competing signature on the supplied search path"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 25,
+          "selectedOuterSchema": "public",
+          "sql": "SELECT lower(m.\"count\"::text) AS v FROM public.measurements AS m"
+        },
+        "count/field": {
+          "collation": null,
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "whole_row_function",
+              "message": "A missing qualified scalar column may denote PostgreSQL function-on-row notation"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 23,
+          "selectedOuterSchema": null,
+          "sql": "SELECT m.\"count\" AS v FROM public.measurements AS m"
+        },
+        "count/lower": {
+          "collation": "default",
+          "contract": {
+            "assurance": "declarative",
+            "diagnostic": {
+              "code": "whole_row_function",
+              "message": "A missing qualified scalar column may denote PostgreSQL function-on-row notation"
+            },
+            "evidence": "none",
+            "profile": "sqlean-basic-select-v0.37",
+            "status": "unsupported"
+          },
+          "resultOid": 25,
+          "selectedOuterSchema": "pg_catalog",
+          "sql": "SELECT lower(m.\"count\"::text) AS v FROM public.measurements AS m"
+        }
+      },
+      "nativeSha256": "d9492a6541125c5bf894557946619ea3e5986fd3851f1503d536d5938b17b978",
+      "outcomes": {
+        "cast/deferred": 44,
+        "competingLower/deferred": 44,
+        "field/deferred": 44,
+        "lower/deferred": 44
+      },
+      "reasons": {
+        "function_signature": 45,
+        "whole_row_function": 131
+      },
+      "reportsSha256": "dc213bcea5149e61fa627e1de7154ca02c6ebea32f2f59351b9f27b44efaab67",
+      "syntaxSha256": "467efa4448ae4cc8b9e427bbc8a74a15a4c85e9b3d99eacbfe27a7af15d47af5"
+    }
+  },
+  "serverVersion": 160015,
+  "sourcesSha256": "a11744b7a078361e7f26f3e6052de5ca20162a229c64d611ddc16ca87ca56afc",
+  "table": {
+    "columns": [
+      {
+        "name": "i",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "flag",
+        "nullable": true,
+        "type": "boolean"
+      },
+      {
+        "name": "label",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "name": "n",
+        "nullable": true,
+        "type": "smallint"
+      }
+    ],
+    "exposeUnqualified": true,
+    "name": "measurements",
+    "schema": "public"
+  },
+  "typedChecks": 704,
+  "viewChecks": 704
+}

@@ -1,0 +1,32 @@
+{
+  "binarySha256": "3c687bba3005a627e3476e05c0b2b8924c17d0db5ffaad38248db2faa5755f29",
+  "boundaries": {
+    "assuranceChecks": 32,
+    "controls": 8,
+    "nativeChecks": 16,
+    "sourcesSha256": "459ce7cb6edd4f26de39ceffa4e9c67998b2bf19aeb679b3804f7b26d7bc9ffe"
+  },
+  "driverSha256": "f9e7eb0951b1d9ae644c57197f0a138210eccbd68f03932c1679a3100fe5413c",
+  "paths": {
+    "assuranceChecks": 512,
+    "contexts": 128,
+    "definitions": 9,
+    "inputsSha256": "d6018c335411c6876b9fa7a8e124e1454368f78e9388a20a7755c8ccc24923c0",
+    "nativeChecks": 256,
+    "nativeSha256": "d11d1c2b954af2b5ec665e01170091011f50b2d03353f129f1efb7506356ba03",
+    "reportsSha256": "8e346838894f9484ff00d303c15f51eaebfc3d8da1a09b90d9969d51010e7503",
+    "searchPaths": 8,
+    "states": {
+      "00000": 120,
+      "42809": 8
+    },
+    "typedChecks": 384,
+    "winners": {
+      "alt": 50,
+      "pg_catalog": 44,
+      "public": 34
+    }
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "serverVersion": 160015
+}

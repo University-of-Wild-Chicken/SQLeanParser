@@ -10,6 +10,9 @@ from tempfile import TemporaryDirectory
 import psycopg
 
 from check_assurance_cli import EXE
+from check_definition_prerequisites_cli import direct, paired
+from check_domain_production_pairs_cli import digest
+from check_trigger_targets_cli import missing
 from check_initial_routine_options_cli import assurance
 from check_initial_scalar_calls_cli import typed
 from check_policy_production_pairs_cli import empty_names
@@ -24,13 +27,17 @@ ROUTINES = FUNCS.split(" WHERE (n.nspname=")[0] + " WHERE n.nspname='app' AND p.
 HANDLER = "CREATE FUNCTION witness_1() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RETURN NEW; END$$"
 
 
-def inputs():
+def indexed_inputs():
     grammar = probes() + probes(True)
     ids = [81, 316, *range(2448, 2566), 18215]
     excluded = {2451, 2452, 2457, 2460, 2461, 2462, 2467, 2474, 2528, 2545}
     pairs = [(str(i), grammar[i]["sql"]) for i in ids if i not in excluded]
     assert len(pairs) == 111 and hashlib.sha256(json.dumps(pairs).encode()).hexdigest() == FINGERPRINT
-    return [q for _, q in pairs]
+    return [(int(i), q) for i, q in pairs]
+
+
+def inputs():
+    return [q for _, q in indexed_inputs()]
 
 
 def rows(db, stmt):
@@ -129,18 +136,83 @@ def matrix(binary, db, path):
     return totals
 
 
+EXCLUDED = {2450: "timing", 2479: "repeated_column", 2489: "numeric_predicate", 18215: "statement_column",
+            **dict.fromkeys((2453, *range(2480, 2487)), "transition")}
+
+
+def compact(i, item):
+    doc = item["static"]
+    cmd = item["ast"]["createTrigger"]["cmd"]
+    contract = doc["staticContract"]
+    assert contract["kind"] == "trigger-prerequisites" and contract["conditions"]
+    assert contract["name"] == cmd["name"] and contract["rowLevel"] == cmd["rowLevel"]
+    assert contract["relation"] == [cmd["relation"]["name"]] and contract["handler"] == [cmd["function"]["name"]]
+    assert contract["timing"] == cmd["timing"] and contract["handlerArguments"] == cmd["arguments"]
+    assert contract["events"] == [e if isinstance(e, str) else "update" for e in cmd["events"]]
+    assert contract["updateColumns"] == [n for e in cmd["events"] if isinstance(e, dict)
+                                         for n in e["update"]["columns"]]
+    assert contract["transitionNames"] == [x["name"] for x in cmd["transitions"]]
+    assert "triggerState" in contract["obligations"] and "triggerDescriptor" not in doc
+    assert contract["obstruction"] == EXCLUDED.get(i)
+    if i in EXCLUDED:
+        assert doc["refutation"] == "all-trigger-catalogs"
+
+
 def omitted(binary, path):
-    path.write_text('{"tables":[]}')
-    originals = inputs()
+    # A listed relation preserves the handler and privilege obligations.
+    witness = dict(tables=[dict(name=NAME, columns=[dict(name=NAME, type="int")])])
+    path.write_text(json.dumps(witness))
+    pairs = indexed_inputs()
+    originals = [s for _, s in pairs]
     docs = list(typed(binary, originals, path))
+    canonical = [row["canonical"] for row in docs]
+    assert digest([row["static"] for row in docs]) == "4bfcf6c3bdc08ace3f148b06c9eed258783c5f75265d477c99bdef757a9afd2a"
+    path.write_text(json.dumps(dict(witness, rawModeVariables=[])))
+    other = list(typed(binary, canonical, path))
     counts = Counter()
-    for text, row in zip(originals, docs, strict=True):
-        independent = "DEFAULT" in text
-        for doc, bad in [(row["static"], "invalid"), (assurance(binary, text, "checked", path), "rejected")]:
-            assert doc["status"] == (bad if independent else "unsupported"), (text, doc)
-            assert doc["diagnostic"]["code"] == ("trigger.default" if independent else "trigger.catalog")
-        counts[independent] += 1
-    assert counts == {True: 64, False: 47}, counts
+    for (i, text), a, b in zip(pairs, docs, other, strict=True):
+        assert a["ast"] == b["ast"] and a["static"] == b["static"], (i, text)
+        if "DEFAULT" in text:
+            code = "default"
+        else:
+            compact(i, a)
+            code = EXCLUDED.get(i, "catalog")
+        checked = assurance(binary, text, "checked", path)
+        assert checked.get("staticContract") == a["static"].get("staticContract")
+        for doc, bad in [(a["static"], "invalid"), (checked, "rejected")]:
+            assert doc["status"] == ("unsupported" if code == "catalog" else bad), (text, doc)
+            assert doc["diagnostic"]["code"] == "trigger." + code, (text, doc)
+        counts[code] += 1
+    assert counts == {"default": 64, "catalog": 35, "timing": 1, "transition": 8,
+                      "repeated_column": 1, "numeric_predicate": 1, "statement_column": 1}
+    # Removing the only possible target decides precisely the 35 commands
+    # that still need registration metadata with the target present.
+    empty = {"tables": []}
+    printed, absent = paired(binary, path, empty, originals)
+    assert printed == canonical
+    assert (printed, absent) == paired(binary, path, dict(empty, rawModeVariables=[]), originals)
+    resolved = 0
+    for (i, sql), item, report in zip(pairs, docs, absent, strict=True):
+        before = item["static"]
+        if before["status"] == "unsupported":
+            missing(report, [NAME])
+            for key in ("relation", "fromRelation", "handler", "events", "timing", "rowLevel",
+                        "updateColumns", "handlerArguments", "transitionNames"):
+                assert report["staticContract"][key] == before["staticContract"][key], (i, key)
+            resolved += 1
+        else:
+            assert report == before, (i, sql)
+    assert resolved == 35
+    direct(binary, path, [(i, sql, form) for (i, sql), form in zip(pairs, printed, strict=True)], absent)
+    forms = originals + canonical
+    for text, item in zip(forms, typed(binary, forms), strict=True):
+        fresh = item["static"]
+        code = "trigger.default" if "DEFAULT" in text else "postgresql.42P01"
+        assert fresh["status"] == "invalid" and fresh["diagnostic"]["code"] == code
+        assert "staticContract" not in fresh
+    path.write_text('{"tables":[],"triggerState":{}}')
+    partial, = typed(binary, originals[:1], path)
+    assert partial["static"]["status"] == "invalid" and "staticContract" not in partial["static"]
 
 
 def main():

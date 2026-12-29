@@ -102,17 +102,63 @@ def matrix(binary, server, path):
 
 
 def omitted(binary, path):
-    path.write_text('{"tables":[]}')
     originals = inputs()
+    path.write_text('{"tables":[]}')
     docs = list(typed(binary, originals, path))
+    path.write_text('{"tables":[],"rawModeVariables":[]}')
+    rendered = list(typed(binary, [d["canonical"] for d in docs], path))
     counts = Counter()
-    for text, row in zip(originals, docs, strict=True):
-        independent = "DEFAULT" in text
+    for text, row, other in zip(originals, docs, rendered, strict=True):
+        assert row["ast"] == other["ast"] and row["static"] == other["static"], text
+        code = ("policy.default" if "DEFAULT" in text else
+                "policy.decimal" if "1.25" in text else "policy.missing_relation")
         for doc, bad in [(row["static"], "invalid"), (assurance(binary, text, "checked", path), "rejected")]:
-            assert doc["status"] == (bad if independent else "unsupported"), (text, doc)
-            assert doc["diagnostic"]["code"] == ("policy.default" if independent else "policy.catalog")
-        counts[independent] += 1
-    assert counts == {True: 128, False: 15}, counts
+            assert doc["status"] == bad, (text, doc)
+            assert doc["diagnostic"]["code"] == code and "outputPolicyState" not in doc, (text, doc)
+            if code != "policy.default":
+                facts = doc["staticContract"]
+                assert facts["kind"] == "policy-prerequisites" and facts["target"] == [RELATION]
+                if code == "policy.missing_relation":
+                    assert facts["resolution"] == "closed-tables" and facts["obligations"] == []
+                    assert doc["refutation"] == "closed-policy-target" and facts["obstruction"] == code
+                    assert facts["missingRelation"] == [RELATION] and facts["conditions"] == doc["externalConditions"]
+                else:
+                    assert facts["resolution"] == "predicate"
+                    assert [o["field"] for o in facts["obligations"]] == ["privilegeState", "policyState"]
+                assert facts["using"] == ("USING" in text) and facts["check"] == ("WITH CHECK" in text)
+                assert facts["create"] == text.startswith("CREATE")
+        counts[code] += 1
+    assert counts == {"policy.default": 128, "policy.decimal": 2, "policy.missing_relation": 13}, counts
+
+    path.write_text(json.dumps(dict(tables=[dict(name=RELATION, columns=[dict(name="k", type="int")])])))
+    for text in originals:
+        if "DEFAULT" in text or "1.25" in text:
+            continue
+        for tier in ("contract", "checked"):
+            report = assurance(binary, text, tier, path)
+            assert report["status"] == "unsupported" and report["diagnostic"]["code"] == "policy.catalog"
+            facts = report["staticContract"]
+            assert facts["resolution"] == "lookup" and facts["target"] == [RELATION]
+            assert [o["field"] for o in facts["obligations"]] == ["privilegeState", "policyState"]
+
+
+def boolean_column(binary, server, path):
+    # The two NOT BETWEEN predicates can resolve when BETWEEN is a Boolean column.
+    with server.transaction(force_rollback=True):
+        server.execute('''DROP POLICY witness_1 ON witness_1;
+            ALTER TABLE witness_1 ADD COLUMN "between" boolean;
+            CREATE POLICY witness_1 ON witness_1''')
+        schema = snapshot(server, True)
+        schema["tables"][0]["columns"] = [*schema["tables"][0]["columns"], dict(name="between", type="boolean")]
+        schema["privilegeState"]["objects"][0]["columns"] = ["k", "between"]
+        path.write_text(json.dumps(schema))
+        queries = [q for q in inputs() if q.endswith("( NOT BETWEEN )")]
+        assert len(queries) == 2
+        for query, row in zip(queries, typed(binary, queries, path), strict=True):
+            assert compare(binary, server, path, query, row["static"]) == "00000"
+            other, = typed(binary, [row["canonical"]], path)
+            assert row["static"] == other["static"]
+            assert compare(binary, server, path, other["canonical"], other["static"]) == "00000"
 
 
 def controls(binary, server, path):
@@ -131,7 +177,7 @@ def controls(binary, server, path):
         row, = typed(binary, [sql], path)
         assert compare(binary, server, path, sql, row["static"]) == expected
     for context, q in [
-        ({"tables": []}, "CREATE POLICY a ON missing"),
+        (dict(tables=[dict(TABLE, name="missing")]), "CREATE POLICY a ON missing"),
         (dict(tables=[], tableNamespace=empty_names()), "CREATE POLICY a ON missing TO missing"),
         (dict(tables=[], tableNamespace=empty_names()), "CREATE POLICY a ON app.missing"),
         (dict(tables=[], tableNamespace=dict(empty_names(), relations=[["public", "missing"]])),
@@ -157,6 +203,7 @@ def main():
         path = Path(tmp) / "schema.json"
         totals = matrix(args.binary, db, path)
         omitted(args.binary, path)
+        boolean_column(args.binary, db, path)
         controls(args.binary, db, path)
     print("143 row-policy pairs in four catalogs with SQLSTATE and policy rows", dict(totals))
 

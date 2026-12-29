@@ -9,6 +9,49 @@ open Advanced
 
 def profileName := "sqlean-pg16-guc-v0.1"
 
+private def messages := ["debug5","debug4","debug3","debug2","debug1","log","notice","warning","error"]
+
+/-- Visible USERSET enums with ordinary SET behavior. The transaction
+isolation settings have a separate state-dependent transition. -/
+def stockEnums : List (String × List String) := [
+  ("backslash_quote",["safe_encoding","on","off"]),
+  ("bytea_output",["escape","hex"]), ("xmloption",["content","document"]),
+  ("xmlbinary",["base64","hex"]), ("plan_cache_mode",["auto","force_generic_plan","force_custom_plan"]),
+  ("stats_fetch_consistency",["none","cache","snapshot"]),
+  ("password_encryption",["md5","scram-sha-256"]),
+  ("client_min_messages",messages), ("icu_validation_level","disabled" :: messages),
+  ("constraint_exclusion",["partition","on","off"]),
+  ("debug_parallel_query",["off","on","regress"]),
+  ("debug_logical_replication_streaming",["buffered","immediate"]),
+  ("synchronous_commit",["local","remote_write","remote_apply","on","off"]),
+  ("default_toast_compression",["pglz","lz4"]),
+  ("intervalstyle",["postgres","postgres_verbose","sql_standard","iso_8601"])]
+
+/-- Enum labels include aliases hidden by pg_settings. The display value
+is canonical. A persistent SET validates the same spelling but stores
+the literal instead of this display value. -/
+def enumDisplay? (n : String) (values : List String) (v : String) : Option String := do
+  if ["backslash_quote","constraint_exclusion","debug_parallel_query","compute_query_id",
+      "synchronous_commit"].contains n then
+    if ["true","yes","1"].contains v.toLower then return "on"
+    if ["false","no","0"].contains v.toLower then return "off"
+  if ["client_min_messages","icu_validation_level"].contains n then
+    if v.toLower == "debug" then return "debug2"
+    if v.toLower == "info" then return "info"
+  values.find? (fun x => x.toLower == v.toLower)
+
+def isolationModes := ["read uncommitted","read committed","repeatable read","serializable"]
+
+/-- PostgreSQL 16.15 USERSET planner flags shared by the session and
+persistent role setting rules. The three-key command profile stays separate. -/
+def plannerSwitches := [
+  "enable_async_append", "enable_gathermerge",
+  "enable_bitmapscan", "enable_hashagg", "enable_hashjoin", "enable_incremental_sort",
+  "enable_indexonlyscan", "enable_indexscan", "enable_material", "enable_memoize",
+  "enable_mergejoin", "enable_nestloop", "enable_parallel_append", "enable_parallel_hash",
+  "enable_partition_pruning", "enable_partitionwise_aggregate", "enable_partitionwise_join",
+  "enable_presorted_aggregate", "enable_seqscan", "enable_sort", "enable_tidscan"]
+
 /-- SQLSTATE emitted by PostgreSQL's gram.y action, before session lookup. -/
 def actionError : GucCommand → Option String
   | .special _ (.catalog _) => some "0A000"

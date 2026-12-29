@@ -1,0 +1,321 @@
+{
+  "afterParserSha256": "4d4fb847579106f504dee5c2733ad4b7542a2ff006ba212283be8d33d7182f3e",
+  "beforeParserSha256": "1da6a2eb4bb50535e7f4514faee105237fbbb58a101dbe90fccf8a977f6d9c1e",
+  "checks": {
+    "extension_acl": {
+      "after": {
+        "invalid": 68,
+        "unsupported": 0,
+        "valid": 12
+      },
+      "baselineObservations": [
+        "Schema CREATE for extension placement 80 {'00000': 12, '42501': 56, '55000': 12} 0feb3ac9fd756b8da782a98ae3b6cc6c16d23eaeda8793a6cd4cf5d6e7bd8ec0"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 80,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Schema CREATE for extension placement 80 {'00000': 12, '42501': 56, '55000': 12} 0feb3ac9fd756b8da782a98ae3b6cc6c16d23eaeda8793a6cd4cf5d6e7bd8ec0"
+      ],
+      "native": {
+        "00000": 12,
+        "42501": 56,
+        "55000": 12
+      },
+      "resolved": 80,
+      "script": "scripts/check_extension_acl_cli.py",
+      "scriptSha256": "e0505f143bb1c19a9edd114a128dfce790e6a919af65623517c7256517937d6b"
+    },
+    "extension_placement": {
+      "after": {
+        "invalid": 102,
+        "unsupported": 3,
+        "valid": 3
+      },
+      "baselineObservations": [
+        "Extension placement 100 {'00000': 3, '0A000': 8, '3F000': 9, '42501': 25, '42704': 54, '55000': 1} 681c3d5997265fbe3606e014d7aa98beeb55ae640fc98ea6742da3cdacd67fe0"
+      ],
+      "before": {
+        "invalid": 97,
+        "unsupported": 8,
+        "valid": 3
+      },
+      "candidateObservations": [
+        "Extension placement 105 {'00000': 3, '0A000': 8, '3F000': 9, '42501': 30, '42704': 54, '55000': 1} cdb81e2ffbb17c2b9a302ed19948d625e162f298602ef7a49c11542266520ef2"
+      ],
+      "priorScriptSha256": "3049f0ff47d6be4424d69ce448bcebc2f9a2e7ae82bacbed7511efea3d326d70",
+      "resolved": 5,
+      "script": "scripts/check_extension_placement_cli.py",
+      "scriptSha256": "ac68c7315e968cc86988a6bb37b4678f61b312f6e392eb8a2038c43d2d10f6c7"
+    },
+    "partial_moves": {
+      "after": {
+        "invalid": 1356,
+        "unsupported": 12,
+        "valid": 102
+      },
+      "baselineObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 60 moved, 1,332 refused and 36 deferred."
+      ],
+      "before": {
+        "invalid": 1332,
+        "unsupported": 36,
+        "valid": 102
+      },
+      "candidateObservations": [
+        "1,470 PostgreSQL 16.15 schema move cases, 42 unchanged, 60 moved, 1,356 refused and 12 deferred."
+      ],
+      "priorScriptSha256": "9f2ca3402908629f11680e9526fc52c201604b03c46065dd72b8ba1d7c84fe0c",
+      "resolved": 24,
+      "script": "scripts/check_partial_moves_cli.py",
+      "scriptSha256": "ce4347e778cf5675ddb6da0679bf8de42f1eeddb0f2890873decf6e35a940984"
+    },
+    "plpgsql_domain_arrays": {
+      "after": {
+        "invalid": 575,
+        "unsupported": 0,
+        "valid": 738
+      },
+      "baselineObservations": [
+        "1313 PL/pgSQL domain array comparisons {('array-local', '00000'): 186, ('array-local', '23514'): 144, ('array-equality', '00000'): 162, ('integer-local', '23514'): 84, ('integer-local', '00000'): 28, ('overwrite-cell', '00000'): 194, ('overwrite-cell', '23514'): 202, ('ordered-cell', '00000'): 123, ('ordered-cell', '23514'): 108, ('inline', '23514'): 37, ('inline', '00000'): 45} input guard refusals 135 other guards 15"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1313,
+        "valid": 0
+      },
+      "bySource": [
+        {
+          "cases": 186,
+          "source": "array-local",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 144,
+          "source": "array-local",
+          "sqlstate": "23514"
+        },
+        {
+          "cases": 162,
+          "source": "array-equality",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 84,
+          "source": "integer-local",
+          "sqlstate": "23514"
+        },
+        {
+          "cases": 28,
+          "source": "integer-local",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 194,
+          "source": "overwrite-cell",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 202,
+          "source": "overwrite-cell",
+          "sqlstate": "23514"
+        },
+        {
+          "cases": 123,
+          "source": "ordered-cell",
+          "sqlstate": "00000"
+        },
+        {
+          "cases": 108,
+          "source": "ordered-cell",
+          "sqlstate": "23514"
+        },
+        {
+          "cases": 37,
+          "source": "inline",
+          "sqlstate": "23514"
+        },
+        {
+          "cases": 45,
+          "source": "inline",
+          "sqlstate": "00000"
+        }
+      ],
+      "candidateObservations": [
+        "1313 PL/pgSQL domain array comparisons {('array-local', '00000'): 186, ('array-local', '23514'): 144, ('array-equality', '00000'): 162, ('integer-local', '23514'): 84, ('integer-local', '00000'): 28, ('overwrite-cell', '00000'): 194, ('overwrite-cell', '23514'): 202, ('ordered-cell', '00000'): 123, ('ordered-cell', '23514'): 108, ('inline', '23514'): 37, ('inline', '00000'): 45} input guard refusals 135 other guards 15"
+      ],
+      "native": {
+        "00000": 738,
+        "23514": 575
+      },
+      "resolved": 1313,
+      "script": "scripts/check_plpgsql_domain_arrays_cli.py",
+      "scriptSha256": "0fb6ede37f1c4a18e94864640d07ef3e77f39b639673ebe17cdee868ac9667f8"
+    },
+    "polymorphic_order": {
+      "after": {
+        "invalid": 1256,
+        "unsupported": 0,
+        "valid": 624
+      },
+      "baselineObservations": [
+        "Range ordering 1880 {'sql': {'00000': 480, '42601': 80, '42702': 80, '42703': 240, '42804': 160, '42P01': 80, '42P10': 320}, 'plpgsql': {'00000': 104, '22003': 2, '42601': 17, '42702': 17, '42703': 55, '42804': 34, '42883': 2, '42P01': 17, '42P10': 68}, 'record': {'00000': 40, '42701': 12, '42702': 24, '42703': 12, '42P10': 26, '42P13': 10}} c49ef07a0d12fda69b2220c9e6b888ad95e234ac21ef014cb6222435f2d62699"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 1880,
+        "valid": 0
+      },
+      "byLanguage": {
+        "plpgsql": {
+          "00000": 104,
+          "22003": 2,
+          "42601": 17,
+          "42702": 17,
+          "42703": 55,
+          "42804": 34,
+          "42883": 2,
+          "42P01": 17,
+          "42P10": 68
+        },
+        "record": {
+          "00000": 40,
+          "42701": 12,
+          "42702": 24,
+          "42703": 12,
+          "42P10": 26,
+          "42P13": 10
+        },
+        "sql": {
+          "00000": 480,
+          "42601": 80,
+          "42702": 80,
+          "42703": 240,
+          "42804": 160,
+          "42P01": 80,
+          "42P10": 320
+        }
+      },
+      "candidateObservations": [
+        "Range ordering 1880 {'sql': {'00000': 480, '42601': 80, '42702': 80, '42703': 240, '42804': 160, '42P01': 80, '42P10': 320}, 'plpgsql': {'00000': 104, '22003': 2, '42601': 17, '42702': 17, '42703': 55, '42804': 34, '42883': 2, '42P01': 17, '42P10': 68}, 'record': {'00000': 40, '42701': 12, '42702': 24, '42703': 12, '42P10': 26, '42P13': 10}} c49ef07a0d12fda69b2220c9e6b888ad95e234ac21ef014cb6222435f2d62699"
+      ],
+      "native": {
+        "00000": 624,
+        "22003": 2,
+        "42601": 97,
+        "42701": 12,
+        "42702": 121,
+        "42703": 307,
+        "42804": 194,
+        "42883": 2,
+        "42P01": 97,
+        "42P10": 414,
+        "42P13": 10
+      },
+      "resolved": 1880,
+      "script": "scripts/check_polymorphic_order_cli.py",
+      "scriptSha256": "e88a6e56d51d7f00294b6f3aa29eb6aac6bcbf3d463568e373d2446d5363ddde"
+    },
+    "session_actions": {
+      "after": {
+        "invalid": 518,
+        "unsupported": 0,
+        "valid": 347
+      },
+      "baselineObservations": [
+        "Session role actions 865 {'00000': 347, '0LP01': 2, '22023': 1, '42501': 486, '42704': 28, '42710': 1} 160"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 865,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Session role actions 865 {'00000': 347, '0LP01': 2, '22023': 1, '42501': 486, '42704': 28, '42710': 1} 160"
+      ],
+      "native": {
+        "00000": 347,
+        "0LP01": 2,
+        "22023": 1,
+        "42501": 486,
+        "42704": 28,
+        "42710": 1
+      },
+      "resolved": 865,
+      "script": "scripts/check_session_actions_cli.py",
+      "scriptSha256": "1f764822e4dae97f0bfbfeb39e0ea5787d0b379004643514d5dbc4fee21741e7"
+    },
+    "signature_order": {
+      "after": {
+        "invalid": 212,
+        "unsupported": 0,
+        "valid": 76
+      },
+      "baselineObservations": [
+        "Routine argument order 288 {'00000': 76, '42723': 2, '42809': 8, '42883': 176, '55000': 26} 646cc29f6866f53d36eb1551f742148eb04b8199155b9428dbaf630a4c6f16a1"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 288,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Routine argument order 288 {'00000': 76, '42723': 2, '42809': 8, '42883': 176, '55000': 26} 646cc29f6866f53d36eb1551f742148eb04b8199155b9428dbaf630a4c6f16a1"
+      ],
+      "native": {
+        "00000": 76,
+        "42723": 2,
+        "42809": 8,
+        "42883": 176,
+        "55000": 26
+      },
+      "resolved": 288,
+      "script": "scripts/check_signature_order_cli.py",
+      "scriptSha256": "efcfcd8e3e998341c3ce23230f485d636e5daf25bffed4c76e9b03767e16b9a1"
+    },
+    "temporary_moves": {
+      "after": {
+        "invalid": 339,
+        "unsupported": 0,
+        "valid": 0
+      },
+      "baselineObservations": [
+        "Temporary schema moves 339 {'0A000': 63, '3F000': 252, '42501': 6, '42809': 4, '42883': 14} 703e50389d835b8408228777785764a4a6ff42d0d391074ef3993116537c16c4"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 339,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Temporary schema moves 339 {'0A000': 63, '3F000': 252, '42501': 6, '42809': 4, '42883': 14} 703e50389d835b8408228777785764a4a6ff42d0d391074ef3993116537c16c4"
+      ],
+      "native": {
+        "0A000": 63,
+        "3F000": 252,
+        "42501": 6,
+        "42809": 4,
+        "42883": 14
+      },
+      "resolved": 339,
+      "script": "scripts/check_temporary_moves_cli.py",
+      "scriptSha256": "075d713e06405ea8ce6719592383c7222fcc167c49c220584d42fc1e589d758f"
+    }
+  },
+  "countedChecks": [
+    "session_actions",
+    "temporary_moves",
+    "extension_acl",
+    "signature_order",
+    "polymorphic_order",
+    "plpgsql_domain_arrays"
+  ],
+  "netReduction": 4765,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 4765,
+  "scope": "The six new comparisons count once per test context. The five new table-list decisions are included under session_actions. Earlier schema move and extension placement comparisons are reported separately.",
+  "unit": "One invocation or statement per supplied context in each comparison. Source and canonical spellings count together."
+}

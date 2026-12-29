@@ -1,0 +1,545 @@
+{
+  "assuranceChecks": 464,
+  "binarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "contexts": 116,
+  "deferred": 4,
+  "deferredNativeStates": {
+    "00000": 2,
+    "42703": 2
+  },
+  "driverSha256": "c942493ae2e940ce9c3a9f1f87be8edae5c78b69e41924f017e2bedc835a1fa7",
+  "nativeChecks": 232,
+  "nativeSha256": "8f2c7a39c7f30ba13554418b76aee018707d5dd32151f4fe68486a53fb5ac89d",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "priorDeferred": 116,
+  "priorReportsSha256": "7b8c3111552b5830feea3045dfb5049c028d108124defa3001329d9a82a59399",
+  "profiles": {
+    "implicit": {
+      "deferredControls": {
+        "rowAbs": {
+          "columns": [],
+          "nativeCalls": [],
+          "reason": "function_signature",
+          "sql": "SELECT abs(m.abs) FROM measurements m",
+          "sqlstate": "42703"
+        },
+        "rowJson": {
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "nativeCalls": [
+            {
+              "inputs": [
+                "anyelement"
+              ],
+              "name": "to_json",
+              "result": "json",
+              "schema": "pg_catalog",
+              "stockOid": 3176
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "reason": "function_signature",
+          "sql": "SELECT lower(m.to_json::text) FROM measurements m",
+          "sqlstate": "00000"
+        }
+      },
+      "examples": {
+        "full": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 870,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "v",
+              23,
+              null
+            ]
+          ],
+          "sql": "SELECT abs(m.i) AS v FROM measurements m WHERE length(m.flag) > 0 ORDER BY lower(m.label)",
+          "sqlstate": "00000"
+        },
+        "mixed": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "v",
+              23,
+              null
+            ]
+          ],
+          "sql": "SELECT abs(i) + length(flag) AS v FROM measurements",
+          "sqlstate": "00000"
+        },
+        "twoCalls": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "double precision",
+                "double precision"
+              ],
+              "kind": "function",
+              "name": "power",
+              "result": "double precision",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1368,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "v",
+              701,
+              null
+            ]
+          ],
+          "sql": "SELECT power(abs(i), length(flag)) AS v FROM measurements",
+          "sqlstate": "00000"
+        },
+        "unknownArgument": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "integer",
+              "schema": "pg_catalog",
+              "searchPath": [
+                "pg_catalog",
+                "public"
+              ],
+              "stockOid": 1397,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "sql": "SELECT power(abs(i), missing) FROM measurements",
+          "sqlstate": "42703"
+        }
+      },
+      "resolvedStates": {
+        "00000": 42,
+        "22P02": 1,
+        "42703": 5,
+        "42804": 6,
+        "42P01": 2
+      },
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ]
+    },
+    "publicFirst": {
+      "deferredControls": {
+        "rowAbs": {
+          "columns": [],
+          "nativeCalls": [],
+          "reason": "function_signature",
+          "sql": "SELECT abs(m.abs) FROM measurements m",
+          "sqlstate": "42703"
+        },
+        "rowJson": {
+          "columns": [
+            [
+              "lower",
+              25,
+              "default"
+            ]
+          ],
+          "nativeCalls": [
+            {
+              "inputs": [
+                "anyelement"
+              ],
+              "name": "to_json",
+              "result": "json",
+              "schema": "pg_catalog",
+              "stockOid": 3176
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "reason": "function_signature",
+          "sql": "SELECT lower(m.to_json::text) FROM measurements m",
+          "sqlstate": "00000"
+        }
+      },
+      "examples": {
+        "full": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "text"
+              ],
+              "kind": "function",
+              "name": "lower",
+              "result": "text",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "v",
+              16,
+              null
+            ]
+          ],
+          "sql": "SELECT abs(m.i) AS v FROM measurements m WHERE length(m.flag) > 0 ORDER BY lower(m.label)",
+          "sqlstate": "00000"
+        },
+        "mixed": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "sql": "SELECT abs(i) + length(flag) AS v FROM measurements",
+          "sqlstate": "42883"
+        },
+        "twoCalls": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean"
+              ],
+              "kind": "function",
+              "name": "length",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            },
+            {
+              "inputs": [
+                "boolean",
+                "integer"
+              ],
+              "kind": "function",
+              "name": "power",
+              "result": "integer",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [
+            [
+              "v",
+              23,
+              null
+            ]
+          ],
+          "sql": "SELECT power(abs(i), length(flag)) AS v FROM measurements",
+          "sqlstate": "00000"
+        },
+        "unknownArgument": {
+          "calls": [
+            {
+              "inputs": [
+                "integer"
+              ],
+              "kind": "function",
+              "name": "abs",
+              "result": "boolean",
+              "schema": "public",
+              "searchPath": [
+                "public",
+                "pg_catalog"
+              ],
+              "stockOid": null,
+              "variadicNotation": false
+            }
+          ],
+          "columns": [],
+          "sql": "SELECT power(abs(i), missing) FROM measurements",
+          "sqlstate": "42703"
+        }
+      },
+      "resolvedStates": {
+        "00000": 42,
+        "22P02": 1,
+        "42703": 5,
+        "42804": 4,
+        "42883": 2,
+        "42P01": 2
+      },
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    }
+  },
+  "programs": 58,
+  "reportsSha256": "938703d22f223801b977b50b979757ebb2327208fcb043a4fad1770cc2376a21",
+  "resolvedInvalid": 28,
+  "resolvedStates": {
+    "00000": 84,
+    "22P02": 2,
+    "42703": 10,
+    "42804": 10,
+    "42883": 2,
+    "42P01": 4
+  },
+  "resolvedValid": 84,
+  "serverVersion": 160015,
+  "sourcesSha256": "b1fba3583041fa636c8731e5d6d78af2760679bfa62640a1da3bdad37d48fd72",
+  "syntaxSha256": "67b665162e0b545313ca03284f349cb208b8fe921f27af5c1e7ca9cde3ff940e",
+  "table": {
+    "columns": [
+      {
+        "name": "i",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "name": "flag",
+        "nullable": true,
+        "type": "boolean"
+      },
+      {
+        "name": "label",
+        "nullable": true,
+        "type": "text"
+      },
+      {
+        "name": "n",
+        "nullable": true,
+        "type": "smallint"
+      }
+    ],
+    "exposeUnqualified": true,
+    "name": "measurements",
+    "schema": "public"
+  },
+  "typedChecks": 232
+}

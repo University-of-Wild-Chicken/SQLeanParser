@@ -1,0 +1,392 @@
+{
+  "binarySha256": "163381c0fc1b86ae975a952762dfb90574cdb8f917bfa4865298de5e2a80f15e",
+  "controls": [
+    {
+      "canonical": "SELECT \"abs\"(\"missing\") FROM \"measurements\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42703",
+          "message": "The column is absent from the visible source"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": []
+      },
+      "label": "unknownColumn",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42703"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(missing) FROM measurements"
+    },
+    {
+      "canonical": "SELECT \"abs\"(\"i\") FROM \"missing_table\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The source relation or qualifier is absent from the visible namespace"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": []
+      },
+      "label": "unknownTable",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42P01"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(i) FROM missing_table"
+    },
+    {
+      "canonical": "SELECT \"abs\"(\"measurements\".\"i\") FROM \"measurements\" AS \"m\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42P01",
+          "message": "The source relation or qualifier is absent from the visible namespace"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": []
+      },
+      "label": "wrongAlias",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42P01"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(measurements.i) FROM measurements AS m"
+    },
+    {
+      "canonical": "SELECT \"power\"(\"abs\"(\"i\"), \"missing\") FROM \"measurements\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42703",
+          "message": "The column is absent from the visible source"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "unknownArgument",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42703"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT power(abs(i), missing) FROM measurements"
+    },
+    {
+      "canonical": "SELECT \"abs\"(\"i\") FROM \"measurements\" WHERE \"missing\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42703",
+          "message": "The column is absent from the visible source"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": [
+          {
+            "inputs": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "abs",
+            "result": "boolean",
+            "schema": "public",
+            "searchPath": [
+              "public",
+              "pg_catalog"
+            ],
+            "stockOid": null,
+            "variadicNotation": false
+          }
+        ]
+      },
+      "label": "unknownFilter",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42703"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(i) FROM measurements WHERE missing"
+    },
+    {
+      "canonical": "SELECT \"abs\"(\"m\".\"missing\") FROM \"measurements\" AS \"m\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42703",
+          "message": "The column is absent from the visible source"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": []
+      },
+      "label": "qualifiedMissing",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42703"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(m.missing) FROM measurements AS m"
+    },
+    {
+      "canonical": "SELECT \"lower\"(\"measurements\".\"unknown_label\") FROM \"measurements\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42703",
+          "message": "The column is absent from the visible source"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "The supplied routineRegistry lists all installed application signatures and the effective routine search path. PostgreSQL 16.15 supplies the stock pg_catalog, types, casts, operators and collations.",
+          "This checks binding and static types. Privileges, function execution and side effects are external.",
+          "The supplied table catalog lists the visible application relations with their column types and collations."
+        ],
+        "profile": "sqlean-pg16-visible-scalar-v0.1",
+        "status": "invalid",
+        "visibleRoutines": []
+      },
+      "label": "qualifiedText",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42703"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT lower(measurements.unknown_label) FROM measurements"
+    },
+    {
+      "canonical": "SELECT \"abs\"(\"m\".\"abs\") FROM \"measurements\" AS \"m\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "label": "rowAbs",
+      "postgresql": {
+        "columns": [],
+        "sqlstate": "42703"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT abs(m.abs) FROM measurements m"
+    },
+    {
+      "canonical": "SELECT \"lower\"(CAST(\"m\".\"to_json\" AS TEXT)) FROM \"measurements\" AS \"m\";",
+      "contract": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "label": "rowJson",
+      "postgresql": {
+        "columns": [
+          [
+            "lower",
+            25
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "prior": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "A scalar function has a competing signature on the supplied search path"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      "query": "SELECT lower(m.to_json::text) FROM measurements m"
+    }
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32af9b40bf77fca04be8bf93684f1c90aeca6fd0fccd247c23082954820e1b44",
+  "schema": {
+    "routineRegistry": {
+      "definitions": [
+        "CREATE FUNCTION public.abs(integer) RETURNS boolean LANGUAGE SQL AS $$SELECT true$$",
+        "CREATE FUNCTION public.length(boolean) RETURNS integer LANGUAGE SQL AS $$SELECT 20$$",
+        "CREATE FUNCTION public.length(integer) RETURNS integer LANGUAGE SQL AS $$SELECT 21$$",
+        "CREATE FUNCTION public.lower(text) RETURNS text LANGUAGE SQL AS $$SELECT 'ok'::text$$",
+        "CREATE FUNCTION public.power(boolean,integer) RETURNS integer LANGUAGE SQL AS $$SELECT 1$$"
+      ],
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ]
+    },
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "i",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "name": "flag",
+            "nullable": true,
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "n",
+            "nullable": true,
+            "type": "smallint"
+          }
+        ],
+        "exposeUnqualified": true,
+        "name": "measurements",
+        "schema": "public"
+      }
+    ]
+  },
+  "serverVersion": 160015
+}

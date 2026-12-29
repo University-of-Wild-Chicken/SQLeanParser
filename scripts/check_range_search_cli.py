@@ -121,8 +121,8 @@ def ranges():
     yield Probe("'{[1,5)}' <@ '{[1,5), [8,9)}'::nummultirange")
     yield Probe("'{(10,20),(30,40),(50,60)}'::nummultirange && '(42,92)'::numrange")
     yield Probe("'{ [1,2) , empty , [7,8) }'::int4multirange")
-    yield Probe("'{,}'::int4multirange", "unsupported", "literal_input", "22P02")
-    yield Probe(f"{x} @> '[-2147483648,2147483647]'", "unsupported", "literal_input", "22003")
+    yield Probe("'{,}'::int4multirange", "invalid", "postgresql.22P02", "22P02")
+    yield Probe(f"{x} @> '[-2147483648,2147483647]'", "invalid", "postgresql.22003", "22003")
 
 
 def search_and_concat():
@@ -154,12 +154,12 @@ def search_and_concat():
     for expr in (f"{v} || {q}", f"{q} || {v}", "1 || 2"):
         yield Probe(expr, "invalid", "concatenation_signature", "42883")
     yield Probe(f"{v} && {q}", "invalid", "array_overlap_signature", "42883")
-    yield Probe(f"{q} || 'bad &'", "unsupported", "literal_input", "42601")
+    yield Probe(f"{q} || 'bad &'", "invalid", "postgresql.42601", "42601")
     for expr in ("ts_lexize('no_dict','word')", "pg_catalog.ts_lexize('NO_DICT','word')",
                  "to_tsquery('no_cfg','word')", "to_tsvector('no_cfg','word')"):
         yield Probe(expr, "invalid", "postgresql.42704", "42704")
-    for expr in ("ts_lexize('public.no_dict','word')", "ts_lexize('\"no_dict\"','word')"):
-        yield Probe(expr, "unsupported", "literal_input", "42704")
+    yield Probe("ts_lexize('public.no_dict','word')", "invalid", "postgresql.42704", "42704")
+    yield Probe("ts_lexize('\"no_dict\"','word')", "invalid", "postgresql.42704", "42704")
     for expr in ("ts_headline('english','foo','bar')", "ts_headline(NULL,NULL,NULL)",
                  "pg_catalog.ts_headline('english','foo','bar')"):
         yield Probe(expr, "invalid", "postgresql.42725", "42725")
@@ -203,9 +203,34 @@ def main():
             sql = "SELECT ts_lexize('custom_dict','Word')"
             actual = native(pg, "BEGIN; CREATE TEXT SEARCH DICTIONARY custom_dict (TEMPLATE = simple); "
                             + sql + "; ROLLBACK")
-            proc = invoke(["--assurance", "contract", "--schema", str(schema)], stdin=sql)
-            if actual != "{word}" or json.loads(proc.stdout)["status"] != "unsupported":
-                raise AssertionError((actual, proc.stdout))
+            def contract():
+                proc = invoke(["--assurance", "contract", "--schema", str(schema)], stdin=sql)
+                report = json.loads(proc.stdout)
+                if proc.returncode != EXIT_CODES[report["status"]] or proc.stderr:
+                    raise AssertionError(proc)
+                return report
+
+            report = contract()
+            obligation = report["staticContract"]
+            columns = [dict(name="ts_lexize", type="text[]", nullable=True)]
+            if (actual != "{word}" or report["status"] != "valid" or
+                    obligation["resolution"] != "conditional" or not obligation["conditions"] or
+                    obligation["requiredCatalog"] != "textSearchState" or
+                    obligation["searchInputs"] != [dict(kind="dictionary", name="custom_dict")] or
+                    report["outputColumns"] != columns):
+                raise AssertionError((actual, report))
+            # Replay the proposed catalog, then remove the dictionary. The
+            # rollback above has also removed it from the native catalog.
+            state = obligation["binding"]
+            schema.write_text(json.dumps(dict(tables=[], textSearchState=state)))
+            bound = contract()
+            if bound["status"] != "valid" or bound["outputColumns"] != columns:
+                raise AssertionError(bound)
+            native(pg, sql, "42704")
+            schema.write_text(json.dumps(dict(tables=[], textSearchState=dict(state, dictionaries=[]))))
+            absent = contract()
+            if absent["status"] != "invalid" or absent["diagnostic"]["code"] != "select.missing_search_input":
+                raise AssertionError(absent)
         for probe in (*ranges(), *search_and_concat()):
             source = f"SELECT {probe.expr} AS v"
             for sql in (source, canonical(source)):

@@ -12,7 +12,8 @@ def decode (source : String) : Except String (Option State) := do
   let some j := doc.get? "extendedPrivilegeState" | return none
   return some (← fromJson? j)
 
-def check (st : Option State) (cat : Option Catalog) (cmd : ExtendedPrivileges) (fuel : Nat) :
+def check (st : Option State) (cat : Option Catalog) (cmd : ExtendedPrivileges) (fuel : Nat)
+    (early : Bool := true) :
     Except Failure (Certificate st cat cmd) := do
   if fuel == 0 then throw exhausted
   match hs : st,hc : cat with
@@ -25,6 +26,10 @@ def check (st : Option State) (cat : Option Catalog) (cmd : ExtendedPrivileges) 
       | .error (.sql code) => throw (invalid ("postgresql." ++ code) "PostgreSQL rejected the grant or revoke")
       | .error .outside => throw (unsupported "extended_privilege.scope" "Missing object identity, grant-chain or parameter data")
     else throw (unsupported "extended_privilege.catalog" "Inconsistent role, ACL, or object inventory")
-  | _,_ => throw (unsupported "extended_privilege.catalog" "Supply routineDropState and extendedPrivilegeState")
+  | _,_ =>
+    if early && st.isNone && cat.isNone then
+      if let some code := firstOidError cmd then
+        throw (invalid ("postgresql." ++ code) "Invalid first large object identifier")
+    throw (unsupported "extended_privilege.catalog" "Supply routineDropState and extendedPrivilegeState")
 
 end SQLean.ExtendedPrivilegeContract

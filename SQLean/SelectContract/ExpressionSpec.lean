@@ -256,8 +256,28 @@ def isRegclassTarget (target : DataType) : Bool :=
     | .named none "regclass" | .named (some "pg_catalog") "regclass" => true
     | _ => false
 
+/-- Explicit, unmodified pg_catalog cast targets have a known identity even
+when the same spelling would name a domain in a routine declaration.
+Use these names for transient expressions and FROM result descriptors.
+Persistent declarations still require their own catalog bindings. The one-byte pg_catalog."char" is distinct from SQL CHAR. -/
+def expressionScalarType (target : DataType) : Option ScalarType :=
+  (concreteType target).orElse fun _ => match target.name, target.modifiers with
+  | .named (some "pg_catalog") "numeric", [] => some (.numeric [])
+  | .named (some "pg_catalog") "varchar", [] => some (.varchar [])
+  | .named (some "pg_catalog") "text", [] => some .text
+  | .named (some "pg_catalog") "name", [] => some .name
+  | .named (some "pg_catalog") "bytea", [] => some .bytea
+  | .named (some "pg_catalog") "date", [] => some .date
+  | .named (some "pg_catalog") "time", [] => some (.time [])
+  | .named (some "pg_catalog") "timestamp", [] => some (.timestamp [])
+  | .named (some "pg_catalog") "interval", [] => some (.interval [])
+  | .named (some "pg_catalog") "json", [] => some .json
+  | .named (some "pg_catalog") "jsonb", [] => some .jsonb
+  | .named (some "pg_catalog") "uuid", [] => some .uuid
+  | _, _ => none
+
 def transientType (target : DataType) : Option ScalarType :=
-  (concreteType target).orElse fun _ => do
+  (expressionScalarType target).orElse fun _ => do
     guard (recordTarget target && target.modifiers.isEmpty)
     let row := ScalarType.catalogAtom .anonymousRecord
     return if target.name.isArray then row.asArray else row
@@ -273,6 +293,7 @@ def recordInput (input : ScalarInput) (target : ScalarType) : Bool :=
 
 def expressionCastAllowed (raw : ExprType) (input : ScalarInput) (target : ScalarType) : Bool :=
   if target.arrayElement == .catalogAtom .anonymousRecord then recordInput input target
+  else if target == .catalogAtom .oid && raw.any (·.base.isString) then true
   else castAllowed raw target
 
 def expressionArrayCast (target : ScalarType) (inputs : List ScalarInput) : Bool :=
@@ -289,7 +310,15 @@ def expressionArrayCast (target : ScalarType) (inputs : List ScalarInput) : Bool
 def collationCastTarget (target : DataType) : Option ScalarType :=
   (transientType target).orElse fun _ => if isRegclassTarget target then some (.catalogAtom .regclass) else none
 
+/-- COLLATE preserves the unknown literal until coercion. An intervening
+explicit type conversion ends the literal input obligation. -/
+def collatedCastInput (expr : Advanced.Expr) (target : DataType) : LiteralInput.Outcome :=
+  match functionStringLiteral expr, expressionScalarType target with
+  | some text, some base => LiteralInput.classify base text
+  | _, _ => .accepted
+
 def OrdinaryCast : Advanced.Expr → DataType → Prop
+  | .collate child _, target => collatedCastInput child target = .accepted
   | .array _, target => target.name.isArray = false ∧
       ((concreteType target).bind vectorElement?).isNone = true
   | .literal value, target =>
@@ -300,7 +329,7 @@ def OrdinaryCast : Advanced.Expr → DataType → Prop
         | .text s => atom == .point ∧ pointLiteral s = true
         | _ => True
       else if (ScalarType.catalogAtom atom).singleRange?.isSome ||
-          atom.stockInput || atom == .regconfig || atom == .regdictionary then
+          atom.stockInput || atom == .oid || atom == .regconfig || atom == .regdictionary then
         match value with
         | .text s => LiteralInput.classify (.catalogAtom atom) s = .accepted
         | _ => True
@@ -309,7 +338,7 @@ def OrdinaryCast : Advanced.Expr → DataType → Prop
       else True
     else if target.name.scalarBase == .named (some "pg_catalog") "xml" then
       match value with | .text s => target.name.isArray = false ∧ simpleXmlDocument s = true | _ => True
-    else match value, concreteType target with
+    else match value, expressionScalarType target with
       | .text s, some ty => LiteralInput.classify ty s = .accepted
       | _, _ => True
   | _, _ => True
@@ -406,7 +435,7 @@ mutual
         ExprValidCore subqueries params env scope (.literal (.int n)) (some ⟨.int64, false⟩) []
     | numericInt (large : 9223372036854775807 < n) :
         ExprValidCore subqueries params env scope (.literal (.int n)) (some ⟨.numeric [], false⟩) []
-    | decimal (lexical : decimalLexeme lexeme = true) :
+    | decimal (lexical : decimalLexeme lexeme = true) (fits : LiteralInput.numericFits lexeme = true) :
         ExprValidCore subqueries params env scope (.decimal lexeme) (some ⟨.numeric [], false⟩) []
     | minInt32 : ExprValidCore subqueries params env scope (.unary .neg (.literal (.int 2147483648)))
         (some ⟨.int32, false⟩) []
@@ -761,6 +790,21 @@ mutual
         BranchesValidCore subqueries params env scope ((condition, result) :: branches)
           (tc :: conditions) (tr :: results) (uc ++ ur ++ uses)
 end
+
+/-- The SQL parameter environment starts at one. No choice of parameter
+types can make the raw ParamRef $0 a well-typed SQL expression. A procedural
+variable of the same name must be resolved before entering this judgment. -/
+theorem zeroParameter_not_valid {params : ParameterEnv} {subqueries : SubqueryJudgment}
+    {env : CTEEnv} {scope : Scope} {ty : ExprType} {uses : List Parameter}
+    (wf : ParametersWellFormed params) :
+    ¬ExprValidCore subqueries params env scope (.parameter (.numbered 0)) ty uses := by
+  intro valid
+  cases valid with
+  | foldedInteger folded => simp [rawIntegerValue] at folded
+  | parameter present identity _ =>
+      have pos := (wf.2 _ present).1
+      rw [identity] at pos
+      exact Nat.lt_irrefl 0 pos
 
 /-- A diagnostic witness includes the source operands' static typing and a closed
 stock PostgreSQL rejection with the indicated SQLSTATE. Unmodeled cases cannot inhabit it. -/

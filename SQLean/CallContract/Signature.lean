@@ -267,7 +267,8 @@ inductive Ranking where
 /-- Input-only procedure lookup in the stock cast matrix. Conversion to
 a selected target must still admit each operand. In particular unknown
 non-NULL strings cannot skip the target's literal input check. -/
-private def rankWhen (kind : Routine → Bool) (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) : Ranking := Id.run do
+private def rankWhen (kind : Routine → Bool) (expression : Bool)
+    (reg : Registry) (cmd : ProcedureCall) (inputs : List ScalarInput) : Ranking := Id.run do
   let named := visibleNamed reg cmd
   unless namesInOrder cmd && ordinaryCall cmd && inputs.length == cmd.arguments.length &&
       !named.isEmpty && named.all (fun r => kind r && canRank r) && inputs.all (fun i => i.base.all stockType) do return .outside
@@ -280,6 +281,9 @@ private def rankWhen (kind : Routine → Bool) (reg : Registry) (cmd : Procedure
   if cmd.variadic && !cmd.namedArguments.isEmpty then
     let some slots := namedPositions? winner.routine cmd | return .outside
     if slots.getLast? != some (inputs.length - 1) then return .absent
+  -- In a function expression PostgreSQL checks the selected object's
+  -- kind before calling input routines for any unknown literals.
+  if expression && winner.routine.result == .procedure then return .selected winner.routine
   for ((arg,t),expr) in (inputs.zip winner.types).zip cmd.arguments do
     unless coerces arg t do
       let .unknown false := arg | return .outside
@@ -296,12 +300,18 @@ elimination to fixed input-only signatures with a known argument map. -/
 def rank (reg : Registry) (cmd : ProcedureCall) :=
   rankWhen (fun r => r.result == .procedure ||
     (!cmd.namedArguments.isEmpty && !cmd.variadic && r.defaults.isEmpty &&
-      r.arguments.all (·.mode == .input) && (namedPositions? r cmd).isNone)) reg cmd
+      r.arguments.all (·.mode == .input) && (namedPositions? r cmd).isNone)) false reg cmd
 
 /-- A scalar expression shares the ordinary overload search with CALL.
 Restrict the entire candidate set before ranking, so a hidden procedure
 or a function with output parameters cannot be silently dropped. -/
-def rankScalar := rankWhen fun r => (r.result matches .scalar _) && r.arguments.all (·.mode == .input)
+def rankScalar := rankWhen (fun r => (r.result matches .scalar _) && r.arguments.all (·.mode == .input)) false
+
+/-- Function expressions may select procedures. With only IN parameters
+the effective argument lists of both kinds are computed in the same way,
+including omission of trailing parameters with defaults. -/
+def rankApplication := rankWhen (fun r =>
+  (r.result matches .scalar _ | .voidFunction | .procedure) && r.arguments.all (·.mode == .input)) true
 
 theorem rankedUnique {reg cmd inputs r other}
     (a : rank reg cmd inputs = .selected r) (b : rank reg cmd inputs = .selected other) : r = other :=

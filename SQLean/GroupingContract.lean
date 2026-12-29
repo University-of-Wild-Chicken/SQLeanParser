@@ -18,8 +18,13 @@ structure Frame where
 
 private def nameOK (n : Name) := !n.isEmpty && n.utf8ByteSize < 64
 
+/-- Ordinary descriptors omit heap system attributes. They can hide an
+outer binding or take precedence over an output alias. -/
+private def systemName (n : Name) : Bool :=
+  ["ctid","tableoid","xmin","xmax","cmin","cmax"].contains n
+
 private def localColumn (scope : SelectContract.Scope) : Advanced.Expr → Bool
-  | .column q n none => nameOK n && q.all nameOK &&
+  | .column q n none => nameOK n && !systemName n && q.all nameOK &&
     ((scope.columns q).filter (·.name == n)).length == 1
   | _ => false
 
@@ -34,6 +39,20 @@ private def itemExpr : Advanced.SelectItem → Option Advanced.Expr
   | .expression e _ => some e
   | _ => none
 
+/-- Explicit and implicit labels compete for the same GROUP BY name.
+Unknown labels cannot be discarded when checking uniqueness. -/
+private def groupLabel : Advanced.SelectItem → Option Name
+  | .expression _ (some a) => some a
+  | .expression (.column _ n _) none => some n
+  | .expression (.pgScalar (.groupingValue _) _) none => some "grouping"
+  | .expression .countAll none => some "count"
+  | .expression (.aggregate fn ..) none => some (AggregateContract.name fn)
+  | .expression (.pgScalar (.withinGroup _) (.call path _ :: _)) none
+  | .expression (.call path _) none => path.getLast?
+  | .expression e none =>
+    if e matches .binary .. | .concat .. | .caseExpr .. | .literal .. then some (outputLabel e).2 else none
+  | _ => none
+
 /-- GROUP BY looks at input attributes first and only then at output
 aliases. Repeated aliases with different expressions are outside this rule. -/
 private def resolveKey (scope : SelectContract.Scope) (items : List Advanced.SelectItem)
@@ -42,10 +61,8 @@ private def resolveKey (scope : SelectContract.Scope) (items : List Advanced.Sel
     | .column none n none => do
       if scope.output.any (·.name == n) then pure e
       else
-        let [item] := items.filter (fun i => match i with
-          | .expression _ (some alias) => alias == n
-          | _ => false)
-          | none
+        guard (!systemName n && items.all fun i => (groupLabel i).isSome)
+        let [item] := items.filter (fun i => groupLabel i == some n) | none
         itemExpr item
     | .literal (.int i) => do
       guard (i > 0)
@@ -70,17 +87,24 @@ def frame? (scope : SelectContract.Scope) (items : List Advanced.SelectItem)
 private def comparableKey (pair : SelectContract.ExprType × CollationDerivation) : Bool :=
   pair.1.any fun t => t.base.orderable && (!t.base.collatable || pair.2.identity.isSome)
 
-inductive FrameValid (src : Option Advanced.From) (items : List Advanced.SelectItem)
+inductive FrameValidIn (tables : Catalog) (src : Option Advanced.From) (items : List Advanced.SelectItem)
     (groups : List Advanced.Expr) : Frame → Prop where
-  | build (source : SourceValid .basicV37 [] [] [] src scope [])
+  | build (source : SourceValid .basicV37 tables [] [] src scope [])
       (shape : frame? scope items groups = some frame)
       (typed : ExprListValid [] scope frame.shape.keys types [])
       (collation : ExprCollationListValid .basicV37 [] scope frame.shape.keys types states)
-      (comparable : (types.zip states).all comparableKey = true) : FrameValid src items groups frame
+      (comparable : (types.zip states).all comparableKey = true) : FrameValidIn tables src items groups frame
 
-private def checkFrame (src : Option Advanced.From) (items : List Advanced.SelectItem)
-    (groups : List Advanced.Expr) : Option {frame // FrameValid src items groups frame} := do
-  let .ok source := checkSource 1024 .basicV37 [] [] [] src | none
+/-- Grouping cannot synthesize a source frame without proving its
+binding against the supplied catalog. -/
+theorem FrameValidIn.source (h : FrameValidIn tables src items groups frame) :
+    ∃ s, SourceValid .basicV37 tables [] [] src s [] := by
+  cases h with
+  | build evidence _ _ _ _ => exact ⟨_,evidence⟩
+
+private def checkFrameIn (tables : Catalog) (src : Option Advanced.From) (items : List Advanced.SelectItem)
+    (groups : List Advanced.Expr) : Option {frame // FrameValidIn tables src items groups frame} := do
+  let .ok source := checkSource 1024 .basicV37 tables [] [] src | none
   if clean : source.uses = [] then
     match shape : frame? source.scope items groups with
     | none => none
@@ -104,7 +128,7 @@ def owner? (e : Advanced.Expr) : List Frame → Option Nat
     let .column q n none := e | none
     match q with
     | some alias => guard (frame.scope.matchingRelations alias).isEmpty
-    | none => guard (!frame.scope.output.any (·.name == n))
+    | none => guard (!systemName n && !frame.scope.output.any (·.name == n))
     return (← owner? e rest) + 1
 
 def grouping (frames : List Frame) : Advanced.Expr → Bool
@@ -219,31 +243,31 @@ private def ordered (f : Frame) (out : List OutputColumn) (distinct : Bool)
 private def scalarColumn (alias : Option Name) (col : OutputColumn) : OutputColumn :=
   {col with name := alias.getD col.name, type := {col.type with nullable := true}}
 
-inductive Valid : List Frame → Advanced.Query → List OutputColumn → Prop where
-  | targets (source : FrameValid src items groups frame)
+inductive ValidIn (tables : Catalog) : List Frame → Advanced.Query → List OutputColumn → Prop where
+  | targets (source : FrameValidIn tables src items groups frame)
       (present : groups ≠ [] ∨ ∃ e alias, items = [.expression e alias] ∧ grouping (frame :: parents) e = true)
       (typed : Items frame parents items output)
       (sort : ordered frame output distinct orders = true) :
-      Valid parents ⟨.select ⟨items,src,none,groups,none,distinct,[]⟩,[],false,orders,none,none,[],false⟩ output
-  | scalar (source : FrameValid src [.expression (.scalarQuery child) alias] groups frame)
+      ValidIn tables parents ⟨.select ⟨items,src,none,groups,none,distinct,[]⟩,[],false,orders,none,none,[],false⟩ output
+  | scalar (source : FrameValidIn tables src [.expression (.scalarQuery child) alias] groups frame)
       (present : groups ≠ []) (label : alias.all nameOK = true)
-      (nested : Valid (frame :: parents) child [col])
+      (nested : ValidIn tables (frame :: parents) child [col])
       (sort : ordered frame [scalarColumn alias col] false orders = true) :
-      Valid parents ⟨.select ⟨[.expression (.scalarQuery child) alias],src,none,groups,none,false,[]⟩,
+      ValidIn tables parents ⟨.select ⟨[.expression (.scalarQuery child) alias],src,none,groups,none,false,[]⟩,
         [],false,orders,none,none,[],false⟩ [scalarColumn alias col]
 
-def check : (fuel : Nat) → (parents : List Frame) → (q : Advanced.Query) → Option {out // Valid parents q out}
+def checkIn (tables : Catalog) : (fuel : Nat) → (parents : List Frame) → (q : Advanced.Query) → Option {out // ValidIn tables parents q out}
   | 0,_,_ => none
   | k+1,parents,q => do
     match eq : q with
     | ⟨.select ⟨items,src,none,groups,none,distinct,[]⟩,[],false,orders,none,none,[],false⟩ =>
-      let f ← checkFrame src items groups
+      let f ← checkFrameIn tables src items groups
       match single : items with
       | [.expression (.scalarQuery child) alias] =>
         if plain : distinct = false then
           if nonempty : groups ≠ [] then
             if label : alias.all nameOK = true then
-              let nested ← check k (f.val :: parents) child
+              let nested ← checkIn tables k (f.val :: parents) child
               match width : nested.val with
               | [col] =>
                 let out := [scalarColumn alias col]
@@ -257,11 +281,11 @@ def check : (fuel : Nat) → (parents : List Frame) → (q : Advanced.Query) →
         let out ← checkItems f.val parents items
         if sorted : ordered f.val out.val distinct orders = true then
           if nonempty : groups ≠ [] then
-            return ⟨out.val,eq.symm ▸ Valid.targets f.property (.inl nonempty) out.property sorted⟩
+            return ⟨out.val,eq.symm ▸ ValidIn.targets f.property (.inl nonempty) out.property sorted⟩
           match target : items with
           | [.expression e alias] =>
             if matched : grouping (f.val :: parents) e = true then
-              return ⟨out.val,eq.symm ▸ Valid.targets f.property (.inr ⟨e,alias,target,matched⟩) out.property sorted⟩
+              return ⟨out.val,eq.symm ▸ ValidIn.targets f.property (.inr ⟨e,alias,target,matched⟩) out.property sorted⟩
             none
           | _ => none
         none
@@ -295,7 +319,7 @@ private def ungrouped? (e : Advanced.Expr) : List Frame → Option (Nat × Bool)
         | _ => false))
     match q with
     | some alias => guard (f.scope.matchingRelations alias).isEmpty
-    | none => guard (!f.scope.output.any (·.name == n))
+    | none => guard (!systemName n && !f.scope.output.any (·.name == n))
     let (owner,bad) ← ungrouped? e rest
     return (owner + 1,bad)
 
@@ -305,25 +329,25 @@ private def maskError (frames : List Frame) (args : List Advanced.Expr) : Option
   guard (bad || rest.any (fun p => p.1 != level || p.2))
   return .ungrouped
 
-inductive Invalid : List Frame → Advanced.Query → Issue → Prop where
-  | mask (source : FrameValid src [.expression (.pgScalar (.groupingValue arity) args) alias] groups frame)
+inductive InvalidIn (tables : Catalog) : List Frame → Advanced.Query → Issue → Prop where
+  | mask (source : FrameValidIn tables src [.expression (.pgScalar (.groupingValue arity) args) alias] groups frame)
       (width : arity = args.length)
       (invalid : maskError (frame :: parents) args = some issue) :
-      Invalid parents ⟨.select ⟨[.expression (.pgScalar (.groupingValue arity) args) alias],src,none,
+      InvalidIn tables parents ⟨.select ⟨[.expression (.pgScalar (.groupingValue arity) args) alias],src,none,
         groups,none,false,[]⟩,[],false,[],none,none,[],false⟩ issue
-  | scalar (source : FrameValid src [.expression (.scalarQuery child) alias] groups frame)
-      (failed : Invalid (frame :: parents) child issue) :
-      Invalid parents ⟨.select ⟨[.expression (.scalarQuery child) alias],src,none,groups,none,false,[]⟩,
+  | scalar (source : FrameValidIn tables src [.expression (.scalarQuery child) alias] groups frame)
+      (failed : InvalidIn tables (frame :: parents) child issue) :
+      InvalidIn tables parents ⟨.select ⟨[.expression (.scalarQuery child) alias],src,none,groups,none,false,[]⟩,
         [],false,[],none,none,[],false⟩ issue
-  | cube (source : SourceValid .basicV37 [] [] [] src scope [])
+  | cube (source : SourceValid .basicV37 tables [] [] src scope [])
       (arguments : localColumn scope arg = true)
       (keys : args.all (localColumn scope) = true)
       (width : n = args.length ∧ 12 < n) :
-      Invalid parents ⟨.select ⟨[.expression (.pgScalar (.groupingValue 1) [arg]) alias],src,none,
+      InvalidIn tables parents ⟨.select ⟨[.expression (.pgScalar (.groupingValue 1) [arg]) alias],src,none,
         [.pgScalar (.grouping .cube n) args],none,false,[]⟩,[],false,[],none,none,[],false⟩ .cubeWidth
 
-private def refuteMask : (fuel : Nat) → (parents : List Frame) → (q : Advanced.Query) →
-    Option {issue // Invalid parents q issue}
+private def refuteMaskIn (tables : Catalog) : (fuel : Nat) → (parents : List Frame) → (q : Advanced.Query) →
+    Option {issue // InvalidIn tables parents q issue}
   | 0,_,_ => none
   | k+1,parents,q => do
     match eq : q with
@@ -332,7 +356,7 @@ private def refuteMask : (fuel : Nat) → (parents : List Frame) → (q : Advanc
       match found : groups,ar : n,xs : args with
       | [.pgScalar (.grouping .cube len) keys],1,[arg] =>
         if limit : len = keys.length ∧ 12 < len then
-          let .ok source := checkSource 1024 .basicV37 [] [] [] src | none
+          let .ok source := checkSource 1024 .basicV37 tables [] [] src | none
           if clean : source.uses = [] then
             if key : localColumn source.scope arg = true then
               if all : keys.all (localColumn source.scope) = true then
@@ -340,17 +364,17 @@ private def refuteMask : (fuel : Nat) → (parents : List Frame) → (q : Advanc
                   rw [eq,found,ar,xs]
                   exact .cube (clean ▸ source.valid) key all limit⟩
       | _,_,_ => pure ()
-      let f ← checkFrame src [.expression (.pgScalar (.groupingValue n) args) alias] groups
+      let f ← checkFrameIn tables src [.expression (.pgScalar (.groupingValue n) args) alias] groups
       if width : n = args.length then
         match invalid : maskError (f.val :: parents) args with
-        | some issue => return ⟨issue,eq.symm ▸ Invalid.mask f.property width invalid⟩
+        | some issue => return ⟨issue,eq.symm ▸ InvalidIn.mask f.property width invalid⟩
         | none => none
       none
     | ⟨.select ⟨[.expression (.scalarQuery child) alias],src,none,groups,none,false,[]⟩,
         [],false,[],none,none,[],false⟩ =>
-      let f ← checkFrame src [.expression (.scalarQuery child) alias] groups
-      let fail ← refuteMask k (f.val :: parents) child
-      return ⟨fail.val,eq.symm ▸ Invalid.scalar f.property fail.property⟩
+      let f ← checkFrameIn tables src [.expression (.scalarQuery child) alias] groups
+      let fail ← refuteMaskIn tables k (f.val :: parents) child
+      return ⟨fail.val,eq.symm ▸ InvalidIn.scalar f.property fail.property⟩
     | _ => none
 
 
@@ -359,27 +383,35 @@ inductive Result where
   | explained (output : List ExplainContract.PlanColumn)
   | rejected (error : Issue)
 
-inductive StatementValid : Advanced.Statement → Result → Prop where
-  | select (valid : Valid [] q output) : StatementValid (.query q) (.projected output)
-  | explain (options : ExplainContract.OptionsValid opts) (valid : Valid [] q output) :
-      StatementValid (.explain opts q) (.explained [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩])
-  | invalid (bad : Invalid [] q error) : StatementValid (.query q) (.rejected error)
-  | invalidExplain (options : ExplainContract.OptionsValid opts) (bad : Invalid [] q error) :
-      StatementValid (.explain opts q) (.rejected error)
+inductive StatementValidIn (tables : Catalog) : Advanced.Statement → Result → Prop where
+  | select (valid : ValidIn tables [] q output) : StatementValidIn tables (.query q) (.projected output)
+  | explain (options : ExplainContract.OptionsValid opts) (valid : ValidIn tables [] q output) :
+      StatementValidIn tables (.explain opts q) (.explained [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩])
+  | invalid (bad : InvalidIn tables [] q error) : StatementValidIn tables (.query q) (.rejected error)
+  | invalidExplain (options : ExplainContract.OptionsValid opts) (bad : InvalidIn tables [] q error) :
+      StatementValidIn tables (.explain opts q) (.rejected error)
 
-def statement? : (stmt : Advanced.Statement) → Option {result // StatementValid stmt result}
+def statementIn? (tables : Catalog) : (stmt : Advanced.Statement) → Option {result // StatementValidIn tables stmt result}
   | .query q => do
     let .ok _ := RenderContract.inspectQuery q | none
-    if let some answer := check 128 [] q then return ⟨_,.select answer.property⟩
-    let failure ← refuteMask 128 [] q
+    if let some answer := checkIn tables 128 [] q then return ⟨_,.select answer.property⟩
+    let failure ← refuteMaskIn tables 128 [] q
     return ⟨_,.invalid failure.property⟩
   | .explain opts q => do
     if optsOK : ExplainContract.OptionsValid opts then
       let .ok _ := RenderContract.inspectQuery q | none
-      if let some answer := check 128 [] q then return ⟨_,.explain optsOK answer.property⟩
-      let failure ← refuteMask 128 [] q
+      if let some answer := checkIn tables 128 [] q then return ⟨_,.explain optsOK answer.property⟩
+      let failure ← refuteMaskIn tables 128 [] q
       return ⟨_,.invalidExplain optsOK failure.property⟩
     none
   | _ => none
+
+-- The original entry points use the closed table environment.
+abbrev FrameValid := FrameValidIn []
+abbrev Valid := ValidIn []
+abbrev Invalid := InvalidIn []
+abbrev StatementValid := StatementValidIn []
+abbrev check := checkIn []
+abbrev statement? := statementIn? []
 
 end SQLean.GroupingContract

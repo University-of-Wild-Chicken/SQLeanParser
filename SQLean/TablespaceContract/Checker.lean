@@ -4,19 +4,19 @@ import SQLean.SelectContract.Checker
 namespace SQLean.TablespaceContract
 open Advanced SelectContract
 private def missing := unsupported "tablespace.catalog" "Supply the cluster tablespace, filesystem-location clearance and role dependency inventories"
-private def absent := invalid "tablespace.missing" "The tablespace does not exist"
-private def denied := invalid "tablespace.permission" "The current role lacks the required ownership or role privilege"
-private def existsAlready := invalid "tablespace.exists" "The tablespace name already exists"
-private def unknownRole := invalid "tablespace.role" "Unknown or inapplicable tablespace owner"
+private def absent := invalid "postgresql.42704" "The tablespace does not exist"
+private def denied := invalid "postgresql.42501" "The current role lacks the required ownership or role privilege"
+private def existsAlready := invalid "postgresql.42710" "The tablespace name already exists"
+private def unknownRole := invalid "postgresql.42704" "Unknown or inapplicable tablespace owner"
 private def need (p : Prop) [Decidable p] (f : Failure) : Except Failure (PLift p) := if h : p then .ok ⟨h⟩ else .error f
 
 private def nameAllowed (n : Name) := need ((SchemaContract.catalogName n && !n.startsWith "pg_") = true)
-  (if n.startsWith "pg_" then invalid "tablespace.reserved" "The pg_ prefix is reserved" else missing)
+  (if n.startsWith "pg_" then invalid "postgresql.42939" "The pg_ prefix is reserved" else missing)
 
 private def settings (s : State) (os : List TablespaceOption) (reset : Bool) := need (optionRules s os reset = true)
   (if !reset && os.any (fun o => (optionOK s.maxIoConcurrency o).isNone) then
     unsupported "tablespace.value" "This numeric spelling requires additional PostgreSQL input rules"
-   else invalid "tablespace.option" "Unrecognized, duplicated, out-of-range or inapplicable tablespace option")
+   else invalid (if reset then "postgresql.42601" else "postgresql.22023") "Unrecognized, duplicated, out-of-range or inapplicable tablespace option")
 
 private def lookup (s : State) (name : Name) : Except Failure {e : Row // e ∈ s.entries ∧ e.name = name} := do
   match bound : s.entries.find? (fun e => decide (e.name = name)) with
@@ -31,11 +31,12 @@ private def step (s : State) (ctx : RoleContract.State) (actor : RoleContract.En
     | none => throw unknownRole
     | some owner =>
       let ⟨known⟩ ← need (owner ∈ ctx.schema.roles) unknownRole
-      let ⟨fresh⟩ ← need (s.entries.any (·.name == name) = false) existsAlready
-      let ⟨validName⟩ ← nameAllowed name
-      unless loc.startsWith "/" do throw (invalid "tablespace.location" "An absolute filesystem location is required")
+      -- Location syntax is checked before reserved and duplicate names.
+      unless loc.startsWith "/" do throw (invalid "postgresql.42P17" "An absolute filesystem location is required")
       unless canonicalLocation loc do throw (unsupported "tablespace.location" "Use a canonical absolute POSIX path within the supported size")
-      if loc.contains '\'' then throw (invalid "tablespace.location" "Tablespace locations cannot contain single quotes")
+      if loc.contains '\'' then throw (invalid "postgresql.42602" "Tablespace locations cannot contain single quotes")
+      let ⟨validName⟩ ← nameAllowed name
+      let ⟨fresh⟩ ← need (s.entries.any (·.name == name) = false) existsAlready
       let ⟨path⟩ ← need (loc ∈ s.locations) (unsupported "tablespace.location" "No provisioning clearance for this location")
       let ⟨unused⟩ ← need (s.entries.any (·.location == loc) = false) (invalid "tablespace.location_used" "The PostgreSQL tablespace location is already used")
       let ⟨opts⟩ ← settings s os false
@@ -67,8 +68,8 @@ private def step (s : State) (ctx : RoleContract.State) (actor : RoleContract.En
       throw absent
     let ⟨e,member,nameEq⟩ ← lookup s name
     let ⟨own⟩ ← need (DatabaseContract.canOwn ctx actor e.owner = true) denied
-    let ⟨user⟩ ← need (e.pinned = false) (invalid "tablespace.pinned" "A system tablespace cannot be removed")
-    let ⟨clear⟩ ← need (e.occupied = false) (invalid "tablespace.occupied" "The tablespace has dependent objects or nonempty database storage")
+    let ⟨user⟩ ← need (e.pinned = false) (invalid "postgresql.42501" "A system tablespace cannot be removed")
+    let ⟨clear⟩ ← need (e.occupied = false) (invalid "postgresql.55000" "The tablespace has dependent objects or nonempty database storage")
     return ⟨_,nameEq ▸ Transition.drop (guarded := guarded) member own user clear⟩
 
 def check (schema : Option SchemaContract.Context) (roles : Option RoleContract.Catalog) (state : Option State)

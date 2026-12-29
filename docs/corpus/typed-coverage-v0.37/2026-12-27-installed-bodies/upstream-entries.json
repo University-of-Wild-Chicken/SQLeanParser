@@ -1,0 +1,383 @@
+[
+  {
+    "canonicalSha256": "175bef61fde541953ed3127e75af52585b879bb2c4562d4188dd059f653a490a",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "extension": "hstore",
+          "handler": "hstore_subscript_handler",
+          "name": "hstore",
+          "schema": "public",
+          "version": "1.8"
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": null,
+        "rule": "hstore-read",
+        "sqlstate": null,
+        "stage": "inline-entry",
+        "type": "hstore",
+        "value": "b"
+      }
+    },
+    "kind": "hstore",
+    "line": 387,
+    "source": "contrib/hstore/sql/hstore.sql",
+    "sqlSha256": "686596d912b6796b6acafab3cbd8a338377e8f774dd946cc5f61e976b9105443"
+  },
+  {
+    "canonicalSha256": "956e0b58053d64c0c50391b417413eaacf08c9e36806c3f962e3f95c42415990",
+    "initialSqlstate": "3F000",
+    "installedBody": {
+      "environment": {
+        "tables": [
+          {
+            "columns": [
+              {
+                "name": "c3",
+                "nullable": true,
+                "type": "text"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "probe",
+            "schema": "public"
+          }
+        ],
+        "triggerInvocation": {
+          "operation": "insert",
+          "rowLevel": true,
+          "schema": "public",
+          "table": "probe",
+          "timing": "before"
+        }
+      },
+      "field": "c3",
+      "initialSqlstate": "3F000",
+      "kind": "trigger-append",
+      "nullPreserved": true,
+      "returns": "NEW",
+      "routine": "f_brtrig",
+      "schema": "S 1",
+      "sqlstate": null,
+      "suffix": "_trig_update",
+      "validated": true
+    },
+    "kind": "append",
+    "line": 1462,
+    "source": "contrib/postgres_fdw/sql/postgres_fdw.sql",
+    "sqlSha256": "afa66966a1514ba1895a0cd3dc00c2b0e82d6714a71bbc1dc605943167f3b707"
+  },
+  {
+    "canonicalSha256": "2e31b2358ec5105139f3edaa090a8dd0114ad57eb3026b190effc67806123cfb",
+    "initialSqlstate": "3F000",
+    "installedBody": {
+      "environment": {
+        "plpgsqlEntry": {
+          "installedExtension": "seg"
+        },
+        "tables": []
+      },
+      "extension": "seg",
+      "initialSqlstate": "3F000",
+      "kind": "extension-conflict",
+      "reachedCommands": 1,
+      "routine": "exfun",
+      "schema": "regress_seg_schema",
+      "sqlstate": "42710",
+      "validated": true,
+      "version": "1.2"
+    },
+    "kind": "seg",
+    "line": 11,
+    "source": "contrib/seg/sql/security.sql",
+    "sqlSha256": "6090e93a0badae5ebe4ef9bfce344bc441519251a91af4070dc2e8f88d96b332"
+  },
+  {
+    "canonicalSha256": "ac528510a5470eac1fd5ffe3b9ff68ff8114bb5101de0ac12c15582aa7e65727",
+    "initialSqlstate": "3F000",
+    "installedBody": {
+      "firing": {
+        "control": [],
+        "frameUnchanged": true,
+        "scope": "every-entry",
+        "sqlstate": "2F005",
+        "stage": "trigger-firing"
+      },
+      "initialSqlstate": "3F000",
+      "kind": "trigger-end",
+      "routine": "trig",
+      "schema": "addr_nsp",
+      "sqlstate": "2F005",
+      "validated": true
+    },
+    "kind": "fallthrough",
+    "line": 36,
+    "source": "src/test/regress/sql/object_address.sql",
+    "sqlSha256": "2b78d77592d5e6a6ecab304de138e15cf29fa1749d1f6de3d3398a9cc0333390"
+  },
+  {
+    "canonicalSha256": "fc50d71be54b76428a78a8a11be16805ecd86ed47b94d91c5dabb3fdcefab980",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "attributeOids": [
+            23,
+            23
+          ],
+          "name": "test_01",
+          "schema": "public",
+          "strictMultiAssignment": true,
+          "typmods": [
+            -1,
+            -1
+          ]
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": 2,
+        "rule": "record-into",
+        "sqlstate": "42804",
+        "stage": "inline-entry",
+        "type": "test_01",
+        "value": null
+      }
+    },
+    "kind": "record",
+    "line": 2686,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "60392a413ebcd9181e3274ee25b7d1491972ac3fb5e1c3e7903fb4e3aa37e0aa"
+  },
+  {
+    "canonicalSha256": "5fead7b0b8d3549acd360ecf01c205c5b0c6a871060f9d45800788104a2b603f",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "attributeOids": [
+            23,
+            23
+          ],
+          "name": "test_01",
+          "schema": "public",
+          "strictMultiAssignment": true,
+          "typmods": [
+            -1,
+            -1
+          ]
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": 1,
+        "rule": "record-into",
+        "sqlstate": "42804",
+        "stage": "inline-entry",
+        "type": "test_01",
+        "value": null
+      }
+    },
+    "kind": "record",
+    "line": 2696,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "ac7489b9e9cdd7886568fa43d1469c49e84f88220e5b432278f8cb8ff16f7350"
+  },
+  {
+    "canonicalSha256": "f2fba99a1c14e8cf7822a1a2dc92c207bcc11172413a9822d4e5558ac3daeede",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [
+            "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+          ],
+          "default": null,
+          "layers": [
+            "plpgsql_domain"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": null,
+        "rule": "positive-check",
+        "sqlstate": null,
+        "stage": "inline-entry",
+        "type": "plpgsql_domain",
+        "value": null
+      }
+    },
+    "kind": "domain",
+    "line": 4350,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "b0043a6c4b94bff03ee92fbac67ccf058820ee7555ac7300e58d184df1f4f1a1"
+  },
+  {
+    "canonicalSha256": "de24832940c56da981ba3ba894ea6e450956a9eac99b58d7a38a7429608ed8ef",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 23,
+          "checks": [
+            "CREATE FUNCTION is_positive(val int) RETURNS boolean AS $$ BEGIN RETURN val > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+          ],
+          "default": null,
+          "layers": [
+            "plpgsql_domain"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": 2,
+        "rule": "positive-check",
+        "sqlstate": "23514",
+        "stage": "inline-entry",
+        "type": "plpgsql_domain",
+        "value": null
+      }
+    },
+    "kind": "domain",
+    "line": 4357,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "a207b44da9803b8a6761ec89c1e32b6e6bd0ab8942cfc02e304ad13132356923"
+  },
+  {
+    "canonicalSha256": "64c382755dac5aca95960a13319362159cdfe308a32c3fa6734b523a8836a380",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 1007,
+          "checks": [
+            "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+          ],
+          "default": null,
+          "layers": [
+            "plpgsql_arr_domain"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": null,
+        "rule": "positive-check",
+        "sqlstate": null,
+        "stage": "inline-entry",
+        "type": "plpgsql_arr_domain",
+        "value": null
+      }
+    },
+    "kind": "array",
+    "line": 4372,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "6a8a75289923f7883f756ff0d3d64a0411ed71e72d34f5582417bf9c73f3826b"
+  },
+  {
+    "canonicalSha256": "a828db5b580f110248e4f77cb69952239febd04b096d74fabe59000dc9b0038f",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "compiled": true,
+      "environment": {
+        "plpgsqlLocalBinding": {
+          "baseOid": 1007,
+          "checks": [
+            "CREATE FUNCTION is_positive(val int[]) RETURNS boolean AS $$ BEGIN RETURN val[1] > 0; END $$ LANGUAGE plpgsql IMMUTABLE"
+          ],
+          "default": null,
+          "layers": [
+            "plpgsql_arr_domain"
+          ],
+          "notNull": false,
+          "schema": "public",
+          "typmod": -1
+        },
+        "tables": []
+      },
+      "initialSqlstate": "42704",
+      "kind": "inline-local",
+      "resolvedLocal": {
+        "failedWrite": 2,
+        "rule": "positive-check",
+        "sqlstate": "23514",
+        "stage": "inline-entry",
+        "type": "plpgsql_arr_domain",
+        "value": null
+      }
+    },
+    "kind": "array",
+    "line": 4380,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "ac7e029f61c768877a8de8d062db45794232cdfe0732f625572d476c5758d7f5"
+  },
+  {
+    "canonicalSha256": "916f3a2273487473f615687ba70709d2e2d6b08907398b78ffbf4d8e1d22dfbf",
+    "initialSqlstate": "42704",
+    "installedBody": {
+      "deferredRegistration": "valid",
+      "domainControl": {
+        "baseTypeOid": 23,
+        "compiled": true
+      },
+      "environment": {
+        "plpgsqlCompositeTypes": [
+          {
+            "columns": [
+              {
+                "name": "i",
+                "type": "integer"
+              }
+            ],
+            "exposeUnqualified": true,
+            "name": "wslot",
+            "schema": "public"
+          }
+        ],
+        "tables": []
+      },
+      "firstCompilation": "postgresql.42601",
+      "item": "ROW_COUNT",
+      "sqlstate": "42601",
+      "stage": "compilation",
+      "target": "x",
+      "validator": "postgresql.42601"
+    },
+    "kind": "target",
+    "line": 4752,
+    "source": "src/test/regress/sql/plpgsql.sql",
+    "sqlSha256": "2759b8c35884bc8b695c935ea319b46c2c9bd13fe049845a5b08d1336ce5610e"
+  }
+]

@@ -128,7 +128,14 @@ private def regclassTail (n : Name) (tail : List Advanced.Expr) : Bool :=
     ["table_to_xml", "table_to_xmlschema", "table_to_xml_and_xmlschema"].contains n
   | _ => false
 
+/-- Anonymous ROW fields have synthetic f1, f2, ... names. A positional
+unqualified call can designate such a field without any routine or cast. -/
+def rowField? (n : Name) (xs : List Advanced.Expr) : Option Nat :=
+  (List.range xs.length).find? fun i => n == "f" ++ toString (i+1)
+
 def callFailure (path : List Name) (args : List Advanced.Expr) (named : Bool) : Option Error := do
+  if let ([n],[.row xs]) := (path,args) then
+    guard (named || (rowField? n xs).isNone)
   guard (path.all TableNamespace.idOK && args.length ≤ 100)
   let (ns, name) ← match path with
     | [n] => some ("pg_catalog",n)

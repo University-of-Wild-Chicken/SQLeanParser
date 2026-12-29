@@ -1,0 +1,51 @@
+{
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "boundaryControls": [
+    "SELECT '\"int4'::regtype AS probe",
+    "SELECT 'integer ARRAY[]'::regtype AS probe",
+    "SELECT 'integer[bad]'::regtype AS probe",
+    "SELECT 'numeric(9,2)'::regtype AS probe"
+  ],
+  "driverSha256": "72a58dbe175d90ffd70ca5d3592c42d57cecf71ab5a4116cc45d73ad71cd5cff",
+  "nativeSha256": "f5a9f4c039c0bcaf87c32a305d9eada2590d575be163c5db48d723956dcc46dc",
+  "pairs": 5547,
+  "pairsSha256": "267a57faf93cb3fe33c6eb263dfdc1f6a96b0b39289b516dd72073eab1556859",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorVariantsSha256": "eed523beeeb61ddd93c2e346473b8e3436cb0821fc9df7686a00a3d1e119d436",
+  "profiles": {
+    "explicit": {
+      "resolved": 5530,
+      "retained": 17,
+      "states": {
+        "00000": 2652,
+        "0A000": 1,
+        "3F000": 811,
+        "42601": 251,
+        "42704": 1815
+      }
+    },
+    "fresh": {
+      "resolved": 5530,
+      "retained": 17,
+      "states": {
+        "00000": 2652,
+        "0A000": 1,
+        "3F000": 811,
+        "42601": 251,
+        "42704": 1815
+      }
+    },
+    "rich": {
+      "resolved": 0,
+      "retained": 5547,
+      "states": {}
+    }
+  },
+  "reportsSha256": {
+    "explicit": "3ea41f473e0217cd0ae005604a2b49a06b8cbb12926252886830b9e7bbdf1cba",
+    "fresh": "241f51755b96315416e32ed061a1b7cbe6a93c862d45490cd5dddbe415a62790",
+    "rich": "5494cf1eea807491e87a4a6b49d0a6ef00d19f2077529161cb12b6028de2e518"
+  },
+  "reviewed": 9,
+  "serverVersion": 160015
+}

@@ -1,0 +1,146 @@
+{
+  "accepted": {
+    "typed": 3,
+    "typed-unavailable": 3
+  },
+  "cases": [
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 178 }\n  { position := { offset := 176, line := 1, column := 177 }, message := \"in PL/pgSQL routine body: 1:71: expected ;\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "199468e1fa155a2f4f681f0e69c1d42ea36fff0d6661b30da5d25cf2c5e889d3",
+      "motion": "abs(-1) FROM c",
+      "name": "call",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "ea982867a91a34737e749329c3469f3fe2065960dbc1ff5c48c97eb7d9c0ec75",
+      "typed": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 201 }\n  { position := { offset := 199, line := 1, column := 200 },\n    message := \"in PL/pgSQL routine body: 1:73: reserved PL/pgSQL identifier\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "dbbeaedad073bc112877e4bb92960de0c5095e177f77ff1ecf92ee2d8188253d",
+      "motion": "CASE WHEN true THEN 1 ELSE 0 END IN c",
+      "name": "case",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE CASE WHEN true THEN 1 ELSE 0 END IN c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "d6c7514b5298457cb75ff40d9081ab8d92f8d08e77a16981002ba35caaad4ad1",
+      "typed": "typed-unavailable"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 179 }\n  { position := { offset := 179, line := 1, column := 180 },\n    message := \"in PL/pgSQL routine body: 1:71: expected a PL/pgSQL variable name\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "e94f970392438646f7c354ce283d063b7b43324ad61c35ed7d7b3215f2ecf98b",
+      "motion": "'1'::int FROM c",
+      "name": "cast",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE '1'::int FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "3928f20f4135d2ee041178108c99cda31062cfe91687ae53a1c4ae7c48cf1482",
+      "typed": "typed-unavailable"
+    },
+    {
+      "astSha256": "47e199cb71d258c2758b836fcc760af3192a77bfe71988bad12461bbc27925b4",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD 1 FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "2861e3710a17182360a8111c9cbbf11ea3b5142729f0b646eb520dfab9757952",
+      "motion": "1 FROM c",
+      "name": "literal",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE 1 FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "960eb1a1472c7e077ba792daa3f35d1fa0a21370b8f00ead3351edcbba641ffa",
+      "typed": "typed"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "b80d996503dce33a4e6a4540717febed8b23f3b2a65c9b56d247969a37257713",
+      "motion": "FORWARD abs(-1) FROM c",
+      "name": "forward",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE FORWARD abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "145936c7a28780f726abb166f4911ad940a0de70c14dd89ef130fa845c9eb511",
+      "typed": "typed"
+    },
+    {
+      "astSha256": "a3f6603d5f7bf3a23cc8b273c59a37fb626b03613924de4ae0ef7651bfd4ee4e",
+      "canonical": "CREATE FUNCTION \"p\"() RETURNS INTEGER LANGUAGE plpgsql AS 'BEGIN DECLARE \"c\" CURSOR FOR VALUES (10), (20); \"n\" INTEGER; BEGIN OPEN \"c\"; MOVE FORWARD \"abs\"((-1)) FROM \"c\"; FETCH NEXT FROM \"c\" INTO \"n\"; CLOSE \"c\"; RETURN \"n\"; END; END';",
+      "exactRoundTrip": true,
+      "exit": 0,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "ef26a25ef4515ac11cd55a1ff9f1aefb689fdb13e7a43a1c018e9b5a8629a60d",
+      "motion": "(abs(-1)) FROM c",
+      "name": "parenthesized",
+      "native": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "rendered": {
+        "create": "00000",
+        "invoke": "00000",
+        "value": 20
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; BEGIN OPEN c; MOVE (abs(-1)) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "ff1f145c54b883a8799246756f775e73a13752ac35c873bb4e8133276e614b19",
+      "typed": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 192 }\n  { position := { offset := 190, line := 1, column := 191 }, message := \"in PL/pgSQL routine body: 1:85: expected ;\" }",
+      "exit": 3,
+      "grammar": "grammar-accepted",
+      "grammarSha256": "fade34a5107771559faa8e5ed18571a3c3650c8806aaec77da6cb8eb20dedaa6",
+      "motion": "abs(-1) FROM c",
+      "name": "shadow",
+      "native": {
+        "create": "42804",
+        "error": "variable \"abs\" must be of type cursor or refcursor"
+      },
+      "sql": "CREATE FUNCTION p() RETURNS int LANGUAGE plpgsql AS $$ DECLARE c CURSOR FOR VALUES (10), (20); n int; abs int := 1; BEGIN OPEN c; MOVE abs(-1) FROM c; FETCH c INTO n; CLOSE c; RETURN n; END $$;",
+      "sqlSha256": "16a733a54f18f14e08391c640fbb34fbf1ae7a786079266ed41bdbe457b1442b",
+      "typed": "typed-unavailable"
+    }
+  ],
+  "checkFunctionBodies": true,
+  "negativeControls": 1,
+  "ordinaryRole": "regular",
+  "parserSha256": "8b5e4743d2d14acb7b3f9f0bcc3e023e763f399b9c78f7b94cadde3eccaf7867",
+  "postgres": 160015,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256"
+}

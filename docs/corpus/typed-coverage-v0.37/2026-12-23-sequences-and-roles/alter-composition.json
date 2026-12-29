@@ -1,0 +1,215 @@
+{
+  "actor": "syntax_probe",
+  "counts": {
+    "typed": 7,
+    "typed-unavailable": 5
+  },
+  "parserSha256": "29f92c51c6f3e1be97aebe9937e118f74d0258a8241a9144c7adc671eaf54081",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL;",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL;",
+      "status": "typed"
+    },
+    {
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STORAGE \"main\";",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": false,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "m"
+      },
+      "sql": "ALTER TABLE t ALTER y SET STORAGE MAIN;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 60 }\n  { position := { offset := 48, line := 1, column := 49 }, message := \"expected not\" }",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "m"
+      },
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET STORAGE MAIN;",
+      "status": "typed-unavailable"
+    },
+    {
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET COMPRESSION \"pglz\";",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": false,
+        "yCompression": "p",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER y SET COMPRESSION pglz;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 64 }\n  { position := { offset := 48, line := 1, column := 49 }, message := \"expected not\" }",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "p",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET COMPRESSION pglz;",
+      "status": "typed-unavailable"
+    },
+    {
+      "canonical": "ALTER TABLE \"t\" ENABLE ROW LEVEL SECURITY;",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": true,
+        "sqlstate": "00000",
+        "xNotNull": false,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ENABLE ROW LEVEL SECURITY;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 61 }\n  { position := { offset := 36, line := 1, column := 37 }, message := \"expected alter\" }",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": true,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ENABLE ROW LEVEL SECURITY;",
+      "status": "typed-unavailable"
+    },
+    {
+      "canonical": "ALTER TABLE \"t\" REPLICA IDENTITY FULL;",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "f",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": false,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t REPLICA IDENTITY FULL;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 57 }\n  { position := { offset := 36, line := 1, column := 37 }, message := \"expected alter\" }",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "f",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, REPLICA IDENTITY FULL;",
+      "status": "typed-unavailable"
+    },
+    {
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": false,
+        "yCompression": "",
+        "yStatistics": 5,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER y SET STATISTICS 5;",
+      "status": "typed"
+    },
+    {
+      "canonical": "ALTER TABLE \"t\" ALTER COLUMN \"x\" SET NOT NULL, ALTER COLUMN \"y\" SET STATISTICS 5;",
+      "freshDatabaseDiagnostic": "postgresql.42P01",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "",
+        "yStatistics": 5,
+        "yStorage": "x"
+      },
+      "sql": "ALTER TABLE t ALTER x SET NOT NULL, ALTER y SET STATISTICS 5;",
+      "status": "typed"
+    },
+    {
+      "diagnostic": "SQLean.PostgresScript.Error.typed\n  { startByte := 0, endByte := 60 }\n  { position := { offset := 26, line := 1, column := 27 }, message := \"expected not\" }",
+      "grammar": "grammar-accepted",
+      "native": {
+        "prepare": "COMMAND_OK",
+        "replicaIdentity": "d",
+        "rowSecurity": false,
+        "sqlstate": "00000",
+        "xNotNull": true,
+        "yCompression": "",
+        "yStatistics": -1,
+        "yStorage": "m"
+      },
+      "sql": "ALTER TABLE t ALTER y SET STORAGE MAIN, ALTER x SET NOT NULL;",
+      "status": "typed-unavailable"
+    }
+  ],
+  "serverEncoding": "UTF8",
+  "setup": "CREATE TABLE t (x int, y text);",
+  "standardConformingStrings": "on",
+  "staticContext": "CLI fresh database without t. Native observations use setup before ALTER.",
+  "superuser": false
+}

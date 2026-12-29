@@ -24,7 +24,16 @@ def checkForeignDefinitionRefutations (schemaFile casesFile : System.FilePath) :
     let some ⟨_proof⟩ := refuteDefinition? f s c code | throw (IO.userError s!"missing {code} proof for {sql}")
   return cases.length
 
+example : ForeignContract.unnamed [] [⟨false,some ["f"]⟩,⟨false,none⟩] = .error .function := by rfl
+example : ForeignContract.unnamed [] [⟨false,none⟩,⟨false,some ["f"]⟩] = .error .conflict := by rfl
+
 def foreignTableTests : IO Nat := do
+  let sql := "CREATE FOREIGN DATA WRAPPER w NO VALIDATOR HANDLER h"
+  let stmt ← expectOk sql (Advanced.parse sql)
+  let functions : List ForeignFunction := [⟨true,none⟩,⟨false,some ["h"]⟩]
+  SQLean.Tests.assert (stmt == .foreignDDL (.wrapper true "w" functions [])) "NO VALIDATOR consumed HANDLER"
+  let canonical ← expectOk sql (Advanced.parse (Advanced.renderPostgres stmt))
+  SQLean.Tests.assert (canonical == stmt) sql
   let src ← IO.FS.readFile "fixtures/statement_families/foreign-table-state.json"
   let some f ← expectOk "server" (ForeignContract.decode src) | throw (IO.userError "missing server")
   let some initial ← expectOk "tables" (ForeignTableContract.decode src) | throw (IO.userError "missing tables")

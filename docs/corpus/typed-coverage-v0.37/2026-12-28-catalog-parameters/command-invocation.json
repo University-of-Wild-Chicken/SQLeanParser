@@ -1,0 +1,2859 @@
+{
+  "assuranceChecks": 368,
+  "binarySha256": "89eee89a19e8d33612b0c04ac903f2c03fa98dbd099f20e6583b40f03c1c81ba",
+  "cases": [
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "110b954c6a96aaff11554877ee9cf59137d17aa115242943f3fe9edc671ed9b2",
+          "bodySha256": "f466c45d7e21ca500f4c028dd3bfa469f61576ce962e36e1f214cba0f2abcba1",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "130f42819447d424871fa8a90c74791c1d08ab24fbce01a048e8156bc57e621e",
+          "statementSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85",
+          "status": "valid"
+        },
+        {
+          "astSha256": "23927e64c3833c2293103fc29adc5168b6a753f75c0819ebfd0762f333a10402",
+          "bodySha256": "a1f2aa15d664f7dcdfbe250329212392f0337cf3bc49477b3a584d83f157b05b",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "3ef9e0726e3f0c471b5057d40f183391d9e694ed262db803c0e8dca522e1d5c2",
+          "statementSha256": "91265854b75d1965c5fac21016b0613ed96b7d1388ccf46140b774ee5e4a12c3",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f27e92c4ae02edf11ae068c2089c923ec969b5bc86b24ed1464fe4f444daba8",
+          "bodySha256": "81956e043198f12579482c33f2fdd34ae7be21a56206ceac43a5bce655322aa9",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "130f42819447d424871fa8a90c74791c1d08ab24fbce01a048e8156bc57e621e",
+          "statementSha256": "14e72f21c12fc07f477b64defdbbe885854c123d78a8991f9323a7311a24db85",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ca594070fb982c8d94479d6eabfd33bf02f72ccbc57357b3b7c19f6e15d5971f",
+          "bodySha256": "748071b52f638357bb97be53bb7c7a5b3292f68de13cf5438ff47f43bea93a68",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "3ef9e0726e3f0c471b5057d40f183391d9e694ed262db803c0e8dca522e1d5c2",
+          "statementSha256": "91265854b75d1965c5fac21016b0613ed96b7d1388ccf46140b774ee5e4a12c3",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": {
+          "rows": [
+            {
+              "a": 3
+            }
+          ],
+          "sqlstate": "00000"
+        }
+      },
+      "routine": "values_capture",
+      "rule": "jsonb-capture",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "db4171ef66b10a6f03004b3b77f79b3d2fd8398c7aa39ad62851d65e5f73de88",
+          "bodySha256": "9c3d9677d7f9dbb942c6baadde533a68c8f371ac836df814a2af2ac00d1bb35c",
+          "call": "SELECT \"pg_temp\".\"values_capture\"('SELECT 3 AS a')",
+          "creationSha256": "36965c24c96223391f3e97a81363eba6ef9091b6571c5c6dc56df9867579e304",
+          "statementSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf",
+          "status": "valid"
+        },
+        {
+          "astSha256": "6b766372c0d887f9716538b8e84c86d22673954795169e6569722932e26f2b2d",
+          "bodySha256": "d565f51ed96b14032beda83ffb364787ef98e776981f705ded40804c6d7d0d47",
+          "call": "SELECT \"pg_temp\".\"values_capture\"('SELECT 3 AS a'::text)",
+          "creationSha256": "e9e078a80ba9d1ba08fad7d8c0c3e87d7b0ee957072779e3414f43ac724ad673",
+          "statementSha256": "2e87c1118b080080c1aa96b547113ea33c2485c38050a701c3eb6f0dec3c1b77",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": {
+          "rows": [
+            {
+              "a": 7
+            }
+          ],
+          "sqlstate": "00000"
+        }
+      },
+      "routine": "values_capture",
+      "rule": "jsonb-capture",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "db62b93084fb05f2b9f88186be2a90f05c3e0991fa9aa599078f911fe68f0b49",
+          "bodySha256": "f390649f997ddf446245e97dbf81e58c641c6ee0922d2f206d07477c206c4ba0",
+          "call": "SELECT \"pg_temp\".\"values_capture\"('SELECT 7 AS a')",
+          "creationSha256": "36965c24c96223391f3e97a81363eba6ef9091b6571c5c6dc56df9867579e304",
+          "statementSha256": "15b881334fac330e8f83b8caf1006a9a357d799539f7bd0577c367d5ebd88bbf",
+          "status": "valid"
+        },
+        {
+          "astSha256": "11c48ff26afac5a2b6daa07db81f3163d95be3e770584a52fc6a87d4af4e266d",
+          "bodySha256": "ce60ee72de60fb7e12438a0e6d2c47b0b63638e4421ac8363bcdbc5a0a1c3632",
+          "call": "SELECT \"pg_temp\".\"values_capture\"('SELECT 7 AS a'::text)",
+          "creationSha256": "e9e078a80ba9d1ba08fad7d8c0c3e87d7b0ee957072779e3414f43ac724ad673",
+          "statementSha256": "2e87c1118b080080c1aa96b547113ea33c2485c38050a701c3eb6f0dec3c1b77",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        }
+      },
+      "routine": "subquery_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7174c8cb583b26aae2b7604c711b5f40f58e2e8f3fbca7a9f05f53fe56ca42ed",
+          "bodySha256": "b61b745bb0c24a7e0e47593cb798ba04990ef4b73ea4a7e60600643a9404a426",
+          "call": "SELECT \"pg_temp\".\"subquery_stage\"('SELECT 3 AS a')",
+          "creationSha256": "7f0873d83857d702563fb47fce373bb25faed6afb4774ab5e97d897c8ad71ac6",
+          "statementSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7",
+          "status": "valid"
+        },
+        {
+          "astSha256": "de97a4b38ce90b2678f4dcc0d2c13b6e3c519bb70bedd530598ed07b6dae8940",
+          "bodySha256": "73b6106de6314dca2ef721904878bbee073ad498f548a4da90f15997680cf530",
+          "call": "SELECT \"pg_temp\".\"subquery_stage\"('SELECT 3 AS a'::text)",
+          "creationSha256": "428c590a293370457a87be1e7441d807f53dc0b74a24b353957f7400f2fe3585",
+          "statementSha256": "993e20c51c05daf7b7287c92c8e961ea9998a0e684e9ba6b16c53313918abdc9",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        }
+      },
+      "routine": "subquery_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "dee299e65e7f58ae8c4aa0ac4e80f37bdb3c54cda6f6085ba94e67fa20ba2b01",
+          "bodySha256": "3ac1c793d3250fafd30ed723fce05b5c0b440a17eb42e6103dd391f5a8125369",
+          "call": "SELECT \"pg_temp\".\"subquery_stage\"('SELECT 7 AS a')",
+          "creationSha256": "7f0873d83857d702563fb47fce373bb25faed6afb4774ab5e97d897c8ad71ac6",
+          "statementSha256": "197d252e68d70bc398090572cd464bf6ba8f989f3ca9c757ff8293a0529ef5f7",
+          "status": "valid"
+        },
+        {
+          "astSha256": "5fda4f47889a8d61b8ba672677cd936e77bfde83b39ec812b5956baea4e3cc83",
+          "bodySha256": "0743bd5e6b21f57afa7e237b37a8bc043b6898d2ca5d6a67f8ad3f578e448548",
+          "call": "SELECT \"pg_temp\".\"subquery_stage\"('SELECT 7 AS a'::text)",
+          "creationSha256": "428c590a293370457a87be1e7441d807f53dc0b74a24b353957f7400f2fe3585",
+          "statementSha256": "993e20c51c05daf7b7287c92c8e961ea9998a0e684e9ba6b16c53313918abdc9",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "body_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "6863c6cf0bc28cd92e1b265798fa019c30a213f1c323bad11b6e16ddab134ad3",
+          "bodySha256": "dc79bdd2628b6c477b0ec7382003cd20655c4c50ebd5445c038b3bb59f4bdb43",
+          "call": "SELECT \"pg_temp\".\"body_state\"('SELECT 3 AS a')",
+          "creationSha256": "f19b7cde3705d65adf3f8a4a614291c18a02acd4b93ef1c75aa6259626f9f067",
+          "statementSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2",
+          "status": "valid"
+        },
+        {
+          "astSha256": "aefa6a5ab6f90f3ec5d9fb97f0d3ab63abfd2aa152e045ef69b7ab8271599eed",
+          "bodySha256": "d7c6d5d1745a580f5115cac9e5d73e41d8ecc9a245d9d52fa103c1109fd6928f",
+          "call": "SELECT \"pg_temp\".\"body_state\"('SELECT 3 AS a'::text)",
+          "creationSha256": "941303f7775ce60a9e54180e213ed4336d5494a885835296f843df642fbb6d4b",
+          "statementSha256": "a6c29b4a0315596ebda796b514e90d5fa0cc3b5367ba0106f6f368dd87811fd0",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "body_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "c64a494765a986468040ba1ac5dd28d261d5888e9b76a31bfa2349168e351d5e",
+          "bodySha256": "6084fa75113cf643f62d519bc9765d5448c6fa83053a3660ad985078a3ea784e",
+          "call": "SELECT \"pg_temp\".\"body_state\"('SELECT 7 AS a')",
+          "creationSha256": "f19b7cde3705d65adf3f8a4a614291c18a02acd4b93ef1c75aa6259626f9f067",
+          "statementSha256": "1cc657b72720928d6f75f8e55c95afc2552cb13a40ec186f4103efe9099ef1d2",
+          "status": "valid"
+        },
+        {
+          "astSha256": "b916283a4c1363ba1a9a279736ba151a93084616ad3ea90ed3690afb71a89e3d",
+          "bodySha256": "7ce058380f5dd019c075453fd7d0720cebe1ff3b7fbd61ea5a2cb28ebda24a42",
+          "call": "SELECT \"pg_temp\".\"body_state\"('SELECT 7 AS a'::text)",
+          "creationSha256": "941303f7775ce60a9e54180e213ed4336d5494a885835296f843df642fbb6d4b",
+          "statementSha256": "a6c29b4a0315596ebda796b514e90d5fa0cc3b5367ba0106f6f368dd87811fd0",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          "a",
+          "integer",
+          null,
+          "00000",
+          "3"
+        ]
+      },
+      "routine": "observe",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "110b954c6a96aaff11554877ee9cf59137d17aa115242943f3fe9edc671ed9b2",
+          "bodySha256": "65380614e2ba2ec847c2fc84bcdb70d390667e4e3c65e6c2e257aa1f3cbdcc33",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "c6f27f78f67e2e14ea2d426e2d5573dd2413ac2924dee4833477b355ec38c486",
+          "statementSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea",
+          "status": "valid"
+        },
+        {
+          "astSha256": "23927e64c3833c2293103fc29adc5168b6a753f75c0819ebfd0762f333a10402",
+          "bodySha256": "e7e550277fe4ca6de56a9ffe645007828024bf42b0ba13fc93fe0bedf7c65de5",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "fd66fb14350c47614c8942f73059430c0bfe436dcedbbe8e5ef55c79922215e6",
+          "statementSha256": "4e8a24480a4729329dd4bd74a8e40bab84bf3a6fe5d7f1b692b3f084bc169384",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          "a",
+          "integer",
+          null,
+          "00000",
+          "7"
+        ]
+      },
+      "routine": "observe",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f27e92c4ae02edf11ae068c2089c923ec969b5bc86b24ed1464fe4f444daba8",
+          "bodySha256": "dc27b40bd742e54fc91cddfd33217ca1217e3faaa463880c391f34973b28fee3",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "c6f27f78f67e2e14ea2d426e2d5573dd2413ac2924dee4833477b355ec38c486",
+          "statementSha256": "23a61e70e8c27bb99a326cb7c1c5dfa929749c50f3b0abb7f9dae6eb0d74d0ea",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ca594070fb982c8d94479d6eabfd33bf02f72ccbc57357b3b7c19f6e15d5971f",
+          "bodySha256": "4a005aa94dcfcc64ff8ff5f2a37eedc437da7a5071d38bf40f772bc6f728961e",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "fd66fb14350c47614c8942f73059430c0bfe436dcedbbe8e5ef55c79922215e6",
+          "statementSha256": "4e8a24480a4729329dd4bd74a8e40bab84bf3a6fe5d7f1b692b3f084bc169384",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "probe",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "c053a67949bccc2cdf7ca3de9c07b1ff2e608f9fb2978c25f438ab4579cc8722",
+          "bodySha256": "f3d2331b6d648b96469d64553de436b1ff8783c742724989135718c0d0103a32",
+          "call": "SELECT \"pg_temp\".\"probe\"('SELECT 3 AS a')",
+          "creationSha256": "f234326529a555e3275ff5afa907d376d88481bd82e4401a1811cfa2fb3eb3fa",
+          "statementSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c",
+          "status": "valid"
+        },
+        {
+          "astSha256": "c7db1ee0733ca696861ad5a11391c50245a94dbeeb2381cc3b2fabd89010bafb",
+          "bodySha256": "a069fa4f60c0ee899873d5d30d1e792dbedb4f834774a455978e20f55982e470",
+          "call": "SELECT \"pg_temp\".\"probe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "8cf7b02efe33ac464e01de3b37e41d4abadbf6060dd9e00936cd7914f298c65e",
+          "statementSha256": "04070d6c11968f16782f698a7d4255848551ba466252d3e69c8b945a2c56d5a9",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "probe",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "fb8bd364f5a7ded69471a06f92b08007eaf2b2e739360fa3833b5da7fe2016ea",
+          "bodySha256": "015f4261a739630c3fef856bd3874136cbe234b05a16019d0e5369fd1828fef8",
+          "call": "SELECT \"pg_temp\".\"probe\"('SELECT 7 AS a')",
+          "creationSha256": "f234326529a555e3275ff5afa907d376d88481bd82e4401a1811cfa2fb3eb3fa",
+          "statementSha256": "260704bdfe08baceec01c80148c971d2cdd7e8d2c9521989654014c5bfbbff4c",
+          "status": "valid"
+        },
+        {
+          "astSha256": "327dbb28c60224fe9426e3e3c9f3b3d1638631a86e8ada11440ee4e0e7a5940f",
+          "bodySha256": "5a81fa8455a243f81b5ec17114e34305d82610560a955c37cd413fb91e1c3914",
+          "call": "SELECT \"pg_temp\".\"probe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "8cf7b02efe33ac464e01de3b37e41d4abadbf6060dd9e00936cd7914f298c65e",
+          "statementSha256": "04070d6c11968f16782f698a7d4255848551ba466252d3e69c8b945a2c56d5a9",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "42704"
+      },
+      "routine": "test_tag",
+      "rule": "stock-probe",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "a042cde650535ab2747f7bfd481069d15546e457b5d84c89dacfb3ce7dc81301",
+          "bodySha256": "6a75396c944d170d0f23d6974af7c25597ffa0c5c5ce1ac3784311b5c2a9f967",
+          "call": "SELECT \"pg_temp\".\"test_tag\"('SELECT 3 AS a')",
+          "creationSha256": "a9fb82c3e6e8907b7412ccc7d653df442a5374032af880d3fd2627f9ae4fc48a",
+          "statementSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83",
+          "status": "valid"
+        },
+        {
+          "astSha256": "67d25d7a94df6c9bce08f41699eef9060c0966519761e31fb2995cf706d0fc6a",
+          "bodySha256": "2a0491488c5a1618ba6f5a4733d54f6bf028dab2d7bc4346afbe675030b1b282",
+          "call": "SELECT \"pg_temp\".\"test_tag\"('SELECT 3 AS a'::text)",
+          "creationSha256": "a77bc1752792c4d49efa4b47a461ecfba72839e4e0396cd6f1b2232b06e74072",
+          "statementSha256": "8cbb84b51e53f12dcb7709eeca7a1e50d8e4bfede51bd5ec4586de82b92b2bbe",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "42704"
+      },
+      "routine": "test_tag",
+      "rule": "stock-probe",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "8185f1f6def229fee71d72fc82224a069bb3408d37cc73f0d11ca741a1f953b7",
+          "bodySha256": "e1ac8c1bc0c6776464e50084349e5f299b1522b4d5b31fceabc95b7f65ba95ee",
+          "call": "SELECT \"pg_temp\".\"test_tag\"('SELECT 7 AS a')",
+          "creationSha256": "a9fb82c3e6e8907b7412ccc7d653df442a5374032af880d3fd2627f9ae4fc48a",
+          "statementSha256": "390acb0a25d7255e97ce3dc4a0239ba7d9b96a1b4825125ea006f9ce98f90b83",
+          "status": "valid"
+        },
+        {
+          "astSha256": "d26885cd112ee9bd679d3f18232fba6bf83eb093c65af647187d0416b144244f",
+          "bodySha256": "6473703842d1ca17e22f7d2b89baa0424d4d1a0f889dcef1ab0d033236b64418",
+          "call": "SELECT \"pg_temp\".\"test_tag\"('SELECT 7 AS a'::text)",
+          "creationSha256": "a77bc1752792c4d49efa4b47a461ecfba72839e4e0396cd6f1b2232b06e74072",
+          "statementSha256": "8cbb84b51e53f12dcb7709eeca7a1e50d8e4bfede51bd5ec4586de82b92b2bbe",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "subquery_guard_prepare",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7e5adb4faf77eaf079c7085cb9bb0a7756a3861d0dd5055fcef607b705e7a835",
+          "bodySha256": "5003c38a4bda6bf7b992852830815f4af69b2531c72e4451471fbb235ea80ac0",
+          "call": "SELECT \"pg_temp\".\"subquery_guard_prepare\"('SELECT 3 AS a')",
+          "creationSha256": "08fdc79e078383c3e1451b8d968a93824fc652f7bb3fe170e212cf029496824a",
+          "statementSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7",
+          "status": "valid"
+        },
+        {
+          "astSha256": "a9a6b2e917b9aa53a478b85e35aa5925325ad7808976a28ece0d753ad8e4c31e",
+          "bodySha256": "283464e073333a5c400db5b5f2e68e0e2b241cebad7547d94b754c032551ff29",
+          "call": "SELECT \"pg_temp\".\"subquery_guard_prepare\"('SELECT 3 AS a'::text)",
+          "creationSha256": "e8e8675f67e09822899679afc3c3d5175167c7fc496250bee1fce93f799b4824",
+          "statementSha256": "7af468fd52edd77800c67dcdfd4720aea827bbc36fbc7bb3ba1792ce928a19d2",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "subquery_guard_prepare",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "9751b306a889df063720bcf82df4a24fa67d35e11e0d74e4a64880b4d0c7ada7",
+          "bodySha256": "e86576f04296c0a649a6c61d979946a93f7ee00c276a9d9ff09c78076add6399",
+          "call": "SELECT \"pg_temp\".\"subquery_guard_prepare\"('SELECT 7 AS a')",
+          "creationSha256": "08fdc79e078383c3e1451b8d968a93824fc652f7bb3fe170e212cf029496824a",
+          "statementSha256": "39bf00d2cf2377520ebf1e7c3ae407acdd463687618ff20b102d33491c6943c7",
+          "status": "valid"
+        },
+        {
+          "astSha256": "b3363bf8bb7f46f919b7251d9eb5a5b482d4d11af56b062d09becf5730dad7ff",
+          "bodySha256": "501fcbe12e4f22dc96b21841a9092856db3b59a21ae821e5f757ac48e6cb6595",
+          "call": "SELECT \"pg_temp\".\"subquery_guard_prepare\"('SELECT 7 AS a'::text)",
+          "creationSha256": "e8e8675f67e09822899679afc3c3d5175167c7fc496250bee1fce93f799b4824",
+          "statementSha256": "7af468fd52edd77800c67dcdfd4720aea827bbc36fbc7bb3ba1792ce928a19d2",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "110b954c6a96aaff11554877ee9cf59137d17aa115242943f3fe9edc671ed9b2",
+          "bodySha256": "f466c45d7e21ca500f4c028dd3bfa469f61576ce962e36e1f214cba0f2abcba1",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "defa16438032f54c5646e899d6bef889b575b1900465a98bfa378d0642f51a3a",
+          "statementSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058",
+          "status": "valid"
+        },
+        {
+          "astSha256": "23927e64c3833c2293103fc29adc5168b6a753f75c0819ebfd0762f333a10402",
+          "bodySha256": "a1f2aa15d664f7dcdfbe250329212392f0337cf3bc49477b3a584d83f157b05b",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "e67a4a0a678d6cf1bddc682051071f07c5111a2a655867e3e4b998712cce9658",
+          "statementSha256": "42120c30d05e45e909311a40a81348a4625d68d0ad6f672f2a75ea53b1663ec1",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f27e92c4ae02edf11ae068c2089c923ec969b5bc86b24ed1464fe4f444daba8",
+          "bodySha256": "81956e043198f12579482c33f2fdd34ae7be21a56206ceac43a5bce655322aa9",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "defa16438032f54c5646e899d6bef889b575b1900465a98bfa378d0642f51a3a",
+          "statementSha256": "411ff76bc6bcc6d3603e647290c521ba5896acdd53b6075164fc4d21f32e0058",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ca594070fb982c8d94479d6eabfd33bf02f72ccbc57357b3b7c19f6e15d5971f",
+          "bodySha256": "748071b52f638357bb97be53bb7c7a5b3292f68de13cf5438ff47f43bea93a68",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "e67a4a0a678d6cf1bddc682051071f07c5111a2a655867e3e4b998712cce9658",
+          "statementSha256": "42120c30d05e45e909311a40a81348a4625d68d0ad6f672f2a75ea53b1663ec1",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          [
+            {
+              "collation": null,
+              "name": "a",
+              "nullable": true,
+              "type": "integer"
+            }
+          ],
+          "00000",
+          [
+            {
+              "a": 3
+            }
+          ]
+        ]
+      },
+      "routine": "inspect_sql",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "a5b346fa7b842cbf46164290bb0f865a5123cd04a9b06adcf584267ed45979ae",
+          "bodySha256": "ad6eb4c02974f8d254ed173575257e92fa40ebba2b9235211c71a294722a2c11",
+          "call": "SELECT \"pg_temp\".\"inspect_sql\"('SELECT 3 AS a')",
+          "creationSha256": "8220acbf14f4d31e6420b474f1ef414d62c06f1eebc12495f7153a7802bc783d",
+          "statementSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7",
+          "status": "valid"
+        },
+        {
+          "astSha256": "24e91fbb0188669cdfce503a9566662b1851ee0ec21dbe6d3ab109355a6a6543",
+          "bodySha256": "48248cf6c6d96268b5d41deb5eced35f6442910364c999d90a872390cd53d034",
+          "call": "SELECT \"pg_temp\".\"inspect_sql\"('SELECT 3 AS a'::text)",
+          "creationSha256": "0b223a69128c417cc67f3d57b8e6c1a6cfd22e3a9bd642eb233e78f2867a4e36",
+          "statementSha256": "52b12e2bcd7acdbe0515f316dc7cabcb7bfcd4bbddb242cd7a4ceb40e121687e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          [
+            {
+              "collation": null,
+              "name": "a",
+              "nullable": true,
+              "type": "integer"
+            }
+          ],
+          "00000",
+          [
+            {
+              "a": 7
+            }
+          ]
+        ]
+      },
+      "routine": "inspect_sql",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "88aaf9c9527882e4fd953d8cbb2185fa3094bab9523ab2c472b6b44759eaafcf",
+          "bodySha256": "16cb1dc309102107108a0b283d1060229c9f15807e5607f170768b91e9015143",
+          "call": "SELECT \"pg_temp\".\"inspect_sql\"('SELECT 7 AS a')",
+          "creationSha256": "8220acbf14f4d31e6420b474f1ef414d62c06f1eebc12495f7153a7802bc783d",
+          "statementSha256": "48d7c4ceb03b8e1b8da38d333b705567886163fa57c59c92619d34bbe781dab7",
+          "status": "valid"
+        },
+        {
+          "astSha256": "dcf2f04b8f4cdfc48db43b7a9c57e87e5f732105686776308e90e92065037cc1",
+          "bodySha256": "a6f43cb64a269fe5543e01b085767abcd27af6b70406cdedc44e05e9972d759c",
+          "call": "SELECT \"pg_temp\".\"inspect_sql\"('SELECT 7 AS a'::text)",
+          "creationSha256": "0b223a69128c417cc67f3d57b8e6c1a6cfd22e3a9bd642eb233e78f2867a4e36",
+          "statementSha256": "52b12e2bcd7acdbe0515f316dc7cabcb7bfcd4bbddb242cd7a4ceb40e121687e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          "a",
+          "integer",
+          "00000",
+          "3"
+        ]
+      },
+      "routine": "observe",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "110b954c6a96aaff11554877ee9cf59137d17aa115242943f3fe9edc671ed9b2",
+          "bodySha256": "65380614e2ba2ec847c2fc84bcdb70d390667e4e3c65e6c2e257aa1f3cbdcc33",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "832fe4d729c67195c9d58403c671226ed275d9f7776de09ceba1412fc6a562b7",
+          "statementSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5",
+          "status": "valid"
+        },
+        {
+          "astSha256": "23927e64c3833c2293103fc29adc5168b6a753f75c0819ebfd0762f333a10402",
+          "bodySha256": "e7e550277fe4ca6de56a9ffe645007828024bf42b0ba13fc93fe0bedf7c65de5",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "3c0e3d714204eb89e81a3e31e46091de3b571e42bc37cd26e1a4103aacac003e",
+          "statementSha256": "eab745cf6fc0177ba2cf726a016b109fe6fe32f6f42e7db182b7be7ae5e23c57",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          "a",
+          "integer",
+          "00000",
+          "7"
+        ]
+      },
+      "routine": "observe",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f27e92c4ae02edf11ae068c2089c923ec969b5bc86b24ed1464fe4f444daba8",
+          "bodySha256": "dc27b40bd742e54fc91cddfd33217ca1217e3faaa463880c391f34973b28fee3",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "832fe4d729c67195c9d58403c671226ed275d9f7776de09ceba1412fc6a562b7",
+          "statementSha256": "4b96476582f23703055f9c8a7233e9fe02eec0baf2a111d64dc1263197e88ec5",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ca594070fb982c8d94479d6eabfd33bf02f72ccbc57357b3b7c19f6e15d5971f",
+          "bodySha256": "4a005aa94dcfcc64ff8ff5f2a37eedc437da7a5071d38bf40f772bc6f728961e",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "3c0e3d714204eb89e81a3e31e46091de3b571e42bc37cd26e1a4103aacac003e",
+          "statementSha256": "eab745cf6fc0177ba2cf726a016b109fe6fe32f6f42e7db182b7be7ae5e23c57",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000|integer"
+      },
+      "routine": "describe_sql",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "ae055727e2c338e142023f7d4a5f23e0c8078a2b73111fe2f08be8bdb416bb4f",
+          "bodySha256": "7d0c696ecf429d44b6acf8e5def4fedb6c4cd9be110a63a8e049cee0fa5e537c",
+          "call": "SELECT \"pg_temp\".\"describe_sql\"('SELECT 3 AS a')",
+          "creationSha256": "e91025fa10e03394333056f4fddd14bf58dd5cd4641b2e97f2e2765afaef8af5",
+          "statementSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "51b82d9c1350846948aaae137014d86ec8df1d959dc484d9265a2adf741d13e9",
+          "bodySha256": "8b9345ed045890b77f6538fe8a35a12f75c6088a95a7d5bb2d6620fe0ee5e6d0",
+          "call": "SELECT \"pg_temp\".\"describe_sql\"('SELECT 3 AS a'::text)",
+          "creationSha256": "c7b73563437a9bcbe44e0d8ca2a27e200004d9f14bee3dc2f59f6df327807d8a",
+          "statementSha256": "3838744ac2ea6a3685de16ce88593ef4104270ec785313ebd27a3f93b37ed437",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000|integer"
+      },
+      "routine": "describe_sql",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "06c24be59a73879dec1161e085876208377eebcb8e5d2a54fd345a8db46e6d5f",
+          "bodySha256": "455bd6d06bfb94b19ba3a450dbb83f9132092301b56f8d88da229b17c0982998",
+          "call": "SELECT \"pg_temp\".\"describe_sql\"('SELECT 7 AS a')",
+          "creationSha256": "e91025fa10e03394333056f4fddd14bf58dd5cd4641b2e97f2e2765afaef8af5",
+          "statementSha256": "58409dcbc8582ef29a007d1c2c6c4588627c787b636c1f6761b980765f94139e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "02f558cd6db6f5aef355f67dd336195a2e3d8920e29cdcdab44c6b217ded8cf5",
+          "bodySha256": "6b9f448ee2ae2373f497ad4f6af66ddcd21d23409cba5f16b331da3c10a6dbc0",
+          "call": "SELECT \"pg_temp\".\"describe_sql\"('SELECT 7 AS a'::text)",
+          "creationSha256": "c7b73563437a9bcbe44e0d8ca2a27e200004d9f14bee3dc2f59f6df327807d8a",
+          "statementSha256": "3838744ac2ea6a3685de16ce88593ef4104270ec785313ebd27a3f93b37ed437",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "command",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "01358b5fa395fd6ccbd8abdc7f69f6ec9f01b9a29e3ebe2643306009e50228d8",
+          "bodySha256": "8225b7c3fec93a9645e791d096d4002b68248caff3ffb997e2346ee97328346f",
+          "call": "SELECT \"pg_temp\".\"command\"('SELECT 3 AS a')",
+          "creationSha256": "4a8d2ee7f5835e3b5c680a6238348f18b618b3fc32bfa088a581409273dc1f2c",
+          "statementSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4",
+          "status": "valid"
+        },
+        {
+          "astSha256": "9fbaf93009811fb1da340ca54119883733e4d5a18d9f3422e143e7925736d9e5",
+          "bodySha256": "b5e9e618de483bbdf3488a3b8c1937822ff6949ab7ad435f751df15b428d187a",
+          "call": "SELECT \"pg_temp\".\"command\"('SELECT 3 AS a'::text)",
+          "creationSha256": "1623c39ce41eeb3eeaccd514c058729666eb227dab89d6629ef371ba6a565900",
+          "statementSha256": "0269c3c2cc0b62f3bd46ff159d798b791d71e1f072319adac0d43ffcc8928a4f",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "command",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "549c43845368ac4c7c9402242a0767f179232f6ee22cb4b35b6619c591766ed0",
+          "bodySha256": "9f6ce39990b0e2bbba2897b6795ed473b50f464067ce59b9f8e722bf7d9b63e6",
+          "call": "SELECT \"pg_temp\".\"command\"('SELECT 7 AS a')",
+          "creationSha256": "4a8d2ee7f5835e3b5c680a6238348f18b618b3fc32bfa088a581409273dc1f2c",
+          "statementSha256": "5f1a72467fd2adbd8537b6e98f121d5740ea6345845e59429418a6503b6c31d4",
+          "status": "valid"
+        },
+        {
+          "astSha256": "7d05724ea2f72e766341fdbccc48aff8041c30f785864e611e150242d709a141",
+          "bodySha256": "2d11f9d7785ddf6df8370b770073b29a6e1e37dd03b529e0cc7e8400f3468f15",
+          "call": "SELECT \"pg_temp\".\"command\"('SELECT 7 AS a'::text)",
+          "creationSha256": "1623c39ce41eeb3eeaccd514c058729666eb227dab89d6629ef371ba6a565900",
+          "statementSha256": "0269c3c2cc0b62f3bd46ff159d798b791d71e1f072319adac0d43ffcc8928a4f",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        }
+      },
+      "routine": "values_stages",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "6f25312707af83da42a65657c4ed7e34e86d17d6f15d702bee5c90dec2a13ee9",
+          "bodySha256": "9e02b96137d08031fcd0cdac3884e158849df6c652aa2abcfb5be6dadbafca4c",
+          "call": "SELECT \"pg_temp\".\"values_stages\"('SELECT 3 AS a')",
+          "creationSha256": "deff7d8dc4fbc3c88558725caf527d22f279979059047cc7518956180ba954e2",
+          "statementSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f",
+          "status": "valid"
+        },
+        {
+          "astSha256": "0bdcdaf7ff35b3ebc5673e81ee7a64e8847e7e61fc246ed9fd20b1f58db2d0bd",
+          "bodySha256": "8e9d5e299214bace1d71fbb6bfa184d978129f7b6e6dc1017bb59126c98e0177",
+          "call": "SELECT \"pg_temp\".\"values_stages\"('SELECT 3 AS a'::text)",
+          "creationSha256": "82bf2b6459b953f6c0c59a97f9936ade3e06568ec8af6eb2d10ddfa7228914ca",
+          "statementSha256": "02ffd69d07b6efd4caf5d7c3ae95f0aa809676d2d083a99c716eaab80d7e6d54",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": {
+          "execute": "00000",
+          "plan": "00000",
+          "prepare": "00000"
+        }
+      },
+      "routine": "values_stages",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "6ac07a7734821efab4344714077a02283293c69d71ccd3be3c8b621ba6fed6ed",
+          "bodySha256": "fa8f965e054c0204076d05e5375e70d3de7b10278b204f3103ee8e71e59778b0",
+          "call": "SELECT \"pg_temp\".\"values_stages\"('SELECT 7 AS a')",
+          "creationSha256": "deff7d8dc4fbc3c88558725caf527d22f279979059047cc7518956180ba954e2",
+          "statementSha256": "6050abcdd6b5bfb7379c86a5684014e3dfd1aba86b1189349e999e9eb619560f",
+          "status": "valid"
+        },
+        {
+          "astSha256": "8ea340d620e86bdd4f61ac37e6443491de1ceeafb4a5771a30426f5018819030",
+          "bodySha256": "c027bf7e22a528560d0b89f9bcd33fe41658d6bd0b6b26c577d521ffe2ddefd3",
+          "call": "SELECT \"pg_temp\".\"values_stages\"('SELECT 7 AS a'::text)",
+          "creationSha256": "82bf2b6459b953f6c0c59a97f9936ade3e06568ec8af6eb2d10ddfa7228914ca",
+          "statementSha256": "02ffd69d07b6efd4caf5d7c3ae95f0aa809676d2d083a99c716eaab80d7e6d54",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "ddl",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "09a53b8678c703d519745e879ab69d1c386fc628404870fc2bd08a08e6e1e983",
+          "bodySha256": "07e62b0abaecab318a8f79f06ae63678ec4b94c052443a7c8515cbae65456e6d",
+          "call": "SELECT \"pg_temp\".\"ddl\"('SELECT 3 AS a')",
+          "creationSha256": "118c59daec61942d7612725abc980cdadd93a2a659b57e06179495eab6e17e0c",
+          "statementSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba",
+          "status": "valid"
+        },
+        {
+          "astSha256": "50504443b216888203cc269fb1f16177659eb97e469f5dd921b3da164d8f0753",
+          "bodySha256": "485758fe1b96520489afe440720a3ef815597d6139a5c5ff9b268e0aa98ca661",
+          "call": "SELECT \"pg_temp\".\"ddl\"('SELECT 3 AS a'::text)",
+          "creationSha256": "5e4fc560af683378b7493b37ff6245646a63c5f1fd4a8c13615231cbe1dc1936",
+          "statementSha256": "9d3848569313e27fdfc6050cd9e6e7b33db636e6ff66d0e36434c5114d0cac52",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "ddl",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "284013fc2c6bafb5c39089df5053f902bbb6bf007b706bc27f679bb8a12534f1",
+          "bodySha256": "cdafe20a7a732826d0c7f0c232262bf5bc1e917e8d8673d6a697d436024f7d67",
+          "call": "SELECT \"pg_temp\".\"ddl\"('SELECT 7 AS a')",
+          "creationSha256": "118c59daec61942d7612725abc980cdadd93a2a659b57e06179495eab6e17e0c",
+          "statementSha256": "61168326530be233244a78ba6214ae64590056ef3b6cccfdc89571bb3eb24eba",
+          "status": "valid"
+        },
+        {
+          "astSha256": "e184679768cef507b9db1a70829fd861675238846db6ed20db275d4a55a78d1a",
+          "bodySha256": "dadccc937e5fecec6c31a0536142ba05ce14d32d419c30d36ce0638c7b80248b",
+          "call": "SELECT \"pg_temp\".\"ddl\"('SELECT 7 AS a'::text)",
+          "creationSha256": "5e4fc560af683378b7493b37ff6245646a63c5f1fd4a8c13615231cbe1dc1936",
+          "statementSha256": "9d3848569313e27fdfc6050cd9e6e7b33db636e6ff66d0e36434c5114d0cac52",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe_create",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "51590f8aa8b8f0cb14c323e463d2df5041d2db9f3bdf13697f59b77b14699b4d",
+          "bodySha256": "1ed717449816018ac7ff4bb8f124fc20fd9687ef0e8e2c8262054b6352c0e10d",
+          "call": "SELECT \"pg_temp\".\"observe_create\"('SELECT 3 AS a')",
+          "creationSha256": "424cd624c1002569e3735a54e868ccac0e807188c715ae48f29b9b2e8c70ed3d",
+          "statementSha256": "b755762c324b942871c45989754e9371ef45652a3998f21cc4c77930eda3494c",
+          "status": "valid"
+        },
+        {
+          "astSha256": "21c73830d4357d86b5b364f1f9226df53e9ab2717b8cce7fff51ba4181a51426",
+          "bodySha256": "6ba696bc3946e857df077489f0e4145163993b7cd47e72e7f264658f984c0012",
+          "call": "SELECT \"pg_temp\".\"observe_create\"('SELECT 3 AS a'::text)",
+          "creationSha256": "263dc2073b1de8b67334a76102a2df47f9dae3c2487f50f70ef54979e6da1d68",
+          "statementSha256": "64c342ffdf9f1f671401a5084a39a9ca60877268d61e384c957c97614c3a7199",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe_create",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "aacaae457cd555280f9c158bd114314f12f93e4e372fc9368ab375faa3daa3de",
+          "bodySha256": "eb932a79c50527d25195ea59473308d224cc636d7d2ab20b1a3133954a459abb",
+          "call": "SELECT \"pg_temp\".\"observe_create\"('SELECT 7 AS a')",
+          "creationSha256": "424cd624c1002569e3735a54e868ccac0e807188c715ae48f29b9b2e8c70ed3d",
+          "statementSha256": "b755762c324b942871c45989754e9371ef45652a3998f21cc4c77930eda3494c",
+          "status": "valid"
+        },
+        {
+          "astSha256": "831ada358a69682deb1c731b25c86540ef43e910f5e7d5033c8358c0a676b0dc",
+          "bodySha256": "badf4820465358ed805bd47043d71912dd5369341cc2c11f67bfd12db51b9c45",
+          "call": "SELECT \"pg_temp\".\"observe_create\"('SELECT 7 AS a'::text)",
+          "creationSha256": "263dc2073b1de8b67334a76102a2df47f9dae3c2487f50f70ef54979e6da1d68",
+          "statementSha256": "64c342ffdf9f1f671401a5084a39a9ca60877268d61e384c957c97614c3a7199",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "recursive_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "1ca3abf94a840f9eaecda9043946e2e95425bea2bb7a7f0eb86c538a8ecb09f6",
+          "bodySha256": "bc84df64b419372532ac8a5d12d9d44269065887b881bb53cf1e4a9589c65b15",
+          "call": "SELECT \"pg_temp\".\"recursive_analysis\"('SELECT 3 AS a')",
+          "creationSha256": "a51a5e1359cfd74f31c3ee8086a9692b1dc9ef72d7088c1c2ab8e28c3aa28f3b",
+          "statementSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc",
+          "status": "valid"
+        },
+        {
+          "astSha256": "afca607cb70e6eb6f4d881779edee737b5d51b6505defa443b729809fb7082aa",
+          "bodySha256": "c8ccf2929341da5c1d183faf8662884bb0e7a926fce0633c681209e4130d3c1a",
+          "call": "SELECT \"pg_temp\".\"recursive_analysis\"('SELECT 3 AS a'::text)",
+          "creationSha256": "83f6188e60f22f477adbbeebe59901f6fb09f7da3b9ad5cc62c7be4eb95efa89",
+          "statementSha256": "3a21d17a027c9eb1a299fde71880ef818d106ad203e27b2871105462a0afe28b",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "recursive_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d343d7e2ebb556e9b6a3a47430f3a52b43a1dba6bf4f2346a37e6b14e8cfa97e",
+          "bodySha256": "c2574ca0e66acab2669b5552713069cb1bc2d4f8c0cd60db7535806cc705a415",
+          "call": "SELECT \"pg_temp\".\"recursive_analysis\"('SELECT 7 AS a')",
+          "creationSha256": "a51a5e1359cfd74f31c3ee8086a9692b1dc9ef72d7088c1c2ab8e28c3aa28f3b",
+          "statementSha256": "6b781ae568976ca4cbf0d3eb226b7394ef73b1597bf383970f3cb456516b31cc",
+          "status": "valid"
+        },
+        {
+          "astSha256": "cccec0a837e359e6c84e4d7d4db68bb47a24c476596895111acee4d18ae644e9",
+          "bodySha256": "298dd5ed123e76d233e4e980bc4e29f42180f3cb9eafea9712258416f9b0e36a",
+          "call": "SELECT \"pg_temp\".\"recursive_analysis\"('SELECT 7 AS a'::text)",
+          "creationSha256": "83f6188e60f22f477adbbeebe59901f6fb09f7da3b9ad5cc62c7be4eb95efa89",
+          "statementSha256": "3a21d17a027c9eb1a299fde71880ef818d106ad203e27b2871105462a0afe28b",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a",
+        true
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "set_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f44080f670e0e1dc21bd8e5a2ae6ddf38d5bb75e7c72a6575658353232d74b1",
+          "bodySha256": "db65346247d27dfb263ba7d60b07978cea6dd951ce746e35db40fff587d51d79",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 3 AS a', true)",
+          "creationSha256": "9b22c8592482c255423dde54f3da4136d99dfa0300cf38f433217435ccdf7a21",
+          "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+          "status": "valid"
+        },
+        {
+          "astSha256": "bda6834b30e8129234c1e73b702abf7931fc49626793ec9b55dce85c5327bf6b",
+          "bodySha256": "85757164c5d5fb8b0634089047151dfc692c1f05b282d99e0dfea18def88a211",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 3 AS a'::text, true::boolean)",
+          "creationSha256": "a6cc19ac9f36363fa4dbc37947fa80b11967da1dd227e7da6f59586152d4a63d",
+          "statementSha256": "13de8311b2ff0acfb6181f2b910be4cd6c888c0376a69c6e25f2f58f2403407d",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a",
+        false
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "set_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "4acb9fbfd4176d1edcd51c28fea8fdc98b4eeaf0138362a8a5e2a96d955f59e4",
+          "bodySha256": "265374a74e02cd524d047e86cfa575d625257a32750995ed3ad726c3400cc695",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 3 AS a', false)",
+          "creationSha256": "9b22c8592482c255423dde54f3da4136d99dfa0300cf38f433217435ccdf7a21",
+          "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+          "status": "valid"
+        },
+        {
+          "astSha256": "68563335fc6e258b0c294a19fbafad03ac9bef809ab65d0145bebd284b47901a",
+          "bodySha256": "85f1ef34d16b80987948f7cafc041a91e8bf05fdd22a4f351bca31b970f8c278",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 3 AS a'::text, false::boolean)",
+          "creationSha256": "a6cc19ac9f36363fa4dbc37947fa80b11967da1dd227e7da6f59586152d4a63d",
+          "statementSha256": "13de8311b2ff0acfb6181f2b910be4cd6c888c0376a69c6e25f2f58f2403407d",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a",
+        true
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "set_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "633de3635f98cec22326e43eb67c3dd0cf87d200e8c54cae49d21b702baf036a",
+          "bodySha256": "f9a265669911a4ba1404fb9dc0dd567ef12c2c5634b86a1ed8b2d4fdd7e12ee1",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 7 AS a', true)",
+          "creationSha256": "9b22c8592482c255423dde54f3da4136d99dfa0300cf38f433217435ccdf7a21",
+          "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+          "status": "valid"
+        },
+        {
+          "astSha256": "5ed206820cc3ba42d1b7419795cbc777542f39be6d056413a0e0ec4624a9cfb6",
+          "bodySha256": "82a7ba253eb16dbba6cea5c72063ef590711ca92f8dac21e66472a8a1dd2dce6",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 7 AS a'::text, true::boolean)",
+          "creationSha256": "a6cc19ac9f36363fa4dbc37947fa80b11967da1dd227e7da6f59586152d4a63d",
+          "statementSha256": "13de8311b2ff0acfb6181f2b910be4cd6c888c0376a69c6e25f2f58f2403407d",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a",
+        false
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "set_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d2a4bd53ce0b30f2f5a4c14832c084279a6cf576ceff34eac5e63baf07ea20d6",
+          "bodySha256": "5d08c570c39aead4fb5da599434e0083031b33fdffa1d4233896d49af2a11f7e",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 7 AS a', false)",
+          "creationSha256": "9b22c8592482c255423dde54f3da4136d99dfa0300cf38f433217435ccdf7a21",
+          "statementSha256": "6f82090a40fdc891790a96ffe4937c364e1a21ca3d213468fe76366bdee2e6f1",
+          "status": "valid"
+        },
+        {
+          "astSha256": "595de604b04dd80853bc08a86ea4411a62cb3fa00eb605a0ad5961626cc878f5",
+          "bodySha256": "080a5f6cf205aed267b9f9bfc97f01bae1004e9ad26209e281d64245bf885fb8",
+          "call": "SELECT \"pg_temp\".\"set_stage\"('SELECT 7 AS a'::text, false::boolean)",
+          "creationSha256": "a6cc19ac9f36363fa4dbc37947fa80b11967da1dd227e7da6f59586152d4a63d",
+          "statementSha256": "13de8311b2ff0acfb6181f2b910be4cd6c888c0376a69c6e25f2f58f2403407d",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "analyze_literal",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "23d1162632b6504e40f8814ede5442335e6a6cf7dd58a85893ed3b899c634c4c",
+          "bodySha256": "56ac303bfcd55ced021504150bba60a4eb8c338b63f526ddf3d76dff5dd797cb",
+          "call": "SELECT \"pg_temp\".\"analyze_literal\"('SELECT 3 AS a')",
+          "creationSha256": "0e5045ebfae3413e226e1647e67dd83b48f7e8a0522ed44f9e4a438dcce3ae01",
+          "statementSha256": "8c5ecd94b811fd59d45c1d671c00be6207174431292bb98cba84316352df1bbb",
+          "status": "valid"
+        },
+        {
+          "astSha256": "028e491b6cb00f2fa1c83ef26d1d4e3cb0f246432e4bdc287ae8f2779ccbe3bb",
+          "bodySha256": "66a681378e3aae8c822248c6932a36720bedc9ac65404f6cf1f1aeb90ac116ba",
+          "call": "SELECT \"pg_temp\".\"analyze_literal\"('SELECT 3 AS a'::text)",
+          "creationSha256": "c24cb6d33674578918a0b8655f43bdc7fc16f6fd1c59d07b8311524946b53c0d",
+          "statementSha256": "4f73a0f30013fb05a0c591633cf3d1cf96ac75f57c6b2e95c9538afbe7555838",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "analyze_literal",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "f7b2000bfc918e8f791265a747561380b0d2f2b281fb70d3cb22b68c79fa8c0f",
+          "bodySha256": "82c48a53a1c66dd893d19092d46374666f3db2138fc0a8b9b5136cac3ddaff5c",
+          "call": "SELECT \"pg_temp\".\"analyze_literal\"('SELECT 7 AS a')",
+          "creationSha256": "0e5045ebfae3413e226e1647e67dd83b48f7e8a0522ed44f9e4a438dcce3ae01",
+          "statementSha256": "8c5ecd94b811fd59d45c1d671c00be6207174431292bb98cba84316352df1bbb",
+          "status": "valid"
+        },
+        {
+          "astSha256": "9875fab5e30c90e3b389e20554ee24c109f98fad08aba84b89e3c271652e3174",
+          "bodySha256": "7dd71e8def5ac4905197aa1ecde8e9a217c8dc81ee0f2cb04cb3ac4a641e33fa",
+          "call": "SELECT \"pg_temp\".\"analyze_literal\"('SELECT 7 AS a'::text)",
+          "creationSha256": "c24cb6d33674578918a0b8655f43bdc7fc16f6fd1c59d07b8311524946b53c0d",
+          "statementSha256": "4f73a0f30013fb05a0c591633cf3d1cf96ac75f57c6b2e95c9538afbe7555838",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d98c0e0b646208b2553735ebb404dde03179a2ee549f354f88d65c3fcc401a04",
+          "bodySha256": "bf243f250aaa1e148391dc7178384041b76f9d89d40372042717760336e47189",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 3 AS a')",
+          "creationSha256": "2ef1c8d64e776deb4281b382021516ff1b265dcfed36d7fad6aa0d06de9f844c",
+          "statementSha256": "834fbd307c27a29472366ee94410ab778f6dbc9235bc2bdf46cda2f55f5b2cfc",
+          "status": "valid"
+        },
+        {
+          "astSha256": "f732481a3c83f1a40efaae77f6049da5eb7c8a00249c3a2a1a2e9c3bbde2081c",
+          "bodySha256": "3b3c109347359a15846d8a7afbb07480efceb4e60677c4b4c7a3872a27cf1470",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 3 AS a'::text)",
+          "creationSha256": "14c3a687eb7e42b6b3ef9fe02c239a68aa01a5e4cb7139572ed7fb11e4763297",
+          "statementSha256": "260458955bfc1cb77b90db574d674f0c82de4a853f62d556ff7cc2adeeed1ff9",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "ac487a896ee8ed2653e5620f377cb5fb208a6952fb5522e18f000efd82559d37",
+          "bodySha256": "e5a783c3c7715a1ed3edd9f32e969decbbdd82f6fe8110a1431126c5918e71b6",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 7 AS a')",
+          "creationSha256": "2ef1c8d64e776deb4281b382021516ff1b265dcfed36d7fad6aa0d06de9f844c",
+          "statementSha256": "834fbd307c27a29472366ee94410ab778f6dbc9235bc2bdf46cda2f55f5b2cfc",
+          "status": "valid"
+        },
+        {
+          "astSha256": "df2e636afc0b384ee6f57aef0ce7c16cd9fa202f3333411eb5e9c5338354bab6",
+          "bodySha256": "b8b5754a47046447b6160009cbbe2e1c29b123863253193e5b3debd1846bc702",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 7 AS a'::text)",
+          "creationSha256": "14c3a687eb7e42b6b3ef9fe02c239a68aa01a5e4cb7139572ed7fb11e4763297",
+          "statementSha256": "260458955bfc1cb77b90db574d674f0c82de4a853f62d556ff7cc2adeeed1ff9",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "explain_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "69255742bccb92c96f66550c0d301b41c6b4b29b72179f6b8314a437f9a302e6",
+          "bodySha256": "9620bdb96b532c2e4339bb5e1986dbeb37c52d3eb995db2119bed73b96043693",
+          "call": "SELECT \"pg_temp\".\"explain_state\"('SELECT 3 AS a')",
+          "creationSha256": "eaac3a1f0e1e78c7fd5550a2f6d5b3d41ab68cc2cac4c56797d411003697392b",
+          "statementSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b",
+          "status": "valid"
+        },
+        {
+          "astSha256": "9904e7b92e90c27a72597b59f4d1ae5e84ee6b81ea17be00be9a22484f84bfa8",
+          "bodySha256": "a64f6a7e91091ea642313e1eea602d1d874261a7e89b1e9e19029928e8d95e7a",
+          "call": "SELECT \"pg_temp\".\"explain_state\"('SELECT 3 AS a'::text)",
+          "creationSha256": "a6ce1f83c73c18df3dcae44d0e8f3ff1eaf70cbc3674801483ee1fe3ff8d4640",
+          "statementSha256": "ecb22a554d1d886b032500509982a60763eb2f3d7db8bebbbd437d73c0f9911e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "explain_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7300e318e5fb657e8910267323bcaea74eac3482b9ce824c3695d9783700e794",
+          "bodySha256": "8b8f634935f96fbca43a0cdbaed933a5e4f643ef18b59b2eca7d72e3d876bdc7",
+          "call": "SELECT \"pg_temp\".\"explain_state\"('SELECT 7 AS a')",
+          "creationSha256": "eaac3a1f0e1e78c7fd5550a2f6d5b3d41ab68cc2cac4c56797d411003697392b",
+          "statementSha256": "871bca0c5ef393e13c6e44c610c356cbe3783617d74e6cc1a85e378e2b17a79b",
+          "status": "valid"
+        },
+        {
+          "astSha256": "24fb3fdbb4bc20c52b61f85d13851ace60159eeeae2bab2e3cac66cddb9b4fdf",
+          "bodySha256": "239ab366332b4af5f183eeaba5e09fc07ba96067e317b3c771b5dde5ca94955d",
+          "call": "SELECT \"pg_temp\".\"explain_state\"('SELECT 7 AS a'::text)",
+          "creationSha256": "a6ce1f83c73c18df3dcae44d0e8f3ff1eaf70cbc3674801483ee1fe3ff8d4640",
+          "statementSha256": "ecb22a554d1d886b032500509982a60763eb2f3d7db8bebbbd437d73c0f9911e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a",
+        ""
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "sort_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "839e28d275c0cb11a83152b7582bb3e84c549cfac43d54499e94df335dbdd713",
+          "bodySha256": "6518f684fa9712a3dfbe092e4824589f817d3906e9897b8889c2f0e05656ecc6",
+          "call": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT 3 AS a', '')",
+          "creationSha256": "e26d60fbd577668f24a53043980d23c7ae47044f90eb06c1cde6dae082b5b59e",
+          "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "be7cfb050d432ceea95cac02e06012bf61a01b467d55202e55133462aacaec79",
+          "bodySha256": "344978f0f393a9109452a4e13f2ff26393f73a4ceb2d20219a892e87cd15f5c5",
+          "call": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT 3 AS a'::text, ''::text)",
+          "creationSha256": "7e5ebf8d079e85f5b8f8d58febdacd956d453520a9cc2f0bd619f947005c0541",
+          "statementSha256": "637dadb3b7c45655490c479181404863b6e73bacd9e8d2818e9749f42c487222",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT $1 AS a",
+        "(integer)"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "sort_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d968c8835507f64d3bf6e54efc2208c117a8d26fec0db4625cc11038907ba278",
+          "bodySha256": "0fc81766bdfca0d1451246a2a25278bb98d355bc552fb87861e8e67b67b8c031",
+          "call": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT $1 AS a', '(integer)')",
+          "creationSha256": "e26d60fbd577668f24a53043980d23c7ae47044f90eb06c1cde6dae082b5b59e",
+          "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "451cab9a228ab6a6659907159f4f6c76b0620cf71ee91b22623e3b59abd8d235",
+          "bodySha256": "9c5874db8324cbb365343e71eb4c63a0a32d8572bacd8ed45790d24fc0fddc59",
+          "call": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT $1 AS a'::text, '(integer)'::text)",
+          "creationSha256": "7e5ebf8d079e85f5b8f8d58febdacd956d453520a9cc2f0bd619f947005c0541",
+          "statementSha256": "637dadb3b7c45655490c479181404863b6e73bacd9e8d2818e9749f42c487222",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a",
+        ""
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "sort_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "226f39b465b5c734fb3646dd09869b8d79d901203dd2400521eeeafcda211eea",
+          "bodySha256": "1f95727569f8f0d225e364cf5c9412b24dbd72b75fa53c766337cf8c512d5380",
+          "call": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT 7 AS a', '')",
+          "creationSha256": "e26d60fbd577668f24a53043980d23c7ae47044f90eb06c1cde6dae082b5b59e",
+          "statementSha256": "8ed04b856f10e6144f16deb5a025cfb7b334dc3ebeeab07ead7e43540a241c0e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "f31432e67a3231edea1fa9b07d9b60862703d686bf5d615a4f548b5be3c47231",
+          "bodySha256": "bbf6ea0eebfa260c3f7f1cbf92ee362d908754c986c75402d31cab3bf0a62430",
+          "call": "SELECT \"pg_temp\".\"sort_analysis\"('SELECT 7 AS a'::text, ''::text)",
+          "creationSha256": "7e5ebf8d079e85f5b8f8d58febdacd956d453520a9cc2f0bd619f947005c0541",
+          "statementSha256": "637dadb3b7c45655490c479181404863b6e73bacd9e8d2818e9749f42c487222",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "set_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "bca6a5777320cb90fa2b7dda07eb92d250b801d8f6faf2547eeab0ca1667bc16",
+          "bodySha256": "c4458f14771c3e022103bb5435584434996cdb512c52759e8b99bca544a0c3ff",
+          "call": "SELECT \"pg_temp\".\"set_analysis\"('SELECT 3 AS a')",
+          "creationSha256": "f261bf474fcc005f5c00b35e8b88a4e01c85193861ef2a8f949e47959725fb53",
+          "statementSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df",
+          "status": "valid"
+        },
+        {
+          "astSha256": "3bb95f423c2022e8de48339836623ed6b163b5766904eb60793c22f132d5246a",
+          "bodySha256": "5e572b89cfbff5ecce11a3b8b9311dd5cb59545ca8074f893b94a564a08fe972",
+          "call": "SELECT \"pg_temp\".\"set_analysis\"('SELECT 3 AS a'::text)",
+          "creationSha256": "15e053ada85ec9951ccfdb491500b2f1b443b7c21c04e6e6cc6742528ecc2e1f",
+          "statementSha256": "446c7ca8d8f55d0477bc1ac265261fa22905cdd65284f61bfecefbcf7355e82f",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "set_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "e77ced610f1bda374fde2fa24ccf169b4ca56b3bba7b3202c42980c7629a3c11",
+          "bodySha256": "f4c8df4f51b5f1e0df43111749687d4949dbf193990aabbb7e76b3c18d1d1289",
+          "call": "SELECT \"pg_temp\".\"set_analysis\"('SELECT 7 AS a')",
+          "creationSha256": "f261bf474fcc005f5c00b35e8b88a4e01c85193861ef2a8f949e47959725fb53",
+          "statementSha256": "91907d371efa97cd8e956e16f35b56c937f8d45f0f9c2f62171f644d06ce54df",
+          "status": "valid"
+        },
+        {
+          "astSha256": "e6342d83c847e79b040bf0003e3901cc1287aff63c54e014148b3be4f3fb42a6",
+          "bodySha256": "1460b8f6bd654b8723a33e446cd63db5f34ad0d93b02985352daa4f3982d01e2",
+          "call": "SELECT \"pg_temp\".\"set_analysis\"('SELECT 7 AS a'::text)",
+          "creationSha256": "15e053ada85ec9951ccfdb491500b2f1b443b7c21c04e6e6cc6742528ecc2e1f",
+          "statementSha256": "446c7ca8d8f55d0477bc1ac265261fa22905cdd65284f61bfecefbcf7355e82f",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "110b954c6a96aaff11554877ee9cf59137d17aa115242943f3fe9edc671ed9b2",
+          "bodySha256": "f466c45d7e21ca500f4c028dd3bfa469f61576ce962e36e1f214cba0f2abcba1",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "cf4b282bc155df6d1da4c16e05cf5758ba57b887c9cffe9b7f5e23d690bc2d56",
+          "statementSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a",
+          "status": "valid"
+        },
+        {
+          "astSha256": "23927e64c3833c2293103fc29adc5168b6a753f75c0819ebfd0762f333a10402",
+          "bodySha256": "a1f2aa15d664f7dcdfbe250329212392f0337cf3bc49477b3a584d83f157b05b",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "91c1d25fe3fbe4d658d3cf7e64fa30c70ff7f07c502557b117daa576c042403a",
+          "statementSha256": "9724db1ea9edd592faa2fc25c255b16850c4d5fb7fd34ea5236fff377eb11928",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f27e92c4ae02edf11ae068c2089c923ec969b5bc86b24ed1464fe4f444daba8",
+          "bodySha256": "81956e043198f12579482c33f2fdd34ae7be21a56206ceac43a5bce655322aa9",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "cf4b282bc155df6d1da4c16e05cf5758ba57b887c9cffe9b7f5e23d690bc2d56",
+          "statementSha256": "99a911c6740ca2b8e90c4d13deb33a592e4b8791ef8d9b689a2cb785554ad95a",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ca594070fb982c8d94479d6eabfd33bf02f72ccbc57357b3b7c19f6e15d5971f",
+          "bodySha256": "748071b52f638357bb97be53bb7c7a5b3292f68de13cf5438ff47f43bea93a68",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "91c1d25fe3fbe4d658d3cf7e64fa30c70ff7f07c502557b117daa576c042403a",
+          "statementSha256": "9724db1ea9edd592faa2fc25c255b16850c4d5fb7fd34ea5236fff377eb11928",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": {
+          "rows": [
+            {
+              "a": 3
+            }
+          ],
+          "sqlstate": "00000"
+        }
+      },
+      "routine": "signed_capture",
+      "rule": "jsonb-capture",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "e05b7b5291d221d1d9ce1fd91d867e4fc963bd47c75ae99f4234eeee2e2dfeaf",
+          "bodySha256": "9158e926fb98048fcfc5c33247ce2d459b0732aff9a2b5f48169390051dd5a20",
+          "call": "SELECT \"pg_temp\".\"signed_capture\"('SELECT 3 AS a')",
+          "creationSha256": "ffde2a0d3319d931bbd5af459b138d5e6f1ab8bb563f66f6699acb6dfe541b71",
+          "statementSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55",
+          "status": "valid"
+        },
+        {
+          "astSha256": "37a99229eb99e0340574703f1e28e583de84ba7b92b308d33cbc79194e895a92",
+          "bodySha256": "c4227900abf2c5f9c3f7a957f18841c26a04c4d95f8abc397eb477954b27ea25",
+          "call": "SELECT \"pg_temp\".\"signed_capture\"('SELECT 3 AS a'::text)",
+          "creationSha256": "39bf67c6971c4f73d4e64fd7bd20fbdee3cbd30da6278ac1e532fa0b54fca216",
+          "statementSha256": "17edab5375e4ab0071d681119f05a9b28d3c6b41af4f25054bcea14834955241",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": {
+          "rows": [
+            {
+              "a": 7
+            }
+          ],
+          "sqlstate": "00000"
+        }
+      },
+      "routine": "signed_capture",
+      "rule": "jsonb-capture",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "ccbaaa23f92d1699d8a0c48591c230ebf8cd37c9a847c0189a49f6175ab62fb2",
+          "bodySha256": "305fbf3a59cb1947d03d6aea0e256c76f2c0bbb62b3e28ca7b3daaba936f0601",
+          "call": "SELECT \"pg_temp\".\"signed_capture\"('SELECT 7 AS a')",
+          "creationSha256": "ffde2a0d3319d931bbd5af459b138d5e6f1ab8bb563f66f6699acb6dfe541b71",
+          "statementSha256": "9eb13495d78de7541fa7977f072feee4ed8aafa0ef5f10a96095a2a2563a8d55",
+          "status": "valid"
+        },
+        {
+          "astSha256": "8db7b000ef647d566552d735cbde994b57738a5c051f8ff1860ff4d619ca8889",
+          "bodySha256": "fb3323927910a60535c0122bc16f99754b7ceacc6403c3395deb81f872eb67cb",
+          "call": "SELECT \"pg_temp\".\"signed_capture\"('SELECT 7 AS a'::text)",
+          "creationSha256": "39bf67c6971c4f73d4e64fd7bd20fbdee3cbd30da6278ac1e532fa0b54fca216",
+          "statementSha256": "17edab5375e4ab0071d681119f05a9b28d3c6b41af4f25054bcea14834955241",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "110b954c6a96aaff11554877ee9cf59137d17aa115242943f3fe9edc671ed9b2",
+          "bodySha256": "f466c45d7e21ca500f4c028dd3bfa469f61576ce962e36e1f214cba0f2abcba1",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "48dae3c6685d4e144db744a1c68de27e18eb6c6b801f1aab129b6e40f781fd16",
+          "statementSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510",
+          "status": "valid"
+        },
+        {
+          "astSha256": "23927e64c3833c2293103fc29adc5168b6a753f75c0819ebfd0762f333a10402",
+          "bodySha256": "a1f2aa15d664f7dcdfbe250329212392f0337cf3bc49477b3a584d83f157b05b",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "91c1d25fe3fbe4d658d3cf7e64fa30c70ff7f07c502557b117daa576c042403a",
+          "statementSha256": "9724db1ea9edd592faa2fc25c255b16850c4d5fb7fd34ea5236fff377eb11928",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "7f27e92c4ae02edf11ae068c2089c923ec969b5bc86b24ed1464fe4f444daba8",
+          "bodySha256": "81956e043198f12579482c33f2fdd34ae7be21a56206ceac43a5bce655322aa9",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "48dae3c6685d4e144db744a1c68de27e18eb6c6b801f1aab129b6e40f781fd16",
+          "statementSha256": "a3feac62882402231eac6b11b69f7d1169fb496b3dbf079ad80a21b5832b2510",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ca594070fb982c8d94479d6eabfd33bf02f72ccbc57357b3b7c19f6e15d5971f",
+          "bodySha256": "748071b52f638357bb97be53bb7c7a5b3292f68de13cf5438ff47f43bea93a68",
+          "call": "SELECT \"pg_temp\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "91c1d25fe3fbe4d658d3cf7e64fa30c70ff7f07c502557b117daa576c042403a",
+          "statementSha256": "9724db1ea9edd592faa2fc25c255b16850c4d5fb7fd34ea5236fff377eb11928",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "sequence_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "2973121295b572c8062e314c7942959b3920ca3bd5bc939d7d989e8a47120c66",
+          "bodySha256": "35c7200004f531e312111469210bbe4a70a9c46c2a56414f35c8bf41847ddea6",
+          "call": "SELECT \"pg_temp\".\"sequence_analysis\"('SELECT 3 AS a')",
+          "creationSha256": "eb07fb610337ba6dfac12251e2ca9ca5a2f0514cb94670d00f8ad593ed191fe5",
+          "statementSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096",
+          "status": "valid"
+        },
+        {
+          "astSha256": "906ccf0907806ae1ae7fef0c434d45d3595247ce17ff9593cd0a7b5924bab847",
+          "bodySha256": "b06214177fabf1c2b5677894267ae5753b1163f8afabbed086a338fbcb6d49c4",
+          "call": "SELECT \"pg_temp\".\"sequence_analysis\"('SELECT 3 AS a'::text)",
+          "creationSha256": "b2faf1e7d65e768e29fdc59bf0b50750a056af782d5aa497cf766c6e72599e3b",
+          "statementSha256": "f253c0708b5ce7481aa9a51e65ef4986a50046c68bf1a5a5c5fefad22e2a8065",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "sequence_analysis",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "8f498b6ff64bc80901fd4bd9ea85e86a3e235f61ab3511418f8e4d51fedd78a0",
+          "bodySha256": "4a6b0fe7f55e7c0e2c7b6f775816a3b8301c385fc5591188edd9d1593d26c2da",
+          "call": "SELECT \"pg_temp\".\"sequence_analysis\"('SELECT 7 AS a')",
+          "creationSha256": "eb07fb610337ba6dfac12251e2ca9ca5a2f0514cb94670d00f8ad593ed191fe5",
+          "statementSha256": "a60520ef21fdcaeb6f742b6c4081160ba055d73c8afc242b67e9dc052c9c6096",
+          "status": "valid"
+        },
+        {
+          "astSha256": "76f90af2e2d0a17de9b14f329b6323f5cb751866d1f6e8bded0b443592407ed8",
+          "bodySha256": "fece53e3c5ee3c6bc73688b4889b298d826ac814a58a9a452094f243ee4cfc9c",
+          "call": "SELECT \"pg_temp\".\"sequence_analysis\"('SELECT 7 AS a'::text)",
+          "creationSha256": "b2faf1e7d65e768e29fdc59bf0b50750a056af782d5aa497cf766c6e72599e3b",
+          "statementSha256": "f253c0708b5ce7481aa9a51e65ef4986a50046c68bf1a5a5c5fefad22e2a8065",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "try_foreign_ddl",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "10e5d5661a39530f32615c3b3e4d14e375c4ef9282014b2753a0b6dc8c0738ad",
+          "bodySha256": "f28b2ebfb9eba3fd4d68d58774d7ba28eb5efb6e1444cc5636402c7c613604da",
+          "call": "SELECT \"pg_temp\".\"try_foreign_ddl\"('SELECT 3 AS a')",
+          "creationSha256": "b595579970b908939aad3e14864b8be3dca52c0ff6dc59dd178baa18d11edf4e",
+          "statementSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "adcb01220044dbea1b9902000e364c9e22943840aa8ed7f3137fb5ac63aae2c4",
+          "bodySha256": "33f9ff5c3335fa9a58a439ff21007afd1eb1cc0b74dd1a314ef983d2ca6ffa40",
+          "call": "SELECT \"pg_temp\".\"try_foreign_ddl\"('SELECT 3 AS a'::text)",
+          "creationSha256": "9edc261c2e32125917d87060c635ed414cf6e0a42ab1474941957d48eba8d93a",
+          "statementSha256": "d9368a59f7c5015bd25509ef18cacd49bbafe11ac2f298e023a521cabd828363",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "try_foreign_ddl",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "71756ce9df25bba1d283a73b97cdd5098969d09e95ccb3bf8f9909420cb7677d",
+          "bodySha256": "44a4ed2498309682f1adc691886ac2d232b9ef095fed7a12e2389d717fbbdbe1",
+          "call": "SELECT \"pg_temp\".\"try_foreign_ddl\"('SELECT 7 AS a')",
+          "creationSha256": "b595579970b908939aad3e14864b8be3dca52c0ff6dc59dd178baa18d11edf4e",
+          "statementSha256": "aa2ca5de852b7f64af68381baa4f46402207a87f5cb96ebc392d7e87a0a3a16e",
+          "status": "valid"
+        },
+        {
+          "astSha256": "ad9550d66c53313ec5a2ff28782661510af6342f46745683bb3deac54ade3cec",
+          "bodySha256": "596e865a57a9deab4c8ee497eb99773f5c3bd75cc3c8ed4cd55b6ee1f0296829",
+          "call": "SELECT \"pg_temp\".\"try_foreign_ddl\"('SELECT 7 AS a'::text)",
+          "creationSha256": "9edc261c2e32125917d87060c635ed414cf6e0a42ab1474941957d48eba8d93a",
+          "statementSha256": "d9368a59f7c5015bd25509ef18cacd49bbafe11ac2f298e023a521cabd828363",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 1 AS id, 3 AS val"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          "val",
+          "integer",
+          null,
+          "00000",
+          [
+            3
+          ]
+        ]
+      },
+      "routine": "frame_observe",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "e6aad2b2d4fdd37981062843b9a938d1cb9c1a77e19b49402b28ca39e168e319",
+          "bodySha256": "947b1e2717ca08d7066c7b90a83560e288a323179e9f1258ea246ef00f42c476",
+          "call": "SELECT \"pg_temp\".\"frame_observe\"('SELECT 1 AS id, 3 AS val')",
+          "creationSha256": "1fd365214c1951b7711bb3144186f8c8d67690b0b3d3bc0a19513dc3065161cc",
+          "statementSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d",
+          "status": "valid"
+        },
+        {
+          "astSha256": "42a6b497a7786c19b00bfd821c72d827f9169138b4e6d1417904bd0a08e05497",
+          "bodySha256": "bbc25970956bb1333e5de39552c90fe96ee48f06a6266bdb9eef7661fb73d16b",
+          "call": "SELECT \"pg_temp\".\"frame_observe\"('SELECT 1 AS id, 3 AS val'::text)",
+          "creationSha256": "cf8cbaa302740fefedc458c6711b2117c7ffcbf300b557638b1ceecc1e5bae22",
+          "statementSha256": "aaba6b0cc9d50d9b43a64a15531ae0a65f13264ebdcb924284ec91cb49650869",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 1 AS id, 7 AS val"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          "val",
+          "integer",
+          null,
+          "00000",
+          [
+            7
+          ]
+        ]
+      },
+      "routine": "frame_observe",
+      "rule": "view",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "807d1f3bf147e0b3b846134ae575dcbc80fe3ba2c0d23dfd3b2daa8dda0d4b11",
+          "bodySha256": "7cebbd1b832d76c4b174a69f6870b871e034bb018dd98c015fafbccb8596119b",
+          "call": "SELECT \"pg_temp\".\"frame_observe\"('SELECT 1 AS id, 7 AS val')",
+          "creationSha256": "1fd365214c1951b7711bb3144186f8c8d67690b0b3d3bc0a19513dc3065161cc",
+          "statementSha256": "abb1e7b6a8f106739e50cae573c3b9b769a3116ee1e595096a666aab8b551c8d",
+          "status": "valid"
+        },
+        {
+          "astSha256": "9b7f6404657f5f59d3b7b08ee9244b03deaaf7e184ad5b88d479d72dfdce0750",
+          "bodySha256": "1bd9b6f1a9ca6cc93a310c468ec42d79711d61ca31a4e0b55ee9c0becb04816f",
+          "call": "SELECT \"pg_temp\".\"frame_observe\"('SELECT 1 AS id, 7 AS val'::text)",
+          "creationSha256": "cf8cbaa302740fefedc458c6711b2117c7ffcbf300b557638b1ceecc1e5bae22",
+          "statementSha256": "aaba6b0cc9d50d9b43a64a15531ae0a65f13264ebdcb924284ec91cb49650869",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d98c0e0b646208b2553735ebb404dde03179a2ee549f354f88d65c3fcc401a04",
+          "bodySha256": "bf243f250aaa1e148391dc7178384041b76f9d89d40372042717760336e47189",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 3 AS a')",
+          "creationSha256": "64a209fedd05581efc94ed228b022c2898c14f31124d920a2db27466f57cb11a",
+          "statementSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee",
+          "status": "valid"
+        },
+        {
+          "astSha256": "f732481a3c83f1a40efaae77f6049da5eb7c8a00249c3a2a1a2e9c3bbde2081c",
+          "bodySha256": "3b3c109347359a15846d8a7afbb07480efceb4e60677c4b4c7a3872a27cf1470",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 3 AS a'::text)",
+          "creationSha256": "acc0542b30e0579c2c1e070786c98ce6b25cf505594e5ed56ad3493b5e98d8e7",
+          "statementSha256": "6369e5953bbac80cb986e7d67d8b51ed8136095cbb2830ec73328bb9ba4ffd4d",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "ac487a896ee8ed2653e5620f377cb5fb208a6952fb5522e18f000efd82559d37",
+          "bodySha256": "e5a783c3c7715a1ed3edd9f32e969decbbdd82f6fe8110a1431126c5918e71b6",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 7 AS a')",
+          "creationSha256": "64a209fedd05581efc94ed228b022c2898c14f31124d920a2db27466f57cb11a",
+          "statementSha256": "b5fd22c597d6dfcdcff5f30fb050da0b7dc55e98a529ab51d55454bf2bbc10ee",
+          "status": "valid"
+        },
+        {
+          "astSha256": "df2e636afc0b384ee6f57aef0ce7c16cd9fa202f3333411eb5e9c5338354bab6",
+          "bodySha256": "b8b5754a47046447b6160009cbbe2e1c29b123863253193e5b3debd1846bc702",
+          "call": "SELECT \"pg_temp\".\"state\"('SELECT 7 AS a'::text)",
+          "creationSha256": "acc0542b30e0579c2c1e070786c98ce6b25cf505594e5ed56ad3493b5e98d8e7",
+          "statementSha256": "6369e5953bbac80cb986e7d67d8b51ed8136095cbb2830ec73328bb9ba4ffd4d",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          []
+        ]
+      },
+      "routine": "inspect_foreign",
+      "rule": "stock-probe",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "1b452d902beb0365f1167337fea8cd9fe29489077f8f3d2703c8beedad29dd17",
+          "bodySha256": "582d69fb64eea34715b65ccf95e5c132f63a12e2217d7b51c29a09484a8b8860",
+          "call": "SELECT \"pg_temp\".\"inspect_foreign\"('SELECT 3 AS a')",
+          "creationSha256": "2abcaf63ea9788754d5719bd78c9cc40857f380ee7810e6131bf8b7abb0a8b79",
+          "statementSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56",
+          "status": "valid"
+        },
+        {
+          "astSha256": "714afa374d62cbc4aa68af5505c99355cf1d10b8d8ea83e1ae1394d1d0841fa5",
+          "bodySha256": "b8c9068c328cecd0ae7c4ac37b24d0100a9078d07f9567db9a60955ec64e1ae2",
+          "call": "SELECT \"pg_temp\".\"inspect_foreign\"('SELECT 3 AS a'::text)",
+          "creationSha256": "4d27e6ad899d5564371aeabdb251d7bb4a6c117cbefd7fb4f7dc4d518db901ad",
+          "statementSha256": "0737c1e6f19abfa545621e492a69bc3bcf2c8aa190bc2e33e94f789c3c6309a5",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": [
+          "00000",
+          []
+        ]
+      },
+      "routine": "inspect_foreign",
+      "rule": "stock-probe",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "247401bd473371a2798dd5f4234207e4ca75a1bb6a5512d2866a61a8a734505b",
+          "bodySha256": "fd1dbce693a09cf842e76a4bb71d61bd2e30f80797be478c044c064e6dd5991a",
+          "call": "SELECT \"pg_temp\".\"inspect_foreign\"('SELECT 7 AS a')",
+          "creationSha256": "2abcaf63ea9788754d5719bd78c9cc40857f380ee7810e6131bf8b7abb0a8b79",
+          "statementSha256": "bd40ed094a94e68fafbe91166b70cb0463384d595375e4a5b288499cd89c6b56",
+          "status": "valid"
+        },
+        {
+          "astSha256": "0ce8e414e0e920b80ff933b9210d55bf07b355d2c7aaddf029e0a9f041b6aa36",
+          "bodySha256": "4f6ed071f410369e32dc5917a3862261c10778fb6a2401cb58a48cfd0f57ce8e",
+          "call": "SELECT \"pg_temp\".\"inspect_foreign\"('SELECT 7 AS a'::text)",
+          "creationSha256": "4d27e6ad899d5564371aeabdb251d7bb4a6c117cbefd7fb4f7dc4d518db901ad",
+          "statementSha256": "0737c1e6f19abfa545621e492a69bc3bcf2c8aa190bc2e33e94f789c3c6309a5",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a",
+        true
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "cte_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "b6c39fef813c4653a0a8f25f158f2c65ddf0cc3e61ab8c46ba0325f0315ac32b",
+          "bodySha256": "7a9b13ddf719a573c69d6c85bbc821d78d269b65328be94b345950c42e48bef6",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 3 AS a', true)",
+          "creationSha256": "64da51a0acae98b7f98a84996f9a300c52f385658c77036127466a666ac70932",
+          "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+          "status": "valid"
+        },
+        {
+          "astSha256": "a80e94914017a73b5ce4127f72d85878ef150859b033b70794f2a009988bb364",
+          "bodySha256": "2d551acf87ca81e0100eac5ab9a983941c25e1507911fa144a7cb90f471a4125",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 3 AS a'::text, true::boolean)",
+          "creationSha256": "55e846f405ac5645ae910d669a623a0c81d53ad9d89e4cc6937ba1c2e1eed183",
+          "statementSha256": "7a68ef635dce753363c822ce362e91cc9b835794d4f884b93f18517d4df46591",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a",
+        false
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "cte_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "316c7dc51e8f46c136e7a6a88f5488d71bebad0ac0adc6f5083591d39cba8911",
+          "bodySha256": "e055a9e5ff44554bf0de11e7695ffedacc034469b3ef93f3c4e30a304dd420bd",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 3 AS a', false)",
+          "creationSha256": "64da51a0acae98b7f98a84996f9a300c52f385658c77036127466a666ac70932",
+          "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+          "status": "valid"
+        },
+        {
+          "astSha256": "836b6eb8fb605168a21c4c8cfa74af1de6c0f5408249db5c380b431cffe28400",
+          "bodySha256": "a50dc0e0cce6606f01551e7e83e44daf356bf7707c1cb979e21b0d214fab7975",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 3 AS a'::text, false::boolean)",
+          "creationSha256": "55e846f405ac5645ae910d669a623a0c81d53ad9d89e4cc6937ba1c2e1eed183",
+          "statementSha256": "7a68ef635dce753363c822ce362e91cc9b835794d4f884b93f18517d4df46591",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a",
+        true
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "cte_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "903aabd62c2232b29400447ef4e5054e5a686cd1f9c68cd7e3c9cfbae6d59f9e",
+          "bodySha256": "51c51f0f77707c17065a7a5d1535823411b7081f95996c3556d43db4bba9060a",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 7 AS a', true)",
+          "creationSha256": "64da51a0acae98b7f98a84996f9a300c52f385658c77036127466a666ac70932",
+          "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+          "status": "valid"
+        },
+        {
+          "astSha256": "f370fa2307fd96b2db2e5785ca8486fc755ddca8be1f3a65ebd8f4ec8254a7a6",
+          "bodySha256": "68b5ae29fd313a4def7a25e76fbb0fe887797a59ca692e7ef06e5295692a2f22",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 7 AS a'::text, true::boolean)",
+          "creationSha256": "55e846f405ac5645ae910d669a623a0c81d53ad9d89e4cc6937ba1c2e1eed183",
+          "statementSha256": "7a68ef635dce753363c822ce362e91cc9b835794d4f884b93f18517d4df46591",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a",
+        false
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "cte_stage",
+      "rule": "prepare",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "1700c7502336441eb97504a14134e8528ad42e5cd081975ed40fcec826015658",
+          "bodySha256": "128b1ed0e9334924ae491036cabb9e305c66f88e8a7f77c1ba219c0e214ad47f",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 7 AS a', false)",
+          "creationSha256": "64da51a0acae98b7f98a84996f9a300c52f385658c77036127466a666ac70932",
+          "statementSha256": "bfa723ecbd52b3247a71f730609050d1c157aae9c21fdf3993f429fceb7202c8",
+          "status": "valid"
+        },
+        {
+          "astSha256": "d708c46d3e1ad41f62dd01844404ffae540c46f011ad638b3106859c1041bdac",
+          "bodySha256": "723dccb0e05916a5a64223b7d524ce0d01dd61c5d7ab8afb1add62841d778988",
+          "call": "SELECT \"pg_temp\".\"cte_stage\"('SELECT 7 AS a'::text, false::boolean)",
+          "creationSha256": "55e846f405ac5645ae910d669a623a0c81d53ad9d89e4cc6937ba1c2e1eed183",
+          "statementSha256": "7a68ef635dce753363c822ce362e91cc9b835794d4f884b93f18517d4df46591",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "p",
+      "rule": "procedure-discard",
+      "schema": "public",
+      "variants": [
+        {
+          "astSha256": "139121a6150a13d26a56442310a8ad4fe7e98727ef972440e3191b4c4938928c",
+          "bodySha256": "c6502d7aaaeafe49c67bb7620477f5318ab12a86e3af8c07583f01a016d2544f",
+          "call": "CALL \"public\".\"p\"('SELECT 3 AS a')",
+          "creationSha256": "706d18e1c817178eb02c4525e7548b11799f59db7a373b7e0b9319faf178c077",
+          "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+          "status": "valid"
+        },
+        {
+          "astSha256": "6c01d51ac88b15dd20b6d43bc25cdaf0a30f623a7d81dfec7e560359acb908dd",
+          "bodySha256": "3a0b79f880be1f18df0217accef8040c96bf5b4cbf5d5a09d167693096b4b888",
+          "call": "CALL \"public\".\"p\"('SELECT 3 AS a'::text)",
+          "creationSha256": "4cdbfc7b38736ca932229fa2b60950345237b48f954b5af813af2266e3722d3b",
+          "statementSha256": "9d2e419e09e69f991bda4f9d47333177d846b2b0c9ef9da8d2d8646ccf2489e4",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "p",
+      "rule": "procedure-discard",
+      "schema": "public",
+      "variants": [
+        {
+          "astSha256": "7ff7fc5e4bad7324a74d059fb9dd81685816b997495288bca8f4b93006485c93",
+          "bodySha256": "a4e16a2689987423d2482582c45ce71a5515ee11c77cbf021432ef7be1af9eff",
+          "call": "CALL \"public\".\"p\"('SELECT 7 AS a')",
+          "creationSha256": "706d18e1c817178eb02c4525e7548b11799f59db7a373b7e0b9319faf178c077",
+          "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+          "status": "valid"
+        },
+        {
+          "astSha256": "920750964e5f6668b4ee82b09ee7d96c6d9fd8bdbd0a3fc58495911156e0ffbc",
+          "bodySha256": "47554a2aa92420e425717d94d5c96d3ae0fbe55fc3a71114a8fa2f6b326f85b1",
+          "call": "CALL \"public\".\"p\"('SELECT 7 AS a'::text)",
+          "creationSha256": "4cdbfc7b38736ca932229fa2b60950345237b48f954b5af813af2266e3722d3b",
+          "statementSha256": "9d2e419e09e69f991bda4f9d47333177d846b2b0c9ef9da8d2d8646ccf2489e4",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        null
+      ],
+      "native": {
+        "sqlstate": "22004"
+      },
+      "routine": "p",
+      "rule": "procedure-discard",
+      "schema": "public",
+      "variants": [
+        {
+          "astSha256": "a183b982ed7a942ecb11c5695965ef3e37bca2520a5379b8d6f8bf1836e6b3bc",
+          "bodySha256": "84cb3af6d06792aa369f36c27f7d59e9bbd18c6c4cbc9672b8a16488ed539284",
+          "call": "CALL \"public\".\"p\"(NULL)",
+          "creationSha256": "706d18e1c817178eb02c4525e7548b11799f59db7a373b7e0b9319faf178c077",
+          "statementSha256": "c09d2c649d5b10d4573642ba967fe23c92bea0c5d984a81d6afb5ac57eeaff06",
+          "status": "invalid"
+        },
+        {
+          "astSha256": "ce5db029ae64e13956771e7abf40b1003fb115f694863ee4217cdd74699c3bb3",
+          "bodySha256": "f05d139be081575188afaf535d033706c1a4009e954b862f220fbcd3b9fa54da",
+          "call": "CALL \"public\".\"p\"(NULL::text)",
+          "creationSha256": "4cdbfc7b38736ca932229fa2b60950345237b48f954b5af813af2266e3722d3b",
+          "statementSha256": "9d2e419e09e69f991bda4f9d47333177d846b2b0c9ef9da8d2d8646ccf2489e4",
+          "status": "invalid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "try_sql",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "a5ea0428384bb1038e4eff544cdfb41a140ef653bd0c2f8f09f8eb69be4d5b7a",
+          "bodySha256": "1a22528231bd7b7925f81e90abda0f47010f7f5fee64cbe38dbb8c8faed3cf1b",
+          "call": "SELECT \"pg_temp\".\"try_sql\"('SELECT 3 AS a')",
+          "creationSha256": "e1c990c3c702c5f1e8ee14f614a9b0a49b12be8d067eacdca20c51caa66bb668",
+          "statementSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68",
+          "status": "valid"
+        },
+        {
+          "astSha256": "0382486cba67df7cc68abc1058b8fd6ad5c28f905f2cd33fed8097c3b7dc5267",
+          "bodySha256": "8ffface15c4975e578dde875537c34ef2d234a52374870051c82a2cd44754134",
+          "call": "SELECT \"pg_temp\".\"try_sql\"('SELECT 3 AS a'::text)",
+          "creationSha256": "e905dfc31942a8548c5af2af6ffd09ff6ebde0b5f0bdfaee8a0f6db552b7997f",
+          "statementSha256": "2f07355d96a280c6ab9ba548f053441efc661f0793f4357fb519b7b9f16a4f47",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "try_sql",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "012be64a093a32a72b7e9a8f101f9426f5edeaee5a8b931b3bff266bcd4635a0",
+          "bodySha256": "b9120c1962deadca594eb9e4a2bccff4dc1764b0e447cbee842dadbb6dfc4187",
+          "call": "SELECT \"pg_temp\".\"try_sql\"('SELECT 7 AS a')",
+          "creationSha256": "e1c990c3c702c5f1e8ee14f614a9b0a49b12be8d067eacdca20c51caa66bb668",
+          "statementSha256": "c817e7e5929e04e87eb973f96ca5d40d0f17fbaf67bc5c787ccf50fc77956e68",
+          "status": "valid"
+        },
+        {
+          "astSha256": "7962627d8d78d10b31843515820a4a93c996bee4583f19dd3f9f71ac2183194f",
+          "bodySha256": "7c40ef4ba35e84caf8bd8181fe7206981354966de36061160166d6ad4904da11",
+          "call": "SELECT \"pg_temp\".\"try_sql\"('SELECT 7 AS a'::text)",
+          "creationSha256": "e905dfc31942a8548c5af2af6ffd09ff6ebde0b5f0bdfaee8a0f6db552b7997f",
+          "statementSha256": "2f07355d96a280c6ab9ba548f053441efc661f0793f4357fb519b7b9f16a4f47",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observed",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "08fd49fbb2b2770e685a38a27e15f8e2c1d7df3cd4ba8677cf163874a802c7ec",
+          "bodySha256": "9c0c394efbd6a5fc821394d213d82c2773c2a3984c9fd2a60dbb9a662af5bbac",
+          "call": "SELECT \"pg_temp\".\"observed\"('SELECT 3 AS a')",
+          "creationSha256": "f5c00778f44d222f6aea36aaf2c6bebdf92b5306d4b2a720e28a5c122c41a209",
+          "statementSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294",
+          "status": "valid"
+        },
+        {
+          "astSha256": "03ae665221edc2a54a17b7a453672be862d1d185911b3fe0667b1c04677c16cb",
+          "bodySha256": "a6c3bc5bf8ecbffb4ef2ec93be3a63a92eee5d2ec582f9ee7e108b88aff97839",
+          "call": "SELECT \"pg_temp\".\"observed\"('SELECT 3 AS a'::text)",
+          "creationSha256": "86c7b6d5a7e11c8fea9eb50d037c988df6dc8ba703989977f995a23c9c29731a",
+          "statementSha256": "6135307c3402a92f63c8c7ad46ce37152b4a06f830118a846a6183b0e6f60f73",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observed",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "c362a9c1747224117e35e100a10958c2bc7ab0655486b141b8bac8594c954d69",
+          "bodySha256": "de0df27dc429b0a90f3ff44874d5a1e65965541ffc77e9602f583f9176423116",
+          "call": "SELECT \"pg_temp\".\"observed\"('SELECT 7 AS a')",
+          "creationSha256": "f5c00778f44d222f6aea36aaf2c6bebdf92b5306d4b2a720e28a5c122c41a209",
+          "statementSha256": "c9351d6949ed21a000954c1ed0956e6f82937ac7fb8f969dabb0fb7698890294",
+          "status": "valid"
+        },
+        {
+          "astSha256": "8ae9d51c49fa7f338fe2171a2b9a62504d54a4e812fb212f4a1ebf44c11c9cf0",
+          "bodySha256": "70f336309c0a68e0eb6e2d8698e8b9fb577c25f63b369aaf0259e07e528279f1",
+          "call": "SELECT \"pg_temp\".\"observed\"('SELECT 7 AS a'::text)",
+          "creationSha256": "86c7b6d5a7e11c8fea9eb50d037c988df6dc8ba703989977f995a23c9c29731a",
+          "statementSha256": "6135307c3402a92f63c8c7ad46ce37152b4a06f830118a846a6183b0e6f60f73",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "prepare_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "fc0adaacfd940a00d9a9e633cc6e4170a056b6ecc62b6672b9653249e1fba771",
+          "bodySha256": "70f9cff3c2321c314bbd6b5ec667b8491fcf7d7c89ddcead3ce268e5d6f2637c",
+          "call": "SELECT \"pg_temp\".\"prepare_state\"('SELECT 3 AS a')",
+          "creationSha256": "b7b3b3ee0ce0fc6c3e49ce7cc2de398fc7670e3af3624de34d32f027a066dd51",
+          "statementSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936",
+          "status": "valid"
+        },
+        {
+          "astSha256": "831ed3de538b3ba1a4e49e72478427fd25bd8ea8d99c5c0fc3314fa203e2671e",
+          "bodySha256": "22addc83a9dfa815f2436f11ce9e833043e96525c69e6afe0277f3b943719e08",
+          "call": "SELECT \"pg_temp\".\"prepare_state\"('SELECT 3 AS a'::text)",
+          "creationSha256": "fd0c4508f90392250675b63c086fe75f942d1b6dcbd85ee9ba9b6dc2a8c4f41b",
+          "statementSha256": "eae1a259e4265c732360e848f02b060db19b0f0fa9b1707c0a8a841ec595afc3",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "prepare_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "c72d9dc8470e98cbc6e851600e8e13ce160aaa64853b95921bcf99ca1ca58b6a",
+          "bodySha256": "6ef32c93e2bb521d9b58d14aadf7ad955b329f1266930799e336bcc2f3455f2d",
+          "call": "SELECT \"pg_temp\".\"prepare_state\"('SELECT 7 AS a')",
+          "creationSha256": "b7b3b3ee0ce0fc6c3e49ce7cc2de398fc7670e3af3624de34d32f027a066dd51",
+          "statementSha256": "d42ea8516686c1daf04ec3da830f9cfe3c82e141683433dbac9c5439b5f4c936",
+          "status": "valid"
+        },
+        {
+          "astSha256": "82e1888fe460132965318b6517d26864f882982099025fbbe6750844f559ec2a",
+          "bodySha256": "2108c203c781750d62b0c5e5c5629e8d2b831cb3acc90041908de8d0c3573f3f",
+          "call": "SELECT \"pg_temp\".\"prepare_state\"('SELECT 7 AS a'::text)",
+          "creationSha256": "fd0c4508f90392250675b63c086fe75f942d1b6dcbd85ee9ba9b6dc2a8c4f41b",
+          "statementSha256": "eae1a259e4265c732360e848f02b060db19b0f0fa9b1707c0a8a841ec595afc3",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "test",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d8d3b8fe7efc18a318106d8bf49678b4ce52f2da823c204f9bb820163b7ff728",
+          "bodySha256": "adc5d54f0eb59ce63d19d23782f56be19c2514b5992397d90c64b8f7e511cbbf",
+          "call": "SELECT \"pg_temp\".\"test\"('SELECT 3 AS a')",
+          "creationSha256": "bb05da3c085cb4646a336b6719b217ee48ce32ccc56512af6e934e85f7f4e540",
+          "statementSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d",
+          "status": "valid"
+        },
+        {
+          "astSha256": "45236eeaa7bc90dc8a1042b679f1fbca2171d3759dd5c28c55c79d22a4f57cc4",
+          "bodySha256": "8637e9f1ef4a0fe9bbbbf5b0ed869cdee06c085ec35e0a4f3b0a722822168dd5",
+          "call": "SELECT \"pg_temp\".\"test\"('SELECT 3 AS a'::text)",
+          "creationSha256": "b2619cfe6f80cf7fa4714f932c68ac2e51558775c93d4d11281c3052ec661570",
+          "statementSha256": "58c198a0a5868c6ff7bdf2b896cbda2de1170d2867f591f575ecda8113df08aa",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "test",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "dc4733606f281fdba48e434f8879fa7593c8a734f2840c0862882e952b212e4b",
+          "bodySha256": "4bf56c7f1ba2a826b99ac1c0ffc3c80a8f9b9742453a9f338a06765a3e470ac1",
+          "call": "SELECT \"pg_temp\".\"test\"('SELECT 7 AS a')",
+          "creationSha256": "bb05da3c085cb4646a336b6719b217ee48ce32ccc56512af6e934e85f7f4e540",
+          "statementSha256": "d62125c9beb21bbf1713084fe830d10c8d7ed0f5fe0245a71cdf18dfa3f1ce9d",
+          "status": "valid"
+        },
+        {
+          "astSha256": "9f822d1fe308fc91db5ef21d984ae02908b901e6f9901ea85de80c9a49752180",
+          "bodySha256": "e1c1da476a2c4eb7282838ce56430ac30d89c2d7b828affec99ff0d7cd2bcb20",
+          "call": "SELECT \"pg_temp\".\"test\"('SELECT 7 AS a'::text)",
+          "creationSha256": "b2619cfe6f80cf7fa4714f932c68ac2e51558775c93d4d11281c3052ec661570",
+          "statementSha256": "58c198a0a5868c6ff7bdf2b896cbda2de1170d2867f591f575ecda8113df08aa",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "routine_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "8a9c3e7ea5fd2c3605c2c91e9151617226872e2d571375db5301324f422d5824",
+          "bodySha256": "7a677c9165b022ee1dda52f80aab38c9262ed3c9eaaaf3719f601f4e1cfcb4ae",
+          "call": "SELECT \"pg_temp\".\"routine_state\"('SELECT 3 AS a')",
+          "creationSha256": "ae257a22d99a316e2589791126c3675e77a0554a27810417fb54fa602adb4fd3",
+          "statementSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb",
+          "status": "valid"
+        },
+        {
+          "astSha256": "58ad03440812e7a69d1080e3edc2dc71d8718e5c017390b1864a5eff3c15c87f",
+          "bodySha256": "bc88df178c9701e14b74c9d6cc347c8dd49bb853b5288cc0c6a31688c3630921",
+          "call": "SELECT \"pg_temp\".\"routine_state\"('SELECT 3 AS a'::text)",
+          "creationSha256": "8d8a22c5789332f8e09dda2ce53ada5e23a1843720d3274f9febbf6da589cc14",
+          "statementSha256": "8b01ca038f30cfcbcf91877dc141434dc63bed5c8a338f2b5c81aecf68931a4f",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "routine_state",
+      "rule": "discard",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "013971d4fe0a69a05f24c47f01f747c6d6ea5138711f3d832a83fa011852a713",
+          "bodySha256": "3065b1059bb71926f6ca63c2fd176785b157ee7d024083763a4edddebf2b580d",
+          "call": "SELECT \"pg_temp\".\"routine_state\"('SELECT 7 AS a')",
+          "creationSha256": "ae257a22d99a316e2589791126c3675e77a0554a27810417fb54fa602adb4fd3",
+          "statementSha256": "ecc7dc25d4dd02a8b0375944886654a1c2ce9f9c7632afdd55dacb6180105fbb",
+          "status": "valid"
+        },
+        {
+          "astSha256": "69974f1b051bf0c1276d22267e53839c690b203edccac8ffa3ae364958d2f5ae",
+          "bodySha256": "5f0fb9c3855fa4623dfd73929a9d0e696d8914a7f6ce0ba2260a0d27c7bbd0b3",
+          "call": "SELECT \"pg_temp\".\"routine_state\"('SELECT 7 AS a'::text)",
+          "creationSha256": "8d8a22c5789332f8e09dda2ce53ada5e23a1843720d3274f9febbf6da589cc14",
+          "statementSha256": "8b01ca038f30cfcbcf91877dc141434dc63bed5c8a338f2b5c81aecf68931a4f",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "enum_test",
+      "variants": [
+        {
+          "astSha256": "51ec27fcac4a35fefdf8e757d0da19534dffe9387bd7d5c3aee2b69d9f2e4be5",
+          "bodySha256": "5a8545eb71e97ee95597ff7339ee6456eca15af697d37c4c416112e2ef09f4f8",
+          "call": "SELECT \"enum_test\".\"observe\"('SELECT 3 AS a')",
+          "creationSha256": "cefa51e1f9c2b1792547a86c9e121bbb0b8be18c1b22c623faebb4b28b628dca",
+          "statementSha256": "0778087b60bd73a636438fe15abc4673b3f4e9089f3d5d0380a8e209e916ca55",
+          "status": "valid"
+        },
+        {
+          "astSha256": "1a2556533d2add937b31061c1434beecdb3503401d33c2433b3ccfe0095b3442",
+          "bodySha256": "dfcca2a4a7521ead872bf784dacd2b188324599a05b3a32a621b71a04e4e676f",
+          "call": "SELECT \"enum_test\".\"observe\"('SELECT 3 AS a'::text)",
+          "creationSha256": "b13b61b76098e44d0f2fc0642ff571e75a19661c704518ed4c2c4a40d87d6537",
+          "statementSha256": "8820af3bc2752a408cc01269d78a3fa0c37dac1ed2289b5b8bde6e2fe526f5fa",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 7 AS a"
+      ],
+      "native": {
+        "observed": "00000"
+      },
+      "routine": "observe",
+      "rule": "discard",
+      "schema": "enum_test",
+      "variants": [
+        {
+          "astSha256": "71759713a2279e50819eba7baa2e11ebcce1daa3f48f6c76732f035201a232dd",
+          "bodySha256": "972e44fc7ca5dede21e2ec93f690de76e0a0e47b5a6d231829afe1db711402b6",
+          "call": "SELECT \"enum_test\".\"observe\"('SELECT 7 AS a')",
+          "creationSha256": "cefa51e1f9c2b1792547a86c9e121bbb0b8be18c1b22c623faebb4b28b628dca",
+          "statementSha256": "0778087b60bd73a636438fe15abc4673b3f4e9089f3d5d0380a8e209e916ca55",
+          "status": "valid"
+        },
+        {
+          "astSha256": "e8915699ebe577038bde013b7d21f2a93715e09fa551511eb647138719ef9398",
+          "bodySha256": "be87167f2d5ee6ac55d89653cc94d44b88e7e0b2ca32736ba6aff079d38b7d8b",
+          "call": "SELECT \"enum_test\".\"observe\"('SELECT 7 AS a'::text)",
+          "creationSha256": "b13b61b76098e44d0f2fc0642ff571e75a19661c704518ed4c2c4a40d87d6537",
+          "statementSha256": "8820af3bc2752a408cc01269d78a3fa0c37dac1ed2289b5b8bde6e2fe526f5fa",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS a",
+        "pg_catalog"
+      ],
+      "native": {
+        "columns": [
+          "a"
+        ]
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "b2e11d4cf2c3f962e29950ac52ac26973a5236299e0a6fdcaef8632619795187",
+          "bodySha256": "d4666ec611c77051d5e0072c11cd36401f5890ec9bbc134d0a8f3820dfa7a378",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 3 AS a', 'pg_catalog')",
+          "creationSha256": "01a217176c7f3e7b145cb63ad6ce990b820ca316df1e5eff93f0b4a7dd00c49c",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "a0a47f1cf40818f4443b9f4b3871a958ab3724d824107af035083133732c4fad",
+          "bodySha256": "9273a789cc572a03bdc7ea3623c7a50d2664fa33655653c8d1d39d299bf05aa4",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 3 AS a'::text, 'pg_catalog'::text)",
+          "creationSha256": "4dea2ccfaec088df0d2bbe5b2ffb195f9a4a1eb9bae9f6e03464765f2a931fc8",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 3 AS i, 'abc'::text COLLATE \"C\" AS val",
+        "pg_catalog, public"
+      ],
+      "native": {
+        "columns": [
+          "i",
+          "val"
+        ]
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "8a4cbe22f4496789aa0b70c42084e8a5122f30ba09df210842e61805fae2819d",
+          "bodySha256": "dcc6a79cc2759e47972ef5312ab7069fb6825a372962ae94405c5805cef3b0aa",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 3 AS i, ''abc''::text COLLATE \"C\" AS val', 'pg_catalog, public')",
+          "creationSha256": "01a217176c7f3e7b145cb63ad6ce990b820ca316df1e5eff93f0b4a7dd00c49c",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "989a90d42bd2c2d0cba9c8254a6506235881464aa270f6e1db20efb5be37e096",
+          "bodySha256": "3c56827ff90d79d829305f498b855e7a19fd4f1c31371a814423dfe466cabad3",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 3 AS i, ''abc''::text COLLATE \"C\" AS val'::text, 'pg_catalog, public'::text)",
+          "creationSha256": "4dea2ccfaec088df0d2bbe5b2ffb195f9a4a1eb9bae9f6e03464765f2a931fc8",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT true AS done, 'abc'::text COLLATE \"POSIX\" AS s",
+        "public, pg_catalog"
+      ],
+      "native": {
+        "columns": [
+          "done",
+          "s"
+        ]
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "8f094878f2085548c8a1a2a9a343c039463390875fb1fcf0a5e0234a55ce2134",
+          "bodySha256": "717e1c931a95b1a531a5809323b6e5fd6b57fdda3da7fcde38986d99d6dbac9c",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT true AS done, ''abc''::text COLLATE \"POSIX\" AS s', 'public, pg_catalog')",
+          "creationSha256": "01a217176c7f3e7b145cb63ad6ce990b820ca316df1e5eff93f0b4a7dd00c49c",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "f47881c53653b8bb75cc2cd0fe4b5c75fe88e2c5ba32d4fc53e840ffcd0bf1cc",
+          "bodySha256": "ba4f1e778d6ae009daa5d6b63ed6a26b3ec5fa86e886086ef79da437d9d7c244",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT true AS done, ''abc''::text COLLATE \"POSIX\" AS s'::text, 'public, pg_catalog'::text)",
+          "creationSha256": "4dea2ccfaec088df0d2bbe5b2ffb195f9a4a1eb9bae9f6e03464765f2a931fc8",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 'x'::text AS t, 12345678901::bigint AS n",
+        "pg_catalog"
+      ],
+      "native": {
+        "columns": [
+          "t",
+          "n"
+        ]
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "d215da538624dcb0cf6912de697c2683603331bc71337a1fd0c3bb8d115ec3b4",
+          "bodySha256": "4d7033abf73b3c3c8c02096560451f1da7c287dc062e232aaea300633b058d78",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT ''x''::text AS t, 12345678901::bigint AS n', 'pg_catalog')",
+          "creationSha256": "01a217176c7f3e7b145cb63ad6ce990b820ca316df1e5eff93f0b4a7dd00c49c",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "15ed4cd0ba1f6d7abba57ef73b962916574c5ccdf7cd180477250087a97cfc37",
+          "bodySha256": "a0277eb716fd43bf0a458b7bf2ba5580e2be4b5eccbdea6ba8cfda7c5a100dfe",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT ''x''::text AS t, 12345678901::bigint AS n'::text, 'pg_catalog'::text)",
+          "creationSha256": "4dea2ccfaec088df0d2bbe5b2ffb195f9a4a1eb9bae9f6e03464765f2a931fc8",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 1 AS a, 2 AS a",
+        "pg_catalog"
+      ],
+      "native": {
+        "caughtCommand": {
+          "prepare": "00000",
+          "view": "42701"
+        }
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "550488ea812af800f93cd9b4f1847971c90bc113d162ea8145bb6a889f6b734b",
+          "bodySha256": "e2b7bac6ecba951677cf83ea8dc917b0ed2be7e99236156ffb5e045626c2c41d",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 1 AS a, 2 AS a', 'pg_catalog')",
+          "creationSha256": "02dc4f2605bd522344a35a85b78d17e6e283858e27136aedad2c239b9c916dfe",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "38729db5db159e38ecf9d3a815df919f866e6e949309039443700c3a9223a862",
+          "bodySha256": "44f9759636a7a7f006934e053d0f11e0034bf1dbaf7f7dae26471039ce3a2ceb",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 1 AS a, 2 AS a'::text, 'pg_catalog'::text)",
+          "creationSha256": "3fb600914ba50b5c1f618b50273930f68ad501e40faa69b4e08c56b9abd4201f",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 1 AS a FROM missing",
+        "pg_catalog"
+      ],
+      "native": {
+        "caughtCommand": {
+          "prepare": "42P01",
+          "view": null
+        }
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "c8c60445cdde4990f5e07ea851b0c9d496746c6e33c53ce3f0562946d72ba094",
+          "bodySha256": "1b49c33f11dff30f0bbf7a2a5544d65c9430ccf58a5efc5275fe2f123a33a998",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 1 AS a FROM missing', 'pg_catalog')",
+          "creationSha256": "02dc4f2605bd522344a35a85b78d17e6e283858e27136aedad2c239b9c916dfe",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "6cf016fae2eda036cb642c1b961e39dce6a9e4beae5dc4f9e9580087af8369a3",
+          "bodySha256": "4154d0ab85171bba627e8e1d526d123b4ca8200abac5b4e8e7f13114cdddee1e",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 1 AS a FROM missing'::text, 'pg_catalog'::text)",
+          "creationSha256": "3fb600914ba50b5c1f618b50273930f68ad501e40faa69b4e08c56b9abd4201f",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT 0 AS a, 3 AS b, 1 AS a",
+        "pg_catalog"
+      ],
+      "native": {
+        "caughtCommand": {
+          "prepare": "00000",
+          "view": "42701"
+        }
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "c04bed078d0af2399cfd2e1c0684975fd60b09074ef979d167c7aa46edcffd2f",
+          "bodySha256": "26cd19ce160201a2f60d8d1beeaeccf07e71ebd1e7c6e791617cbec1fd0ed0a9",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 0 AS a, 3 AS b, 1 AS a', 'pg_catalog')",
+          "creationSha256": "02dc4f2605bd522344a35a85b78d17e6e283858e27136aedad2c239b9c916dfe",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "49cb890bd12b9b84690f40b4120dcc1d400ccee7b46520723a0dfd3875883ae2",
+          "bodySha256": "11aae485df8dc78d82da3b90e3264df7444b9971b1e937fc92589a57c4626ec7",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT 0 AS a, 3 AS b, 1 AS a'::text, 'pg_catalog'::text)",
+          "creationSha256": "3fb600914ba50b5c1f618b50273930f68ad501e40faa69b4e08c56b9abd4201f",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "arguments": [
+        "SELECT badcol FROM public.missing",
+        "pg_catalog"
+      ],
+      "native": {
+        "caughtCommand": {
+          "prepare": "42P01",
+          "view": null
+        }
+      },
+      "routine": "collation_boundary_analysis",
+      "rule": "collation-inspection",
+      "schema": "pg_temp",
+      "variants": [
+        {
+          "astSha256": "9db45d5b96a971cb024b4d9877067349e4313fc39708b5949758f24a26372de1",
+          "bodySha256": "5663d9f08a0cf980d8c4248e6483194b396511202d0b3ee8b917193388a349ec",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT badcol FROM public.missing', 'pg_catalog')",
+          "creationSha256": "02dc4f2605bd522344a35a85b78d17e6e283858e27136aedad2c239b9c916dfe",
+          "statementSha256": "4ac175bc7bae546233640b08f661a892f87db707c016b1cabfa02c8673c46461",
+          "status": "valid"
+        },
+        {
+          "astSha256": "221490da619d0416de86a855708f95ef9c00cbeabe0166cb631fd99fb99ea64d",
+          "bodySha256": "b2b48a730775489310e34b34d4fdc95aa754a8c23ebf17593d1384602ed1698f",
+          "call": "SELECT \"pg_temp\".\"collation_boundary_analysis\"('SELECT badcol FROM public.missing'::text, 'pg_catalog'::text)",
+          "creationSha256": "3fb600914ba50b5c1f618b50273930f68ad501e40faa69b4e08c56b9abd4201f",
+          "statementSha256": "146f150ca72c9339161983abe3b1db789e132882744a621b670f8f63af0e1f8e",
+          "status": "valid"
+        }
+      ]
+    }
+  ],
+  "controls": 32,
+  "declarations": 40,
+  "driverSha256": "7ee8a3b77a86ca0b8089c0916bcf6d48155e1a65f71ab1b58d05c75f67dcd95d",
+  "invocationsSha256": "53000f5100eefce7ee4a967715dfe98b97528031baef6263ed02625e91588dc5",
+  "nativeCalls": 184,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorControlsSha256": "2f89c6a83c358da950ffcdf980b620a9c2bd3f2dbad86701b87b0b6e1c0371c8",
+  "rules": {
+    "collation-inspection": 8,
+    "discard": 36,
+    "jsonb-capture": 4,
+    "prepare": 27,
+    "procedure-discard": 3,
+    "stock-probe": 4,
+    "view": 10
+  },
+  "serverVersion": 160015
+}

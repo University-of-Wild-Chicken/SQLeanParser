@@ -12,6 +12,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from audit_application_contracts import observe as describe
+from plpgsql_argument_context import argument_caller
+from plpgsql_installed_context import installed_caller
 from check_assurance_cli import EXE
 from check_initial_database_transitions_cli import initial, local_cluster
 from check_initial_definitions_cli import typed as explicit
@@ -188,7 +190,11 @@ def check(key, text, fact, observed):
 def inspect(binary, key, text, empty, observed):
     item = typed(binary, text)
     model = item["static"]
-    body = dict(model["bodyAssurance"])
+    judgment = model["bodyAssurance"]
+    installed = TARGETS[key][2] != "diagnostic"
+    require(("argumentEntry" in judgment) == installed, ("unexpected argument coverage", key, judgment))
+    require(("installedBody" in judgment) == (not installed), key)
+    body = dict(installed_caller(argument_caller(judgment)))
     fact = body.pop("staticContract", {})
     require(model["status"] == "invalid" and model["diagnostic"]["code"] == "postgresql.42704"
             and body["status"] == "unsupported" and body["diagnostic"]["code"] == "routine_signature"
@@ -196,13 +202,44 @@ def inspect(binary, key, text, empty, observed):
     for tier in ("contract", "checked"):
         direct = assurance(binary, text, tier)
         creation = direct.pop("creationAssurance")
+        if installed:
+            require(encoded(direct["argumentEntry"]) == encoded(judgment["argumentEntry"]), (key, tier, direct))
+            direct = argument_caller(direct)
+        else:
+            require(encoded(direct["installedBody"]) == encoded(judgment["installedBody"]), (key, tier, direct))
+            direct = installed_caller(direct)
+        require(encoded(direct.pop("staticContract")) == encoded(fact), ("changed unresolved caller", key))
         require(creation["status"] == ("invalid" if tier == "contract" else "rejected") and
                 creation["diagnostic"] == model["diagnostic"] and direct["status"] == "unsupported" and
                 direct["diagnostic"] == body["diagnostic"] and direct["independentBody"] == body["independentBody"]
                 and "staticContract" not in direct, ("changed existing standalone verdict", key, direct))
+    from check_plpgsql_signature_actions_cli import inspect_action
     other = explicit(binary, text, empty)[0]
-    require(other["status"] == "unsupported" and "staticContract" not in other["bodyAssurance"],
-            ("stock input lookup leaked into supplied schema", key))
+    inspect_action(other)
+    require(other["plpgsqlSignatureAction"]["stockDiagnostic"] == model["diagnostic"]["code"], (key, other))
+    from plpgsql_body_context import symbolic_body
+    supplied = symbolic_body(other["bodyAssurance"])
+    require(supplied["status"] == "unsupported", (key, other))
+    _, target, rule = TARGETS[key]
+    if rule in ("array", "domain", "transition", "finish", "predicate"):
+        pending = supplied["staticContract"]
+        domain = rule in ("array", "domain")
+        require(pending["kind"] == ("domain-input" if domain else "composite-input")
+                and pending["domain" if domain else "type"] == target
+                and pending["invocation"] == "unresolved" and "registration" not in pending
+                and "domainInvocation" not in supplied and "compositeInvocation" not in supplied,
+                ("unjustified argument binding", key, supplied))
+    elif rule in ("enum", "identity", "negate"):
+        pending = supplied["staticContract"]
+        require(pending["kind"] == "scalar-input" and pending["type"] == target and pending["rule"] == rule
+                and pending["invocation"] == "unresolved" and "registration" not in pending
+                and "scalarInvocation" not in supplied, ("unexpected scalar input", key, supplied))
+    else:
+        pending = supplied["staticContract"]
+        require(rule == "diagnostic" and pending["kind"] == "compile-binding" and pending["type"] == target
+                and pending["invocation"] == "unresolved" and "registration" not in pending
+                and pending["conditionalSqlstate"] == "42601" and "compileBinding" not in supplied,
+                ("unexpected compilation result", key, supplied))
     check(key, text, fact, observed)
     return fact
 

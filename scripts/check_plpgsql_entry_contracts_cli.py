@@ -9,6 +9,9 @@ from collections import Counter
 import json
 from pathlib import Path
 
+import check_plpgsql_delayed_compilation_cli as delayed
+from check_initial_pl_bodies_cli import ARGUMENT_SITES, stock_caller
+from plpgsql_installed_context import SITES as INSTALLED
 from check_assurance_cli import EXE, ROOT
 from check_initial_routine_options_cli import typed
 from check_plpgsql_catalog_bodies_cli import INDEPENDENT, PL, digest, encoded
@@ -44,13 +47,17 @@ def inventory(binary):
 
 
 def record(key, outer):
-    body = outer["bodyAssurance"]
+    body = delayed.prior_entry(key, stock_caller(outer["bodyAssurance"]))
     fact = INDEPENDENT[key]
     reason = body["diagnostic"]["code"]
     require(outer["status"] == "invalid" and body["status"] == "unsupported" and
             encoded(body["independentBody"]) == encoded(fact), key)
+    require(("installedBody" in outer["bodyAssurance"]) == (key in INSTALLED), ("installed body", key))
     proof = body["staticContract"]
     kind = proof["kind"]
+    require(("signatureEntry" in outer["bodyAssurance"]) == (kind == "signature"), ("signature entry", key))
+    require(("argumentEntry" in outer["bodyAssurance"]) == (key in ARGUMENT_SITES), ("argument entry", key))
+    require(("compositeReturn" in outer["bodyAssurance"]) == (kind == "row-entry"), ("composite entry", key))
     require(proof["stage"] and proof["conditions"] and proof["obligations"]
             and proof.get("invocation", "unresolved") == "unresolved", (key, proof))
     if reason == "routine_signature":

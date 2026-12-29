@@ -1,0 +1,1116 @@
+{
+  "baseline": true,
+  "binarySha256": "4451b942eb37ddbd7ed80f6f1bfc08b802bdca1cd1cdee218655bb6232bfe74b",
+  "controls": [
+    {
+      "call": "app.least_accum(9::integer, VARIADIC ARRAY['a','b']::text[])",
+      "case": "mixed-elements",
+      "diagnostic": "postgresql.42883",
+      "name": "least",
+      "native": {
+        "message": "function app.least_accum(integer, text[]) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.packed(9::integer, VARIADIC ARRAY['a','b']::text[])",
+      "case": "mixed-elements",
+      "diagnostic": "postgresql.42883",
+      "name": "leading",
+      "native": {
+        "message": "function public.packed(integer, text[]) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "app.least_trans(9::integer, VARIADIC ARRAY['a','b']::text[])",
+      "case": "mixed-elements",
+      "diagnostic": "postgresql.42883",
+      "name": "project",
+      "native": {
+        "message": "function app.least_trans(integer, text[]) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.packed(VARIADIC '{}'::int[])",
+      "case": "empty",
+      "diagnostic": null,
+      "name": "first",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": null
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(9, VARIADIC '{}'::int[])",
+      "case": "empty",
+      "diagnostic": null,
+      "name": "leading",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "9"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_accum(9, VARIADIC '[0:2]={4,NULL,7}'::int[])",
+      "case": "shifted",
+      "diagnostic": null,
+      "name": "least",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "4"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans(9, VARIADIC '[0:2]={4,NULL,7}'::int[])",
+      "case": "shifted",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "9"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.sqlean_poly(3)",
+      "case": "restored",
+      "diagnostic": null,
+      "name": "missing",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "8"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer"
+        ],
+        "tables": [
+          {
+            "columns": [
+              {
+                "name": "a",
+                "type": "int"
+              }
+            ],
+            "name": "sqlean_missing_relation"
+          }
+        ]
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.sqlean_poly(3)",
+      "case": "wrong-column",
+      "diagnostic": "column_binding",
+      "name": "missing",
+      "native": {
+        "message": "column \"a\" does not exist",
+        "sqlstate": "42703"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer"
+        ],
+        "tables": [
+          {
+            "columns": [
+              {
+                "name": "b",
+                "type": "int"
+              }
+            ],
+            "name": "sqlean_missing_relation"
+          }
+        ]
+      },
+      "status": "invalid"
+    }
+  ],
+  "counts": {
+    "invalid": 9,
+    "unsupported": 6,
+    "valid": 27
+  },
+  "declarationSetSha256": "48036e30810a4581aba6515d0f12e83254bfc79f791d3b786904de2b0cd626ec",
+  "entries": {},
+  "matrixSha256": "ea1d9bfa46d487b42b059b13465d943592bb99b79b405580d93e48aa01c1123d",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "postgresql": 160015,
+  "scopes": [
+    {
+      "call": "public.example(2)",
+      "canonical": "CREATE FUNCTION \"example\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT $1 FROM \"missing_table\"';",
+      "entry": "42P01",
+      "initialCreate": "00000",
+      "result": null,
+      "rule": "missing-range",
+      "source": "CREATE FUNCTION example(anyelement) RETURNS anyelement LANGUAGE sql AS $$SELECT $1 FROM missing_table$$"
+    },
+    {
+      "call": "public.example(2)",
+      "canonical": "CREATE FUNCTION \"example\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT ($1 + 1) FROM \"missing\"';",
+      "entry": "42P01",
+      "initialCreate": "00000",
+      "result": null,
+      "rule": "missing-range",
+      "source": "CREATE FUNCTION example(anyelement) RETURNS anyelement LANGUAGE sql AS $$SELECT $1+1 FROM missing$$"
+    },
+    {
+      "call": "public.example(2)",
+      "canonical": "CREATE FUNCTION \"example\"(\"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT ARRAY[$1] FROM \"missing\"';",
+      "entry": "42P01",
+      "initialCreate": "00000",
+      "result": null,
+      "rule": "missing-range",
+      "source": "CREATE FUNCTION example(anyelement) RETURNS anyarray LANGUAGE sql AS $$SELECT ARRAY[$1] FROM missing$$"
+    },
+    {
+      "call": "public.example(ARRAY[1],2)",
+      "canonical": "CREATE FUNCTION \"example\"(\"anyarray\", \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT ($1 || $2) FROM \"missing\"';",
+      "entry": "42P01",
+      "initialCreate": "00000",
+      "result": null,
+      "rule": "missing-range",
+      "source": "CREATE FUNCTION example(anyarray,anyelement) RETURNS anyarray LANGUAGE sql AS $$SELECT $1 || $2 FROM missing$$"
+    },
+    {
+      "call": "public.example(2)",
+      "canonical": "CREATE FUNCTION \"example\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"x\" FROM \"missing\"';",
+      "entry": "42P01",
+      "initialCreate": "00000",
+      "result": null,
+      "rule": "missing-range",
+      "source": "CREATE FUNCTION example(x anyelement) RETURNS anyelement LANGUAGE sql AS $$SELECT x FROM missing$$"
+    },
+    {
+      "call": "app.packed(VARIADIC ARRAY['a','b']::text[])",
+      "canonical": "CREATE FUNCTION \"app\".\"packed\"(VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT GREATEST(($1)[1], MAX(($1)[\"i\"])) FROM \"generate_subscripts\"($1, 1, TRUE) AS \"g\"(\"i\")';",
+      "entry": "00000",
+      "initialCreate": "3F000",
+      "result": "b",
+      "rule": "greatest-max",
+      "source": "CREATE FUNCTION app.packed(VARIADIC anyarray) RETURNS anyelement LANGUAGE sql AS 'SELECT greatest($1[1],max($1[i])) FROM generate_subscripts($1,1,true) g(i)'"
+    },
+    {
+      "call": "app.packed(9,VARIADIC ARRAY[4,7])",
+      "canonical": "CREATE FUNCTION \"app\".\"packed\"(\"anyelement\", VARIADIC \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT GREATEST($1, MAX(($2)[\"i\"])) FROM \"generate_subscripts\"($2, 1, TRUE) AS \"g\"(\"i\")';",
+      "entry": "00000",
+      "initialCreate": "3F000",
+      "result": 9,
+      "rule": "greatest-max",
+      "source": "CREATE FUNCTION app.packed(anyelement,VARIADIC anyarray) RETURNS anyelement LANGUAGE sql AS 'SELECT greatest($1,max($2[i])) FROM generate_subscripts($2,1,true) g(i)'"
+    },
+    {
+      "call": "app.greeting()",
+      "canonical": "CREATE FUNCTION \"app\".\"greeting\"(\"anyelement\" DEFAULT CAST('World' AS TEXT)) RETURNS TEXT LANGUAGE sql AS 'SELECT CAST($1 AS TEXT)';",
+      "entry": "00000",
+      "initialCreate": "3F000",
+      "result": "World",
+      "rule": "text-default",
+      "source": "CREATE FUNCTION app.greeting(anyelement DEFAULT 'World'::text) RETURNS text LANGUAGE sql AS 'SELECT $1::text'"
+    },
+    {
+      "call": "app.sqlean_poly(1)",
+      "canonical": "CREATE FUNCTION \"app\".\"sqlean_poly\"(\"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT \"a\" FROM \"sqlean_missing_relation\"';",
+      "entry": "42P01",
+      "initialCreate": "3F000",
+      "result": null,
+      "rule": "missing-range",
+      "source": "CREATE FUNCTION app.sqlean_poly(anyelement) RETURNS anyelement LANGUAGE SQL AS $$SELECT a FROM sqlean_missing_relation$$"
+    }
+  ],
+  "sources": {
+    "first": {
+      "canonicalSha256": "fc9064485397e20c13077b8d3ae6612ddf8bfa2a77b9cab108f2e94394d42359",
+      "file": "check_polymorphic_routine_bodies_cli.py",
+      "sourceSha256": "fee6681feb114c3376e6bea663fb33ec118f4d59c0579bf8b31ef010adbeab43"
+    },
+    "leading": {
+      "canonicalSha256": "259641acffe4f45036859768c3cf7898b81d02c7d88a8f200a6f85ebe6c6b5e8",
+      "file": "check_polymorphic_routine_bodies_cli.py",
+      "sourceSha256": "d3466203298369cdce46e03ad909cb3012475bb8feb667110750fa66e5a14e1c"
+    },
+    "least": {
+      "canonicalSha256": "694cf7d26af118ded0592a92d9dd11f4ecd7d5a2f596f1d59be2fc3f8111d7c8",
+      "file": "check_callable_definitions_cli.py",
+      "sourceSha256": "79e29aedafabda88ff3b8c243e3eb7190522db970d2467d46ddc420c0adeade0"
+    },
+    "missing": {
+      "canonicalSha256": "5788a14393d141ba34cea6deb7a28ccb2944eb1a54e695c14d982be33ffc0dbc",
+      "file": "check_sql_source_bodies.py",
+      "sourceSha256": "01a7ba123fd80c1465818203013226511aec08373dff6f9e9173689a7ba20647"
+    },
+    "project": {
+      "canonicalSha256": "011b15a89ea2c571d60a93d55140bf021987a159325261ee458d28ad304ed965",
+      "file": "check_written_aggregate_drops_cli.py",
+      "sourceSha256": "efbc9d2ab4d8fe51986388ea6001952f836b28025047a75d037ddac731dc04c9"
+    },
+    "text": {
+      "canonicalSha256": "b03cfdaa7dd295773f3b15dd2a2acf1af043988fe8a1143a6756aacf4d7f3c74",
+      "file": "check_polymorphic_routine_bodies_cli.py",
+      "sourceSha256": "2d6411f679475770a30908456001d712796ac86dd0d8d0f2d31ce1b2d3f3aa2e"
+    }
+  },
+  "vectors": [
+    {
+      "call": "app.least_accum(3::integer,VARIADIC ARRAY[3::integer,5::integer])",
+      "case": "integer",
+      "diagnostic": null,
+      "name": "least",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_accum(3::bigint,VARIADIC ARRAY[3::bigint,5::bigint])",
+      "case": "bigint",
+      "diagnostic": null,
+      "name": "least",
+      "native": {
+        "oid": 20,
+        "sqlstate": "00000",
+        "type": "bigint",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "bigint",
+          "bigint[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_accum(3::numeric,VARIADIC ARRAY[3::numeric,5::numeric])",
+      "case": "numeric",
+      "diagnostic": null,
+      "name": "least",
+      "native": {
+        "oid": 1700,
+        "sqlstate": "00000",
+        "type": "numeric",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "numeric",
+          "numeric[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_accum(FALSE::boolean,VARIADIC ARRAY[FALSE::boolean,TRUE::boolean])",
+      "case": "boolean",
+      "diagnostic": "postgresql.42883",
+      "name": "least",
+      "native": {
+        "message": "function min(boolean) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "boolean",
+          "boolean[]"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "app.least_accum('a'::text,VARIADIC ARRAY['a'::text,'b'::text])",
+      "case": "text",
+      "diagnostic": null,
+      "name": "least",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "a"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "text",
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_accum('3'::json,VARIADIC ARRAY['3'::json,'5'::json])",
+      "case": "json",
+      "diagnostic": "postgresql.42883",
+      "name": "least",
+      "native": {
+        "message": "function min(json) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "json",
+          "json[]"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "app.least_accum('2000-01-01'::date,VARIADIC ARRAY['2000-01-01'::date,'2000-01-02'::date])",
+      "case": "date",
+      "diagnostic": null,
+      "name": "least",
+      "native": {
+        "oid": 1082,
+        "sqlstate": "00000",
+        "type": "date",
+        "value": "2000-01-01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "date",
+          "date[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY[3::integer,5::integer])",
+      "case": "integer",
+      "diagnostic": null,
+      "name": "first",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "5"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY[3::bigint,5::bigint])",
+      "case": "bigint",
+      "diagnostic": null,
+      "name": "first",
+      "native": {
+        "oid": 20,
+        "sqlstate": "00000",
+        "type": "bigint",
+        "value": "5"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "bigint[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY[3::numeric,5::numeric])",
+      "case": "numeric",
+      "diagnostic": null,
+      "name": "first",
+      "native": {
+        "oid": 1700,
+        "sqlstate": "00000",
+        "type": "numeric",
+        "value": "5"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "numeric[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY[FALSE::boolean,TRUE::boolean])",
+      "case": "boolean",
+      "diagnostic": "aggregate",
+      "name": "first",
+      "native": {
+        "message": "function max(boolean) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "boolean[]"
+        ],
+        "tables": []
+      },
+      "status": "unsupported"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY['a'::text,'b'::text])",
+      "case": "text",
+      "diagnostic": "aggregate",
+      "name": "first",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "b"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "unsupported"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY['3'::json,'5'::json])",
+      "case": "json",
+      "diagnostic": "aggregate",
+      "name": "first",
+      "native": {
+        "message": "function max(json) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "json[]"
+        ],
+        "tables": []
+      },
+      "status": "unsupported"
+    },
+    {
+      "call": "public.packed(VARIADIC ARRAY['2000-01-01'::date,'2000-01-02'::date])",
+      "case": "date",
+      "diagnostic": "aggregate",
+      "name": "first",
+      "native": {
+        "oid": 1082,
+        "sqlstate": "00000",
+        "type": "date",
+        "value": "2000-01-02"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "date[]"
+        ],
+        "tables": []
+      },
+      "status": "unsupported"
+    },
+    {
+      "call": "public.packed(3::integer,VARIADIC ARRAY[3::integer,5::integer])",
+      "case": "integer",
+      "diagnostic": null,
+      "name": "leading",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "5"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(3::bigint,VARIADIC ARRAY[3::bigint,5::bigint])",
+      "case": "bigint",
+      "diagnostic": null,
+      "name": "leading",
+      "native": {
+        "oid": 20,
+        "sqlstate": "00000",
+        "type": "bigint",
+        "value": "5"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "bigint",
+          "bigint[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(3::numeric,VARIADIC ARRAY[3::numeric,5::numeric])",
+      "case": "numeric",
+      "diagnostic": null,
+      "name": "leading",
+      "native": {
+        "oid": 1700,
+        "sqlstate": "00000",
+        "type": "numeric",
+        "value": "5"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "numeric",
+          "numeric[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed(FALSE::boolean,VARIADIC ARRAY[FALSE::boolean,TRUE::boolean])",
+      "case": "boolean",
+      "diagnostic": "aggregate",
+      "name": "leading",
+      "native": {
+        "message": "function max(boolean) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "boolean",
+          "boolean[]"
+        ],
+        "tables": []
+      },
+      "status": "unsupported"
+    },
+    {
+      "call": "public.packed('a'::text,VARIADIC ARRAY['a'::text,'b'::text])",
+      "case": "text",
+      "diagnostic": null,
+      "name": "leading",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "b"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "text",
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.packed('3'::json,VARIADIC ARRAY['3'::json,'5'::json])",
+      "case": "json",
+      "diagnostic": "aggregate",
+      "name": "leading",
+      "native": {
+        "message": "function max(json) does not exist",
+        "sqlstate": "42883"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "json",
+          "json[]"
+        ],
+        "tables": []
+      },
+      "status": "unsupported"
+    },
+    {
+      "call": "public.packed('2000-01-01'::date,VARIADIC ARRAY['2000-01-01'::date,'2000-01-02'::date])",
+      "case": "date",
+      "diagnostic": null,
+      "name": "leading",
+      "native": {
+        "oid": 1082,
+        "sqlstate": "00000",
+        "type": "date",
+        "value": "2000-01-02"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "date",
+          "date[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting(3::integer)",
+      "case": "integer",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting(3::bigint)",
+      "case": "bigint",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "bigint"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting(3::numeric)",
+      "case": "numeric",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "numeric"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting(FALSE::boolean)",
+      "case": "boolean",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "false"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "boolean"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting('a'::text)",
+      "case": "text",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "a"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "text"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting('3'::json)",
+      "case": "json",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "json"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.greeting('2000-01-01'::date)",
+      "case": "date",
+      "diagnostic": null,
+      "name": "text",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "2000-01-01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "date"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "public.sqlean_poly(3::integer)",
+      "case": "integer",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.sqlean_poly(3::bigint)",
+      "case": "bigint",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "bigint"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.sqlean_poly(3::numeric)",
+      "case": "numeric",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "numeric"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.sqlean_poly(FALSE::boolean)",
+      "case": "boolean",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "boolean"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.sqlean_poly('a'::text)",
+      "case": "text",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "text"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.sqlean_poly('3'::json)",
+      "case": "json",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "json"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "public.sqlean_poly('2000-01-01'::date)",
+      "case": "date",
+      "diagnostic": "relation_binding",
+      "name": "missing",
+      "native": {
+        "message": "relation \"sqlean_missing_relation\" does not exist",
+        "sqlstate": "42P01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "date"
+        ],
+        "tables": []
+      },
+      "status": "invalid"
+    },
+    {
+      "call": "app.least_trans(3::integer,VARIADIC ARRAY[3::integer,5::integer])",
+      "case": "integer",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 23,
+        "sqlstate": "00000",
+        "type": "integer",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "integer",
+          "integer[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans(3::bigint,VARIADIC ARRAY[3::bigint,5::bigint])",
+      "case": "bigint",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 20,
+        "sqlstate": "00000",
+        "type": "bigint",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "bigint",
+          "bigint[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans(3::numeric,VARIADIC ARRAY[3::numeric,5::numeric])",
+      "case": "numeric",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 1700,
+        "sqlstate": "00000",
+        "type": "numeric",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "numeric",
+          "numeric[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans(FALSE::boolean,VARIADIC ARRAY[FALSE::boolean,TRUE::boolean])",
+      "case": "boolean",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 16,
+        "sqlstate": "00000",
+        "type": "boolean",
+        "value": "false"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "boolean",
+          "boolean[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans('a'::text,VARIADIC ARRAY['a'::text,'b'::text])",
+      "case": "text",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 25,
+        "sqlstate": "00000",
+        "type": "text",
+        "value": "a"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "text",
+          "text[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans('3'::json,VARIADIC ARRAY['3'::json,'5'::json])",
+      "case": "json",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 114,
+        "sqlstate": "00000",
+        "type": "json",
+        "value": "3"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "json",
+          "json[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    },
+    {
+      "call": "app.least_trans('2000-01-01'::date,VARIADIC ARRAY['2000-01-01'::date,'2000-01-02'::date])",
+      "case": "date",
+      "diagnostic": null,
+      "name": "project",
+      "native": {
+        "oid": 1082,
+        "sqlstate": "00000",
+        "type": "date",
+        "value": "2000-01-01"
+      },
+      "schema": {
+        "routineInvocationTypes": [
+          "date",
+          "date[]"
+        ],
+        "tables": []
+      },
+      "status": "valid"
+    }
+  ]
+}

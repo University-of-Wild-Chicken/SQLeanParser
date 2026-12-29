@@ -1,0 +1,1662 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 29
+  },
+  "generated": [
+    {
+      "index": 109,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 295,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 2271,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 2286,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 2287,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 2288,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      }
+    },
+    {
+      "index": 2289,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      }
+    }
+  ],
+  "nativeSha256": "0df7bb9826bd8b48e9a6b32d6107bf5632784fabe7a75c8c032b708278cba24c",
+  "pairSha256": "c41c2e89c61e89ccce80329dda7d0ab152aa583ffb1de9119b7e4744e2fc1f96",
+  "parserSha256": "5cc57ddea47effaf40da3bde2c6fb9a6b35fd0c28885d9341c5e2f7b0353d6ee",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "CREATE FOREIGN TABLE \"child_foreign\" (\"b\" TEXT, \"c\" NUMERIC, \"a\" INTEGER) SERVER \"loopback\" OPTIONS (\"table_name\" 'child_local');",
+      "index": 3219,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE child_foreign (b text, c numeric, a int)\n  SERVER loopback OPTIONS (table_name 'child_local');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "child_foreign"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"fd_pt2_1\" (\"c1\" INTEGER NOT NULL, \"c2\" TEXT, \"c3\" DATE) SERVER \"s0\" OPTIONS (\"delimiter\" ',', \"quote\" '\"', \"be quoted\" 'value');",
+      "index": 3221,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE fd_pt2_1 (\n\tc1 integer NOT NULL,\n\tc2 text,\n\tc3 date\n) SERVER s0 OPTIONS (delimiter ',', quote '\"', \"be quoted\" 'value');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "s0",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "s0",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "fd_pt2_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"fd_pt2_1\" (\"c1\" INTEGER NOT NULL, \"c2\" TEXT, \"c3\" DATE, \"c4\" CHAR) SERVER \"s0\" OPTIONS (\"delimiter\" ',', \"quote\" '\"', \"be quoted\" 'value');",
+      "index": 3222,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE fd_pt2_1 (\n\tc1 integer NOT NULL,\n\tc2 text,\n\tc3 date,\n\tc4 char\n) SERVER s0 OPTIONS (delimiter ',', quote '\"', \"be quoted\" 'value');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "s0",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "s0",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "fd_pt2_1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"ft1\" (\"c0\" INTEGER, \"c1\" INTEGER NOT NULL, \"c2\" INTEGER NOT NULL, \"c3\" TEXT, \"c4\" \"timestamptz\", \"c5\" TIMESTAMP, \"c6\" VARCHAR(10), \"c7\" CHAR(10) DEFAULT 'ft1', \"c8\" \"user_enum\") SERVER \"loopback\";",
+      "index": 3235,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE ft1 (\n\tc0 int,\n\tc1 int NOT NULL,\n\tc2 int NOT NULL,\n\tc3 text,\n\tc4 timestamptz,\n\tc5 timestamp,\n\tc6 varchar(10),\n\tc7 char(10) default 'ft1',\n\tc8 user_enum\n) SERVER loopback;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "ft1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"ft1\" (\"c1\" INTEGER OPTIONS (\"param 1\" 'val1') NOT NULL, \"c2\" TEXT OPTIONS (\"param2\" 'val2', \"param3\" 'val3') CHECK ((\"c2\" <> '')), \"c3\" DATE, CHECK ((\"c3\" BETWEEN CAST('1994-01-01' AS DATE) AND CAST('1994-01-31' AS DATE)))) SERVER \"s0\" OPTIONS (\"delimiter\" ',', \"quote\" '\"', \"be quoted\" 'value');",
+      "index": 3236,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE ft1 (\n\tc1 integer OPTIONS (\"param 1\" 'val1') NOT NULL,\n\tc2 text OPTIONS (param2 'val2', param3 'val3') CHECK (c2 <> ''),\n\tc3 date,\n\tCHECK (c3 BETWEEN '1994-01-01'::date AND '1994-01-31'::date)\n) SERVER s0 OPTIONS (delimiter ',', quote '\"', \"be quoted\" 'value');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "s0",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "s0",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "ft1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"ft1\" (\"c1\" INTEGER OPTIONS (\"param 1\" 'val1') NOT NULL, \"c2\" TEXT OPTIONS (\"param2\" 'val2', \"param3\" 'val3') CHECK ((\"c2\" <> '')), \"c3\" DATE, CHECK ((\"c3\" BETWEEN CAST('1994-01-01' AS DATE) AND CAST('1994-01-31' AS DATE)))) SERVER \"s0\" OPTIONS (\"delimiter\" ',', \"quote\" '\"', \"be quoted\" 'value');",
+      "index": 3240,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE ft1 (\n        c1 integer OPTIONS (\"param 1\" 'val1') NOT NULL,\n        c2 text OPTIONS (param2 'val2', param3 'val3') CHECK (c2 <> ''),\n        c3 date,\n        CHECK (c3 BETWEEN '1994-01-01'::date AND '1994-01-31'::date)\n) SERVER s0 OPTIONS (delimiter ',', quote '\"', \"be quoted\" 'value');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "s0",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "s0",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "ft1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"ft2\" (\"c1\" INTEGER NOT NULL, \"c2\" INTEGER NOT NULL, \"cx\" INTEGER, \"c3\" TEXT, \"c4\" \"timestamptz\", \"c5\" TIMESTAMP, \"c6\" VARCHAR(10), \"c7\" CHAR(10) DEFAULT 'ft2', \"c8\" \"user_enum\") SERVER \"loopback\";",
+      "index": 3244,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE ft2 (\n\tc1 int NOT NULL,\n\tc2 int NOT NULL,\n\tcx int,\n\tc3 text,\n\tc4 timestamptz,\n\tc5 timestamp,\n\tc6 varchar(10),\n\tc7 char(10) default 'ft2',\n\tc8 user_enum\n) SERVER loopback;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "ft2"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"ft2\" (\"c1\" INTEGER NOT NULL, \"c2\" TEXT, \"c3\" DATE) SERVER \"s0\" OPTIONS (\"delimiter\" ',', \"quote\" '\"', \"be quoted\" 'value');",
+      "index": 3245,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE ft2 (\n\tc1 integer NOT NULL,\n\tc2 text,\n\tc3 date\n) SERVER s0 OPTIONS (delimiter ',', quote '\"', \"be quoted\" 'value');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "s0",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "s0",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "ft2"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"pg_temp\".\"ft1_nopw\" (\"c1\" INTEGER NOT NULL, \"c2\" INTEGER NOT NULL, \"c3\" TEXT, \"c4\" \"timestamptz\", \"c5\" TIMESTAMP, \"c6\" VARCHAR(10), \"c7\" CHAR(10) DEFAULT 'ft1', \"c8\" \"user_enum\") SERVER \"loopback_nopw\" OPTIONS (\"schema_name\" 'public', \"table_name\" 'ft1');",
+      "index": 3274,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "CREATE FOREIGN TABLE pg_temp.ft1_nopw (\n\tc1 int NOT NULL,\n\tc2 int NOT NULL,\n\tc3 text,\n\tc4 timestamptz,\n\tc5 timestamp,\n\tc6 varchar(10),\n\tc7 char(10) default 'ft1',\n\tc8 user_enum\n) SERVER loopback_nopw OPTIONS (schema_name 'public', table_name 'ft1');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback_nopw",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback_nopw",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "pg_temp",
+            "ft1_nopw"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" EXCEPT (\"t1\", \"x 4\", \"nonesuch\", \"t4_part\") FROM SERVER \"loopback\" INTO \"import_dest4\";",
+      "index": 11664,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source EXCEPT (t1, \"x 4\", nonesuch, t4_part)\n  FROM SERVER loopback INTO import_dest4;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest4"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" FROM SERVER \"loopback\" INTO \"import_dest1\";",
+      "index": 11665,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source FROM SERVER loopback INTO import_dest1;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" FROM SERVER \"loopback\" INTO \"import_dest2\" OPTIONS (\"import_default\" 'true');",
+      "index": 11666,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source FROM SERVER loopback INTO import_dest2\n  OPTIONS (import_default 'true');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [
+            "import_default"
+          ],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest2"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" FROM SERVER \"loopback\" INTO \"import_dest3\" OPTIONS (\"import_collate\" 'false', \"import_generated\" 'false', \"import_not_null\" 'false');",
+      "index": 11667,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source FROM SERVER loopback INTO import_dest3\n  OPTIONS (import_collate 'false', import_generated 'false', import_not_null 'false');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [
+            "import_collate",
+            "import_generated",
+            "import_not_null"
+          ],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest3"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" FROM SERVER \"loopback\" INTO \"import_dest4\";",
+      "index": 11668,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source FROM SERVER loopback INTO import_dest4;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest4"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" LIMIT TO (\"t1\", \"nonesuch\", \"t4_part\") FROM SERVER \"loopback\" INTO \"import_dest4\";",
+      "index": 11669,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source LIMIT TO (t1, nonesuch, t4_part)\n  FROM SERVER loopback INTO import_dest4;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest4"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"import_source\" LIMIT TO (\"t5\") FROM SERVER \"loopback\" INTO \"import_dest5\";",
+      "index": 11670,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA import_source LIMIT TO (t5)\n  FROM SERVER loopback INTO import_dest5;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "import_source",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "import_source",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest5"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"nonesuch\" FROM SERVER \"loopback\" INTO \"import_dest4\";",
+      "index": 11671,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA nonesuch FROM SERVER loopback INTO import_dest4;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "nonesuch",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "nonesuch",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "import_dest4"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"nonesuch\" FROM SERVER \"loopback\" INTO \"notthere\";",
+      "index": 11672,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA nonesuch FROM SERVER loopback INTO notthere;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "nonesuch",
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "nonesuch",
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "notthere"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"nonesuch\" FROM SERVER \"nowhere\" INTO \"notthere\";",
+      "index": 11673,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA nonesuch FROM SERVER nowhere INTO notthere;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "nonesuch",
+          "server": "nowhere",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "nonesuch",
+          "resolution": "lookup",
+          "server": "nowhere",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "notthere"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"s1\" EXCEPT (\"t1\") FROM SERVER \"s9\" INTO \"public\";",
+      "index": 11674,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA s1 EXCEPT (t1) FROM SERVER s9 INTO public;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "s1",
+          "server": "s9",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "s1",
+          "resolution": "lookup",
+          "server": "s9",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "public"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"s1\" EXCEPT (\"t1\", \"t2\") FROM SERVER \"s9\" INTO \"public\" OPTIONS (\"option1\" 'value1', \"option2\" 'value2');",
+      "index": 11675,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA s1 EXCEPT (t1, t2) FROM SERVER s9 INTO public\nOPTIONS (option1 'value1', option2 'value2');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "s1",
+          "server": "s9",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [
+            "option1",
+            "option2"
+          ],
+          "remote": "s1",
+          "resolution": "lookup",
+          "server": "s9",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "public"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"s1\" FROM SERVER \"s9\" INTO \"public\";",
+      "index": 11676,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA s1 FROM SERVER s9 INTO public;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "s1",
+          "server": "s9",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "s1",
+          "resolution": "lookup",
+          "server": "s9",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "public"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "IMPORT FOREIGN SCHEMA \"s1\" LIMIT TO (\"t1\") FROM SERVER \"s9\" INTO \"public\";",
+      "index": 11677,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": true,
+        "state": "42704"
+      },
+      "sql": "IMPORT FOREIGN SCHEMA s1 LIMIT TO (t1) FROM SERVER s9 INTO public;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": "s1",
+          "server": "s9",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "import",
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "options": [],
+          "remote": "s1",
+          "resolution": "lookup",
+          "server": "s9",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "public"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"grem1\" (\"a\" INTEGER, \"b\" INTEGER GENERATED ALWAYS AS ((\"a\" * 2)) STORED) SERVER \"loopback\" OPTIONS (\"table_name\" 'gloc1');",
+      "index": 26266,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "create foreign table grem1 (\n  a int,\n  b int generated always as (a * 2) stored)\n  server loopback options(table_name 'gloc1');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "grem1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"rem1\" (\"f1\" \"serial\", \"f2\" TEXT) SERVER \"loopback\" OPTIONS (\"table_name\" 'loc1');",
+      "index": 26267,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "create foreign table rem1 (f1 serial, f2 text)\n  server loopback options(table_name 'loc1');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "rem1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"remp\" (\"a\" INTEGER CHECK ((\"a\" IN (1))), \"b\" TEXT) SERVER \"loopback\" OPTIONS (\"table_name\" 'loct');",
+      "index": 26270,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "create foreign table remp (a int check (a in (1)), b text) server loopback options (table_name 'loct');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "remp"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"remp\" (\"a\" INTEGER CHECK ((\"a\" IN (3))), \"b\" TEXT) SERVER \"loopback\" OPTIONS (\"table_name\" 'loct');",
+      "index": 26271,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "create foreign table remp (a int check (a in (3)), b text) server loopback options (table_name 'loct');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "remp"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"remp1\" (\"a\" INTEGER CHECK ((\"a\" IN (1))), \"b\" TEXT) SERVER \"loopback\" OPTIONS (\"table_name\" 'loct1');",
+      "index": 26272,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "create foreign table remp1 (a int check (a in (1)), b text) server loopback options (table_name 'loct1');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "remp1"
+          ]
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "CREATE FOREIGN TABLE \"remp2\" (\"b\" TEXT, \"a\" INTEGER CHECK ((\"a\" IN (2)))) SERVER \"loopback\" OPTIONS (\"table_name\" 'loct2');",
+      "index": 26273,
+      "native": {
+        "emptyServerInventory": true,
+        "importSchema": false,
+        "state": "42704"
+      },
+      "sql": "create foreign table remp2 (b text, a int check (a in (2))) server loopback options (table_name 'loct2');",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42704",
+          "message": "Foreign table analysis requires an object absent from the projected catalog"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, postgres as sqlean_test. Stock schemas, types, operators, collations and default search path. No foreign servers, other user relations, temporary objects, hooks or concurrent changes.",
+          "The target is free even for IF NOT EXISTS. Creation analyzes the local declaration first. Import needs a server before any remote access."
+        ],
+        "foreignServerLookup": {
+          "remoteAccess": false,
+          "remoteSchema": null,
+          "server": "loopback",
+          "servers": [],
+          "sqlstate": "42704"
+        },
+        "profile": "sqlean-pg16-foreign-tables-v0.1",
+        "staticContract": {
+          "action": "create",
+          "ifNotExists": false,
+          "kind": "foreign-table-prerequisites",
+          "obligations": [
+            {
+              "field": "foreignState",
+              "type": "ForeignContract.State"
+            },
+            {
+              "field": "foreignTableState",
+              "type": "ForeignTableContract.State"
+            }
+          ],
+          "parents": [],
+          "partition": false,
+          "resolution": "lookup",
+          "server": "loopback",
+          "stage": "catalog-check",
+          "status": "unsupported",
+          "target": [
+            "remp2"
+          ]
+        },
+        "status": "invalid"
+      }
+    }
+  ],
+  "treeSha256": "5af40e2fcb12b38851835ae8e413cef237d6f0b866d06f740527d38f9b685356"
+}

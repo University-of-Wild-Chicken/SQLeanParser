@@ -1,0 +1,29 @@
+{
+  "acceptedSha256": "ff43a5e83590127e31107be47dd1d30814398d2274112ca00af2ef27579acf7a",
+  "changes": [],
+  "current": {
+    "counts": {
+      "invalid": 21504,
+      "valid": 15881
+    },
+    "decisionsSha256": "0b570bde3be69e05f3b3f5c1b35653b12c406ab2f40db944a7f4f941d6d89601",
+    "deferredByReason": {},
+    "parserSha256": "afed2aa65c859a10800398f63ad485ac87929d4074a33885a7819c975520cd5d"
+  },
+  "inputs": 37385,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "prior": {
+    "counts": {
+      "invalid": 21504,
+      "valid": 15881
+    },
+    "decisionsSha256": "0b570bde3be69e05f3b3f5c1b35653b12c406ab2f40db944a7f4f941d6d89601",
+    "deferredByReason": {},
+    "parserSha256": "e54e0d547ddacb2c1a89864e056c653f26d353299b0aa44c16827cd34dced8e7"
+  },
+  "resolved": {},
+  "schema": {
+    "tables": []
+  },
+  "unchanged": 37385
+}

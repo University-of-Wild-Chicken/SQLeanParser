@@ -312,8 +312,9 @@ mutual
   termination_by sizeOf select
   decreasing_by all_goals (simp_all <;> omega)
 
-  theorem querySql_translated (pg : Bool) (query : Advanced.Query) (ties : Bool := false) :
-      querySql pg (translateParameters query) "" ties = querySql true query "" ties := by
+  theorem querySql_translated (pg : Bool) (query : Advanced.Query) (ties : Bool := false)
+      (bareHead : Bool := false) :
+      querySql pg (translateParameters query) "" ties bareHead = querySql true query "" ties bareHead := by
     cases query with
     | mk body ctes recursive orderBy limit offset locking offsetFirst =>
       have limitEq :
@@ -355,7 +356,9 @@ mutual
             exact exprSql_translated pg e
           rw [translate_window_body]
           simp only [List.attach_map_val, selectSql_translated pg select, mapped]
-        | fetchWithTies q => rw [translate_fetch_body]; exact congrArg (fun t => "(" ++ t ++ ")") (querySql_translated pg q true)
+        | fetchWithTies q =>
+          rw [translate_fetch_body]
+          simp only [querySql_translated pg q true bareHead]
         | values rows =>
           rw [translate_values_body]
           change ("VALUES " ++ String.intercalate ", "
@@ -380,7 +383,7 @@ mutual
           exact selectSql_translated pg select
         | set op all left right =>
           rw [translateQueryBody]
-          simp only [querySql_translated pg left, querySql_translated pg right]
+          simp only [querySql_translated pg left false bareHead, querySql_translated pg right]
       · split
         · rfl
         · congr 2
@@ -415,6 +418,20 @@ where the serializer does not add a statement terminator. -/
 theorem query_toSql_translation (query : Advanced.Query) (mode : Bool) :
     (translateParameters query).toSql mode = query.toSql true :=
   querySql_translated mode query
+
+theorem plSelectSql_translation (query : Advanced.Query) (mode : Bool) :
+    plSelectSql mode (translateParameters query) = plSelectSql true query := by
+  unfold plSelectSql
+  have same : (translateParameters query).ctes.isEmpty = query.ctes.isEmpty := by
+    cases query
+    simp [translateParameters]
+  rw [same, querySql_translated mode query false query.ctes.isEmpty]
+
+/-- The procedural spelling retains the query's parameter translation law. -/
+theorem performSql_translation (query : Advanced.Query) (mode : Bool) :
+    performSql mode (translateParameters query) = performSql true query := by
+  unfold performSql
+  rw [querySql_translated mode query false true]
 
 theorem expr_toSql_translation (expr : Advanced.Expr) (mode : Bool) :
     (translateExpr expr).toSql mode = expr.toSql true :=

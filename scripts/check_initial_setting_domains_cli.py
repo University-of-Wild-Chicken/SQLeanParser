@@ -159,6 +159,36 @@ def direct(binary, tier, sql, schema=None):
     return r
 
 
+def stock_action(binary, schema, text, name, raw, supplied, outcome):
+    """Check the immediate value or refusal before any LOCAL change expires."""
+    state, display = outcome
+    action = (dict(kind="display", value=display) if state == "00000"
+              else dict(kind="refuse", sqlState=state))
+    if name == "session_preload_libraries":
+        # The compact plan retains one identifier. PostgreSQL's quote_ident
+        # supplies the display for this fixture without loading a library.
+        require((raw, state, display) == ("a,b", "00000", '"a,b"'), (text, raw, outcome))
+        action = dict(kind="identifier", name=raw)
+    for tier, expected in (("contract", "valid" if state == "00000" else "invalid"),
+                           ("checked", "checked" if state == "00000" else "rejected")):
+        answer = direct(binary, tier, text, schema)
+        if tier == "contract":
+            require(answer == supplied, (text, supplied))
+        plan = answer["staticContract"]
+        require(answer["status"] == expected and plan["resolution"] == "stock-setting"
+                and plan["key"] == name and plan["action"] == action and not plan["obligations"]
+                and (plan["scope"] == "localScope") == text.startswith("SET LOCAL")
+                and "outputSessionSettings" not in answer, (text, tier, action, answer))
+        if name == "session_preload_libraries":
+            require(plan["input"] == dict(arity=1, kind="values") and plan["settings"] == [name]
+                    and plan["operation"] == answer["commandTag"] == "SET" and plan["scope"] == "implicit"
+                    and plan["conditions"] == answer["externalConditions"]
+                    and any("quote_all_identifiers" in c for c in plan["conditions"])
+                    and any("SET on this parameter" in c for c in plan["conditions"]), (text, tier, answer))
+        if state != "00000":
+            require(answer["diagnostic"]["code"] == "postgresql." + state, (text, tier, answer))
+
+
 def compare(sql, r, name, raw, state, display, tier):
     checked = tier == "checked"
     valid = state == "00000"
@@ -231,8 +261,13 @@ def check(db, binary, explicit):
     cache = {}
     records = []
     counts = Counter()
-    for sql, name, raw, state in CASES:
+    stock = Counter()
+    for index, (sql, name, raw, state) in enumerate(CASES):
         first, canonical = typed(binary, sql)
+        compact = sql.startswith("SET ") and name in {
+            "statement_timeout", "lock_timeout", "wal_skip_threshold", "server_version", "client_encoding",
+            "restrict_nonsystem_relation_kind", "createrole_self_grant", "session_preload_libraries",
+        }
         outcome = None
         for text in (sql, canonical):
             fact = observe(db, text, cache)
@@ -241,11 +276,28 @@ def check(db, binary, explicit):
             result, again = typed(binary, text)
             require(first == result and canonical == again, (sql, text, first, result))
             supplied = typed(binary, text, explicit)[0]
+            from check_initial_standalone_ddl_cli import previous as before_ddl
+            supplied = before_ddl(supplied, result, text)
             if sql.startswith("SHOW"):
                 descriptor(supplied, name, "valid")
                 require(direct(binary, "contract", text, explicit) == supplied, (text, supplied))
                 descriptor(direct(binary, "checked", text, explicit), name, "checked")
-            else:
+            elif sql.startswith("ALTER SYSTEM ") and name.lower() in {
+                    "enable_seqscan", "enable_indexscan", "log_min_messages", "application_name"}:
+                # Compare the proposed edit against the isolated input.
+                # These checks never modify the cluster configuration.
+                write = dict(clearAll=False, remove=[name], append=[] if raw is None else [[name, raw]])
+                require(supplied["externalConditions"] and
+                        supplied["status"] == ("valid" if state == "00000" else "invalid") and
+                        supplied["fileAction"]["write"] == (write if state == "00000" else None) and
+                        (state == "00000" or supplied["diagnostic"]["code"] == "postgresql." + state),
+                        (text, supplied))
+            elif index in {11, 26, 41, 42, 43, 70, 71, 72, 73, 80}:
+                from check_setting_prerequisites_cli import idle_lookup
+                require(sql.startswith("SET ") and
+                        (supplied["sessionLookup"]["sqlstate"] or "00000") == state, (text, supplied))
+                idle_lookup(db, sql, canonical, supplied)
+            elif not compact:
                 require(supplied["status"] == "unsupported", (text, "explicit"))
             if outcome is None:
                 if sql.startswith("SHOW"):
@@ -262,6 +314,8 @@ def check(db, binary, explicit):
                         require(writable, name)
                     outcome = domain(db, name, raw)
                 require(outcome[0] == state, (sql, outcome, state))
+            if compact:
+                stock_action(binary, explicit, text, name, raw, supplied, outcome)
             for tier in ("contract", "checked"):
                 answer = direct(binary, tier, text)
                 if tier == "contract":
@@ -269,7 +323,10 @@ def check(db, binary, explicit):
                 compare(sql, answer, name, raw, state, outcome[1], tier)
         records.append((sql, canonical, name, raw, outcome))
         counts[first["status"]] += 1
+        if compact:
+            stock[supplied["status"]] += 1
     digest = hashlib.sha256(json.dumps(records).encode()).hexdigest()
+    require(stock == {"valid": 28, "invalid": 10}, ("compact setting actions", stock))
     require(counts == {"valid": 65, "invalid": 17} and
             digest == "177378aa4dbd37920b698b9d803f694be1e3a26d3deaa14734dfa102fa457376", (counts, digest))
     return dict(counts=dict(counts), spellings=2 * len(records), observed_sha256=digest,

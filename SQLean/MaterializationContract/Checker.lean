@@ -34,6 +34,8 @@ private def step (profile : Profile) (s : State) (fuel : Nat) : (cmd : Materiali
       if present : occupied s id = true then
         let ⟨g⟩ ← need (guarded = true) (invalid "materialization.exists" "The target relation name already exists")
         return ⟨s,g ▸ Valid.present addr present child.valid⟩
+      unless aliases.length ≤ child.output.length do
+        throw (invalid "materialization.columns" "More aliases than source columns")
       unless s.createSchemas.contains id.schema do throw denied
       let ⟨clear⟩ ← need (newNameAllowed s id = true) snapshot
       let ⟨columns⟩ ← need (storedColumnsOk aliases child.output = true)

@@ -1,0 +1,4314 @@
+{
+  "baseline": false,
+  "counts": {
+    "invalid": 2,
+    "valid": 20
+  },
+  "generated": [
+    {
+      "index": 26,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 168,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 673,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 675,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 676,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 677,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 678,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 679,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 680,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 682,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3793,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3794,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3796,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3797,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3798,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3800,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3801,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 3802,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4032,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [],
+            "kind": "function",
+            "name": "witness_1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4033,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4036,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4042,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [],
+            "kind": "function",
+            "name": "witness_1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      }
+    },
+    {
+      "index": 4043,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4046,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4047,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4048,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4049,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4050,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4051,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4052,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4053,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4054,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4055,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4056,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4057,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4061,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4062,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4063,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4064,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4065,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4066,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4067,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4068,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4069,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4070,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4071,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4072,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    },
+    {
+      "index": 4073,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "42883"
+      }
+    }
+  ],
+  "nativeSha256": "2c4cbb595491a4282fc8b3b8464ef41c63519246f8cc8e516eaba68ad68027ba",
+  "pairSha256": "96c357f3a8d3eff7c73756eb1bf48015651814b9069713bb8ac53dd537a17ae3",
+  "parserSha256": "8413eb87a1364f364927d4bbac7de224616b323642179ac6471c3e34091bb401",
+  "postgres": 160015,
+  "records": [
+    {
+      "canonical": "ALTER FUNCTION \"foo\".\"plpgsql_function_trigger_1\"() COST 10;",
+      "index": 306,
+      "native": {
+        "after": null,
+        "before": [],
+        "objects": [],
+        "state": "3F000"
+      },
+      "sql": "ALTER FUNCTION foo.plpgsql_function_trigger_1()\n  COST 10;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.3F000",
+          "message": "The routine schema does not exist"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": null,
+          "before": {
+            "attributes": [],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": "3F000"
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "positive-float4"
+              ],
+              "tag": "cost",
+              "value": "10"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [],
+          "kind": "routine-property-prerequisites",
+          "name": "plpgsql_function_trigger_1",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": "foo"
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_b_2\"(INTEGER) VOLATILE;",
+      "index": 307,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_b_2",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_B_2(int) VOLATILE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_b_2",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "volatility",
+              "value": "volatile"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_b_2",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_b_3\"(INTEGER) COST 100;",
+      "index": 308,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_b_3",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_B_3(int) COST 100;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_b_3",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "positive-float4"
+              ],
+              "tag": "cost",
+              "value": "100"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_b_3",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_c_1\"(INTEGER) IMMUTABLE;",
+      "index": 309,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_c_1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_C_1(int) IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "immutable"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_c_1",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "volatility",
+              "value": "immutable"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_c_1",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_c_2\"(INTEGER) SECURITY INVOKER;",
+      "index": 310,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_c_2",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_C_2(int) SECURITY INVOKER;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_c_2",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "security",
+              "value": false
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_c_2",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_c_3\"(INTEGER) SECURITY DEFINER;",
+      "index": 311,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": true,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_c_3",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_C_3(int) SECURITY DEFINER;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": true,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_c_3",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "security",
+              "value": true
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_c_3",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_e_1\"(INTEGER) LEAKPROOF;",
+      "index": 312,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": true,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_e_1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_E_1(int) LEAKPROOF;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": true,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_e_1",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "superuser"
+              ],
+              "tag": "leakproof",
+              "value": true
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_e_1",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_e_1\"(INTEGER) NOT LEAKPROOF;",
+      "index": 313,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_e_1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_E_1(int) NOT LEAKPROOF;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_e_1",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "leakproof",
+              "value": false
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_e_1",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_e_2\"(INTEGER) LEAKPROOF;",
+      "index": 315,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": true,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_e_2",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_E_2(int) LEAKPROOF;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": true,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_e_2",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "superuser"
+              ],
+              "tag": "leakproof",
+              "value": true
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_e_2",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_e_2\"(INTEGER) NOT LEAKPROOF;",
+      "index": 316,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_e_2",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_E_2(int) NOT LEAKPROOF;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_e_2",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "leakproof",
+              "value": false
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_e_2",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_e_2\"(INTEGER) STABLE;",
+      "index": 318,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "stable"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_e_2",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_E_2(int) STABLE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "stable"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_e_2",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "volatility",
+              "value": "stable"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_e_2",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_f_1\"(INTEGER) IMMUTABLE;",
+      "index": 319,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "immutable"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_f_1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_F_1(int) IMMUTABLE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "immutable"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_f_1",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "volatility",
+              "value": "immutable"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_f_1",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_f_2\"(INTEGER) STRICT;",
+      "index": 320,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_f_2",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_F_2(int) STRICT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": true,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_f_2",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "strict",
+              "value": true
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_f_2",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"functest_f_3\"(INTEGER) CALLED ON NULL INPUT;",
+      "index": 321,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "functest_f_3",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION functest_F_3(int) CALLED ON NULL INPUT;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "functest_f_3",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "strict",
+              "value": false
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "functest_f_3",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"my_int_eq\"(INTEGER, INTEGER) SUPPORT \"test_support_func\";",
+      "index": 323,
+      "native": {
+        "after": null,
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "my_int_eq",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "42883"
+      },
+      "sql": "ALTER FUNCTION my_int_eq(int, int) SUPPORT test_support_func;",
+      "static": {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "postgresql.42883",
+          "message": "No such support function with one internal argument"
+        },
+        "evidence": "none",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": null,
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer",
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "my_int_eq",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": "42883"
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "internal-support-signature",
+                "superuser",
+                "dependency-pin"
+              ],
+              "tag": "support",
+              "value": [
+                "test_support_func"
+              ]
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER",
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "my_int_eq",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "invalid"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"ptest1\"(TEXT) VOLATILE;",
+      "index": 326,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "ptest1",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "ALTER FUNCTION ptest1(text) VOLATILE;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "text"
+                ],
+                "kind": "function",
+                "name": "ptest1",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "volatility",
+              "value": "volatile"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "TEXT"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "ptest1",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"myfunc\"(INTEGER) RESET ALL;",
+      "index": 25295,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer"
+            ],
+            "kind": "function",
+            "name": "myfunc",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "alter function myfunc(int) reset all;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "myfunc",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "setting-policy"
+              ],
+              "tag": "config",
+              "value": "*"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "myfunc",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"non_strict\"(TEXT) STRICT;",
+      "index": 25296,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": true,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "non_strict",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "alter function non_strict(text) returns null on null input;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": true,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "text"
+                ],
+                "kind": "function",
+                "name": "non_strict",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "strict",
+              "value": true
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "TEXT"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "non_strict",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"report_guc\"(TEXT) RESET ALL;",
+      "index": 25297,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "report_guc",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "alter function report_guc(text) reset all;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "text"
+                ],
+                "kind": "function",
+                "name": "report_guc",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "setting-policy"
+              ],
+              "tag": "config",
+              "value": "*"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "TEXT"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "report_guc",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"report_guc\"(TEXT) SET \"work_mem\" TO '2MB';",
+      "index": 25298,
+      "native": {
+        "after": [
+          {
+            "config": [
+              [
+                "work_mem",
+                "2MB"
+              ]
+            ],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "report_guc",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "alter function report_guc(text) set work_mem = '2MB';",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [
+                  [
+                    "work_mem",
+                    "2MB"
+                  ]
+                ],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "text"
+                ],
+                "kind": "function",
+                "name": "report_guc",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [
+                "setting-policy"
+              ],
+              "tag": "config",
+              "value": "work_mem"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "TEXT"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "report_guc",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"tattle\"(INTEGER, INTEGER) STABLE;",
+      "index": 25299,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "stable"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "integer",
+              "integer"
+            ],
+            "kind": "function",
+            "name": "tattle",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "alter function tattle(x int, y int) stable;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "stable"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "integer",
+                  "integer"
+                ],
+                "kind": "function",
+                "name": "tattle",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "volatility",
+              "value": "stable"
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "INTEGER",
+            "INTEGER"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "tattle",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    },
+    {
+      "canonical": "ALTER FUNCTION \"test_strict\"(TEXT) CALLED ON NULL INPUT;",
+      "index": 25300,
+      "native": {
+        "after": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "before": [
+          {
+            "config": [],
+            "cost": 100,
+            "leakproof": false,
+            "oid": 32768,
+            "parallelSafety": "unsafe",
+            "returnsSet": false,
+            "rows": 0,
+            "securityDefiner": false,
+            "strict": false,
+            "support": null,
+            "supportDependency": null,
+            "volatility": "volatile"
+          }
+        ],
+        "objects": [
+          {
+            "arguments": [
+              "text"
+            ],
+            "kind": "function",
+            "name": "test_strict",
+            "oid": 32768,
+            "owner": "sqlean_test",
+            "parent": null,
+            "schema": "public"
+          }
+        ],
+        "state": "00000"
+      },
+      "sql": "alter function test_strict(text) called on null input;",
+      "static": {
+        "assurance": "declarative",
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "PostgreSQL 16.15, sqlean_test in postgres, with the displayed relevant pg_proc identities and attributes, stock settings and no shadowing or concurrent changes. OIDs are symbolic.",
+          "An explicitly typed public target is a scalar SQL function returning integer with the recorded attributes. Other application namespaces are absent. An omitted signature has no visible overload. No additional support functions are registered."
+        ],
+        "outputCollations": [],
+        "outputColumns": [],
+        "profile": "sqlean-pg16-routine-properties-v0.1",
+        "routineAttributes": {
+          "after": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "before": {
+            "attributes": [
+              {
+                "config": [],
+                "cost": 100,
+                "leakproof": false,
+                "oid": 32768,
+                "parallelSafety": "unsafe",
+                "returnsSet": false,
+                "rows": 0,
+                "securityDefiner": false,
+                "strict": false,
+                "support": null,
+                "supportDependency": null,
+                "volatility": "volatile"
+              }
+            ],
+            "current": [],
+            "supports": []
+          },
+          "catalog": {
+            "actor": "sqlean_test",
+            "database": "postgres",
+            "dependencies": [],
+            "extensions": [],
+            "objects": [
+              {
+                "arguments": [
+                  "text"
+                ],
+                "kind": "function",
+                "name": "test_strict",
+                "oid": 32768,
+                "owner": "sqlean_test",
+                "parent": null,
+                "schema": "public"
+              }
+            ],
+            "ownedRoles": [
+              "sqlean_test"
+            ],
+            "schemas": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "searchPath": [
+              "pg_catalog",
+              "public"
+            ],
+            "superuser": true,
+            "usable": [
+              "pg_catalog",
+              "public",
+              "information_schema"
+            ],
+            "writable": [
+              "public"
+            ]
+          },
+          "sqlstate": null
+        },
+        "staticContract": {
+          "actions": [
+            {
+              "requires": [],
+              "tag": "strict",
+              "value": false
+            }
+          ],
+          "conditions": [
+            "PostgreSQL 16.15 with stock GUC names, ordinary object lookup and no intervening hooks. An excluded property precludes a successful transition, while a missing or inaccessible target can fail earlier."
+          ],
+          "inputTypes": [
+            "TEXT"
+          ],
+          "kind": "routine-property-prerequisites",
+          "name": "test_strict",
+          "obligations": [
+            "alterObjectState",
+            "routinePropertyState",
+            "exact-input-identity",
+            "routine-ownership",
+            "stored-attributes"
+          ],
+          "obstruction": null,
+          "routineKind": "function",
+          "schema": null
+        },
+        "status": "valid",
+        "typePrecision": "exact"
+      }
+    }
+  ],
+  "treeSha256": "a6520b509e806284b84df4975330baacb40fbf09598ee02df026014fc1d23fff"
+}

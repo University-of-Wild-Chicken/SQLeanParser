@@ -1,0 +1,7 @@
+sourceKey	scalarType	priorDiagnostic	decision	sqlstate
+first	boolean	aggregate	invalid	42883
+first	date	aggregate	valid	00000
+first	json	aggregate	invalid	42883
+first	text	aggregate	valid	00000
+leading	boolean	aggregate	invalid	42883
+leading	json	aggregate	invalid	42883

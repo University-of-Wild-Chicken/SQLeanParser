@@ -147,9 +147,10 @@ def Straight.tokens (w : Straight r p) := w.program.program.map (fun col => col.
 share the same exact signature and body checks. No SQL simulator or caller
 return value is supplied as evidence. -/
 inductive Width where
-  | i32 | i64
+  | i16 | i32 | i64
 
 def Width.bound : Width → Int
+  | .i16 => 32767
   | .i32 => 2147483647
   | .i64 => 9223372036854775807
 
@@ -173,6 +174,17 @@ def add (width : Width) (x : Option Int) (offset : Nat) : Except String (Option 
 theorem overflow (width : Width) (x : Int) (k : Nat) :
     add width (some x) k = .error "22003" ↔ width.bound < x + k := by
   simp [add]
+
+/-- For a smallint input PostgreSQL adds in int4, then coerces the
+result into the declared smallint slot. Either check can raise 22003.
+The nonnegative offset preserves the lower bound. -/
+theorem smallIntOverflow (n : Int) (low : -32768 ≤ n) (k : Nat) :
+    add .i16 (some n) k = .error "22003" ↔
+      add .i32 (some n) k = .error "22003" ∨
+        (add .i32 (some n) k = .ok (some (n + k)) ∧ ¬ (-32768 ≤ n + k ∧ n + k ≤ 32767)) := by
+  simp only [add,Width.bound]
+  by_cases narrow : n + k > 32767 <;> by_cases wide : n + k > 2147483647 <;>
+    simp [narrow,wide] <;> omega
 
 theorem staysInWidth (x : Integral) (k : Nat) (y : Int)
     (success : add x.width x.value k = .ok (some y)) :
@@ -385,6 +397,14 @@ def certify (r : Routine) : Option (Witness r) := do
       return ⟨p,source,ok,behavior,attrs,program⟩
     | _,_ => none
   else none
+
+/-- An open entry returns a scalar or a single OUT record. The SQL
+target remains a single row even when strictness bypasses the body. -/
+theorem Witness.single (w : Witness r) : (effectiveResult r matches .setOf _) = false := by
+  have ok := w.eligible
+  simp only [header,Bool.and_eq_true] at ok
+  have forms := ok.2
+  cases h : r.result <;> simp [h] at forms <;> simp [effectiveResult,h]
 
 theorem Witness.skip (w : Witness r) (flags : List Bool)
     (kind : (r.result != .procedure) = true)

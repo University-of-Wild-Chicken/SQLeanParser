@@ -147,7 +147,8 @@ def boundaries():
         report = json.loads(result.stdout)
         assert (result.returncode, report["status"], report["diagnostic"]["code"]) == (
             1, "invalid", "input.parse"), report
-    assert_report(["--assurance", "checked", "SELECT '{}'::JSONB @> '{}'"], "rejected", "checked")
+    assert_report(["--assurance", "checked", "SELECT '{}'::JSONB @> '{}'"],
+                  "checked", "checked", (("?column?", "bool", False),))
     return open_count + len(invalid) + len(valid) + len(syntax) + len(operator_forms) + 1 + len(promoted)
 
 

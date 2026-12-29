@@ -1,0 +1,166 @@
+{
+  "acceptedStatic": {
+    "default": {
+      "emptyScript": 3,
+      "invalid": 3171,
+      "unsupported": 2446,
+      "valid": 587
+    },
+    "plpgsql-assign1": {
+      "invalid": 6
+    },
+    "plpgsql-assign2": {
+      "invalid": 1
+    },
+    "plpgsql-assign3": {
+      "invalid": 1
+    },
+    "plpgsql-expr": {
+      "invalid": 9633,
+      "valid": 143
+    },
+    "type-name": {
+      "invalid": 10,
+      "unsupported": 349,
+      "valid": 103
+    }
+  },
+  "boundary": "Raw acceptance, statement counts or fragment tags. Static outcomes are observations. No execution or equivalence claim. Edge positions are zero-based.",
+  "byMode": {
+    "default": {
+      "nativeAcceptedTyped": 6207,
+      "nativeRejectedByAction": 344,
+      "nativeRejectedTyped": 381
+    },
+    "plpgsql-assign1": {
+      "nativeAcceptedTyped": 6
+    },
+    "plpgsql-assign2": {
+      "nativeAcceptedTyped": 1
+    },
+    "plpgsql-assign3": {
+      "nativeAcceptedTyped": 1
+    },
+    "plpgsql-expr": {
+      "nativeAcceptedTyped": 9776,
+      "nativeRejectedByAction": 525,
+      "syntaxRejected": 726
+    },
+    "type-name": {
+      "nativeAcceptedTyped": 462
+    }
+  },
+  "contextualInputs": 228,
+  "driverSha256": "3a56277e809cd8bd4118ba7f001b19c91192234fb8c4527a72a26e0b719d488f",
+  "grammarSha256": "e110a618f5d88e0b0bf871d0181143f675a9ec63af6d6ed31e2d6ba9b4d01324",
+  "initialContext": {
+    "default": "implicit",
+    "type-name": {
+      "rawModeInitialTypes": true,
+      "rawModeVariables": [],
+      "tables": []
+    }
+  },
+  "initialOutcomesSha256": "da2f4947a771f47f1eae781f6e40043c1ec825a5978e1b37a64501f5c0799bf8",
+  "initialStatic": {
+    "default": {
+      "emptyScript": 3,
+      "invalid": 5255,
+      "valid": 949
+    },
+    "type-name": {
+      "invalid": 356,
+      "valid": 106
+    }
+  },
+  "inputs": 18429,
+  "inventorySha256": "a3257255d318e89ed86a573f682f01cd87fa8512015e2993d7b87cb6c76a9e5a",
+  "nativeAcceptedCanonical": 16453,
+  "nativeAcceptedEdges": 19531,
+  "observedEdges": 20892,
+  "observedInTargetContext": 20889,
+  "outcomesSha256": "b8ed0da59faa854abd8840be61f7a2e599154da681d06f410be8eb04a7508dc6",
+  "parserSha256": "a60e13f7828e67f90bdfbd2aa053b72e9f68fff75f6802159e2b71228ddce219",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "postgresqlCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "prerequisiteKinds": {
+    "default": {
+      "alter-object-prerequisites": 41,
+      "bulk-ownership-prerequisites": 9,
+      "collation-definition-prerequisites": 6,
+      "collation-version-prerequisites": 2,
+      "column-index-prerequisites": 28,
+      "comment-prerequisites": 13,
+      "conversion-prerequisites": 59,
+      "copy-prerequisites": 15,
+      "cursor-transition": 89,
+      "database-prerequisites": 26,
+      "default-privilege-prerequisites": 38,
+      "definition-prerequisites": 7,
+      "destination-prerequisites": 85,
+      "enum-prerequisites": 8,
+      "event-trigger-prerequisites": 4,
+      "extended-privilege-prerequisites": 37,
+      "extension-prerequisites": 24,
+      "foreign-prerequisites": 51,
+      "foreign-table-prerequisites": 20,
+      "handler-prerequisites": 14,
+      "index-maintenance-prerequisites": 17,
+      "language-routine-prerequisites": 1,
+      "library-load-prerequisites": 1,
+      "maintenance-target-prerequisites": 6,
+      "object-address-prerequisites": 130,
+      "object-drop-prerequisites": 90,
+      "object-owner-prerequisites": 97,
+      "object-privilege-prerequisites": 87,
+      "operator-drop-prerequisites": 38,
+      "operator-family-prerequisites": 43,
+      "policy-prerequisites": 13,
+      "procedure-call-prerequisites": 4,
+      "registry-drop-prerequisites": 4,
+      "relation-alter-prerequisites": 123,
+      "relation-setting-prerequisites": 82,
+      "rename-prerequisites": 23,
+      "replication-prerequisites": 21,
+      "role-resolution": 446,
+      "routine-drop-prerequisites": 60,
+      "routine-property-prerequisites": 48,
+      "rule-prerequisites": 3,
+      "schema-move-prerequisites": 24,
+      "schema-prerequisites": 28,
+      "security-label-prerequisites": 47,
+      "sequence-prerequisites": 42,
+      "session-setting-prerequisites": 50,
+      "stored-expression": 31,
+      "structured-type-prerequisites": 8,
+      "system-config-prerequisites": 6,
+      "table-prerequisites": 116,
+      "tablespace-prerequisites": 7,
+      "text-search-prerequisites": 29,
+      "transaction-prerequisites": 24,
+      "trigger-prerequisites": 35,
+      "type-prerequisites": 86
+    },
+    "plpgsql-assign1": {},
+    "plpgsql-assign2": {},
+    "plpgsql-assign3": {},
+    "plpgsql-expr": {},
+    "type-name": {
+      "type-lookup": 349
+    }
+  },
+  "probesSha256": "a7a573e8c4884a8838a959bd12ce27e67092b697e8d028513ab7cfacbcd17c38",
+  "rejectedSqlstates": {
+    "0A000": 283,
+    "22023": 89,
+    "42601": 1495,
+    "42939": 36,
+    "42P20": 73
+  },
+  "serverVersion": "160015",
+  "staticContext": {
+    "rawModeVariables": [],
+    "tables": []
+  },
+  "targetEdges": 24266
+}

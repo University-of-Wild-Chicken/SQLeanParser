@@ -90,7 +90,8 @@ OFFSET_GUARDS = (
 )
 
 # Each first failure must have its exact SQLSTATE under the initial
-# catalog. Explicit caller schemas must still bypass the stock profile.
+# catalog. Compact input retains the original pending diagnostic alongside
+# the separate conditional decision.
 GUARDS = (
     ("(oid) RETURNS text LANGUAGE sql BEGIN ATOMIC SELECT nope FROM pg_description WHERE objoid=$1; END", "42703"),
     ("(oid) RETURNS text LANGUAGE sql BEGIN ATOMIC SELECT description FROM pg_description "
@@ -329,8 +330,22 @@ def valid(doc, tier, line=None, pg=None):
                     (line, out, pg))
 
 
-def unsupported(doc, code="routine_signature"):
-    require((doc["status"], doc["diagnostic"]["code"]) == ("unsupported", code), doc)
+def compact(doc, prior, code="00000", pg=None):
+    facts = doc["initialSql"]
+    require(facts["priorDiagnostic"]["code"] == prior and facts["analysis"] == "catalog"
+            and facts["validator"] == 2248 and doc["externalConditions"], doc)
+    if code == "00000":
+        valid(doc, "typed")
+        row = doc["outputRoutine"]
+        require(row["schema"] == "public" and row["language"] == 14 and row["source"] == ""
+                and row["args"] == facts["inputs"] and row["result"] == facts["result"]
+                and doc["stage"] == "sql-creation" and doc["catalogUnchanged"] is False, doc)
+        if pg is not None:
+            require((row["name"], row["args"], row["result"], row["setResult"]) ==
+                    (pg[0], list(map(int, pg[1].split())), int(pg[2]), pg[3]), (doc, pg))
+    else:
+        require(doc["status"] == "invalid" and doc["diagnostic"]["code"] == "postgresql." + code
+                and doc["stage"] == "sql-body" and "outputRoutine" not in doc, doc)
 
 
 def paired(binary, source):
@@ -358,7 +373,7 @@ def controls(binary):
 def compare_control(binary, pair, empty, code="00000", rule=None, prior=None):
     for text in pair:
         if prior:
-            unsupported(cli(binary, text, schema=empty)["static"], prior)
+            compact(cli(binary, text, schema=empty)["static"], prior, code)
         for tier in ("typed", "contract", "checked"):
             result = cli(binary, text, tier)
             if tier == "typed":
@@ -425,10 +440,10 @@ def main():
                 outcomes["acceptedSpellings"] += 1
                 if n in CATALOG_LINES:
                     code = "operator_signature" if n in OFFSET_LINES else "routine_signature"
-                    unsupported(cli(binary, text, schema=empty)["static"], code)
-                    outcomes["explicitSchemaOptOuts"] += 1
+                    compact(cli(binary, text, schema=empty)["static"], code, pg=pg[n])
+                    outcomes["compactRegistrations"] += 1
         check_controls(binary, adjacent, boundary, negatives, matrix, empty)
-    require(outcomes == {"acceptedSpellings": 92, "explicitSchemaOptOuts": 22}, outcomes)
+    require(outcomes == {"acceptedSpellings": 92, "compactRegistrations": 22}, outcomes)
     require(hashes["parser"] == digest(binary.read_bytes()) and hashes["postgres"] == digest(postgres.read_bytes())
             and definitions() == originals, "input or binary changed during replay")
     print(json.dumps({"postgresqlVersion": 160015, "postgresqlCommit": COMMIT, "sha256": hashes,

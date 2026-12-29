@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import check_plpgsql_delayed_compilation_cli as delayed
 import unittest
 from unittest.mock import patch
 
@@ -55,6 +56,7 @@ class CatalogBodyTests(unittest.TestCase):
                 {"schema": "pg_catalog", "name": "int4", "oid": 23}]},
         }
         for mock in (patch.object(gate, "INDEPENDENT", {}),
+                     patch.object(delayed, "CASES", {}),
                      patch.object(gate.inline, "validate", return_value={}),
                      patch.object(gate.late, "validate", return_value={}),
                      patch.object(gate, "SOURCES", root), patch.object(gate, "CASES", cases),

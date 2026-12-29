@@ -1,0 +1,146 @@
+{
+  "afterParserSha256": "988b306a7c70740dd49af88aeefb741323b9bad265653787bd568dceabb57ced",
+  "beforeParserSha256": "f3a8809cf9ce3ff5fce48adb83e1c54dcc597dc862078dcfbd644efbf055cedd",
+  "checks": {
+    "plpgsql_series_planning": {
+      "after": {
+        "invalid": 140,
+        "unsupported": 24,
+        "valid": 24
+      },
+      "baselineObservations": [
+        "PL/pgSQL series planning 188 {'00000': 24, '22004': 36, '42725': 6, '42804': 80, '42883': 18} 1324f248f88f72bfd0ab966cc4f8ee83f966e8edbd9855dd0eca7f9379e1a8c1 ca830b7e6921066d41a43e53542c377f12da92ea79ad7c4f21d6fb6e22de6aab"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 188,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "PL/pgSQL series planning 188 {'00000': 24, '22004': 36, '42725': 6, '42804': 80, '42883': 18} 1324f248f88f72bfd0ab966cc4f8ee83f966e8edbd9855dd0eca7f9379e1a8c1 ca830b7e6921066d41a43e53542c377f12da92ea79ad7c4f21d6fb6e22de6aab"
+      ],
+      "native": {
+        "00000": 24,
+        "22004": 36,
+        "42725": 6,
+        "42804": 80,
+        "42883": 18
+      },
+      "resolved": 164,
+      "script": "scripts/check_plpgsql_series_planning_cli.py",
+      "scriptSha256": "dd510c43217ff0ef7c92070c8e7016b03344a5456a1e142ee7e28151eea4956c"
+    },
+    "polymorphic_values": {
+      "after": {
+        "invalid": 36,
+        "unsupported": 0,
+        "valid": 181
+      },
+      "baselineObservations": [
+        "VALUES callers 217 82 {'00000': 181, '42703': 6, '42804': 6, '42846': 6, '42883': 12, '42P01': 6} eca756e6acb7ea3e56266a7e61dc555670043c17d1529bf4da051f99f6357dee 93687a53153ea0dcc1e68df90940d3e7a06c63acc39b3c17cf9ea0eb0af4b04c"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 217,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "VALUES callers 217 82 {'00000': 181, '42703': 6, '42804': 6, '42846': 6, '42883': 12, '42P01': 6} eca756e6acb7ea3e56266a7e61dc555670043c17d1529bf4da051f99f6357dee 93687a53153ea0dcc1e68df90940d3e7a06c63acc39b3c17cf9ea0eb0af4b04c"
+      ],
+      "distinctDeclarations": 82,
+      "native": {
+        "00000": 181,
+        "42703": 6,
+        "42804": 6,
+        "42846": 6,
+        "42883": 12,
+        "42P01": 6
+      },
+      "resolved": 217,
+      "script": "scripts/check_polymorphic_values_cli.py",
+      "scriptSha256": "aa98b19b1c5404e2c1c84b99451f232d1d5217b7af6cc36f110bde72db9f013c"
+    },
+    "rename_lookup": {
+      "additionalControls": 11,
+      "after": {
+        "invalid": 76,
+        "unsupported": 8,
+        "valid": 23
+      },
+      "allNativeIncludingOpen": {
+        "00000": 26,
+        "0A000": 1,
+        "42501": 20,
+        "42701": 20,
+        "42703": 2,
+        "42704": 6,
+        "42710": 2,
+        "42809": 9,
+        "42P01": 10,
+        "42P07": 11
+      },
+      "baselineObservations": [
+        "RENAME lookup 107 statement/catalog pairs {'skip': 23, 'missing': 10, 'collision': 66, 'open': 8} native {'00000': 26, '0A000': 1, '42501': 20, '42701': 20, '42703': 2, '42704': 6, '42710': 2, '42809': 9, '42P01': 10, '42P07': 11} guards 11 110cc3f332c0f645edcbef6febb301b1f9823039c93a1e13e4a165db7844000d"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 107,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "RENAME lookup 107 statement/catalog pairs {'skip': 23, 'missing': 10, 'collision': 66, 'open': 8} native {'00000': 26, '0A000': 1, '42501': 20, '42701': 20, '42703': 2, '42704': 6, '42710': 2, '42809': 9, '42P01': 10, '42P07': 11} guards 11 110cc3f332c0f645edcbef6febb301b1f9823039c93a1e13e4a165db7844000d"
+      ],
+      "decisions": {
+        "collision": 66,
+        "missing": 10,
+        "open": 8,
+        "skip": 23
+      },
+      "resolved": 99,
+      "script": "scripts/check_rename_lookup_cli.py",
+      "scriptSha256": "85828b9ba9e75f674d498525d8c551857df4fa5971fd135513f30ef6c395944b"
+    },
+    "transaction_actions": {
+      "after": {
+        "invalid": 201,
+        "unsupported": 27,
+        "valid": 8
+      },
+      "baselineObservations": [
+        "Transaction actions {'00000': 8, '0A000': 4, '25P01': 60, '25P02': 74, '3F000': 5, '42P01': 58} guards 27 9390077b1621d0eee18c08179447bc65e8d1e774ee46d10c26d7717f98fbcfaa"
+      ],
+      "before": {
+        "invalid": 0,
+        "unsupported": 236,
+        "valid": 0
+      },
+      "candidateObservations": [
+        "Transaction actions {'00000': 8, '0A000': 4, '25P01': 60, '25P02': 74, '3F000': 5, '42P01': 58} guards 27 9390077b1621d0eee18c08179447bc65e8d1e774ee46d10c26d7717f98fbcfaa"
+      ],
+      "native": {
+        "00000": 8,
+        "0A000": 4,
+        "25P01": 60,
+        "25P02": 74,
+        "3F000": 5,
+        "42P01": 58
+      },
+      "nativeScope": "Commands decided by the projected transaction action. Additional unknown or conflicting inputs are checked separately.",
+      "resolved": 209,
+      "script": "scripts/check_transaction_actions_cli.py",
+      "scriptSha256": "25dc0757a3220fd3922f6e0169d181fe3770d1963c4bc9d27a14c7c8ce45a31e"
+    }
+  },
+  "countedChecks": [
+    "transaction_actions",
+    "rename_lookup",
+    "polymorphic_values",
+    "plpgsql_series_planning"
+  ],
+  "netReduction": 689,
+  "postgresql": "16.15",
+  "reopenedCases": 0,
+  "resolvedCases": 689,
+  "scope": "Transaction control uses a compact descriptor or phase and namespace facts. RENAME uses closed relation names. Routine judgments assume installation and the supplied arguments, type and helper information. Extra precedence guards are excluded.",
+  "unit": "One statement or invocation per test context in each comparison. Source and canonical spellings count together."
+}

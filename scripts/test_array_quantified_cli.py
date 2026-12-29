@@ -303,7 +303,9 @@ class ArrayQuantifiedCliTests(unittest.TestCase):
         scalar_calls=[call for call in reports.call_args_list if call.args[0][-1]==scalar_sql]
         self.assertEqual(len(scalar_calls),1)
         self.assertEqual(scalar_calls[0].args[1:],("valid","contract",(("?column?","bool",True),)))
-        self.assertEqual(reports.call_args_list[-1].args[1:3],("rejected","checked"))
+        self.assertEqual(reports.call_args_list[-1].args, (
+            ["--assurance", "checked", "SELECT 1 = ANY(ARRAY[1])"],
+            "checked", "checked", (("?column?", "bool", True),)))
 
     def test_query_rhs_rejects_missing_or_wrong_operator_diagnostic(self):
         for report in ({"diagnostic":{"code":"input.parse"}},
